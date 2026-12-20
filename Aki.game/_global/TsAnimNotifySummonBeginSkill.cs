@@ -1,7 +1,8 @@
 using System;
+using System.Runtime.CompilerServices;
 using Aki.Protocol.Summon;
 using AkiClient.Game.Aki.Character.BaseCharacter;
-using Cysharp.Threading.Tasks;
+using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -27,9 +28,65 @@ public class TsAnimNotifySummonBeginSkill : TsAnimNotifyBase, IUnrealUObject, IU
 
 	private SSkillBehaviorAction? _ActionSetRotation;
 
+	private static int __PropertyOffset_RequireSummonerSkill;
+
 	private static int __PropertyOffset_SkillId;
 
+	private static int __PropertyOffset_ClearSummonerVelocity;
+
 	private static int __PropertyOffset_EnableEntity;
+
+	private static int __PropertyOffset_SyncHitStop;
+
+	private static int __PropertyOffset_HideOnSkillEnd;
+
+	private static int __PropertyOffset_HideOnTagCondition;
+
+	private static int __PropertyOffset_Tags;
+
+	private FGameplayTagContainer? _Tags;
+
+	private static int __PropertyOffset_AnyTag;
+
+	private static int __PropertyOffset_ReverseTagCondition;
+
+	private static int __PropertyOffset_HideOnDistanceCondition;
+
+	private static int __PropertyOffset_IgnoreZ;
+
+	private static int __PropertyOffset_DistanceComparison;
+
+	private static int __PropertyOffset_Distance;
+
+	private static int __PropertyOffset_DistanceRangeMin;
+
+	private static int __PropertyOffset_DistanceRangeMax;
+
+	private static int __PropertyOffset_ReverseDistanceCondition;
+
+	private static int __PropertyOffset_HideOnResummon;
+
+	private static int __PropertyOffset_BlendOnResummon;
+
+	private static int __PropertyOffset_ResummonBlendTime;
+
+	private static int __PropertyOffset_SkillEndHideDelay;
+
+	private static int __PropertyOffset_StartMaterial;
+
+	private static int __PropertyOffset_StartEffect;
+
+	private TSoftObjectPtr<UEffectModelBase>? _StartEffect;
+
+	private static int __PropertyOffset_EndMaterial;
+
+	private static int __PropertyOffset_EndEffect;
+
+	private TSoftObjectPtr<UEffectModelBase>? _EndEffect;
+
+	private static int __PropertyOffset_EffectLocationOffset;
+
+	private static int __PropertyOffset_HideOnSummonerSkillEnd;
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe int SummonIndex
@@ -75,6 +132,19 @@ public class TsAnimNotifySummonBeginSkill : TsAnimNotifyBase, IUnrealUObject, IU
 	}
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool RequireSummonerSkill
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_RequireSummonerSkill);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_RequireSummonerSkill) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe int SkillId
 	{
 		get
@@ -88,6 +158,19 @@ public class TsAnimNotifySummonBeginSkill : TsAnimNotifyBase, IUnrealUObject, IU
 	}
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool ClearSummonerVelocity
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_ClearSummonerVelocity);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_ClearSummonerVelocity) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe bool EnableEntity
 	{
 		get
@@ -97,6 +180,327 @@ public class TsAnimNotifySummonBeginSkill : TsAnimNotifyBase, IUnrealUObject, IU
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnableEntity) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool SyncHitStop
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_SyncHitStop);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_SyncHitStop) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool HideOnSkillEnd
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnSkillEnd);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnSkillEnd) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool HideOnTagCondition
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnTagCondition);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnTagCondition) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public FGameplayTagContainer Tags
+	{
+		get
+		{
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0026: Expected Obj, but got Unknown
+			//IL_002b: Expected Obj, but got Unknown
+			((UnrealObject)this).FastCheckIsValid();
+			FGameplayTagContainer obj = _Tags;
+			if (obj == null)
+			{
+				FGameplayTagContainer val = new FGameplayTagContainer(((UnrealObject)this).NativePtr + __PropertyOffset_Tags, (UnrealObject)(object)this);
+				FGameplayTagContainer val2 = val;
+				_Tags = val;
+				obj = val2;
+			}
+			return obj;
+		}
+		set
+		{
+			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+			UnrealReflectionUtils.CopyNativeStruct(FGameplayTagContainer.StaticStruct(), ((UnrealObject)this).NativePtr + __PropertyOffset_Tags, (value != null) ? ((UnrealObject)value).NativePtr : 0, 1, false);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool AnyTag
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_AnyTag);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_AnyTag) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool ReverseTagCondition
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_ReverseTagCondition);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_ReverseTagCondition) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool HideOnDistanceCondition
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnDistanceCondition);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnDistanceCondition) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool IgnoreZ
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IgnoreZ);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IgnoreZ) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe TEnumAsByte<ESkillBehaviorComparisonLogic> DistanceComparison
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<TEnumAsByte<ESkillBehaviorComparisonLogic>>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_DistanceComparison));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_DistanceComparison), value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe float Distance
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_Distance);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_Distance) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe float DistanceRangeMin
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_DistanceRangeMin);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_DistanceRangeMin) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe float DistanceRangeMax
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_DistanceRangeMax);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_DistanceRangeMax) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool ReverseDistanceCondition
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_ReverseDistanceCondition);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_ReverseDistanceCondition) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool HideOnResummon
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnResummon);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnResummon) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool BlendOnResummon
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_BlendOnResummon);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_BlendOnResummon) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe float ResummonBlendTime
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_ResummonBlendTime);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_ResummonBlendTime) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe float SkillEndHideDelay
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_SkillEndHideDelay);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_SkillEndHideDelay) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe PD_CharacterControllerData_C? StartMaterial
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<PD_CharacterControllerData_C>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_StartMaterial));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_StartMaterial), (IUnrealUObject)(object)value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public TSoftObjectPtr<UEffectModelBase> StartEffect
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _StartEffect ?? (_StartEffect = new TSoftObjectPtr<UEffectModelBase>(((UnrealObject)this).NativePtr + __PropertyOffset_StartEffect, (UnrealObject)(object)this));
+		}
+		set
+		{
+			FSoftObjectPtr.NativeCopy((value != null) ? ((UnrealObject)value).NativePtr : IntPtr.Zero, ((UnrealObject)this).NativePtr + __PropertyOffset_StartEffect, 1);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe PD_CharacterControllerData_C? EndMaterial
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<PD_CharacterControllerData_C>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_EndMaterial));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_EndMaterial), (IUnrealUObject)(object)value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public TSoftObjectPtr<UEffectModelBase> EndEffect
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _EndEffect ?? (_EndEffect = new TSoftObjectPtr<UEffectModelBase>(((UnrealObject)this).NativePtr + __PropertyOffset_EndEffect, (UnrealObject)(object)this));
+		}
+		set
+		{
+			FSoftObjectPtr.NativeCopy((value != null) ? ((UnrealObject)value).NativePtr : IntPtr.Zero, ((UnrealObject)this).NativePtr + __PropertyOffset_EndEffect, 1);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe FVector EffectLocationOffset
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FVector>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_EffectLocationOffset));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_EffectLocationOffset), value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool HideOnSummonerSkillEnd
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnSummonerSkillEnd);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_HideOnSummonerSkillEnd) = value;
 		}
 	}
 
@@ -125,17 +529,12 @@ public class TsAnimNotifySummonBeginSkill : TsAnimNotifyBase, IUnrealUObject, IU
 
 	protected virtual bool K2_Notify_Implementation(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation)
 	{
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-		AActor owner = ((UActorComponent)meshComp).GetOwner();
-		if (owner == null || !(owner is TsBaseCharacter))
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024b: Unknown result type (might be due to invalid IL or missing references)
+		AActor val = ((meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
+		if (val == null || !(val is TsBaseCharacter))
 		{
 			return false;
 		}
@@ -143,7 +542,7 @@ public class TsAnimNotifySummonBeginSkill : TsAnimNotifyBase, IUnrealUObject, IU
 		{
 			return false;
 		}
-		TsBaseCharacter obj = owner as TsBaseCharacter;
+		TsBaseCharacter obj = val as TsBaseCharacter;
 		object obj2;
 		if (obj == null)
 		{
@@ -154,55 +553,63 @@ public class TsAnimNotifySummonBeginSkill : TsAnimNotifyBase, IUnrealUObject, IU
 			CharacterActorComponent? characterActorComponent = obj.CharacterActorComponent;
 			obj2 = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
 		}
-		Entity val = (Entity)obj2;
-		if (val == null || !((ObjectBase)val).Valid)
+		Entity val2 = (Entity)obj2;
+		if (val2 == null || !((ObjectBase)val2).Valid)
 		{
 			return false;
 		}
-		CharacterSkillComponent component = val.GetComponent<CharacterSkillComponent>();
-		if (component == null || component.CurrentSkill == null)
+		CharacterSkillComponent component = val2.GetComponent<CharacterSkillComponent>();
+		Skill skill = component?.CurrentSkill;
+		if (component == null || (RequireSummonerSkill && skill == null))
 		{
 			return false;
 		}
-		EntityHandle summonedEntity = PhantomUtil.GetSummonedEntity(val, (ESummonType)2, SummonIndex);
+		EntityHandle summonedEntity = SummonedEntityUtil.GetSummonedEntity(val2, (ESummonType)2, SummonIndex);
 		if (summonedEntity == null || !summonedEntity.Valid)
 		{
 			return false;
 		}
-		CharacterSkillComponent component2 = ((Entity)summonedEntity.Entity).GetComponent<CharacterSkillComponent>();
-		if (component2 == null)
+		if (ClearSummonerVelocity)
 		{
-			return false;
+			val2.GetComponent<CharacterMoveComponent>()?.SetForceSpeed((IVector)(object)Vector.ZeroVectorProxy);
 		}
-		BeginSkillBehaviorActionParam param = new BeginSkillBehaviorActionParam
+		SkillBehaviorTransformParam param = new SkillBehaviorTransformParam
 		{
-			Entity = val,
+			Entity = val2,
 			SkillComponent = component,
-			Skill = component.CurrentSkill
+			Skill = skill
 		};
-		FVectorDouble val2 = SkillBehaviorAction.CalculateLocation(ActionSetLocation, param);
-		FRotator val3 = SkillBehaviorAction.CalculateRotation(ActionSetRotation, param);
-		if (!val2.Equals(ref Vector.ZeroVectorDouble, 9.999999747378752E-05))
+		return SummonedSkillUtil.UseSummonedSkill(val2, (Entity)(object)summonedEntity.Entity, new SummonedSkillConfig
 		{
-			CharacterActorComponent component3 = ((Entity)summonedEntity.Entity).GetComponent<CharacterActorComponent>();
-			CombatLog instance = CombatLog.Instance;
-			WorldEntity? entity = summonedEntity.Entity;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("位置", val2);
-			buffer[1] = ("旋转", val3);
-			instance.Info(CombatLog.EDebugModule.Skill, (Entity?)(object)entity, "TsAnimNotifySummonBeginSkill.SetActorLocationAndRotation", buffer);
-			component3.SetActorLocationAndRotation(val2, val3, "TsAnimNotifySummonBeginSkill.SetActorLocationAndRotation");
-		}
-		if (EnableEntity)
-		{
-			CreatureController.Instance.SetEntityEnable((Entity?)(object)summonedEntity.Entity, enable: true, "TsAnimNotifySummonBeginSkill.SetEntityEnable", sync: true);
-		}
-		UniTaskExtensions.Forget<bool>(component2.BeginSkillAsync(SkillId, new SkillParam
-		{
-			Target = (Entity?)(object)component.SkillTarget?.Entity,
-			Reason = "TsAnimNotifySummonBeginSkill.UseSummonSkill"
-		}));
-		return true;
+			SkillId = SkillId,
+			Location = SkillBehaviorAction.CalculateLocation(ActionSetLocation, param),
+			Rotation = SkillBehaviorAction.CalculateRotation(ActionSetRotation, param),
+			EnableEntity = EnableEntity,
+			SyncHitStop = SyncHitStop,
+			HideOnSkillEnd = HideOnSkillEnd,
+			HideOnSummonerSkillEnd = HideOnSummonerSkillEnd,
+			HideOnTagCondition = HideOnTagCondition,
+			Tags = GameplayTagUtils.ConvertFromUeContainer(Tags),
+			AnyTag = AnyTag,
+			ReverseTagCondition = ReverseTagCondition,
+			HideOnDistanceCondition = HideOnDistanceCondition,
+			IgnoreZ = IgnoreZ,
+			DistanceComparison = TEnumAsByte<ESkillBehaviorComparisonLogic>.op_Implicit(DistanceComparison),
+			Distance = Distance,
+			DistanceRangeMin = DistanceRangeMin,
+			DistanceRangeMax = DistanceRangeMax,
+			ReverseDistanceCondition = ReverseDistanceCondition,
+			HideOnResummon = HideOnResummon,
+			BlendOnResummon = BlendOnResummon,
+			ResummonBlendTime = ResummonBlendTime,
+			SkillEndHideDelay = SkillEndHideDelay,
+			StartMaterial = StartMaterial,
+			StartEffect = StartEffect,
+			EndMaterial = EndMaterial,
+			EndEffect = EndEffect,
+			EffectLocationOffset = EffectLocationOffset,
+			Reason = "TsAnimNotifySummonBeginSkill"
+		}, (Entity?)(object)component.SkillTarget?.Entity, skill);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]

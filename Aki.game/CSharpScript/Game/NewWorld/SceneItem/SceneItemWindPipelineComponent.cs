@@ -67,13 +67,13 @@ public class SceneItemWindPipelineComponent : EntityComponent
 		IEntityData pbEntityInitData = ActorComp.CreatureData.GetPbEntityInitData();
 		if (pbEntityInitData == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemWindPipelineComponent]找不到entityData", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ActorComp.CreatureData.GetPbDataId())));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemWindPipelineComponent]找不到entityData", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ActorComp.CreatureData.GetPbDataId())));
 			return false;
 		}
 		SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)98);
 		if (component == null || (int)component.Option.Type != 6)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemWindPipelineComponent]获取不到正确的Spline数据", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ActorComp.CreatureData.GetPbDataId())));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemWindPipelineComponent]获取不到正确的Spline数据", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ActorComp.CreatureData.GetPbDataId())));
 			return false;
 		}
 		ISplineType option = component.Option;

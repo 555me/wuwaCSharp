@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct ExploreProgress : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? SpecialPlayerMapCache;
+	private Dictionary<int, int>? SpecialPlayerMapCache;
 
-	private FrozenDictionary<int, int>? SubTypeScoreCache;
+	private Dictionary<int, int>? SubTypeScoreCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -375,7 +374,7 @@ public struct ExploreProgress : IFlatbufferObject
 	{
 		if (SpecialPlayerMapCache == null)
 		{
-			SpecialPlayerMapCache = SpecialPlayerMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SpecialPlayerMapCache = SpecialPlayerMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -383,19 +382,7 @@ public struct ExploreProgress : IFlatbufferObject
 	{
 		if (SubTypeScoreCache == null)
 		{
-			SubTypeScoreCache = SubTypeScoreIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SubTypeScoreCache = SubTypeScoreIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetSpecialPlayerMapFrozenDict()
-	{
-		EnsureSpecialPlayerMapCacheIfNeeded();
-		return SpecialPlayerMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetSubTypeScoreFrozenDict()
-	{
-		EnsureSubTypeScoreCacheIfNeeded();
-		return SubTypeScoreCache;
 	}
 }

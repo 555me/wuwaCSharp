@@ -31,5 +31,8 @@ public enum ELoadingReason
 	MusicalInstrument,
 	PlotFormationMemory,
 	UiTransition,
+	GeographEnter,
+	GeographExit,
+	SequenceJumpToEnd,
 	None
 }

@@ -56,7 +56,7 @@ public class InteractConfirmController : Singleton
 		InteractConfirmActionBase action = GetAction(((IInteractOption)option).ConfirmBox.Type.Type);
 		if (action == null)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)94, "[交互二次确认] 未注册的二次确认类型", new ReadOnlySpan<(string, object)>(("二次确认类型", (object)((IInteractOption)option).ConfirmBox.Type)));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)94, "[交互二次确认] 未注册的二次确认类型", new ReadOnlySpan<(string, object)>(("二次确认类型", (object)((IInteractOption)option).ConfirmBox.Type)));
 			return 0;
 		}
 		if (ExecutingAction.HasValue)

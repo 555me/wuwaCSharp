@@ -18,8 +18,13 @@ public static class MarkSpritePool
 	{
 		if (SpriteHandleCacheMap.TryGetValue(spritePath, out IMarkSpritePoolObj value))
 		{
-			Ref(componentId, spritePath, value.Obj);
-			return value.Obj;
+			ULGUISpriteData_BaseObject obj = value.Obj;
+			if (obj != null && ((UnrealObject)obj).IsValid())
+			{
+				Ref(componentId, spritePath, value.Obj);
+				return value.Obj;
+			}
+			SpriteHandleCacheMap.Remove(spritePath);
 		}
 		return null;
 	}
@@ -34,16 +39,20 @@ public static class MarkSpritePool
 		value.Add(spritePath);
 		if (SpriteHandleCacheMap.TryGetValue(spritePath, out IMarkSpritePoolObj value2))
 		{
-			value2.Ref++;
-			return;
+			ULGUISpriteData_BaseObject obj = value2.Obj;
+			if (obj != null && ((UnrealObject)obj).IsValid())
+			{
+				value2.RefComponents.Add(componentId);
+				return;
+			}
 		}
 		value2 = new MarkSpritePoolObj
 		{
 			SpritePath = spritePath,
 			RecycleTimeStamp = 0.0,
-			Obj = sprite,
-			Ref = 1
+			Obj = sprite
 		};
+		value2.RefComponents.Add(componentId);
 		SpriteHandleCacheMap[spritePath] = value2;
 	}
 
@@ -57,7 +66,7 @@ public static class MarkSpritePool
 		{
 			if (SpriteHandleCacheMap.TryGetValue(item, out IMarkSpritePoolObj value2))
 			{
-				value2.Ref--;
+				value2.RefComponents.Remove(componentId);
 				if (value2.Ref <= 0)
 				{
 					value2.RecycleTimeStamp = Time.Instance.ServerTimeStamp;

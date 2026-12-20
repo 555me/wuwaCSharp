@@ -262,7 +262,7 @@ public class SceneBulletComponent : EntityComponent
 		EntityHandle sceneBulletOwner = BulletController.Instance.GetSceneBulletOwner();
 		if (sceneBulletOwner == null || !sceneBulletOwner.IsInit)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "Bullet生成错误, 找不到场景子弹owner", new ReadOnlySpan<(string, object)>(("EntityID", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)17, "Bullet生成错误, 找不到场景子弹owner", new ReadOnlySpan<(string, object)>(("EntityID", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
 		BulletEntity bulletEntity = BulletController.Instance.CreateBulletCustomTarget((Entity?)(object)sceneBulletOwner.Entity, bulletGroup.BulletId.ToString(), bulletTransform.ToUeTransform(), bulletCreateParams ?? new BulletController.BulletCreateParams(), ContextMessageId);
@@ -287,7 +287,7 @@ public class SceneBulletComponent : EntityComponent
 			buffer[0] = ("BulletID", bulletGroup.BulletId);
 			buffer[1] = ("当前Bullet的EntityState", bulletGroup.EntityState);
 			buffer[2] = ("EntityID", ((ObjectBase)((EntityComponent)this).Entity).Id);
-			instance.Error((ELogModule)74, (ELogAuthor)43, "Bullet生成错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)43, "Bullet生成错误", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (bulletEntity == null)
 		{

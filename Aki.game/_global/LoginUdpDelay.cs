@@ -77,7 +77,7 @@ public class LoginUdpDelay : IStaticVariableResetter
 					{
 						if (ErrorCode != 0)
 						{
-							Log.Instance.Info((ELogModule)55, (ELogAuthor)99, $"DNSResolution failed for {address}, error code: {ErrorCode}", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)57, (ELogAuthor)99, $"DNSResolution failed for {address}, error code: {ErrorCode}", default(ReadOnlySpan<(string, object)>));
 						}
 						tcs.TrySetResult(addr);
 						DelegateUtils.ReleaseManualReleaseDelegate((Delegate)callback);
@@ -281,12 +281,12 @@ public class LoginUdpDelay : IStaticVariableResetter
 								if (dictionary != null && dictionary.ContainsKey("clientIp"))
 								{
 									ClientIp = dictionary["clientIp"].ToString();
-									Log.Instance.Info((ELogModule)55, (ELogAuthor)99, "get client ip success", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Info((ELogModule)57, (ELogAuthor)99, "get client ip success", default(ReadOnlySpan<(string, object)>));
 								}
 							}
 							else
 							{
-								Log.Instance.Info((ELogModule)55, (ELogAuthor)99, $"get client ip failed, http code: {httpResponseCode}", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)57, (ELogAuthor)99, $"get client ip failed, http code: {httpResponseCode}", default(ReadOnlySpan<(string, object)>));
 							}
 							tcs.TrySetResult();
 						}
@@ -303,7 +303,7 @@ public class LoginUdpDelay : IStaticVariableResetter
 					}
 					goto IL_0176;
 				}
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)99, "server ip is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)99, "server ip is undefined", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_0007;
 				IL_0176:
 				val.GetResult();
@@ -379,7 +379,7 @@ public class LoginUdpDelay : IStaticVariableResetter
 				EntryJson cdnReturnConfigInfo = BaseConfigController.Instance.GetCdnReturnConfigInfo();
 				if (cdnReturnConfigInfo == null)
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)99, "udp delay config is undefined", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)99, "udp delay config is undefined", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -405,7 +405,7 @@ public class LoginUdpDelay : IStaticVariableResetter
 									list.Add(current);
 									break;
 								default:
-									Log.Instance.Info((ELogModule)55, (ELogAuthor)99, "invalid udp probe address: " + current.ip + ", skip", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Info((ELogModule)57, (ELogAuthor)99, "invalid udp probe address: " + current.ip + ", skip", default(ReadOnlySpan<(string, object)>));
 									break;
 								}
 							}
@@ -427,7 +427,7 @@ public class LoginUdpDelay : IStaticVariableResetter
 						}
 						goto IL_01cb;
 					}
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)99, "not found udp delay config for region: " + text, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)99, "not found udp delay config for region: " + text, default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_0007;
 				IL_01cb:
@@ -577,11 +577,11 @@ public class LoginUdpDelay : IStaticVariableResetter
 								}
 							}
 							ThinkDataLaunchReporter.Instance.Report("UDP_PROBE", JsonSerializer.Serialize(dictionary));
-							Log.Instance.Info((ELogModule)55, (ELogAuthor)99, $"udp delay ip: {_003CsrvInfo_003E5__4.Item2.ip}, {num2} ms, cdn config: {_003CsrvInfo_003E5__4.Item1}, traceID: {TraceId}", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)57, (ELogAuthor)99, $"udp delay ip: {_003CsrvInfo_003E5__4.Item2.ip}, {num2} ms, cdn config: {_003CsrvInfo_003E5__4.Item1}, traceID: {TraceId}", default(ReadOnlySpan<(string, object)>));
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)55, (ELogAuthor)99, $"udp delay failed, msg: {result.Item2}, ip: {_003CsrvInfo_003E5__4.Item2.ip}, cdn config: {_003CsrvInfo_003E5__4.Item1}", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)57, (ELogAuthor)99, $"udp delay failed, msg: {result.Item2}, ip: {_003CsrvInfo_003E5__4.Item2.ip}, cdn config: {_003CsrvInfo_003E5__4.Item1}", default(ReadOnlySpan<(string, object)>));
 						}
 						_003CsrvInfo_003E5__4 = default;
 						_003C_003E7__wrap2++;

@@ -15,7 +15,7 @@ public sealed class InvestRequest : IMessage<InvestRequest>, IMessage, IEquatabl
 
 	private int entrustId_;
 
-	public const int AmountFieldNumber = 13;
+	public const int AmountFieldNumber = 2;
 
 	private int amount_;
 
@@ -151,15 +151,15 @@ public sealed class InvestRequest : IMessage<InvestRequest>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Amount != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(Amount);
+		}
 		if (EntrustId != 0)
 		{
 			output.WriteRawTag((byte)96);
 			output.WriteInt32(EntrustId);
-		}
-		if (Amount != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(Amount);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class InvestRequest : IMessage<InvestRequest>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 16u:
+				Amount = input.ReadInt32();
+				break;
 			case 96u:
 				EntrustId = input.ReadInt32();
-				break;
-			case 104u:
-				Amount = input.ReadInt32();
 				break;
 			}
 		}

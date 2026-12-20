@@ -21,7 +21,7 @@ public class ActivityMatchThreeConfig : ConfigBase
 		Nullable config = ConfigMatchThreeLevelById.GetConfig(levelId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "三消找不到对应关卡配置", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "三消找不到对应关卡配置", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
 		}
 		return config;
 	}
@@ -171,7 +171,7 @@ public class ActivityMatchThreeConfig : ConfigBase
 		Nullable config = ConfigMatchThreeRoleById.GetConfig(roleId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "三消找不到对应角色配置", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "三消找不到对应角色配置", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 		}
 		return config;
 	}
@@ -185,7 +185,7 @@ public class ActivityMatchThreeConfig : ConfigBase
 		Nullable config = ConfigMatchThreeSkillById.GetConfig(skillId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "三消找不到对应技能配置", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "三消找不到对应技能配置", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
 		}
 		return config;
 	}
@@ -312,7 +312,7 @@ public class ActivityMatchThreeConfig : ConfigBase
 			Nullable tileDefineConfig = GetTileDefineConfig(tileId);
 			if (!tileDefineConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "三消特殊棋子定义缺失: MatchThreeTileDefine", new ReadOnlySpan<(string, object)>(("tileId", (object)tileId)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "三消特殊棋子定义缺失: MatchThreeTileDefine", new ReadOnlySpan<(string, object)>(("tileId", (object)tileId)));
 				return;
 			}
 			List<MatchThreeInfoItemData> tileList = param.TileList;

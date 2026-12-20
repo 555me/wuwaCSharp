@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Aki.Game.Module.Activity.ActivityContent.Tetris;
 
@@ -49,7 +48,7 @@ public class TetrisGemData
 		return new TetrisGemSnapshot
 		{
 			CollectedGems = new Dictionary<EGemType, int>(CollectedGems),
-			CurrentGemBag = CurrentGemBag.ToList(),
+			CurrentGemBag = NoLinq.ToList<EGemType>((IEnumerable<EGemType>)CurrentGemBag),
 			SpawnCounts = new Dictionary<EGemType, int>(SpawnCounts)
 		};
 	}
@@ -61,7 +60,7 @@ public class TetrisGemData
 		{
 			CollectedGems.Add(collectedGem.Key, collectedGem.Value);
 		}
-		CurrentGemBag = snapshot.CurrentGemBag.ToList();
+		CurrentGemBag = NoLinq.ToList<EGemType>((IEnumerable<EGemType>)snapshot.CurrentGemBag);
 		SpawnCounts.Clear();
 		foreach (KeyValuePair<EGemType, int> spawnCount in snapshot.SpawnCounts)
 		{

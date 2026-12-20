@@ -13,13 +13,13 @@ public sealed class PhantomFetterRecommendResponse : IMessage<PhantomFetterRecom
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomFetterRecommendInfosFieldNumber = 10;
+	public const int PhantomFetterRecommendInfosFieldNumber = 8;
 
-	private static readonly FieldCodec<PhantomFetterRecommendInfo> _repeated_phantomFetterRecommendInfos_codec = FieldCodec.ForMessage<PhantomFetterRecommendInfo>(82u, PhantomFetterRecommendInfo.Parser);
+	private static readonly FieldCodec<PhantomFetterRecommendInfo> _repeated_phantomFetterRecommendInfos_codec = FieldCodec.ForMessage<PhantomFetterRecommendInfo>(66u, PhantomFetterRecommendInfo.Parser);
 
 	private readonly RepeatedField<PhantomFetterRecommendInfo> phantomFetterRecommendInfos_ = new RepeatedField<PhantomFetterRecommendInfo>();
 
@@ -142,12 +142,12 @@ public sealed class PhantomFetterRecommendResponse : IMessage<PhantomFetterRecom
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		phantomFetterRecommendInfos_.WriteTo(ref output, _repeated_phantomFetterRecommendInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
-		phantomFetterRecommendInfos_.WriteTo(ref output, _repeated_phantomFetterRecommendInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PhantomFetterRecommendResponse : IMessage<PhantomFetterRecom
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 82u:
+			case 66u:
 				phantomFetterRecommendInfos_.AddEntriesFrom(ref input, _repeated_phantomFetterRecommendInfos_codec);
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

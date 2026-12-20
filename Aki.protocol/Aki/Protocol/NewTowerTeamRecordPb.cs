@@ -30,6 +30,12 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 
 	private int score_;
 
+	public const int BurnRolesFieldNumber = 4;
+
+	private static readonly FieldCodec<int> _repeated_burnRoles_codec = FieldCodec.ForInt32(34u);
+
+	private readonly RepeatedField<int> burnRoles_ = new RepeatedField<int>();
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<NewTowerTeamRecordPb> Parser => _parser;
@@ -64,6 +70,10 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<int> BurnRoles => burnRoles_;
+
 	public static NewTowerTeamRecordPb Create()
 	{
 		return new NewTowerTeamRecordPb();
@@ -83,6 +93,7 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 		roles_ = other.roles_.Clone();
 		buffs_ = other.buffs_.Clone();
 		score_ = other.score_;
+		burnRoles_ = other.burnRoles_.Clone();
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -124,6 +135,10 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 		{
 			return false;
 		}
+		if (!burnRoles_.Equals(other.burnRoles_))
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -138,6 +153,7 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 		{
 			num ^= Score.GetHashCode();
 		}
+		num ^= ((object)burnRoles_).GetHashCode();
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -170,6 +186,7 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(Score);
 		}
+		burnRoles_.WriteTo(ref output, _repeated_burnRoles_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -187,6 +204,7 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(Score);
 		}
+		num += burnRoles_.CalculateSize(_repeated_burnRoles_codec);
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -206,6 +224,7 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 			{
 				Score = other.Score;
 			}
+			burnRoles_.Add((IEnumerable<int>)other.burnRoles_);
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -239,6 +258,10 @@ public sealed class NewTowerTeamRecordPb : IMessage<NewTowerTeamRecordPb>, IMess
 				break;
 			case 24u:
 				Score = input.ReadInt32();
+				break;
+			case 32u:
+			case 34u:
+				burnRoles_.AddEntriesFrom(ref input, _repeated_burnRoles_codec);
 				break;
 			}
 		}

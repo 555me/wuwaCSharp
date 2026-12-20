@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct CookProcessed : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? LeastItemIdCache;
+	private Dictionary<int, int>? LeastItemIdCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -247,13 +246,7 @@ public struct CookProcessed : IFlatbufferObject
 	{
 		if (LeastItemIdCache == null)
 		{
-			LeastItemIdCache = LeastItemIdIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			LeastItemIdCache = LeastItemIdIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetLeastItemIdFrozenDict()
-	{
-		EnsureLeastItemIdCacheIfNeeded();
-		return LeastItemIdCache;
 	}
 }

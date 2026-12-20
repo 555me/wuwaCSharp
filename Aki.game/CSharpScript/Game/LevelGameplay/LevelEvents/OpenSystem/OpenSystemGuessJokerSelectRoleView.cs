@@ -47,7 +47,7 @@ public class OpenSystemGuessJokerSelectRoleView : OpenSystemBase
 				}
 				if (SpringManorModel.Instance.ActivityData == null)
 				{
-					Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌选角界面时找不到活动数据，直接关闭界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌选角界面时找不到活动数据，直接关闭界面", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -55,7 +55,7 @@ public class OpenSystemGuessJokerSelectRoleView : OpenSystemBase
 					int levelId = GuessJokerGamePlayModel.Instance.GetLevelId();
 					if (levelId != -1)
 					{
-						Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌选角界面", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
+						Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌选角界面", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
 						UniTask val2 = GuessJokerGamePlayModel.Instance.OpenSelectRoleView();
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -67,7 +67,7 @@ public class OpenSystemGuessJokerSelectRoleView : OpenSystemBase
 						}
 						goto IL_0110;
 					}
-					Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌选角界面时找不到关卡配置，直接关闭界面", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
+					Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌选角界面时找不到关卡配置，直接关闭界面", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
 					result = false;
 				}
 				goto end_IL_0007;

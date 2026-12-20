@@ -65,7 +65,7 @@ public class TowerResetView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		TowerFloorInfo floorData = TowerModel.Instance.GetFloorData(TowerId);
 		if (floorData == null)
 		{
-			Log.Instance.Error((ELogModule)171, (ELogAuthor)5, "重置爬塔成绩时，无法获取到爬塔数据", new ReadOnlySpan<(string, object)>(("TowerId", (object)TowerId)));
+			Log.Instance.Error((ELogModule)174, (ELogAuthor)5, "重置爬塔成绩时，无法获取到爬塔数据", new ReadOnlySpan<(string, object)>(("TowerId", (object)TowerId)));
 			return;
 		}
 		RoleLayout = new GenericLayout<TowerResetItem, int>((UUILayoutBase)(object)GetVerticalLayout(0), RefreshItem);

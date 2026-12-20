@@ -80,6 +80,8 @@ public class Quest : LogicTreeContainer, TQuest
 
 	public bool SuspendByOnline;
 
+	private const int GymActivityId = 103400017;
+
 	public override int Id => InnerId.GetValueOrDefault();
 
 	public EQuest Type
@@ -236,7 +238,7 @@ public class Quest : LogicTreeContainer, TQuest
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("任务Id", InnerId);
 			buffer[1] = ("配置路径", "Source/Config/Raw/Tables/k.可视化编辑/QuestList");
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到任务配置数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到任务配置数据", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		InnerId = questConfig.Id;
@@ -354,7 +356,7 @@ public class Quest : LogicTreeContainer, TQuest
 			IAddInteractOption acceptQuestOptionConfig = AcceptQuestOptionConfig;
 			if (acceptQuestOptionConfig == null)
 			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "交互接取的任务没有配交互选项", new ReadOnlySpan<(string, object)>(("任务Id", (object)Id)));
+				Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "交互接取的任务没有配交互选项", new ReadOnlySpan<(string, object)>(("任务Id", (object)Id)));
 			}
 			else
 			{
@@ -404,7 +406,7 @@ public class Quest : LogicTreeContainer, TQuest
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("任务Id:", Id);
 			buffer[1] = ("实体Id", pbDataId);
-			instance.Warn((ELogModule)104, (ELogAuthor)50, "给任务添加地图标记时,找不到对应的实体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)106, (ELogAuthor)50, "给任务添加地图标记时,找不到对应的实体", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		int questMarkId = QuestMarkId;
@@ -474,7 +476,7 @@ public class Quest : LogicTreeContainer, TQuest
 			return false;
 		}
 		int questBindingActivityId = QuestNewModel.Instance.GetQuestBindingActivityId(Id);
-		if (questBindingActivityId != 0)
+		if (questBindingActivityId != 0 && questBindingActivityId != 103400017)
 		{
 			ActivityBaseData? activityById = ActivityModel.Instance.GetActivityById(questBindingActivityId);
 			if (activityById == null || !activityById.CheckIfInOpenTime())

@@ -5,5 +5,7 @@ internal enum _003CWheelTowerSeasonMedalSmallItem_003EF159601BDB7F9060817A09A545
 	BgTex,
 	IconTex,
 	HighlightTex,
-	LockTex
+	LockPnl,
+	LockBgTex,
+	LockBgATex
 }

@@ -11,11 +11,11 @@ public sealed class AnimalDieRequest : IMessage<AnimalDieRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int PosFieldNumber = 12;
+	public const int PosFieldNumber = 4;
 
 	private Vector pos_;
 
@@ -153,12 +153,12 @@ public sealed class AnimalDieRequest : IMessage<AnimalDieRequest>, IMessage, IEq
 	{
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class AnimalDieRequest : IMessage<AnimalDieRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
+			case 34u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
 				break;
-			case 104u:
+			case 88u:
 				EntityId = input.ReadInt64();
 				break;
 			}

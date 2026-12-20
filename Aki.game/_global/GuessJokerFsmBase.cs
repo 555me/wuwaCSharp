@@ -26,7 +26,7 @@ public abstract class GuessJokerFsmBase<TType, TState> where TState : GuessJoker
 	{
 		if (StateMap.ContainsKey(type))
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerFsmBase 注册状态失败", new ReadOnlySpan<(string, object)>(("stateType", (object)type)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerFsmBase 注册状态失败", new ReadOnlySpan<(string, object)>(("stateType", (object)type)));
 		}
 		else
 		{
@@ -57,7 +57,7 @@ public abstract class GuessJokerFsmBase<TType, TState> where TState : GuessJoker
 	{
 		if (!StateMap.TryGetValue(stateType, out var value))
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerFsmBase 获取状态实例失败", new ReadOnlySpan<(string, object)>(("stateType", (object)stateType)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerFsmBase 获取状态实例失败", new ReadOnlySpan<(string, object)>(("stateType", (object)stateType)));
 			return null;
 		}
 		return value;

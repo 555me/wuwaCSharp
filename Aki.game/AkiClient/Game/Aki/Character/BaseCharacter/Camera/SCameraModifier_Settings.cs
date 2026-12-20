@@ -98,6 +98,8 @@ public class SCameraModifier_Settings : UnrealUserDefinedStructProxy, IUnrealScr
 
 	internal static int __PropertyOffset_IsSwitchModifier;
 
+	internal static int __PropertyOffset_IsAiControlModifier;
+
 	internal static int __PropertyOffset_IsForcePlayModify;
 
 	internal static int __PropertyOffset_StopModifyOnZoomInput;
@@ -620,6 +622,18 @@ public class SCameraModifier_Settings : UnrealUserDefinedStructProxy, IUnrealScr
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsSwitchModifier) = value;
+		}
+	}
+
+	public unsafe bool IsAiControlModifier
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsAiControlModifier);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsAiControlModifier) = value;
 		}
 	}
 

@@ -934,7 +934,7 @@ public class GuessJokerGamePlayView(UiViewInfo viewInfo) : UiViewBase(viewInfo),
 			UUIItem item = GetItem(componentDefine);
 			if (item == null)
 			{
-				Log.Instance.Error((ELogModule)322, (ELogAuthor)79, $"Item not found, ${componentDefine}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)325, (ELogAuthor)79, $"Item not found, ${componentDefine}", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			value = new LevelSequencePlayer(item);
@@ -1446,7 +1446,7 @@ public class GuessJokerGamePlayView(UiViewInfo viewInfo) : UiViewBase(viewInfo),
 				list.Add(item);
 			}
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "玩家出牌, $" + string.Join(",", list), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "玩家出牌, $" + string.Join(",", list), default(ReadOnlySpan<(string, object)>));
 		PlayerPlayCardInteractiveCallback?.Invoke(list.ToArray());
 	}
 

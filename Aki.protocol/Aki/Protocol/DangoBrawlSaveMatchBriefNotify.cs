@@ -11,7 +11,7 @@ public sealed class DangoBrawlSaveMatchBriefNotify : IMessage<DangoBrawlSaveMatc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SaveMatchBriefFieldNumber = 8;
+	public const int SaveMatchBriefFieldNumber = 1;
 
 	private DangoBrawlSaveMatchBrief saveMatchBrief_;
 
@@ -126,7 +126,7 @@ public sealed class DangoBrawlSaveMatchBriefNotify : IMessage<DangoBrawlSaveMatc
 	{
 		if (saveMatchBrief_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)SaveMatchBrief);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class DangoBrawlSaveMatchBriefNotify : IMessage<DangoBrawlSaveMatc
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -13,9 +13,9 @@ public sealed class MailGetAttachmentRequest : IMessage<MailGetAttachmentRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MailIdsFieldNumber = 1;
+	public const int MailIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<string> _repeated_mailIds_codec = FieldCodec.ForString(10u);
+	private static readonly FieldCodec<string> _repeated_mailIds_codec = FieldCodec.ForString(74u);
 
 	private readonly RepeatedField<string> mailIds_ = new RepeatedField<string>();
 
@@ -160,7 +160,7 @@ public sealed class MailGetAttachmentRequest : IMessage<MailGetAttachmentRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

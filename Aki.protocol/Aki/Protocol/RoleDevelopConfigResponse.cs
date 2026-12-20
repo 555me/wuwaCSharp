@@ -11,11 +11,11 @@ public sealed class RoleDevelopConfigResponse : IMessage<RoleDevelopConfigRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigsFieldNumber = 2;
+	public const int ConfigsFieldNumber = 10;
 
 	private RoleDevelopConfigs configs_;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class RoleDevelopConfigResponse : IMessage<RoleDevelopConfigRespon
 	{
 		if (configs_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Configs);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RoleDevelopConfigResponse : IMessage<RoleDevelopConfigRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 82u:
 				if (configs_ == null)
 				{
 					Configs = new RoleDevelopConfigs();
 				}
 				input.ReadMessage((IMessage)(object)Configs);
 				break;
-			case 56u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -11,11 +11,11 @@ public sealed class PortalReplaceNotify : IMessage<PortalReplaceNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int NewCreatorIdFieldNumber = 10;
+	public const int NewCreatorIdFieldNumber = 14;
 
 	private long newCreatorId_;
 
@@ -151,15 +151,15 @@ public sealed class PortalReplaceNotify : IMessage<PortalReplaceNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NewCreatorId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(NewCreatorId);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
+		}
+		if (NewCreatorId != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(NewCreatorId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PortalReplaceNotify : IMessage<PortalReplaceNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				NewCreatorId = input.ReadInt64();
-				break;
-			case 96u:
+			case 24u:
 				EntityId = input.ReadInt64();
+				break;
+			case 112u:
+				NewCreatorId = input.ReadInt64();
 				break;
 			}
 		}

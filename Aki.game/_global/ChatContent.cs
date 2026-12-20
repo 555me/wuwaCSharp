@@ -273,7 +273,7 @@ public class ChatContent : UiPanelBase
 			string text2 = "表情:" + ChatContentData.Content;
 			UUIItem val = expressionItem;
 			(string, object) reference = ("expressionItemActive", (val != null) ? new bool?(val.IsUIActiveSelf()) : ((bool?)null));
-			instance.Info((ELogModule)151, (ELogAuthor)5, text2, new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)154, (ELogAuthor)5, text2, new ReadOnlySpan<(string, object)>(in reference));
 		}
 		if ((int)ChatContentData.ContentType != 1)
 		{
@@ -284,7 +284,7 @@ public class ChatContent : UiPanelBase
 		Nullable expressionConfig = ChatConfig.Instance.GetExpressionConfig(num);
 		if (!expressionConfig.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "表情表找不到对应的Id", new ReadOnlySpan<(string, object)>(("expressionId", (object)num)));
+			Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "表情表找不到对应的Id", new ReadOnlySpan<(string, object)>(("expressionId", (object)num)));
 			item.SetUIActive(false);
 			expressionItem.SetUIActive(false);
 			return;

@@ -340,15 +340,14 @@ public class WorldMapMultiFloorComponent : MapComponent
 
 	public void SelectMultiMapFloor(int areaId, int? multiMapGroupId = null, int? floor = null, bool playSubMapTween = true)
 	{
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
 		Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(areaId);
 		int areaId2 = (areaInfo.HasValue ? AreaModel.Instance.GetAreaId(areaInfo.Value, EAreaLevel.FirstLevel) : 0);
 		bool multiMapMenuActive;
@@ -380,7 +379,7 @@ public class WorldMapMultiFloorComponent : MapComponent
 		{
 			return;
 		}
-		int? selectedMultiMapFloorIdInner = null;
+		int? selectFloor = null;
 		int num = 0;
 		if (floor.HasValue)
 		{
@@ -389,28 +388,26 @@ public class WorldMapMultiFloorComponent : MapComponent
 				MultiMap val = subMapConfigByGroupId[num2];
 				if (val.Floor == floor.Value)
 				{
-					selectedMultiMapFloorIdInner = num2;
+					selectFloor = num2;
 					num = val.Id;
 					break;
 				}
 			}
 		}
 		SelectedMultiMapGroupIdInner = multiMapGroupId;
-		SelectedMultiMapFloorIdInner = selectedMultiMapFloorIdInner;
-		if (selectedMultiMapFloorIdInner.HasValue)
+		SelectedMultiMapFloorIdInner = selectFloor;
+		if (selectFloor.HasValue)
 		{
 			WorldMapModel.Instance.WorldMapCurrentMultiMapId = num;
 			EventSystem.Instance.Emit(EEventName.WorldMapSelectMultiMap, num);
-			ChangeMultiMapFloor(selectedMultiMapFloorIdInner.Value, updateMultiMapFloor: false, playSubMapTween);
+			ChangeMultiMapFloor(selectFloor.Value, updateMultiMapFloor: false, playSubMapTween);
 		}
 		UniTaskExtensions.Forget<bool>(SetMultiMapMenuActive(multiMapMenuActive));
-		GenericLayout<WorldMapSubMapItem, MultiMap>? multiMapFloorLayout = MultiMapFloorLayout;
-		if (multiMapFloorLayout != null)
+		MultiMapFloorLayout?.RefreshByData(subMapConfigByGroupId, () =>
 		{
-			UniTaskExtensions.Forget(multiMapFloorLayout.RefreshByDataAsync(subMapConfigByGroupId));
-		}
-		MultiMapFloorLayout?.SelectGridProxy(selectedMultiMapFloorIdInner.GetValueOrDefault());
-		EventSystem.Instance.Emit(EEventName.WorldMapSubMapChangedFromUpdate, selectedMultiMapFloorIdInner.GetValueOrDefault());
+			MultiMapFloorLayout?.SelectGridProxy(selectFloor.GetValueOrDefault());
+		});
+		EventSystem.Instance.Emit(EEventName.WorldMapSubMapChangedFromUpdate, selectFloor.GetValueOrDefault());
 	}
 
 	public void DeSelectMultiMapFloor(bool playSubMapTween = true)

@@ -11,15 +11,15 @@ public sealed class ChangeStateNotify : IMessage<ChangeStateNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 12;
+	public const int FsmIdFieldNumber = 9;
 
 	private int fsmId_;
 
-	public const int FromStateFieldNumber = 7;
+	public const int FromStateFieldNumber = 6;
 
 	private int fromState_;
 
-	public const int ToStateFieldNumber = 4;
+	public const int ToStateFieldNumber = 11;
 
 	private int toState_;
 
@@ -178,20 +178,20 @@ public sealed class ChangeStateNotify : IMessage<ChangeStateNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ToState != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(ToState);
-		}
 		if (FromState != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(FromState);
 		}
 		if (FsmId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(FsmId);
+		}
+		if (ToState != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ToState);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ChangeStateNotify : IMessage<ChangeStateNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ToState = input.ReadInt32();
-				break;
-			case 56u:
+			case 48u:
 				FromState = input.ReadInt32();
 				break;
-			case 96u:
+			case 72u:
 				FsmId = input.ReadInt32();
+				break;
+			case 88u:
+				ToState = input.ReadInt32();
 				break;
 			}
 		}

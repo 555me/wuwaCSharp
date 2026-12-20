@@ -11,7 +11,7 @@ public sealed class LordGymBeginRequest : IMessage<LordGymBeginRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LoadGymIdFieldNumber = 1;
+	public const int LoadGymIdFieldNumber = 11;
 
 	private int loadGymId_;
 
@@ -126,7 +126,7 @@ public sealed class LordGymBeginRequest : IMessage<LordGymBeginRequest>, IMessag
 	{
 		if (LoadGymId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(LoadGymId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class LordGymBeginRequest : IMessage<LordGymBeginRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

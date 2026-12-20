@@ -11,11 +11,11 @@ public sealed class RecallItemUseRequest : IMessage<RecallItemUseRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CountFieldNumber = 15;
+	public const int CountFieldNumber = 2;
 
 	private int count_;
 
-	public const int ItemIdFieldNumber = 9;
+	public const int ItemIdFieldNumber = 10;
 
 	private int itemId_;
 
@@ -151,15 +151,15 @@ public sealed class RecallItemUseRequest : IMessage<RecallItemUseRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ItemId);
-		}
 		if (Count != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Count);
+		}
+		if (ItemId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RecallItemUseRequest : IMessage<RecallItemUseRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				ItemId = input.ReadInt32();
-				break;
-			case 120u:
+			case 16u:
 				Count = input.ReadInt32();
+				break;
+			case 80u:
+				ItemId = input.ReadInt32();
 				break;
 			}
 		}

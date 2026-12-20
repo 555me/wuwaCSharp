@@ -13,9 +13,9 @@ public sealed class RoleConfigInfoNotify : IMessage<RoleConfigInfoNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleConfigsFieldNumber = 14;
+	public const int RoleConfigsFieldNumber = 1;
 
-	private static readonly FieldCodec<RoleConfigInfo> _repeated_roleConfigs_codec = FieldCodec.ForMessage<RoleConfigInfo>(114u, RoleConfigInfo.Parser);
+	private static readonly FieldCodec<RoleConfigInfo> _repeated_roleConfigs_codec = FieldCodec.ForMessage<RoleConfigInfo>(10u, RoleConfigInfo.Parser);
 
 	private readonly RepeatedField<RoleConfigInfo> roleConfigs_ = new RepeatedField<RoleConfigInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RoleConfigInfoNotify : IMessage<RoleConfigInfoNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

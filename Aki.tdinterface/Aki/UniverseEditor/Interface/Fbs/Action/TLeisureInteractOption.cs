@@ -3,6 +3,7 @@ namespace Aki.UniverseEditor.Interface.Fbs.Action;
 public enum TLeisureInteractOption : byte
 {
 	NONE,
+	IBezierMove,
 	IBounce,
 	ICatapult,
 	ICustomSkill,
@@ -33,6 +34,7 @@ public enum TLeisureInteractOption : byte
 	IMotorSoarInteract,
 	IPainCoveringHead,
 	IParticipateGroupPatrol,
+	IPickUpPhoto,
 	IQiuyuanLongPressQinggong,
 	IQiuyuanQinggongEnd,
 	IQiuyuanQinggongExploration1,

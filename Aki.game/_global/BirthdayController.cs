@@ -28,7 +28,7 @@ public class BirthdayController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20525, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24096, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -39,7 +39,7 @@ public class BirthdayController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20525);
+		Net.Instance.UnRegister((ENotifyMessageId)24096);
 	}
 
 	public static void TrySelectBirthDayCardRoleRequest(int roleId, int year)
@@ -52,7 +52,7 @@ public class BirthdayController : UiControllerBase
 		BirthDayCardRoleRequest val = BirthDayCardRoleRequest.Create();
 		val.RoleID = roleId;
 		val.YearId = year;
-		Net.Instance.Call((ERequestMessageId)24371, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28348, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -63,7 +63,7 @@ public class BirthdayController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22249);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24973);
 				}
 				else
 				{
@@ -81,7 +81,7 @@ public class BirthdayController : UiControllerBase
 		}
 		BirthDayRewardRequest val = BirthDayRewardRequest.Create();
 		val.YearId = year;
-		Net.Instance.Call((ERequestMessageId)17381, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24549, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -92,7 +92,7 @@ public class BirthdayController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22398);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25552);
 				}
 				else
 				{

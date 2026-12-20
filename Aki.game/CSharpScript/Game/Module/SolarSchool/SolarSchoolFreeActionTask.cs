@@ -57,7 +57,7 @@ public class SolarSchoolFreeActionTask : SolarSchoolTaskBase
 			PushAction(fixedAction);
 		}
 		FixedActions.Clear();
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 自由行动点进入", new ReadOnlySpan<(string, object)>(("slot", (object)SlotTag)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 自由行动点进入", new ReadOnlySpan<(string, object)>(("slot", (object)SlotTag)));
 	}
 
 	protected override void OnTick(float deltaTime)
@@ -126,7 +126,7 @@ public class SolarSchoolFreeActionTask : SolarSchoolTaskBase
 		ref(string, object) reference = ref buffer[1];
 		SolarSchoolLocation value = activityHomeLocation.Value;
 		reference = ("locationId", value.Id);
-		instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 自由行动点：白天格空，出口开在家", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 自由行动点：白天格空，出口开在家", (ReadOnlySpan<(string, object)>)buffer);
 		value = activityHomeLocation.Value;
 		UniTaskExtensions.Forget(instance.OpenLocationViewAsync(value.Id));
 	}
@@ -134,7 +134,7 @@ public class SolarSchoolFreeActionTask : SolarSchoolTaskBase
 	private void OpenMapWaitPlayer()
 	{
 		ExitOpened = true;
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 自由行动点：打开地图", new ReadOnlySpan<(string, object)>(("slot", (object)SlotTag)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 自由行动点：打开地图", new ReadOnlySpan<(string, object)>(("slot", (object)SlotTag)));
 		SolarSchoolGamePlayModel.Instance.OpenMapView();
 	}
 
@@ -150,7 +150,7 @@ public class SolarSchoolFreeActionTask : SolarSchoolTaskBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("locationId", locationId);
 				buffer[1] = ("nodeId", nodeId);
-				instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 进入地点触发事件剧情，播完回地图", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 进入地点触发事件剧情，播完回地图", (ReadOnlySpan<(string, object)>)buffer);
 				PendingEnterLocationId = locationId;
 				ExitOpened = false;
 				PushAction(action);
@@ -161,7 +161,7 @@ public class SolarSchoolFreeActionTask : SolarSchoolTaskBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("locationId", locationId);
 				buffer2[1] = ("nodeId", nodeId);
-				instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 首次进入地点剧情，播完进地点", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 首次进入地点剧情，播完进地点", (ReadOnlySpan<(string, object)>)buffer2);
 				PendingOpenLocationId = locationId;
 				ExitOpened = false;
 				PushAction(action2);
@@ -214,7 +214,7 @@ public class SolarSchoolFreeActionTask : SolarSchoolTaskBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("slot", SlotTag);
 				buffer[1] = ("behaviorId", num);
-				instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 自由行动点：检出本格补排的行为，直接执行", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 自由行动点：检出本格补排的行为，直接执行", (ReadOnlySpan<(string, object)>)buffer);
 				RunActions(SolarSchoolGamePlayModel.Instance.CreateBehaviorActionSequence(num));
 			}
 			else
@@ -228,17 +228,17 @@ public class SolarSchoolFreeActionTask : SolarSchoolTaskBase
 	{
 		if (HandlerHasWork)
 		{
-			Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前有 action 执行中，忽略本次自由选择", new ReadOnlySpan<(string, object)>(("slot", (object)SlotTag)));
+			Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前有 action 执行中，忽略本次自由选择", new ReadOnlySpan<(string, object)>(("slot", (object)SlotTag)));
 			return false;
 		}
 		if (!FixedFinished)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 固定剧情未播完，暂不能交互", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 固定剧情未播完，暂不能交互", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (ActionPointConsumed)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行动点已耗尽，不能再自由选择", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行动点已耗尽，不能再自由选择", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;

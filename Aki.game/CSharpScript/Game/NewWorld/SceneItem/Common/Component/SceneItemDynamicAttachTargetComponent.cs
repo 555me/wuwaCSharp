@@ -142,7 +142,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[DynamicAttachComp] Invalid ActorComp", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[DynamicAttachComp] Invalid ActorComp", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		return true;
@@ -671,7 +671,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 						{
 							Log instance = Log.Instance;
 							(string, object) reference = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-							instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemAttachTargetComponent] 目标初始坐标获取失败，使用自身初始坐标代替", new ReadOnlySpan<(string, object)>(in reference));
+							instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemAttachTargetComponent] 目标初始坐标获取失败，使用自身初始坐标代替", new ReadOnlySpan<(string, object)>(in reference));
 							val8 = value;
 						}
 						val6 = val8.Value;
@@ -761,7 +761,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 			num2 = ((((rootComponent4 != null) ? new bool?(((UnrealObject)rootComponent4).IsValid()) : ((bool?)null)) == true) ? 1 : 0);
 		}
 		reference3 = ("TargetActorValid", (byte)num2 != 0);
-		instance2.Error((ELogModule)74, (ELogAuthor)40, "[DynamicAttachComp] AttachToTargetActor Failed", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Error((ELogModule)76, (ELogAuthor)40, "[DynamicAttachComp] AttachToTargetActor Failed", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void DetachFromTargetActor(AActor? targetActor)
@@ -839,7 +839,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 			buffer[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 			buffer[3] = ("TargetPbDataId", targetPbDataId);
 			buffer[4] = ("Reason", reason);
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		Log instance2 = Log.Instance;
@@ -849,7 +849,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		buffer2[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 		buffer2[3] = ("TargetPbDataId", targetPbDataId);
 		buffer2[4] = ("Reason", reason);
-		instance2.Info((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
 		RegTargetType = ERegTargetType.Entity;
 		TargetPbDataId = targetPbDataId;
 		TargetCreatureDataId = null;
@@ -877,7 +877,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 			buffer[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 			buffer[3] = ("TargetCreatureDataId", targetCreatureDataId);
 			buffer[4] = ("Reason", reason);
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		Log instance2 = Log.Instance;
@@ -887,7 +887,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		buffer2[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 		buffer2[3] = ("TargetCreatureDataId", targetCreatureDataId);
 		buffer2[4] = ("Reason", reason);
-		instance2.Info((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
 		RegTargetType = ERegTargetType.Entity;
 		TargetCreatureDataId = targetCreatureDataId;
 		TargetPbDataId = null;
@@ -915,7 +915,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 			buffer[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 			buffer[3] = ("TargetActorRef", targetActorRef);
 			buffer[4] = ("Reason", reason);
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		Log instance2 = Log.Instance;
@@ -925,7 +925,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		buffer2[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 		buffer2[3] = ("TargetActorRef", targetActorRef);
 		buffer2[4] = ("Reason", reason);
-		instance2.Info((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
 		RegTargetType = ERegTargetType.RefActor;
 		TargetActorRef = targetActorRef;
 		if (CurAttachParam == null)
@@ -950,7 +950,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 			buffer[1] = ("CurrentRegTargetType", RegTargetType);
 			buffer[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 			buffer[3] = ("Reason", reason);
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 反注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 反注册Attach失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		Log instance2 = Log.Instance;
@@ -959,7 +959,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		buffer2[1] = ("CurrentRegTargetType", RegTargetType);
 		buffer2[2] = ("CurrentEntityIsEnd", ((EntityComponent)this).Entity.IsEnd);
 		buffer2[3] = ("Reason", reason);
-		instance2.Info((ELogModule)74, (ELogAuthor)40, "[RegEntityTarget] 反注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)76, (ELogAuthor)40, "[RegEntityTarget] 反注册Attach成功", (ReadOnlySpan<(string, object)>)buffer2);
 		HandleTargetDetach();
 		if (EventSystem.Instance.Has<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, OnTargetEntityCreate))
 		{
@@ -997,7 +997,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 				val.RelateRot.Pitch = relativeRot.Pitch;
 				val.RelateRot.Yaw = relativeRot.Yaw;
 				val.RelateRot.Roll = relativeRot.Roll;
-				Net.Instance.Call((ERequestMessageId)25142, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+				Net.Instance.Call((ERequestMessageId)23569, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 			}
 		}
 	}
@@ -1024,7 +1024,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 				val.RelateRot.Pitch = relativeRot.Pitch;
 				val.RelateRot.Yaw = relativeRot.Yaw;
 				val.RelateRot.Roll = relativeRot.Roll;
-				Net.Instance.Call((ERequestMessageId)25142, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+				Net.Instance.Call((ERequestMessageId)23569, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 			}
 		}
 	}
@@ -1034,7 +1034,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		AttachEntityRequest val = AttachEntityRequest.Create();
 		val.EntityId = ActorComp.CreatureData.GetCreatureDataId();
 		val.TargetType = (AttachTargetType)0;
-		Net.Instance.Call((ERequestMessageId)25142, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)23569, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)

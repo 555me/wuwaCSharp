@@ -11,11 +11,11 @@ public sealed class ParkourChallengeTakeRequest : IMessage<ParkourChallengeTakeR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 3;
+	public const int ChallengeIdFieldNumber = 1;
 
 	private int challengeId_;
 
-	public const int ScoreIndexFieldNumber = 10;
+	public const int ScoreIndexFieldNumber = 5;
 
 	private int scoreIndex_;
 
@@ -153,12 +153,12 @@ public sealed class ParkourChallengeTakeRequest : IMessage<ParkourChallengeTakeR
 	{
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ChallengeId);
 		}
 		if (ScoreIndex != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ScoreIndex);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ParkourChallengeTakeRequest : IMessage<ParkourChallengeTakeR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				ChallengeId = input.ReadInt32();
 				break;
-			case 80u:
+			case 40u:
 				ScoreIndex = input.ReadInt32();
 				break;
 			}

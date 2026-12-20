@@ -13,9 +13,9 @@ public sealed class RoleSkinAddNotify : IMessage<RoleSkinAddNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdsFieldNumber = 3;
+	public const int SkinIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> skinIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleSkinAddNotify : IMessage<RoleSkinAddNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24 && num != 26)
+			if (num != 96 && num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

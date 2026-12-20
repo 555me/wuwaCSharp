@@ -37,7 +37,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[1] = ("templateId", towerDefenseEventCombatInfo.TemplateId);
 				buffer[2] = ("combatId", towerDefenseEventCombatInfo.CombatId);
 				buffer[3] = ("subTypeId", towerDefenseEventCombatInfo.SubTypeId);
-				instance.Error((ELogModule)280, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)283, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 				towerDefenseEventCombatInfo.Release();
 				return true;
 			}
@@ -69,7 +69,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[0] = ("creatureId", towerDefenseEventCombatInfo.Uid);
 				buffer[1] = ("templateId", towerDefenseEventCombatInfo.TemplateId);
 				buffer[2] = ("subTypeId", towerDefenseEventCombatInfo.SubTypeId);
-				instance2.Error((ELogModule)280, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)283, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 				towerDefenseEventCombatInfo.Release();
 				return;
 			}
@@ -130,7 +130,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[1] = ("templateId", towerDefenseEventTrapInfo.TemplateId);
 				buffer[2] = ("gridId", towerDefenseEventTrapInfo.GridId);
 				buffer[3] = ("coords", towerDefenseEventTrapInfo.Coords);
-				instance.Error((ELogModule)280, (ELogAuthor)61, "创建陷阱失败，找不到目标网格", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)283, (ELogAuthor)61, "创建陷阱失败，找不到目标网格", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			TsTowerDefenseEventActor tsTowerDefenseEventActor = TsTowerDefenseEventActor.GetTrapActor((int)towerDefenseEventTrapInfo.Uid);
@@ -150,7 +150,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 				buffer2[1] = ("templateId", towerDefenseEventTrapInfo.TemplateId);
 				buffer2[2] = ("gridId", towerDefenseEventTrapInfo.GridId);
 				buffer2[3] = ("coords", towerDefenseEventTrapInfo.Coords);
-				instance2.Error((ELogModule)280, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)283, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer2);
 				tsTowerDefenseEventActor.Destroy("TowerDefenseEventController.InstantiateEntity");
 				return;
 			}
@@ -174,7 +174,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 					buffer3[1] = ("templateId", towerDefenseEventSpecialCellInfo.TemplateId);
 					buffer3[2] = ("gridId", towerDefenseEventSpecialCellInfo.GridId);
 					buffer3[3] = ("coords", towerDefenseEventSpecialCellInfo.Coords);
-					instance3.Error((ELogModule)280, (ELogAuthor)32, "创建特殊地块失败，找不到目标网格", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Error((ELogModule)283, (ELogAuthor)32, "创建特殊地块失败，找不到目标网格", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 				else
 				{
@@ -295,7 +295,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 		ITowerDefenseEventCombatInfo entity = TowerDefenseEventModel.Instance.GetEntity(MathUtils.Instance.LongToNumber(data.EntityId));
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "塔防实体数据变更失败: 未找到实体模型", new ReadOnlySpan<(string, object)>(("entityId", (object)data.EntityId)));
+			Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "塔防实体数据变更失败: 未找到实体模型", new ReadOnlySpan<(string, object)>(("entityId", (object)data.EntityId)));
 		}
 		else
 		{
@@ -334,7 +334,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 			int? num2 = num;
 			if (!num2.HasValue || num2.Value == 0)
 			{
-				Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "塔防实体数据变更失败: 未找到配置ID", new ReadOnlySpan<(string, object)>(("entityId", (object)data.EntityId)));
+				Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "塔防实体数据变更失败: 未找到配置ID", new ReadOnlySpan<(string, object)>(("entityId", (object)data.EntityId)));
 				return;
 			}
 			ITowerDefenseEventCombatInfo towerDefenseEventCombatInfo = entity.Clone();
@@ -353,7 +353,7 @@ public class TowerDefenseEventEntityRedirectFilter : KscEntityRedirectFilter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("creatureDataId", entity.Uid);
 				buffer[1] = ("configId", num2);
-				instance.Error((ELogModule)280, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)283, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

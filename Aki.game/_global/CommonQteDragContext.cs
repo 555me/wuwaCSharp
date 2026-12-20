@@ -14,6 +14,8 @@ public class CommonQteDragContext : CommonQteContextBase
 
 	private float CacheProgress;
 
+	private bool IsHuntBulbsResponseMatched;
+
 	public bool? PreResult;
 
 	public bool IsCheckByRealInput;
@@ -41,19 +43,20 @@ public class CommonQteDragContext : CommonQteContextBase
 
 	protected override void OnSetConfig(SCommonQte config)
 	{
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 		SCommonQte_Drag dragConfig = config.BaseConfig.DragConfig;
 		IsCheckByRealInput = config.BaseConfig.DragConfig.CheckByRealTimeInput;
 		Direction = (float)dragConfig.Direction * ((float)Math.PI / 180f);
 		ToleranceAngle = dragConfig.ToleranceAngle * ((float)Math.PI / 180f) + 1E-08f;
 		float num = 0f;
 		CacheProgress = 0f;
+		IsHuntBulbsResponseMatched = false;
 		if (dragConfig.ViewType == TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.右半屏拖动界面))
 		{
 			num = dragConfig.DragLength;
@@ -81,9 +84,9 @@ public class CommonQteDragContext : CommonQteContextBase
 
 	private bool IsSlideLengthViewType(ECommonQteViewType_Drag viewType)
 	{
-		if (viewType != ECommonQteViewType_Drag.全屏上拉界面 && viewType != ECommonQteViewType_Drag.全屏下拉界面 && viewType != ECommonQteViewType_Drag.穗穗右滑界面 && viewType != ECommonQteViewType_Drag.穗穗下滑界面 && viewType != ECommonQteViewType_Drag.莉莉左滑界面)
+		if (viewType != ECommonQteViewType_Drag.全屏上拉界面 && viewType != ECommonQteViewType_Drag.全屏下拉界面 && viewType != ECommonQteViewType_Drag.穗穗右滑界面 && viewType != ECommonQteViewType_Drag.穗穗下滑界面 && viewType != ECommonQteViewType_Drag.莉莉左滑界面 && viewType != ECommonQteViewType_Drag.沙盘滑动界面)
 		{
-			return viewType == ECommonQteViewType_Drag.沙盘滑动界面;
+			return viewType == ECommonQteViewType_Drag.HuntBulbs缩圈方向滑动;
 		}
 		return true;
 	}
@@ -156,15 +159,21 @@ public class CommonQteDragContext : CommonQteContextBase
 
 	protected override void OnUpdateTime(float delta)
 	{
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
 		if ((UnrealScriptStructProxy)(object)Config == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "Context中获取不到Config", new ReadOnlySpan<(string, object)>(("QteId", (object)QteId)));
+			Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "Context中获取不到Config", new ReadOnlySpan<(string, object)>(("QteId", (object)QteId)));
 			CommonQteController.Instance.StopCurrentQte();
 			return;
 		}
 		PassTime += delta;
+		if (Config.BaseConfig.DragConfig.ViewType == TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.HuntBulbs缩圈方向滑动) && IsHuntBulbsResponseMatched && CheckQteConditionAndDoSuccess())
+		{
+			return;
+		}
 		float progress = GetProgress();
 		if (IsPending())
 		{
@@ -212,11 +221,32 @@ public class CommonQteDragContext : CommonQteContextBase
 
 	public override bool CheckQteConditionMatch()
 	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		Nullable val = Config?.BaseConfig.DragConfig.ViewType;
+		TEnumAsByte<ECommonQteViewType_Drag> val2 = TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.HuntBulbs缩圈方向滑动);
+		if (val.HasValue && val.GetValueOrDefault() == val2)
+		{
+			return IsHuntBulbsResponseMatched;
+		}
 		if (PreResult != true)
 		{
 			return CheckDragComplete(Length, Angle);
 		}
 		return true;
+	}
+
+	private bool IsHuntBulbsResponseInWindow()
+	{
+		SCommonQte_Drag dragConfig = Config.BaseConfig.DragConfig;
+		if (Duration <= 0f)
+		{
+			return true;
+		}
+		return 1f - PassTime / Duration > dragConfig.FailRange;
 	}
 
 	public void SetPreResult(bool isSuccess)
@@ -259,29 +289,38 @@ public class CommonQteDragContext : CommonQteContextBase
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
 		SCommonQte_Drag sCommonQte_Drag = Config?.BaseConfig.DragConfig;
 		if ((UnrealScriptStructProxy)(object)sCommonQte_Drag == (UnrealScriptStructProxy)null)
 		{
 			return false;
 		}
-		if (sCommonQte_Drag.ViewType == TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.沙盘滑动界面))
+		if (sCommonQte_Drag.ViewType == TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.HuntBulbs缩圈方向滑动))
+		{
+			if (length >= sCommonQte_Drag.SlideLength)
+			{
+				return true;
+			}
+		}
+		else if (sCommonQte_Drag.ViewType == TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.沙盘滑动界面))
 		{
 			if (length >= sCommonQte_Drag.SlideLength)
 			{
@@ -454,8 +493,31 @@ public class CommonQteDragContext : CommonQteContextBase
 
 	public void SetDraggingInfo(float length, float angle)
 	{
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		Length = length;
 		Angle = angle;
+		Nullable val = Config?.BaseConfig.DragConfig.ViewType;
+		TEnumAsByte<ECommonQteViewType_Drag> val2 = TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.HuntBulbs缩圈方向滑动);
+		if (val.HasValue && val.GetValueOrDefault() == val2)
+		{
+			if (!IsResponsible())
+			{
+				return;
+			}
+			if (!IsHuntBulbsResponseMatched && (PreResult == true || CheckDragComplete(length, angle)))
+			{
+				if (!IsHuntBulbsResponseInWindow())
+				{
+					QteFail();
+					return;
+				}
+				IsHuntBulbsResponseMatched = true;
+			}
+		}
 		CheckQteConditionAndDoSuccess();
 	}
 

@@ -326,80 +326,6 @@ public static class GameProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CImportAsync_003Ed__10 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
-
-		private Awaiter<bool> _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			object result;
-			try
-			{
-				Awaiter<bool> val;
-				if (num != 0)
-				{
-					val = UniTask.FromResult<bool>(true).GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CImportAsync_003Ed__10>(ref val, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				result = val.GetResult();
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult(result);
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
 	private struct _003CMonitorImport_003Ed__6<T> : IAsyncStateMachine where T : notnull
 	{
 		public int _003C_003E1__state;
@@ -505,53 +431,53 @@ public static class GameProcedure
 
 		private void MoveNext()
 		{
-			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0497: Unknown result type (might be due to invalid IL or missing references)
-			//IL_049c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0210: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0394: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0398: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0459: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0462: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0467: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0147: Expected Obj, but got Unknown
-			//IL_0163: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0233: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0235: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0305: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0274: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0344: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0236: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0301: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0306: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0483: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0488: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0168: Expected Obj, but got Unknown
+			//IL_0184: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0326: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -564,6 +490,8 @@ public static class GameProcedure
 					LogLoadPhase("GameProcedure: Start");
 					ResourceSystem.Instance.Initialize();
 					LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)3, (ELoadModeReason)4);
+					Log.Instance.Info((ELogModule)23, (ELogAuthor)17, "GameProcedure：UObjectPool.Preload", default(ReadOnlySpan<(string, object)>));
+					UObjectPool.Preload();
 					UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "kuro.MaxTimeForFinishDestroy 7257600", (APlayerController)null);
 					LogLoadPhase("GameProcedure:InitTickSystem: Start");
 					TickSystem.Instance.Initialize(instance);
@@ -591,29 +519,29 @@ public static class GameProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnStart_003Ed__4>(ref val, ref this);
 							return;
 						}
-						goto IL_01bd;
+						goto IL_01de;
 					}
-					goto IL_01c4;
+					goto IL_01e5;
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01bd;
+					goto IL_01de;
 				case 1:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_026a;
+					goto IL_028b;
 				case 2:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_033a;
+					goto IL_035b;
 				case 3:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03e9;
+					goto IL_040a;
 				case 4:
 					{
 						val = _003C_003Eu__1;
@@ -621,7 +549,7 @@ public static class GameProcedure
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_033a:
+					IL_035b:
 					if (val2.GetResult())
 					{
 						LogLoadPhase("GameProcedure:GameStart End");
@@ -634,11 +562,11 @@ public static class GameProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnStart_003Ed__4>(ref val2, ref this);
 							return;
 						}
-						goto IL_03e9;
+						goto IL_040a;
 					}
 					Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "GameProcedure：初始化 Game Start 失败", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_0007;
-					IL_01c4:
+					IL_01e5:
 					LogLoadPhase("GameProcedure:PreloadBPTypes: End");
 					Log.Instance.Info((ELogModule)23, (ELogAuthor)1, "GameProcedure：初始化 Core", default(ReadOnlySpan<(string, object)>));
 					LogLoadPhase("GameProcedure:CoreInitialize Start");
@@ -650,8 +578,8 @@ public static class GameProcedure
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnStart_003Ed__4>(ref val2, ref this);
 						return;
 					}
-					goto IL_026a;
-					IL_026a:
+					goto IL_028b;
+					IL_028b:
 					if (val2.GetResult())
 					{
 						LogLoadPhase("GameProcedure:CoreInitialize End");
@@ -665,11 +593,11 @@ public static class GameProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnStart_003Ed__4>(ref val2, ref this);
 							return;
 						}
-						goto IL_033a;
+						goto IL_035b;
 					}
 					Log.Instance.Info((ELogModule)23, (ELogAuthor)64, "GameProcedure：初始化 Core 失败", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_0007;
-					IL_03e9:
+					IL_040a:
 					if (val2.GetResult())
 					{
 						LogLoadPhase("GameProcedure:ModuleStart End");
@@ -688,9 +616,9 @@ public static class GameProcedure
 					}
 					Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "GameProcedure：初始化 Game ModuleStart 失败", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_0007;
-					IL_01bd:
+					IL_01de:
 					val.GetResult();
-					goto IL_01c4;
+					goto IL_01e5;
 				}
 				val.GetResult();
 				LogLoadPhase("GameProcedure:UiManagerInit End");
@@ -831,7 +759,7 @@ public static class GameProcedure
 
 	public static void Start(UGameInstance gameInstance)
 	{
-		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
 		GeneratedUtils.Init();
 		Info.IsCloudGameHook = () => Platform.Instance.IsCloudGame();
 		Info.CloudGamePlatformHook = () => Platform.Instance.CloudGamePlatform;
@@ -875,9 +803,10 @@ public static class GameProcedure
 		LogLoadPhase("EngineInit Start", pIEStartTimeInSeconds);
 		LogLoadPhase("EngineInit End");
 		Log.Instance.Info((ELogModule)23, (ELogAuthor)1, "GameProcedure：启动游戏初始化", default(ReadOnlySpan<(string, object)>));
+		bool flag = GameBudgetInterfaceController.InitializeOnceStartupChoice();
 		if (!Info.Instance.IsLowMemoryDevice && !BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip())
 		{
-			JitProfile.LoadProfile(UBlueprintPathsLibrary.ProjectContentDir() + "Aki/ScriptAssemblies/jit_profile.dat");
+			JitProfile.LoadProfile(UBlueprintPathsLibrary.ProjectContentDir() + "Aki/ScriptAssemblies/jit_profile.dat", flag);
 		}
 		UniTaskExtensions.Forget(OnStart(gameInstance));
 	}
@@ -963,19 +892,6 @@ public static class GameProcedure
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CWaitFrame_003Ed__9>(ref obj);
-		return obj._003C_003Et__builder.Task;
-	}
-
-	[AsyncStateMachine(typeof(_003CImportAsync_003Ed__10))]
-	private static UniTask<dynamic> ImportAsync(string path)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CImportAsync_003Ed__10 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CImportAsync_003Ed__10>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

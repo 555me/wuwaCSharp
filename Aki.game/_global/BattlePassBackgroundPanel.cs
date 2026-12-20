@@ -44,42 +44,37 @@ public class BattlePassBackgroundPanel : UiPanelBase
 
 		public BattlePassBackgroundPanel _003C_003E4__this;
 
-		private Awaiter<bool> _003C_003Eu__1;
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattlePassBackgroundPanel battlePassBackgroundPanel = _003C_003E4__this;
 			try
 			{
-				Awaiter<bool> val;
+				Awaiter<ULGUISpriteData_BaseObject> val;
 				if (num != 0)
 				{
-					BattlePassBackgroundPanel battlePassBackgroundPanel2 = _003C_003E4__this;
-					CustomPromise<bool> promise = new CustomPromise<bool>();
-					ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(UiResourceConfig.Instance.GetResourcePath("SP_BattlePassPointGreen"), (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+					UniTaskCompletionSource<ULGUISpriteData_BaseObject?> promise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+					LguiSpriteManager.Instance.LoadAsync(UiResourceConfig.Instance.GetResourcePath("SP_BattlePassPointGreen"), (ULGUISpriteData_BaseObject? spriteData) =>
 					{
-						if (sprite != null && ((UnrealObject)sprite).IsValid())
-						{
-							battlePassBackgroundPanel2.GreenSprite = sprite;
-						}
-						promise.SetResult(true);
-					}), 100, battlePassBackgroundPanel.MemoryTag);
-					val = promise.Promise.GetAwaiter();
+						promise.TrySetResult(spriteData);
+					}, 100, battlePassBackgroundPanel.MemoryTag);
+					val = promise.Task.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadGreenSprite_003Ed__12>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CLoadGreenSprite_003Ed__12>(ref val, ref this);
 						return;
 					}
 				}
@@ -89,7 +84,11 @@ public class BattlePassBackgroundPanel : UiPanelBase
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val.GetResult();
+				ULGUISpriteData_BaseObject result = val.GetResult();
+				if (result != null && ((UnrealObject)result).IsValid())
+				{
+					battlePassBackgroundPanel.GreenSprite = result;
+				}
 			}
 			catch (Exception exception)
 			{
@@ -130,42 +129,37 @@ public class BattlePassBackgroundPanel : UiPanelBase
 
 		public BattlePassBackgroundPanel _003C_003E4__this;
 
-		private Awaiter<bool> _003C_003Eu__1;
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattlePassBackgroundPanel battlePassBackgroundPanel = _003C_003E4__this;
 			try
 			{
-				Awaiter<bool> val;
+				Awaiter<ULGUISpriteData_BaseObject> val;
 				if (num != 0)
 				{
-					BattlePassBackgroundPanel battlePassBackgroundPanel2 = _003C_003E4__this;
-					CustomPromise<bool> promise = new CustomPromise<bool>();
-					ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(UiResourceConfig.Instance.GetResourcePath("SP_BattlePassPointRed"), (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+					UniTaskCompletionSource<ULGUISpriteData_BaseObject?> promise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+					LguiSpriteManager.Instance.LoadAsync(UiResourceConfig.Instance.GetResourcePath("SP_BattlePassPointRed"), (ULGUISpriteData_BaseObject? spriteData) =>
 					{
-						if (sprite != null && ((UnrealObject)sprite).IsValid())
-						{
-							battlePassBackgroundPanel2.RedSprite = sprite;
-						}
-						promise.SetResult(true);
-					}), 100, battlePassBackgroundPanel.MemoryTag);
-					val = promise.Promise.GetAwaiter();
+						promise.TrySetResult(spriteData);
+					}, 100, battlePassBackgroundPanel.MemoryTag);
+					val = promise.Task.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadRedSprite_003Ed__11>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CLoadRedSprite_003Ed__11>(ref val, ref this);
 						return;
 					}
 				}
@@ -175,7 +169,11 @@ public class BattlePassBackgroundPanel : UiPanelBase
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val.GetResult();
+				ULGUISpriteData_BaseObject result = val.GetResult();
+				if (result != null && ((UnrealObject)result).IsValid())
+				{
+					battlePassBackgroundPanel.RedSprite = result;
+				}
 			}
 			catch (Exception exception)
 			{

@@ -13,7 +13,7 @@ public sealed class ParkourChallengeTakeResponse : IMessage<ParkourChallengeTake
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
@@ -142,12 +142,12 @@ public sealed class ParkourChallengeTakeResponse : IMessage<ParkourChallengeTake
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rewards_.WriteTo(ref output, _map_rewards_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
+		rewards_.WriteTo(ref output, _map_rewards_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ParkourChallengeTakeResponse : IMessage<ParkourChallengeTake
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
 			case 26u:
 				rewards_.AddEntriesFrom(ref input, _map_rewards_codec);
-				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

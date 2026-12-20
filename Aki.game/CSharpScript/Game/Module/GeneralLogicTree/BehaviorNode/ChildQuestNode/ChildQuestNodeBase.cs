@@ -12,6 +12,8 @@ public abstract class ChildQuestNodeBase(int nodeId) : BehaviorNodeBase(nodeId)
 
 	public int CustomTrackIconId;
 
+	public int CustomTrackUiPrefabId;
+
 	protected bool Submitting;
 
 	protected ChildQuestNodeStatus ChildQuestStatus;
@@ -74,18 +76,19 @@ public abstract class ChildQuestNodeBase(int nodeId) : BehaviorNodeBase(nodeId)
 	{
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		IChildQuestBtNode val = (IChildQuestBtNode)(object)((config is IChildQuestBtNode) ? config : null);
 		if (val != null)
 		{
 			base.Init(blackBoard, reason, data, config, btType);
 			ChildQuestStatus = (ChildQuestNodeStatus)0;
 			CustomTrackIconId = val.CustomIcon.GetValueOrDefault();
+			CustomTrackUiPrefabId = val.CustomTrackUiPrefabId.GetValueOrDefault();
 			ChildQuestNodeInfo childQuestNodeInfo = data.Info.ChildQuestNodeInfo;
 			if (childQuestNodeInfo != null)
 			{
 				UpdateChildQuestStatus(childQuestNodeInfo.Status, reason);
-				UpdateProgress(childQuestNodeInfo.Progress);
+				UpdateProgress(childQuestNodeInfo.Progress, reason);
 			}
 		}
 	}

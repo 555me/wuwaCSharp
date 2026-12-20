@@ -283,7 +283,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					IL_0235:
 					if (val.GetResult() != 0)
 					{
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)78, "团子乱斗 - 等待结算剧情结束超时，直接离场", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)78, "团子乱斗 - 等待结算剧情结束超时，直接离场", default(ReadOnlySpan<(string, object)>));
 					}
 					end_IL_016a:;
 				}
@@ -475,7 +475,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					goto IL_0042;
 				}
 				DangoBrawlBagOperateRequest val = default;
-				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)27984, "[协议闸门] 拒绝请求：上一发背包操作未回包"))
+				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)27914, "[协议闸门] 拒绝请求：上一发背包操作未回包"))
 				{
 					val = DangoBrawlBagOperateRequest.Create();
 					val.Ops.AddRange((IEnumerable<DangoBrawlBagOpInfo>)ops);
@@ -489,7 +489,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					Awaiter<IMessage> val2;
 					if (num != 0)
 					{
-						val2 = Net.Instance.CallAsync((ERequestMessageId)27984, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)27914, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -511,7 +511,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					}
 					else
 					{
-						bool flag = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)17507);
+						bool flag = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25344);
 						if (flag)
 						{
 							DangoBrawlModel.Instance?.GetRollbackController()?.RebuildFromServerData();
@@ -523,7 +523,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					if (num < 0)
 					{
-						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)27984);
+						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)27914);
 					}
 				}
 				end_IL_000e:;
@@ -575,17 +575,17 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 
 		private void MoveNext()
 		{
-			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			bool result;
 			try
@@ -596,7 +596,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e1;
+					goto IL_00e3;
 				}
 				DangoBrawlEnterCtx val2 = DangoBrawlEnterCtx.Create();
 				Nullable challengeConfigById = DangoBrawlConfig.Instance.GetChallengeConfigById(levelId);
@@ -616,11 +616,11 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestEnterInstanceDungeon_003Ed__52>(ref val, ref this);
 						return;
 					}
-					goto IL_00e1;
+					goto IL_00e3;
 				}
 				result = false;
 				goto end_IL_0007;
-				IL_00e1:
+				IL_00e3:
 				result = val.GetResult();
 				end_IL_0007:;
 			}
@@ -693,7 +693,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					DangoBrawlEventRefreshRequest val = DangoBrawlEventRefreshRequest.Create();
 					val.SlotIndex = slotIndex;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28024, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18867, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -715,7 +715,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27098);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25894);
 					result = false;
 				}
 				else if (activityDangoBrawlController.ActivityData == null)
@@ -728,7 +728,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					{
 						EventSystem.Instance.Emit(EEventName.OnDangoBrawlChooseCardRefresh, val3.SlotIndex);
 					}
-					result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27098);
+					result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25894);
 				}
 			}
 			catch (Exception exception)
@@ -799,7 +799,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					DangoBrawlEventSelectRequest val = DangoBrawlEventSelectRequest.Create();
 					val.SlotIndex = slotIndex;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19472, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18993, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -821,7 +821,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29706);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26654);
 					result = false;
 				}
 				else if (activityDangoBrawlController.ActivityData?.InstBase == null)
@@ -903,7 +903,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					DangoBrawlFightOverRequest val = DangoBrawlFightOverRequest.Create();
 					val.ContinueAddition = isAdditionalRound;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28918, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24275, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -925,7 +925,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16631);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20087);
 					result = false;
 				}
 				else
@@ -1115,7 +1115,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				if (num != 0)
 				{
 					DangoBrawlSettleRequest val = DangoBrawlSettleRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28335, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21418, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1137,7 +1137,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24979);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19428);
 					result = false;
 				}
 				else
@@ -1229,7 +1229,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				}
 				else
 				{
-					if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)24895, "[商店] 上一发购买未回，忽略本次点击"))
+					if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)19858, "[商店] 上一发购买未回，忽略本次点击"))
 					{
 						val = DangoBrawlShopBuyRequest.Create();
 						val.SlotUid = slotUid;
@@ -1247,7 +1247,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					Awaiter<IMessage> val2;
 					if (num != 0)
 					{
-						val2 = Net.Instance.CallAsync((ERequestMessageId)24895, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)19858, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -1267,7 +1267,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					{
 						result = false;
 					}
-					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25948))
+					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15556))
 					{
 						result = false;
 					}
@@ -1287,7 +1287,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					if (num < 0)
 					{
-						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)24895);
+						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)19858);
 					}
 				}
 				end_IL_000e:;
@@ -1381,7 +1381,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					{
 						val.Slot = slot;
 					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20473, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19070, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1403,7 +1403,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				}
 				else
 				{
-					bool flag = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15368);
+					bool flag = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25138);
 					if (flag)
 					{
 						activityDangoBrawlController.LastComposeIsFirstUnlock = _003CisFirstCompose_003E5__2;
@@ -1483,7 +1483,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					goto IL_0049;
 				}
 				DangoBrawlShopLockRequest val = default;
-				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)24357, "[商店] 上一发锁定未回，忽略本次请求"))
+				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)18591, "[商店] 上一发锁定未回，忽略本次请求"))
 				{
 					val = DangoBrawlShopLockRequest.Create();
 					val.SlotUid = slotUid;
@@ -1498,7 +1498,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					Awaiter<IMessage> val2;
 					if (num != 0)
 					{
-						val2 = Net.Instance.CallAsync((ERequestMessageId)24357, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)18591, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -1518,7 +1518,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					{
 						result = false;
 					}
-					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19957))
+					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24055))
 					{
 						result = false;
 					}
@@ -1533,7 +1533,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					if (num < 0)
 					{
-						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)24357);
+						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)18591);
 					}
 				}
 				end_IL_000e:;
@@ -1603,7 +1603,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					goto IL_0031;
 				}
 				DangoBrawlShopRefreshRequest val = default;
-				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)23068, "[商店] 上一发刷新未回，忽略本次请求"))
+				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)17711, "[商店] 上一发刷新未回，忽略本次请求"))
 				{
 					val = DangoBrawlShopRefreshRequest.Create();
 					goto IL_0031;
@@ -1616,7 +1616,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					Awaiter<IMessage> val2;
 					if (num != 0)
 					{
-						val2 = Net.Instance.CallAsync((ERequestMessageId)23068, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)17711, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -1636,7 +1636,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					{
 						result = false;
 					}
-					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15810))
+					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24624))
 					{
 						result = false;
 					}
@@ -1651,7 +1651,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					if (num < 0)
 					{
-						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)23068);
+						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)17711);
 					}
 				}
 				end_IL_000e:;
@@ -1729,7 +1729,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					goto IL_0062;
 				}
 				DangoBrawlShopSellRequest val = default;
-				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)29894, "[商店] 上一发售卖未回，忽略本次请求"))
+				if (activityDangoBrawlController.TryLockRequest((ERequestMessageId)22227, "[商店] 上一发售卖未回，忽略本次请求"))
 				{
 					val = DangoBrawlShopSellRequest.Create();
 					val.ItemUid = itemUid;
@@ -1748,7 +1748,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					Awaiter<IMessage> val2;
 					if (num != 0)
 					{
-						val2 = Net.Instance.CallAsync((ERequestMessageId)29894, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)22227, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -1768,7 +1768,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 					{
 						result = false;
 					}
-					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24125))
+					else if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)18257))
 					{
 						result = false;
 					}
@@ -1787,7 +1787,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					if (num < 0)
 					{
-						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)29894);
+						activityDangoBrawlController.ReqInFlight.Remove((ERequestMessageId)22227);
 					}
 				}
 				end_IL_000e:;
@@ -1855,7 +1855,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				{
 					DangoBrawlModel.Instance.GetBattleManager()?.BattleReportClear();
 					DangoBrawlStartFightRequest val = DangoBrawlStartFightRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26094, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17165, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1877,7 +1877,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28659);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19388);
 					result = false;
 				}
 				else
@@ -2139,7 +2139,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 		}
 	}
 
-	public bool IsBagOperatePending => ReqInFlight.Contains((ERequestMessageId)27984);
+	public bool IsBagOperatePending => ReqInFlight.Contains((ERequestMessageId)27914);
 
 	public static ActivityDangoBrawlController Instance => _Instance;
 
@@ -2302,133 +2302,133 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21615, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)26181, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlTaskUpdateNotify resp = (DangoBrawlTaskUpdateNotify)msg;
 			OnDangoBrawlTaskUpdateNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)15179, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29328, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlRoleUnlockNotify resp = (DangoBrawlRoleUnlockNotify)msg;
 			OnDangoBrawlRoleUnlockNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)22794, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)25469, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlItemUnlockNotify resp = (DangoBrawlItemUnlockNotify)msg;
 			OnDangoBrawlItemUnlockNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)22943, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)15934, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlChallengeUnlockNotify resp = (DangoBrawlChallengeUnlockNotify)msg;
 			OnDangoBrawlChallengeUnlockNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)15653, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)25238, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlSaveMatchBriefNotify resp = (DangoBrawlSaveMatchBriefNotify)msg;
 			OnDangoBrawlSaveMatchBriefNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)25541, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23407, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlActivityLimitCoinUpdateNotify resp = (DangoBrawlActivityLimitCoinUpdateNotify)msg;
 			OnDangoBrawlLimitCoinUpdateNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)16916, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23867, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlInstBaseNotify resp = (DangoBrawlInstBaseNotify)msg;
 			OnDangoBrawlInstBaseNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)27221, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)18436, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlInstPrepareNotify resp = (DangoBrawlInstPrepareNotify)msg;
 			OnDangoBrawlInstPrepareNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)16117, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)25864, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlInstEventSelectNotify resp = (DangoBrawlInstEventSelectNotify)msg;
 			OnDangoBrawlInstEventSelectNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)28886, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29298, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlRoundSwitchNotify resp = (DangoBrawlRoundSwitchNotify)msg;
 			OnDangoBrawlRoundSwitchNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)29648, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)18530, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlCoinUpdateNotify resp = (DangoBrawlCoinUpdateNotify)msg;
 			OnDangoBrawlCoinUpdateNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)24695, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23254, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlBagUpdateNotify resp = (DangoBrawlBagUpdateNotify)msg;
 			OnDangoBrawlBagUpdateNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)18644, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24265, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlSettleNotify resp = (DangoBrawlSettleNotify)msg;
 			OnDangoBrawlSettleNotify(resp);
 		}));
-		Net.Instance.Register((ENotifyMessageId)21289, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24940, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlFightActionNotify message = (DangoBrawlFightActionNotify)msg;
 			OnDangoBrawlFightActionNotify(message);
 		}));
-		Net.Instance.Register((ENotifyMessageId)21162, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)28669, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlStartFightNotify message = (DangoBrawlStartFightNotify)msg;
 			OnDangoBrawlStartFightNotify(message);
 		}));
-		Net.Instance.Register((ENotifyMessageId)29224, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)21167, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlFighterAttrChangeNotify message = (DangoBrawlFighterAttrChangeNotify)msg;
 			OnDangoBrawlFighterAttrChangeNotify(message);
 		}));
-		Net.Instance.Register((ENotifyMessageId)26926, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29658, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlLoseCountUpdateNotify message = (DangoBrawlLoseCountUpdateNotify)msg;
 			OnDangoBrawlLoseCountUpdateNotify(message);
 		}));
-		Net.Instance.Register((ENotifyMessageId)26647, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)22926, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoBrawlItemGiveCoinNotify message = (DangoBrawlItemGiveCoinNotify)msg;
 			OnDangoBrawlItemGiveCoinNotify(message);
 		}));
-		Net.Instance.Register((ENotifyMessageId)15034, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)21344, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2439,25 +2439,25 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21615);
-		Net.Instance.UnRegister((ENotifyMessageId)15179);
-		Net.Instance.UnRegister((ENotifyMessageId)22794);
-		Net.Instance.UnRegister((ENotifyMessageId)22943);
-		Net.Instance.UnRegister((ENotifyMessageId)15653);
-		Net.Instance.UnRegister((ENotifyMessageId)25541);
-		Net.Instance.UnRegister((ENotifyMessageId)16916);
-		Net.Instance.UnRegister((ENotifyMessageId)27221);
-		Net.Instance.UnRegister((ENotifyMessageId)16117);
-		Net.Instance.UnRegister((ENotifyMessageId)28886);
-		Net.Instance.UnRegister((ENotifyMessageId)29648);
-		Net.Instance.UnRegister((ENotifyMessageId)24695);
-		Net.Instance.UnRegister((ENotifyMessageId)18644);
-		Net.Instance.UnRegister((ENotifyMessageId)21289);
-		Net.Instance.UnRegister((ENotifyMessageId)21162);
-		Net.Instance.UnRegister((ENotifyMessageId)29224);
-		Net.Instance.UnRegister((ENotifyMessageId)26926);
-		Net.Instance.UnRegister((ENotifyMessageId)26647);
-		Net.Instance.UnRegister((ENotifyMessageId)15034);
+		Net.Instance.UnRegister((ENotifyMessageId)26181);
+		Net.Instance.UnRegister((ENotifyMessageId)29328);
+		Net.Instance.UnRegister((ENotifyMessageId)25469);
+		Net.Instance.UnRegister((ENotifyMessageId)15934);
+		Net.Instance.UnRegister((ENotifyMessageId)25238);
+		Net.Instance.UnRegister((ENotifyMessageId)23407);
+		Net.Instance.UnRegister((ENotifyMessageId)23867);
+		Net.Instance.UnRegister((ENotifyMessageId)18436);
+		Net.Instance.UnRegister((ENotifyMessageId)25864);
+		Net.Instance.UnRegister((ENotifyMessageId)29298);
+		Net.Instance.UnRegister((ENotifyMessageId)18530);
+		Net.Instance.UnRegister((ENotifyMessageId)23254);
+		Net.Instance.UnRegister((ENotifyMessageId)24265);
+		Net.Instance.UnRegister((ENotifyMessageId)24940);
+		Net.Instance.UnRegister((ENotifyMessageId)28669);
+		Net.Instance.UnRegister((ENotifyMessageId)21167);
+		Net.Instance.UnRegister((ENotifyMessageId)29658);
+		Net.Instance.UnRegister((ENotifyMessageId)22926);
+		Net.Instance.UnRegister((ENotifyMessageId)21344);
 	}
 
 	private void OnDangoBrawlTaskUpdateNotify(DangoBrawlTaskUpdateNotify resp)
@@ -2880,7 +2880,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 		DangoBrawlTaskRewardRequest val = DangoBrawlTaskRewardRequest.Create();
 		val.ActivityId = ActivityId;
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)19998, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20080, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			if ((int)(DangoBrawlTaskRewardResponse)msg != 0)
@@ -2901,7 +2901,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 		DangoBrawlScoreRewardRequest val = DangoBrawlScoreRewardRequest.Create();
 		val.ActivityId = ActivityId;
 		val.ScoreIds.AddRange((IEnumerable<int>)scoreIds);
-		Net.Instance.Call((ERequestMessageId)15066, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22028, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2912,7 +2912,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)24133);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)15708);
 				}
 				else
 				{
@@ -3086,7 +3086,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		if (ReqInFlight.Contains(msgId))
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, busyHint, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, busyHint, default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		ReqInFlight.Add(msgId);
@@ -3100,7 +3100,7 @@ public class ActivityDangoBrawlController : ActivityControllerBase
 
 	private void ClearBagOperatePending()
 	{
-		ReqInFlight.Remove((ERequestMessageId)27984);
+		ReqInFlight.Remove((ERequestMessageId)27914);
 	}
 
 	public static ActivityDangoBrawlController GetOrCreateInstance()

@@ -11,11 +11,11 @@ public sealed class MoonPhaseRandomResponse : IMessage<MoonPhaseRandomResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int ResultFieldNumber = 8;
+	public const int ResultFieldNumber = 2;
 
 	private MoonPhaseSelect result_;
 
@@ -151,15 +151,15 @@ public sealed class MoonPhaseRandomResponse : IMessage<MoonPhaseRandomResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (result_ != null)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)Result);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (result_ != null)
+		{
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)Result);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class MoonPhaseRandomResponse : IMessage<MoonPhaseRandomResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 18u:
 				if (result_ == null)
 				{
 					Result = new MoonPhaseSelect();
 				}
 				input.ReadMessage((IMessage)(object)Result);
-				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

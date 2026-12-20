@@ -82,7 +82,7 @@ public class SolarSchoolQuestCenter : Singleton
 		buffer[1] = ("补注册节点数", num);
 		buffer[2] = ("补注册奖励数", num2);
 		buffer[3] = ("存档读入pending数", QuestData.GetPendingNodes().Count);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 读档重建 Quest 运行态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 读档重建 Quest 运行态", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void OnDayStart(int dayIndex)
@@ -114,7 +114,7 @@ public class SolarSchoolQuestCenter : Singleton
 			long num = ActivityConditionCenter.Instance.RegisterGroup(item2, OnActivationConditionReached);
 			if (num == 0L)
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] Quest 激活条件监听注册失败", new ReadOnlySpan<(string, object)>(("conditionId", (object)item2)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] Quest 激活条件监听注册失败", new ReadOnlySpan<(string, object)>(("conditionId", (object)item2)));
 			}
 			else
 			{
@@ -193,7 +193,7 @@ public class SolarSchoolQuestCenter : Singleton
 					return;
 				}
 			}
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] Quest 激活检查超过最大轮数仍未收敛，检查任务激活条件是否互相依赖", new ReadOnlySpan<(string, object)>(("dayIndex", (object)dayIndex)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] Quest 激活检查超过最大轮数仍未收敛，检查任务激活条件是否互相依赖", new ReadOnlySpan<(string, object)>(("dayIndex", (object)dayIndex)));
 		}
 		finally
 		{
@@ -245,7 +245,7 @@ public class SolarSchoolQuestCenter : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("questId", quest.Id);
 		buffer[1] = ("name", quest.Name);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] Quest 激活", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] Quest 激活", (ReadOnlySpan<(string, object)>)buffer);
 		if (quest.LogicNodeType == 1)
 		{
 			SolarSchoolGamePlayModel.Instance.LogReporter.ReportQuest(quest.Id, ESolarSchoolQuestLogResultType.Unlock);
@@ -267,7 +267,7 @@ public class SolarSchoolQuestCenter : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("questId", quest.Id);
 		buffer[1] = ("resetProgress", flag);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] Quest 关闭", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] Quest 关闭", (ReadOnlySpan<(string, object)>)buffer);
 		SolarSchoolSingleQuestData questData = QuestData.GetQuestData(quest.Id);
 		if (questData != null)
 		{
@@ -366,7 +366,7 @@ public class SolarSchoolQuestCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("nodeId", node.Id);
 			buffer[1] = ("actionId", node.ActionId);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 投递失败：ActionId 造不出 action，保持 pending", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 投递失败：ActionId 造不出 action，保持 pending", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		BindNodeFinishCallback(node.Id, solarSchoolActionBase);
@@ -376,7 +376,7 @@ public class SolarSchoolQuestCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("nodeId", node.Id);
 			buffer2[1] = ("actionId", node.ActionId);
-			instance3.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 投递未成：当前无可注入 Task，保持 pending 待重投", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 投递未成：当前无可注入 Task，保持 pending 待重投", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		QuestData.GetNodeData(node.Id)?.SetActionRunning(running: true);
@@ -384,7 +384,7 @@ public class SolarSchoolQuestCenter : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("nodeId", node.Id);
 		buffer3[1] = ("actionId", node.ActionId);
-		instance4.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 已投递", (ReadOnlySpan<(string, object)>)buffer3);
+		instance4.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 已投递", (ReadOnlySpan<(string, object)>)buffer3);
 		return true;
 	}
 
@@ -424,7 +424,7 @@ public class SolarSchoolQuestCenter : Singleton
 			buffer[0] = ("nodeId", nodeId);
 			buffer[1] = ("timing", (ESolarSchoolTriggerTiming)value.TriggerTiming);
 			buffer[2] = ("triggerParam", value.TriggerParam);
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 内容执行完毕 → 标完成", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 内容执行完毕 → 标完成", (ReadOnlySpan<(string, object)>)buffer);
 			SolarSchoolGamePlayModel.Instance.LogReporter.ReportQuestNode(nodeId);
 			if (nodeData != null)
 			{
@@ -441,7 +441,7 @@ public class SolarSchoolQuestCenter : Singleton
 			if (nodeData != null && nodeData.IsActionRunning)
 			{
 				nodeData.SetActionRunning(running: false);
-				Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 内容未跑完被丢弃 → 退回待投递", new ReadOnlySpan<(string, object)>(("nodeId", (object)nodeId)));
+				Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 内容未跑完被丢弃 → 退回待投递", new ReadOnlySpan<(string, object)>(("nodeId", (object)nodeId)));
 			}
 		}
 	}
@@ -469,7 +469,7 @@ public class SolarSchoolQuestCenter : Singleton
 			buffer[1] = ("actionId", node.ActionId);
 			buffer[2] = ("timing", timing);
 			buffer[3] = ("triggerParam", triggerParam);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode ActionId 造不出 action", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode ActionId 造不出 action", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		BindNodeFinishCallback(node.Id, action);

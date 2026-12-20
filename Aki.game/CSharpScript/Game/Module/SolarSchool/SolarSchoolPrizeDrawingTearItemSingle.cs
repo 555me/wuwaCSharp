@@ -72,7 +72,7 @@ public class SolarSchoolPrizeDrawingTearItemSingle : SolarSchoolPrizeDrawingTear
 					}
 					goto IL_015a;
 				}
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 一番赏刮奖卡传入奖励数据为空！", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 一番赏刮奖卡传入奖励数据为空！", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_015a:
 				val.GetResult();

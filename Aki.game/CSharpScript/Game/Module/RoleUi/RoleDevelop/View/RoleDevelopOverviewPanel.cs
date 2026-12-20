@@ -414,7 +414,7 @@ public class RoleDevelopOverviewPanel : UiPanelBase
 		buffer[2] = ("modelPlanId", RoleDevelopModel.Instance.SelectPlanId);
 		buffer[3] = ("firstMonsterId", SelectFirstVisionMonsterId);
 		buffer[4] = ("recommend", text);
-		instance.Info((ELogModule)289, (ELogAuthor)88, "培养总览声骸套装为空", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)292, (ELogAuthor)88, "培养总览声骸套装为空", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void OnClickPhantomJumpBtn()

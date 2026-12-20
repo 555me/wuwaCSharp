@@ -138,7 +138,7 @@ public class SolarSchoolQuestDetailView : UiViewBase
 					}
 					goto IL_0173;
 				}
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务详情界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务详情界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_022f:
 				val2.GetResult();

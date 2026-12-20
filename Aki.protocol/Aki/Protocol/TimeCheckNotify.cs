@@ -15,19 +15,19 @@ public sealed class TimeCheckNotify : IMessage<TimeCheckNotify>, IMessage, IEqua
 
 	private long clientTime_;
 
-	public const int ServerTimeFieldNumber = 9;
+	public const int ServerTimeFieldNumber = 8;
 
 	private long serverTime_;
 
-	public const int ServerStopTimeFieldNumber = 4;
+	public const int ServerStopTimeFieldNumber = 2;
 
 	private long serverStopTime_;
 
-	public const int SceneStopTimeFieldNumber = 10;
+	public const int SceneStopTimeFieldNumber = 14;
 
 	private long sceneStopTime_;
 
-	public const int FlowTimeFieldNumber = 15;
+	public const int FlowTimeFieldNumber = 12;
 
 	private long flowTime_;
 
@@ -234,28 +234,28 @@ public sealed class TimeCheckNotify : IMessage<TimeCheckNotify>, IMessage, IEqua
 	{
 		if (ServerStopTime != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(ServerStopTime);
 		}
 		if (ServerTime != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(ServerTime);
 		}
-		if (SceneStopTime != 0L)
+		if (FlowTime != 0L)
 		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(SceneStopTime);
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(FlowTime);
 		}
 		if (ClientTime != 0L)
 		{
 			output.WriteRawTag((byte)104);
 			output.WriteInt64(ClientTime);
 		}
-		if (FlowTime != 0L)
+		if (SceneStopTime != 0L)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(FlowTime);
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(SceneStopTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class TimeCheckNotify : IMessage<TimeCheckNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				ServerStopTime = input.ReadInt64();
 				break;
-			case 72u:
+			case 64u:
 				ServerTime = input.ReadInt64();
 				break;
-			case 80u:
-				SceneStopTime = input.ReadInt64();
+			case 96u:
+				FlowTime = input.ReadInt64();
 				break;
 			case 104u:
 				ClientTime = input.ReadInt64();
 				break;
-			case 120u:
-				FlowTime = input.ReadInt64();
+			case 112u:
+				SceneStopTime = input.ReadInt64();
 				break;
 			}
 		}

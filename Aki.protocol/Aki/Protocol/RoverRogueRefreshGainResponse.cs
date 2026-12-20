@@ -11,11 +11,11 @@ public sealed class RoverRogueRefreshGainResponse : IMessage<RoverRogueRefreshGa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int ChooseDataFieldNumber = 15;
+	public const int ChooseDataFieldNumber = 11;
 
 	private RoverRogueChooseData chooseData_;
 
@@ -153,12 +153,12 @@ public sealed class RoverRogueRefreshGainResponse : IMessage<RoverRogueRefreshGa
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (chooseData_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)ChooseData);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class RoverRogueRefreshGainResponse : IMessage<RoverRogueRefreshGa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 122u:
+			case 90u:
 				if (chooseData_ == null)
 				{
 					ChooseData = new RoverRogueChooseData();

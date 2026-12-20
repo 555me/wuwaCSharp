@@ -95,6 +95,22 @@ public static class InputDefine
 
 	public const int SKILL_ID_MOTORCYCLE_PLATFORM_IDLE = 10002002;
 
+	public const int SKILL_ID_MECHA_GO_BATTLE = 800071;
+
+	public const int SKILL_ID_MECHA_HEART_OF_TIDES = 800048;
+
+	public const int SKILL_ID_MECHA_GO_DOWN = 800076;
+
+	public const int SKILL_ID_MECHA_GO_DOWN_WITH_AI = 800078;
+
+	public const int SKILL_ID_MECHA_OPEN_BUBBLE = 800083;
+
+	public const int SKILL_ID_MECHA_PRE_INTERACT_TRANSFORM = 800077;
+
+	public const int SKILL_ID_MECHA_HOOK = 71014501;
+
+	public const int SKILL_ID_MECHA_BURROW_HOOK = 71014502;
+
 	[StaticVariableRuleIgnore]
 	public static readonly Dictionary<EInputAction, string> InputPressFunctionNames = new Dictionary<EInputAction, string>
 	{

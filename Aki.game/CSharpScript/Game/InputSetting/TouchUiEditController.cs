@@ -65,17 +65,17 @@ public class TouchUiEditController : ControllerBase
 
 	public TouchUiEditProxy? CreateProxyForFunction(EFunction functionId)
 	{
-		if (functionId == EFunction.MotorMobileButtonCustom)
+		int num = functionId switch
 		{
-			int num = 2;
-			int? currentValue = GameSettingsManager.Instance.GetCurrentValue(EFunction.MotorMobileButtonLayout);
-			if (currentValue.HasValue && currentValue == 0)
-			{
-				num = 3;
-			}
-			return CreateCommonProxy(num);
+			EFunction.MotorMobileButtonCustom => (GameSettingsManager.Instance.GetCurrentValue(EFunction.MotorMobileButtonLayout) != 0) ? 2 : 3, 
+			EFunction.MechaMobileButtonCustom => 5, 
+			_ => -1, 
+		};
+		if (num < 0)
+		{
+			return null;
 		}
-		return null;
+		return CreateCommonProxy(num);
 	}
 
 	private TouchUiEditProxy? CreateCommonProxy(int group)

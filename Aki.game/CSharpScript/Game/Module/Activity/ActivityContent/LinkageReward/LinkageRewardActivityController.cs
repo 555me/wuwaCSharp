@@ -134,7 +134,7 @@ public class LinkageRewardActivityController : ActivityControllerBase
 		val.Type = linkageCheckInType;
 		LinkageRewardActivityData activityData = ActivityModel.Instance.GetActivityById(activityId) as LinkageRewardActivityData;
 		activityData?.SetRewardsToGotState(taskIds, linkageCheckInType);
-		Net.Instance.Call((ERequestMessageId)17237, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25582, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -149,7 +149,7 @@ public class LinkageRewardActivityController : ActivityControllerBase
 				activityData?.RevertOptimisticClaimReward(taskIds, linkageCheckInType);
 				if (val2 != null)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19375);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27580);
 				}
 			}
 			onResponse?.Invoke(flag);

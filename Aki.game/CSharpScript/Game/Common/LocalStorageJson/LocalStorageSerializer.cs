@@ -20,7 +20,7 @@ public static class LocalStorageSerializer
 			buffer[1] = ("error", ex.Message);
 			buffer[2] = ("type", typeof(T).Name);
 			buffer[3] = ("key", LocalStorageJsonContext.GetCurrentProcessKey());
-			instance.ErrorWithStack((ELogModule)181, (ELogAuthor)31, "序列化异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)184, (ELogAuthor)31, "序列化异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 	}
@@ -40,7 +40,7 @@ public static class LocalStorageSerializer
 			buffer[1] = ("error", ex.Message);
 			buffer[2] = ("type", typeof(T).Name);
 			buffer[3] = ("key", LocalStorageJsonContext.GetCurrentProcessKey());
-			instance.ErrorWithStack((ELogModule)181, (ELogAuthor)31, "反序列化异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)184, (ELogAuthor)31, "反序列化异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			return default;
 		}
 	}

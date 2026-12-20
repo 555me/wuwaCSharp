@@ -5,7 +5,7 @@ using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
-public class VisionRefineRefineTab : UiPanelBase, IGridProxy<VisionRefineRefineTabData>
+public class VisionRefineRefineTab : UiPanelBase, IGridProxy<VisionRefineRefineTabData>, IGridProxy
 {
 	private enum EComponent
 	{
@@ -15,7 +15,7 @@ public class VisionRefineRefineTab : UiPanelBase, IGridProxy<VisionRefineRefineT
 
 	private VisionRefineRefineTabData? DataCache;
 
-	public IScrollViewDelegate<IGridProxy<VisionRefineRefineTabData>, VisionRefineRefineTabData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

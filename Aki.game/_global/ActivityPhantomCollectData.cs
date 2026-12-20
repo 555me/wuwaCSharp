@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using Aki.Protocol;
 
@@ -12,7 +11,7 @@ public class ActivityPhantomCollectData : ActivityBaseData
 	{
 		if (data.PhantomCollectActivity != null)
 		{
-			PhantomCollectRewardList = ((IEnumerable<PhantomCollectReward>)data.PhantomCollectActivity.PhantomCollectRewards).ToArray();
+			PhantomCollectRewardList = NoLinq.ToArray<PhantomCollectReward>((IEnumerable<PhantomCollectReward>)data.PhantomCollectActivity.PhantomCollectRewards);
 		}
 	}
 

@@ -41,34 +41,34 @@ public class QuestNewController : ControllerWithAssistantBase
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static Action _003C_003E9__64_0;
+		public static Action _003C_003E9__68_0;
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__74_1;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__78_1;
 
-		public static Action<int> _003C_003E9__74_0;
+		public static Action<int> _003C_003E9__78_0;
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__75_0;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__79_0;
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__75_1;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__79_1;
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__87_0;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__92_0;
 
-		public static TTimerAction _003C_003E9__89_0;
+		public static TTimerAction _003C_003E9__94_0;
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__99_0;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__105_0;
 
-		internal void _003COnQuestFinishListNotify_003Eb__64_0()
+		internal void _003COnQuestFinishListNotify_003Eb__68_0()
 		{
 			Instance.TryChangeTrackedQuest2(null);
 		}
 
-		internal void _003COnQuestGiveUpNotify_003Eb__74_0(int questId)
+		internal void _003COnQuestGiveUpNotify_003Eb__78_0(int questId)
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Expected Obj, but got Unknown
 			QuestReadyForGiveUpRequest val = new QuestReadyForGiveUpRequest();
 			val.QuestId = questId;
-			Net.Instance.Call((ERequestMessageId)27030, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23670, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -77,12 +77,12 @@ public class QuestNewController : ControllerWithAssistantBase
 				QuestReadyForGiveUpResponse val2 = (QuestReadyForGiveUpResponse)msg;
 				if (val2 != null && (int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19178);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22689);
 				}
 			}), 0);
 		}
 
-		internal void _003COnQuestGiveUpNotify_003Eb__74_1(IMessage? msg, CallbackStatus? _)
+		internal void _003COnQuestGiveUpNotify_003Eb__78_1(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -91,11 +91,11 @@ public class QuestNewController : ControllerWithAssistantBase
 			QuestReadyForGiveUpResponse val = (QuestReadyForGiveUpResponse)msg;
 			if (val != null && (int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 19178);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 22689);
 			}
 		}
 
-		internal void _003COnPlotSequenceEnd_003Eb__75_0(IMessage? msg, CallbackStatus? _)
+		internal void _003COnPlotSequenceEnd_003Eb__79_0(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -104,11 +104,11 @@ public class QuestNewController : ControllerWithAssistantBase
 			RecallQuestReadyForGiveUpResponse val = (RecallQuestReadyForGiveUpResponse)msg;
 			if (val != null && (int)val.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorId, 21194);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorId, 18020);
 			}
 		}
 
-		internal void _003COnPlotSequenceEnd_003Eb__75_1(IMessage? msg, CallbackStatus? _)
+		internal void _003COnPlotSequenceEnd_003Eb__79_1(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -117,11 +117,11 @@ public class QuestNewController : ControllerWithAssistantBase
 			QuestReadyForGiveUpResponse val = (QuestReadyForGiveUpResponse)msg;
 			if (val != null && (int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 19178);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 22689);
 			}
 		}
 
-		internal void _003CRequestSetFocusModeDeterCondition_003Eb__87_0(IMessage? msg, CallbackStatus? _)
+		internal void _003CRequestSetFocusModeDeterCondition_003Eb__92_0(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -130,16 +130,16 @@ public class QuestNewController : ControllerWithAssistantBase
 			SetFocusModeDeterCondResponse val = (SetFocusModeDeterCondResponse)msg;
 			if (val != null && (int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 23033);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 26709);
 			}
 		}
 
-		internal void _003COnStartSetQuestFocusNotify_003Eb__89_0(float _)
+		internal void _003COnStartSetQuestFocusNotify_003Eb__94_0(float _)
 		{
 			LevelLoadingController.Instance.CloseLoading(ELoadingReason.QuestFocusMode);
 		}
 
-		internal void _003CRequestQuestNpcMoveOver_003Eb__99_0(IMessage? msg, CallbackStatus? _)
+		internal void _003CRequestQuestNpcMoveOver_003Eb__105_0(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -148,7 +148,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			QuestNpcMoveOverResponse val = (QuestNpcMoveOverResponse)msg;
 			if (val != null && (int)val.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorId, 21885);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorId, 18703);
 			}
 		}
 	}
@@ -160,6 +160,8 @@ public class QuestNewController : ControllerWithAssistantBase
 	private static QuestNewController? _Instance;
 
 	private QuestRedDotNotify CachedRedDotNotify { get; set; }
+
+	public bool IsHardBattleSwitchRequesting { get; private set; }
 
 	public long QuestRangeFailWarningTreeId { get; set; }
 
@@ -186,40 +188,42 @@ public class QuestNewController : ControllerWithAssistantBase
 	protected override void OnRegisterNetEvent()
 	{
 		base.OnRegisterNetEvent();
-		Net.Instance.Register((ENotifyMessageId)18320, (Action<IMessage, CallbackStatus>)OnQuestListNotify);
-		Net.Instance.Register((ENotifyMessageId)29359, (Action<IMessage, CallbackStatus>)OnQuestReadyListNotify);
-		Net.Instance.Register((ENotifyMessageId)24184, (Action<IMessage, CallbackStatus>)OnQuestShowListNotify);
-		Net.Instance.Register((ENotifyMessageId)25205, (Action<IMessage, CallbackStatus>)QuestStateUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17785, (Action<IMessage, CallbackStatus>)OnQuestFinishListNotify);
-		Net.Instance.Register((ENotifyMessageId)19285, (Action<IMessage, CallbackStatus>)OnQuestRedDotNotify);
-		Net.Instance.Register((ENotifyMessageId)22612, (Action<IMessage, CallbackStatus>)OnBtRangeFailWarningNotify);
-		Net.Instance.Register((ENotifyMessageId)29677, (Action<IMessage, CallbackStatus>)OnBtCancelRangeFailWarningNotify);
-		Net.Instance.Register((ENotifyMessageId)26304, (Action<IMessage, CallbackStatus>)OnQuestGiveUpNotify);
-		Net.Instance.Register((ENotifyMessageId)29463, (Action<IMessage, CallbackStatus>)OnWaitQuestConfirmResourceNotify);
-		Net.Instance.Register((ENotifyMessageId)28873, (Action<IMessage, CallbackStatus>)OnStartSetQuestFocusNotify);
-		Net.Instance.Register((ENotifyMessageId)16030, (Action<IMessage, CallbackStatus>)OnQuestFocusInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)17725, (Action<IMessage, CallbackStatus>)OnQuestLockInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)22595, (Action<IMessage, CallbackStatus>)OnInteractQuestSuspendEntityNotify);
-		Net.Instance.Register((ENotifyMessageId)25104, (Action<IMessage, CallbackStatus>)OnResetQuestFocusModeNotify);
+		Net.Instance.Register((ENotifyMessageId)26332, (Action<IMessage, CallbackStatus>)OnQuestListNotify);
+		Net.Instance.Register((ENotifyMessageId)28423, (Action<IMessage, CallbackStatus>)OnQuestReadyListNotify);
+		Net.Instance.Register((ENotifyMessageId)24932, (Action<IMessage, CallbackStatus>)OnQuestShowListNotify);
+		Net.Instance.Register((ENotifyMessageId)18240, (Action<IMessage, CallbackStatus>)QuestStateUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23933, (Action<IMessage, CallbackStatus>)OnQuestFinishListNotify);
+		Net.Instance.Register((ENotifyMessageId)17670, (Action<IMessage, CallbackStatus>)OnQuestRedDotNotify);
+		Net.Instance.Register((ENotifyMessageId)19460, (Action<IMessage, CallbackStatus>)OnBtRangeFailWarningNotify);
+		Net.Instance.Register((ENotifyMessageId)17604, (Action<IMessage, CallbackStatus>)OnBtCancelRangeFailWarningNotify);
+		Net.Instance.Register((ENotifyMessageId)20591, (Action<IMessage, CallbackStatus>)OnQuestGiveUpNotify);
+		Net.Instance.Register((ENotifyMessageId)19641, (Action<IMessage, CallbackStatus>)OnWaitQuestConfirmResourceNotify);
+		Net.Instance.Register((ENotifyMessageId)25402, (Action<IMessage, CallbackStatus>)OnStartSetQuestFocusNotify);
+		Net.Instance.Register((ENotifyMessageId)26999, (Action<IMessage, CallbackStatus>)OnQuestFocusInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)22125, (Action<IMessage, CallbackStatus>)OnHardBattleSwitchNotify);
+		Net.Instance.Register((ENotifyMessageId)19770, (Action<IMessage, CallbackStatus>)OnQuestLockInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)19399, (Action<IMessage, CallbackStatus>)OnInteractQuestSuspendEntityNotify);
+		Net.Instance.Register((ENotifyMessageId)20024, (Action<IMessage, CallbackStatus>)OnResetQuestFocusModeNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
 		base.OnUnRegisterNetEvent();
-		Net.Instance.UnRegister((ENotifyMessageId)18320);
-		Net.Instance.UnRegister((ENotifyMessageId)29359);
-		Net.Instance.UnRegister((ENotifyMessageId)24184);
-		Net.Instance.UnRegister((ENotifyMessageId)25205);
-		Net.Instance.UnRegister((ENotifyMessageId)17785);
-		Net.Instance.UnRegister((ENotifyMessageId)22612);
-		Net.Instance.UnRegister((ENotifyMessageId)29677);
-		Net.Instance.UnRegister((ENotifyMessageId)26304);
-		Net.Instance.UnRegister((ENotifyMessageId)29463);
-		Net.Instance.UnRegister((ENotifyMessageId)28873);
-		Net.Instance.UnRegister((ENotifyMessageId)16030);
-		Net.Instance.UnRegister((ENotifyMessageId)17725);
-		Net.Instance.UnRegister((ENotifyMessageId)22595);
-		Net.Instance.UnRegister((ENotifyMessageId)25104);
+		Net.Instance.UnRegister((ENotifyMessageId)26332);
+		Net.Instance.UnRegister((ENotifyMessageId)28423);
+		Net.Instance.UnRegister((ENotifyMessageId)24932);
+		Net.Instance.UnRegister((ENotifyMessageId)18240);
+		Net.Instance.UnRegister((ENotifyMessageId)23933);
+		Net.Instance.UnRegister((ENotifyMessageId)19460);
+		Net.Instance.UnRegister((ENotifyMessageId)17604);
+		Net.Instance.UnRegister((ENotifyMessageId)20591);
+		Net.Instance.UnRegister((ENotifyMessageId)19641);
+		Net.Instance.UnRegister((ENotifyMessageId)25402);
+		Net.Instance.UnRegister((ENotifyMessageId)26999);
+		Net.Instance.UnRegister((ENotifyMessageId)22125);
+		Net.Instance.UnRegister((ENotifyMessageId)19770);
+		Net.Instance.UnRegister((ENotifyMessageId)19399);
+		Net.Instance.UnRegister((ENotifyMessageId)20024);
 	}
 
 	protected override bool OnInit()
@@ -352,7 +356,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		List<QuestListItem> list = new List<QuestListItem>();
 		foreach (QuestInfo quest in val.Quests)
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "上线下发进行中的任务", new ReadOnlySpan<(string, object)>(("任务id", (object)quest.QuestId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "上线下发进行中的任务", new ReadOnlySpan<(string, object)>(("任务id", (object)quest.QuestId)));
 			list.Add(new QuestListItem
 			{
 				QuestId = quest.QuestId,
@@ -371,7 +375,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		QuestNewModel instance = QuestNewModel.Instance;
 		foreach (int item in val.QuestId)
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "下发可接任务", new ReadOnlySpan<(string, object)>(("任务id", (object)item)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "下发可接任务", new ReadOnlySpan<(string, object)>(("任务id", (object)item)));
 			if (instance.GetQuest(item) != null)
 			{
 				continue;
@@ -423,22 +427,11 @@ public class QuestNewController : ControllerWithAssistantBase
 		QuestNewModel instance = QuestNewModel.Instance;
 		foreach (var (num2, flag2) in instance.GetCanAcceptQuest())
 		{
-			if (!flag2)
+			if (!flag2 || !instance.TryGetCanAcceptQuestLevelOneAreaId(num2, out var levelOneAreaId2))
 			{
 				continue;
 			}
-			IQuest questConfig = instance.GetQuestConfig(num2);
-			if (questConfig == null)
-			{
-				continue;
-			}
-			IAddInteractOption addInteractOption = questConfig.AddInteractOption;
-			if (addInteractOption == null)
-			{
-				continue;
-			}
-			int entityAreaId = WorldMapModel.Instance.GetEntityAreaId(addInteractOption.EntityId, questConfig.DungeonId);
-			if (AreaConfig.Instance.GetLevelOneAreaId(entityAreaId) == levelOneAreaId || mapTrackQuestId == num2)
+			if (levelOneAreaId2 == levelOneAreaId || mapTrackQuestId == num2)
 			{
 				if (instance.GetQuest(num2) == null)
 				{
@@ -477,7 +470,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		}
 		foreach (int item in val.QuestId)
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "下发提前显示的任务", new ReadOnlySpan<(string, object)>(("任务id", (object)item)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "下发提前显示的任务", new ReadOnlySpan<(string, object)>(("任务id", (object)item)));
 			QuestNewModel.Instance.AddPreShowQuest(item);
 		}
 	}
@@ -640,7 +633,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			//IL_0006: Expected Obj, but got Unknown
 			QuestReadyForGiveUpRequest val2 = new QuestReadyForGiveUpRequest();
 			val2.QuestId = questId;
-			Net.Instance.Call((ERequestMessageId)27030, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23670, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -649,7 +642,7 @@ public class QuestNewController : ControllerWithAssistantBase
 				QuestReadyForGiveUpResponse val3 = (QuestReadyForGiveUpResponse)msg;
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19178);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22689);
 				}
 			}), 0);
 		}, "任务结束打断剧情");
@@ -674,7 +667,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			{
 				RecallQuestId = QuestNewModel.Instance.ServerNotifyEndQuestId
 			};
-			Net.Instance.Call((ERequestMessageId)17217, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)27176, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -683,7 +676,7 @@ public class QuestNewController : ControllerWithAssistantBase
 				RecallQuestReadyForGiveUpResponse val3 = (RecallQuestReadyForGiveUpResponse)msg;
 				if (val3 != null && (int)val3.ErrorId != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 21194);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 18020);
 				}
 			}), 0);
 			return;
@@ -692,7 +685,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		{
 			QuestId = QuestNewModel.Instance.ServerNotifyEndQuestId
 		};
-		Net.Instance.Call((ERequestMessageId)27030, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23670, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -701,7 +694,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			QuestReadyForGiveUpResponse val3 = (QuestReadyForGiveUpResponse)msg;
 			if (val3 != null && (int)val3.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19178);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22689);
 			}
 		}), 0);
 	}
@@ -728,7 +721,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		QuestRedDotRequest val = QuestRedDotRequest.Create();
 		val.QuestId = questId;
 		val.Operate = (int)operate;
-		Net.Instance.Call((ERequestMessageId)28280, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21613, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -737,7 +730,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			QuestRedDotResponse val2 = (QuestRedDotResponse)msg;
 			if (val2 != null && (int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 29563);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 20515);
 			}
 			QuestNewModel.Instance.SetQuestRedDot(questId, operate == EQuestRedDotOperate.Add);
 		}), 0);
@@ -769,7 +762,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		//IL_0007: Expected Obj, but got Unknown
 		WaitQuestConfirmResourceNotify val = (WaitQuestConfirmResourceNotify)msg;
 		QuestNewModel instance = QuestNewModel.Instance;
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "WaitQuestConfirmResource", new ReadOnlySpan<(string, object)>(("LackResourceQuestIds", (object)string.Join(",", (IEnumerable<int>)val.LackResourceQuestIds))));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "WaitQuestConfirmResource", new ReadOnlySpan<(string, object)>(("LackResourceQuestIds", (object)string.Join(",", (IEnumerable<int>)val.LackResourceQuestIds))));
 		if (!instance.QuestVideoResourceDownloadFinished)
 		{
 			instance.IsLackQuestVideoResource = val.LackResourceQuestIds.Count != 0;
@@ -860,7 +853,7 @@ public class QuestNewController : ControllerWithAssistantBase
 	{
 		ConfirmQuestResourceRequest val = ConfirmQuestResourceRequest.Create();
 		val.QuestIds.Add(questId);
-		Net.Instance.Call((ERequestMessageId)23000, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16007, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -871,10 +864,66 @@ public class QuestNewController : ControllerWithAssistantBase
 			{
 				if ((int)val2.ErrorId != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 24175);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 25509);
 				}
 				QuestNewModel.Instance.RemoveLackResourceQuest(questId);
 				callback?.Invoke();
+			}
+		}), 0);
+	}
+
+	public void RequestHardBattleSwitch(bool isOpen, HardBattleChangeReason reason, int? questId = null)
+	{
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		if (IsHardBattleSwitchRequesting)
+		{
+			return;
+		}
+		HardBattleSwitchRequest val = HardBattleSwitchRequest.Create();
+		val.IsOpen = isOpen;
+		val.Reason = reason;
+		if (questId.HasValue)
+		{
+			val.QuestId = questId.Value;
+			val.StepId = (QuestNewModel.Instance.GetQuest(questId.Value)?.GetCurrentActiveChildQuestNode()?.NodeId).GetValueOrDefault();
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("isOpen", isOpen);
+			buffer[1] = ("reason", reason);
+			buffer[2] = ("questId", val.QuestId);
+			buffer[3] = ("stepId", val.StepId);
+			instance.Info((ELogModule)106, (ELogAuthor)120, "请求切换历战模式（有关联任务数据上报）", (ReadOnlySpan<(string, object)>)buffer);
+		}
+		else
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("isOpen", isOpen);
+			buffer2[1] = ("reason", reason);
+			instance2.Info((ELogModule)106, (ELogAuthor)120, "请求切换历战模式(无关联任务数据上报)", (ReadOnlySpan<(string, object)>)buffer2);
+		}
+		IsHardBattleSwitchRequesting = true;
+		Net.Instance.Call((ERequestMessageId)23386, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		{
+			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			IsHardBattleSwitchRequesting = false;
+			QuestNewModel instance3 = QuestNewModel.Instance;
+			HardBattleSwitchResponse val2 = (HardBattleSwitchResponse)(object)((msg is HardBattleSwitchResponse) ? msg : null);
+			if (val2 == null)
+			{
+				instance3.SetHardBattleSwitchState(instance3.IsHardBattleModeEnabled);
+			}
+			else if ((int)val2.ErrorCode != 0)
+			{
+				instance3.SetHardBattleSwitchState(instance3.IsHardBattleModeEnabled);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25842);
+			}
+			else
+			{
+				instance3.SetHardBattleSwitchState(isOpen);
 			}
 		}), 0);
 	}
@@ -883,7 +932,7 @@ public class QuestNewController : ControllerWithAssistantBase
 	{
 		SetQuestFocusModeRequest val = SetQuestFocusModeRequest.Create();
 		val.QuestId = questId;
-		Net.Instance.Call((ERequestMessageId)16174, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27843, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -910,7 +959,7 @@ public class QuestNewController : ControllerWithAssistantBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22593);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20100);
 					}
 				}
 				callback?.Invoke(obj: false);
@@ -922,7 +971,7 @@ public class QuestNewController : ControllerWithAssistantBase
 	{
 		CancelQuestFocusModeRequest val = CancelQuestFocusModeRequest.Create();
 		val.QuestId = questId;
-		Net.Instance.Call((ERequestMessageId)15853, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16327, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -933,7 +982,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28253);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28959);
 				}
 				callback?.Invoke();
 			}
@@ -944,7 +993,7 @@ public class QuestNewController : ControllerWithAssistantBase
 	{
 		SetFocusModeDeterCondRequest val = SetFocusModeDeterCondRequest.Create();
 		val.DeterCond = deterCond;
-		Net.Instance.Call((ERequestMessageId)23749, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24904, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -953,7 +1002,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			SetFocusModeDeterCondResponse val2 = (SetFocusModeDeterCondResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23033);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26709);
 			}
 		}), 0);
 	}
@@ -962,7 +1011,7 @@ public class QuestNewController : ControllerWithAssistantBase
 	{
 		AcceptFocusWaitQuestRequest val = AcceptFocusWaitQuestRequest.Create();
 		val.QuestId = questId;
-		Net.Instance.Call((ERequestMessageId)25258, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23365, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -973,7 +1022,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23033);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26709);
 				}
 				QuestNewModel.Instance.RemovePendingAcceptQuestOnFocusMode(questId);
 				if (callback != null)
@@ -1001,17 +1050,26 @@ public class QuestNewController : ControllerWithAssistantBase
 		}
 		LevelLoadingController.Instance.OpenLoading(ELoadingReason.QuestFocusMode, ELoadingPerform.VideoCenter, null, null, "Task_Focus_EnterFocusMode");
 		TimerSystemInstance instance = TimerSystem.Instance;
-		TTimerAction val2 = _003C_003Ec._003C_003E9__89_0;
+		TTimerAction val2 = _003C_003Ec._003C_003E9__94_0;
 		if (val2 == null)
 		{
 			TTimerAction val3 = (float _) =>
 			{
 				LevelLoadingController.Instance.CloseLoading(ELoadingReason.QuestFocusMode);
 			};
-			_003C_003Ec._003C_003E9__89_0 = val3;
+			_003C_003Ec._003C_003E9__94_0 = val3;
 			val2 = val3;
 		}
 		DelayTimerHandle = instance.Delay(val2, 5000f, (Stat)null, (string)null, true, 1f);
+	}
+
+	private void OnHardBattleSwitchNotify(IMessage? msg, CallbackStatus? status)
+	{
+		HardBattleSwitchNotify val = (HardBattleSwitchNotify)(object)((msg is HardBattleSwitchNotify) ? msg : null);
+		if (val != null)
+		{
+			QuestNewModel.Instance.SetHardBattleSwitchState(val.IsOpen);
+		}
 	}
 
 	private void OnQuestFocusInfoNotify(IMessage? msg, CallbackStatus? status)
@@ -1126,7 +1184,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		foreach (QuestListItem item in items)
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "上线下发任务", new ReadOnlySpan<(string, object)>(("任务id", (object)item.QuestId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "上线下发任务", new ReadOnlySpan<(string, object)>(("任务id", (object)item.QuestId)));
 			QuestNewModel.Instance.AddQuest(item.QuestId)?.UpdateState(item.State, item.UpdateReason);
 		}
 	}
@@ -1146,7 +1204,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("任务Id", data.QuestId);
 		buffer[1] = ("StateId", data.State);
-		instance.Info((ELogModule)104, (ELogAuthor)19, "任务状态更新", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)106, (ELogAuthor)19, "任务状态更新", (ReadOnlySpan<(string, object)>)buffer);
 		QuestState state = data.State;
 		switch ((int)state)
 		{
@@ -1161,7 +1219,7 @@ public class QuestNewController : ControllerWithAssistantBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("任务Id", data.QuestId);
 				buffer2[1] = ("StateId", data.State);
-				instance2.Error((ELogModule)104, (ELogAuthor)19, "任务状态更新时：任务不存在", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)106, (ELogAuthor)19, "任务状态更新时：任务不存在", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -1211,7 +1269,7 @@ public class QuestNewController : ControllerWithAssistantBase
 		}
 		QuestNpcMoveOverRequest val = QuestNpcMoveOverRequest.Create();
 		val.EntityId = creatureDataId;
-		Net.Instance.Call((ERequestMessageId)19428, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26829, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1220,7 +1278,7 @@ public class QuestNewController : ControllerWithAssistantBase
 			QuestNpcMoveOverResponse val2 = (QuestNpcMoveOverResponse)msg;
 			if (val2 != null && (int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 21885);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 18703);
 			}
 		}), 0);
 	}

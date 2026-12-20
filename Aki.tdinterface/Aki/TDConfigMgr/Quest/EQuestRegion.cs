@@ -30,5 +30,6 @@ public enum EQuestRegion
 	Region26 = 26,
 	Region27 = 27,
 	Region28 = 28,
+	Region29 = 29,
 	RegionTest = 100
 }

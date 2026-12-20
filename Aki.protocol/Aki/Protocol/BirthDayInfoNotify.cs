@@ -13,17 +13,17 @@ public sealed class BirthDayInfoNotify : IMessage<BirthDayInfoNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BirthDayResetFieldNumber = 2;
+	public const int BirthDayResetFieldNumber = 14;
 
 	private bool birthDayReset_;
 
-	public const int RecentRewardTimeFieldNumber = 1;
+	public const int RecentRewardTimeFieldNumber = 8;
 
 	private int recentRewardTime_;
 
-	public const int RolesFieldNumber = 11;
+	public const int RolesFieldNumber = 6;
 
-	private static readonly FieldCodec<BirthRoleSelect> _repeated_roles_codec = FieldCodec.ForMessage<BirthRoleSelect>(90u, BirthRoleSelect.Parser);
+	private static readonly FieldCodec<BirthRoleSelect> _repeated_roles_codec = FieldCodec.ForMessage<BirthRoleSelect>(50u, BirthRoleSelect.Parser);
 
 	private readonly RepeatedField<BirthRoleSelect> roles_ = new RepeatedField<BirthRoleSelect>();
 
@@ -169,17 +169,17 @@ public sealed class BirthDayInfoNotify : IMessage<BirthDayInfoNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		roles_.WriteTo(ref output, _repeated_roles_codec);
 		if (RecentRewardTime != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(RecentRewardTime);
 		}
 		if (BirthDayReset)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(BirthDayReset);
 		}
-		roles_.WriteTo(ref output, _repeated_roles_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class BirthDayInfoNotify : IMessage<BirthDayInfoNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 50u:
+				roles_.AddEntriesFrom(ref input, _repeated_roles_codec);
+				break;
+			case 64u:
 				RecentRewardTime = input.ReadInt32();
 				break;
-			case 16u:
+			case 112u:
 				BirthDayReset = input.ReadBool();
-				break;
-			case 90u:
-				roles_.AddEntriesFrom(ref input, _repeated_roles_codec);
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class RogueResGridEventResponse : IMessage<RogueResGridEventRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 4;
+	public const int ErrCodeFieldNumber = 12;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResGridEventResponse : IMessage<RogueResGridEventRespon
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueResGridEventResponse : IMessage<RogueResGridEventRespon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

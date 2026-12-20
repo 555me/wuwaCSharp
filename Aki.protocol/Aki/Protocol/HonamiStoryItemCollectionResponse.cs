@@ -13,17 +13,17 @@ public sealed class HonamiStoryItemCollectionResponse : IMessage<HonamiStoryItem
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int HonamiStoryItemCollectionIdFieldNumber = 8;
+	public const int HonamiStoryItemCollectionIdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_honamiStoryItemCollectionId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_honamiStoryItemCollectionId_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> honamiStoryItemCollectionId_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 1;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
@@ -169,15 +169,15 @@ public sealed class HonamiStoryItemCollectionResponse : IMessage<HonamiStoryItem
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ActivityId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ActivityId);
 		}
 		honamiStoryItemCollectionId_.WriteTo(ref output, _repeated_honamiStoryItemCollectionId_codec);
 		if (_unknownFields != null)
@@ -245,14 +245,14 @@ public sealed class HonamiStoryItemCollectionResponse : IMessage<HonamiStoryItem
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 40u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 64u:
-			case 66u:
+			case 88u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 120u:
+			case 122u:
 				honamiStoryItemCollectionId_.AddEntriesFrom(ref input, _repeated_honamiStoryItemCollectionId_codec);
 				break;
 			}

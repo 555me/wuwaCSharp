@@ -49,6 +49,7 @@ public enum EFunction
 	VOICELANGUAGE = 52,
 	VOICEPACKMANAGER = 53,
 	VOICEROLECUSTOM = 40101,
+	BlockNonCombatMechaVoice = 40102,
 	ADVICESETTING = 59,
 	GENDERSETTING = 88,
 	HorizontalViewSensitivity = 89,
@@ -101,6 +102,9 @@ public enum EFunction
 	FlowAdaptation = 20025,
 	UIPureMode = 51101,
 	FlyControlMode = 60207,
+	MechaFlyDefaultControlMode = 60401,
+	MechaFlySprintToggle = 60402,
+	MechaFlyVerticalInputRevert = 60403,
 	RayTracing = 20026,
 	RayTracedReflection = 20027,
 	RayTracedGI = 20028,
@@ -133,6 +137,8 @@ public enum EFunction
 	HarmonyRayTracingBoost = 20302,
 	HarmonyRayTracingBoostAdvanced = 20303,
 	AdjustiveGamePadTrigger = 60210,
+	GamepadSpeakerSwitch = 10108,
+	GamepadSpeakerVolume = 10109,
 	MotorMobileButtonCustom = 30201,
 	MotorIsDynamicJoystick = 30202,
 	MotorMobileButtonLayout = 30200,
@@ -151,5 +157,6 @@ public enum EFunction
 	GamepadRightStickDeadZone = 60240,
 	GamepadLeftTriggerDeadZone = 60245,
 	GamepadRightTriggerDeadZone = 60250,
-	XboxOnly = 511360
+	XboxOnly = 511360,
+	MechaMobileButtonCustom = 30701
 }

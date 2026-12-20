@@ -10,13 +10,17 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SplineEntityIdFieldNumber = 2;
+	public const int SplineEntityIdFieldNumber = 1;
 
 	private int splineEntityId_;
 
-	public const int SpawnEntityIdFieldNumber = 3;
+	public const int SpawnEntityIdFieldNumber = 2;
 
 	private int spawnEntityId_;
+
+	public const int NpcStandPosFieldNumber = 3;
+
+	private NpcStandPosPb npcStandPos_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -54,6 +58,20 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public NpcStandPosPb NpcStandPos
+	{
+		get
+		{
+			return npcStandPos_;
+		}
+		set
+		{
+			npcStandPos_ = value;
+		}
+	}
+
 	public static NpcPb Create()
 	{
 		return new NpcPb();
@@ -72,6 +90,7 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 	{
 		splineEntityId_ = other.splineEntityId_;
 		spawnEntityId_ = other.spawnEntityId_;
+		npcStandPos_ = ((other.npcStandPos_ != null) ? other.npcStandPos_.Clone() : null);
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -109,6 +128,10 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 		{
 			return false;
 		}
+		if (!object.Equals(NpcStandPos, other.NpcStandPos))
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -124,6 +147,10 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 		if (SpawnEntityId != 0)
 		{
 			num ^= SpawnEntityId.GetHashCode();
+		}
+		if (npcStandPos_ != null)
+		{
+			num ^= NpcStandPos.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -152,13 +179,18 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 	{
 		if (SplineEntityId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SplineEntityId);
 		}
 		if (SpawnEntityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SpawnEntityId);
+		}
+		if (npcStandPos_ != null)
+		{
+			output.WriteRawTag((byte)26);
+			output.WriteMessage((IMessage)(object)NpcStandPos);
 		}
 		if (_unknownFields != null)
 		{
@@ -179,6 +211,10 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(SpawnEntityId);
 		}
+		if (npcStandPos_ != null)
+		{
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)NpcStandPos);
+		}
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -190,18 +226,27 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 	[GeneratedCode("protoc", null)]
 	public void MergeFrom(NpcPb other)
 	{
-		if (other != null)
+		if (other == null)
 		{
-			if (other.SplineEntityId != 0)
-			{
-				SplineEntityId = other.SplineEntityId;
-			}
-			if (other.SpawnEntityId != 0)
-			{
-				SpawnEntityId = other.SpawnEntityId;
-			}
-			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+			return;
 		}
+		if (other.SplineEntityId != 0)
+		{
+			SplineEntityId = other.SplineEntityId;
+		}
+		if (other.SpawnEntityId != 0)
+		{
+			SpawnEntityId = other.SpawnEntityId;
+		}
+		if (other.npcStandPos_ != null)
+		{
+			if (npcStandPos_ == null)
+			{
+				NpcStandPos = new NpcStandPosPb();
+			}
+			NpcStandPos.MergeFrom(other.NpcStandPos);
+		}
+		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
 	[DebuggerNonUserCode]
@@ -223,11 +268,18 @@ public sealed class NpcPb : IMessage<NpcPb>, IMessage, IEquatable<NpcPb>, IDeepC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				SplineEntityId = input.ReadInt32();
 				break;
-			case 24u:
+			case 16u:
 				SpawnEntityId = input.ReadInt32();
+				break;
+			case 26u:
+				if (npcStandPos_ == null)
+				{
+					NpcStandPos = new NpcStandPosPb();
+				}
+				input.ReadMessage((IMessage)(object)NpcStandPos);
 				break;
 			}
 		}

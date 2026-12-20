@@ -13,13 +13,13 @@ public sealed class RhythmTaskOneKeyRewardRequest : IMessage<RhythmTaskOneKeyRew
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskTypeFieldNumber = 5;
+	public const int TaskTypeFieldNumber = 8;
 
 	private RhythmTaskTypePb taskType_;
 
-	public const int TaskIdFieldNumber = 8;
+	public const int TaskIdFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> taskId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class RhythmTaskOneKeyRewardRequest : IMessage<RhythmTaskOneKeyRew
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (TaskType != RhythmTaskTypePb.Resident)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)TaskType);
 		}
-		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class RhythmTaskOneKeyRewardRequest : IMessage<RhythmTaskOneKeyRew
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				TaskType = (RhythmTaskTypePb)input.ReadEnum();
+			case 48u:
+			case 50u:
+				taskId_.AddEntriesFrom(ref input, _repeated_taskId_codec);
 				break;
 			case 64u:
-			case 66u:
-				taskId_.AddEntriesFrom(ref input, _repeated_taskId_codec);
+				TaskType = (RhythmTaskTypePb)input.ReadEnum();
 				break;
 			}
 		}

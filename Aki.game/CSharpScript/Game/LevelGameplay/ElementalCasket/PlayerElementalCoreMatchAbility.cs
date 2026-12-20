@@ -80,7 +80,7 @@ public class PlayerElementalCoreMatchAbility(ELevelEntityAbilityType Type, EAbil
 		AActor val = ((SceneItemElementalWellComponent)obj)?.GetCoreBindActor();
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "匹配核心时取不到元素井 CoreBindActor，回退 Holding", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "匹配核心时取不到元素井 CoreBindActor，回退 Holding", default(ReadOnlySpan<(string, object)>));
 			component.MatchWell = null;
 			component.ElementalCoreState = EPlayerElementalCoreState.Holding;
 			return;

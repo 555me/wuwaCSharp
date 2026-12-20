@@ -34,11 +34,6 @@ public struct IAwakeEntityRefSource : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAwakeEntityRefSource GetRootAsIAwakeEntityRefSource(ByteBuffer _bb)
 	{
 		return GetRootAsIAwakeEntityRefSource(_bb, default);
@@ -60,60 +55,5 @@ public struct IAwakeEntityRefSource : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAwakeEntityRefSource> CreateIAwakeEntityRefSource(FlatBufferBuilder builder, ERefSourceType Type = ERefSourceType.AwakeEntity, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIAwakeEntityRefSource(builder);
-	}
-
-	public static void StartIAwakeEntityRefSource(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERefSourceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<IAwakeEntityRefSource> EndIAwakeEntityRefSource(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAwakeEntityRefSource>(builder.EndTable());
-	}
-
-	public IAwakeEntityRefSourceT UnPack()
-	{
-		IAwakeEntityRefSourceT awakeEntityRefSourceT = new IAwakeEntityRefSourceT();
-		UnPackTo(awakeEntityRefSourceT);
-		return awakeEntityRefSourceT;
-	}
-
-	public void UnPackTo(IAwakeEntityRefSourceT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<IAwakeEntityRefSource> Pack(FlatBufferBuilder builder, IAwakeEntityRefSourceT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAwakeEntityRefSource(builder, _o.Type, _o.EntityId);
 	}
 }

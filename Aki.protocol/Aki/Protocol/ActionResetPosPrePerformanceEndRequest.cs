@@ -11,19 +11,19 @@ public sealed class ActionResetPosPrePerformanceEndRequest : IMessage<ActionRese
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 1;
+	public const int PlayerIdFieldNumber = 14;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 14;
+	public const int IncIdFieldNumber = 4;
 
 	private int incId_;
 
-	public const int IndexFieldNumber = 5;
+	public const int IndexFieldNumber = 11;
 
 	private int index_;
 
-	public const int ContinueExecuteFieldNumber = 8;
+	public const int ContinueExecuteFieldNumber = 10;
 
 	private bool continueExecute_;
 
@@ -205,25 +205,25 @@ public sealed class ActionResetPosPrePerformanceEndRequest : IMessage<ActionRese
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
+		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(PlayerId);
-		}
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(Index);
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(IncId);
 		}
 		if (ContinueExecute)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(ContinueExecute);
 		}
-		if (IncId != 0)
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(Index);
+		}
+		if (PlayerId != 0)
 		{
 			output.WriteRawTag((byte)112);
-			output.WriteInt32(IncId);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class ActionResetPosPrePerformanceEndRequest : IMessage<ActionRese
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				PlayerId = input.ReadInt32();
+			case 32u:
+				IncId = input.ReadInt32();
 				break;
-			case 40u:
-				Index = input.ReadInt32();
-				break;
-			case 64u:
+			case 80u:
 				ContinueExecute = input.ReadBool();
 				break;
+			case 88u:
+				Index = input.ReadInt32();
+				break;
 			case 112u:
-				IncId = input.ReadInt32();
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

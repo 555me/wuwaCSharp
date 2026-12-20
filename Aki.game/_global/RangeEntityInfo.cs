@@ -100,4 +100,16 @@ public class RangeEntityInfo : IStaticVariableResetter
 	{
 		return true;
 	}
+
+	protected RangeEntityInfo(ETriggerShape shape, Vector center)
+	{
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		EnsureStaticDefaultValue();
+		Shape = shape;
+		Transform.SetScale3D((IVector)(object)Vector.OneVectorProxy);
+		Transform.SetLocation((IVector)(object)center);
+		Transform.SetRotation((IQuat)(object)Quat.IdentityProxy);
+		NoRotation = true;
+	}
 }

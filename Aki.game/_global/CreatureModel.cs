@@ -140,11 +140,11 @@ public class CreatureModel : ModelBase
 
 	private readonly ClientEntityContainer ClientEntityContainer = new ClientEntityContainer();
 
-	private const int ENTITY_DATA_LRU_CAPACITY = 50;
+	private const int ENTITY_DATA_LRU_CAPACITY = 200;
 
 	private CacheLru<(int MapId, int PbDataId), IEntityData>? EntityDataFbLruInternal;
 
-	private const int ENTITY_TEMPLATE_LRU_CAPACITY = 50;
+	private const int ENTITY_TEMPLATE_LRU_CAPACITY = 200;
 
 	private CacheLru<int, IEntityTemplate>? EntityTemplateFbLruInternal;
 
@@ -162,9 +162,9 @@ public class CreatureModel : ModelBase
 
 	private CacheLru<string, IEntityOwnerData> EntityOwnerFbLru => EntityOwnerFbLruInternal ?? (EntityOwnerFbLruInternal = new CacheLru<string, IEntityOwnerData>(50, (Func<string, IEntityOwnerData>)LoadEntityOwnerFromFb));
 
-	private CacheLru<(int MapId, int PbDataId), IEntityData> EntityDataFbLru => EntityDataFbLruInternal ?? (EntityDataFbLruInternal = new CacheLru<(int, int), IEntityData>(50, (Func<(int, int), IEntityData>)LoadEntityDataFromFb));
+	private CacheLru<(int MapId, int PbDataId), IEntityData> EntityDataFbLru => EntityDataFbLruInternal ?? (EntityDataFbLruInternal = new CacheLru<(int, int), IEntityData>(200, (Func<(int, int), IEntityData>)LoadEntityDataFromFb));
 
-	private CacheLru<int, IEntityTemplate> EntityTemplateFbLru => EntityTemplateFbLruInternal ?? (EntityTemplateFbLruInternal = new CacheLru<int, IEntityTemplate>(50, (Func<int, IEntityTemplate>)LoadTemplateFb));
+	private CacheLru<int, IEntityTemplate> EntityTemplateFbLru => EntityTemplateFbLruInternal ?? (EntityTemplateFbLruInternal = new CacheLru<int, IEntityTemplate>(200, (Func<int, IEntityTemplate>)LoadTemplateFb));
 
 	private CacheLru<int, IReadOnlyDictionary<int, IEntityData>> EntityPrefabFbLru => EntityPrefabFbLruInternal ?? (EntityPrefabFbLruInternal = new CacheLru<int, IReadOnlyDictionary<int, IEntityData>>(50, (Func<int, IReadOnlyDictionary<int, IEntityData>>)LoadPrefabFb));
 
@@ -193,7 +193,7 @@ public class CreatureModel : ModelBase
 		buffer[0] = ("EnableEntityLog", EnableEntityLog);
 		buffer[1] = ("是否使用本地数据", PublicUtil.Instance.IsUseTempData());
 		buffer[2] = ("是否使用FB", true);
-		instance.Info((ELogModule)81, (ELogAuthor)3, "实体配置信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)3, "实体配置信息", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem.Instance.Add(EEventName.AfterLoadMap, (Action)OnLoadMap);
 		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Add<bool>(EEventName.TeleportStart, OnTeleportStart);
@@ -204,7 +204,7 @@ public class CreatureModel : ModelBase
 		StringEntityTemplateMap = FbFileLoader.ParseTemplateKepMapping(TemplateKeyMappingPath);
 		if (StringEntityTemplateMap.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)3, "TemplateKeyMapping 为空，按 BlueprintType 查模板将全部失败", new ReadOnlySpan<(string, object)>(("filePath", (object)TemplateKeyMappingPath)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)3, "TemplateKeyMapping 为空，按 BlueprintType 查模板将全部失败", new ReadOnlySpan<(string, object)>(("filePath", (object)TemplateKeyMappingPath)));
 		}
 		return true;
 	}
@@ -303,7 +303,7 @@ public class CreatureModel : ModelBase
 			{
 				foreach (ActionInfo action in actorRefGroup.Actions)
 				{
-					if ((int)action.Name == 278)
+					if ((int)action.Name == 283)
 					{
 						ActionParams val = action.Params;
 						if ((int)((EnableActor)((val is EnableActor) ? val : null)).ActorType == 18)
@@ -1077,7 +1077,7 @@ public class CreatureModel : ModelBase
 			buffer[0] = ("filePath", text);
 			buffer[1] = ("MapId", key.MapId);
 			buffer[2] = ("PbDataId", key.PbDataId);
-			instance.Error((ELogModule)74, (ELogAuthor)3, "LoadEntityDataFromFb的实体配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)3, "LoadEntityDataFromFb的实体配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return IEntityData.Create(IEntityData.Create((Nullable)IEntityData.GetRootAsIEntityData(val)));
@@ -1274,7 +1274,7 @@ public class CreatureModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("filePath", text);
 			buffer[1] = ("TemplateId", key);
-			instance.Error((ELogModule)74, (ELogAuthor)3, "LoadTemplateFb的实体配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)3, "LoadTemplateFb的实体配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return IEntityTemplate.Create(IEntityTemplate.Create((Nullable)IEntityTemplate.GetRootAsIEntityTemplate(val)));
@@ -1316,7 +1316,7 @@ public class CreatureModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("filePath", text);
 			buffer[1] = ("PrefabId", prefabId);
-			instance.Error((ELogModule)74, (ELogAuthor)3, "LoadPrefabFb的实体包配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)3, "LoadPrefabFb的实体包配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		IEntityPrefab val2 = IEntityPrefab.Create(IEntityPrefab.Create((Nullable)IEntityPrefab.GetRootAsIEntityPrefab(val)));
@@ -1327,7 +1327,7 @@ public class CreatureModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("filePath", text);
 			buffer2[1] = ("PrefabId", prefabId);
-			instance2.Error((ELogModule)74, (ELogAuthor)3, "LoadPrefabFb的实体包无 Entities", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)3, "LoadPrefabFb的实体包无 Entities", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		Dictionary<int, IEntityData> dictionary = new Dictionary<int, IEntityData>(list.Count);
@@ -1355,7 +1355,7 @@ public class CreatureModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PrefabId", prefabId);
 			buffer[1] = ("ConfigId", configId);
-			instance.Error((ELogModule)74, (ELogAuthor)3, "GetEntityPrefab的实体不在实体包内", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)3, "GetEntityPrefab的实体不在实体包内", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return value;
@@ -1375,14 +1375,11 @@ public class CreatureModel : ModelBase
 	{
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 		if (!pbDataId.HasValue)
 		{
 			return null;
 		}
-		int? num = mapId;
-		Nullable config = ConfigLevelEntityConfigByMapIdAndEntityId.GetConfig(num ?? GameModeModel.Instance.MapId, pbDataId.Value, true);
+		Nullable config = ConfigLevelEntityConfigByMapIdAndEntityId.GetConfig(mapId ?? GameModeModel.Instance.MapId, pbDataId.Value, true);
 		if (!config.HasValue)
 		{
 			return null;
@@ -1392,24 +1389,10 @@ public class CreatureModel : ModelBase
 		{
 			if (jsonDocument.RootElement.ValueKind == JsonValueKind.Object && jsonDocument.RootElement.TryGetProperty(componentName, out var value2) && value2.ValueKind == JsonValueKind.Object && value2.TryGetProperty(fieldName, out var value3) && value3.ValueKind == JsonValueKind.Number)
 			{
-				num = value3.GetInt32();
-				goto IL_018d;
-			}
-		}
-		Nullable config2 = ConfigTemplateConfigByBlueprintType.GetConfig(value.BlueprintType, true);
-		if (config2.HasValue)
-		{
-			TemplateConfig value4 = config2.Value;
-			using JsonDocument jsonDocument2 = JsonDocument.Parse(value4.GetComponentsDataArray());
-			if (jsonDocument2.RootElement.ValueKind == JsonValueKind.Object && jsonDocument2.RootElement.TryGetProperty(componentName, out var value5) && value5.ValueKind == JsonValueKind.Object && value5.TryGetProperty(fieldName, out var value6) && value6.ValueKind == JsonValueKind.Number)
-			{
-				num = value6.GetInt32();
-				goto IL_018d;
+				return value3.GetInt32();
 			}
 		}
 		return 0;
-		IL_018d:
-		return num;
 	}
 
 	public IEntityOwnerInfo? GetEntityOwner(int level, int id, EEntityOwnerType type)
@@ -1476,12 +1459,12 @@ public class CreatureModel : ModelBase
 	{
 		if (!handle.Valid)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureModel.AddDelayRemoveEntity] entity.Valid = false，添加到DelayRemoveEntityMap列表失败。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureModel.AddDelayRemoveEntity] entity.Valid = false，添加到DelayRemoveEntityMap列表失败。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 			return false;
 		}
 		if (DelayRemoveContainer.ExistEntity(creatureDataId))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureModel.AddDelayRemoveEntity] 重复添加DelayRemoveEntityMap列表。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureModel.AddDelayRemoveEntity] 重复添加DelayRemoveEntityMap列表。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 			return false;
 		}
 		DelayRemoveContainer.AddEntity(creatureDataId, handle);
@@ -1502,7 +1485,7 @@ public class CreatureModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", creatureDataId);
 			buffer[1] = ("EntityId", handle?.Id);
-			instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureModel.AddPendingRemoveEntity] entity.Valid = false，添加到PendingRemoveEntityQueue队列失败。", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureModel.AddPendingRemoveEntity] entity.Valid = false，添加到PendingRemoveEntityQueue队列失败。", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		PendingRemoveContainer.AddEntity(creatureDataId, handle);
@@ -1579,7 +1562,7 @@ public class CreatureModel : ModelBase
 		string mapPath = GameModeModel.Instance.MapPath;
 		if (string.IsNullOrEmpty(mapPath))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)3, "LoadActorRefFromFb的MapPath为空", new ReadOnlySpan<(string, object)>(("PbDataId", (object)pbDataId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)3, "LoadActorRefFromFb的MapPath为空", new ReadOnlySpan<(string, object)>(("PbDataId", (object)pbDataId)));
 			return null;
 		}
 		string value = (mapPath + "." + mapPath.Split('/')[^1]).TrimStart('/');
@@ -1611,14 +1594,14 @@ public class CreatureModel : ModelBase
 		text = UBlueprintPathsLibrary.ProjectContentDir() + "Aki/Config/Json/ActorRefConfig.json";
 		if (!UBlueprintPathsLibrary.FileExists(text))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "检查配置文件是否存在", new ReadOnlySpan<(string, object)>(("filePath", (object)text)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "检查配置文件是否存在", new ReadOnlySpan<(string, object)>(("filePath", (object)text)));
 			return null;
 		}
 		string text2 = "";
 		UKuroStaticLibrary.LoadFileToString(ref text2, text);
 		if (string.IsNullOrEmpty(text2))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "配置文件为空", new ReadOnlySpan<(string, object)>(("filePath", (object)text)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "配置文件为空", new ReadOnlySpan<(string, object)>(("filePath", (object)text)));
 		}
 		foreach (ILevelRefData levelRef in Json.Parse<AdaptLevelRefList>(text2, (JsonSerializerOptions)null).LevelRefList)
 		{
@@ -1835,7 +1818,7 @@ public class CreatureModel : ModelBase
 				buffer[1] = ("ChildPbDataId", item);
 				buffer[2] = ("OwnerPbDataId", value.Item1);
 				buffer[3] = ("RefCount", value.Item2);
-				instance.Error((ELogModule)81, (ELogAuthor)51, "子实体具有与记录不同的父实体", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)83, (ELogAuthor)51, "子实体具有与记录不同的父实体", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -1923,7 +1906,7 @@ public class CreatureModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("creatureDataID", creatureDataId);
 				buffer[1] = ("pbDataId", configId);
-				instance.Error((ELogModule)81, (ELogAuthor)6, "不存在的pbDataId", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)83, (ELogAuthor)6, "不存在的pbDataId", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		return CreatureDensityContainer.AddItem(creatureDataId, densityLevel, entityData);

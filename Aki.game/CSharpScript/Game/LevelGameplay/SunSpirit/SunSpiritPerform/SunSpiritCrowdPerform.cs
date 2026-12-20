@@ -190,14 +190,14 @@ public class SunSpiritCrowdPerform : SunSpiritBasePerform, ISunSpiritScenePerfor
 		SunSpiritModel instance = SunSpiritModel.Instance;
 		if (instance == null || !instance.GetIsSunSpiritEnable())
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 日灵未启用", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 日灵未启用", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 			return false;
 		}
 		SunSpiritConfig sunSpiritConfig = SunSpiritModel.Instance.GetSunSpiritConfig();
 		UKuroCrowdAiSubsystem crowdAiSubsystem = CrowdAiController.Instance.CrowdAiSubsystem;
 		if (crowdAiSubsystem == null || !((UnrealObject)crowdAiSubsystem).IsValid())
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, KuroCrowdAiSubsystem未初始化", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, KuroCrowdAiSubsystem未初始化", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 			return false;
 		}
 		if (CrowdAiController.Instance.HasCrowdAiBoid(CrowdAiBoidId))
@@ -206,18 +206,18 @@ public class SunSpiritCrowdPerform : SunSpiritBasePerform, ISunSpiritScenePerfor
 		}
 		if (InitTransform.GetLocation().IsZero())
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid时，初始位置为0，生成的日灵可能不显示", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid时，初始位置为0，生成的日灵可能不显示", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 		}
 		CrowdAiBoidId = CrowdAiController.Instance.SpawnCrowdAiBoid(sunSpiritConfig.CrowdAiSystemIndex, InitTransform, ForceSpawn);
 		if (CrowdAiBoidId == 0)
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 内部错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 内部错误", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		TArray<float> val = SunSpiritModel.Instance?.GetSunSpiritAppearanceInfoByConfigId(SunSpiritData.InstId, SunSpiritData.ConfigId);
 		if (crowdAiSubsystem == null || val == null)
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 设置日灵外观失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 设置日灵外观失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		crowdAiSubsystem.SetBoidAppearanceInfo(CrowdAiBoidId, ref val);
@@ -234,14 +234,14 @@ public class SunSpiritCrowdPerform : SunSpiritBasePerform, ISunSpiritScenePerfor
 		SunSpiritModel instance = SunSpiritModel.Instance;
 		if (instance == null || !instance.GetIsSunSpiritEnable())
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 日灵未启用", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 日灵未启用", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SunSpiritConfig sunSpiritConfig = SunSpiritModel.Instance.GetSunSpiritConfig();
 		UKuroCrowdAiSubsystem crowdAiSubsystem = CrowdAiController.Instance.CrowdAiSubsystem;
 		if (crowdAiSubsystem == null || !((UnrealObject)crowdAiSubsystem).IsValid())
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, KuroCrowdAiSubsystem未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, KuroCrowdAiSubsystem未初始化", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (CrowdAiController.Instance.HasCrowdAiBoid(CrowdAiBoidId))
@@ -260,13 +260,13 @@ public class SunSpiritCrowdPerform : SunSpiritBasePerform, ISunSpiritScenePerfor
 		CrowdAiBoidId = CrowdAiController.Instance.SpawnCrowdAiBoid(sunSpiritConfig.CrowdAiSystemIndex, InitTransform, force: false);
 		if (CrowdAiBoidId == 0)
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 内部错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 内部错误", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		TArray<float> val3 = SunSpiritModel.Instance?.GetSunSpiritAppearanceInfoByConfigId(SunSpiritData.InstId, SunSpiritData.ConfigId);
 		if (crowdAiSubsystem == null || val3 == null)
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 设置日灵外观失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 设置日灵外观失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		crowdAiSubsystem.SetBoidAppearanceInfo(CrowdAiBoidId, ref val3);

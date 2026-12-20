@@ -34,11 +34,6 @@ public struct IDollGrabShowcase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDollGrabShowcase GetRootAsIDollGrabShowcase(ByteBuffer _bb)
 	{
 		return GetRootAsIDollGrabShowcase(_bb, default);
@@ -60,60 +55,5 @@ public struct IDollGrabShowcase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDollGrabShowcase> CreateIDollGrabShowcase(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher, int ShowcaseEntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddShowcaseEntityId(builder, ShowcaseEntityId);
-		AddType(builder, Type);
-		return EndIDollGrabShowcase(builder);
-	}
-
-	public static void StartIDollGrabShowcase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddShowcaseEntityId(FlatBufferBuilder builder, int showcaseEntityId)
-	{
-		builder.AddInt(1, showcaseEntityId, 0);
-	}
-
-	public static Offset<IDollGrabShowcase> EndIDollGrabShowcase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDollGrabShowcase>(builder.EndTable());
-	}
-
-	public IDollGrabShowcaseT UnPack()
-	{
-		IDollGrabShowcaseT dollGrabShowcaseT = new IDollGrabShowcaseT();
-		UnPackTo(dollGrabShowcaseT);
-		return dollGrabShowcaseT;
-	}
-
-	public void UnPackTo(IDollGrabShowcaseT _o)
-	{
-		_o.Type = Type;
-		_o.ShowcaseEntityId = ShowcaseEntityId;
-	}
-
-	public static Offset<IDollGrabShowcase> Pack(FlatBufferBuilder builder, IDollGrabShowcaseT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDollGrabShowcase(builder, _o.Type, _o.ShowcaseEntityId);
 	}
 }

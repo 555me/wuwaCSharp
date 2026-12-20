@@ -11,11 +11,11 @@ public sealed class RoleTrainRequest : IMessage<RoleTrainRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 7;
+	public const int RoleIdFieldNumber = 12;
 
 	private int roleId_;
 
-	public const int TrainTypeFieldNumber = 4;
+	public const int TrainTypeFieldNumber = 10;
 
 	private int trainType_;
 
@@ -153,12 +153,12 @@ public sealed class RoleTrainRequest : IMessage<RoleTrainRequest>, IMessage, IEq
 	{
 		if (TrainType != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(TrainType);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoleTrainRequest : IMessage<RoleTrainRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 80u:
 				TrainType = input.ReadInt32();
 				break;
-			case 56u:
+			case 96u:
 				RoleId = input.ReadInt32();
 				break;
 			}

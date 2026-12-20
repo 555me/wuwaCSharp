@@ -8,5 +8,6 @@ public enum EResetMorphReason
 	RoleRevive,
 	EnterGlide,
 	MoveStateChanged,
-	ForceResetTag
+	ForceResetTag,
+	Diving
 }

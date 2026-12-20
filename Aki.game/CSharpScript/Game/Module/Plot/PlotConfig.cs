@@ -85,6 +85,8 @@ public class PlotConfig
 
 	public EPlotCameraMode? CameraMode;
 
+	public bool? UseFlowCamera;
+
 	public EntityControlRuntimeOptions? EntityControlOptions;
 
 	public EAutoPlayState AutoPlayState;
@@ -121,17 +123,19 @@ public class PlotConfig
 
 	public IPlotAudioConfig? AudioConfig;
 
+	public IPlotRenderConfig? RenderConfig;
+
 	public void SetMode(SetPlotMode plotMode, bool isInInteraction = false)
 	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Invalid comparison between Unknown and I4
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Expected I4, but got Unknown
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Invalid comparison between Unknown and I4
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Invalid comparison between Unknown and I4
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Expected I4, but got Unknown
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Invalid comparison between Unknown and I4
 		SkipHiddenBlackScreenAtEnd = plotMode.DisableAutoFadeOut == true;
 		if (IsGmPlayPlotOnce)
 		{
@@ -141,6 +145,7 @@ public class PlotConfig
 		if (!string.IsNullOrEmpty(plotMode.Mode))
 		{
 			EPlotMode val = EPlotModeExtensions.FromString(plotMode.Mode);
+			UseFlowCamera = plotMode.UseFlowCamera;
 			if ((int)val != 8)
 			{
 				EntityControlOptions = null;
@@ -196,6 +201,7 @@ public class PlotConfig
 		OverrideAudioLevel = plotMode.OverrideAudioLevel;
 		PlotModeUiStyle = plotMode.UiStyle;
 		AudioConfig = plotMode.AudioConfig;
+		RenderConfig = plotMode.RenderConfig;
 		if (string.IsNullOrEmpty(plotMode.Mode) && PlotLevel == EPlotLevel.ControlEntity && plotMode.EntityControlConfig != null)
 		{
 			ApplyEntityControlOptions(plotMode);
@@ -209,6 +215,7 @@ public class PlotConfig
 		CanInteractive = false;
 		CanPause = false;
 		CameraMode = null;
+		UseFlowCamera = null;
 		EntityControlOptions = null;
 		AutoPlayState = EAutoPlayState.Manual;
 		PlotLevel = null;
@@ -224,6 +231,7 @@ public class PlotConfig
 		OverrideAudioLevel = null;
 		PlotModeUiStyle = null;
 		AudioConfig = null;
+		RenderConfig = null;
 	}
 
 	private void HandleLevelA(SetPlotMode plotMode)
@@ -240,6 +248,7 @@ public class PlotConfig
 		PauseTime = true;
 		SkipTalkWhenFighting = false;
 		PlotController.Instance.TogglePlotProtect(inEnable: true);
+		PlotController.Instance.HideAiRole("HandleLevelA");
 		PlotController.Instance.EnableViewControl(bEnable: false);
 	}
 
@@ -257,6 +266,7 @@ public class PlotConfig
 		PauseTime = true;
 		SkipTalkWhenFighting = false;
 		PlotController.Instance.TogglePlotProtect(inEnable: true);
+		PlotController.Instance.HideAiRole("HandleLevelB");
 		PlotController.Instance.EnableViewControl(bEnable: false);
 	}
 
@@ -281,6 +291,7 @@ public class PlotConfig
 		SkipTalkWhenFighting = false;
 		ActivityGamePlayPlotConfig = plotMode.SystemGameDialogConfigId;
 		PlotController.Instance.TogglePlotProtect(inEnable: true);
+		PlotController.Instance.HideAiRole("HandleLevelC");
 		PlotController.Instance.EnableViewControl(FlowController.Instance.CheckViewControlBeginForC());
 		PlotController.Instance.HideSummonedEntity();
 	}
@@ -298,6 +309,7 @@ public class PlotConfig
 		PauseTime = false;
 		SkipTalkWhenFighting = plotMode.Interruptible ?? false;
 		SkipHiddenBlackScreenAtEnd = true;
+		PlotController.Instance.RestoreAiRole("HandleLevelD");
 		PlotController.Instance.EnableViewControl(bEnable: false);
 	}
 
@@ -313,6 +325,7 @@ public class PlotConfig
 		PauseTime = false;
 		SkipTalkWhenFighting = plotMode.Interruptible == true;
 		SkipHiddenBlackScreenAtEnd = true;
+		PlotController.Instance.RestoreAiRole("HandleLevelE");
 		PlotController.Instance.EnableViewControl(bEnable: false);
 	}
 
@@ -327,6 +340,7 @@ public class PlotConfig
 		PlotLevel = EPlotLevel.ControlEntity;
 		PauseTime = false;
 		SkipTalkWhenFighting = false;
+		PlotController.Instance.RestoreAiRole("HandleLevelControlEntity");
 		PlotController.Instance.EnableViewControl(bEnable: false);
 	}
 

@@ -23,7 +23,7 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 		public bool IsDisableCameraCollision;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 64)]
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
 	protected ref struct __EulerToForward_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -64,7 +64,7 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 		public FString BasisBoneName;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 240)]
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
 	protected ref struct __SetActorLight_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -106,7 +106,7 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 		public nint Mesh;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 104)]
+	[StructLayout(LayoutKind.Explicit, Size = 40)]
 	protected ref struct __SetLightDirection_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -356,6 +356,14 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 	internal static int __PropertyOffset_SeamlessSubCamera1;
 
 	internal static int __PropertyOffset_SeamlessSubCamera2;
+
+	internal static int __PropertyOffset_IsHideTeammateMesh;
+
+	internal static int __PropertyOffset_IsHideTeammateEffect;
+
+	internal static int __PropertyOffset_IsAutonomousHideTeammateMesh;
+
+	internal static int __PropertyOffset_IsAutonomousHideTeammateEffect;
 
 	private static nint __UpdateSeparateCamera_NativeFunctionPtr;
 
@@ -1673,6 +1681,54 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 		}
 	}
 
+	public unsafe bool IsHideTeammateMesh
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsHideTeammateMesh);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsHideTeammateMesh) = value;
+		}
+	}
+
+	public unsafe bool IsHideTeammateEffect
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsHideTeammateEffect);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsHideTeammateEffect) = value;
+		}
+	}
+
+	public unsafe bool IsAutonomousHideTeammateMesh
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsAutonomousHideTeammateMesh);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsAutonomousHideTeammateMesh) = value;
+		}
+	}
+
+	public unsafe bool IsAutonomousHideTeammateEffect
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsAutonomousHideTeammateEffect);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsAutonomousHideTeammateEffect) = value;
+		}
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -1723,7 +1779,7 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		__EulerToForward_FunctionParams* ptr = (__EulerToForward_FunctionParams*)(((long)stackalloc byte[79] + 15L) & -16);
+		__EulerToForward_FunctionParams* ptr = (__EulerToForward_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__EulerToForward_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->Pitch = Pitch;
 		ptr->Yaw = Yaw;
@@ -1753,8 +1809,8 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 	[SkipLocalsInit]
 	public unsafe virtual void SetActorLight(AActor? InActor, float LightYaw, float LightPitch, float FaceLightYaw, bool IsRevert, bool UsePointLight)
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		__SetActorLight_FunctionParams* ptr = (__SetActorLight_FunctionParams*)(((long)stackalloc byte[255] + 15L) & -16);
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__SetActorLight_FunctionParams* ptr = (__SetActorLight_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__SetActorLight_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->InActor = ((InActor != null) ? ((UnrealObject)InActor).NativePtr : IntPtr.Zero);
 		ptr->LightYaw = LightYaw;
@@ -1791,7 +1847,7 @@ public class BP_Cinematics_Tick_C : AKuroEditorTickActor, IUnrealUObject, IUnrea
 	public unsafe virtual void SetLightDirection(USkeletalMeshComponent? Mesh, float LightYaw, float LightPitch, float FaceLightYaw, bool UsePointLight)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		__SetLightDirection_FunctionParams* ptr = (__SetLightDirection_FunctionParams*)(((long)stackalloc byte[119] + 15L) & -16);
+		__SetLightDirection_FunctionParams* ptr = (__SetLightDirection_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__SetLightDirection_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->Mesh = ((Mesh != null) ? ((UnrealObject)Mesh).NativePtr : IntPtr.Zero);
 		ptr->LightYaw = LightYaw;

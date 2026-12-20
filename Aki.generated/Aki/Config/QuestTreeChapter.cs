@@ -61,7 +61,7 @@ public struct QuestTreeChapter : IFlatbufferObject
 		}
 	}
 
-	public string Image
+	public string ChapterText
 	{
 		get
 		{
@@ -74,7 +74,7 @@ public struct QuestTreeChapter : IFlatbufferObject
 		}
 	}
 
-	public string RegionImage
+	public string Image
 	{
 		get
 		{
@@ -87,7 +87,7 @@ public struct QuestTreeChapter : IFlatbufferObject
 		}
 	}
 
-	public string InnerRegionImage
+	public string RegionImage
 	{
 		get
 		{
@@ -100,7 +100,7 @@ public struct QuestTreeChapter : IFlatbufferObject
 		}
 	}
 
-	public string RomanNumberImage
+	public string InnerRegionImage
 	{
 		get
 		{
@@ -113,11 +113,24 @@ public struct QuestTreeChapter : IFlatbufferObject
 		}
 	}
 
-	public string InnerBackgroundImage
+	public string RomanNumberImage
 	{
 		get
 		{
 			int num = __p.__offset(20);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public string InnerBackgroundImage
+	{
+		get
+		{
+			int num = __p.__offset(22);
 			if (num == 0)
 			{
 				return null;
@@ -184,53 +197,63 @@ public struct QuestTreeChapter : IFlatbufferObject
 		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetImageBytes()
+	public Span<byte> GetChapterTextBytes()
 	{
 		return __p.__vector_as_span<byte>(12, 1);
 	}
 
-	public byte[] GetImageArray()
+	public byte[] GetChapterTextArray()
 	{
 		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetRegionImageBytes()
+	public Span<byte> GetImageBytes()
 	{
 		return __p.__vector_as_span<byte>(14, 1);
 	}
 
-	public byte[] GetRegionImageArray()
+	public byte[] GetImageArray()
 	{
 		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetInnerRegionImageBytes()
+	public Span<byte> GetRegionImageBytes()
 	{
 		return __p.__vector_as_span<byte>(16, 1);
 	}
 
-	public byte[] GetInnerRegionImageArray()
+	public byte[] GetRegionImageArray()
 	{
 		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetRomanNumberImageBytes()
+	public Span<byte> GetInnerRegionImageBytes()
 	{
 		return __p.__vector_as_span<byte>(18, 1);
 	}
 
-	public byte[] GetRomanNumberImageArray()
+	public byte[] GetInnerRegionImageArray()
 	{
 		return __p.__vector_as_array<byte>(18) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetInnerBackgroundImageBytes()
+	public Span<byte> GetRomanNumberImageBytes()
 	{
 		return __p.__vector_as_span<byte>(20, 1);
 	}
 
-	public byte[] GetInnerBackgroundImageArray()
+	public byte[] GetRomanNumberImageArray()
 	{
 		return __p.__vector_as_array<byte>(20) ?? Array.Empty<byte>();
+	}
+
+	public Span<byte> GetInnerBackgroundImageBytes()
+	{
+		return __p.__vector_as_span<byte>(22, 1);
+	}
+
+	public byte[] GetInnerBackgroundImageArray()
+	{
+		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
 	}
 }

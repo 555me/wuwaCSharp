@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,53 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(176, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 176)]
 public class UAsyncTaskPlayMontageAndWait : UBlueprintAsyncActionBase, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 48)]
-	protected ref struct __ListenRemainForPlayMontage_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint AnimInstance;
-
-		[FieldOffset(8)]
-		public nint MontageToPlay;
-
-		[FieldOffset(16)]
-		public float PlayRate;
-
-		[FieldOffset(20)]
-		public float StartingPosition;
-
-		[FieldOffset(24)]
-		public FName StartingSection;
-
-		[FieldOffset(36)]
-		public float RemainedTrigger;
-
-		[FieldOffset(40)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 48)]
-	protected ref struct __ListenForPlayMontage_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint AnimInstance;
-
-		[FieldOffset(8)]
-		public nint MontageToPlay;
-
-		[FieldOffset(16)]
-		public float PlayRate;
-
-		[FieldOffset(20)]
-		public float StartingPosition;
-
-		[FieldOffset(24)]
-		public FName StartingSection;
-
-		[FieldOffset(40)]
-		public nint __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGAS.AsyncTaskPlayMontageAndWait";
 
 	private static nint _ClassPtr;
@@ -82,14 +34,6 @@ public class UAsyncTaskPlayMontageAndWait : UBlueprintAsyncActionBase, IUnrealUO
 	internal static int __PropertyOffset_AnimInstance;
 
 	internal static int __PropertyOffset_MontageToPlay;
-
-	private static nint __StopMontage_NativeFunctionPtr;
-
-	private static nint __ListenRemainForPlayMontage_NativeFunctionPtr;
-
-	private static nint __ListenForPlayMontage_NativeFunctionPtr;
-
-	private static nint __EndTask_NativeFunctionPtr;
 
 	public FOnMontagePlayCallback EndCallback
 	{
@@ -181,46 +125,37 @@ public class UAsyncTaskPlayMontageAndWait : UBlueprintAsyncActionBase, IUnrealUO
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StopMontage()
+	public void StopMontage()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StopMontage_NativeFunctionPtr, null);
+		__StopMontage_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskPlayMontageAndWait? ListenRemainForPlayMontage(UAnimInstance? AnimInstance, UAnimMontage? MontageToPlay, float PlayRate, float StartingPosition, FName StartingSection, float RemainedTrigger)
+	public static UAsyncTaskPlayMontageAndWait? ListenRemainForPlayMontage(UAnimInstance? AnimInstance, UAnimMontage? MontageToPlay, float PlayRate, float StartingPosition, FName StartingSection, float RemainedTrigger)
 	{
-		__ListenRemainForPlayMontage_FunctionParams* ptr = (__ListenRemainForPlayMontage_FunctionParams*)(((long)stackalloc byte[63] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ListenRemainForPlayMontage_NativeFunctionPtr, ptr);
-		ptr->AnimInstance = AnimInstance?.NativePtr ?? IntPtr.Zero;
-		ptr->MontageToPlay = MontageToPlay?.NativePtr ?? IntPtr.Zero;
-		ptr->PlayRate = PlayRate;
-		ptr->StartingPosition = StartingPosition;
-		ptr->StartingSection = StartingSection;
-		ptr->RemainedTrigger = RemainedTrigger;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __ListenRemainForPlayMontage_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskPlayMontageAndWait>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskPlayMontageAndWait>(__ListenRemainForPlayMontage_Internal(AnimInstance?.NativePtr ?? IntPtr.Zero, MontageToPlay?.NativePtr ?? IntPtr.Zero, PlayRate, StartingPosition, StartingSection, RemainedTrigger));
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskPlayMontageAndWait? ListenForPlayMontage(UAnimInstance? AnimInstance, UAnimMontage? MontageToPlay, float PlayRate, float StartingPosition, FName StartingSection)
+	public static UAsyncTaskPlayMontageAndWait? ListenForPlayMontage(UAnimInstance? AnimInstance, UAnimMontage? MontageToPlay, float PlayRate, float StartingPosition, FName StartingSection)
 	{
-		__ListenForPlayMontage_FunctionParams* ptr = (__ListenForPlayMontage_FunctionParams*)(((long)stackalloc byte[63] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ListenForPlayMontage_NativeFunctionPtr, ptr);
-		ptr->AnimInstance = AnimInstance?.NativePtr ?? IntPtr.Zero;
-		ptr->MontageToPlay = MontageToPlay?.NativePtr ?? IntPtr.Zero;
-		ptr->PlayRate = PlayRate;
-		ptr->StartingPosition = StartingPosition;
-		ptr->StartingSection = StartingSection;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __ListenForPlayMontage_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskPlayMontageAndWait>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskPlayMontageAndWait>(__ListenForPlayMontage_Internal(AnimInstance?.NativePtr ?? IntPtr.Zero, MontageToPlay?.NativePtr ?? IntPtr.Zero, PlayRate, StartingPosition, StartingSection));
 	}
 
-	[SkipLocalsInit]
-	public unsafe void EndTask()
+	public void EndTask()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __EndTask_NativeFunctionPtr, null);
+		__EndTask_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StopMontage_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __ListenRemainForPlayMontage_Internal(nint AnimInstance, nint MontageToPlay, float PlayRate, float StartingPosition, FName StartingSection, float RemainedTrigger);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __ListenForPlayMontage_Internal(nint AnimInstance, nint MontageToPlay, float PlayRate, float StartingPosition, FName StartingSection);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __EndTask_Internal(nint @this);
 
 	static UAsyncTaskPlayMontageAndWait()
 	{

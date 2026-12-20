@@ -47,11 +47,6 @@ public struct ICurveControlComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICurveControlComponent GetRootAsICurveControlComponent(ByteBuffer _bb)
 	{
 		return GetRootAsICurveControlComponent(_bb, default);
@@ -73,75 +68,5 @@ public struct ICurveControlComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICurveControlComponent> CreateICurveControlComponent(FlatBufferBuilder builder, bool Disabled = false, Offset<IChargeSlashControl> CurveControlConfigOffset = default(Offset<IChargeSlashControl>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCurveControlConfig(builder, CurveControlConfigOffset);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndICurveControlComponent(builder);
-	}
-
-	public static void StartICurveControlComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddCurveControlConfig(FlatBufferBuilder builder, Offset<IChargeSlashControl> curveControlConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, curveControlConfigOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ICurveControlComponent> EndICurveControlComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICurveControlComponent>(builder.EndTable());
-	}
-
-	public ICurveControlComponentT UnPack()
-	{
-		ICurveControlComponentT curveControlComponentT = new ICurveControlComponentT();
-		UnPackTo(curveControlComponentT);
-		return curveControlComponentT;
-	}
-
-	public void UnPackTo(ICurveControlComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.CurveControlConfig = (CurveControlConfig.HasValue ? CurveControlConfig.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICurveControlComponent> Pack(FlatBufferBuilder builder, ICurveControlComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IChargeSlashControl> curveControlConfigOffset = ((_o.CurveControlConfig == null) ? default(Offset<IChargeSlashControl>) : IChargeSlashControl.Pack(builder, _o.CurveControlConfig));
-		return CreateICurveControlComponent(builder, _o.Disabled, curveControlConfigOffset, _o.NullMask);
 	}
 }

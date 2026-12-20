@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using AkiClient.Game.Aki.Core.Fight;
 using AkiClient.Game.Aki.UI.Manager;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Render;
 
@@ -22,6 +21,24 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 	private const double PLAYER_SPAWN_PARAM = 100.0;
 
 	private const double PLAYER_MOTORCYCLE_SPAWN_PARAM = 100.0;
+
+	private const double PLAYER_MECH_SPRINT_MOVE_TYPE_PARAM = 2.0;
+
+	private const double PLAYER_MECH_SPRINT_SPAWN_OFFSET_SCALE = 1.5;
+
+	private const double PLAYER_MECH_FLY_EFFECT_SPEED_SCALE = 1.5;
+
+	private const double PLAYER_MECH_SPRINT_EFFECT_SPEED_SCALE = 2.0;
+
+	private const double PLAYER_MECH_FLY_SPAWN_HEIGHT_OFFSET = 50.0;
+
+	private const double PLAYER_MECH_FLY_SPAWN_HORIZONTAL_EXTENT = 75.0;
+
+	private const double PLAYER_MECH_SPRINT_SPAWN_HORIZONTAL_EXTENT = 150.0;
+
+	private const double PLAYER_MECH_FLY_SPAWN_HEIGHT_RANGE = 50.0;
+
+	private const double PLAYER_MECH_SPRINT_SPAWN_HEIGHT_RANGE = 100.0;
 
 	private const int MAX_SPAWN_TYPE_COUNT = 4;
 
@@ -52,6 +69,10 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 	protected Nullable PlayerMotorcycleSpawnOffset;
 
 	protected bool OnMotorcycle;
+
+	protected bool IsMechFlying;
+
+	protected bool IsMechSprintFlying;
 
 	protected Nullable WeaponPosition;
 
@@ -222,7 +243,7 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		{
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)84, "[FoliageEffect] NDC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Effect/NiagaraDataChannel/NDCAsset/Scene/NDC_Leaves.NDC_Leaves")));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)84, "[FoliageEffect] NDC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Effect/NiagaraDataChannel/NDCAsset/Scene/NDC_Leaves.NDC_Leaves")));
 			}
 			else
 			{
@@ -233,7 +254,7 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		{
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)84, "[FoliageEffect] NDC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Effect/NiagaraDataChannel/NDCAsset/Scene/NDC_Leaves_SF.NDC_Leaves_SF")));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)84, "[FoliageEffect] NDC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Effect/NiagaraDataChannel/NDCAsset/Scene/NDC_Leaves_SF.NDC_Leaves_SF")));
 			}
 			else
 			{
@@ -244,7 +265,7 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		{
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)84, "[FoliageEffect] MPC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Render/Shaders/Scene/Interaction/MPC_NDCParameter.MPC_NDCParameter")));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)84, "[FoliageEffect] MPC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Render/Shaders/Scene/Interaction/MPC_NDCParameter.MPC_NDCParameter")));
 			}
 			else
 			{
@@ -303,7 +324,7 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 			ActorComponent = (CharacterActorComponent?)actorComponent;
 			UActorComponent componentByClass = ((AActor)Owner).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UKuroEnviInteractionComponent.StaticClass()));
 			EnviInteractionComponent = (UKuroEnviInteractionComponent?)(object)((componentByClass is UKuroEnviInteractionComponent) ? componentByClass : null);
-			kuroEnviInteractionSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectExtensions.GetWorld((UObject)(object)Owner));
+			kuroEnviInteractionSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectGlobals.GetWorld((UObject)(object)Owner));
 		}
 	}
 
@@ -326,7 +347,7 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		}
 		if (kuroEnviInteractionSystem == null || !((UnrealObject)kuroEnviInteractionSystem).IsValid())
 		{
-			kuroEnviInteractionSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectExtensions.GetWorld((UObject)(object)Owner));
+			kuroEnviInteractionSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectGlobals.GetWorld((UObject)(object)Owner));
 		}
 		if (kuroEnviInteractionSystem != null)
 		{
@@ -379,15 +400,15 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 			obj = ((entity != null) ? entity.GetComponent<BaseTagComponent>() : null);
 		}
 		BaseTagComponent baseTagComponent = (BaseTagComponent)obj;
-		if ((baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.空中状态"])) && (baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"])))
+		if (SceneCharacterInteractionState.IsAdditionalMechFlying(baseTagComponent) || ((baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.空中状态"])) && (baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"]))))
 		{
 			if (DefaultSpawnCount > 0)
 			{
-				UNiagaraDataChannelLibrary.WriteToNiagaraDataChannel((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)Owner), NDCAssetDefault, NDCSearchParam, DefaultSpawnCount, true, true, false, "TS FoliageEffect WriteToNDC Default");
+				UNiagaraDataChannelLibrary.WriteToNiagaraDataChannel((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)Owner), NDCAssetDefault, NDCSearchParam, DefaultSpawnCount, true, true, false, "TS FoliageEffect WriteToNDC Default");
 			}
 			if (SeqFrameSpawnCount > 0)
 			{
-				UNiagaraDataChannelLibrary.WriteToNiagaraDataChannel((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)Owner), NDCAssetSeqFrame, NDCSearchParam, SeqFrameSpawnCount, true, true, false, "TS FoliageEffect WriteToNDC SeqFrame");
+				UNiagaraDataChannelLibrary.WriteToNiagaraDataChannel((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)Owner), NDCAssetSeqFrame, NDCSearchParam, SeqFrameSpawnCount, true, true, false, "TS FoliageEffect WriteToNDC SeqFrame");
 			}
 		}
 	}
@@ -552,22 +573,22 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
 		if (MPCAsset == null)
 		{
 			return;
@@ -579,19 +600,28 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		if (Owner != null)
 		{
 			SetScalarParameterValueIfChanged(MPC_OnMotorcycle, OnMotorcycle ? 1 : 0);
-			SetScalarParameterValueIfChanged(MPC_PlayerSpeed, PlayerSpeed);
+			double num;
+			if (IsMechFlying)
+			{
+				num = (IsMechSprintFlying ? 2.0 : 1.5);
+			}
+			else
+			{
+				num = 1.0;
+			}
+			SetScalarParameterValueIfChanged(MPC_PlayerSpeed, PlayerSpeed * num);
 			if (PrePlayerPosition.HasValue)
 			{
-				double num = PrePlayerPosition.Value.X;
-				double num2 = PrePlayerPosition.Value.Y;
-				double num3 = PrePlayerPosition.Value.Z;
+				double num2 = PrePlayerPosition.Value.X;
+				double num3 = PrePlayerPosition.Value.Y;
+				double num4 = PrePlayerPosition.Value.Z;
 				if (OnMotorcycle && Owner.CharacterActorComponent != null && PlayerMotorcycleSpawnOffset.HasValue)
 				{
-					num += (double)PlayerMotorcycleSpawnOffset.Value.X;
-					num2 += (double)PlayerMotorcycleSpawnOffset.Value.Y;
-					num3 += (double)PlayerMotorcycleSpawnOffset.Value.Z;
+					num2 += (double)PlayerMotorcycleSpawnOffset.Value.X;
+					num3 += (double)PlayerMotorcycleSpawnOffset.Value.Y;
+					num4 += (double)PlayerMotorcycleSpawnOffset.Value.Z;
 				}
-				SetVectorParameterValueIfChanged(MPC_PlayerSpawnPosition, num, num2, num3, 0.0);
+				SetVectorParameterValueIfChanged(MPC_PlayerSpawnPosition, num2, num3, num4, 0.0);
 			}
 			if (WeaponVelocity.HasValue)
 			{
@@ -612,22 +642,10 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0335: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0359: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0397: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0417: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0435: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0459: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0497: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0313: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
 		if (MPCAsset == null)
 		{
 			return 0;
@@ -662,10 +680,10 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		SetScalarParameterValueIfChanged(MPC_SpawnNum, num2);
 		if (Owner != null)
 		{
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset0, WeightSpawnArrayDefault[0].Item2.PlayerSpawnOffset.X, WeightSpawnArrayDefault[0].Item2.PlayerSpawnOffset.Y, WeightSpawnArrayDefault[0].Item2.PlayerSpawnOffset.Z, 0.0);
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset1, WeightSpawnArrayDefault[Math.Min(1, num - 1)].Item2.PlayerSpawnOffset.X, WeightSpawnArrayDefault[Math.Min(1, num - 1)].Item2.PlayerSpawnOffset.Y, WeightSpawnArrayDefault[Math.Min(1, num - 1)].Item2.PlayerSpawnOffset.Z, 0.0);
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset2, WeightSpawnArrayDefault[Math.Min(2, num - 1)].Item2.PlayerSpawnOffset.X, WeightSpawnArrayDefault[Math.Min(2, num - 1)].Item2.PlayerSpawnOffset.Y, WeightSpawnArrayDefault[Math.Min(2, num - 1)].Item2.PlayerSpawnOffset.Z, 0.0);
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset3, WeightSpawnArrayDefault[Math.Min(3, num - 1)].Item2.PlayerSpawnOffset.X, WeightSpawnArrayDefault[Math.Min(3, num - 1)].Item2.PlayerSpawnOffset.Y, WeightSpawnArrayDefault[Math.Min(3, num - 1)].Item2.PlayerSpawnOffset.Z, 0.0);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset0, WeightSpawnArrayDefault[0].Item2);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset1, WeightSpawnArrayDefault[Math.Min(1, num - 1)].Item2);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset2, WeightSpawnArrayDefault[Math.Min(2, num - 1)].Item2);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset3, WeightSpawnArrayDefault[Math.Min(3, num - 1)].Item2);
 			SetVectorParameterValueIfChanged(MPC_PlayerPercent0123, x3, y, z3, w2);
 		}
 		return (int)MathUtils.Instance.GetFloatPointCeil(GetTotalSpawnCount(WeightSpawnArrayDefault, num), 0);
@@ -677,22 +695,10 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0335: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0359: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0397: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0417: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0435: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0459: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0497: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0313: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
 		if (MPCAsset == null)
 		{
 			return 0;
@@ -727,13 +733,34 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 		SetScalarParameterValueIfChanged(MPC_SpawnNum_SF, num2);
 		if (Owner != null)
 		{
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset0_SF, WeightSpawnArraySeqFrame[0].Item2.PlayerSpawnOffset.X, WeightSpawnArraySeqFrame[0].Item2.PlayerSpawnOffset.Y, WeightSpawnArraySeqFrame[0].Item2.PlayerSpawnOffset.Z, 0.0);
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset1_SF, WeightSpawnArraySeqFrame[Math.Min(1, num - 1)].Item2.PlayerSpawnOffset.X, WeightSpawnArraySeqFrame[Math.Min(1, num - 1)].Item2.PlayerSpawnOffset.Y, WeightSpawnArraySeqFrame[Math.Min(1, num - 1)].Item2.PlayerSpawnOffset.Z, 0.0);
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset2_SF, WeightSpawnArraySeqFrame[Math.Min(2, num - 1)].Item2.PlayerSpawnOffset.X, WeightSpawnArraySeqFrame[Math.Min(2, num - 1)].Item2.PlayerSpawnOffset.Y, WeightSpawnArraySeqFrame[Math.Min(2, num - 1)].Item2.PlayerSpawnOffset.Z, 0.0);
-			SetVectorParameterValueIfChanged(MPC_PlayerSpawnOffset3_SF, WeightSpawnArraySeqFrame[Math.Min(3, num - 1)].Item2.PlayerSpawnOffset.X, WeightSpawnArraySeqFrame[Math.Min(3, num - 1)].Item2.PlayerSpawnOffset.Y, WeightSpawnArraySeqFrame[Math.Min(3, num - 1)].Item2.PlayerSpawnOffset.Z, 0.0);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset0_SF, WeightSpawnArraySeqFrame[0].Item2);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset1_SF, WeightSpawnArraySeqFrame[Math.Min(1, num - 1)].Item2);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset2_SF, WeightSpawnArraySeqFrame[Math.Min(2, num - 1)].Item2);
+			SetPlayerSpawnOffset(MPC_PlayerSpawnOffset3_SF, WeightSpawnArraySeqFrame[Math.Min(3, num - 1)].Item2);
 			SetVectorParameterValueIfChanged(MPC_PlayerPercent0123_SF, x3, y, z3, w2);
 		}
 		return (int)MathUtils.Instance.GetFloatPointCeil(GetTotalSpawnCount(WeightSpawnArraySeqFrame, num), 0);
+	}
+
+	private void SetPlayerSpawnOffset(FName paramName, FKuroInteractionEffectNDCConfigBase config)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		FVector playerSpawnOffset = config.PlayerSpawnOffset;
+		double num = playerSpawnOffset.X;
+		double num2 = playerSpawnOffset.Y;
+		double num3 = playerSpawnOffset.Z;
+		if (IsMechFlying)
+		{
+			double num4 = (IsMechSprintFlying ? 150.0 : 75.0);
+			double num5 = (IsMechSprintFlying ? 100.0 : 50.0);
+			num += MathUtils.Instance.GetRandomDoubleNumber(0.0 - num4, num4);
+			num2 += MathUtils.Instance.GetRandomDoubleNumber(0.0 - num4, num4);
+			num3 += 50.0 + MathUtils.Instance.GetRandomDoubleNumber(0.0, num5);
+		}
+		SetVectorParameterValueIfChanged(paramName, num, num2, num3, (config.LeafTextureIndex == 1) ? 1 : 0);
 	}
 
 	private double CalcWeaponSpawn()
@@ -750,22 +777,27 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 
 	private void UpdatePlayerState()
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsReady)
 		{
 			return;
@@ -783,12 +815,23 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 			obj = ((entity != null) ? entity.GetComponent<BaseTagComponent>() : null);
 		}
 		BaseTagComponent baseTagComponent = (BaseTagComponent)obj;
-		if (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.驾驶期间"]))
+		bool flag = SceneCharacterInteractionState.IsAdditionalMech(baseTagComponent);
+		bool flag2 = SceneCharacterInteractionState.IsAdditionalMechFlying(baseTagComponent);
+		bool flag3 = flag2 && SceneCharacterInteractionState.IsAdditionalMechSprinting(baseTagComponent);
+		IsMechFlying = flag2;
+		IsMechSprintFlying = flag3;
+		if ((baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.驾驶期间"]) ?? false) | flag | flag2)
 		{
-			PlayerMoveTypeParam = 1.0;
+			PlayerMoveTypeParam = (flag3 ? 2.0 : 1.0);
 			OnMotorcycle = true;
 			FVectorDouble val2;
-			if (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.冲刺"]))
+			if (flag3)
+			{
+				FVectorDouble value = val.Value;
+				val2 = (ref value) * (PlayerSpeed * 1.5);
+				PlayerMotorcycleSpawnOffset = val2.ToVector();
+			}
+			else if (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.冲刺"]))
 			{
 				FVectorDouble value = val.Value;
 				val2 = (ref value) * (PlayerSpeed * 1.5);
@@ -880,7 +923,7 @@ public class SceneCharacterFoliageEffect : IStaticVariableResetter
 			if (!ScalarParameterCache.TryGetValue(key, out var value2) || value2 != value)
 			{
 				ScalarParameterCache[key] = value;
-				UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)Owner), MPCAsset, paramName, (float)value);
+				UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)Owner), MPCAsset, paramName, (float)value);
 			}
 		}
 	}

@@ -13,9 +13,9 @@ public sealed class TeleportUpdateNotify : IMessage<TeleportUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 14;
+	public const int IdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class TeleportUpdateNotify : IMessage<TeleportUpdateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112 && num != 114)
+			if (num != 16 && num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

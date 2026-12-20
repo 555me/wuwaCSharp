@@ -7,6 +7,7 @@ public enum EResType
 {
 	Launcher,
 	Resource,
+	Shader,
 	Lang,
 	Video,
 	[EnumStringMember("Option")]

@@ -11,11 +11,11 @@ public sealed class GetLevelPlayRewardsRequest : IMessage<GetLevelPlayRewardsReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 15;
+	public const int InstIdFieldNumber = 11;
 
 	private int instId_;
 
-	public const int LevelPlayIdFieldNumber = 9;
+	public const int LevelPlayIdFieldNumber = 6;
 
 	private int levelPlayId_;
 
@@ -153,12 +153,12 @@ public sealed class GetLevelPlayRewardsRequest : IMessage<GetLevelPlayRewardsReq
 	{
 		if (LevelPlayId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(LevelPlayId);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class GetLevelPlayRewardsRequest : IMessage<GetLevelPlayRewardsReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 48u:
 				LevelPlayId = input.ReadInt32();
 				break;
-			case 120u:
+			case 88u:
 				InstId = input.ReadInt32();
 				break;
 			}

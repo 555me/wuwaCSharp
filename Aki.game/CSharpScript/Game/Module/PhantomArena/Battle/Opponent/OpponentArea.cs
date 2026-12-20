@@ -1456,7 +1456,7 @@ public class OpponentArea
 						}
 						break;
 					}
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "已经退出副本,不执行后续逻辑", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "已经退出副本,不执行后续逻辑", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 					IL_009f:
 					val.GetResult();

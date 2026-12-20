@@ -239,11 +239,11 @@ public class CountDownTimer : LogicTreeTimerBase
 
 	private void OpenCountDownUi()
 	{
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Expected I4, but got Unknown
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017a: Expected I4, but got Unknown
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		double remainTime = GetRemainTime();
 		if (remainTime <= 0.0)
 		{
@@ -252,7 +252,7 @@ public class CountDownTimer : LogicTreeTimerBase
 			buffer[0] = ("开始时间", TimerStartTime);
 			buffer[1] = ("结束时间", TimerEndTime);
 			buffer[2] = ("treeIncId", TreeId);
-			instance.Info((ELogModule)125, (ELogAuthor)19, "倒计时剩余时间不足", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)128, (ELogAuthor)19, "倒计时剩余时间不足", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		Dictionary<ETimerUiType, int> countDownTimerViewMap = GeneralLogicTreeModel.Instance.CountDownTimerViewMap;
@@ -265,7 +265,7 @@ public class CountDownTimer : LogicTreeTimerBase
 		buffer2[0] = ("开始时间", TimerStartTime);
 		buffer2[1] = ("结束时间", TimerEndTime);
 		buffer2[2] = ("treeIncId", TreeId);
-		instance2.Info((ELogModule)125, (ELogAuthor)19, "倒计时开始", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)128, (ELogAuthor)19, "倒计时开始", (ReadOnlySpan<(string, object)>)buffer2);
 		ETimerUiType uiType = UiType;
 		switch ((int)uiType)
 		{

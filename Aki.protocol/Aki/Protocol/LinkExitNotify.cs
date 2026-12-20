@@ -11,15 +11,15 @@ public sealed class LinkExitNotify : IMessage<LinkExitNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReasonFieldNumber = 1;
+	public const int ReasonFieldNumber = 14;
 
 	private ELinkExitReason reason_;
 
-	public const int PlayerIdFieldNumber = 10;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
-	public const int StepFieldNumber = 14;
+	public const int StepFieldNumber = 8;
 
 	private int step_;
 
@@ -178,20 +178,20 @@ public sealed class LinkExitNotify : IMessage<LinkExitNotify>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != ELinkExitReason.LinkExitNormal)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Reason);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(PlayerId);
 		}
 		if (Step != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Step);
+		}
+		if (Reason != ELinkExitReason.LinkExitNormal)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class LinkExitNotify : IMessage<LinkExitNotify>, IMessage, IEquata
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				Reason = (ELinkExitReason)input.ReadEnum();
-				break;
-			case 80u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 112u:
+			case 64u:
 				Step = input.ReadInt32();
+				break;
+			case 112u:
+				Reason = (ELinkExitReason)input.ReadEnum();
 				break;
 			}
 		}

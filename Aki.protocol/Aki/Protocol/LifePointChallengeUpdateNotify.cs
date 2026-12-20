@@ -13,9 +13,9 @@ public sealed class LifePointChallengeUpdateNotify : IMessage<LifePointChallenge
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengesFieldNumber = 14;
+	public const int ChallengesFieldNumber = 6;
 
-	private static readonly FieldCodec<LifePointChallengeData> _repeated_challenges_codec = FieldCodec.ForMessage<LifePointChallengeData>(114u, LifePointChallengeData.Parser);
+	private static readonly FieldCodec<LifePointChallengeData> _repeated_challenges_codec = FieldCodec.ForMessage<LifePointChallengeData>(50u, LifePointChallengeData.Parser);
 
 	private readonly RepeatedField<LifePointChallengeData> challenges_ = new RepeatedField<LifePointChallengeData>();
 
@@ -160,7 +160,7 @@ public sealed class LifePointChallengeUpdateNotify : IMessage<LifePointChallenge
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

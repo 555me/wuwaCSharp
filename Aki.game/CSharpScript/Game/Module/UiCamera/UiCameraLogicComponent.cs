@@ -64,6 +64,12 @@ public class UiCameraLogicComponent : UiCameraComponent
 
 	private bool DynamicCameraInitialized;
 
+	private bool KeepFloorReflection;
+
+	private int CachedReflectionRoleId = -1;
+
+	private bool CachedIsAlwaysReflectionRole;
+
 	private int StateVersion;
 
 	public FVectorDouble SourceLocation
@@ -190,6 +196,20 @@ public class UiCameraLogicComponent : UiCameraComponent
 	public void SetNeedFloorReflection(bool state)
 	{
 		NeedFloorReflection = state;
+	}
+
+	public void SetKeepFloorReflection(bool state)
+	{
+		if (KeepFloorReflection != state)
+		{
+			KeepFloorReflection = state;
+			RefreshFloorReflection();
+		}
+	}
+
+	public override void Clear()
+	{
+		SetKeepFloorReflection(state: false);
 	}
 
 	public void UpdateData(FVector sourceLocation, float cameraFloatMaxOffset, float cameraFloatMinOffset, float cameraFloatMaxArmLength, float cameraFloatMinArmLength)
@@ -388,11 +408,28 @@ public class UiCameraLogicComponent : UiCameraComponent
 
 	private void RefreshFloorReflection()
 	{
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		if (NeedFloorReflection)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		if (!Owner.IsEntered)
 		{
+			return;
+		}
+		if (KeepFloorReflection)
+		{
+			UiSceneUtils.SetSceneFloorReflection(isShow: true, isForce: false);
+		}
+		else
+		{
+			if (!NeedFloorReflection)
+			{
+				return;
+			}
+			if (IsAlwaysReflectionRoleShowing())
+			{
+				UiSceneUtils.SetSceneFloorReflection(isShow: true, isForce: false);
+				return;
+			}
 			FVectorDouble sourceLocation = SourceLocation;
 			sourceLocation.Z += 30.0;
 			bool flag = HudUnitUtils.PositionUtil.ProjectWorldToScreen(sourceLocation, ReflectionScreenPosition);
@@ -403,6 +440,31 @@ public class UiCameraLogicComponent : UiCameraComponent
 			}
 			UiSceneUtils.SetSceneFloorReflection(flag, isForce: false);
 		}
+	}
+
+	private bool IsAlwaysReflectionRoleShowing()
+	{
+		if (!UiSceneManager.Instance.HasRoleSystemRoleActor())
+		{
+			return false;
+		}
+		UiModelBase uiModelBase = UiSceneManager.Instance.GetRoleSystemRoleActor()?.Model;
+		UiModelDataComponent uiModelDataComponent = uiModelBase?.GetComponent<UiModelDataComponent>();
+		if (uiModelDataComponent == null)
+		{
+			return false;
+		}
+		if (!((uiModelDataComponent.GetModelLoadState() == EUiModelLoadState.IsLoading) ? (uiModelDataComponent.GetLoadingVisible() != false) : uiModelDataComponent.GetVisible()))
+		{
+			return false;
+		}
+		int num = uiModelBase.GetComponent<UiRoleDataComponent>()?.RoleConfigId ?? 0;
+		if (num != CachedReflectionRoleId)
+		{
+			CachedReflectionRoleId = num;
+			CachedIsAlwaysReflectionRole = UiRoleUtils.IsAlwaysEnableReflectionRole(num);
+		}
+		return CachedIsAlwaysReflectionRole;
 	}
 
 	private static float WrapAngle(float angle)

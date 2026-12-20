@@ -28,7 +28,7 @@ public class LevelEventStopUiScreenEffect : LevelEventBase
 			EffectScreenPlayData_C loadedAsset = ResourceSystem.Instance.GetLoadedAsset<EffectScreenPlayData_C>(val.EffectDaPath);
 			if (loadedAsset == null)
 			{
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)40, "[LevelEventStopUiScreenEffect] 特效资源未加载, 无法获取End时间", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)40, "[LevelEventStopUiScreenEffect] 特效资源未加载, 无法获取End时间", default(ReadOnlySpan<(string, object)>));
 				FinishExecute(value: true);
 				return;
 			}

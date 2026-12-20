@@ -11,6 +11,7 @@ public static class ETeleControlDestroyConditionExtensions
 			ETeleControlDestroyCondition.LetGo => "LetGo", 
 			ETeleControlDestroyCondition.CreateBullet => "CreateBullet", 
 			ETeleControlDestroyCondition.Throw => "Throw", 
+			ETeleControlDestroyCondition.ThrowNotMatched => "ThrowNotMatched", 
 			_ => value.ToString(), 
 		};
 	}
@@ -42,6 +43,9 @@ public static class ETeleControlDestroyConditionExtensions
 		case "Throw":
 			value = ETeleControlDestroyCondition.Throw;
 			return true;
+		case "ThrowNotMatched":
+			value = ETeleControlDestroyCondition.ThrowNotMatched;
+			return true;
 		default:
 			value = ETeleControlDestroyCondition.LetGo;
 			return false;
@@ -50,21 +54,22 @@ public static class ETeleControlDestroyConditionExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[3] { "LetGo", "CreateBullet", "Throw" };
+		return new string[4] { "LetGo", "CreateBullet", "Throw", "ThrowNotMatched" };
 	}
 
 	public static ETeleControlDestroyCondition[] GetValues()
 	{
-		return new ETeleControlDestroyCondition[3]
+		return new ETeleControlDestroyCondition[4]
 		{
 			ETeleControlDestroyCondition.LetGo,
 			ETeleControlDestroyCondition.CreateBullet,
-			ETeleControlDestroyCondition.Throw
+			ETeleControlDestroyCondition.Throw,
+			ETeleControlDestroyCondition.ThrowNotMatched
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[3] { "LetGo", "CreateBullet", "Throw" };
+		return new string[4] { "LetGo", "CreateBullet", "Throw", "ThrowNotMatched" };
 	}
 }

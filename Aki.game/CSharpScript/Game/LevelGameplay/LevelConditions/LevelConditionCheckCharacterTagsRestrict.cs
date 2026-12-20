@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
@@ -42,8 +41,7 @@ public class LevelConditionCheckCharacterTagsRestrict : LevelConditionBase, ISta
 		{
 			return new List<string>();
 		}
-		return raw.TrimStart('[').TrimEnd(']').Split(',')
-			.ToList();
+		return NoLinq.ToList<string>((IEnumerable<string>)raw.TrimStart('[').TrimEnd(']').Split(','));
 	}
 
 	public static List<string> GetTagNames(Condition inConditionInfo)
@@ -198,7 +196,7 @@ public class LevelConditionCheckCharacterTagsRestrict : LevelConditionBase, ISta
 		BaseTagComponent tagComp = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
 		if (tagComp == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)88, "[CheckRoleStateTag]无法获取当前角色BaseTagComponent组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)88, "[CheckRoleStateTag]无法获取当前角色BaseTagComponent组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		bool flag = true;

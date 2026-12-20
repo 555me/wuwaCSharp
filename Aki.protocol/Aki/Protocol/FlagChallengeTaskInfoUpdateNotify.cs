@@ -13,9 +13,9 @@ public sealed class FlagChallengeTaskInfoUpdateNotify : IMessage<FlagChallengeTa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConditionTasksFieldNumber = 15;
+	public const int ConditionTasksFieldNumber = 12;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_conditionTasks_codec = FieldCodec.ForMessage<ConditionTask>(122u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_conditionTasks_codec = FieldCodec.ForMessage<ConditionTask>(98u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> conditionTasks_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class FlagChallengeTaskInfoUpdateNotify : IMessage<FlagChallengeTa
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

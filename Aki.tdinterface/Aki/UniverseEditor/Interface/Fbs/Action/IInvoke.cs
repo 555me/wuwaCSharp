@@ -34,11 +34,6 @@ public struct IInvoke : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInvoke GetRootAsIInvoke(ByteBuffer _bb)
 	{
 		return GetRootAsIInvoke(_bb, default);
@@ -60,68 +55,5 @@ public struct IInvoke : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInvoke> CreateIInvoke(FlatBufferBuilder builder, int Who = 0, Offset<IActionInfo> ActionInfoOffset = default(Offset<IActionInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddActionInfo(builder, ActionInfoOffset);
-		AddWho(builder, Who);
-		return EndIInvoke(builder);
-	}
-
-	public static void StartIInvoke(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddWho(FlatBufferBuilder builder, int who)
-	{
-		builder.AddInt(0, who, 0);
-	}
-
-	public static void AddActionInfo(FlatBufferBuilder builder, Offset<IActionInfo> actionInfoOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, actionInfoOffset.Value, 0);
-	}
-
-	public static Offset<IInvoke> EndIInvoke(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInvoke>(builder.EndTable());
-	}
-
-	public IInvokeT UnPack()
-	{
-		IInvokeT invokeT = new IInvokeT();
-		UnPackTo(invokeT);
-		return invokeT;
-	}
-
-	public void UnPackTo(IInvokeT _o)
-	{
-		_o.Who = Who;
-		_o.ActionInfo = (ActionInfo.HasValue ? ActionInfo.Value.UnPack() : null);
-	}
-
-	public static Offset<IInvoke> Pack(FlatBufferBuilder builder, IInvokeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IActionInfo> actionInfoOffset = ((_o.ActionInfo == null) ? default(Offset<IActionInfo>) : IActionInfo.Pack(builder, _o.ActionInfo));
-		return CreateIInvoke(builder, _o.Who, actionInfoOffset);
 	}
 }

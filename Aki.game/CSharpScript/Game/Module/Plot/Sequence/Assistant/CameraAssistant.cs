@@ -21,7 +21,7 @@ public class CameraAssistant : SeqBaseAssistant
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAllStopPromise_003Ed__12 : IAsyncStateMachine
+	private struct _003CAllStopPromise_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -66,7 +66,7 @@ public class CameraAssistant : SeqBaseAssistant
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAllStopPromise_003Ed__12>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAllStopPromise_003Ed__13>(ref val, ref this);
 							return;
 						}
 						goto IL_0099;
@@ -114,7 +114,7 @@ public class CameraAssistant : SeqBaseAssistant
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSwitchToDynamicStreamingSource_003Ed__14 : IAsyncStateMachine
+	private struct _003CSwitchToDynamicStreamingSource_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -149,7 +149,7 @@ public class CameraAssistant : SeqBaseAssistant
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSwitchToDynamicStreamingSource_003Ed__14>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSwitchToDynamicStreamingSource_003Ed__15>(ref val, ref this);
 						return;
 					}
 				}
@@ -201,6 +201,8 @@ public class CameraAssistant : SeqBaseAssistant
 
 	private readonly Dictionary<string, UMatineeCameraShake> CameraShake = new Dictionary<string, UMatineeCameraShake>();
 
+	private readonly List<UMatineeCameraShake> DirectCameraShakes = new List<UMatineeCameraShake>();
+
 	private readonly Vector FightCameraAnchorLocation = Vector.Create();
 
 	private BP_KuroStreamingSourceProxy_Seq_C? DynamicStreamingSourceProxy;
@@ -211,17 +213,20 @@ public class CameraAssistant : SeqBaseAssistant
 
 	private readonly FightCameraDitherSuppressor DitherSuppressor = new FightCameraDitherSuppressor();
 
+	private readonly PlotBlendOutUiHider BlendOutUiHider = new PlotBlendOutUiHider();
+
 	public override void PreAllPlay(Action<bool>? callback = null)
 	{
-		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+		BlendOutUiHider.Release();
 		UpdateFollowSequencePlayerCameraAnchor();
 		if (!Model.IsViewTargetControl)
 		{
@@ -269,7 +274,7 @@ public class CameraAssistant : SeqBaseAssistant
 			{
 				if (!success)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "进入UI黑边失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "进入UI黑边失败", default(ReadOnlySpan<(string, object)>));
 					Model.EnablingUiBlend = false;
 				}
 			});
@@ -333,7 +338,7 @@ public class CameraAssistant : SeqBaseAssistant
 			ULevelSequence sequence = Model.CurLevelSeqActor.GetSequence();
 			if (!UKuroSequenceRuntimeFunctionLibrary.GetFrameTransformByTag((UMovieSceneSequence)(object)sequence, SequenceDefine.CAMERA_TAG, UKuroSequenceRuntimeFunctionLibrary.GetPlaybackStart((UMovieSceneSequence)(object)sequence), ref val4))
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "未能获取到Sequence起始帧的相机Transform，无法启用起始帧过渡", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "未能获取到Sequence起始帧的相机Transform，无法启用起始帧过渡", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -369,13 +374,13 @@ public class CameraAssistant : SeqBaseAssistant
 
 	public override void AllStop(Action<bool>? callback = null)
 	{
-		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024c: Unknown result type (might be due to invalid IL or missing references)
 		EachStop();
 		if (!Model.IsViewTargetControl || (Model.IsSeamless && FlowController.Instance.CollectSeamlessFinalize(ESeamlessFinalizeFlag.ExitMovieMode)))
 		{
@@ -409,61 +414,65 @@ public class CameraAssistant : SeqBaseAssistant
 			uiCameraComponent.SetCameraFieldOfView(savedSeqCameraThings.FieldOfView);
 			CameraController.Instance.ExitCameraMode(ECustomCameraMode.Sequence, 0f, (EViewTargetBlendFunction)0);
 			orCreateCamera.Enter(0f, (EViewTargetBlendFunction)0);
+			return;
+		}
+		BP_CineCamera_C cineCamera = CameraModel.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera;
+		((ACineCameraActor)cineCamera).LookatTrackingSettings.bEnableLookAtTracking = false;
+		if (Model.Config.ResetCamera == true)
+		{
+			CameraBlueprintFunctionLibrary.ResetFightCameraPitchAndArmLength();
 		}
 		else
 		{
-			((ACineCameraActor)CameraModel.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera).LookatTrackingSettings.bEnableLookAtTracking = false;
-			if (Model.Config.ResetCamera == true)
-			{
-				CameraBlueprintFunctionLibrary.ResetFightCameraPitchAndArmLength();
-			}
-			else
-			{
-				FRotator rotation = ((AActor)CameraController.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera).K2_GetActorRotation();
-				rotation.Roll = 0f;
-				CameraController.Instance.MainModel.FightCamera.LogicComponent.SetRotation(rotation);
-			}
-			float cameraBlendOutTime = Model.SequenceData.CameraBlendOutTime;
-			ControllingView = false;
-			if (cameraBlendOutTime == 0f)
-			{
-				SequenceController.Instance.DisableMotionBlurAwhile();
-			}
-			else
-			{
-				DitherSuppressor.Begin(cameraBlendOutTime);
-			}
-			if (Model.EnablingUiBlend)
-			{
-				ExitMovieModeParams param2 = new ExitMovieModeParams
-				{
-					BlendTime = cameraBlendOutTime
-				};
-				MovieModeController.Instance.ExitMovieMode(param2);
-				Model.EnablingUiBlend = false;
-			}
-			CameraController.Instance.ExitCameraMode(ECustomCameraMode.Sequence, cameraBlendOutTime, (EViewTargetBlendFunction)0);
+			FRotator rotation = ((AActor)CameraController.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera).K2_GetActorRotation();
+			rotation.Roll = 0f;
+			CameraController.Instance.MainModel.FightCamera.LogicComponent.SetRotation(rotation);
 		}
+		float cameraBlendOutTime = Model.SequenceData.CameraBlendOutTime;
+		ControllingView = false;
+		if (cameraBlendOutTime == 0f)
+		{
+			SequenceController.Instance.DisableMotionBlurAwhile();
+		}
+		else
+		{
+			DitherSuppressor.Begin(cameraBlendOutTime);
+			if (!Model.EnablingUiBlend)
+			{
+				BlendOutUiHider.Begin(cameraBlendOutTime, ((ACineCameraActor)cineCamera).GetCineCameraComponent());
+			}
+		}
+		if (Model.EnablingUiBlend)
+		{
+			ExitMovieModeParams param2 = new ExitMovieModeParams
+			{
+				BlendTime = cameraBlendOutTime
+			};
+			MovieModeController.Instance.ExitMovieMode(param2);
+			Model.EnablingUiBlend = false;
+		}
+		CameraController.Instance.ExitCameraMode(ECustomCameraMode.Sequence, cameraBlendOutTime, (EViewTargetBlendFunction)0);
 	}
 
-	[AsyncStateMachine(typeof(_003CAllStopPromise_003Ed__12))]
+	[AsyncStateMachine(typeof(_003CAllStopPromise_003Ed__13))]
 	public override UniTask<bool> AllStopPromise()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CAllStopPromise_003Ed__12 obj = default;
+		_003CAllStopPromise_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAllStopPromise_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAllStopPromise_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public override void End()
 	{
-		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
 		ClearFightCameraAnchorOverride();
+		ClearAllCameraShakes();
 		if (!Model.IsViewTargetControl)
 		{
 			return;
@@ -495,13 +504,6 @@ public class CameraAssistant : SeqBaseAssistant
 			MovementLockController.Instance.Unlock();
 		}
 		((ACineCameraActor)CameraModel.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera).LookatTrackingSettings.bEnableLookAtTracking = false;
-		foreach (KeyValuePair<string, UMatineeCameraShake> item in CameraShake)
-		{
-			_ = item.Key;
-			UMatineeCameraShake value = item.Value;
-			Global.CharacterCameraManager.StopCameraShake((UCameraShakeBase)(object)value, true);
-		}
-		CameraShake.Clear();
 		if (ControllingView && !FlowController.Instance.CollectSeamlessFinalize(ESeamlessFinalizeFlag.ExitSequenceCamera))
 		{
 			CameraController.Instance.ExitCameraMode(ECustomCameraMode.Sequence, 0f, (EViewTargetBlendFunction)0);
@@ -517,18 +519,18 @@ public class CameraAssistant : SeqBaseAssistant
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSwitchToDynamicStreamingSource_003Ed__14))]
+	[AsyncStateMachine(typeof(_003CSwitchToDynamicStreamingSource_003Ed__15))]
 	private UniTask SwitchToDynamicStreamingSource(BP_KuroStreamingSourceProxy_Seq_C proxy)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSwitchToDynamicStreamingSource_003Ed__14 obj = default;
+		_003CSwitchToDynamicStreamingSource_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.proxy = proxy;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSwitchToDynamicStreamingSource_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSwitchToDynamicStreamingSource_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -633,5 +635,55 @@ public class CameraAssistant : SeqBaseAssistant
 				CameraShake.Remove(key);
 			}
 		}
+	}
+
+	public void PlayCameraShake(TSubclassOf<UMatineeCameraShake> shakeClass, float scale = 1f)
+	{
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		if (!shakeClass.IsValid())
+		{
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "直接播放相机震动失败: 震屏配置无效", default(ReadOnlySpan<(string, object)>));
+			return;
+		}
+		DirectCameraShakes.RemoveAll((UMatineeCameraShake shake) => !((UnrealObject)shake).IsValid() || shake.OscillatorTimeRemaining <= 0f);
+		UMatineeCameraShake val = Global.CharacterCameraManager.StartMatineeCameraShake(shakeClass, scale, (ECameraShakePlaySpace)0, default(FRotator), 1f);
+		if (val != null)
+		{
+			DirectCameraShakes.Add(val);
+		}
+	}
+
+	private void ClearAllCameraShakes()
+	{
+		if (CameraShake.Count == 0 && DirectCameraShakes.Count == 0)
+		{
+			return;
+		}
+		APlayerCameraManager characterCameraManager = Global.CharacterCameraManager;
+		if (characterCameraManager == null)
+		{
+			CameraShake.Clear();
+			DirectCameraShakes.Clear();
+			return;
+		}
+		foreach (KeyValuePair<string, UMatineeCameraShake> item in CameraShake)
+		{
+			characterCameraManager.StopCameraShake((UCameraShakeBase)(object)item.Value, true);
+		}
+		CameraShake.Clear();
+		if (DirectCameraShakes.Count == 0)
+		{
+			return;
+		}
+		foreach (UMatineeCameraShake directCameraShake in DirectCameraShakes)
+		{
+			if (((UnrealObject)directCameraShake).IsValid())
+			{
+				characterCameraManager.StopCameraShake((UCameraShakeBase)(object)directCameraShake, true);
+			}
+		}
+		DirectCameraShakes.Clear();
 	}
 }

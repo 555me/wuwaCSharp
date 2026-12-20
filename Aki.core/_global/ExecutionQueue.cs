@@ -220,7 +220,7 @@ public class ExecutionQueue
 
 	private const bool EXECUTION_QUEUE_ENABLE = true;
 
-	private int Handle;
+	private int Handle = 1;
 
 	private bool Executing;
 

@@ -35,6 +35,8 @@ public class BulletDataRender
 
 	private Nullable AttackerCameraShakeOnHitWeakPointInternal;
 
+	private bool? AiControlEffectiveInternal;
+
 	private Nullable OnHitMaterialEffectInternal;
 
 	public FName VictimCameraShakeOnHit
@@ -280,6 +282,18 @@ public class BulletDataRender
 		}
 	}
 
+	public bool AiControlEffective
+	{
+		get
+		{
+			if (!AiControlEffectiveInternal.HasValue)
+			{
+				AiControlEffectiveInternal = Data.AI控制时生效;
+			}
+			return AiControlEffectiveInternal.Value;
+		}
+	}
+
 	public FName OnHitMaterialEffect
 	{
 		get
@@ -306,7 +320,7 @@ public class BulletDataRender
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 		_ = EffectBullet;
 		_ = HandOverParentEffect;
 		_ = CameraShakeCountMax;
@@ -321,6 +335,7 @@ public class BulletDataRender
 		_ = EffectStopInsteadDestroy;
 		_ = CameraShakeToSummonOwner;
 		_ = AttackerCameraShakeOnHitWeakPoint;
+		_ = AiControlEffective;
 		_ = OnHitMaterialEffect;
 		return true;
 	}

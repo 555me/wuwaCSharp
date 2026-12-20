@@ -13,9 +13,9 @@ public sealed class EnergyUpdateNotify : IMessage<EnergyUpdateNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UpdateInfoListFieldNumber = 14;
+	public const int UpdateInfoListFieldNumber = 9;
 
-	private static readonly FieldCodec<EnergyInfo> _repeated_updateInfoList_codec = FieldCodec.ForMessage<EnergyInfo>(114u, EnergyInfo.Parser);
+	private static readonly FieldCodec<EnergyInfo> _repeated_updateInfoList_codec = FieldCodec.ForMessage<EnergyInfo>(74u, EnergyInfo.Parser);
 
 	private readonly RepeatedField<EnergyInfo> updateInfoList_ = new RepeatedField<EnergyInfo>();
 
@@ -160,7 +160,7 @@ public sealed class EnergyUpdateNotify : IMessage<EnergyUpdateNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

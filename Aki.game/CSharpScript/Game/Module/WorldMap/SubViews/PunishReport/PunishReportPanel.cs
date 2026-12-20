@@ -257,7 +257,7 @@ public class PunishReportPanel : WorldMapSecondaryUiLayoutA
 		Nullable config = ConfigMapMarkByMarkId.GetConfig(num, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "缺少标记配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)num)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "缺少标记配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)num)));
 			return;
 		}
 		MapMark value = config.Value;

@@ -102,12 +102,12 @@ public class RailControlData : IRailControlData
 		int splinePointsNum = splineCurve.GetSplinePointsNum();
 		if (splinePointsNum <= 0)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 样条点数量非法", new ReadOnlySpan<(string, object)>(("Id", (object)PbDataId)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 样条点数量非法", new ReadOnlySpan<(string, object)>(("Id", (object)PbDataId)));
 			return;
 		}
 		if (PointsRadius == null || PointsMaxAngle == null || PointsRadius.Count != splinePointsNum || PointsMaxAngle.Count != splinePointsNum || PointsQuat == null || PointsQuat.Count != splinePointsNum)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 配置半径和样条点数量不对应", new ReadOnlySpan<(string, object)>(("Id", (object)PbDataId)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 配置半径和样条点数量不对应", new ReadOnlySpan<(string, object)>(("Id", (object)PbDataId)));
 			return;
 		}
 		if (splinePointsNum == 1)

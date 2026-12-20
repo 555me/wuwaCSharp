@@ -11,7 +11,7 @@ public sealed class PhantomUpdateNotify : IMessage<PhantomUpdateNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TotalCostFieldNumber = 14;
+	public const int TotalCostFieldNumber = 13;
 
 	private int totalCost_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomUpdateNotify : IMessage<PhantomUpdateNotify>, IMessag
 	{
 		if (TotalCost != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(TotalCost);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomUpdateNotify : IMessage<PhantomUpdateNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

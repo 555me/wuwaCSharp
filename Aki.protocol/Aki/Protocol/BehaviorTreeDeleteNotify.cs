@@ -13,9 +13,9 @@ public sealed class BehaviorTreeDeleteNotify : IMessage<BehaviorTreeDeleteNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeIncIdsFieldNumber = 8;
+	public const int TreeIncIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<long> _repeated_treeIncIds_codec = FieldCodec.ForInt64(66u);
+	private static readonly FieldCodec<long> _repeated_treeIncIds_codec = FieldCodec.ForInt64(114u);
 
 	private readonly RepeatedField<long> treeIncIds_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class BehaviorTreeDeleteNotify : IMessage<BehaviorTreeDeleteNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 112 && num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

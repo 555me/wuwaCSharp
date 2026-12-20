@@ -47,11 +47,6 @@ public struct ILevelQteComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevelQteComponent GetRootAsILevelQteComponent(ByteBuffer _bb)
 	{
 		return GetRootAsILevelQteComponent(_bb, default);
@@ -73,75 +68,5 @@ public struct ILevelQteComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevelQteComponent> CreateILevelQteComponent(FlatBufferBuilder builder, bool Disabled = false, Offset<ISingleBtnQte> QteConfigOffset = default(Offset<ISingleBtnQte>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddQteConfig(builder, QteConfigOffset);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndILevelQteComponent(builder);
-	}
-
-	public static void StartILevelQteComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddQteConfig(FlatBufferBuilder builder, Offset<ISingleBtnQte> qteConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, qteConfigOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ILevelQteComponent> EndILevelQteComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevelQteComponent>(builder.EndTable());
-	}
-
-	public ILevelQteComponentT UnPack()
-	{
-		ILevelQteComponentT levelQteComponentT = new ILevelQteComponentT();
-		UnPackTo(levelQteComponentT);
-		return levelQteComponentT;
-	}
-
-	public void UnPackTo(ILevelQteComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.QteConfig = (QteConfig.HasValue ? QteConfig.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILevelQteComponent> Pack(FlatBufferBuilder builder, ILevelQteComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<ISingleBtnQte> qteConfigOffset = ((_o.QteConfig == null) ? default(Offset<ISingleBtnQte>) : ISingleBtnQte.Pack(builder, _o.QteConfig));
-		return CreateILevelQteComponent(builder, _o.Disabled, qteConfigOffset, _o.NullMask);
 	}
 }

@@ -21,11 +21,6 @@ public struct IWuWaGoHintStepBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWuWaGoHintStepBase GetRootAsIWuWaGoHintStepBase(ByteBuffer _bb)
 	{
 		return GetRootAsIWuWaGoHintStepBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IWuWaGoHintStepBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWuWaGoHintStepBase> CreateIWuWaGoHintStepBase(FlatBufferBuilder builder, EWuWaGoHintStepType Type = EWuWaGoHintStepType.Move)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIWuWaGoHintStepBase(builder);
-	}
-
-	public static void StartIWuWaGoHintStepBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWuWaGoHintStepType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IWuWaGoHintStepBase> EndIWuWaGoHintStepBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWuWaGoHintStepBase>(builder.EndTable());
-	}
-
-	public IWuWaGoHintStepBaseT UnPack()
-	{
-		IWuWaGoHintStepBaseT wuWaGoHintStepBaseT = new IWuWaGoHintStepBaseT();
-		UnPackTo(wuWaGoHintStepBaseT);
-		return wuWaGoHintStepBaseT;
-	}
-
-	public void UnPackTo(IWuWaGoHintStepBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IWuWaGoHintStepBase> Pack(FlatBufferBuilder builder, IWuWaGoHintStepBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWuWaGoHintStepBase(builder, _o.Type);
 	}
 }

@@ -11,11 +11,11 @@ public sealed class TurntableCompleteResponse : IMessage<TurntableCompleteRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 12;
+	public const int ErrCodeFieldNumber = 3;
 
 	private ErrorCode errCode_;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
@@ -151,15 +151,15 @@ public sealed class TurntableCompleteResponse : IMessage<TurntableCompleteRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteEnum((int)ErrCode);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
+		}
+		if (ErrCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class TurntableCompleteResponse : IMessage<TurntableCompleteRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-				ErrCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
+			case 8u:
 				EntityId = input.ReadInt64();
+				break;
+			case 24u:
+				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

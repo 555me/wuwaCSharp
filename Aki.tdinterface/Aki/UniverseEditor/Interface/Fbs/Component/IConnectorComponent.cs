@@ -47,11 +47,6 @@ public struct IConnectorComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IConnectorComponent GetRootAsIConnectorComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIConnectorComponent(_bb, default);
@@ -93,85 +88,5 @@ public struct IConnectorComponent : IFlatbufferObject
 	public IConnectorRange LogicTypeAsIConnectorRange()
 	{
 		return this.LogicType<IConnectorRange>().Value;
-	}
-
-	public static Offset<IConnectorComponent> CreateIConnectorComponent(FlatBufferBuilder builder, bool Disabled = false, TConnectorLogic LogicType_type = TConnectorLogic.NONE, int LogicTypeOffset = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddLogicType(builder, LogicTypeOffset);
-		AddNullMask(builder, NullMask);
-		AddLogicTypeType(builder, LogicType_type);
-		AddDisabled(builder, Disabled);
-		return EndIConnectorComponent(builder);
-	}
-
-	public static void StartIConnectorComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddLogicTypeType(FlatBufferBuilder builder, TConnectorLogic logicTypeType)
-	{
-		builder.AddByte(1, (byte)logicTypeType, (byte)0);
-	}
-
-	public static void AddLogicType(FlatBufferBuilder builder, int logicTypeOffset)
-	{
-		builder.AddOffset(2, logicTypeOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IConnectorComponent> EndIConnectorComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IConnectorComponent>(builder.EndTable());
-	}
-
-	public IConnectorComponentT UnPack()
-	{
-		IConnectorComponentT connectorComponentT = new IConnectorComponentT();
-		UnPackTo(connectorComponentT);
-		return connectorComponentT;
-	}
-
-	public void UnPackTo(IConnectorComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.LogicType = new TConnectorLogicUnion();
-		_o.LogicType.Type = LogicTypeType;
-		switch (LogicTypeType)
-		{
-		case TConnectorLogic.IConnectorPointToPointPathAdvance:
-			_o.LogicType.Value = (this.LogicType<IConnectorPointToPointPathAdvance>().HasValue ? this.LogicType<IConnectorPointToPointPathAdvance>().Value.UnPack() : null);
-			break;
-		case TConnectorLogic.IConnectorRange:
-			_o.LogicType.Value = (this.LogicType<IConnectorRange>().HasValue ? this.LogicType<IConnectorRange>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IConnectorComponent> Pack(FlatBufferBuilder builder, IConnectorComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TConnectorLogic logicType_type = ((_o.LogicType != null) ? _o.LogicType.Type : TConnectorLogic.NONE);
-		int logicTypeOffset = ((_o.LogicType != null) ? TConnectorLogicUnion.Pack(builder, _o.LogicType) : 0);
-		return CreateIConnectorComponent(builder, _o.Disabled, logicType_type, logicTypeOffset, _o.NullMask);
 	}
 }

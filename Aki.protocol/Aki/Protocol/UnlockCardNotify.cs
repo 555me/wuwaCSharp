@@ -11,7 +11,7 @@ public sealed class UnlockCardNotify : IMessage<UnlockCardNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardIdFieldNumber = 6;
+	public const int CardIdFieldNumber = 11;
 
 	private int cardId_;
 
@@ -126,7 +126,7 @@ public sealed class UnlockCardNotify : IMessage<UnlockCardNotify>, IMessage, IEq
 	{
 		if (CardId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(CardId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class UnlockCardNotify : IMessage<UnlockCardNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

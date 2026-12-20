@@ -11,11 +11,11 @@ public sealed class WeeklyFrameworkInfoResponse : IMessage<WeeklyFrameworkInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int FrameworkInfoFieldNumber = 2;
+	public const int FrameworkInfoFieldNumber = 9;
 
 	private WeeklyFrameworkInfo frameworkInfo_;
 
@@ -151,15 +151,15 @@ public sealed class WeeklyFrameworkInfoResponse : IMessage<WeeklyFrameworkInfoRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (frameworkInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)FrameworkInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (frameworkInfo_ != null)
+		{
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)FrameworkInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class WeeklyFrameworkInfoResponse : IMessage<WeeklyFrameworkInfoRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 32u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 74u:
 				if (frameworkInfo_ == null)
 				{
 					FrameworkInfo = new WeeklyFrameworkInfo();
 				}
 				input.ReadMessage((IMessage)(object)FrameworkInfo);
-				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

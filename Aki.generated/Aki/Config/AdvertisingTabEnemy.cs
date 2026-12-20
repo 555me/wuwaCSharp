@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct AdvertisingTabEnemy : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? VisionEffectMapCache;
+	private Dictionary<int, string>? VisionEffectMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -528,13 +527,7 @@ public struct AdvertisingTabEnemy : IFlatbufferObject
 	{
 		if (VisionEffectMapCache == null)
 		{
-			VisionEffectMapCache = VisionEffectMapIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			VisionEffectMapCache = VisionEffectMapIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetVisionEffectMapFrozenDict()
-	{
-		EnsureVisionEffectMapCacheIfNeeded();
-		return VisionEffectMapCache;
 	}
 }

@@ -574,7 +574,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 		public int 子弹数量;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 528)]
+	[StructLayout(LayoutKind.Explicit, Size = 544)]
 	protected ref struct __获取当前技能攻速_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -856,7 +856,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 		public bool 是否成功释放;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 128)]
+	[StructLayout(LayoutKind.Explicit, Size = 144)]
 	protected ref struct __创建子弹_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -872,6 +872,9 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 		public FVectorDouble 目标点;
 
 		[FieldOffset(120)]
+		public FString 追踪目标骨骼;
+
+		[FieldOffset(136)]
 		public int 子弹;
 	}
 
@@ -1007,7 +1010,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 		public nint AbilitySystemComponent;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 504)]
+	[StructLayout(LayoutKind.Explicit, Size = 520)]
 	protected ref struct __获取技能标签_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -1021,7 +1024,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 		public byte 技能动画数组;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 1016)]
+	[StructLayout(LayoutKind.Explicit, Size = 1048)]
 	protected ref struct __获取技能动画_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -1031,7 +1034,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 		public nint 动画;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 488)]
+	[StructLayout(LayoutKind.Explicit, Size = 504)]
 	protected ref struct __获取当前技能配置_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -2003,7 +2006,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 	public unsafe virtual void 获取当前技能攻速(ref float SpeedRatio)
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		__获取当前技能攻速_FunctionParams* ptr = (__获取当前技能攻速_FunctionParams*)(((long)stackalloc byte[543] + 15L) & -16);
+		__获取当前技能攻速_FunctionParams* ptr = (__获取当前技能攻速_FunctionParams*)(((long)stackalloc byte[559] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__获取当前技能攻速_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->SpeedRatio = SpeedRatio;
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __获取当前技能攻速_NativeFunctionPtr, (void*)ptr);
@@ -2333,20 +2336,21 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 	}
 
 	[SkipLocalsInit]
-	public unsafe virtual void 创建子弹(TsBaseCharacter? 施法者, string 子弹ID, FTransformDouble 初始变换, FVectorDouble 目标点, ref int 子弹)
+	public unsafe virtual void 创建子弹(TsBaseCharacter? 施法者, string 子弹ID, FTransformDouble 初始变换, FVectorDouble 目标点, string 追踪目标骨骼, ref int 子弹)
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		__创建子弹_FunctionParams* ptr = (__创建子弹_FunctionParams*)(((long)stackalloc byte[143] + 15L) & -16);
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		__创建子弹_FunctionParams* ptr = (__创建子弹_FunctionParams*)(((long)stackalloc byte[159] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__创建子弹_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->施法者 = ((施法者 != null) ? ((UnrealObject)施法者).NativePtr : IntPtr.Zero);
 		FString.CopyFrom((void*)(&ptr->子弹ID), 子弹ID);
 		Unsafe.Write(&ptr->初始变换, 初始变换);
 		Unsafe.Write(&ptr->目标点, 目标点);
+		FString.CopyFrom((void*)(&ptr->追踪目标骨骼), 追踪目标骨骼);
 		ptr->子弹 = 子弹;
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __创建子弹_NativeFunctionPtr, (void*)ptr);
 		子弹 = ptr->子弹;
@@ -2519,7 +2523,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		__获取技能标签_FunctionParams* ptr = (__获取技能标签_FunctionParams*)(((long)stackalloc byte[519] + 15L) & -16);
+		__获取技能标签_FunctionParams* ptr = (__获取技能标签_FunctionParams*)(((long)stackalloc byte[535] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__获取技能标签_NativeFunctionPtr), (void*)ptr, 1);
 		TArray<FGameplayTag>? obj = 技能标签;
 		if (obj != null)
@@ -2560,7 +2564,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 	public unsafe virtual void 获取技能动画(int 编号, ref UAnimMontage? 动画)
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		__获取技能动画_FunctionParams* ptr = (__获取技能动画_FunctionParams*)(((long)stackalloc byte[1031] + 15L) & -16);
+		__获取技能动画_FunctionParams* ptr = (__获取技能动画_FunctionParams*)(((long)stackalloc byte[1063] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__获取技能动画_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->编号 = 编号;
 		UAnimMontage? obj = 动画;
@@ -2576,7 +2580,7 @@ public class GA_Base_C : UBaseGameplayAbility, IUnrealUObject, IUnrealObject
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		__获取当前技能配置_FunctionParams* ptr = (__获取当前技能配置_FunctionParams*)(((long)stackalloc byte[503] + 15L) & -16);
+		__获取当前技能配置_FunctionParams* ptr = (__获取当前技能配置_FunctionParams*)(((long)stackalloc byte[519] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__获取当前技能配置_NativeFunctionPtr), (void*)ptr, 1);
 		if ((UnrealScriptStructProxy)(object)当前技能数据 != (UnrealScriptStructProxy)null)
 		{

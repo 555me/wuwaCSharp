@@ -13,13 +13,13 @@ public sealed class PinballInGameStarChangeNotify : IMessage<PinballInGameStarCh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 2;
+	public const int LevelIdFieldNumber = 1;
 
 	private int levelId_;
 
-	public const int StarInfoFieldNumber = 3;
+	public const int StarInfoFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_starInfo_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_starInfo_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> starInfo_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class PinballInGameStarChangeNotify : IMessage<PinballInGameStarCh
 	{
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(LevelId);
 		}
 		starInfo_.WriteTo(ref output, _repeated_starInfo_codec);
@@ -205,11 +205,11 @@ public sealed class PinballInGameStarChangeNotify : IMessage<PinballInGameStarCh
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				LevelId = input.ReadInt32();
 				break;
-			case 24u:
-			case 26u:
+			case 56u:
+			case 58u:
 				starInfo_.AddEntriesFrom(ref input, _repeated_starInfo_codec);
 				break;
 			}

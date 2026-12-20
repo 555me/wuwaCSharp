@@ -13,33 +13,33 @@ public sealed class LordGymInfoResponse : IMessage<LordGymInfoResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockLoadGymIdsFieldNumber = 13;
+	public const int UnlockLoadGymIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_unlockLoadGymIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_unlockLoadGymIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> unlockLoadGymIds_ = new RepeatedField<int>();
 
-	public const int ReadLoadGymIdsFieldNumber = 11;
+	public const int ReadLoadGymIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_readLoadGymIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_readLoadGymIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> readLoadGymIds_ = new RepeatedField<int>();
 
-	public const int LordGymPassRecordsFieldNumber = 15;
+	public const int LordGymPassRecordsFieldNumber = 11;
 
-	private static readonly FieldCodec<LordGymPassRecord> _repeated_lordGymPassRecords_codec = FieldCodec.ForMessage<LordGymPassRecord>(122u, LordGymPassRecord.Parser);
+	private static readonly FieldCodec<LordGymPassRecord> _repeated_lordGymPassRecords_codec = FieldCodec.ForMessage<LordGymPassRecord>(90u, LordGymPassRecord.Parser);
 
 	private readonly RepeatedField<LordGymPassRecord> lordGymPassRecords_ = new RepeatedField<LordGymPassRecord>();
 
-	public const int EntranceInfosFieldNumber = 5;
+	public const int EntranceInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<LordGymEntranceInfo> _repeated_entranceInfos_codec = FieldCodec.ForMessage<LordGymEntranceInfo>(42u, LordGymEntranceInfo.Parser);
+	private static readonly FieldCodec<LordGymEntranceInfo> _repeated_entranceInfos_codec = FieldCodec.ForMessage<LordGymEntranceInfo>(50u, LordGymEntranceInfo.Parser);
 
 	private readonly RepeatedField<LordGymEntranceInfo> entranceInfos_ = new RepeatedField<LordGymEntranceInfo>();
 
-	public const int LordGymGroupInfosFieldNumber = 12;
+	public const int LordGymGroupInfosFieldNumber = 14;
 
-	private static readonly FieldCodec<LordGymGroupInfo> _repeated_lordGymGroupInfos_codec = FieldCodec.ForMessage<LordGymGroupInfo>(98u, LordGymGroupInfo.Parser);
+	private static readonly FieldCodec<LordGymGroupInfo> _repeated_lordGymGroupInfos_codec = FieldCodec.ForMessage<LordGymGroupInfo>(114u, LordGymGroupInfo.Parser);
 
 	private readonly RepeatedField<LordGymGroupInfo> lordGymGroupInfos_ = new RepeatedField<LordGymGroupInfo>();
 
@@ -181,9 +181,9 @@ public sealed class LordGymInfoResponse : IMessage<LordGymInfoResponse>, IMessag
 	{
 		entranceInfos_.WriteTo(ref output, _repeated_entranceInfos_codec);
 		readLoadGymIds_.WriteTo(ref output, _repeated_readLoadGymIds_codec);
+		lordGymPassRecords_.WriteTo(ref output, _repeated_lordGymPassRecords_codec);
 		lordGymGroupInfos_.WriteTo(ref output, _repeated_lordGymGroupInfos_codec);
 		unlockLoadGymIds_.WriteTo(ref output, _repeated_unlockLoadGymIds_codec);
-		lordGymPassRecords_.WriteTo(ref output, _repeated_lordGymPassRecords_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -241,22 +241,22 @@ public sealed class LordGymInfoResponse : IMessage<LordGymInfoResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 50u:
 				entranceInfos_.AddEntriesFrom(ref input, _repeated_entranceInfos_codec);
 				break;
-			case 88u:
-			case 90u:
+			case 56u:
+			case 58u:
 				readLoadGymIds_.AddEntriesFrom(ref input, _repeated_readLoadGymIds_codec);
 				break;
-			case 98u:
+			case 90u:
+				lordGymPassRecords_.AddEntriesFrom(ref input, _repeated_lordGymPassRecords_codec);
+				break;
+			case 114u:
 				lordGymGroupInfos_.AddEntriesFrom(ref input, _repeated_lordGymGroupInfos_codec);
 				break;
-			case 104u:
-			case 106u:
-				unlockLoadGymIds_.AddEntriesFrom(ref input, _repeated_unlockLoadGymIds_codec);
-				break;
+			case 120u:
 			case 122u:
-				lordGymPassRecords_.AddEntriesFrom(ref input, _repeated_lordGymPassRecords_codec);
+				unlockLoadGymIds_.AddEntriesFrom(ref input, _repeated_unlockLoadGymIds_codec);
 				break;
 			}
 		}

@@ -13,13 +13,13 @@ public sealed class MulRoguelikeWriteCatRewardResponse : IMessage<MulRoguelikeWr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int IndexFieldNumber = 3;
+	public const int IndexFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_index_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_index_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> index_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class MulRoguelikeWriteCatRewardResponse : IMessage<MulRoguelikeWr
 		index_.WriteTo(ref output, _repeated_index_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class MulRoguelikeWriteCatRewardResponse : IMessage<MulRoguelikeWr
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
+			case 32u:
+			case 34u:
 				index_.AddEntriesFrom(ref input, _repeated_index_codec);
 				break;
-			case 88u:
+			case 104u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

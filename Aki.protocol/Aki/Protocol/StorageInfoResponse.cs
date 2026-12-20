@@ -13,9 +13,9 @@ public sealed class StorageInfoResponse : IMessage<StorageInfoResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 5;
+	public const int InfosFieldNumber = 15;
 
-	private static readonly FieldCodec<ClientStorageInfo> _repeated_infos_codec = FieldCodec.ForMessage<ClientStorageInfo>(42u, ClientStorageInfo.Parser);
+	private static readonly FieldCodec<ClientStorageInfo> _repeated_infos_codec = FieldCodec.ForMessage<ClientStorageInfo>(122u, ClientStorageInfo.Parser);
 
 	private readonly RepeatedField<ClientStorageInfo> infos_ = new RepeatedField<ClientStorageInfo>();
 
@@ -160,7 +160,7 @@ public sealed class StorageInfoResponse : IMessage<StorageInfoResponse>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

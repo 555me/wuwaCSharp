@@ -8,18 +8,18 @@ public class LevelConditionCheckEntityPerformanceType : LevelConditionBase
 {
 	public override bool CheckNew(ICondition2 inConditionInfo, AActor? inTrigger, params object[] eventArgs)
 	{
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0137: Invalid comparison between Unknown and I4
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Invalid comparison between Unknown and I4
 		ICheckEntityPrefabPerformanceType val = (ICheckEntityPrefabPerformanceType)(object)((inConditionInfo is ICheckEntityPrefabPerformanceType) ? inConditionInfo : null);
 		if (val == null)
 		{
 			return false;
 		}
 		GeneralContext generalContext = ((eventArgs.Length != 0) ? (eventArgs[0] as GeneralContext) : null);
-		int num = 0;
+		int performanceType = 0;
 		if (generalContext != null && generalContext.Type == EGeneralContextType.Combination)
 		{
 			ClientEventContext contextByType = (generalContext as CombinationContext).GetContextByType<ClientEventContext>(EGeneralContextType.ClientEvent);
@@ -35,7 +35,7 @@ public class LevelConditionCheckEntityPerformanceType : LevelConditionBase
 			{
 				return false;
 			}
-			num = (int)contextByType.GetEventHandleParams(1);
+			performanceType = (int)contextByType.GetEventHandleParams(1);
 		}
 		else if (generalContext != null && generalContext.Type == EGeneralContextType.Entity)
 		{
@@ -56,7 +56,22 @@ public class LevelConditionCheckEntityPerformanceType : LevelConditionBase
 			{
 				return false;
 			}
-			num = component.GetPerformanceStateTagId.Value;
+			performanceType = component.GetPerformanceStateTagId.Value;
+		}
+		else if (generalContext != null && generalContext.Type == EGeneralContextType.Trigger)
+		{
+			if (!(generalContext is TriggerContext { TriggerType: ETriggerEventType.Enter }))
+			{
+				return false;
+			}
+			if (!TryGetEntityPerformanceType(val.EntityId, out performanceType))
+			{
+				return false;
+			}
+		}
+		else if (generalContext != null && generalContext.Type == EGeneralContextType.GeneralLogicTree && !TryGetEntityPerformanceType(val.EntityId, out performanceType))
+		{
+			return false;
 		}
 		int tagIdByName = GameplayTagUtils.GetTagIdByName(val.PerformanceTag);
 		ECompare compare = val.Compare;
@@ -64,10 +79,34 @@ public class LevelConditionCheckEntityPerformanceType : LevelConditionBase
 		{
 			if ((int)compare == 1)
 			{
-				return num != tagIdByName;
+				return performanceType != tagIdByName;
 			}
 			return false;
 		}
-		return num == tagIdByName;
+		return performanceType == tagIdByName;
+	}
+
+	private static bool TryGetEntityPerformanceType(int entityId, out int performanceType)
+	{
+		performanceType = 0;
+		WorldEntity worldEntity = CreatureModel.Instance?.GetEntityByPbDataId(entityId)?.Entity;
+		if (worldEntity == null)
+		{
+			return false;
+		}
+		SceneItemStateComponent component = ((Entity)worldEntity).GetComponent<SceneItemStateComponent>();
+		bool flag = component == null;
+		if (!flag)
+		{
+			int? getPerformanceStateTagId = component.GetPerformanceStateTagId;
+			bool flag2 = ((!getPerformanceStateTagId.HasValue || getPerformanceStateTagId.GetValueOrDefault() == 0) ? true : false);
+			flag = flag2;
+		}
+		if (flag)
+		{
+			return false;
+		}
+		performanceType = component.GetPerformanceStateTagId.Value;
+		return true;
 	}
 }

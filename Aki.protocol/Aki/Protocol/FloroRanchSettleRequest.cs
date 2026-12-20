@@ -15,11 +15,11 @@ public sealed class FloroRanchSettleRequest : IMessage<FloroRanchSettleRequest>,
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 10;
+	public const int SubInsIdFieldNumber = 6;
 
 	private int subInsId_;
 
-	public const int SettleFieldNumber = 15;
+	public const int SettleFieldNumber = 14;
 
 	private bool settle_;
 
@@ -180,7 +180,7 @@ public sealed class FloroRanchSettleRequest : IMessage<FloroRanchSettleRequest>,
 	{
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(SubInsId);
 		}
 		if (ActivityId != 0)
@@ -190,7 +190,7 @@ public sealed class FloroRanchSettleRequest : IMessage<FloroRanchSettleRequest>,
 		}
 		if (Settle)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(Settle);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class FloroRanchSettleRequest : IMessage<FloroRanchSettleRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 48u:
 				SubInsId = input.ReadInt32();
 				break;
 			case 104u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 120u:
+			case 112u:
 				Settle = input.ReadBool();
 				break;
 			}

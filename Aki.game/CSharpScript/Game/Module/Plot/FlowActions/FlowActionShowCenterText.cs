@@ -13,7 +13,7 @@ public class FlowActionShowCenterText : FlowActionBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("id", Context.FormatId);
 		buffer[1] = ("action", ActionInfo.ActionId);
-		instance.Warn((ELogModule)112, (ELogAuthor)27, "黑屏白字行为不再维护，请策划使用ShowTalk形式的黑幕白字", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)115, (ELogAuthor)27, "黑屏白字行为不再维护，请策划使用ShowTalk形式的黑幕白字", (ReadOnlySpan<(string, object)>)buffer);
 		ActionParams val = ActionInfo.Params;
 		ShowCenterText inShowCenterText = (ShowCenterText)(object)((val is ShowCenterText) ? val : null);
 		PlotModel.Instance.ShowCenterText(inShowCenterText, OnShowCenterTextFinished);

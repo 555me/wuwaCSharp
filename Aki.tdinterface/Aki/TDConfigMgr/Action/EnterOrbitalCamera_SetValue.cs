@@ -2,7 +2,7 @@ namespace Aki.TDConfigMgr.Action;
 
 public class EnterOrbitalCamera_SetValue
 {
-	public IEnterOrbitalCameraControlByMove Option;
+	public IEnterOrbitalCameraType Option;
 
 	public bool? IsDisableControlCamera;
 }

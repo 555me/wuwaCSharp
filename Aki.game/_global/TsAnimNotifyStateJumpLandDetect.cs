@@ -302,7 +302,7 @@ public class TsAnimNotifyStateJumpLandDetect : TsAnimNotifyStateBase, IUnrealUOb
 		CharacterUnifiedStateComponent characterUnifiedStateComponent = ((entity2 != null) ? entity2.GetComponent<CharacterUnifiedStateComponent>() : null);
 		if (characterUnifiedStateComponent == null)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "JumpLandDetect No Unified", new ReadOnlySpan<(string, object)>(("Actor", (object)tsBaseCharacter)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "JumpLandDetect No Unified", new ReadOnlySpan<(string, object)>(("Actor", (object)tsBaseCharacter)));
 			return false;
 		}
 		if (value.NowTime <= value.TotalTime && characterUnifiedStateComponent.PositionState == ECharPositionState.Air && value.TotalTime > 0f)
@@ -379,7 +379,7 @@ public class TsAnimNotifyStateJumpLandDetect : TsAnimNotifyStateBase, IUnrealUOb
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("HeightOffset", @params.HeightOffset);
 				buffer[1] = ("offsetRate", offsetRate);
-				instance.Error((ELogModule)83, (ELogAuthor)6, "Move NaN", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)85, (ELogAuthor)6, "Move NaN", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			component2.AddActorWorldOffset(TmpVector.ToUeVector(false), "TsAnimNotifyStateJumpLandDetect");
 		}

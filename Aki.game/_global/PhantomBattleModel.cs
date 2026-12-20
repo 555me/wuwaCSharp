@@ -699,14 +699,14 @@ public class PhantomBattleModel : ModelBase
 
 	public IPhantomItemData[] GetVisionSortUseDataList(int filterFetterGroupId = 0, int cost = 0)
 	{
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 		List<IPhantomItemData> list = new List<IPhantomItemData>();
 		InventoryModel instance = InventoryModel.Instance;
 		foreach (PhantomBattleData value in Instance.GetPhantomBattleDataMap().Values)
 		{
 			int uniqueId = value.GetUniqueId();
-			if ((filterFetterGroupId <= 0 || value.GetFetterGroupId() == filterFetterGroupId) && (cost <= 0 || value.GetCost() == cost) && value.CheckIfHaveSelectRecommendSubAttr() && value.CheckIfHaveSelectRecommendMainAttr() && value.CheckIfHaveSelectMainPhantomType())
+			if ((filterFetterGroupId <= 0 || value.GetFetterGroupId() == filterFetterGroupId) && (cost <= 0 || value.GetCost() == cost) && IsMatchVisionRecommendFilter(value))
 			{
 				PhantomItemData phantomItemData = instance.GetPhantomItemData(uniqueId);
 				PhantomItem config = value.GetConfig();
@@ -733,16 +733,41 @@ public class PhantomBattleModel : ModelBase
 		return list.ToArray();
 	}
 
+	private static bool IsMatchVisionRecommendFilter(PhantomBattleData phantomBattleData)
+	{
+		if (phantomBattleData.CheckIfHaveSelectRecommendSubAttr() && phantomBattleData.CheckIfHaveSelectRecommendMainAttr())
+		{
+			return phantomBattleData.CheckIfHaveSelectMainPhantomType();
+		}
+		return false;
+	}
+
+	public void FillVisionSortUseCountMap(Dictionary<int, int> countMap)
+	{
+		countMap.Clear();
+		int num = 0;
+		foreach (PhantomBattleData value in GetPhantomBattleDataMap().Values)
+		{
+			if (IsMatchVisionRecommendFilter(value))
+			{
+				int fetterGroupId = value.GetFetterGroupId();
+				countMap[fetterGroupId] = countMap.GetValueOrDefault(fetterGroupId, 0) + 1;
+				num++;
+			}
+		}
+		countMap[0] = num;
+	}
+
 	public IPhantomItemData[] GetVisionSortUseDataListByMultiGroup(IReadOnlySet<int> filterFetterGroupIds, int cost = 0)
 	{
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		List<IPhantomItemData> list = new List<IPhantomItemData>();
 		InventoryModel instance = InventoryModel.Instance;
 		foreach (PhantomBattleData value in Instance.GetPhantomBattleDataMap().Values)
 		{
 			int uniqueId = value.GetUniqueId();
-			if ((filterFetterGroupIds.Count <= 0 || filterFetterGroupIds.Contains(value.GetFetterGroupId())) && (cost <= 0 || value.GetCost() == cost) && value.CheckIfHaveSelectRecommendSubAttr() && value.CheckIfHaveSelectRecommendMainAttr() && value.CheckIfHaveSelectMainPhantomType())
+			if ((filterFetterGroupIds.Count <= 0 || filterFetterGroupIds.Contains(value.GetFetterGroupId())) && (cost <= 0 || value.GetCost() == cost) && IsMatchVisionRecommendFilter(value))
 			{
 				PhantomItemData phantomItemData = instance.GetPhantomItemData(uniqueId);
 				PhantomItem config = value.GetConfig();
@@ -1684,7 +1709,7 @@ public class PhantomBattleModel : ModelBase
 			int[] phantomItemIdArrayByMonsterId = GetPhantomItemIdArrayByMonsterId(num);
 			if (phantomItemIdArrayByMonsterId == null || phantomItemIdArrayByMonsterId.Length == 0)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "该怪物没有对应道具，请检查幻象道具表是否正确", new ReadOnlySpan<(string, object)>(("monsterId", (object)num)));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "该怪物没有对应道具，请检查幻象道具表是否正确", new ReadOnlySpan<(string, object)>(("monsterId", (object)num)));
 				continue;
 			}
 			int num2 = 0;
@@ -2167,19 +2192,19 @@ public class PhantomBattleModel : ModelBase
 		if (SubAttributeMap == null)
 		{
 			SubAttributeMap = new Dictionary<int, int>();
-			SubAttributeMap[25] = 2;
-			SubAttributeMap[23] = 1;
-			SubAttributeMap[27] = 3;
-			SubAttributeMap[29] = 11;
-			SubAttributeMap[30] = 12;
-			SubAttributeMap[36] = 11;
-			SubAttributeMap[37] = 12;
-			SubAttributeMap[38] = 13;
-			SubAttributeMap[39] = 13;
-			SubAttributeMap[47] = 7;
-			SubAttributeMap[48] = 8;
-			SubAttributeMap[49] = 9;
-			SubAttributeMap[50] = 10;
+			SubAttributeMap[25] = 10007;
+			SubAttributeMap[23] = 10002;
+			SubAttributeMap[27] = 10010;
+			SubAttributeMap[29] = 8;
+			SubAttributeMap[30] = 9;
+			SubAttributeMap[36] = 25;
+			SubAttributeMap[37] = 26;
+			SubAttributeMap[38] = 27;
+			SubAttributeMap[39] = 11;
+			SubAttributeMap[47] = 14;
+			SubAttributeMap[48] = 17;
+			SubAttributeMap[49] = 18;
+			SubAttributeMap[50] = 19;
 		}
 		return SubAttributeMap;
 	}
@@ -2189,9 +2214,9 @@ public class PhantomBattleModel : ModelBase
 		if (SubPercentageAttributeMap == null)
 		{
 			SubPercentageAttributeMap = new Dictionary<int, int>();
-			SubPercentageAttributeMap[26] = 5;
-			SubPercentageAttributeMap[24] = 4;
-			SubPercentageAttributeMap[28] = 6;
+			SubPercentageAttributeMap[26] = 10007;
+			SubPercentageAttributeMap[24] = 10002;
+			SubPercentageAttributeMap[28] = 10010;
 		}
 		return SubPercentageAttributeMap;
 	}
@@ -2423,7 +2448,7 @@ public class PhantomBattleModel : ModelBase
 		int randGroupId = value2.RandGroupId;
 		if (randGroupId == 0)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)76, "获取幻象主属性组配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)itemId)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)76, "获取幻象主属性组配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)itemId)));
 			return -1;
 		}
 		return randGroupId;
@@ -2437,7 +2462,7 @@ public class PhantomBattleModel : ModelBase
 		IReadOnlyList<PhantomMainProperty> phantomMainPropertyByRandGroupId = PhantomBattleConfig.Instance.GetPhantomMainPropertyByRandGroupId(phantomMainRandGroupId);
 		if (phantomMainPropertyByRandGroupId == null || phantomMainPropertyByRandGroupId.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)76, "获取幻象主属性池失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)itemId)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)76, "获取幻象主属性池失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)itemId)));
 			return new int[0];
 		}
 		List<int> list = new List<int>();

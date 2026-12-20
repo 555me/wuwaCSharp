@@ -11,7 +11,7 @@ public sealed class SceneBlockSplitSwitchStatePush : IMessage<SceneBlockSplitSwi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SwitchStateFieldNumber = 7;
+	public const int SwitchStateFieldNumber = 1;
 
 	private ESceneBlockSwithState switchState_;
 
@@ -126,7 +126,7 @@ public sealed class SceneBlockSplitSwitchStatePush : IMessage<SceneBlockSplitSwi
 	{
 		if (SwitchState != ESceneBlockSwithState.BstateAll)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)SwitchState);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SceneBlockSplitSwitchStatePush : IMessage<SceneBlockSplitSwi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

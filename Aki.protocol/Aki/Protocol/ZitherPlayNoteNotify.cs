@@ -11,11 +11,11 @@ public sealed class ZitherPlayNoteNotify : IMessage<ZitherPlayNoteNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int NoteFieldNumber = 1;
+	public const int NoteFieldNumber = 13;
 
 	private string note_ = "";
 
@@ -151,15 +151,15 @@ public sealed class ZitherPlayNoteNotify : IMessage<ZitherPlayNoteNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Note.Length != 0)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(Note);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
+		}
+		if (Note.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(Note);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ZitherPlayNoteNotify : IMessage<ZitherPlayNoteNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				Note = input.ReadString();
-				break;
-			case 120u:
+			case 56u:
 				EntityId = input.ReadInt64();
+				break;
+			case 106u:
+				Note = input.ReadString();
 				break;
 			}
 		}

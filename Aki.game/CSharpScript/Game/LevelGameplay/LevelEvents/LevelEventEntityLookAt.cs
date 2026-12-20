@@ -51,7 +51,7 @@ public class LevelEventEntityLookAt : LevelEventBase
 		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(Param.EntityId);
 		if (entityByPbDataId == null)
 		{
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)27, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)Param.EntityId)));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)27, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)Param.EntityId)));
 			FinishExecute(value: true);
 			return;
 		}
@@ -79,7 +79,7 @@ public class LevelEventEntityLookAt : LevelEventBase
 		val6.Location = component.ActorLocationProxy.ToProtocolVector();
 		val6.Rotation = val4.ToProtocolRotator();
 		val5.MoveInfos.Add(val6);
-		Net.Instance.Send((EPushMessageId)23337, (IMessage)(object)val5);
+		Net.Instance.Send((EPushMessageId)27962, (IMessage)(object)val5);
 		if (IsAsync)
 		{
 			FinishExecute(value: true);

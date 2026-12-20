@@ -9,7 +9,7 @@ public class FlowActionChangeFormation : FlowActionServerAction
 	{
 		if (!PlotModel.Instance.IsInSequencePlot() || !SequenceModel.Instance.IsPlaying)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "禁止在非Seq剧情中使用切编队", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "禁止在非Seq剧情中使用切编队", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: true);
 		}
 		else

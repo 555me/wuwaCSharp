@@ -11,5 +11,6 @@ public enum ERouletteGridComponents
 	PanelIndex,
 	TextIndex,
 	TextNum,
-	RedDot
+	RedDot,
+	SkillChangeCircleIcon
 }

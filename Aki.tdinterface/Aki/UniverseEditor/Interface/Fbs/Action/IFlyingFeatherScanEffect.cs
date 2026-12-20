@@ -34,11 +34,6 @@ public struct IFlyingFeatherScanEffect : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFlyingFeatherScanEffect GetRootAsIFlyingFeatherScanEffect(ByteBuffer _bb)
 	{
 		return GetRootAsIFlyingFeatherScanEffect(_bb, default);
@@ -60,60 +55,5 @@ public struct IFlyingFeatherScanEffect : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFlyingFeatherScanEffect> CreateIFlyingFeatherScanEffect(FlatBufferBuilder builder, ESpecificScanType Type = ESpecificScanType.None, int TriggerPosEntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTriggerPosEntityId(builder, TriggerPosEntityId);
-		AddType(builder, Type);
-		return EndIFlyingFeatherScanEffect(builder);
-	}
-
-	public static void StartIFlyingFeatherScanEffect(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpecificScanType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTriggerPosEntityId(FlatBufferBuilder builder, int triggerPosEntityId)
-	{
-		builder.AddInt(1, triggerPosEntityId, 0);
-	}
-
-	public static Offset<IFlyingFeatherScanEffect> EndIFlyingFeatherScanEffect(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFlyingFeatherScanEffect>(builder.EndTable());
-	}
-
-	public IFlyingFeatherScanEffectT UnPack()
-	{
-		IFlyingFeatherScanEffectT flyingFeatherScanEffectT = new IFlyingFeatherScanEffectT();
-		UnPackTo(flyingFeatherScanEffectT);
-		return flyingFeatherScanEffectT;
-	}
-
-	public void UnPackTo(IFlyingFeatherScanEffectT _o)
-	{
-		_o.Type = Type;
-		_o.TriggerPosEntityId = TriggerPosEntityId;
-	}
-
-	public static Offset<IFlyingFeatherScanEffect> Pack(FlatBufferBuilder builder, IFlyingFeatherScanEffectT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFlyingFeatherScanEffect(builder, _o.Type, _o.TriggerPosEntityId);
 	}
 }

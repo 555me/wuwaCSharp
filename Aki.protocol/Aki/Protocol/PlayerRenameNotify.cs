@@ -11,7 +11,7 @@ public sealed class PlayerRenameNotify : IMessage<PlayerRenameNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NameFieldNumber = 3;
+	public const int NameFieldNumber = 11;
 
 	private string name_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PlayerRenameNotify : IMessage<PlayerRenameNotify>, IMessage,
 	{
 		if (Name.Length != 0)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)90);
 			output.WriteString(Name);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerRenameNotify : IMessage<PlayerRenameNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -2356,7 +2356,7 @@ public class PhoneSystemChatPanel : UiPanelBase
 		PhoneMsgChatData phoneMsgChatData = DisplayData.ChatDataList[chatIndex];
 		EPhoneMsgContentType chatContentType = phoneMsgChatData.ChatContentType;
 		AddRefreshReadIndexTask(chatIndex);
-		if (chatContentType == EPhoneMsgContentType.Tips && (phoneMsgChatData.ContentType == EChatMsgType.Task || phoneMsgChatData.ContentType == EChatMsgType.Activity || phoneMsgChatData.ContentType == EChatMsgType.ActivityMainView))
+		if (chatContentType == EPhoneMsgContentType.Tips && (phoneMsgChatData.ContentType == EChatMsgType.Task || phoneMsgChatData.ContentType == EChatMsgType.Activity || phoneMsgChatData.ContentType == EChatMsgType.ActivityMainView || phoneMsgChatData.ContentType == EChatMsgType.ActivityMainViewByController))
 		{
 			AddUpdateProgressTask(DisplayData);
 		}
@@ -2387,6 +2387,7 @@ public class PhoneSystemChatPanel : UiPanelBase
 				break;
 			case EChatMsgType.Activity:
 			case EChatMsgType.ActivityMainView:
+			case EChatMsgType.ActivityMainViewByController:
 				AddShowActivityAnimationTask(chatIndex);
 				break;
 			case EChatMsgType.TextOption:
@@ -2491,6 +2492,7 @@ public class PhoneSystemChatPanel : UiPanelBase
 				};
 			case EChatMsgType.Activity:
 			case EChatMsgType.ActivityMainView:
+			case EChatMsgType.ActivityMainViewByController:
 				return new ActivityChatGridData(data);
 			default:
 				return null;

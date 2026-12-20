@@ -4,5 +4,5 @@ public class ICheckMechState_SetValue
 {
 	public ECondition Type;
 
-	public ICheckPlayerInMech Condition;
+	public IMechCondition Condition;
 }

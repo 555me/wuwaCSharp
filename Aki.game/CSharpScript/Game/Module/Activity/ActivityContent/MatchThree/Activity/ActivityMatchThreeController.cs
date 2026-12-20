@@ -321,7 +321,7 @@ public class ActivityMatchThreeController : ActivityControllerBase
 		MatchThreeStarRequest val = MatchThreeStarRequest.Create();
 		val.LevelId = levelId;
 		val.JoinRole = roleId;
-		Net.Instance.Call((ERequestMessageId)19959, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27060, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002c: Expected Obj, but got Unknown
@@ -340,7 +340,7 @@ public class ActivityMatchThreeController : ActivityControllerBase
 				}
 				else if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28482);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21272);
 					callback?.Invoke(null);
 				}
 				else
@@ -410,7 +410,7 @@ public class ActivityMatchThreeController : ActivityControllerBase
 		{
 			val.Results[(int)result.Key] = result.Value;
 		}
-		Net.Instance.Call((ERequestMessageId)29259, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25406, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -423,7 +423,7 @@ public class ActivityMatchThreeController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20119);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16634);
 				callback?.Invoke(obj: false);
 			}
 			else

@@ -65,7 +65,7 @@ public class SceneItemExhibitComponent : EntityComponent
 		ExhibitData = (ExhibitComponent?)((param is ExhibitComponent) ? param : null);
 		if (ExhibitData == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent ExhibitData is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent ExhibitData is undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		return true;
 	}
@@ -89,7 +89,7 @@ public class SceneItemExhibitComponent : EntityComponent
 		AActor val = (ActorComp?.GetInteractionMainActor() as SceneInteractionActor)?.GetActorByKey("Model");
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent exhibitActor is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent exhibitActor is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IExhibitEffect val2 = null;
@@ -163,7 +163,7 @@ public class SceneItemExhibitComponent : EntityComponent
 		if (EffectSystem.Instance.IsValid(EffectHandleId))
 		{
 			EffectSystem.Instance.StopEffectById(EffectHandleId, "SceneItemExhibitComponent", immediately: true);
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", new ReadOnlySpan<(string, object)>(("EffectHandleId", (object)EffectHandleId)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", new ReadOnlySpan<(string, object)>(("EffectHandleId", (object)EffectHandleId)));
 			EffectHandleId = 0;
 		}
 	}
@@ -247,7 +247,7 @@ public class SceneItemExhibitComponent : EntityComponent
 			Nullable weaponItemConfig = InventoryConfig.Instance.GetWeaponItemConfig(id);
 			if (!weaponItemConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "WeaponConfig is undefined", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "WeaponConfig is undefined", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 				return;
 			}
 			WeaponConf value2 = weaponItemConfig.Value;
@@ -261,7 +261,7 @@ public class SceneItemExhibitComponent : EntityComponent
 			Nullable config = ConfigWeaponSkinById.GetConfig(id, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "WeaponSkinConfig is undefined", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "WeaponSkinConfig is undefined", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 				return;
 			}
 			WeaponSkin value = config.Value;
@@ -276,7 +276,7 @@ public class SceneItemExhibitComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("id", id);
 			buffer[1] = ("itemType", itemDataTypeByConfigId);
-			instance.Error((ELogModule)74, (ELogAuthor)59, "Invalid ItemType", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)59, "Invalid ItemType", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		}
@@ -286,7 +286,7 @@ public class SceneItemExhibitComponent : EntityComponent
 		CancelPreLoad();
 		if (modelIdList.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "ModelIdList is empty", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "ModelIdList is empty", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return;
 		}
 		if (list.Count <= 0)
@@ -365,7 +365,7 @@ public class SceneItemExhibitComponent : EntityComponent
 		List<Transform> weaponExhibitTransform = GetWeaponExhibitTransform(config.Value, SkeletonComponentList.Count > 1);
 		if (weaponExhibitTransform.Count != SkeletonComponentList.Count)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "WeaponLoadComplete transformList length not equal SkeletonComponentList length", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "WeaponLoadComplete transformList length not equal SkeletonComponentList length", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			return;
 		}
 		for (int i = 0; i < SkeletonComponentList.Count; i++)
@@ -454,7 +454,7 @@ public class SceneItemExhibitComponent : EntityComponent
 			string text = ((FSoftObjectPtr)ModelUtil.GetModelConfig(modelId).网格体).ToAssetPathName();
 			if (string.IsNullOrEmpty(text))
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent meshPath is empty", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent meshPath is empty", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
 			}
 			else
 			{
@@ -471,7 +471,7 @@ public class SceneItemExhibitComponent : EntityComponent
 				USkeletalMesh val = (USkeletalMesh)(object)((obj is USkeletalMesh) ? obj : null);
 				if (val == null)
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent LoadUiModelResources mesh is undefined", new ReadOnlySpan<(string, object)>(("meshPath", (object)item)));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent LoadUiModelResources mesh is undefined", new ReadOnlySpan<(string, object)>(("meshPath", (object)item)));
 				}
 				else
 				{
@@ -490,7 +490,7 @@ public class SceneItemExhibitComponent : EntityComponent
 			meshStreamTaskContext.SkeletalMeshes = val2;
 			meshStreamTaskContext.OnTaskFinish = finishCallBack;
 			MeshStreamTaskId = MeshStreamController.Instance.AddMeshStreamTask(meshStreamTaskContext);
-		});
+		}, (EResourceLoadPriority)100);
 	}
 
 	private void CreateSkeletalMeshComponentList(AActor actor, List<USkeletalMesh> meshList)
@@ -580,7 +580,7 @@ public class SceneItemExhibitComponent : EntityComponent
 		{
 			if (animAsset == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent LoadAnimByModelId animAsset is undefined", new ReadOnlySpan<(string, object)>(("standAnim", (object)standAnim)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent LoadAnimByModelId animAsset is undefined", new ReadOnlySpan<(string, object)>(("standAnim", (object)standAnim)));
 			}
 			else
 			{
@@ -595,7 +595,7 @@ public class SceneItemExhibitComponent : EntityComponent
 		{
 			if (animAsset == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent LoadSecondAnimByModelId animAsset is undefined", new ReadOnlySpan<(string, object)>(("secondAnim", (object)secondAnim)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent LoadSecondAnimByModelId animAsset is undefined", new ReadOnlySpan<(string, object)>(("secondAnim", (object)secondAnim)));
 			}
 			else
 			{
@@ -698,7 +698,7 @@ public class SceneItemExhibitComponent : EntityComponent
 			if (!EffectSystem.Instance.IsValid(EffectHandleId) && !string.IsNullOrEmpty(EffectPath))
 			{
 				EffectHandleId = EffectSystem.Instance.SpawnEffect((UObject?)(object)ActorComp.Owner, new Nullable(EffectTransform.ToUeTransform()), EffectPath, "SceneItemExhibitComponent");
-				Log.Instance.Info((ELogModule)74, (ELogAuthor)59, "SceneItemExhibitComponent SetExhibitShowEffect EffectHandleId", new ReadOnlySpan<(string, object)>(("EffectHandleId", (object)EffectHandleId)));
+				Log.Instance.Info((ELogModule)76, (ELogAuthor)59, "SceneItemExhibitComponent SetExhibitShowEffect EffectHandleId", new ReadOnlySpan<(string, object)>(("EffectHandleId", (object)EffectHandleId)));
 			}
 		}
 		else

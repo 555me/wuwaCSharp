@@ -72,7 +72,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevProjectByRoleId.GetConfig(roleId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevProject表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevProject表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return config;
@@ -83,7 +83,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevCultivateProjectByProjectProjectId.GetConfig(cultivateProjectId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevCultivateProject表无效cultivateProjectId", new ReadOnlySpan<(string, object)>(("cultivateProjectId", (object)cultivateProjectId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevCultivateProject表无效cultivateProjectId", new ReadOnlySpan<(string, object)>(("cultivateProjectId", (object)cultivateProjectId)));
 			return null;
 		}
 		return config;
@@ -94,7 +94,7 @@ public class RoleDevConfig : ConfigBase
 		IReadOnlyList<RoleDevLevelLimit> configList = ConfigRoleDevLevelLimitAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevLevelLimit表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevLevelLimit表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<RoleDevLevelLimit>();
 		}
 		return configList;
@@ -105,7 +105,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevItemJumpGroupByItemId.GetConfig(itemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevItemJumpGroup表无效itemId", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevItemJumpGroup表无效itemId", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			return null;
 		}
 		return config;
@@ -121,7 +121,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevTypeManageByItemType.GetConfig(type, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevTypeManage表无效type", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevTypeManage表无效type", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return null;
 		}
 		return config;
@@ -132,7 +132,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevPhantomJumpGroupByPhantomId.GetConfig(fetterGroupId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevPhantomJumpGroup表无效fetterGroupId", new ReadOnlySpan<(string, object)>(("fetterGroupId", (object)fetterGroupId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevPhantomJumpGroup表无效fetterGroupId", new ReadOnlySpan<(string, object)>(("fetterGroupId", (object)fetterGroupId)));
 			return null;
 		}
 		return config;
@@ -143,7 +143,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigPropertyIndexById.GetConfig(index, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "PropertyIndex表无效index", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "PropertyIndex表无效index", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 			return null;
 		}
 		return config;
@@ -156,7 +156,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevProjectByRoleId.GetConfig(roleId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevProject表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevProject表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return new int[0];
 		}
 		RoleDevProject value = config.Value;
@@ -168,7 +168,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevWeaponJumpGroupByWeaponId.GetConfig(weaponId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevWeaponJumpGroup表无效weaponId", new ReadOnlySpan<(string, object)>(("weaponId", (object)weaponId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevWeaponJumpGroup表无效weaponId", new ReadOnlySpan<(string, object)>(("weaponId", (object)weaponId)));
 			return null;
 		}
 		return config;
@@ -183,7 +183,7 @@ public class RoleDevConfig : ConfigBase
 	{
 		if (!DevProsListMap.TryGetValue(roleId, out IRoleDevProsConfig value))
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "服务器DevPropsList无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "服务器DevPropsList无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return value;
@@ -198,7 +198,7 @@ public class RoleDevConfig : ConfigBase
 	{
 		if (!DevPropsProjectMap.TryGetValue(roleId, out IRoleDevProsProjectConfig value))
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "服务器DevPropsProjectList无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "服务器DevPropsProjectList无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return value;
@@ -209,7 +209,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevProsRoleItemByItemGroupId.GetConfig(itemGroupId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevProsRoleItem表无效itemGroupId", new ReadOnlySpan<(string, object)>(("itemGroupId", (object)itemGroupId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevProsRoleItem表无效itemGroupId", new ReadOnlySpan<(string, object)>(("itemGroupId", (object)itemGroupId)));
 			return null;
 		}
 		return config;
@@ -220,7 +220,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevWeaponItemByWeaponType.GetConfig(weaponType, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevWeaponItem表无效weaponType", new ReadOnlySpan<(string, object)>(("weaponType", (object)weaponType)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevWeaponItem表无效weaponType", new ReadOnlySpan<(string, object)>(("weaponType", (object)weaponType)));
 			return null;
 		}
 		return config;
@@ -231,7 +231,7 @@ public class RoleDevConfig : ConfigBase
 		Nullable config = ConfigRoleDevCulProjectConfigById.GetConfig(1, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevStatic表无效configId", new ReadOnlySpan<(string, object)>(("configId", (object)1)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevStatic表无效configId", new ReadOnlySpan<(string, object)>(("configId", (object)1)));
 			return null;
 		}
 		return config;

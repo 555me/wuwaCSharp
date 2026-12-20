@@ -47,11 +47,6 @@ public struct ICheckSheriffUnlockEnding : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckSheriffUnlockEnding GetRootAsICheckSheriffUnlockEnding(ByteBuffer _bb)
 	{
 		return GetRootAsICheckSheriffUnlockEnding(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckSheriffUnlockEnding : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckSheriffUnlockEnding> CreateICheckSheriffUnlockEnding(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int AnomalyId = 0, int EndingId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddEndingId(builder, EndingId);
-		AddAnomalyId(builder, AnomalyId);
-		AddType(builder, Type);
-		return EndICheckSheriffUnlockEnding(builder);
-	}
-
-	public static void StartICheckSheriffUnlockEnding(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddAnomalyId(FlatBufferBuilder builder, int anomalyId)
-	{
-		builder.AddInt(1, anomalyId, 0);
-	}
-
-	public static void AddEndingId(FlatBufferBuilder builder, int endingId)
-	{
-		builder.AddInt(2, endingId, 0);
-	}
-
-	public static Offset<ICheckSheriffUnlockEnding> EndICheckSheriffUnlockEnding(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckSheriffUnlockEnding>(builder.EndTable());
-	}
-
-	public ICheckSheriffUnlockEndingT UnPack()
-	{
-		ICheckSheriffUnlockEndingT checkSheriffUnlockEndingT = new ICheckSheriffUnlockEndingT();
-		UnPackTo(checkSheriffUnlockEndingT);
-		return checkSheriffUnlockEndingT;
-	}
-
-	public void UnPackTo(ICheckSheriffUnlockEndingT _o)
-	{
-		_o.Type = Type;
-		_o.AnomalyId = AnomalyId;
-		_o.EndingId = EndingId;
-	}
-
-	public static Offset<ICheckSheriffUnlockEnding> Pack(FlatBufferBuilder builder, ICheckSheriffUnlockEndingT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckSheriffUnlockEnding(builder, _o.Type, _o.AnomalyId, _o.EndingId);
 	}
 }

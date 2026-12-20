@@ -68,7 +68,7 @@ public class LoginServerModel : ModelBase
 		{
 			return loginServersByClientRegion[0].ip;
 		}
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
 		return string.Empty;
 	}
 
@@ -105,7 +105,7 @@ public class LoginServerModel : ModelBase
 		{
 			return loginServersByClientRegion[0].LoginUrl;
 		}
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)22, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)22, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
 		return new List<string>();
 	}
 
@@ -120,7 +120,7 @@ public class LoginServerModel : ModelBase
 			}
 			return currentServerLoginUrl[index];
 		}
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)22, "没有可选的LoginUrl", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)22, "没有可选的LoginUrl", default(ReadOnlySpan<(string, object)>));
 		return string.Empty;
 	}
 
@@ -139,7 +139,7 @@ public class LoginServerModel : ModelBase
 		{
 			return loginServersByClientRegion[0].name;
 		}
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
 		return string.Empty;
 	}
 
@@ -162,7 +162,7 @@ public class LoginServerModel : ModelBase
 		{
 			return loginServersByClientRegion[0].id;
 		}
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "当前没有服务器，请检查CDN配置", default(ReadOnlySpan<(string, object)>));
 		return "0";
 	}
 
@@ -194,7 +194,7 @@ public class LoginServerModel : ModelBase
 		{
 			LoginServerData = new List<ILoginServersData>();
 			string sdkCountry = PlatformSdkManagerNew.Instance.GetPlatformSdk().GetSdkCountry();
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "锁区", new ReadOnlySpan<(string, object)>(("currentCountryCode", (object)sdkCountry)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "锁区", new ReadOnlySpan<(string, object)>(("currentCountryCode", (object)sdkCountry)));
 			foreach (ILoginServersData item2 in list2)
 			{
 				if (string.IsNullOrEmpty(item2.Region))
@@ -245,7 +245,7 @@ public class LoginServerModel : ModelBase
 		}
 		LoginModel.Instance.SetServerId(serverId);
 		LoginModel.Instance.SetServerName((CurrentSelectServerData != null) ? CurrentSelectServerData.name : string.Empty);
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "选择服务器", new ReadOnlySpan<(string, object)>(("serverId", (object)serverId)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "选择服务器", new ReadOnlySpan<(string, object)>(("serverId", (object)serverId)));
 	}
 
 	public bool IsFirstLogin(string sdkUid)
@@ -589,7 +589,7 @@ public class LoginServerModel : ModelBase
 		OnlyRegion = region;
 		LoginServerData = null;
 		TrySetRegionState = true;
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetOnlyRegionInfo", new ReadOnlySpan<(string, object)>(("region", (object)region)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetOnlyRegionInfo", new ReadOnlySpan<(string, object)>(("region", (object)region)));
 	}
 
 	public bool GetIfSetOnlyRegion()

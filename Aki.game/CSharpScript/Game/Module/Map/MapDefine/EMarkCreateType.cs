@@ -4,5 +4,6 @@ public enum EMarkCreateType
 {
 	ConfigMark,
 	DynamicMark,
-	PlayerMark
+	PlayerMark,
+	DarkTide
 }

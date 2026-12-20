@@ -120,6 +120,10 @@ public class WorldSkillCdData
 		{
 			return;
 		}
+		if (groupSkillCdInfo.IsInCd())
+		{
+			groupSkillCdInfo.ResetAllCd();
+		}
 		if (value.Count > 0)
 		{
 			double serverTimeStamp = Time.Instance.ServerTimeStamp;

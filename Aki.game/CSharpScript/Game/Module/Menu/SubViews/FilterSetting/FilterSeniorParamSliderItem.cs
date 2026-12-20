@@ -88,7 +88,7 @@ public class FilterSeniorParamSliderItem : GridProxyAbstract<FilterSeniorSetting
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)72, "全局滤镜高级参数未找到默认值", new ReadOnlySpan<(string, object)>(("param", (object)FilterSeniorSetting.ParamIndex)));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)72, "全局滤镜高级参数未找到默认值", new ReadOnlySpan<(string, object)>(("param", (object)FilterSeniorSetting.ParamIndex)));
 		}
 	}
 

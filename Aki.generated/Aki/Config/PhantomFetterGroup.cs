@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct PhantomFetterGroup : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FetterMapCache;
+	private Dictionary<int, int>? FetterMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -264,13 +263,7 @@ public struct PhantomFetterGroup : IFlatbufferObject
 	{
 		if (FetterMapCache == null)
 		{
-			FetterMapCache = FetterMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FetterMapCache = FetterMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFetterMapFrozenDict()
-	{
-		EnsureFetterMapCacheIfNeeded();
-		return FetterMapCache;
 	}
 }

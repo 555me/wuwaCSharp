@@ -178,6 +178,8 @@ public class TsLguiEventSystemActor : ALGUIEventSystemActor, IStaticVariableRese
 		}
 	}
 
+	internal (int Id, FVector2D Position)? DispatchingTouch { get; private set; }
+
 	static TsLguiEventSystemActor()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -471,15 +473,27 @@ public class TsLguiEventSystemActor : ALGUIEventSystemActor, IStaticVariableRese
 
 	protected void InputTouchTrigger_Implementation(bool touchPress, int touchId, FVector touchPointPosition)
 	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		int num = touchId;
 		if (Info.Instance.IsMobileInputModel() && Info.Instance.IsInGamepad())
 		{
 			num = touchId + 1000;
 		}
-		ULGUI_TouchInputModule? touchInputModule = TouchInputModule;
-		if (touchInputModule != null)
+		(int, FVector2D)? dispatchingTouch = DispatchingTouch;
+		DispatchingTouch = (num, new FVector2D(touchPointPosition.X, touchPointPosition.Y));
+		try
 		{
-			touchInputModule.InputTouchTrigger(touchPress, num, ref touchPointPosition);
+			ULGUI_TouchInputModule? touchInputModule = TouchInputModule;
+			if (touchInputModule != null)
+			{
+				touchInputModule.InputTouchTrigger(touchPress, num, ref touchPointPosition);
+			}
+		}
+		finally
+		{
+			DispatchingTouch = dispatchingTouch;
 		}
 	}
 

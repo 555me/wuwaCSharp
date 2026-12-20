@@ -35,6 +35,8 @@ public class NodeTrackMark
 
 	private readonly int CustomIconId;
 
+	private readonly int CustomTrackUiPrefabId;
+
 	private readonly ITrackTarget Config;
 
 	private readonly List<TEntityIdOrPos> TrackTargetConfig = new List<TEntityIdOrPos>();
@@ -79,26 +81,27 @@ public class NodeTrackMark
 
 	public int? DefaultMapMarkId => DictionaryExtension.GetValueOrNull<int, int>((IReadOnlyDictionary<int, int>)CurrentMapMarkIds, 0);
 
-	public NodeTrackMark(TrackMarkExpressController owner, Blackboard blackBoard, long treeIncId, int treeConfigId, int nodeId, int customIconId, ITrackTarget config)
+	public NodeTrackMark(TrackMarkExpressController owner, Blackboard blackBoard, long treeIncId, int treeConfigId, int nodeId, int customIconId, int customTrackUiPrefabId, ITrackTarget config)
 	{
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Expected I4, but got Unknown
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Expected Obj, but got Unknown
-		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d6: Expected Obj, but got Unknown
-		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fb: Expected Obj, but got Unknown
-		//IL_035f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Expected I4, but got Unknown
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Expected Obj, but got Unknown
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01de: Expected Obj, but got Unknown
+		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0303: Expected Obj, but got Unknown
+		//IL_0367: Unknown result type (might be due to invalid IL or missing references)
 		Owner = owner;
 		BlackBoard = blackBoard;
 		TreeIncId = treeIncId;
 		TreeConfigId = treeConfigId;
 		NodeId = nodeId;
 		CustomIconId = customIconId;
+		CustomTrackUiPrefabId = customTrackUiPrefabId;
 		Config = config;
 		ETrackType type = config.TrackType.Type;
 		switch ((int)type)
@@ -743,7 +746,7 @@ public class NodeTrackMark
 			buffer[0] = ("行为树Id", TreeConfigId);
 			buffer[1] = ("节点Id", NodeId);
 			buffer[2] = ("副本Id", num);
-			instance.Error((ELogModule)154, (ELogAuthor)19, "GeneralLogicTree：找不到副本的配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)19, "GeneralLogicTree：找不到副本的配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		WorldMapModel instance2 = WorldMapModel.Instance;
@@ -757,7 +760,7 @@ public class NodeTrackMark
 			buffer2[1] = ("节点Id", NodeId);
 			buffer2[2] = ("实体Id", tEntityIdOrPos);
 			buffer2[3] = ("副本Id", num);
-			instance3.Error((ELogModule)154, (ELogAuthor)19, "追踪实体数据为空，请检查本地配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Error((ELogModule)157, (ELogAuthor)19, "追踪实体数据为空，请检查本地配置", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		return CreateMapMarkImp(num, tEntityIdOrPos, (ETrackType)1, trackTargetConfigIndex);
@@ -813,7 +816,7 @@ public class NodeTrackMark
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("行为树Id", TreeConfigId);
 			buffer[1] = ("节点Id", NodeId);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "添加追踪标记时，追踪坐标为空，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "添加追踪标记时，追踪坐标为空，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		int areaId = GetAreaId(type, targetDungeonId, configIndex, target);
@@ -852,7 +855,7 @@ public class NodeTrackMark
 		buffer2[2] = ("追踪目标副本Id", targetDungeonId);
 		buffer2[3] = ("追踪目标", target);
 		buffer2[4] = ("标记Id", num);
-		instance2.Info((ELogModule)104, (ELogAuthor)19, "行为树添加追踪标记", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)106, (ELogAuthor)19, "行为树添加追踪标记", (ReadOnlySpan<(string, object)>)buffer2);
 		return num;
 	}
 
@@ -931,7 +934,7 @@ public class NodeTrackMark
 		buffer[0] = ("行为树Id", TreeConfigId);
 		buffer[1] = ("节点Id", NodeId);
 		buffer[2] = ("markId", markId);
-		instance.Info((ELogModule)104, (ELogAuthor)19, "行为树删除追踪标记", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)106, (ELogAuthor)19, "行为树删除追踪标记", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void SetAllMarkTrack(bool value)
@@ -942,6 +945,8 @@ public class NodeTrackMark
 		//IL_0176: Invalid comparison between Unknown and I4
 		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
 		if (BlackBoard.IsTrackBoundToParent)
 		{
 			ClearMapTrackDataFromParentTree();
@@ -964,9 +969,13 @@ public class NodeTrackMark
 				buffer[0] = ("行为树Id", TreeConfigId);
 				buffer[1] = ("节点Id", NodeId);
 				buffer[2] = ("markId", num4);
-				instance.Error((ELogModule)154, (ELogAuthor)19, "BehaviorTree:创建追踪标记时找不到地图标记数据", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)157, (ELogAuthor)19, "BehaviorTree:创建追踪标记时找不到地图标记数据", (ReadOnlySpan<(string, object)>)buffer);
+				continue;
 			}
-			else if (value)
+			(int, TEntityIdOrPos) valueOrDefault2;
+			int? showGroupId;
+			TrackMarkViewConfig markViewConfig;
+			if (value)
 			{
 				TEntityIdOrPos valueOrDefault = ListExtensions.GetValueOrDefault<TEntityIdOrPos>((IReadOnlyList<TEntityIdOrPos>)TrackTargetConfig, num3);
 				(int, TEntityIdOrPos)? tuple = ConvertMarkTarget(EConvertMarkType.TrackMark, valueOrDefault);
@@ -974,8 +983,8 @@ public class NodeTrackMark
 				{
 					continue;
 				}
-				(int, TEntityIdOrPos) valueOrDefault2 = tuple.GetValueOrDefault();
-				int? showGroupId = null;
+				valueOrDefault2 = tuple.GetValueOrDefault();
+				showGroupId = null;
 				bool value2 = false;
 				if ((int)BlackBoard.TrackViewModel == 1)
 				{
@@ -987,37 +996,58 @@ public class NodeTrackMark
 					value2 = quest.AutoHideTrackMark;
 				}
 				Nullable taskMarkConfig = MapConfig.Instance.GetTaskMarkConfig(mark.MarkConfigId);
-				if (taskMarkConfig.HasValue)
+				if (!taskMarkConfig.HasValue)
 				{
-					TaskMark valueOrDefault3 = taskMarkConfig.GetValueOrDefault();
-					TrackData data = new TrackData
+					continue;
+				}
+				TaskMark valueOrDefault3 = taskMarkConfig.GetValueOrDefault();
+				if (CustomTrackUiPrefabId != 0)
+				{
+					Nullable config = ConfigTrackMarkUiPrefabConfigById.GetConfig(CustomTrackUiPrefabId, true);
+					if (config.HasValue)
 					{
-						TrackSource = TrackSource,
-						Id = num4,
-						MarkType = MarkType,
-						IconPath = valueOrDefault3.MarkPic,
-						TrackTarget = ParseTrackTarget(valueOrDefault2.Item2),
-						TrackInstanceId = valueOrDefault2.Item1,
-						ShowGroupId = showGroupId,
-						AutoHideTrack = value2,
-						IsInTrackRange = BlackBoard.ContainTag(EBehaviorTreeTag.InTrackRange),
-						IsSubTrack = BlackBoard.IsNeedScaledTrackMark(NodeId),
-						TaskMarkConfigId = mark.MarkConfigId,
-						WeakTrack = (CustomIconId != 0)
-					};
-					if (BlackBoard.IsTrackBoundToParent)
-					{
-						AddMapTrackDataToParentTree(data);
-					}
-					else
-					{
-						TrackController.Instance.StartTrack(data);
+						TrackMarkUiPrefabConfig valueOrDefault4 = config.GetValueOrDefault();
+						TrackMarkViewConfig_CustomPrefab trackMarkViewConfig_CustomPrefab = new TrackMarkViewConfig_CustomPrefab(valueOrDefault4.PrefabPath)
+						{
+							IsSubTrack = BlackBoard.IsNeedScaledTrackMark(NodeId)
+						};
+						if (valueOrDefault4.UiOffsetLength >= 3)
+						{
+							trackMarkViewConfig_CustomPrefab.Offset = Vector.Create((double)valueOrDefault4.UiOffset(0), (double)valueOrDefault4.UiOffset(1), (double)valueOrDefault4.UiOffset(2));
+						}
+						markViewConfig = trackMarkViewConfig_CustomPrefab;
+						goto IL_02bd;
 					}
 				}
+				markViewConfig = new TrackMarkViewConfig_Common(mark.MarkConfigId, CustomIconId != 0)
+				{
+					IconPath = valueOrDefault3.MarkPic,
+					AutoHideTrack = value2,
+					IsInTrackRange = BlackBoard.ContainTag(EBehaviorTreeTag.InTrackRange),
+					IsSubTrack = BlackBoard.IsNeedScaledTrackMark(NodeId)
+				};
+				goto IL_02bd;
+			}
+			TrackController.Instance.EndTrack(TrackSource, num4);
+			continue;
+			IL_02bd:
+			TrackData data = new TrackData
+			{
+				TrackSource = TrackSource,
+				Id = num4,
+				MarkType = MarkType,
+				TrackTarget = ParseTrackTarget(valueOrDefault2.Item2),
+				TrackInstanceId = valueOrDefault2.Item1,
+				ShowGroupId = showGroupId,
+				MarkViewConfig = markViewConfig
+			};
+			if (BlackBoard.IsTrackBoundToParent)
+			{
+				AddMapTrackDataToParentTree(data);
 			}
 			else
 			{
-				TrackController.Instance.EndTrack(TrackSource, num4);
+				TrackController.Instance.StartTrack(data);
 			}
 		}
 	}
@@ -1143,14 +1173,14 @@ public class NodeTrackMark
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("行为树Id", TreeConfigId);
 			buffer[1] = ("副本Id", DungeonId);
-			instance.Error((ELogModule)154, (ELogAuthor)19, "GeneralLogicTree：找不到追踪目标副本的配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)19, "GeneralLogicTree：找不到追踪目标副本的配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		Log instance2 = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("行为树Id", TreeConfigId);
 		buffer2[1] = ("副本Id", instanceId);
-		instance2.Error((ELogModule)154, (ELogAuthor)19, "GeneralLogicTree：找不到当前副本的配置", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)157, (ELogAuthor)19, "GeneralLogicTree：找不到当前副本的配置", (ReadOnlySpan<(string, object)>)buffer2);
 		return null;
 	}
 
@@ -1189,7 +1219,7 @@ public class NodeTrackMark
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("行为树Id", TreeConfigId);
 					buffer[1] = ("副本Id", dungeonId);
-					instance.Error((ELogModule)154, (ELogAuthor)19, "GeneralLogicTree：找不到副本的配置", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)157, (ELogAuthor)19, "GeneralLogicTree：找不到副本的配置", (ReadOnlySpan<(string, object)>)buffer);
 					return null;
 				}
 				return null;

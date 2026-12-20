@@ -123,6 +123,22 @@ public class CharacterNameDefines : Singleton
 
 	public FName CHANGE_SKELETAL_MATERIALS_COMP_NAME = new FName("KuroChangeSkeletalMaterialsComponent");
 
+	public FName BATTLE_BUBBLE_DOME_COMP_NAME = new FName("Dome");
+
+	public FName BATTLE_BUBBLE_PLANE_COMP_NAME = new FName("Plane");
+
+	public FName BATTLE_BUBBLE_DOME_OUTWARD_COMP_NAME = new FName("DomeOutward");
+
+	public FName BATTLE_BUBBLE_PLANE_OUTWARD_COMP_NAME = new FName("PlaneOutward");
+
+	public FName BATTLE_BUBBLE_CAMERA_DOME_OUTWARD_COMP_NAME = new FName("CameraDomeOutward");
+
+	public FName BATTLE_BUBBLE_CAMERA_PLANE_OUTWARD_COMP_NAME = new FName("CameraPlaneOutward");
+
+	public FName BATTLE_BUBBLE_COLLISION_PROFILE = new FName("机甲气泡_场景_不可攀爬_挤相机");
+
+	public FName BATTLE_BUBBLE_OUTWARD_COLLISION_PROFILE = new FName("机甲气泡_场景_不可攀爬_不挤相机");
+
 	private static CharacterNameDefines? _instance;
 
 	public static CharacterNameDefines Instance
@@ -279,5 +295,21 @@ public class CharacterNameDefines : Singleton
 		//IL_03ab: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03b6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0406: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0416: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0426: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0436: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043b: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

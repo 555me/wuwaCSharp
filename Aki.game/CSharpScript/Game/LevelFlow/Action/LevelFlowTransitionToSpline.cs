@@ -25,21 +25,21 @@ public class LevelFlowTransitionToSpline : LevelFlowActionBase
 		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
 		if (Param == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "[LevelFlowTransitionToSpline]Param is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "[LevelFlowTransitionToSpline]Param is undefined", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(Param.EntityId);
 		if (entityById == null || !entityById.IsInit || entityById.Entity == null)
 		{
-			Log.Instance.Warn((ELogModule)275, (ELogAuthor)59, "[MoveWithSpline]实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)Param.EntityId)));
+			Log.Instance.Warn((ELogModule)278, (ELogAuthor)59, "[MoveWithSpline]实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)Param.EntityId)));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		WorldEntity entity = entityById.Entity;
 		if (((Entity)entity).GetComponent<VehicleMoveComponent>() == null)
 		{
-			Log.Instance.Warn((ELogModule)275, (ELogAuthor)59, "[MoveWithSpline]实体没有MoveComp", new ReadOnlySpan<(string, object)>(("PbDataId", (object)((ObjectBase)entity).Id)));
+			Log.Instance.Warn((ELogModule)278, (ELogAuthor)59, "[MoveWithSpline]实体没有MoveComp", new ReadOnlySpan<(string, object)>(("PbDataId", (object)((ObjectBase)entity).Id)));
 			FinishExecute(isSuccess: false);
 			return;
 		}
@@ -51,7 +51,7 @@ public class LevelFlowTransitionToSpline : LevelFlowActionBase
 		VehiclePathMoveTask vehiclePathMoveTask = VehiclePathMoveController.Instance.CreateMotorcycleMoveToTask((Entity)(object)entity, val, Param.Speed);
 		if (vehiclePathMoveTask == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "CreateMotorcycleMoveToTask failed", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "CreateMotorcycleMoveToTask failed", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}

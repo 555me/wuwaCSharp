@@ -11,11 +11,11 @@ public sealed class PayShopUpdateResponse : IMessage<PayShopUpdateResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 6;
+	public const int InfoFieldNumber = 10;
 
 	private PayShopInfo info_;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class PayShopUpdateResponse : IMessage<PayShopUpdateResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (info_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)Info);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (info_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PayShopUpdateResponse : IMessage<PayShopUpdateResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 82u:
 				if (info_ == null)
 				{
 					Info = new PayShopInfo();
 				}
 				input.ReadMessage((IMessage)(object)Info);
-				break;
-			case 96u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

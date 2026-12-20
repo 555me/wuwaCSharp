@@ -47,11 +47,6 @@ public struct ISingleScoreZone : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISingleScoreZone GetRootAsISingleScoreZone(ByteBuffer _bb)
 	{
 		return GetRootAsISingleScoreZone(_bb, default);
@@ -73,67 +68,5 @@ public struct ISingleScoreZone : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISingleScoreZone> CreateISingleScoreZone(FlatBufferBuilder builder, EDartboardZoneType Type = EDartboardZoneType.CenterBull, int Score = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddScore(builder, Score);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndISingleScoreZone(builder);
-	}
-
-	public static void StartISingleScoreZone(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartboardZoneType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddScore(FlatBufferBuilder builder, int score)
-	{
-		builder.AddInt(1, score, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ISingleScoreZone> EndISingleScoreZone(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISingleScoreZone>(builder.EndTable());
-	}
-
-	public ISingleScoreZoneT UnPack()
-	{
-		ISingleScoreZoneT singleScoreZoneT = new ISingleScoreZoneT();
-		UnPackTo(singleScoreZoneT);
-		return singleScoreZoneT;
-	}
-
-	public void UnPackTo(ISingleScoreZoneT _o)
-	{
-		_o.Type = Type;
-		_o.Score = Score;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISingleScoreZone> Pack(FlatBufferBuilder builder, ISingleScoreZoneT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISingleScoreZone(builder, _o.Type, _o.Score, _o.NullMask);
 	}
 }

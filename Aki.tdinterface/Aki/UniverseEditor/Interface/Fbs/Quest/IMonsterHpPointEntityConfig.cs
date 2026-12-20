@@ -34,11 +34,6 @@ public struct IMonsterHpPointEntityConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterHpPointEntityConfig GetRootAsIMonsterHpPointEntityConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterHpPointEntityConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IMonsterHpPointEntityConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterHpPointEntityConfig> CreateIMonsterHpPointEntityConfig(FlatBufferBuilder builder, int EntityId = 0, int PointOfEveryOnePercentHp = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPointOfEveryOnePercentHp(builder, PointOfEveryOnePercentHp);
-		AddEntityId(builder, EntityId);
-		return EndIMonsterHpPointEntityConfig(builder);
-	}
-
-	public static void StartIMonsterHpPointEntityConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddPointOfEveryOnePercentHp(FlatBufferBuilder builder, int pointOfEveryOnePercentHp)
-	{
-		builder.AddInt(1, pointOfEveryOnePercentHp, 0);
-	}
-
-	public static Offset<IMonsterHpPointEntityConfig> EndIMonsterHpPointEntityConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterHpPointEntityConfig>(builder.EndTable());
-	}
-
-	public IMonsterHpPointEntityConfigT UnPack()
-	{
-		IMonsterHpPointEntityConfigT monsterHpPointEntityConfigT = new IMonsterHpPointEntityConfigT();
-		UnPackTo(monsterHpPointEntityConfigT);
-		return monsterHpPointEntityConfigT;
-	}
-
-	public void UnPackTo(IMonsterHpPointEntityConfigT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.PointOfEveryOnePercentHp = PointOfEveryOnePercentHp;
-	}
-
-	public static Offset<IMonsterHpPointEntityConfig> Pack(FlatBufferBuilder builder, IMonsterHpPointEntityConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterHpPointEntityConfig(builder, _o.EntityId, _o.PointOfEveryOnePercentHp);
 	}
 }

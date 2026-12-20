@@ -134,5 +134,9 @@ public enum EFunctionType
 	WeeklyChallenge = 10155,
 	SheriffAnomaly = 10156,
 	SheriffQuest = 10157,
-	MoonChasingMain = 10159
+	MoonChasingMain = 10159,
+	Chronicle = 10161,
+	MechaDevelop = 10171,
+	Vehicle = 10172,
+	MainLineProgress = 10175
 }

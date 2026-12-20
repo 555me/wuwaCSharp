@@ -11,15 +11,15 @@ public sealed class TimerEndRequest : IMessage<TimerEndRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 2;
+	public const int TreeOwnerIdFieldNumber = 15;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 15;
+	public const int TreeIncIdFieldNumber = 12;
 
 	private long treeIncId_;
 
-	public const int TimerTypeFieldNumber = 10;
+	public const int TimerTypeFieldNumber = 6;
 
 	private string timerType_ = "";
 
@@ -178,20 +178,20 @@ public sealed class TimerEndRequest : IMessage<TimerEndRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(TreeOwnerId);
-		}
 		if (TimerType.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteString(TimerType);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(TreeIncId);
+		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class TimerEndRequest : IMessage<TimerEndRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 82u:
+			case 50u:
 				TimerType = input.ReadString();
 				break;
-			case 120u:
+			case 96u:
 				TreeIncId = input.ReadInt64();
+				break;
+			case 120u:
+				TreeOwnerId = input.ReadInt32();
 				break;
 			}
 		}

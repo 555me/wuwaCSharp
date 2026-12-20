@@ -64,10 +64,6 @@ public class UUIDraggableComponent : ULGUIBehaviour, IUnrealUObject, IUnrealObje
 
 	private FLGUIDraggableNavigateToNextDelegate? _NavigateToNextDelegate;
 
-	private static nint __NotifyNavigateToPrev_NativeFunctionPtr;
-
-	private static nint __NotifyNavigateToNext_NativeFunctionPtr;
-
 	public FLGUIDraggableDynamicDelegate OnPointerDownCallBack
 	{
 		get
@@ -250,17 +246,21 @@ public class UUIDraggableComponent : ULGUIBehaviour, IUnrealUObject, IUnrealObje
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void NotifyNavigateToPrev()
+	public void NotifyNavigateToPrev()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __NotifyNavigateToPrev_NativeFunctionPtr, null);
+		__NotifyNavigateToPrev_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void NotifyNavigateToNext()
+	public void NotifyNavigateToNext()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __NotifyNavigateToNext_NativeFunctionPtr, null);
+		__NotifyNavigateToNext_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __NotifyNavigateToPrev_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __NotifyNavigateToNext_Internal(nint @this);
 
 	static UUIDraggableComponent()
 	{

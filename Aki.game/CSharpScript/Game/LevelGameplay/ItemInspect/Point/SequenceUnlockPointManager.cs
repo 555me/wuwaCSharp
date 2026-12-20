@@ -124,7 +124,7 @@ public class SequenceUnlockPointManager : ItemInspectPointManager
 			{
 				if (itemInspectPoint != null)
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，同一阶段配置了多个拖拽交互点，取第一个", new ReadOnlySpan<(string, object)>(("阶段", (object)CurrentStageIndex)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，同一阶段配置了多个拖拽交互点，取第一个", new ReadOnlySpan<(string, object)>(("阶段", (object)CurrentStageIndex)));
 					break;
 				}
 				itemInspectPoint = item;

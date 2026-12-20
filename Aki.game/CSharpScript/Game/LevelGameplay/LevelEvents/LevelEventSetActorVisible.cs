@@ -95,36 +95,36 @@ public class LevelEventSetActorVisible : LevelEventBase
 		EnableActor @params = (EnableActor)(object)((inParams is EnableActor) ? inParams : null);
 		if (@params == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "参数类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!(context is EntityContext entityContext))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Entity val = EntitySystem.Instance.Get(entityContext.EntityId.Value);
 		if (val == null || !((ObjectBase)val).Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "状态控制entity不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "状态控制entity不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
 			return;
 		}
 		if (@params.Targets == null || @params.Targets.Count == 0)
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", val.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Error((ELogModule)119, (ELogAuthor)7, "目标actor未配置", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)122, (ELogAuthor)7, "目标actor未配置", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		if (val.GetComponent<SceneItemActorComponent>()?.Owner == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "状态控制actor不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "状态控制actor不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SceneItemReferenceComponent component = val.GetComponent<SceneItemReferenceComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "状态控制组件不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "状态控制组件不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UWorldSubsystem subsystem = UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UKuroActorSubsystem.StaticClass()));
@@ -138,7 +138,7 @@ public class LevelEventSetActorVisible : LevelEventBase
 			string[] array = pathName.Split('.');
 			if (array.Length < 3)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "[SetActorVisible]actor路径错误", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "[SetActorVisible]actor路径错误", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
 				continue;
 			}
 			string text = array[1] + "." + array[2];
@@ -151,7 +151,7 @@ public class LevelEventSetActorVisible : LevelEventBase
 			AActor val4 = target;
 			if (val4 == null || !((UnrealObject)val4).IsValid())
 			{
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)7, "[SetActorVisible]目标actor不存在", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)7, "[SetActorVisible]目标actor不存在", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
 				continue;
 			}
 			int pbDataId = val.GetComponent<CreatureDataComponent>().GetPbDataId();
@@ -166,7 +166,7 @@ public class LevelEventSetActorVisible : LevelEventBase
 				buffer[3] = ("Enable", @params.Enable);
 				buffer[4] = ("ActionGuid", ActionGuid);
 				buffer[5] = ("Context", context);
-				instance3.Info((ELogModule)119, (ELogAuthor)40, "[SetActorVisible] [疑难杂症] 行为开关Actor", (ReadOnlySpan<(string, object)>)buffer);
+				instance3.Info((ELogModule)122, (ELogAuthor)40, "[SetActorVisible] [疑难杂症] 行为开关Actor", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (@params.CollisionEnabled.HasValue)
 			{
@@ -258,7 +258,7 @@ public class LevelEventSetActorVisible : LevelEventBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 							buffer2[0] = ("RefPath", pathName);
 							buffer2[1] = ("PbDataId", pbDataId);
-							instance4.Error((ELogModule)119, (ELogAuthor)73, "[SetActorVisible]CollisionPreserve 暂不支持 Custom 预设的碰撞保留", (ReadOnlySpan<(string, object)>)buffer2);
+							instance4.Error((ELogModule)122, (ELogAuthor)73, "[SetActorVisible]CollisionPreserve 暂不支持 Custom 预设的碰撞保留", (ReadOnlySpan<(string, object)>)buffer2);
 							val10.SetCollisionEnabled(collisionEnabled);
 						}
 						else
@@ -502,7 +502,7 @@ public class LevelEventSetActorVisible : LevelEventBase
 				break;
 			}
 			case 16:
-				ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)20), (Action)(() =>
+				ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)23), (Action)(() =>
 				{
 					if (target is MediaPlayForModel_Special_C actor)
 					{

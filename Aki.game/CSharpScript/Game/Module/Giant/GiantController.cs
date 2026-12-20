@@ -66,7 +66,7 @@ public class GiantController : ControllerBase
 				IGiantAnimDataType giantAnimation = GiantConfig.GetGiantAnimation(giantAnimationId);
 				if (giantAnimation == null)
 				{
-					Log.Instance.Warn((ELogModule)347, (ELogAuthor)19, "[GiantController] PlayAnimation 响应未查到注册", new ReadOnlySpan<(string, object)>(("GiantAnimationId", (object)giantAnimationId)));
+					Log.Instance.Warn((ELogModule)350, (ELogAuthor)19, "[GiantController] PlayAnimation 响应未查到注册", new ReadOnlySpan<(string, object)>(("GiantAnimationId", (object)giantAnimationId)));
 				}
 				else
 				{
@@ -654,28 +654,28 @@ public class GiantController : ControllerBase
 
 	private void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29120, (Action<IMessage, CallbackStatus>)OnGiantSystemInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)18571, (Action<IMessage, CallbackStatus>)OnGiantResponseNotify);
-		Net.Instance.Register((ENotifyMessageId)17776, (Action<IMessage, CallbackStatus>)OnGiantModelEnableNotify);
-		Net.Instance.Register((ENotifyMessageId)29556, (Action<IMessage, CallbackStatus>)OnGiantEcoUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)25972, (Action<IMessage, CallbackStatus>)OnGiantItemUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)25359, (Action<IMessage, CallbackStatus>)OnGiantItemAccessProgressChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)23920, (Action<IMessage, CallbackStatus>)OnGiantItemAccessUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)27023, (Action<IMessage, CallbackStatus>)OnGiantTotalStableValueUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18243, (Action<IMessage, CallbackStatus>)OnGiantActivityNodeActiveNotify);
+		Net.Instance.Register((ENotifyMessageId)16606, (Action<IMessage, CallbackStatus>)OnGiantSystemInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)15465, (Action<IMessage, CallbackStatus>)OnGiantResponseNotify);
+		Net.Instance.Register((ENotifyMessageId)20248, (Action<IMessage, CallbackStatus>)OnGiantModelEnableNotify);
+		Net.Instance.Register((ENotifyMessageId)16858, (Action<IMessage, CallbackStatus>)OnGiantEcoUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)28513, (Action<IMessage, CallbackStatus>)OnGiantItemUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)23461, (Action<IMessage, CallbackStatus>)OnGiantItemAccessProgressChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)18721, (Action<IMessage, CallbackStatus>)OnGiantItemAccessUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)27654, (Action<IMessage, CallbackStatus>)OnGiantTotalStableValueUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20730, (Action<IMessage, CallbackStatus>)OnGiantActivityNodeActiveNotify);
 	}
 
 	private void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29120);
-		Net.Instance.UnRegister((ENotifyMessageId)18571);
-		Net.Instance.UnRegister((ENotifyMessageId)17776);
-		Net.Instance.UnRegister((ENotifyMessageId)29556);
-		Net.Instance.UnRegister((ENotifyMessageId)25972);
-		Net.Instance.UnRegister((ENotifyMessageId)25359);
-		Net.Instance.UnRegister((ENotifyMessageId)23920);
-		Net.Instance.UnRegister((ENotifyMessageId)27023);
-		Net.Instance.UnRegister((ENotifyMessageId)18243);
+		Net.Instance.UnRegister((ENotifyMessageId)16606);
+		Net.Instance.UnRegister((ENotifyMessageId)15465);
+		Net.Instance.UnRegister((ENotifyMessageId)20248);
+		Net.Instance.UnRegister((ENotifyMessageId)16858);
+		Net.Instance.UnRegister((ENotifyMessageId)28513);
+		Net.Instance.UnRegister((ENotifyMessageId)23461);
+		Net.Instance.UnRegister((ENotifyMessageId)18721);
+		Net.Instance.UnRegister((ENotifyMessageId)27654);
+		Net.Instance.UnRegister((ENotifyMessageId)20730);
 	}
 
 	private void OnGiantSystemInfoNotify(IMessage? msg, CallbackStatus? _)
@@ -1107,7 +1107,7 @@ public class GiantController : ControllerBase
 		{
 			val.ItemInfos[num3] = num4;
 		}
-		Net.Instance.Call((ERequestMessageId)26525, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17535, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1139,7 +1139,7 @@ public class GiantController : ControllerBase
 		{
 			val.ItemInfos[num3] = num4;
 		}
-		Net.Instance.Call((ERequestMessageId)24629, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24760, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1165,7 +1165,7 @@ public class GiantController : ControllerBase
 	public void SendGiantStableValueActivityRequest(Action<GiantStableValueActivityResponse?>? onResponse = null)
 	{
 		GiantStableValueActivityRequest val = GiantStableValueActivityRequest.Create();
-		Net.Instance.Call((ERequestMessageId)20090, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23341, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1238,7 +1238,7 @@ public class GiantController : ControllerBase
 		ConditionGroupStateRequest val = ConditionGroupStateRequest.Create();
 		val.ConditionModule = 142;
 		val.ConditionGroupIds.Add(conditionGroupId);
-		Net.Instance.Call((ERequestMessageId)25810, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25166, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

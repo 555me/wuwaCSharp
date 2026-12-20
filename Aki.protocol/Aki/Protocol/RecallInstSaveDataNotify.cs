@@ -13,13 +13,13 @@ public sealed class RecallInstSaveDataNotify : IMessage<RecallInstSaveDataNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallIdFieldNumber = 14;
+	public const int RecallIdFieldNumber = 10;
 
 	private int recallId_;
 
-	public const int IdsFieldNumber = 6;
+	public const int IdsFieldNumber = 5;
 
-	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(50u);
+	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(42u);
 
 	private readonly RepeatedField<long> ids_ = new RepeatedField<long>();
 
@@ -145,7 +145,7 @@ public sealed class RecallInstSaveDataNotify : IMessage<RecallInstSaveDataNotify
 		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (RecallId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(RecallId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class RecallInstSaveDataNotify : IMessage<RecallInstSaveDataNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-			case 50u:
+			case 40u:
+			case 42u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
-			case 112u:
+			case 80u:
 				RecallId = input.ReadInt32();
 				break;
 			}

@@ -13,7 +13,7 @@ public sealed class RogueArchiveListResponse : IMessage<RogueArchiveListResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class RogueArchiveListResponse : IMessage<RogueArchiveListResponse
 		archiveInfos_.WriteTo(ref output, _repeated_archiveInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -208,7 +208,7 @@ public sealed class RogueArchiveListResponse : IMessage<RogueArchiveListResponse
 			case 42u:
 				archiveInfos_.AddEntriesFrom(ref input, _repeated_archiveInfos_codec);
 				break;
-			case 72u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

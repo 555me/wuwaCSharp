@@ -6,5 +6,6 @@ namespace Aki.TDConfigMgr.Quest;
 public enum ETakePhoto2SuccessCameraBehavior
 {
 	KeepOpen,
-	CloseAfterFinishActions
+	CloseAfterFinishActions,
+	CloseAfterCameraRestriction
 }

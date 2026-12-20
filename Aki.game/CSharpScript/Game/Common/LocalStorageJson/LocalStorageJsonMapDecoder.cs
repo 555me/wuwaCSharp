@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using Aki.Game.Module.Chronicle;
 using CSharpScript.Game.Module.SolarSchool;
 using FilterDefine;
 
@@ -48,6 +49,11 @@ internal static class LocalStorageJsonMapDecoder
 		if (targetType == typeof(Dictionary<int, AbyssDangoOwnerData>))
 		{
 			result = (T)(object)DecodeDictionary<int, AbyssDangoOwnerData>(contentArray, keyOptions, valueOptions);
+			return true;
+		}
+		if (targetType == typeof(Dictionary<int, ChronicleRecentQuestRecord>))
+		{
+			result = (T)(object)DecodeDictionary<int, ChronicleRecentQuestRecord>(contentArray, keyOptions, valueOptions);
 			return true;
 		}
 		if (targetType == typeof(Dictionary<int, AreaExplorePlayState>))

@@ -11,7 +11,7 @@ public sealed class PlayerGameTokenResponse : IMessage<PlayerGameTokenResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GameTokenFieldNumber = 9;
+	public const int GameTokenFieldNumber = 4;
 
 	private string gameToken_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PlayerGameTokenResponse : IMessage<PlayerGameTokenResponse>,
 	{
 		if (GameToken.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)34);
 			output.WriteString(GameToken);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerGameTokenResponse : IMessage<PlayerGameTokenResponse>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,13 +13,13 @@ public sealed class BatchSynthesisItemResponse : IMessage<BatchSynthesisItemResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 13;
+	public const int CodeFieldNumber = 10;
 
 	private ErrorCode code_;
 
-	public const int ItemsFieldNumber = 1;
+	public const int ItemsFieldNumber = 3;
 
-	private static readonly Codec<int, int> _map_items_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
+	private static readonly Codec<int, int> _map_items_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 26u);
 
 	private readonly MapField<int, int> items_ = new MapField<int, int>();
 
@@ -145,7 +145,7 @@ public sealed class BatchSynthesisItemResponse : IMessage<BatchSynthesisItemResp
 		items_.WriteTo(ref output, _map_items_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class BatchSynthesisItemResponse : IMessage<BatchSynthesisItemResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 26u:
 				items_.AddEntriesFrom(ref input, _map_items_codec);
 				break;
-			case 104u:
+			case 80u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -17,7 +17,7 @@ public class PanoramicInputLayer : InputLayer
 	{
 		if ((byte)action == 13)
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)46, "[环视] HandleRelease1 锁定目标 HandleRelease", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)46, "[环视] HandleRelease1 锁定目标 HandleRelease", default(ReadOnlySpan<(string, object)>));
 			return InputLayer.GetSwallowCommand();
 		}
 		return null;
@@ -46,7 +46,7 @@ public class PanoramicInputLayer : InputLayer
 	{
 		if ((byte)action == 13)
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)68, "[环视] 忽略DispatchPressEvent事件", new ReadOnlySpan<(string, object)>(("action", (object)action)));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)68, "[环视] 忽略DispatchPressEvent事件", new ReadOnlySpan<(string, object)>(("action", (object)action)));
 			return true;
 		}
 		return false;
@@ -56,7 +56,7 @@ public class PanoramicInputLayer : InputLayer
 	{
 		if ((byte)action == 13)
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)68, "[环视] 忽略DispatchReleaseEvent事件", new ReadOnlySpan<(string, object)>(("action", (object)action)));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)68, "[环视] 忽略DispatchReleaseEvent事件", new ReadOnlySpan<(string, object)>(("action", (object)action)));
 			return true;
 		}
 		return false;

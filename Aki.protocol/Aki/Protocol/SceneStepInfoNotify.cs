@@ -11,11 +11,11 @@ public sealed class SceneStepInfoNotify : IMessage<SceneStepInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StepGroupIdFieldNumber = 1;
+	public const int StepGroupIdFieldNumber = 2;
 
 	private int stepGroupId_;
 
-	public const int StepInfoFieldNumber = 6;
+	public const int StepInfoFieldNumber = 4;
 
 	private SceneStepInfo stepInfo_;
 
@@ -153,12 +153,12 @@ public sealed class SceneStepInfoNotify : IMessage<SceneStepInfoNotify>, IMessag
 	{
 		if (StepGroupId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(StepGroupId);
 		}
 		if (stepInfo_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)StepInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class SceneStepInfoNotify : IMessage<SceneStepInfoNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				StepGroupId = input.ReadInt32();
 				break;
-			case 50u:
+			case 34u:
 				if (stepInfo_ == null)
 				{
 					StepInfo = new SceneStepInfo();

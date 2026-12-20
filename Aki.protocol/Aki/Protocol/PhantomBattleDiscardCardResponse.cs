@@ -13,7 +13,7 @@ public sealed class PhantomBattleDiscardCardResponse : IMessage<PhantomBattleDis
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
@@ -23,11 +23,11 @@ public sealed class PhantomBattleDiscardCardResponse : IMessage<PhantomBattleDis
 
 	private readonly RepeatedField<int> discardCardIds_ = new RepeatedField<int>();
 
-	public const int HandCardNumFieldNumber = 5;
+	public const int HandCardNumFieldNumber = 8;
 
 	private int handCardNum_;
 
-	public const int CurCardLibraryNumFieldNumber = 15;
+	public const int CurCardLibraryNumFieldNumber = 14;
 
 	private int curCardLibraryNum_;
 
@@ -199,17 +199,17 @@ public sealed class PhantomBattleDiscardCardResponse : IMessage<PhantomBattleDis
 		discardCardIds_.WriteTo(ref output, _repeated_discardCardIds_codec);
 		if (HandCardNum != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(HandCardNum);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (CurCardLibraryNum != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(CurCardLibraryNum);
 		}
 		if (_unknownFields != null)
@@ -289,13 +289,13 @@ public sealed class PhantomBattleDiscardCardResponse : IMessage<PhantomBattleDis
 			case 34u:
 				discardCardIds_.AddEntriesFrom(ref input, _repeated_discardCardIds_codec);
 				break;
-			case 40u:
+			case 64u:
 				HandCardNum = input.ReadInt32();
 				break;
-			case 48u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
+			case 112u:
 				CurCardLibraryNum = input.ReadInt32();
 				break;
 			}

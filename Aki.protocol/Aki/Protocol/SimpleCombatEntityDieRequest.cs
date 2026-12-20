@@ -13,9 +13,9 @@ public sealed class SimpleCombatEntityDieRequest : IMessage<SimpleCombatEntityDi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityDieCtxMapFieldNumber = 13;
+	public const int EntityDieCtxMapFieldNumber = 2;
 
-	private static readonly Codec<long, SimpleCombatEntityDieContext> _map_entityDieCtxMap_codec = new Codec<long, SimpleCombatEntityDieContext>(FieldCodec.ForInt64(8u, 0L), FieldCodec.ForMessage<SimpleCombatEntityDieContext>(18u, SimpleCombatEntityDieContext.Parser), 106u);
+	private static readonly Codec<long, SimpleCombatEntityDieContext> _map_entityDieCtxMap_codec = new Codec<long, SimpleCombatEntityDieContext>(FieldCodec.ForInt64(8u, 0L), FieldCodec.ForMessage<SimpleCombatEntityDieContext>(18u, SimpleCombatEntityDieContext.Parser), 18u);
 
 	private readonly MapField<long, SimpleCombatEntityDieContext> entityDieCtxMap_ = new MapField<long, SimpleCombatEntityDieContext>();
 
@@ -160,7 +160,7 @@ public sealed class SimpleCombatEntityDieRequest : IMessage<SimpleCombatEntityDi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

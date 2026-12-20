@@ -145,7 +145,7 @@ public class MotorFightController : ActivityControllerBase
 				if (num != 0)
 				{
 					MotorFightLastSaveDataRequest val = MotorFightLastSaveDataRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16858, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26639, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -165,7 +165,7 @@ public class MotorFightController : ActivityControllerBase
 				{
 					if ((int)val3.ErrCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 19578);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 23293);
 					}
 					else
 					{
@@ -246,7 +246,7 @@ public class MotorFightController : ActivityControllerBase
 				{
 					MotorFightRankListSelfDataRequest val = MotorFightRankListSelfDataRequest.Create();
 					val.ActivityId = motorFightController.GetMotorFightActivityData().Id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28172, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29052, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -266,7 +266,7 @@ public class MotorFightController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18113);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22672);
 					}
 					else
 					{
@@ -341,7 +341,7 @@ public class MotorFightController : ActivityControllerBase
 				{
 					MotorFightRankListRequest val = MotorFightRankListRequest.Create();
 					val.ActivityId = motorFightController.GetMotorFightActivityData().Id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22743, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18632, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -361,7 +361,7 @@ public class MotorFightController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22100);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20633);
 					}
 					else
 					{
@@ -414,22 +414,22 @@ public class MotorFightController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)26610, (Action<IMessage, CallbackStatus>)UpdateMotorFightLevel);
-		Net.Instance.Register((ENotifyMessageId)22316, (Action<IMessage, CallbackStatus>)UpdateMotorFightItem);
-		Net.Instance.Register((ENotifyMessageId)19840, (Action<IMessage, CallbackStatus>)UpdateMotorFightRole);
-		Net.Instance.Register((ENotifyMessageId)28108, (Action<IMessage, CallbackStatus>)UpdateMotorFightTask);
-		Net.Instance.Register((ENotifyMessageId)21599, (Action<IMessage, CallbackStatus>)UpdateMotorFightTalentTree);
-		Net.Instance.Register((ENotifyMessageId)15356, (Action<IMessage, CallbackStatus>)OnMotorFightGameOver);
+		Net.Instance.Register((ENotifyMessageId)21060, (Action<IMessage, CallbackStatus>)UpdateMotorFightLevel);
+		Net.Instance.Register((ENotifyMessageId)24300, (Action<IMessage, CallbackStatus>)UpdateMotorFightItem);
+		Net.Instance.Register((ENotifyMessageId)16412, (Action<IMessage, CallbackStatus>)UpdateMotorFightRole);
+		Net.Instance.Register((ENotifyMessageId)27688, (Action<IMessage, CallbackStatus>)UpdateMotorFightTask);
+		Net.Instance.Register((ENotifyMessageId)20555, (Action<IMessage, CallbackStatus>)UpdateMotorFightTalentTree);
+		Net.Instance.Register((ENotifyMessageId)17223, (Action<IMessage, CallbackStatus>)OnMotorFightGameOver);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)26610);
-		Net.Instance.UnRegister((ENotifyMessageId)22316);
-		Net.Instance.UnRegister((ENotifyMessageId)19840);
-		Net.Instance.UnRegister((ENotifyMessageId)28108);
-		Net.Instance.UnRegister((ENotifyMessageId)21599);
-		Net.Instance.UnRegister((ENotifyMessageId)15356);
+		Net.Instance.UnRegister((ENotifyMessageId)21060);
+		Net.Instance.UnRegister((ENotifyMessageId)24300);
+		Net.Instance.UnRegister((ENotifyMessageId)16412);
+		Net.Instance.UnRegister((ENotifyMessageId)27688);
+		Net.Instance.UnRegister((ENotifyMessageId)20555);
+		Net.Instance.UnRegister((ENotifyMessageId)17223);
 	}
 
 	protected override void OnAddEvents()
@@ -489,7 +489,7 @@ public class MotorFightController : ActivityControllerBase
 	{
 		if (MotorFightActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return MotorFightActivityData;
@@ -555,7 +555,7 @@ public class MotorFightController : ActivityControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		MotorFightGameOverNotify val = (MotorFightGameOverNotify)msg;
-		Log.Instance.Info((ELogModule)319, (ELogAuthor)72, "摩托战斗结算通知", new ReadOnlySpan<(string, object)>(("isWin", (object)val.Win)));
+		Log.Instance.Info((ELogModule)322, (ELogAuthor)72, "摩托战斗结算通知", new ReadOnlySpan<(string, object)>(("isWin", (object)val.Win)));
 		EventSystem.Instance.Emit(EEventName.MotorArrowGameOver);
 		if (val.Win)
 		{
@@ -571,7 +571,7 @@ public class MotorFightController : ActivityControllerBase
 	{
 		MotorFightTalentUpRequest val = MotorFightTalentUpRequest.Create();
 		val.TalentId = talentId;
-		Net.Instance.Call((ERequestMessageId)28481, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16802, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -582,7 +582,7 @@ public class MotorFightController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24183);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27960);
 				}
 				else
 				{
@@ -597,7 +597,7 @@ public class MotorFightController : ActivityControllerBase
 	{
 		MotorFightOneKeyRewardRequest val = MotorFightOneKeyRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)27302, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25020, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -608,7 +608,7 @@ public class MotorFightController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18713);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21780);
 				}
 				else
 				{
@@ -649,7 +649,7 @@ public class MotorFightController : ActivityControllerBase
 	public void RequestSettlement(bool isShowSettleView, Action? callback = null)
 	{
 		MotorFightSettleRequest val = MotorFightSettleRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15544, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28428, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -660,7 +660,7 @@ public class MotorFightController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 19184);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 29062);
 				}
 				else
 				{
@@ -709,7 +709,7 @@ public class MotorFightController : ActivityControllerBase
 
 	public void EnterMotorFightDungeonDirectly(int levelId, int roleId, bool isContinue = false)
 	{
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		LastLevelId = levelId;
 		LastMotorFightRoleId = roleId;
 		MotorFightCtx val = MotorFightCtx.Create();
@@ -725,7 +725,7 @@ public class MotorFightController : ActivityControllerBase
 
 	public void ReChallengeMotorFightDungeon()
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		MotorFightCtx val = MotorFightCtx.Create();
 		val.LevelId = LastLevelId;
 		val.RoleId = LastMotorFightRoleId;

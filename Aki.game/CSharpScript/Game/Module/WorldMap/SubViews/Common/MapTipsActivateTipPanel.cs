@@ -19,6 +19,8 @@ public class MapTipsActivateTipPanel : UiPanelBase
 
 	private const int HELP_ID = 119;
 
+	private Action? FunctionButtonCallBack;
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 3;
@@ -48,7 +50,19 @@ public class MapTipsActivateTipPanel : UiPanelBase
 
 	private void OnClickHelpButton()
 	{
-		HelpController.Instance.OpenHelpById(119);
+		if (FunctionButtonCallBack != null)
+		{
+			FunctionButtonCallBack();
+		}
+		else
+		{
+			HelpController.Instance.OpenHelpById(119);
+		}
+	}
+
+	public void SetFunctionButtonCallBack(Action? callBack)
+	{
+		FunctionButtonCallBack = callBack;
 	}
 
 	public void SetHideTip(string? hideReason)

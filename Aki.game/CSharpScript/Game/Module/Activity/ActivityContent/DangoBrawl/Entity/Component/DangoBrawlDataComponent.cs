@@ -22,7 +22,7 @@ public class DangoBrawlDataComponent : ActivityGameplayComponentBase<IDangoBrawl
 	{
 		if (args == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlDataComponent 缺少入参", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlDataComponent 缺少入参", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

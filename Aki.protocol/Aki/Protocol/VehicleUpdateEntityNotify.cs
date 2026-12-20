@@ -11,27 +11,27 @@ public sealed class VehicleUpdateEntityNotify : IMessage<VehicleUpdateEntityNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
-	public const int VehicleIdFieldNumber = 4;
+	public const int VehicleIdFieldNumber = 8;
 
 	private long vehicleId_;
 
-	public const int SeatIdFieldNumber = 10;
+	public const int SeatIdFieldNumber = 6;
 
 	private int seatId_;
 
-	public const int IsGetOnFieldNumber = 5;
+	public const int IsGetOnFieldNumber = 3;
 
 	private bool isGetOn_;
 
-	public const int ExitTypeFieldNumber = 7;
+	public const int ExitTypeFieldNumber = 5;
 
 	private ExitVehicleType exitType_;
 
-	public const int ClientPredictedFieldNumber = 11;
+	public const int ClientPredictedFieldNumber = 7;
 
 	private bool clientPredicted_;
 
@@ -259,34 +259,34 @@ public sealed class VehicleUpdateEntityNotify : IMessage<VehicleUpdateEntityNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (VehicleId != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(VehicleId);
-		}
 		if (IsGetOn)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsGetOn);
 		}
 		if (ExitType != ExitVehicleType.Launch)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ExitType);
 		}
 		if (SeatId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(SeatId);
 		}
 		if (ClientPredicted)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(ClientPredicted);
+		}
+		if (VehicleId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(VehicleId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -384,22 +384,22 @@ public sealed class VehicleUpdateEntityNotify : IMessage<VehicleUpdateEntityNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				VehicleId = input.ReadInt64();
-				break;
-			case 40u:
+			case 24u:
 				IsGetOn = input.ReadBool();
 				break;
-			case 56u:
+			case 40u:
 				ExitType = (ExitVehicleType)input.ReadEnum();
 				break;
-			case 80u:
+			case 48u:
 				SeatId = input.ReadInt32();
 				break;
-			case 88u:
+			case 56u:
 				ClientPredicted = input.ReadBool();
 				break;
-			case 96u:
+			case 64u:
+				VehicleId = input.ReadInt64();
+				break;
+			case 80u:
 				EntityId = input.ReadInt64();
 				break;
 			}

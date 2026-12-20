@@ -240,7 +240,7 @@ public class VehiclePathMoveController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", component?.CreatureData.GetPbDataId());
 			buffer[1] = ("CreatureId", component?.CreatureData.GetCreatureDataId());
-			instance.Warn((ELogModule)243, (ELogAuthor)51, "样条移动同步失败,当前Entity无样条移动任务", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)246, (ELogAuthor)51, "样条移动同步失败,当前Entity无样条移动任务", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (valueOrDefault.CurveInfo.SplineId != splineId)
 		{
@@ -254,7 +254,7 @@ public class VehiclePathMoveController : ControllerBase
 				buffer2[3] = ("CurPathRatio", valueOrDefault.StateInfo.PathRatio);
 				buffer2[4] = ("OtherSplineId", splineId);
 				buffer2[5] = ("OtherPathRatio", pathRatio);
-				instance2.Error((ELogModule)243, (ELogAuthor)51, "处于非前置样条时收到其他样条的进度", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)246, (ELogAuthor)51, "处于非前置样条时收到其他样条的进度", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{

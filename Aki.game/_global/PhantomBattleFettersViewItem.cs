@@ -445,7 +445,7 @@ public class PhantomBattleFettersViewItem : UiPanelBase
 		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		if (PhantomFetterDataList == null)
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)28, "没有羁绊幻象", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)28, "没有羁绊幻象", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PhantomFettersScrollView.DeselectCurrentGridProxy();

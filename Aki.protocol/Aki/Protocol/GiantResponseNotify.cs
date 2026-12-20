@@ -13,13 +13,13 @@ public sealed class GiantResponseNotify : IMessage<GiantResponseNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GiantIdleTypeFieldNumber = 6;
+	public const int GiantIdleTypeFieldNumber = 8;
 
 	private GiantIdleNetType giantIdleType_;
 
-	public const int GiantResponseInfosFieldNumber = 15;
+	public const int GiantResponseInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<GiantResponsePb> _repeated_giantResponseInfos_codec = FieldCodec.ForMessage<GiantResponsePb>(122u, GiantResponsePb.Parser);
+	private static readonly FieldCodec<GiantResponsePb> _repeated_giantResponseInfos_codec = FieldCodec.ForMessage<GiantResponsePb>(98u, GiantResponsePb.Parser);
 
 	private readonly RepeatedField<GiantResponsePb> giantResponseInfos_ = new RepeatedField<GiantResponsePb>();
 
@@ -144,7 +144,7 @@ public sealed class GiantResponseNotify : IMessage<GiantResponseNotify>, IMessag
 	{
 		if (GiantIdleType != GiantIdleNetType.Common)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)GiantIdleType);
 		}
 		giantResponseInfos_.WriteTo(ref output, _repeated_giantResponseInfos_codec);
@@ -205,10 +205,10 @@ public sealed class GiantResponseNotify : IMessage<GiantResponseNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 64u:
 				GiantIdleType = (GiantIdleNetType)input.ReadEnum();
 				break;
-			case 122u:
+			case 98u:
 				giantResponseInfos_.AddEntriesFrom(ref input, _repeated_giantResponseInfos_codec);
 				break;
 			}

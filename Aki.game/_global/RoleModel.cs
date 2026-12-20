@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using Aki.Config;
 using Aki.Protocol;
@@ -287,10 +286,10 @@ public class RoleModel : ModelBase
 	{
 		int num = -1;
 		int num2 = -1;
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		for (int i = 0; i < teamItems.Count; i++)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		for (int i = 0; i < teamNormalRoleItems.Count; i++)
 		{
-			SceneTeamItem sceneTeamItem = teamItems[i];
+			SceneTeamItem sceneTeamItem = teamNormalRoleItems[i];
 			if (a.GetDataId() == sceneTeamItem.GetConfigId)
 			{
 				num = i;
@@ -300,8 +299,8 @@ public class RoleModel : ModelBase
 				num2 = i;
 			}
 		}
-		SceneTeamItem sceneTeamItem2 = ((num >= 0 && num < teamItems.Count) ? teamItems[num] : null);
-		SceneTeamItem obj = ((num2 >= 0 && num2 < teamItems.Count) ? teamItems[num2] : null);
+		SceneTeamItem sceneTeamItem2 = ((num >= 0 && num < teamNormalRoleItems.Count) ? teamNormalRoleItems[num] : null);
+		SceneTeamItem obj = ((num2 >= 0 && num2 < teamNormalRoleItems.Count) ? teamNormalRoleItems[num2] : null);
 		bool flag = sceneTeamItem2 != null;
 		bool flag2 = obj != null;
 		if (flag | flag2)
@@ -333,14 +332,8 @@ public class RoleModel : ModelBase
 
 	private int SortQuality(RoleDataBase a, RoleDataBase b)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		RoleInfo roleConfig = a.GetRoleConfig();
-		int qualityId = roleConfig.QualityId;
-		roleConfig = b.GetRoleConfig();
-		int qualityId2 = roleConfig.QualityId;
+		int qualityId = a.GetQualityId();
+		int qualityId2 = b.GetQualityId();
 		if (qualityId != qualityId2)
 		{
 			return qualityId2 - qualityId;
@@ -635,10 +628,10 @@ public class RoleModel : ModelBase
 	{
 		int num = -1;
 		int num2 = -1;
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
-		for (int i = 0; i < teamItems.Count; i++)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
+		for (int i = 0; i < teamNormalRoleItems.Count; i++)
 		{
-			SceneTeamItem sceneTeamItem = teamItems[i];
+			SceneTeamItem sceneTeamItem = teamNormalRoleItems[i];
 			if (a == sceneTeamItem.GetConfigId)
 			{
 				num = i;
@@ -648,8 +641,8 @@ public class RoleModel : ModelBase
 				num2 = i;
 			}
 		}
-		SceneTeamItem sceneTeamItem2 = ((num >= 0 && num < teamItems.Count) ? teamItems[num] : null);
-		SceneTeamItem obj = ((num2 >= 0 && num2 < teamItems.Count) ? teamItems[num2] : null);
+		SceneTeamItem sceneTeamItem2 = ((num >= 0 && num < teamNormalRoleItems.Count) ? teamNormalRoleItems[num] : null);
+		SceneTeamItem obj = ((num2 >= 0 && num2 < teamNormalRoleItems.Count) ? teamNormalRoleItems[num2] : null);
 		bool flag = sceneTeamItem2 != null;
 		bool flag2 = obj != null;
 		if (flag != flag2)
@@ -677,10 +670,10 @@ public class RoleModel : ModelBase
 		{
 			int num = -1;
 			int num2 = -1;
-			List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
-			for (int i = 0; i < teamItems.Count; i++)
+			List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
+			for (int i = 0; i < teamNormalRoleItems.Count; i++)
 			{
-				SceneTeamItem sceneTeamItem = teamItems[i];
+				SceneTeamItem sceneTeamItem = teamNormalRoleItems[i];
 				if (a == sceneTeamItem.GetConfigId)
 				{
 					num = i;
@@ -690,8 +683,8 @@ public class RoleModel : ModelBase
 					num2 = i;
 				}
 			}
-			SceneTeamItem sceneTeamItem2 = ((num >= 0) ? teamItems[num] : null);
-			SceneTeamItem obj = ((num2 >= 0) ? teamItems[num2] : null);
+			SceneTeamItem sceneTeamItem2 = ((num >= 0) ? teamNormalRoleItems[num] : null);
+			SceneTeamItem obj = ((num2 >= 0) ? teamNormalRoleItems[num2] : null);
 			bool flag = sceneTeamItem2 != null;
 			bool flag2 = obj != null;
 			if (flag != flag2)
@@ -711,7 +704,7 @@ public class RoleModel : ModelBase
 
 	public int CompareForMainView(int a, int b)
 	{
-		List<SceneTeamItem> myItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
+		List<SceneTeamItem> myItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
 		int devTargetRoleId = RoleDevelopModel.Instance.DevTargetRoleId;
 		int num = GetTier(a, out var teamIndex);
 		int num2 = GetTier(b, out var teamIndex2);
@@ -752,47 +745,23 @@ public class RoleModel : ModelBase
 
 	public int DefaultSortFunc(RoleDataBase a, RoleDataBase b)
 	{
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 		RoleLevelData levelData = a.GetLevelData();
 		RoleLevelData levelData2 = b.GetLevelData();
 		if (levelData.GetLevel() != levelData2.GetLevel())
 		{
 			return levelData2.GetLevel() - levelData.GetLevel();
 		}
-		RoleInfo roleConfig = a.GetRoleConfig();
-		int qualityId = roleConfig.QualityId;
-		roleConfig = b.GetRoleConfig();
-		if (qualityId != roleConfig.QualityId)
+		int qualityId = a.GetQualityId();
+		int qualityId2 = b.GetQualityId();
+		if (qualityId != qualityId2)
 		{
-			roleConfig = b.GetRoleConfig();
-			int qualityId2 = roleConfig.QualityId;
-			roleConfig = a.GetRoleConfig();
-			return qualityId2 - roleConfig.QualityId;
+			return qualityId2 - qualityId;
 		}
-		roleConfig = a.GetRoleConfig();
-		int priority = roleConfig.Priority;
-		roleConfig = b.GetRoleConfig();
-		if (priority != roleConfig.Priority)
+		int priority = a.GetPriority();
+		int priority2 = b.GetPriority();
+		if (priority != priority2)
 		{
-			roleConfig = b.GetRoleConfig();
-			int priority2 = roleConfig.Priority;
-			roleConfig = a.GetRoleConfig();
-			return priority2 - roleConfig.Priority;
+			return priority2 - priority;
 		}
 		return 0;
 	}
@@ -1605,9 +1574,9 @@ public class RoleModel : ModelBase
 				RepeatedField<FavorItem> goodsIds = roleFavor.GoodsIds;
 				favorData.SetFavorLevel(level);
 				favorData.SetFavorExp(exp);
-				favorData.UpdateRoleFavorData(EFavorContentType.Voice, ((IEnumerable<FavorItem>)wordIds).ToArray());
-				favorData.UpdateRoleFavorData(EFavorContentType.ExperienceStory, ((IEnumerable<FavorItem>)storyIds).ToArray());
-				favorData.UpdateRoleFavorData(EFavorContentType.PreciousItem, ((IEnumerable<FavorItem>)goodsIds).ToArray());
+				favorData.UpdateRoleFavorData(EFavorContentType.Voice, NoLinq.ToArray<FavorItem>((IEnumerable<FavorItem>)wordIds));
+				favorData.UpdateRoleFavorData(EFavorContentType.ExperienceStory, NoLinq.ToArray<FavorItem>((IEnumerable<FavorItem>)storyIds));
+				favorData.UpdateRoleFavorData(EFavorContentType.PreciousItem, NoLinq.ToArray<FavorItem>((IEnumerable<FavorItem>)goodsIds));
 				EventSystem.Instance.Emit(EEventName.UpdateRoleFavorData, roleId);
 			}
 		}
@@ -1633,7 +1602,7 @@ public class RoleModel : ModelBase
 		RoleInstance roleInstanceById = Instance.GetRoleInstanceById(roleId);
 		if (roleInstanceById == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "UpdateRoleSkinInfo 无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "UpdateRoleSkinInfo 无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 		}
 		else
 		{
@@ -1646,7 +1615,7 @@ public class RoleModel : ModelBase
 		RoleInstance roleInstanceById = Instance.GetRoleInstanceById(roleDataId);
 		if (roleInstanceById == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "UpdateRoleBackgroundMusicEnabled 无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleDataId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "UpdateRoleBackgroundMusicEnabled 无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleDataId)));
 		}
 		else
 		{
@@ -1669,9 +1638,9 @@ public class RoleModel : ModelBase
 		{
 			return GetRoleIdList(customCompare);
 		}
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
 		List<int> list = new List<int>();
-		foreach (SceneTeamItem item in teamItems)
+		foreach (SceneTeamItem item in teamNormalRoleItems)
 		{
 			int getConfigId = item.GetConfigId;
 			RoleDataBase roleDataById = GetRoleDataById(getConfigId);
@@ -1680,17 +1649,24 @@ public class RoleModel : ModelBase
 				list.Add(getConfigId);
 			}
 		}
-		int teamLength = SceneTeamModel.Instance.GetTeamLength();
-		if (GameModeController.Instance.IsInInstance() && list.Count > 0 && list.Count == teamLength)
+		int teamNormalRoleLength = SceneTeamModel.Instance.GetTeamNormalRoleLength();
+		if (GameModeController.Instance.IsInInstance() && list.Count > 0 && list.Count == teamNormalRoleLength)
 		{
 			return list;
 		}
 		if (list.Count > 0)
 		{
-			List<int> list2 = new List<int>(RoleInstanceMap.Keys);
-			foreach (int item2 in list)
+			List<int> list2 = new List<int>();
+			foreach (KeyValuePair<int, RoleInstance> item2 in RoleInstanceMap)
 			{
-				list2.Add(item2);
+				if (!IsMechaRoleData(item2.Value))
+				{
+					list2.Add(item2.Key);
+				}
+			}
+			foreach (int item3 in list)
+			{
+				list2.Add(item3);
 			}
 			if (includeRobots)
 			{
@@ -1714,7 +1690,7 @@ public class RoleModel : ModelBase
 	{
 		foreach (RoleSpecialRobotData value in RoleSpecialRobotDataMap.Values)
 		{
-			if (value.IsVisibleInRoleSystem())
+			if (value.IsVisibleInRoleSystem() && !IsMechaRoleData(value))
 			{
 				int dataId = value.GetDataId();
 				if (!roleList.Contains(dataId))
@@ -1723,6 +1699,19 @@ public class RoleModel : ModelBase
 				}
 			}
 		}
+	}
+
+	private static bool IsMechaRoleData(RoleDataBase roleData)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleData.GetRoleId());
+		if (roleConfig.HasValue)
+		{
+			RoleInfo value = roleConfig.Value;
+			return value.RoleType == 7;
+		}
+		return false;
 	}
 
 	public int GetRoleListHighestLevel()
@@ -1738,7 +1727,8 @@ public class RoleModel : ModelBase
 			RoleRobotData value = item2.Value;
 			if (SceneTeamModel.Instance.GetTeamItem(value.GetDataId(), new GetTeamItemOptions
 			{
-				ParamType = ETeamParamType.ConfigId
+				ParamType = ETeamParamType.ConfigId,
+				IncludeMecha = false
 			}) != null)
 			{
 				int level2 = value.GetLevelData().GetLevel();
@@ -2128,6 +2118,28 @@ public class RoleModel : ModelBase
 		return stringBuilder.ToString();
 	}
 
+	public SkillAttributeValue? TryGetSkillAttributeValue(OneSkillEffect effect)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		Nullable roleSkillDescriptionConfigById = RoleSkillConfig.Instance.GetRoleSkillDescriptionConfigById(effect.Id);
+		if (roleSkillDescriptionConfigById.HasValue)
+		{
+			SkillDescription valueOrDefault = roleSkillDescriptionConfigById.GetValueOrDefault();
+			if (StringUtils.IsBlank(valueOrDefault.Description))
+			{
+				List<string> desc = effect.Desc;
+				if (desc == null || desc.Count <= 0)
+				{
+					return null;
+				}
+				return new SkillAttributeValue(string.Empty, effect.Desc);
+			}
+			return new SkillAttributeValue(valueOrDefault.Description, effect.Desc);
+		}
+		return null;
+	}
+
 	public Dictionary<int, int[]> GetResonantItemRoleMap()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
@@ -2376,7 +2388,7 @@ public class RoleModel : ModelBase
 	{
 		if (ClientCheckRoleIsUpgradeLightMainRole(roleInfo.Id))
 		{
-			return ConfigCommonParamById.GetIntArrayConfig("MainRoleReplaceTagList").ToArray();
+			return NoLinq.ToArray<int>((IEnumerable<int>)ConfigCommonParamById.GetIntArrayConfig("MainRoleReplaceTagList"));
 		}
 		return roleInfo.GetTagArray();
 	}

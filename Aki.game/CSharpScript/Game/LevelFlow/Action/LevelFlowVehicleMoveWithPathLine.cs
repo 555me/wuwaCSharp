@@ -43,7 +43,7 @@ public class LevelFlowVehicleMoveWithPathLine : LevelFlowActionBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)Params.TargetVehicle.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)Params.TargetVehicle.Type)));
 			}
 		}
 		else
@@ -76,7 +76,7 @@ public class LevelFlowVehicleMoveWithPathLine : LevelFlowActionBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Type)));
 			}
 		}
 		else
@@ -89,7 +89,7 @@ public class LevelFlowVehicleMoveWithPathLine : LevelFlowActionBase
 	{
 		if (Global.BaseCharacter == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "获取玩家载具失败，找不到全局玩家角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "获取玩家载具失败，找不到全局玩家角色", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		Entity entity = ((EntityComponent)Global.BaseCharacter.CharacterActorComponent).Entity;
@@ -105,7 +105,7 @@ public class LevelFlowVehicleMoveWithPathLine : LevelFlowActionBase
 		//IL_0042: Invalid comparison between Unknown and I4
 		if (Entity_ == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "设置载具控制状态失败，无法找到目标实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "设置载具控制状态失败，无法找到目标实体", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
@@ -146,7 +146,7 @@ public class LevelFlowVehicleMoveWithPathLine : LevelFlowActionBase
 		buffer[1] = ("ActionName", GetType().Name);
 		buffer[2] = ("ControlType", Params.ControlType.Type);
 		buffer[3] = ("SplineEntityId", Params.SplineEntityId);
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void DrawDebugInfo(USplineComponent splineComponent, float radius)

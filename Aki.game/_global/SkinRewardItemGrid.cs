@@ -41,7 +41,8 @@ public class SkinRewardItemGrid : LoopScrollSmallItemGrid<SkinRewardData>
 
 	protected override void OnExtendToggleClicked()
 	{
-		ItemController.Instance.OpenItemTipsByItemId(ConfigId, canSkip: false);
+		bool canSkip = InventoryConfig.Instance.GetItemConfigData(ConfigId).PreviewType == ESkipName.SkipToMechaDiyPreview;
+		ItemController.Instance.OpenItemTipsByItemId(ConfigId, canSkip);
 		OnClickRecommendSkinButtonCallback?.Invoke(ConfigId);
 	}
 }

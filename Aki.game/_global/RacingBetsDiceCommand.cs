@@ -15,7 +15,6 @@ using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class RacingBetsDiceCommand : RacingBetsCommandBase
 {
@@ -540,13 +539,13 @@ public class RacingBetsDiceCommand : RacingBetsCommandBase
 		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
 		//IL_028d: Unknown result type (might be due to invalid IL or missing references)
 		ProcessName = FNameUtil.GetDynamicFName("Ani_Process").Value;
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, ProcessName, 0f);
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("DiceNub").Value, (float)dangoDiceList.Count);
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, ProcessName, 0f);
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("DiceNub").Value, (float)dangoDiceList.Count);
 		int num = Random.Shared.Next(RacingBetsDefine.RacingBetsDiceIndexList.Length);
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("Ani_Num").Value, (float)RacingBetsDefine.RacingBetsDiceIndexList[num]);
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("Ani_Num").Value, (float)RacingBetsDefine.RacingBetsDiceIndexList[num]);
 		for (int i = 0; i < dangoDiceList.Count; i++)
 		{
-			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName($"DicePoints_{i + 1}").Value, (float)dangoDiceList[i].Num);
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName($"DicePoints_{i + 1}").Value, (float)dangoDiceList[i].Num);
 			Nullable val = DangoConfig.Instance?.GetDiceById(dangoDiceList[i].DiceId);
 			if (val.HasValue)
 			{
@@ -554,7 +553,7 @@ public class RacingBetsDiceCommand : RacingBetsCommandBase
 				Nullable val2 = ParseLineColorString(value.DiceColor);
 				if (val2.HasValue)
 				{
-					UWorld world = UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance);
+					UWorld world = UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance);
 					UMaterialParameterCollection? diceMaterialParameterCollection = DiceMaterialParameterCollection;
 					FName value2 = FNameUtil.GetDynamicFName($"DiceColor_{i + 1}").Value;
 					FLinearColor value3 = val2.Value;
@@ -564,7 +563,7 @@ public class RacingBetsDiceCommand : RacingBetsCommandBase
 				Nullable val3 = ParseLineColorString(value.DiceNumColor);
 				if (val3.HasValue)
 				{
-					UWorld world2 = UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance);
+					UWorld world2 = UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance);
 					UMaterialParameterCollection? diceMaterialParameterCollection2 = DiceMaterialParameterCollection;
 					FName value4 = FNameUtil.GetDynamicFName($"NumColor_{i + 1}").Value;
 					FLinearColor value3 = val3.Value;
@@ -574,7 +573,7 @@ public class RacingBetsDiceCommand : RacingBetsCommandBase
 				Nullable val4 = ParseLineColorString(value.DiceHighLightColor);
 				if (val4.HasValue)
 				{
-					UWorld world3 = UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance);
+					UWorld world3 = UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance);
 					UMaterialParameterCollection? diceMaterialParameterCollection3 = DiceMaterialParameterCollection;
 					FName value5 = FNameUtil.GetDynamicFName($"HeighLightColor_{i + 1}").Value;
 					FLinearColor value3 = val4.Value;

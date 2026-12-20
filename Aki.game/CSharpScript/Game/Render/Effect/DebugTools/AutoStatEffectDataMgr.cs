@@ -98,12 +98,12 @@ public class AutoStatEffectDataMgr : IStaticVariableResetter
 
 	public void Play(int inStartIndex = 0, int inEndIndex = -1)
 	{
-		Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "shipping 包或test 包", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)79, (ELogAuthor)41, "shipping 包或test 包", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void PlayWithTrace()
 	{
-		Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "shipping 包或test 包", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)79, (ELogAuthor)41, "shipping 包或test 包", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void Tick(float delayTime)

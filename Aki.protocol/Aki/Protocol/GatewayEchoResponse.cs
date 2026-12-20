@@ -11,7 +11,7 @@ public sealed class GatewayEchoResponse : IMessage<GatewayEchoResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ContentFieldNumber = 11;
+	public const int ContentFieldNumber = 6;
 
 	private string content_ = "";
 
@@ -126,7 +126,7 @@ public sealed class GatewayEchoResponse : IMessage<GatewayEchoResponse>, IMessag
 	{
 		if (Content.Length != 0)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)50);
 			output.WriteString(Content);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GatewayEchoResponse : IMessage<GatewayEchoResponse>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

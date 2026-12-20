@@ -126,6 +126,10 @@ public class CharMaterialControlRuntimeData
 
 	public void SetSpecifiedMaterialIndex(CharMaterialContainer materialContainer)
 	{
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
 		SelectedAllParts = DataCache.SpecifiedSlotType == ECharacterSlotSpecifiedType.All && DataCache.SpecifiedParts == null && DataCache.CustomPartNames == null && DataCache.CustomExcludePartNames == null;
 		List<string> list = null;
 		if (DataCache.SpecifiedBodyType == ECharacterBodySpecifiedType.All)
@@ -134,6 +138,27 @@ public class CharMaterialControlRuntimeData
 			foreach (string key in materialContainer.AllBodyInfoList.Keys)
 			{
 				list.Add(key);
+			}
+		}
+		else if (DataCache.SpecifiedBodyType == ECharacterBodySpecifiedType.External)
+		{
+			list = new List<string>();
+			PD_CharacterControllerData_C? data = DataCache.Data;
+			TArray<FName> val = ((data != null) ? ((UKuroMaterialControllerDataAsset)data).ExtraBodyNames : null);
+			if (val != null)
+			{
+				Enumerator<FName> enumerator2 = val.GetEnumerator();
+				try
+				{
+					while (enumerator2.MoveNext())
+					{
+						list.Add(((object)enumerator2.Current/*cast due to constrained. prefix*/).ToString());
+					}
+				}
+				finally
+				{
+					((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+				}
 			}
 		}
 		else
@@ -237,7 +262,7 @@ public class CharMaterialControlRuntimeData
 			buffer[0] = ("id", Id);
 			buffer[1] = ("updated", HasUpdated);
 			buffer[2] = ("data", DataCache.DataName);
-			instance.Error((ELogModule)75, (ELogAuthor)41, "RuntimeData UpdateState: 已经结束的效果，还在更新", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)41, "RuntimeData UpdateState: 已经结束的效果，还在更新", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -247,12 +272,12 @@ public class CharMaterialControlRuntimeData
 			}
 			if (DataCache.WholeLoopTime <= 0f)
 			{
-				Log.Instance.Error((ELogModule)75, (ELogAuthor)41, "材质控制器的总时长需大于0", new ReadOnlySpan<(string, object)>(("data", (object)DataCache.DataName)));
+				Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "材质控制器的总时长需大于0", new ReadOnlySpan<(string, object)>(("data", (object)DataCache.DataName)));
 				IsDead = true;
 			}
 			else if (DataCache.DataType == ECharacterControllerType.Runtime && DataCache.DataLoopTime <= 0f)
 			{
-				Log.Instance.Error((ELogModule)75, (ELogAuthor)41, "Runtime类型材质控制器的Loop时长需大于0", new ReadOnlySpan<(string, object)>(("data", (object)DataCache.DataName)));
+				Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "Runtime类型材质控制器的Loop时长需大于0", new ReadOnlySpan<(string, object)>(("data", (object)DataCache.DataName)));
 				IsDead = true;
 			}
 			else if (DataCache.IgnoreTimeDilation || !RenderModuleController.Instance.IsGamePaused)
@@ -387,7 +412,7 @@ public class CharMaterialControlRuntimeData
 			buffer[1] = ("WholeLoopTimeCounter", WholeLoopTimeCounter);
 			buffer[2] = ("WholeLoopTime", DataCache.WholeLoopTime);
 			buffer[3] = ("DataLoopEnd", DataCache.DataLoopEnd);
-			instance.Error((ELogModule)75, (ELogAuthor)41, "SetReadyToDie: End阶段的剩余时间小于End时间", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)41, "SetReadyToDie: End阶段的剩余时间小于End时间", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		CurrentTimeCounter = 0.0;
 	}

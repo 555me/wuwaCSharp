@@ -12,6 +12,8 @@ public class BeginFlowTemplate_SetValue
 
 	public bool? UseFreeCamera;
 
+	public IFaceShadowRangeLock? FaceShadowRangeLock;
+
 	public bool? IsSwitchMainRole;
 
 	public bool? IsUseSeqFace;

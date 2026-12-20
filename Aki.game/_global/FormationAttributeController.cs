@@ -38,7 +38,7 @@ public class FormationAttributeController : ControllerBase
 	protected override bool OnInit()
 	{
 		ConfigList = ConfigFormationPropertyAll.GetConfigList(true);
-		Net.Instance.Register((ENotifyMessageId)16879, (Action<IMessage, CallbackStatus>)FormationAttrNotify);
+		Net.Instance.Register((ENotifyMessageId)15813, (Action<IMessage, CallbackStatus>)FormationAttrNotify);
 		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
 		return true;
 	}
@@ -63,7 +63,7 @@ public class FormationAttributeController : ControllerBase
 		ClearListeners();
 		PauseLocks.Clear();
 		PauseRateLocks.Clear();
-		Net.Instance.UnRegister((ENotifyMessageId)16879);
+		Net.Instance.UnRegister((ENotifyMessageId)15813);
 		return true;
 	}
 
@@ -109,7 +109,7 @@ public class FormationAttributeController : ControllerBase
 			val2.MaxValue = (int)attributeData.Max;
 			val2.BaseMaxValue = (int)attributeData.BaseMax;
 			val2.Ratio = (int)attributeData.Speed;
-			Net.Instance.Call((ERequestMessageId)19501, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+			Net.Instance.Call((ERequestMessageId)28614, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 		}
 	}
 

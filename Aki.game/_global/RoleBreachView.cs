@@ -100,7 +100,7 @@ public class RoleBreachView : UiViewBase
 					}
 					goto IL_0100;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)89, "进入突破界面未传参", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)89, "进入突破界面未传参", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0202:
 				val.GetResult();

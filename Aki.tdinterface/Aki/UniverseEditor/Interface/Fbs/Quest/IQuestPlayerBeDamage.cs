@@ -34,11 +34,6 @@ public struct IQuestPlayerBeDamage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestPlayerBeDamage GetRootAsIQuestPlayerBeDamage(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestPlayerBeDamage(_bb, default);
@@ -60,60 +55,5 @@ public struct IQuestPlayerBeDamage : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestPlayerBeDamage> CreateIQuestPlayerBeDamage(FlatBufferBuilder builder, EPlayerHitStatisticsType Type = EPlayerHitStatisticsType.HitCount, EPlayerDamageInfoType StatisticsType = EPlayerDamageInfoType.DamagePoint)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddStatisticsType(builder, StatisticsType);
-		AddType(builder, Type);
-		return EndIQuestPlayerBeDamage(builder);
-	}
-
-	public static void StartIQuestPlayerBeDamage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPlayerHitStatisticsType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStatisticsType(FlatBufferBuilder builder, EPlayerDamageInfoType statisticsType)
-	{
-		builder.AddByte(1, (byte)statisticsType, (byte)0);
-	}
-
-	public static Offset<IQuestPlayerBeDamage> EndIQuestPlayerBeDamage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestPlayerBeDamage>(builder.EndTable());
-	}
-
-	public IQuestPlayerBeDamageT UnPack()
-	{
-		IQuestPlayerBeDamageT questPlayerBeDamageT = new IQuestPlayerBeDamageT();
-		UnPackTo(questPlayerBeDamageT);
-		return questPlayerBeDamageT;
-	}
-
-	public void UnPackTo(IQuestPlayerBeDamageT _o)
-	{
-		_o.Type = Type;
-		_o.StatisticsType = StatisticsType;
-	}
-
-	public static Offset<IQuestPlayerBeDamage> Pack(FlatBufferBuilder builder, IQuestPlayerBeDamageT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestPlayerBeDamage(builder, _o.Type, _o.StatisticsType);
 	}
 }

@@ -11,9 +11,15 @@ public class WheelTowerModel : ModelBase
 {
 	private int ActivityDataIdInternal = -1;
 
+	private int ConfigCacheCycleId = -1;
+
 	private Dictionary<int, int>? RoleCostMap;
 
 	private int DefaultRoleCost = -1;
+
+	private Dictionary<int, int>? RoleMaxEnergyMap;
+
+	private int DefaultRoleMaxEnergy = -1;
 
 	public bool EndlessMode;
 
@@ -21,11 +27,17 @@ public class WheelTowerModel : ModelBase
 
 	public int SelectedBuff = -1;
 
+	public EWheelTowerBuffTab? SelectedBuffTab;
+
 	public int SelectedBossId = -1;
 
 	public List<int> SelectedRoleList = new List<int>();
 
 	public EnergyInfo? SelectedEnergyInfo;
+
+	private readonly List<int> TmpAssistanceBurnRoleIdList = new List<int>();
+
+	private WheelTowerAssistanceBurnRecord? PendingAssistanceBurn;
 
 	public readonly Dictionary<int, int> TmpSelectedRoleMap = new Dictionary<int, int>();
 
@@ -74,12 +86,13 @@ public class WheelTowerModel : ModelBase
 	{
 		get
 		{
-			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			ResetConfigCacheIfCycleChanged();
 			if (SpecialUpRoleMapInternal == null)
 			{
 				Dictionary<int, int> dictionary = new Dictionary<int, int>();
@@ -135,14 +148,27 @@ public class WheelTowerModel : ModelBase
 		return towerConfig.RoleCount;
 	}
 
+	private void ResetConfigCacheIfCycleChanged()
+	{
+		int num = ActivityData?.CycleId ?? ConfigCacheCycleId;
+		if (num != ConfigCacheCycleId)
+		{
+			ConfigCacheCycleId = num;
+			RoleCostMap = null;
+			RoleMaxEnergyMap = null;
+			SpecialUpRoleMapInternal = null;
+		}
+	}
+
 	public int GetRoleCost(int roleId)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		ResetConfigCacheIfCycleChanged();
 		if (RoleCostMap == null)
 		{
 			RoleCostMap = new Dictionary<int, int>();
@@ -156,6 +182,30 @@ public class WheelTowerModel : ModelBase
 			DefaultRoleCost = towerConfig.DefaultCostEnergy;
 		}
 		return RoleCostMap.GetValueOrDefault(roleId, DefaultRoleCost);
+	}
+
+	public int GetRoleMaxEnergy(int roleId)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		ResetConfigCacheIfCycleChanged();
+		if (RoleMaxEnergyMap == null)
+		{
+			RoleMaxEnergyMap = new Dictionary<int, int>();
+			NewTowerParam towerConfig = GetTowerConfig();
+			foreach (DicIntInt item in towerConfig.MaxEnergyIter())
+			{
+				DicIntInt current = item;
+				RoleMaxEnergyMap[current.Key] = current.Value;
+			}
+			towerConfig = GetTowerConfig();
+			DefaultRoleMaxEnergy = towerConfig.DefaultMaxEnergy;
+		}
+		return RoleMaxEnergyMap.GetValueOrDefault(roleId, DefaultRoleMaxEnergy) + GetSpecialUpRoleAddEnergy(roleId);
 	}
 
 	public ICountDown GetSeasonCountDownData()
@@ -616,6 +666,33 @@ public class WheelTowerModel : ModelBase
 		return list;
 	}
 
+	public List<int> GetRoundBurnRoleIdList(int round)
+	{
+		NewTowerClimbingLevelRecord currentLevelRecord = GetCurrentLevelRecord();
+		if (round < 0 || round >= currentLevelRecord.TeamChallengeInfos.Count)
+		{
+			return new List<int>();
+		}
+		return NoLinq.ToList<int>((IEnumerable<int>)currentLevelRecord.TeamChallengeInfos[round].BurnRoleIds);
+	}
+
+	public bool IsRoundUsingSpecialBuff(int round)
+	{
+		NewTowerClimbingLevelRecord currentLevelRecord = GetCurrentLevelRecord();
+		if (round < 0 || round >= currentLevelRecord.TeamChallengeInfos.Count)
+		{
+			return false;
+		}
+		foreach (int buffId in currentLevelRecord.TeamChallengeInfos[round].BuffIds)
+		{
+			if (IsSpecialBuff(buffId))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public int GetRoundScore(int round)
 	{
 		return ActivityData.GetRoundScore(EndlessMode, round);
@@ -651,6 +728,7 @@ public class WheelTowerModel : ModelBase
 			{
 				SelectedBuff = GetRoundSelectBuffList(round)[0];
 				SelectedRoleList = GetRoundSelectRoleIdList(round);
+				SetTmpAssistanceBurnRoles(GetRoundBurnRoleIdList(round));
 			}
 		}
 	}
@@ -659,7 +737,359 @@ public class WheelTowerModel : ModelBase
 	{
 		SelectedRound = -1;
 		SelectedBuff = -1;
+		SelectedBuffTab = null;
 		SelectedRoleList.Clear();
+		ClearAssistanceBurnCache();
+	}
+
+	public EWheelTowerBuffTab GetLastBuffTab()
+	{
+		if (SelectedBuffTab.HasValue)
+		{
+			return SelectedBuffTab.Value;
+		}
+		if (!IsSpecialBuff(SelectedBuff))
+		{
+			return EWheelTowerBuffTab.Normal;
+		}
+		return EWheelTowerBuffTab.Assistance;
+	}
+
+	public WheelTowerAssistanceBurnRecord? GetPendingAssistanceBurn()
+	{
+		return PendingAssistanceBurn;
+	}
+
+	public List<int> GetAssistanceBurnRoleIdList()
+	{
+		return new List<int>(TmpAssistanceBurnRoleIdList);
+	}
+
+	public void SetTmpAssistanceBurnRoles(IList<int> roleIdList)
+	{
+		TmpAssistanceBurnRoleIdList.Clear();
+		foreach (int roleId in roleIdList)
+		{
+			if (roleId != 0)
+			{
+				TmpAssistanceBurnRoleIdList.Add(roleId);
+			}
+		}
+	}
+
+	public bool IsTmpAssistanceBurnFull()
+	{
+		return TmpAssistanceBurnRoleIdList.Count == 3;
+	}
+
+	public List<int> PromoteTmpAssistanceBurnToPending(int buffId)
+	{
+		PendingAssistanceBurn = null;
+		if (!IsSpecialBuff(buffId))
+		{
+			return new List<int>();
+		}
+		if (!IsTmpAssistanceBurnFull())
+		{
+			return new List<int>();
+		}
+		WheelTowerAssistanceBurnRecord wheelTowerAssistanceBurnRecord = new WheelTowerAssistanceBurnRecord
+		{
+			BuffId = buffId
+		};
+		wheelTowerAssistanceBurnRecord.RoleIdList.AddRange(TmpAssistanceBurnRoleIdList);
+		PendingAssistanceBurn = wheelTowerAssistanceBurnRecord;
+		return new List<int>(wheelTowerAssistanceBurnRecord.RoleIdList);
+	}
+
+	public void ClearAssistanceBurnCache()
+	{
+		TmpAssistanceBurnRoleIdList.Clear();
+		PendingAssistanceBurn = null;
+	}
+
+	public void ApplyPendingAssistanceBurn()
+	{
+		WheelTowerAssistanceBurnRecord pendingAssistanceBurn = PendingAssistanceBurn;
+		if (pendingAssistanceBurn != null && pendingAssistanceBurn.IsValid)
+		{
+			ActivityData?.ApplyAssistanceBurnEnergyCost(EndlessMode, pendingAssistanceBurn.RoleIdList);
+			ActivityData?.ConsumeSpecialBuffTimes(EndlessMode);
+			PendingAssistanceBurn = null;
+		}
+	}
+
+	public EWheelTowerRoleBurnState GetRoleBurnState(int roleId)
+	{
+		int num = TryGetRealRoleId(roleId);
+		NewTowerClimbingLevelRecord val = ActivityData?.TryGetLevelRecord(EndlessMode);
+		if (val != null)
+		{
+			int num2 = val.TeamChallengeInfos.Count;
+			if (SelectedRound >= 0 && SelectedRound < num2)
+			{
+				num2 = SelectedRound;
+			}
+			bool flag = false;
+			for (int i = 0; i < num2; i++)
+			{
+				foreach (RoleSaveInfo roleSaveInfo in val.TeamChallengeInfos[i].RoleSaveInfos)
+				{
+					if (TryGetRealRoleId(roleSaveInfo.RoleId) == num)
+					{
+						flag = true;
+					}
+				}
+			}
+			if (flag)
+			{
+				if (!IsRoleInSelectedTeam(num))
+				{
+					return EWheelTowerRoleBurnState.EnergyUsed;
+				}
+				return EWheelTowerRoleBurnState.InTeam;
+			}
+		}
+		if (!IsRoleInSelectedTeam(num))
+		{
+			return EWheelTowerRoleBurnState.Burnable;
+		}
+		return EWheelTowerRoleBurnState.InTeam;
+	}
+
+	private bool IsRoleInSelectedTeam(int realRoleId)
+	{
+		foreach (int selectedRole in SelectedRoleList)
+		{
+			if (TryGetRealRoleId(selectedRole) == realRoleId)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public bool IsRoleInAssistanceBurnDraft(int roleId)
+	{
+		int num = TryGetRealRoleId(roleId);
+		foreach (int tmpAssistanceBurnRoleId in TmpAssistanceBurnRoleIdList)
+		{
+			if (TryGetRealRoleId(tmpAssistanceBurnRoleId) == num)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public List<int> GetBurnedRoleIdList()
+	{
+		List<int> list = new List<int>();
+		int num = GetCurrentLevelRecord().TeamChallengeInfos.Count;
+		if (SelectedRound >= 0 && SelectedRound < num)
+		{
+			num = SelectedRound;
+		}
+		for (int i = 0; i < num; i++)
+		{
+			if (!IsRoundUsingSpecialBuff(i))
+			{
+				continue;
+			}
+			foreach (int roundBurnRoleId in GetRoundBurnRoleIdList(i))
+			{
+				int item = TryGetRealRoleId(roundBurnRoleId);
+				if (!list.Contains(item))
+				{
+					list.Add(item);
+				}
+			}
+		}
+		return list;
+	}
+
+	public bool IsRoleBurned(int roleId)
+	{
+		return GetBurnedRoleIdList().Contains(TryGetRealRoleId(roleId));
+	}
+
+	public int GetRoleBurnedRound(int roleId)
+	{
+		int num = TryGetRealRoleId(roleId);
+		int num2 = GetCurrentLevelRecord().TeamChallengeInfos.Count;
+		if (SelectedRound >= 0 && SelectedRound < num2)
+		{
+			num2 = SelectedRound;
+		}
+		for (int i = 0; i < num2; i++)
+		{
+			if (!IsRoundUsingSpecialBuff(i))
+			{
+				continue;
+			}
+			foreach (int roundBurnRoleId in GetRoundBurnRoleIdList(i))
+			{
+				if (TryGetRealRoleId(roundBurnRoleId) == num)
+				{
+					return i;
+				}
+			}
+		}
+		return -1;
+	}
+
+	public bool IsRoleUsedBySpecialBuff(int roleId)
+	{
+		if (!IsRoleBurned(roleId))
+		{
+			return IsRoleInAssistanceBurnDraft(roleId);
+		}
+		return true;
+	}
+
+	public bool CanBurnRole(int roleId)
+	{
+		if (IsRoleBurned(roleId))
+		{
+			return false;
+		}
+		return GetRoleBurnState(roleId) == EWheelTowerRoleBurnState.Burnable;
+	}
+
+	public bool IsRoleBurnable(int roleId)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		NewTowerParam towerConfig = GetTowerConfig();
+		int[] burnableRoleIdsArray = towerConfig.GetBurnableRoleIdsArray();
+		if (burnableRoleIdsArray.Length == 0)
+		{
+			return true;
+		}
+		int num = TryGetRealRoleId(roleId);
+		int[] array = burnableRoleIdsArray;
+		foreach (int roleId2 in array)
+		{
+			if (TryGetRealRoleId(roleId2) == num)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public List<int> GetBurnRoleSortedList()
+	{
+		List<int> burnedRoleIdList = GetBurnedRoleIdList();
+		List<int> list = new List<int>();
+		List<int> list2 = new List<int>();
+		List<int> list3 = new List<int>();
+		foreach (int roleId in RoleModel.Instance.GetRoleIdList())
+		{
+			if (roleId != 0 && IsRoleBurnable(roleId))
+			{
+				if (burnedRoleIdList.Contains(TryGetRealRoleId(roleId)))
+				{
+					list3.Add(roleId);
+				}
+				else if (GetRoleBurnState(roleId) == EWheelTowerRoleBurnState.Burnable)
+				{
+					list.Add(roleId);
+				}
+				else
+				{
+					list2.Add(roleId);
+				}
+			}
+		}
+		list.AddRange(list2);
+		list.AddRange(list3);
+		return list;
+	}
+
+	public List<int> GetLevelSpecialBuffList()
+	{
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		int levelId = GetCurrentLevelRecord().LevelId;
+		Nullable levelConfigById = WheelTowerConfig.Instance.GetLevelConfigById(levelId);
+		object obj;
+		if (levelConfigById.HasValue)
+		{
+			NewTowerLevel valueOrDefault = levelConfigById.GetValueOrDefault();
+			obj = NoLinq.ToList<int>((IEnumerable<int>)valueOrDefault.GetSpecialBuffsArray());
+		}
+		else
+		{
+			obj = null;
+		}
+		if (obj == null)
+		{
+			obj = new List<int>();
+		}
+		return (List<int>)obj;
+	}
+
+	public List<int> GetLevelNormalBuffList()
+	{
+		List<int> list = new List<int>();
+		foreach (int levelBuff in GetLevelBuffList())
+		{
+			if (!IsSpecialBuff(levelBuff))
+			{
+				list.Add(levelBuff);
+			}
+		}
+		return list;
+	}
+
+	public bool IsSpecialBuff(int buffId)
+	{
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		if (buffId <= 0)
+		{
+			return false;
+		}
+		Nullable buffConfigById = WheelTowerConfig.Instance.GetBuffConfigById(buffId);
+		if (buffConfigById.HasValue)
+		{
+			NewTowerBuff value = buffConfigById.Value;
+			return value.BuffType == 1;
+		}
+		return false;
+	}
+
+	public int GetAssistanceBuffId()
+	{
+		List<int> levelSpecialBuffList = GetLevelSpecialBuffList();
+		if (levelSpecialBuffList.Count <= 0)
+		{
+			return 0;
+		}
+		return levelSpecialBuffList[0];
+	}
+
+	public int GetAssistanceRemainActiveNum()
+	{
+		NewTowerClimbingLevelRecord val = ActivityData?.TryGetLevelRecord(EndlessMode);
+		if (val == null)
+		{
+			return 0;
+		}
+		int num = val.SpecialBuffRestTimes;
+		if (SelectedRound < 0)
+		{
+			return num;
+		}
+		for (int i = SelectedRound; i < val.TeamChallengeInfos.Count; i++)
+		{
+			if (IsRoundUsingSpecialBuff(i))
+			{
+				num++;
+			}
+		}
+		return num;
 	}
 
 	public bool CheckSelectTeamIsFull()
@@ -679,6 +1109,18 @@ public class WheelTowerModel : ModelBase
 			}
 		}
 		return true;
+	}
+
+	public bool CheckSelectedRoleUsedBySpecialBuff()
+	{
+		foreach (int selectedRole in SelectedRoleList)
+		{
+			if (IsRoleUsedBySpecialBuff(selectedRole))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public bool CheckBuffIsSelected()
@@ -1160,7 +1602,7 @@ public class WheelTowerModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("roleId", roleId);
 				buffer[1] = ("skillType", num);
-				instance.Error((ELogModule)312, (ELogAuthor)72, "角色技能信息不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)315, (ELogAuthor)72, "角色技能信息不存在", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		return list;

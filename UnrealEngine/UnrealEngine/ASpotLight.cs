@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -7,23 +6,9 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.SpotLight")]
-[UnrealStructLayout(1080, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1080)]
+[UnrealStructLayout(1096, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1096)]
 public class ASpotLight : ALight, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetOuterConeAngle_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float NewOuterConeAngle;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetInnerConeAngle_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float NewInnerConeAngle;
-	}
-
 	public new const string __ObjectPath = "/Script/Engine.SpotLight";
 
 	private static nint _ClassPtr;
@@ -31,10 +16,6 @@ public class ASpotLight : ALight, IUnrealUObject, IUnrealObject
 	private static nint _ClassDefaultObjectPtr;
 
 	internal static int __PropertyOffset_SpotLightComponent;
-
-	private static nint __SetOuterConeAngle_NativeFunctionPtr;
-
-	private static nint __SetInnerConeAngle_NativeFunctionPtr;
 
 	public unsafe USpotLightComponent? SpotLightComponent
 	{
@@ -63,23 +44,21 @@ public class ASpotLight : ALight, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetOuterConeAngle(float NewOuterConeAngle)
+	public void SetOuterConeAngle(float NewOuterConeAngle)
 	{
-		__SetOuterConeAngle_FunctionParams* ptr = (__SetOuterConeAngle_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetOuterConeAngle_NativeFunctionPtr, ptr);
-		ptr->NewOuterConeAngle = NewOuterConeAngle;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetOuterConeAngle_NativeFunctionPtr, ptr);
+		__SetOuterConeAngle_Internal(NativePtr, NewOuterConeAngle);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetInnerConeAngle(float NewInnerConeAngle)
+	public void SetInnerConeAngle(float NewInnerConeAngle)
 	{
-		__SetInnerConeAngle_FunctionParams* ptr = (__SetInnerConeAngle_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetInnerConeAngle_NativeFunctionPtr, ptr);
-		ptr->NewInnerConeAngle = NewInnerConeAngle;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetInnerConeAngle_NativeFunctionPtr, ptr);
+		__SetInnerConeAngle_Internal(NativePtr, NewInnerConeAngle);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetOuterConeAngle_Internal(nint @this, float NewOuterConeAngle);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetInnerConeAngle_Internal(nint @this, float NewInnerConeAngle);
 
 	static ASpotLight()
 	{

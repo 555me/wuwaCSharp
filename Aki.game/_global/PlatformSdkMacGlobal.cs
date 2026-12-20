@@ -150,7 +150,7 @@ public class PlatformSdkMacGlobal : PlatformSdkBase
 	public override void SetFont()
 	{
 		string deviceFontAsset = KuroSdkModel.Instance.GetDeviceFontAsset();
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("fontPath", (object)deviceFontAsset)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("fontPath", (object)deviceFontAsset)));
 		UKuroSDKManager.SetFont(deviceFontAsset);
 	}
 

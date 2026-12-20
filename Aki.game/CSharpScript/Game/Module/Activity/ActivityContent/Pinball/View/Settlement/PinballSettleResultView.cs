@@ -776,7 +776,7 @@ public class PinballSettleResultView : UiViewBase, IPinballSettleResultViewConte
 					}
 					goto IL_0107;
 				}
-				Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)pinballSettleResultView.OpenParam.MostValuablePlayerRoleId)));
+				Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)pinballSettleResultView.OpenParam.MostValuablePlayerRoleId)));
 				goto end_IL_000e;
 				IL_0195:
 				val.GetResult();
@@ -1249,7 +1249,7 @@ public class PinballSettleResultView : UiViewBase, IPinballSettleResultViewConte
 					Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(num);
 					if (!conditionConfig.HasValue)
 					{
-						Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "弹射物语功能解锁条件配置不存在", new ReadOnlySpan<(string, object)>(("conditionId", (object)num)));
+						Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "弹射物语功能解锁条件配置不存在", new ReadOnlySpan<(string, object)>(("conditionId", (object)num)));
 						return false;
 					}
 					Condition value3 = conditionConfig.Value;
@@ -1257,7 +1257,7 @@ public class PinballSettleResultView : UiViewBase, IPinballSettleResultViewConte
 					int num2 = ((value4 != null) ? int.Parse(value4) : 0);
 					if (num2 <= 0)
 					{
-						Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "弹射物语功能解锁条件配置解锁关卡ID不存在", new ReadOnlySpan<(string, object)>(("conditionId", (object)num)));
+						Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "弹射物语功能解锁条件配置解锁关卡ID不存在", new ReadOnlySpan<(string, object)>(("conditionId", (object)num)));
 						return true;
 					}
 					if (OpenParam.LevelId == num2)
@@ -1271,7 +1271,7 @@ public class PinballSettleResultView : UiViewBase, IPinballSettleResultViewConte
 		Log instance2 = Log.Instance;
 		value = functionCondition.Value;
 		(string, object) reference = ("ConditionGroupId", value.OpenConditionId);
-		instance2.Error((ELogModule)332, (ELogAuthor)88, "检查弹射物语功能解锁条件组配置", new ReadOnlySpan<(string, object)>(in reference));
+		instance2.Error((ELogModule)335, (ELogAuthor)88, "检查弹射物语功能解锁条件组配置", new ReadOnlySpan<(string, object)>(in reference));
 		return false;
 	}
 
@@ -1302,7 +1302,7 @@ public class PinballSettleResultView : UiViewBase, IPinballSettleResultViewConte
 		Nullable pinballLevelConfigById = PinballConfig.Instance.GetPinballLevelConfigById(OpenParam.LevelId);
 		if (!pinballLevelConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.LevelId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.LevelId)));
 			return;
 		}
 		PinballSettleFailTipsView? failTipsView = FailTipsView;
@@ -1333,7 +1333,7 @@ public class PinballSettleResultView : UiViewBase, IPinballSettleResultViewConte
 		Nullable pinballRoleConfigById = PinballConfig.Instance.GetPinballRoleConfigById(OpenParam.MostValuablePlayerRoleId);
 		if (!pinballRoleConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.MostValuablePlayerRoleId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.MostValuablePlayerRoleId)));
 			return;
 		}
 		List<string> list = new List<string>();
@@ -1357,7 +1357,7 @@ public class PinballSettleResultView : UiViewBase, IPinballSettleResultViewConte
 		string randomItem = MathUtils.Instance.GetRandomItem<string>((IReadOnlyList<string>)list);
 		if (randomItem == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游角色配置失败气泡文本不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.MostValuablePlayerRoleId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游角色配置失败气泡文本不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.MostValuablePlayerRoleId)));
 			return;
 		}
 		DialogView?.ShowTxt(randomItem);

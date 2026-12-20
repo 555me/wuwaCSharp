@@ -34,11 +34,6 @@ public struct ILiveScConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveScConfig GetRootAsILiveScConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILiveScConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct ILiveScConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveScConfig> CreateILiveScConfig(FlatBufferBuilder builder, int ScId = 0, float DelayTime = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDelayTime(builder, DelayTime);
-		AddScId(builder, ScId);
-		return EndILiveScConfig(builder);
-	}
-
-	public static void StartILiveScConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddScId(FlatBufferBuilder builder, int scId)
-	{
-		builder.AddInt(0, scId, 0);
-	}
-
-	public static void AddDelayTime(FlatBufferBuilder builder, float delayTime)
-	{
-		builder.AddFloat(1, delayTime, 0.0);
-	}
-
-	public static Offset<ILiveScConfig> EndILiveScConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveScConfig>(builder.EndTable());
-	}
-
-	public ILiveScConfigT UnPack()
-	{
-		ILiveScConfigT liveScConfigT = new ILiveScConfigT();
-		UnPackTo(liveScConfigT);
-		return liveScConfigT;
-	}
-
-	public void UnPackTo(ILiveScConfigT _o)
-	{
-		_o.ScId = ScId;
-		_o.DelayTime = DelayTime;
-	}
-
-	public static Offset<ILiveScConfig> Pack(FlatBufferBuilder builder, ILiveScConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveScConfig(builder, _o.ScId, _o.DelayTime);
 	}
 }

@@ -130,6 +130,6 @@ public class TodTimeAdjustingAnimation
 		buffer[1] = ("this.A", A);
 		buffer[2] = ("this.StartSecond", StartSecond);
 		buffer[3] = ("this.ToSecond", ToSecond);
-		instance.Warn((ELogModule)92, (ELogAuthor)16, "TodTimeAdjustingAnimation", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)94, (ELogAuthor)16, "TodTimeAdjustingAnimation", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

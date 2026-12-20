@@ -13,13 +13,13 @@ public sealed class AbyssRewardRequest : IMessage<AbyssRewardRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 14;
+	public const int IdFieldNumber = 2;
 
 	private int id_;
 
-	public const int IdsFieldNumber = 15;
+	public const int IdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class AbyssRewardRequest : IMessage<AbyssRewardRequest>, IMessage,
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Id);
 		}
 		ids_.WriteTo(ref output, _repeated_ids_codec);
@@ -205,11 +205,11 @@ public sealed class AbyssRewardRequest : IMessage<AbyssRewardRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
+			case 16u:
 				Id = input.ReadInt32();
 				break;
-			case 120u:
-			case 122u:
+			case 80u:
+			case 82u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}

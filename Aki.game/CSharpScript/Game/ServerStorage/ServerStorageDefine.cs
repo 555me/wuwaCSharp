@@ -866,6 +866,54 @@ public class ServerStorageDefine
 				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 				return new ServerStorageSet(key);
 			}
+		},
+		{
+			(EClientStorageSystemIdType)111,
+			(EClientStorageSystemIdType key) =>
+			{
+				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+				return new ServerStorageMap(key);
+			}
+		},
+		{
+			(EClientStorageSystemIdType)110,
+			(EClientStorageSystemIdType key) =>
+			{
+				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+				return new ServerStorageSet(key);
+			}
+		},
+		{
+			(EClientStorageSystemIdType)112,
+			(EClientStorageSystemIdType key) =>
+			{
+				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+				return new ServerStorageSet(key);
+			}
+		},
+		{
+			(EClientStorageSystemIdType)113,
+			(EClientStorageSystemIdType key) =>
+			{
+				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+				return new ServerStorageSet(key);
+			}
+		},
+		{
+			(EClientStorageSystemIdType)114,
+			(EClientStorageSystemIdType key) =>
+			{
+				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+				return new ServerStorageSet(key);
+			}
+		},
+		{
+			(EClientStorageSystemIdType)109,
+			(EClientStorageSystemIdType key) =>
+			{
+				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+				return new ServerStorageMap(key);
+			}
 		}
 	};
 }

@@ -13,13 +13,13 @@ public sealed class FeiXuePreheatInfoRewardRequest : IMessage<FeiXuePreheatInfoR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int FeiXuePreheatInfoIdsFieldNumber = 9;
+	public const int FeiXuePreheatInfoIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_feiXuePreheatInfoIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_feiXuePreheatInfoIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> feiXuePreheatInfoIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class FeiXuePreheatInfoRewardRequest : IMessage<FeiXuePreheatInfoR
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
 		}
 		feiXuePreheatInfoIds_.WriteTo(ref output, _repeated_feiXuePreheatInfoIds_codec);
@@ -205,11 +205,11 @@ public sealed class FeiXuePreheatInfoRewardRequest : IMessage<FeiXuePreheatInfoR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 72u:
-			case 74u:
+			case 64u:
+			case 66u:
 				feiXuePreheatInfoIds_.AddEntriesFrom(ref input, _repeated_feiXuePreheatInfoIds_codec);
 				break;
 			}

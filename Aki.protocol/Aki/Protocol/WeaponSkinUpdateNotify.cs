@@ -13,9 +13,9 @@ public sealed class WeaponSkinUpdateNotify : IMessage<WeaponSkinUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdsFieldNumber = 7;
+	public const int SkinIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> skinIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class WeaponSkinUpdateNotify : IMessage<WeaponSkinUpdateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56 && num != 58)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

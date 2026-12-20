@@ -11,7 +11,7 @@ public sealed class HonamiStoryMascotRewardRequest : IMessage<HonamiStoryMascotR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HonamiStoryMascotIdFieldNumber = 14;
+	public const int HonamiStoryMascotIdFieldNumber = 12;
 
 	private int honamiStoryMascotId_;
 
@@ -126,7 +126,7 @@ public sealed class HonamiStoryMascotRewardRequest : IMessage<HonamiStoryMascotR
 	{
 		if (HonamiStoryMascotId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(HonamiStoryMascotId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class HonamiStoryMascotRewardRequest : IMessage<HonamiStoryMascotR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -293,7 +293,7 @@ public class PayShopRechargeView : UiTabViewBase, IUiTabViewRefresh
 		GetItem(0).SetUIActive(false);
 		GetItem(6).SetUIActive(false);
 		GetItem(8).SetUIActive(false);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	protected UUIItem GetScrollItem()
@@ -328,7 +328,7 @@ public class PayShopRechargeView : UiTabViewBase, IUiTabViewRefresh
 
 	private void ToggleCallBack(int tabIndex)
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 点击刷新商品", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 点击刷新商品", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 		List<int> payShopTabIdList = PayShopModel.Instance.GetPayShopTabIdList((PayShopDefine.EPayShopTabType)CurrentShopId);
 		CurrentSelectTabId = payShopTabIdList[tabIndex];
 		RefreshLoopScroll(CurrentSelectTabId);
@@ -519,7 +519,7 @@ public class PayShopRechargeView : UiTabViewBase, IUiTabViewRefresh
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ViewName", GetViewName());
 		buffer[1] = ("Data", tabIdList);
-		instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 页签数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 页签数据", (ReadOnlySpan<(string, object)>)buffer);
 		int length = (CurTabNum = tabIdList.Count);
 		TabGroup.ResetLastSelectTab();
 		Action callBack = () =>
@@ -534,7 +534,7 @@ public class PayShopRechargeView : UiTabViewBase, IUiTabViewRefresh
 			TabGroup.SelectToggleByIndex(selectIndex, bIgnored: true);
 		};
 		TabGroup.RefreshTabItemByLength(length, callBack);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 选择页签", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 选择页签", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	public void RefreshView(object? @params)

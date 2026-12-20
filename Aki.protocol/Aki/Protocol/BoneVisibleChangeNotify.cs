@@ -11,7 +11,7 @@ public sealed class BoneVisibleChangeNotify : IMessage<BoneVisibleChangeNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BoneVisibleDataFieldNumber = 4;
+	public const int BoneVisibleDataFieldNumber = 3;
 
 	private BoneVisibleData boneVisibleData_;
 
@@ -126,7 +126,7 @@ public sealed class BoneVisibleChangeNotify : IMessage<BoneVisibleChangeNotify>,
 	{
 		if (boneVisibleData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)BoneVisibleData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class BoneVisibleChangeNotify : IMessage<BoneVisibleChangeNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

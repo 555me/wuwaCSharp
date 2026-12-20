@@ -11,11 +11,11 @@ public sealed class ShortMessageShowChangeRequest : IMessage<ShortMessageShowCha
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BubbleIdFieldNumber = 5;
+	public const int BubbleIdFieldNumber = 12;
 
 	private int bubbleId_;
 
-	public const int ChatBgIdFieldNumber = 2;
+	public const int ChatBgIdFieldNumber = 7;
 
 	private int chatBgId_;
 
@@ -153,12 +153,12 @@ public sealed class ShortMessageShowChangeRequest : IMessage<ShortMessageShowCha
 	{
 		if (ChatBgId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ChatBgId);
 		}
 		if (BubbleId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(BubbleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ShortMessageShowChangeRequest : IMessage<ShortMessageShowCha
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 56u:
 				ChatBgId = input.ReadInt32();
 				break;
-			case 40u:
+			case 96u:
 				BubbleId = input.ReadInt32();
 				break;
 			}

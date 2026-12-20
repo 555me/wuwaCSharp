@@ -17,5 +17,8 @@ internal enum _003CWheelTowerMedalDetailView_003EF66129BB26334A8A8CDB707F5AD78CC
 	TxtExp,
 	LookBtn,
 	SkipBtn,
-	BlurItem
+	BlurItem,
+	TexVxSkyStarDeco,
+	UiNiagaraActor9A,
+	UiNiagaraActor9B
 }

@@ -13,15 +13,15 @@ public sealed class SynthesisInfoUpdateNotify : IMessage<SynthesisInfoUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SynthesisInfoListFieldNumber = 10;
+	public const int SynthesisInfoListFieldNumber = 2;
 
-	private static readonly FieldCodec<OneSynthesisInfo> _repeated_synthesisInfoList_codec = FieldCodec.ForMessage<OneSynthesisInfo>(82u, OneSynthesisInfo.Parser);
+	private static readonly FieldCodec<OneSynthesisInfo> _repeated_synthesisInfoList_codec = FieldCodec.ForMessage<OneSynthesisInfo>(18u, OneSynthesisInfo.Parser);
 
 	private readonly RepeatedField<OneSynthesisInfo> synthesisInfoList_ = new RepeatedField<OneSynthesisInfo>();
 
-	public const int HideSynthesisIdListFieldNumber = 5;
+	public const int HideSynthesisIdListFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_hideSynthesisIdList_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_hideSynthesisIdList_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> hideSynthesisIdList_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class SynthesisInfoUpdateNotify : IMessage<SynthesisInfoUpdateNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		hideSynthesisIdList_.WriteTo(ref output, _repeated_hideSynthesisIdList_codec);
 		synthesisInfoList_.WriteTo(ref output, _repeated_synthesisInfoList_codec);
+		hideSynthesisIdList_.WriteTo(ref output, _repeated_hideSynthesisIdList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,12 +184,12 @@ public sealed class SynthesisInfoUpdateNotify : IMessage<SynthesisInfoUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				hideSynthesisIdList_.AddEntriesFrom(ref input, _repeated_hideSynthesisIdList_codec);
-				break;
-			case 82u:
+			case 18u:
 				synthesisInfoList_.AddEntriesFrom(ref input, _repeated_synthesisInfoList_codec);
+				break;
+			case 64u:
+			case 66u:
+				hideSynthesisIdList_.AddEntriesFrom(ref input, _repeated_hideSynthesisIdList_codec);
 				break;
 			}
 		}

@@ -19,10 +19,10 @@ public class KuroFastCollisionController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("algorithmClass", algorithmClass);
 			buffer[1] = ("tickEnabled", tickEnabled);
-			instance.Info((ELogModule)144, (ELogAuthor)29, "KFC算法创建成功", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)147, (ELogAuthor)29, "KFC算法创建成功", (ReadOnlySpan<(string, object)>)buffer);
 			return obj;
 		}
-		Log.Instance.Error((ELogModule)144, (ELogAuthor)29, "KFC算法创建失败", new ReadOnlySpan<(string, object)>(("algorithmClass", (object)algorithmClass)));
+		Log.Instance.Error((ELogModule)147, (ELogAuthor)29, "KFC算法创建失败", new ReadOnlySpan<(string, object)>(("algorithmClass", (object)algorithmClass)));
 		return obj;
 	}
 
@@ -33,7 +33,7 @@ public class KuroFastCollisionController : ControllerBase
 		{
 			kfcSubsystem.DestroyAlgorithm(algorithm);
 		}
-		Log.Instance.Info((ELogModule)144, (ELogAuthor)29, "KFC算法已销毁", new ReadOnlySpan<(string, object)>(("algorithmClass", (object)algorithm)));
+		Log.Instance.Info((ELogModule)147, (ELogAuthor)29, "KFC算法已销毁", new ReadOnlySpan<(string, object)>(("algorithmClass", (object)algorithm)));
 	}
 
 	private UKuroFastCollisionSubsystem? GetKfcSubsystem()

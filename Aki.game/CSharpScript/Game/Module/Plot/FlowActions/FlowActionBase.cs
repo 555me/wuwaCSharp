@@ -80,7 +80,7 @@ public class FlowActionBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("name", actionInfo.Name);
 		buffer[1] = ("actionId", actionInfo.ActionId);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "剧情行为回退", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "剧情行为回退", (ReadOnlySpan<(string, object)>)buffer);
 		OnRollback(actionRecord, context);
 	}
 

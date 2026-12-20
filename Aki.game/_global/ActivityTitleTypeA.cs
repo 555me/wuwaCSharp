@@ -267,7 +267,7 @@ public class ActivityTitleTypeA : UiPanelBase
 		UUIText text2 = GetText(1);
 		if (text2 == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[活动][DEBUG] SetTimeTextByText.Text不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[活动][DEBUG] SetTimeTextByText.Text不存在", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -279,7 +279,7 @@ public class ActivityTitleTypeA : UiPanelBase
 	{
 		if (GetText(1) == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[活动][DEBUG] SetTimeTextVisible.Text不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[活动][DEBUG] SetTimeTextVisible.Text不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UUIItem? item = GetItem(12);

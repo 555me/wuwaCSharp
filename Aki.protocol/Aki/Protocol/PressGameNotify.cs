@@ -11,7 +11,7 @@ public sealed class PressGameNotify : IMessage<PressGameNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PayloadFieldNumber = 15;
+	public const int PayloadFieldNumber = 11;
 
 	private ByteString payload_ = ByteString.Empty;
 
@@ -126,7 +126,7 @@ public sealed class PressGameNotify : IMessage<PressGameNotify>, IMessage, IEqua
 	{
 		if (Payload.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)90);
 			output.WriteBytes(Payload);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PressGameNotify : IMessage<PressGameNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

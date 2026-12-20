@@ -139,7 +139,7 @@ public class RoguelikeActivityView(UiViewInfo info) : UiTickViewBase(info)
 					}
 					goto IL_00e8;
 				}
-				Log.Instance.Error((ELogModule)217, (ELogAuthor)38, "肉鸽赛季数据不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)220, (ELogAuthor)38, "肉鸽赛季数据不存在", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00e8:
 				val.GetResult();
@@ -156,7 +156,7 @@ public class RoguelikeActivityView(UiViewInfo info) : UiTickViewBase(info)
 				var (val5, val6) = val2.GetResult();
 				if (val6 == null)
 				{
-					Log.Instance.Error((ELogModule)217, (ELogAuthor)38, "RoguelikeInstExtraInfoRequest失败,RoguelikeActivityView界面初始化失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)220, (ELogAuthor)38, "RoguelikeInstExtraInfoRequest失败,RoguelikeActivityView界面初始化失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -283,7 +283,7 @@ public class RoguelikeActivityView(UiViewInfo info) : UiTickViewBase(info)
 						}
 						goto IL_00b8;
 					}
-					Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "RoguelikeActivityView没有活动数据", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "RoguelikeActivityView没有活动数据", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;

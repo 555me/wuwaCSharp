@@ -11,7 +11,7 @@ public sealed class RoleSceneVoiceSwitchNotify : IMessage<RoleSceneVoiceSwitchNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VoiceGroupDataFieldNumber = 11;
+	public const int VoiceGroupDataFieldNumber = 15;
 
 	private int voiceGroupData_;
 
@@ -126,7 +126,7 @@ public sealed class RoleSceneVoiceSwitchNotify : IMessage<RoleSceneVoiceSwitchNo
 	{
 		if (VoiceGroupData != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(VoiceGroupData);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleSceneVoiceSwitchNotify : IMessage<RoleSceneVoiceSwitchNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

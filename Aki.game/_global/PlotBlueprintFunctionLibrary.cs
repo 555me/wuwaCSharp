@@ -330,6 +330,25 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 40)]
+	protected ref struct __OpenPlotNameView_FunctionParams
+	{
+		[FieldOffset(0)]
+		public FString nameTextId;
+
+		[FieldOffset(16)]
+		public float durationMs;
+
+		[FieldOffset(20)]
+		public float offsetX;
+
+		[FieldOffset(24)]
+		public float offsetY;
+
+		[FieldOffset(32)]
+		public nint __WorldContext;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 32)]
 	protected ref struct __OpenMultiTextCaption_FunctionParams
 	{
@@ -506,6 +525,19 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __PlayInsertBubble_FunctionParams
+	{
+		[FieldOffset(0)]
+		public FString textKey;
+
+		[FieldOffset(16)]
+		public int entityId;
+
+		[FieldOffset(24)]
+		public nint __WorldContext;
+	}
+
 	private const int FRAME_PER_SECOND = 30;
 
 	public const string __ObjectPath = "/Game/Aki/TypeScript/Game/Module/Sequence/PlotBlueprintFunctionLibrary.PlotBlueprintFunctionLibrary_C";
@@ -553,7 +585,7 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 	{
 		if (PlotModel.Instance.IsInPlot && PlotModel.Instance.PlotConfig.PlotLevel != EPlotLevel.LevelD)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)17, "当前正在播放其他剧情，不允许打断", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)17, "当前正在播放其他剧情，不允许打断", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -613,7 +645,7 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", key);
 			buffer[1] = ("id", entityId);
-			instance.Error((ELogModule)107, (ELogAuthor)27, "场景引用Sequence帧事件找不到实体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)27, "场景引用Sequence帧事件找不到实体", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -764,16 +796,31 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void OpenPlotNameView(string nameTextId, float durationMs, float offsetX, float offsetY)
+	{
+		if (SequenceModel.Instance.State == CSharpScript.Game.Module.Plot.Sequence.ESequenceState.Playing)
+		{
+			UiManager.Instance.OpenViewByPlot(EUiViewName.PlotNameView, new PlotNameViewParams
+			{
+				NameTextId = nameTextId,
+				DurationMs = durationMs,
+				OffsetX = offsetX,
+				OffsetY = offsetY
+			});
+		}
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static void OpenMultiTextCaption(string textId, float duration)
 	{
 		if (string.IsNullOrEmpty(textId))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "OpenMultiTextCaption未配置textId，不打开字幕", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "OpenMultiTextCaption未配置textId，不打开字幕", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (duration <= 0f)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "OpenMultiTextCaption未配置有效duration，不打开字幕", new ReadOnlySpan<(string, object)>(("duration", (object)duration)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "OpenMultiTextCaption未配置有效duration，不打开字幕", new ReadOnlySpan<(string, object)>(("duration", (object)duration)));
 			return;
 		}
 		PlotWordArtCaptionViewParams param = new PlotWordArtCaptionViewParams
@@ -799,7 +846,7 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 	{
 		if (string.IsNullOrEmpty(sequenceName))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "OpenArtWord2dView未配置sequenceName, 不打开界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "OpenArtWord2dView未配置sequenceName, 不打开界面", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PlotArtWord2dViewParams param = new PlotArtWord2dViewParams
@@ -814,7 +861,7 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 	{
 		if (!(UiManager.Instance.GetViewByName(EUiViewName.PlotArtWord2dView) is PlotArtWord2dView plotArtWord2dView))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "SwitchArtWord2dMark时界面未打开, 忽略", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "SwitchArtWord2dMark时界面未打开, 忽略", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -937,6 +984,12 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 		PianoGameplayController.Instance.ExecutePianoSequenceEvent(key);
 	}
 
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void PlayInsertBubble(string textKey, int entityId)
+	{
+		DynamicFlowController.Instance.PlayInsertBubble(entityId, textKey);
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -1056,10 +1109,6 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 
 	protected unsafe static void __CPPCALL_OpenUiViewInArray_Implementation(__OpenUiViewInArray_FunctionParams* __Params)
 	{
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		string maleAssetName = FString.ToString((void*)(&__Params->maleAssetName));
 		string femaleAssetName = FString.ToString((void*)(&__Params->femaleAssetName));
 		TArray<SpineThingsInfo> maleSpineArray = new TArray<SpineThingsInfo>((nint)(&__Params->maleSpineArray), true, true);
@@ -1067,11 +1116,11 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 		OpenUiViewInArray(maleAssetName, femaleAssetName, ref maleSpineArray, ref femaleSpineArray, __Params->useFullscreenAdaptAnchor);
 		if (maleSpineArray != null)
 		{
-			((UnrealProxyObject)maleSpineArray).CopyTo((nint)(&__Params->maleSpineArray), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)maleSpineArray).CopyTo((nint)(&__Params->maleSpineArray));
 		}
 		if (femaleSpineArray != null)
 		{
-			((UnrealProxyObject)femaleSpineArray).CopyTo((nint)(&__Params->femaleSpineArray), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)femaleSpineArray).CopyTo((nint)(&__Params->femaleSpineArray));
 		}
 	}
 
@@ -1099,20 +1148,16 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 
 	protected unsafe static void __CPPCALL_PlaySpineAnimForGenderInArray_Implementation(__PlaySpineAnimForGenderInArray_FunctionParams* __Params)
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		TArray<SpineThingsInfo> maleSpineArray = new TArray<SpineThingsInfo>((nint)(&__Params->maleSpineArray), true, true);
 		TArray<SpineThingsInfo> femaleSpineArray = new TArray<SpineThingsInfo>((nint)(&__Params->femaleSpineArray), true, true);
 		PlaySpineAnimForGenderInArray(ref maleSpineArray, ref femaleSpineArray);
 		if (maleSpineArray != null)
 		{
-			((UnrealProxyObject)maleSpineArray).CopyTo((nint)(&__Params->maleSpineArray), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)maleSpineArray).CopyTo((nint)(&__Params->maleSpineArray));
 		}
 		if (femaleSpineArray != null)
 		{
-			((UnrealProxyObject)femaleSpineArray).CopyTo((nint)(&__Params->femaleSpineArray), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)femaleSpineArray).CopyTo((nint)(&__Params->femaleSpineArray));
 		}
 	}
 
@@ -1123,13 +1168,11 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 
 	protected unsafe static void __CPPCALL_CloseSpineAnimInArray_Implementation(__CloseSpineAnimInArray_FunctionParams* __Params)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> spineArray = new TArray<string>((nint)(&__Params->spineArray), true, true);
 		CloseSpineAnimInArray(ref spineArray);
 		if (spineArray != null)
 		{
-			((UnrealProxyObject)spineArray).CopyTo((nint)(&__Params->spineArray), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)spineArray).CopyTo((nint)(&__Params->spineArray));
 		}
 	}
 
@@ -1143,6 +1186,11 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 	protected unsafe static void __CPPCALL_AdditionSeqEnd_Implementation(__AdditionSeqEnd_FunctionParams* __Params)
 	{
 		AdditionSeqEnd();
+	}
+
+	protected unsafe static void __CPPCALL_OpenPlotNameView_Implementation(__OpenPlotNameView_FunctionParams* __Params)
+	{
+		OpenPlotNameView(FString.ToString((void*)(&__Params->nameTextId)), __Params->durationMs, __Params->offsetX, __Params->offsetY);
 	}
 
 	protected unsafe static void __CPPCALL_OpenMultiTextCaption_Implementation(__OpenMultiTextCaption_FunctionParams* __Params)
@@ -1234,5 +1282,10 @@ public class PlotBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 	protected unsafe static void __CPPCALL_ExecutePianoSequenceEvent_Implementation(__ExecutePianoSequenceEvent_FunctionParams* __Params)
 	{
 		ExecutePianoSequenceEvent(FString.ToString((void*)(&__Params->key)));
+	}
+
+	protected unsafe static void __CPPCALL_PlayInsertBubble_Implementation(__PlayInsertBubble_FunctionParams* __Params)
+	{
+		PlayInsertBubble(FString.ToString((void*)(&__Params->textKey)), __Params->entityId);
 	}
 }

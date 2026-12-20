@@ -21,11 +21,6 @@ public struct ICreatePrefabConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICreatePrefabConfig GetRootAsICreatePrefabConfig(ByteBuffer _bb)
 	{
 		return GetRootAsICreatePrefabConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ICreatePrefabConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICreatePrefabConfig> CreateICreatePrefabConfig(FlatBufferBuilder builder, ECreatePrefabType Type = ECreatePrefabType.PrefabId)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICreatePrefabConfig(builder);
-	}
-
-	public static void StartICreatePrefabConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECreatePrefabType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICreatePrefabConfig> EndICreatePrefabConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICreatePrefabConfig>(builder.EndTable());
-	}
-
-	public ICreatePrefabConfigT UnPack()
-	{
-		ICreatePrefabConfigT createPrefabConfigT = new ICreatePrefabConfigT();
-		UnPackTo(createPrefabConfigT);
-		return createPrefabConfigT;
-	}
-
-	public void UnPackTo(ICreatePrefabConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICreatePrefabConfig> Pack(FlatBufferBuilder builder, ICreatePrefabConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICreatePrefabConfig(builder, _o.Type);
 	}
 }

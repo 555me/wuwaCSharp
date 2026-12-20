@@ -39,7 +39,7 @@ public class GiftItemUseLogic : ItemUseLogicBase
 			value = itemConfig.Value;
 			if (!value.Parameters().ContainsKey(4))
 			{
-				Log.Instance.Error((ELogModule)51, (ELogAuthor)109, "礼包道具未配置开启方式", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
+				Log.Instance.Error((ELogModule)53, (ELogAuthor)109, "礼包道具未配置开启方式", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
 			}
 			return;
 		}
@@ -50,7 +50,7 @@ public class GiftItemUseLogic : ItemUseLogicBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ItemId", itemId);
 			buffer[1] = ("GiftId", value2);
-			instance.Error((ELogModule)51, (ELogAuthor)109, "礼包道具查不到礼包配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)53, (ELogAuthor)109, "礼包道具查不到礼包配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		GiftPackage value3 = giftPackageConfig.Value;
@@ -80,7 +80,7 @@ public class GiftItemUseLogic : ItemUseLogicBase
 		ref(string, object) reference = ref buffer2[2];
 		value3 = giftPackageConfig.Value;
 		reference = ("GiftType", value3.Type);
-		instance2.Error((ELogModule)51, (ELogAuthor)109, "礼包类型无对应使用逻辑", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)53, (ELogAuthor)109, "礼包类型无对应使用逻辑", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private void UseTotalTopUpRoleGift(int itemId)

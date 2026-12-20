@@ -11,19 +11,19 @@ public sealed class PhantomPolishResponse : IMessage<PhantomPolishResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int UpdateInfoFieldNumber = 8;
+	public const int UpdateInfoFieldNumber = 2;
 
 	private PhantomItem updateInfo_;
 
-	public const int StackSplitInfoFieldNumber = 2;
+	public const int StackSplitInfoFieldNumber = 3;
 
 	private PhantomStackSplitInfo stackSplitInfo_;
 
-	public const int StackMergeInfosFieldNumber = 5;
+	public const int StackMergeInfosFieldNumber = 15;
 
 	private PhantomStackMergeInfo stackMergeInfos_;
 
@@ -205,25 +205,25 @@ public sealed class PhantomPolishResponse : IMessage<PhantomPolishResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (stackSplitInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)StackSplitInfo);
-		}
-		if (stackMergeInfos_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)StackMergeInfos);
-		}
 		if (updateInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)UpdateInfo);
+		}
+		if (stackSplitInfo_ != null)
+		{
+			output.WriteRawTag((byte)26);
+			output.WriteMessage((IMessage)(object)StackSplitInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (stackMergeInfos_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)StackMergeInfos);
 		}
 		if (_unknownFields != null)
 		{
@@ -318,28 +318,28 @@ public sealed class PhantomPolishResponse : IMessage<PhantomPolishResponse>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 18u:
-				if (stackSplitInfo_ == null)
-				{
-					StackSplitInfo = new PhantomStackSplitInfo();
-				}
-				input.ReadMessage((IMessage)(object)StackSplitInfo);
-				break;
-			case 42u:
-				if (stackMergeInfos_ == null)
-				{
-					StackMergeInfos = new PhantomStackMergeInfo();
-				}
-				input.ReadMessage((IMessage)(object)StackMergeInfos);
-				break;
-			case 66u:
 				if (updateInfo_ == null)
 				{
 					UpdateInfo = new PhantomItem();
 				}
 				input.ReadMessage((IMessage)(object)UpdateInfo);
 				break;
-			case 104u:
+			case 26u:
+				if (stackSplitInfo_ == null)
+				{
+					StackSplitInfo = new PhantomStackSplitInfo();
+				}
+				input.ReadMessage((IMessage)(object)StackSplitInfo);
+				break;
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 122u:
+				if (stackMergeInfos_ == null)
+				{
+					StackMergeInfos = new PhantomStackMergeInfo();
+				}
+				input.ReadMessage((IMessage)(object)StackMergeInfos);
 				break;
 			}
 		}

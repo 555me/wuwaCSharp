@@ -11,11 +11,11 @@ public sealed class FriendRemarkRequest : IMessage<FriendRemarkRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 3;
+	public const int IdFieldNumber = 9;
 
 	private int id_;
 
-	public const int RemarkFieldNumber = 12;
+	public const int RemarkFieldNumber = 3;
 
 	private string remark_ = "";
 
@@ -151,15 +151,15 @@ public sealed class FriendRemarkRequest : IMessage<FriendRemarkRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(Id);
-		}
 		if (Remark.Length != 0)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)26);
 			output.WriteString(Remark);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FriendRemarkRequest : IMessage<FriendRemarkRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Id = input.ReadInt32();
-				break;
-			case 98u:
+			case 26u:
 				Remark = input.ReadString();
+				break;
+			case 72u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

@@ -30,7 +30,7 @@ public static class MapLogger
 	public static void Info(ELogAuthor author, string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)57, author, message, pairs);
+		Log.Instance.Info((ELogModule)59, author, message, pairs);
 	}
 
 	public static void InfoOnce(object key, ELogAuthor author, string message, params ReadOnlySpan<(string, object?)> pairs)
@@ -46,7 +46,7 @@ public static class MapLogger
 	public static void Warn(ELogAuthor author, string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Warn((ELogModule)57, author, message, pairs);
+		Log.Instance.Warn((ELogModule)59, author, message, pairs);
 	}
 
 	public static void WarnOnce(object key, ELogAuthor author, string message, params ReadOnlySpan<(string, object?)> pairs)
@@ -62,7 +62,7 @@ public static class MapLogger
 	public static void Error(ELogAuthor author, string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Error((ELogModule)57, author, message, pairs);
+		Log.Instance.Error((ELogModule)59, author, message, pairs);
 	}
 
 	public static void ErrorOnce(object key, ELogAuthor author, string message, params ReadOnlySpan<(string, object?)> pairs)

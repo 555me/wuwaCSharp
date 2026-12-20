@@ -13,9 +13,9 @@ public sealed class FishingSkinUnlockNotify : IMessage<FishingSkinUnlockNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockSkinsFieldNumber = 6;
+	public const int UnlockSkinsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_unlockSkins_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_unlockSkins_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> unlockSkins_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class FishingSkinUnlockNotify : IMessage<FishingSkinUnlockNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48 && num != 50)
+			if (num != 8 && num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

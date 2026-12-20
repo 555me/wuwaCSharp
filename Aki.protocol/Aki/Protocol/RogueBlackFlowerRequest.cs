@@ -11,11 +11,11 @@ public sealed class RogueBlackFlowerRequest : IMessage<RogueBlackFlowerRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityConfigIdFieldNumber = 14;
+	public const int EntityConfigIdFieldNumber = 12;
 
 	private int entityConfigId_;
 
-	public const int RetFieldNumber = 9;
+	public const int RetFieldNumber = 4;
 
 	private bool ret_;
 
@@ -153,12 +153,12 @@ public sealed class RogueBlackFlowerRequest : IMessage<RogueBlackFlowerRequest>,
 	{
 		if (Ret)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(Ret);
 		}
 		if (EntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(EntityConfigId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RogueBlackFlowerRequest : IMessage<RogueBlackFlowerRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 32u:
 				Ret = input.ReadBool();
 				break;
-			case 112u:
+			case 96u:
 				EntityConfigId = input.ReadInt32();
 				break;
 			}

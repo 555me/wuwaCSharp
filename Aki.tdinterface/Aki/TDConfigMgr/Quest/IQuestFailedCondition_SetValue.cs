@@ -19,6 +19,8 @@ public class IQuestFailedCondition_SetValue
 
 	public bool? IsTeamDeathFailure;
 
+	public bool? IsDisconnectFailure;
+
 	public bool? IsNonAiTeamDeathFailure;
 
 	public bool? IsLeaveDungeonFailure;
@@ -52,6 +54,10 @@ public class IQuestFailedCondition_SetValue
 	public IRecallFishingBoat? RecallVehicle;
 
 	public bool? SwitchGameDifficulty;
+
+	public bool? SwitchHardBattleMode;
+
+	public IExternalNotifyFailureSurfingActivityGiveUp? ExternalNotifyFailure;
 
 	public string? EdTidGiveUpText;
 

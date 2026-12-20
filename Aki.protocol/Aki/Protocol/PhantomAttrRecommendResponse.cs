@@ -13,13 +13,13 @@ public sealed class PhantomAttrRecommendResponse : IMessage<PhantomAttrRecommend
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int CostPhantomAttrRecommendInfosFieldNumber = 5;
+	public const int CostPhantomAttrRecommendInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<CostPhantomAttrRecommendInfo> _repeated_costPhantomAttrRecommendInfos_codec = FieldCodec.ForMessage<CostPhantomAttrRecommendInfo>(42u, CostPhantomAttrRecommendInfo.Parser);
+	private static readonly FieldCodec<CostPhantomAttrRecommendInfo> _repeated_costPhantomAttrRecommendInfos_codec = FieldCodec.ForMessage<CostPhantomAttrRecommendInfo>(26u, CostPhantomAttrRecommendInfo.Parser);
 
 	private readonly RepeatedField<CostPhantomAttrRecommendInfo> costPhantomAttrRecommendInfos_ = new RepeatedField<CostPhantomAttrRecommendInfo>();
 
@@ -145,7 +145,7 @@ public sealed class PhantomAttrRecommendResponse : IMessage<PhantomAttrRecommend
 		costPhantomAttrRecommendInfos_.WriteTo(ref output, _repeated_costPhantomAttrRecommendInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class PhantomAttrRecommendResponse : IMessage<PhantomAttrRecommend
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 26u:
 				costPhantomAttrRecommendInfos_.AddEntriesFrom(ref input, _repeated_costPhantomAttrRecommendInfos_codec);
 				break;
-			case 104u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

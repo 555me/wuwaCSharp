@@ -35,8 +35,8 @@ public class MechanismEventCenter : Singleton
 	public void RegisterEvents()
 	{
 		_003C_003Ef__AnonymousDelegate7<EAction, EventBaseConstructor, bool> obj = SetupEvent;
-		obj((EAction)344, (IMechanismEventInfo eventInfo, MechanismEventContext context, SceneItemEventListenerComponent eventListenerComponent, bool isServerAction) => new MechanismEventAddTagToSelf(eventInfo, context, eventListenerComponent, isServerAction));
-		obj((EAction)345, (IMechanismEventInfo eventInfo, MechanismEventContext context, SceneItemEventListenerComponent eventListenerComponent, bool isServerAction) => new MechanismEventFireBullet(eventInfo, context, eventListenerComponent, isServerAction));
+		obj((EAction)349, (IMechanismEventInfo eventInfo, MechanismEventContext context, SceneItemEventListenerComponent eventListenerComponent, bool isServerAction) => new MechanismEventAddTagToSelf(eventInfo, context, eventListenerComponent, isServerAction));
+		obj((EAction)350, (IMechanismEventInfo eventInfo, MechanismEventContext context, SceneItemEventListenerComponent eventListenerComponent, bool isServerAction) => new MechanismEventFireBullet(eventInfo, context, eventListenerComponent, isServerAction));
 	}
 
 	public void Clear()
@@ -82,7 +82,7 @@ public class MechanismEventCenter : Singleton
 			buffer[0] = ("eventType", eventType);
 			buffer[1] = ("sequence", sequencePlayer.Sequence);
 			buffer[2] = ("sectionId", sectionId);
-			instance.Error((ELogModule)119, (ELogAuthor)19, "MechanismEventCenter.DeleteEvent,通过sequencePlayer获取EventStates失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)19, "MechanismEventCenter.DeleteEvent,通过sequencePlayer获取EventStates失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return dictionary.Remove(sectionId);

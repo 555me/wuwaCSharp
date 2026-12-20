@@ -13,15 +13,15 @@ public sealed class KurotatoPropertyUpdateNotify : IMessage<KurotatoPropertyUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PropertyValuesFieldNumber = 4;
+	public const int PropertyValuesFieldNumber = 1;
 
-	private static readonly Codec<int, int> _map_propertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
+	private static readonly Codec<int, int> _map_propertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
 
 	private readonly MapField<int, int> propertyValues_ = new MapField<int, int>();
 
-	public const int LockedPropertyValuesFieldNumber = 3;
+	public const int LockedPropertyValuesFieldNumber = 8;
 
-	private static readonly Codec<int, int> _map_lockedPropertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 26u);
+	private static readonly Codec<int, int> _map_lockedPropertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
 
 	private readonly MapField<int, int> lockedPropertyValues_ = new MapField<int, int>();
 
@@ -131,8 +131,8 @@ public sealed class KurotatoPropertyUpdateNotify : IMessage<KurotatoPropertyUpda
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		lockedPropertyValues_.WriteTo(ref output, _map_lockedPropertyValues_codec);
 		propertyValues_.WriteTo(ref output, _map_propertyValues_codec);
+		lockedPropertyValues_.WriteTo(ref output, _map_lockedPropertyValues_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class KurotatoPropertyUpdateNotify : IMessage<KurotatoPropertyUpda
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				lockedPropertyValues_.AddEntriesFrom(ref input, _map_lockedPropertyValues_codec);
-				break;
-			case 34u:
+			case 10u:
 				propertyValues_.AddEntriesFrom(ref input, _map_propertyValues_codec);
+				break;
+			case 66u:
+				lockedPropertyValues_.AddEntriesFrom(ref input, _map_lockedPropertyValues_codec);
 				break;
 			}
 		}

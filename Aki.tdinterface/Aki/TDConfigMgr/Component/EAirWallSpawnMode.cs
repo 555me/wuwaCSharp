@@ -5,5 +5,6 @@ namespace Aki.TDConfigMgr.Component;
 [EnumExtensions]
 public enum EAirWallSpawnMode
 {
-	Whole
+	Whole,
+	Channel
 }

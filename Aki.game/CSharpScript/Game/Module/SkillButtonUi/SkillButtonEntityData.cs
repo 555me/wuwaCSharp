@@ -75,6 +75,10 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 
 	private Dictionary<EFormationAttributeId, Action<EFormationAttributeId, float, float>>? FormationAttributeChangedCallbackMap = new Dictionary<EFormationAttributeId, Action<EFormationAttributeId, float, float>>();
 
+	public GamepadCustomButtonEntityData? GamepadCustomButtonEntityData;
+
+	protected bool IsMechaEntity;
+
 	private TimerHandle? NextTickTimerId;
 
 	private bool DelayNextTick;
@@ -99,13 +103,16 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 
 	public void Init(EntityHandle entityHandle, bool isCurEntity)
 	{
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
 		EntityHandle = entityHandle;
 		WorldEntity worldEntity = (WorldEntity)(object)(Entity = (Entity?)(object)entityHandle.Entity);
 		IsCurEntity = isCurEntity;
+		IsMechaEntity = Entity.GetComponent<CreatureDataComponent>()?.IsMecha() ?? false;
 		RoleId = SkillButtonUiController.Instance.GetRoleId((Entity?)(object)worldEntity);
 		RoleConfig = CSharpScript.Game.Module.RoleUi.RoleConfig.Instance.GetRoleConfig(RoleId.GetValueOrDefault());
 		AttributeComponent = ((Entity)worldEntity).GetComponent<BaseAttributeComponent>();
@@ -125,10 +132,23 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 		}
 		else
 		{
-			SkillButtonIndexConfig = null;
+			value = RoleConfig.Value;
+			if (value.RoleType == 6)
+			{
+				SkillButtonIndexConfig = instance.GetSkillIndexConfig(6);
+			}
+			else if (IsMechaEntity)
+			{
+				SkillButtonIndexConfig = instance.GetSkillIndexConfig(7);
+			}
+			else
+			{
+				SkillButtonIndexConfig = null;
+			}
 		}
 		NewAllSkillButtonData();
 		NewAllBehaviorButtonData();
+		InitGamepadCustomButtonData();
 		AddEntityEvents();
 		if (IsCurEntity)
 		{
@@ -156,6 +176,7 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 
 	public override void Clear()
 	{
+		GamepadCustomButtonEntityData?.Clear();
 		base.Clear();
 		ClearAllEvent();
 		BehaviorButtonDataMap.Clear();
@@ -342,6 +363,15 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 		}
 	}
 
+	private void InitGamepadCustomButtonData()
+	{
+		if (!Info.Instance.IsInTouch() && EntityHandle != null && GamepadCustomButtonEntityData == null)
+		{
+			GamepadCustomButtonEntityData = new GamepadCustomButtonEntityData();
+			GamepadCustomButtonEntityData.Init(this);
+		}
+	}
+
 	private void AddEntityEvents()
 	{
 		ListenEntityTag();
@@ -354,6 +384,7 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
 		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
 		EventSystem.Instance.AddWithTarget<int, bool, EHoldingHandsRoleState, EHandType>(Entity, EEventName.CharHoldingHandsChanged, OnHoldingHandsStateChange);
+		EventSystem.Instance.AddWithTarget(Entity, EEventName.CharPlayerAiExitInputLayerChanged, OnPlayerAiExitInputChange);
 	}
 
 	private void ListenEntityTag()
@@ -633,7 +664,17 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 		SkillButtonDataRefresh = false;
 	}
 
-	private void NextTick(float _)
+	public bool TryEnableNextTick(bool checkCurEntity = true)
+	{
+		if (checkCurEntity && !IsCurEntity)
+		{
+			return false;
+		}
+		EnableNextTick();
+		return true;
+	}
+
+	private void NextTick(float delta)
 	{
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Expected Obj, but got Unknown
@@ -742,6 +783,7 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 			EventSystem.Instance.Emit(EEventName.OnSkillButtonSlideControlRefresh, item14.GetButtonType());
 		}
 		EnableSlideControlChanged.Clear();
+		GamepadCustomButtonEntityData?.NextTick(delta);
 	}
 
 	public void RefreshSkillButtonData(ESkillButtonRefreshReason refreshReason)
@@ -955,17 +997,29 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 
 	private void OnHoldingHandsStateChange(int entityId, bool isEnter, EHoldingHandsRoleState state, EHandType handType)
 	{
+		RefreshSkill1LongPress();
+		RefreshEnableByButtonType(ESkillButtonType.技能1);
+	}
+
+	private void OnPlayerAiExitInputChange()
+	{
+		RefreshSkill1LongPress();
+		RefreshEnableByButtonType(ESkillButtonType.技能1);
+	}
+
+	private void RefreshSkill1LongPress()
+	{
 		if (SkillButtonDataMap.TryGetValue(6, out SkillButtonData value))
 		{
 			bool flag = value.IsShowLongPress();
+			double longPressDuration = value.GetLongPressDuration();
 			value.RefreshIsShowLongPress();
-			if (IsCurEntity && value.IsShowLongPress() != flag)
+			if (IsCurEntity && (value.IsShowLongPress() != flag || value.GetLongPressDuration() != longPressDuration))
 			{
 				LongPressChanged.Add(value);
 				EnableNextTick();
 			}
 		}
-		RefreshEnableByButtonType(ESkillButtonType.技能1);
 	}
 
 	private void OnAttributeIdTagChanged(int tagId, bool tagExist)
@@ -1912,6 +1966,7 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 		{
 			EventSystem.Instance.RemoveWithTarget((object)Entity, EEventName.EntityVisionPosChanged, (Delegate)new Action<int>(OnEntityVisionPosChanged));
 			EventSystem.Instance.RemoveWithTarget<int, bool, EHoldingHandsRoleState, EHandType>(Entity, EEventName.CharHoldingHandsChanged, OnHoldingHandsStateChange);
+			EventSystem.Instance.RemoveWithTarget(Entity, EEventName.CharPlayerAiExitInputLayerChanged, OnPlayerAiExitInputChange);
 		}
 		ClearAllFormationAttributeChanged();
 		EventSystem.Instance.Remove(EEventName.OnRefreshSpecialItemAllowReqUse, (Delegate)new Action<int, EntityHandle>(OnRefreshSpecialItemAllowReqUse));

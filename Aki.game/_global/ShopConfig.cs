@@ -25,7 +25,7 @@ public class ShopConfig : ConfigBase
 		Nullable config = ConfigShopInfoById.GetConfig(shopId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)65, (ELogAuthor)19, "查表ShopInfo错误", new ReadOnlySpan<(string, object)>(("Id", (object)shopId)));
+			Log.Instance.Error((ELogModule)67, (ELogAuthor)19, "查表ShopInfo错误", new ReadOnlySpan<(string, object)>(("Id", (object)shopId)));
 		}
 		return config.Value;
 	}
@@ -35,7 +35,7 @@ public class ShopConfig : ConfigBase
 		IReadOnlyList<ShopFixed> configList = ConfigShopFixedByShopId.GetConfigList(shopId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)65, (ELogAuthor)19, "表ShopFixed配置找不到", new ReadOnlySpan<(string, object)>(("ShopId", (object)shopId)));
+			Log.Instance.Error((ELogModule)67, (ELogAuthor)19, "表ShopFixed配置找不到", new ReadOnlySpan<(string, object)>(("ShopId", (object)shopId)));
 		}
 		return configList;
 	}
@@ -49,7 +49,7 @@ public class ShopConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ShopId", shopId);
 			buffer[1] = ("Id", id);
-			instance.Error((ELogModule)65, (ELogAuthor)19, "表ShopFixed配置找不到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)67, (ELogAuthor)19, "表ShopFixed配置找不到", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return config;
 	}

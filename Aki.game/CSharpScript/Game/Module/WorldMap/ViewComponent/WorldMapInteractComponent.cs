@@ -257,7 +257,7 @@ public class WorldMapInteractComponent(OneOf<MapComponent, MapComponentContainer
 		double nowSeconds = Time.Instance.NowSeconds;
 		if (IsMultiFingerControl || nowSeconds - LastMultiTouchEndTime < 0.5)
 		{
-			Log.Instance.Info((ELogModule)57, (ELogAuthor)87, "正在进行双指缩放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)87, "正在进行双指缩放", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (Dragging)
 		{

@@ -21,11 +21,6 @@ public struct IWaitMovieModeBorderAnimFinished : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWaitMovieModeBorderAnimFinished GetRootAsIWaitMovieModeBorderAnimFinished(ByteBuffer _bb)
 	{
 		return GetRootAsIWaitMovieModeBorderAnimFinished(_bb, default);
@@ -47,53 +42,5 @@ public struct IWaitMovieModeBorderAnimFinished : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWaitMovieModeBorderAnimFinished> CreateIWaitMovieModeBorderAnimFinished(FlatBufferBuilder builder, EEnterMovieModeDurationType Type = EEnterMovieModeDurationType.BorderAnimFinished)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIWaitMovieModeBorderAnimFinished(builder);
-	}
-
-	public static void StartIWaitMovieModeBorderAnimFinished(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnterMovieModeDurationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IWaitMovieModeBorderAnimFinished> EndIWaitMovieModeBorderAnimFinished(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWaitMovieModeBorderAnimFinished>(builder.EndTable());
-	}
-
-	public IWaitMovieModeBorderAnimFinishedT UnPack()
-	{
-		IWaitMovieModeBorderAnimFinishedT waitMovieModeBorderAnimFinishedT = new IWaitMovieModeBorderAnimFinishedT();
-		UnPackTo(waitMovieModeBorderAnimFinishedT);
-		return waitMovieModeBorderAnimFinishedT;
-	}
-
-	public void UnPackTo(IWaitMovieModeBorderAnimFinishedT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IWaitMovieModeBorderAnimFinished> Pack(FlatBufferBuilder builder, IWaitMovieModeBorderAnimFinishedT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWaitMovieModeBorderAnimFinished(builder, _o.Type);
 	}
 }

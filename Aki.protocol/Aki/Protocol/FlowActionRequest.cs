@@ -11,11 +11,11 @@ public sealed class FlowActionRequest : IMessage<FlowActionRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowIncIdFieldNumber = 14;
+	public const int FlowIncIdFieldNumber = 3;
 
 	private long flowIncId_;
 
-	public const int ActionIdFieldNumber = 11;
+	public const int ActionIdFieldNumber = 6;
 
 	private int actionId_;
 
@@ -151,15 +151,15 @@ public sealed class FlowActionRequest : IMessage<FlowActionRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActionId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(ActionId);
-		}
 		if (FlowIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(FlowIncId);
+		}
+		if (ActionId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(ActionId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FlowActionRequest : IMessage<FlowActionRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				ActionId = input.ReadInt32();
-				break;
-			case 112u:
+			case 24u:
 				FlowIncId = input.ReadInt64();
+				break;
+			case 48u:
+				ActionId = input.ReadInt32();
 				break;
 			}
 		}

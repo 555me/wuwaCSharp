@@ -11,15 +11,15 @@ public sealed class PlayerTeleportStateNotify : IMessage<PlayerTeleportStateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 11;
+	public const int PlayerIdFieldNumber = 15;
 
 	private int playerId_;
 
-	public const int TeleportStateFieldNumber = 8;
+	public const int TeleportStateFieldNumber = 14;
 
 	private EPlayerTeleportState teleportState_;
 
-	public const int CurRolePosInfoFieldNumber = 5;
+	public const int CurRolePosInfoFieldNumber = 1;
 
 	private EntitySimplyMoveInfo curRolePosInfo_;
 
@@ -180,17 +180,17 @@ public sealed class PlayerTeleportStateNotify : IMessage<PlayerTeleportStateNoti
 	{
 		if (curRolePosInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)CurRolePosInfo);
 		}
 		if (TeleportState != EPlayerTeleportState.Default)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)TeleportState);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -269,17 +269,17 @@ public sealed class PlayerTeleportStateNotify : IMessage<PlayerTeleportStateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 10u:
 				if (curRolePosInfo_ == null)
 				{
 					CurRolePosInfo = new EntitySimplyMoveInfo();
 				}
 				input.ReadMessage((IMessage)(object)CurRolePosInfo);
 				break;
-			case 64u:
+			case 112u:
 				TeleportState = (EPlayerTeleportState)input.ReadEnum();
 				break;
-			case 88u:
+			case 120u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

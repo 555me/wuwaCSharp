@@ -160,7 +160,7 @@ public class RogueBattleMapSummaryFettersTabView : UiTabViewBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("bondId", value.Id);
 				buffer[1] = ("type", rarity);
-				instance.Error((ELogModule)218, (ELogAuthor)78, "常驻肉鸽缺少羁绊类型", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)221, (ELogAuthor)78, "常驻肉鸽缺少羁绊类型", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -215,7 +215,7 @@ public class RogueBattleMapSummaryFettersTabView : UiTabViewBase
 		RogueResBondLv value = RogueBattleConfig.Instance.GetBondLvConfigByLv(roleBondDataById.Level).Value;
 		if (roleBondDataById2 == null)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)78, "未找到羁绊", new ReadOnlySpan<(string, object)>(("bondId", (object)bondId)));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)78, "未找到羁绊", new ReadOnlySpan<(string, object)>(("bondId", (object)bondId)));
 			return;
 		}
 		FColor color = FColor.FromHex(value.LvColor);

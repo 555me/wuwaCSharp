@@ -43,6 +43,8 @@ public class PlotGlobalConfig
 
 	public string PlotGoBattleMaterialPath = "";
 
+	public string FaceShadowRangeLockPath = "";
+
 	public Rotator PlotTemplateCameraExitRotation = new Rotator();
 
 	public List<float> PlotTemplateLookAtDelay = new List<float> { 300f, 1000f };
@@ -115,6 +117,7 @@ public class PlotGlobalConfig
 			CenterTextFontSizeBig = GetFloatValue("CenterText.FontSizeBig");
 			TemplateCameraShakePath = GetGlobalConfigFromCsvText("PlotTemplate.CameraShake") ?? "";
 			PlotGoBattleMaterialPath = GetGlobalConfigFromCsvText("Plot.GoBattleMaterialPath") ?? "";
+			FaceShadowRangeLockPath = GetGlobalConfigFromCsvText("Plot.FaceShadowRangeLockPath") ?? "";
 			InitPlotTemplateLookAtDelay();
 			InitPlotTemplateCameraExitRotation();
 			CallShowAudioEvent = GetGlobalConfigFromCsvText("PhoneCall.CallShowAudioEvent") ?? "";
@@ -187,7 +190,7 @@ public class PlotGlobalConfig
 			GlobalConfigFromCsv value = config.Value;
 			return value.Value;
 		}
-		Log.Instance.Error((ELogModule)112, (ELogAuthor)17, "已经使用的全局配置字段不能乱删！！！", new ReadOnlySpan<(string, object)>(("被删掉的全局配置字段", (object)name)));
+		Log.Instance.Error((ELogModule)115, (ELogAuthor)17, "已经使用的全局配置字段不能乱删！！！", new ReadOnlySpan<(string, object)>(("被删掉的全局配置字段", (object)name)));
 		return null;
 	}
 
@@ -203,7 +206,7 @@ public class PlotGlobalConfig
 
 	public PlotGlobalConfig()
 	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Expected Obj, but got Unknown
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Expected Obj, but got Unknown
 	}
 }

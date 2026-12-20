@@ -330,7 +330,7 @@ public class PianoSceneUiView : SceneUiView
 		ShowTalk val = null;
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name == 85)
+			if ((int)item.Name == 87)
 			{
 				ActionParams val2 = item.Params;
 				val = (ShowTalk)(object)((val2 is ShowTalk) ? val2 : null);

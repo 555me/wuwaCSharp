@@ -21,11 +21,6 @@ public struct ILiveUiHideConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveUiHideConfig GetRootAsILiveUiHideConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILiveUiHideConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ILiveUiHideConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveUiHideConfig> CreateILiveUiHideConfig(FlatBufferBuilder builder, ELiveUiType Type = ELiveUiType.Start)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILiveUiHideConfig(builder);
-	}
-
-	public static void StartILiveUiHideConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiveUiType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILiveUiHideConfig> EndILiveUiHideConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveUiHideConfig>(builder.EndTable());
-	}
-
-	public ILiveUiHideConfigT UnPack()
-	{
-		ILiveUiHideConfigT liveUiHideConfigT = new ILiveUiHideConfigT();
-		UnPackTo(liveUiHideConfigT);
-		return liveUiHideConfigT;
-	}
-
-	public void UnPackTo(ILiveUiHideConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILiveUiHideConfig> Pack(FlatBufferBuilder builder, ILiveUiHideConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveUiHideConfig(builder, _o.Type);
 	}
 }

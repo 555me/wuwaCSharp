@@ -6,11 +6,12 @@ public static class EPlayMovieProgramSpecialConfigTypeExtensions
 {
 	public static string ToEnumString(this EPlayMovieProgramSpecialConfigType value)
 	{
-		if (value == EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial)
+		return value switch
 		{
-			return "Mp4UiReplaceMaterial";
-		}
-		return value.ToString();
+			EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial => "Mp4UiReplaceMaterial", 
+			EPlayMovieProgramSpecialConfigType.NoPauseSeq => "NoPauseSeq", 
+			_ => value.ToString(), 
+		};
 	}
 
 	public static EPlayMovieProgramSpecialConfigType FromString(string name)
@@ -29,27 +30,36 @@ public static class EPlayMovieProgramSpecialConfigTypeExtensions
 			value = EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial;
 			return false;
 		}
-		if (name == "Mp4UiReplaceMaterial")
+		if (!(name == "Mp4UiReplaceMaterial"))
 		{
+			if (name == "NoPauseSeq")
+			{
+				value = EPlayMovieProgramSpecialConfigType.NoPauseSeq;
+				return true;
+			}
 			value = EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial;
-			return true;
+			return false;
 		}
 		value = EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial;
-		return false;
+		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[1] { "Mp4UiReplaceMaterial" };
+		return new string[2] { "Mp4UiReplaceMaterial", "NoPauseSeq" };
 	}
 
 	public static EPlayMovieProgramSpecialConfigType[] GetValues()
 	{
-		return new EPlayMovieProgramSpecialConfigType[1];
+		return new EPlayMovieProgramSpecialConfigType[2]
+		{
+			EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial,
+			EPlayMovieProgramSpecialConfigType.NoPauseSeq
+		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[1] { "Mp4UiReplaceMaterial" };
+		return new string[2] { "Mp4UiReplaceMaterial", "NoPauseSeq" };
 	}
 }

@@ -42,7 +42,7 @@ public sealed class SolarSchoolEndingTimeSwitchAction : SolarSchoolActionBase
 			buffer[2] = ("month", Month);
 			buffer[3] = ("day", Day);
 			buffer[4] = ("timeSlot", TimeSlot);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] EndingTimeSwitchAction 参数或状态非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] EndingTimeSwitchAction 参数或状态非法", (ReadOnlySpan<(string, object)>)buffer);
 			MarkFailed();
 			return;
 		}
@@ -55,7 +55,7 @@ public sealed class SolarSchoolEndingTimeSwitchAction : SolarSchoolActionBase
 			buffer2[1] = ("month", Month);
 			buffer2[2] = ("day", Day);
 			buffer2[3] = ("timeSlot", TimeSlot);
-			instance3.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] EndingTimeSwitchAction 写入结局表现时间失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] EndingTimeSwitchAction 写入结局表现时间失败", (ReadOnlySpan<(string, object)>)buffer2);
 			MarkFailed();
 		}
 		else if (instance.RootViewModel?.PlayEndingTimeTransition?.Invoke(visualNovelDate, MarkDone) != true)

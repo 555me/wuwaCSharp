@@ -46,7 +46,7 @@ public class NpcVehicleInfo
 		int validSeat = GetValidSeat();
 		if (validSeat == -1)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleInfo] 获取载具座位失败, 载具没有可用座位", new ReadOnlySpan<(string, object)>(("VehicleEntityId", (object)VehicleEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleInfo] 获取载具座位失败, 载具没有可用座位", new ReadOnlySpan<(string, object)>(("VehicleEntityId", (object)VehicleEntityId)));
 			return null;
 		}
 		NpcSeatInfoList.Add(new NpcSeatInfo(npcEntityId, validSeat));
@@ -55,7 +55,7 @@ public class NpcVehicleInfo
 		buffer[0] = ("NpcEntityId", npcEntityId);
 		buffer[1] = ("VehicleEntityId", VehicleEntityId);
 		buffer[2] = ("Seat", validSeat);
-		instance.Info((ELogModule)243, (ELogAuthor)104, "[NpcVehicleInfo] 注册NPC到载具成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)246, (ELogAuthor)104, "[NpcVehicleInfo] 注册NPC到载具成功", (ReadOnlySpan<(string, object)>)buffer);
 		return validSeat;
 	}
 
@@ -68,7 +68,7 @@ public class NpcVehicleInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", npcEntityId);
 			buffer[1] = ("VehicleEntityId", VehicleEntityId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleInfo] 从载具注销NPC失败, NPC不在队列中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleInfo] 从载具注销NPC失败, NPC不在队列中", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		int seat = NpcSeatInfoList[num].Seat;
@@ -78,7 +78,7 @@ public class NpcVehicleInfo
 		buffer2[0] = ("NpcEntityId", npcEntityId);
 		buffer2[1] = ("VehicleEntityId", VehicleEntityId);
 		buffer2[2] = ("Seat", seat);
-		instance2.Info((ELogModule)243, (ELogAuthor)104, "[NpcVehicleInfo] 从载具注销NPC成功", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)246, (ELogAuthor)104, "[NpcVehicleInfo] 从载具注销NPC成功", (ReadOnlySpan<(string, object)>)buffer2);
 		return seat;
 	}
 
@@ -92,7 +92,7 @@ public class NpcVehicleInfo
 			buffer[0] = ("NpcEntityId", npcEntityId);
 			buffer[1] = ("VehicleEntityId", VehicleEntityId);
 			buffer[2] = ("State", state);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleInfo] 设置NPC载具状态失败, NPC不在队列中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleInfo] 设置NPC载具状态失败, NPC不在队列中", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		npcSeatInfo.RideState = state;
@@ -114,7 +114,7 @@ public class NpcVehicleInfo
 			buffer[0] = ("NpcEntityId", npcEntityId);
 			buffer[1] = ("VehicleEntityId", VehicleEntityId);
 			buffer[2] = ("SplinePbDataId", splinePbDataId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleInfo] 设置NPC目标样条PbDataId失败, NPC不在队列中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleInfo] 设置NPC目标样条PbDataId失败, NPC不在队列中", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		npcSeatInfo.TargetSplinePbDataId = splinePbDataId;

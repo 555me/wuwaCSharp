@@ -13,13 +13,13 @@ public sealed class AddSysBuffNotify : IMessage<AddSysBuffNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int BuffInfosFieldNumber = 4;
+	public const int BuffInfosFieldNumber = 14;
 
-	private static readonly FieldCodec<SysBuffInformation> _repeated_buffInfos_codec = FieldCodec.ForMessage<SysBuffInformation>(34u, SysBuffInformation.Parser);
+	private static readonly FieldCodec<SysBuffInformation> _repeated_buffInfos_codec = FieldCodec.ForMessage<SysBuffInformation>(114u, SysBuffInformation.Parser);
 
 	private readonly RepeatedField<SysBuffInformation> buffInfos_ = new RepeatedField<SysBuffInformation>();
 
@@ -142,12 +142,12 @@ public sealed class AddSysBuffNotify : IMessage<AddSysBuffNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		buffInfos_.WriteTo(ref output, _repeated_buffInfos_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
 		}
+		buffInfos_.WriteTo(ref output, _repeated_buffInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class AddSysBuffNotify : IMessage<AddSysBuffNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
-				buffInfos_.AddEntriesFrom(ref input, _repeated_buffInfos_codec);
-				break;
-			case 104u:
+			case 96u:
 				EntityId = input.ReadInt64();
+				break;
+			case 114u:
+				buffInfos_.AddEntriesFrom(ref input, _repeated_buffInfos_codec);
 				break;
 			}
 		}

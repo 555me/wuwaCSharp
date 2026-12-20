@@ -170,7 +170,7 @@ public class PinballBattleLaunchPhaseController
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(splineId);
 		if (completeEntityData == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 获取不到样条实体数据", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 获取不到样条实体数据", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
 			return;
 		}
 		SplineComponent? component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)98);
@@ -178,20 +178,20 @@ public class PinballBattleLaunchPhaseController
 		ICommonSpline val = (ICommonSpline)(object)((obj is ICommonSpline) ? obj : null);
 		if (val == null || val.Points == null || val.Points.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 样条没有启用组件或配置移动点", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 样条没有启用组件或配置移动点", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 			return;
 		}
 		AActor val2 = ActorSystem.Instance.Get(AActor.StaticClass(), bornTransform, (AActor)null, true);
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 创建样条Actor失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 创建样条Actor失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		val2.D_AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(USceneComponent.StaticClass()), false, ref bornTransform, false, default(FName));
 		SplineComponent = (USplineComponent)val2.AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(USplineComponent.StaticClass()), false, ref MathUtils.Instance.DefaultTransform, false, default(FName));
 		if (SplineComponent == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 创建样条组件失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, "[PinballBattleLaunchPhaseController.LoadSplineById] 创建样条组件失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SplineActor = val2;

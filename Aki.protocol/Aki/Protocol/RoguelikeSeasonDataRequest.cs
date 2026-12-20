@@ -11,7 +11,7 @@ public sealed class RoguelikeSeasonDataRequest : IMessage<RoguelikeSeasonDataReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonIdFieldNumber = 3;
+	public const int SeasonIdFieldNumber = 2;
 
 	private int seasonId_;
 
@@ -126,7 +126,7 @@ public sealed class RoguelikeSeasonDataRequest : IMessage<RoguelikeSeasonDataReq
 	{
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SeasonId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoguelikeSeasonDataRequest : IMessage<RoguelikeSeasonDataReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

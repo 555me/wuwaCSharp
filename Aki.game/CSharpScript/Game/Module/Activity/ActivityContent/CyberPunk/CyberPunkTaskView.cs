@@ -13,7 +13,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Activity.ActivityContent.CyberPunk;
 
-public class CyberPunkTaskView(UiViewInfo info) : UiViewBase(info)
+public class CyberPunkTaskView(UiViewInfo info) : UiTickViewBase(info)
 {
 	private static class EComponents
 	{
@@ -369,17 +369,15 @@ public class CyberPunkTaskView(UiViewInfo info) : UiViewBase(info)
 	{
 		EventSystem.Instance.Add(EEventName.OnCyberPunkTaskRefresh, (Action)OnCyberPunkTaskRefresh);
 		EventSystem.Instance.Add<int>(EEventName.RefreshCommonActivityRedDot, OnRefreshRedDot);
-		ActivityController.Instance.RegisterRefreshTimerDelegate(OnTimerRefresh);
 	}
 
 	protected override void OnRemoveEventListener()
 	{
 		EventSystem.Instance.Remove(EEventName.OnCyberPunkTaskRefresh, (Action)OnCyberPunkTaskRefresh);
 		EventSystem.Instance.Remove<int>(EEventName.RefreshCommonActivityRedDot, OnRefreshRedDot);
-		ActivityController.Instance.UnregisterRefreshTimerDelegate(OnTimerRefresh);
 	}
 
-	private void OnTimerRefresh(float delta)
+	protected override void OnTick(float delta)
 	{
 		RefreshTimerText();
 	}

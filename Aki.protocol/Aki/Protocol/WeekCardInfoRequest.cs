@@ -13,13 +13,13 @@ public sealed class WeekCardInfoRequest : IMessage<WeekCardInfoRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeekCardIdFieldNumber = 3;
+	public const int WeekCardIdFieldNumber = 8;
 
 	private int weekCardId_;
 
-	public const int WeekCardIdsFieldNumber = 10;
+	public const int WeekCardIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_weekCardIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_weekCardIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> weekCardIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class WeekCardInfoRequest : IMessage<WeekCardInfoRequest>, IMessag
 	{
 		if (WeekCardId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(WeekCardId);
 		}
 		weekCardIds_.WriteTo(ref output, _repeated_weekCardIds_codec);
@@ -205,11 +205,11 @@ public sealed class WeekCardInfoRequest : IMessage<WeekCardInfoRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 64u:
 				WeekCardId = input.ReadInt32();
 				break;
-			case 80u:
-			case 82u:
+			case 112u:
+			case 114u:
 				weekCardIds_.AddEntriesFrom(ref input, _repeated_weekCardIds_codec);
 				break;
 			}

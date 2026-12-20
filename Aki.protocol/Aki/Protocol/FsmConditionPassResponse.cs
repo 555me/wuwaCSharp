@@ -11,11 +11,11 @@ public sealed class FsmConditionPassResponse : IMessage<FsmConditionPassResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 13;
+	public const int FsmIdFieldNumber = 10;
 
 	private int fsmId_;
 
-	public const int ErrorFieldNumber = 14;
+	public const int ErrorFieldNumber = 1;
 
 	private DErrorResult error_;
 
@@ -151,15 +151,15 @@ public sealed class FsmConditionPassResponse : IMessage<FsmConditionPassResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FsmId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(FsmId);
-		}
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Error);
+		}
+		if (FsmId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(FsmId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class FsmConditionPassResponse : IMessage<FsmConditionPassResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
-				FsmId = input.ReadInt32();
-				break;
-			case 114u:
+			case 10u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
+				break;
+			case 80u:
+				FsmId = input.ReadInt32();
 				break;
 			}
 		}

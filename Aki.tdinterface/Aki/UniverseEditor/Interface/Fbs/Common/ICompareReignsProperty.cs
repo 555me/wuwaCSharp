@@ -47,11 +47,6 @@ public struct ICompareReignsProperty : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICompareReignsProperty GetRootAsICompareReignsProperty(ByteBuffer _bb)
 	{
 		return GetRootAsICompareReignsProperty(_bb, default);
@@ -73,67 +68,5 @@ public struct ICompareReignsProperty : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICompareReignsProperty> CreateICompareReignsProperty(FlatBufferBuilder builder, int PropertyId = 0, EReignsPropertyCompare Compare = EReignsPropertyCompare.Eq, int Target = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTarget(builder, Target);
-		AddPropertyId(builder, PropertyId);
-		AddCompare(builder, Compare);
-		return EndICompareReignsProperty(builder);
-	}
-
-	public static void StartICompareReignsProperty(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddPropertyId(FlatBufferBuilder builder, int propertyId)
-	{
-		builder.AddInt(0, propertyId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, EReignsPropertyCompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddTarget(FlatBufferBuilder builder, int target)
-	{
-		builder.AddInt(2, target, 0);
-	}
-
-	public static Offset<ICompareReignsProperty> EndICompareReignsProperty(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICompareReignsProperty>(builder.EndTable());
-	}
-
-	public ICompareReignsPropertyT UnPack()
-	{
-		ICompareReignsPropertyT compareReignsPropertyT = new ICompareReignsPropertyT();
-		UnPackTo(compareReignsPropertyT);
-		return compareReignsPropertyT;
-	}
-
-	public void UnPackTo(ICompareReignsPropertyT _o)
-	{
-		_o.PropertyId = PropertyId;
-		_o.Compare = Compare;
-		_o.Target = Target;
-	}
-
-	public static Offset<ICompareReignsProperty> Pack(FlatBufferBuilder builder, ICompareReignsPropertyT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICompareReignsProperty(builder, _o.PropertyId, _o.Compare, _o.Target);
 	}
 }

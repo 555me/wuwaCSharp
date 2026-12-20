@@ -6,7 +6,7 @@ public class BulletPool : IStaticVariableResetter
 
 	private const int PRE_ADD_COUNT = 10;
 
-	private const int CAPACITY = 20;
+	private const int CAPACITY = 256;
 
 	private static Lru<string, BulletEntity>? _bulletEntityPool;
 
@@ -201,17 +201,17 @@ public class BulletPool : IStaticVariableResetter
 	{
 		if (VectorCount != 0)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "当前帧子弹申请的Vector没有回收", new ReadOnlySpan<(string, object)>(("VectorCount", (object)VectorCount)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "当前帧子弹申请的Vector没有回收", new ReadOnlySpan<(string, object)>(("VectorCount", (object)VectorCount)));
 			VectorCount = 0;
 		}
 		if (RotatorCount != 0)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "当前帧子弹申请的Rotator没有回收", new ReadOnlySpan<(string, object)>(("RotatorCount", (object)RotatorCount)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "当前帧子弹申请的Rotator没有回收", new ReadOnlySpan<(string, object)>(("RotatorCount", (object)RotatorCount)));
 			RotatorCount = 0;
 		}
 		if (BulletHitTempResultCount != 0)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "当前帧子弹申请的BulletHitTempResultCount没有回收", new ReadOnlySpan<(string, object)>(("BulletHitTempResultCount", (object)BulletHitTempResultCount)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "当前帧子弹申请的BulletHitTempResultCount没有回收", new ReadOnlySpan<(string, object)>(("BulletHitTempResultCount", (object)BulletHitTempResultCount)));
 			BulletHitTempResultCount = 0;
 		}
 	}
@@ -219,8 +219,8 @@ public class BulletPool : IStaticVariableResetter
 	public static void CreateStaticDefaultValue()
 	{
 		_bulletEntityPool = new Lru<string, BulletEntity>(10, (Func<string, BulletEntity>)((string key) => EntitySystem.Instance.Create<BulletEntity>(0, (IEntityArgs)null)), (Action<BulletEntity>)null);
-		_bulletHitActorDataPool = new Pool<BulletHitActorData>(20, (Func<BulletHitActorData>)(() => new BulletHitActorData()), (Action<BulletHitActorData>)null);
-		_bulletConditionResultPool = new Pool<BulletConditionResult>(20, (Func<BulletConditionResult>)(() => new BulletConditionResult()), (Action<BulletConditionResult>)null);
+		_bulletHitActorDataPool = new Pool<BulletHitActorData>(256, (Func<BulletHitActorData>)(() => new BulletHitActorData()), (Action<BulletHitActorData>)null);
+		_bulletConditionResultPool = new Pool<BulletConditionResult>(256, (Func<BulletConditionResult>)(() => new BulletConditionResult()), (Action<BulletConditionResult>)null);
 		_vectorPool = new SimplePool<Vector>();
 		VectorCount = 0;
 		_rotatorPool = new SimplePool<Rotator>();

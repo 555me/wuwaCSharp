@@ -11,7 +11,7 @@ public sealed class PhBaPlanSaveUsePlanRequest : IMessage<PhBaPlanSaveUsePlanReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UsePlanFieldNumber = 13;
+	public const int UsePlanFieldNumber = 1;
 
 	private PhBaOneAllSuitPlan usePlan_;
 
@@ -126,7 +126,7 @@ public sealed class PhBaPlanSaveUsePlanRequest : IMessage<PhBaPlanSaveUsePlanReq
 	{
 		if (usePlan_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)UsePlan);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PhBaPlanSaveUsePlanRequest : IMessage<PhBaPlanSaveUsePlanReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

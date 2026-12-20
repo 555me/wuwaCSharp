@@ -7,6 +7,7 @@ using Aki.TDConfigMgr.Component;
 using AkiClient.Game.Aki.Render.RuntimeBP.Effect;
 using AkiClient.Game.Aki.Render.RuntimeBP.PCG._2DRayCastingGamePlay.BuildNewVertexBuffer;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.LevelGamePlay.Common;
 using CSharpScript.Game.Render;
 using UnrealEngine;
 
@@ -15,6 +16,8 @@ namespace CSharpScript.Game.NewWorld.Common.Component;
 public class SubActorPerformanceComponent : EntityComponent
 {
 	private LevelPrefabPerformComponent? Config;
+
+	private bool InitialFishParamsApplied;
 
 	private SceneItemActorComponent? ActorComp;
 
@@ -48,7 +51,7 @@ public class SubActorPerformanceComponent : EntityComponent
 	{
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		CreatureDataComp = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
-		EventSystem.Instance.OnceWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, new Action(OnSceneInteractionLoadCompleted));
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionLoadCompleted);
 		return true;
 	}
 
@@ -88,48 +91,67 @@ public class SubActorPerformanceComponent : EntityComponent
 		return true;
 	}
 
+	public void PrepareInitialFishParameters()
+	{
+		LevelPrefabPerformComponent? config = Config;
+		ILevelPrefabParamsConfig val = ((config != null) ? config.PrefabParams : null);
+		if (val != null && val.Params is IFishParams)
+		{
+			EntityPrefabParamHelper.PrepareInitialParameters(((EntityComponent)this).Entity, val.ReferenceActorKey, val.Params);
+		}
+	}
+
 	private void OnSceneInteractionLoadCompleted()
 	{
+		InitialFishParamsApplied = false;
 		InitDisplayParams();
 		InitCompTransform();
 		LevelPrefabPerformComponent? config = Config;
-		if (((config != null) ? config.TowardEntity : null) == null || Config.TowardEntity.Count <= 0)
+		if (((config != null) ? config.TowardEntity : null) != null && Config.TowardEntity.Count > 0)
 		{
-			return;
+			foreach (ITowardEntityConfig item in Config.TowardEntity)
+			{
+				if (!(ActorComp?.GetInteractionMainActor() is SceneInteractionActor { ReferenceActors: var referenceActors }))
+				{
+					continue;
+				}
+				AActor val = referenceActors?.Get(item.ReferenceActorKey);
+				if (val == null)
+				{
+					continue;
+				}
+				EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(item.TargetEntityId);
+				if (entityByPbDataId == null)
+				{
+					AddToWaitEntitySet(item.TargetEntityId);
+					continue;
+				}
+				object obj;
+				if (entityByPbDataId == null)
+				{
+					obj = null;
+				}
+				else
+				{
+					WorldEntity? entity = entityByPbDataId.Entity;
+					obj = ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null);
+				}
+				BaseActorComponent baseActorComponent = (BaseActorComponent)obj;
+				if (baseActorComponent != null)
+				{
+					OrientActorData.Add(new OrientActorData(val, baseActorComponent));
+					ShowOrientActor(val);
+					AddToListenedEntityRemoveSet(item.TargetEntityId);
+				}
+			}
 		}
-		foreach (ITowardEntityConfig item in Config.TowardEntity)
+		if (InitialFishParamsApplied)
 		{
-			if (!(ActorComp?.GetInteractionMainActor() is SceneInteractionActor { ReferenceActors: var referenceActors }))
+			LevelPrefabPerformComponent? config2 = Config;
+			ILevelPrefabParamsConfig val2 = ((config2 != null) ? config2.PrefabParams : null);
+			if (val2 != null)
 			{
-				continue;
-			}
-			AActor val = referenceActors?.Get(item.ReferenceActorKey);
-			if (val == null)
-			{
-				continue;
-			}
-			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(item.TargetEntityId);
-			if (entityByPbDataId == null)
-			{
-				AddToWaitEntitySet(item.TargetEntityId);
-				continue;
-			}
-			object obj;
-			if (entityByPbDataId == null)
-			{
-				obj = null;
-			}
-			else
-			{
-				WorldEntity? entity = entityByPbDataId.Entity;
-				obj = ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null);
-			}
-			BaseActorComponent baseActorComponent = (BaseActorComponent)obj;
-			if (baseActorComponent != null)
-			{
-				OrientActorData.Add(new OrientActorData(val, baseActorComponent));
-				ShowOrientActor(val);
-				AddToListenedEntityRemoveSet(item.TargetEntityId);
+				EntityPrefabParamHelper.CompleteInitialParameters(((EntityComponent)this).Entity, val2.ReferenceActorKey);
 			}
 		}
 	}
@@ -198,8 +220,8 @@ public class SubActorPerformanceComponent : EntityComponent
 		//IL_0023: Invalid comparison between Unknown and I4
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0089: Invalid comparison between Unknown and I4
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ec: Invalid comparison between Unknown and I4
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Invalid comparison between Unknown and I4
 		LevelPrefabPerformComponent? config = Config;
 		ILevelPrefabParamsConfig val = ((config != null) ? config.PrefabParams : null);
 		if (val == null)
@@ -235,6 +257,10 @@ public class SubActorPerformanceComponent : EntityComponent
 		else if ((int)val.Params.Type == 4)
 		{
 			UpdateLightPlateParam();
+		}
+		else if (val.Params is IFishParams)
+		{
+			InitialFishParamsApplied = EntityPrefabParamHelper.Apply(((EntityComponent)this).Entity, val.ReferenceActorKey, val.Params, deferInitialSpawnCompletion: true);
 		}
 	}
 
@@ -283,7 +309,7 @@ public class SubActorPerformanceComponent : EntityComponent
 			buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 			buffer[1] = ("refActor", actor);
 			buffer[2] = ("subActor", val2);
-			instance.Error((ELogModule)74, (ELogAuthor)32, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)32, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -310,7 +336,7 @@ public class SubActorPerformanceComponent : EntityComponent
 			buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 			buffer[1] = ("refActor", actor);
 			buffer[2] = ("subActor", val2);
-			instance.Error((ELogModule)74, (ELogAuthor)32, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)32, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -753,6 +779,7 @@ public class SubActorPerformanceComponent : EntityComponent
 		{
 			return false;
 		}
+		InitialFishParamsApplied = subActorPerformanceComponent.InitialFishParamsApplied;
 		if (subActorPerformanceComponent.ActorComp == null)
 		{
 			ActorComp = null;

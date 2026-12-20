@@ -56,6 +56,8 @@ public class BuffDefinition
 
 	public int[]? RemoveBuffWithTags;
 
+	public int[]? RemoveBuffWithTags2;
+
 	public int[]? GrantedTags;
 
 	public int[]? AddInstigatorTagRequirements;

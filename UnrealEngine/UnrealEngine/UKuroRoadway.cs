@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,52 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(136, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 136)]
 public class UKuroRoadway : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 28)]
-	protected ref struct __DebugDraw_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FLinearColor Color;
-
-		[FieldOffset(16)]
-		public float LifeTime;
-
-		[FieldOffset(20)]
-		public int StartPointIndex;
-
-		[FieldOffset(24)]
-		public int EndPointIndex;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 24)]
-	protected ref struct __D_GetStartPosition_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVectorDouble __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 56)]
-	protected ref struct __D_GetNearestPointToPosition_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVectorDouble WorldPosition;
-
-		[FieldOffset(24)]
-		public FVectorDouble OutputNearestPoint;
-
-		[FieldOffset(48)]
-		public float OutputNearestPointKey;
-
-		[FieldOffset(52)]
-		public float OutputDistance;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 24)]
-	protected ref struct __D_GetEndPosition_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVectorDouble __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGameplay.KuroRoadway";
 
 	private static nint _ClassPtr;
@@ -86,14 +39,6 @@ public class UKuroRoadway : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_bAffectTerrain;
 
 	internal static int __PropertyOffset_PavedRoadConfig;
-
-	private static nint __DebugDraw_NativeFunctionPtr;
-
-	private static nint __D_GetStartPosition_NativeFunctionPtr;
-
-	private static nint __D_GetNearestPointToPosition_NativeFunctionPtr;
-
-	private static nint __D_GetEndPosition_NativeFunctionPtr;
 
 	public unsafe USplineComponent? RoadSpline
 	{
@@ -232,50 +177,49 @@ public class UKuroRoadway : UObject, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void DebugDraw(FLinearColor Color, float LifeTime, int StartPointIndex, int EndPointIndex = -1)
+	public void DebugDraw(FLinearColor Color, float LifeTime, int StartPointIndex, int EndPointIndex = -1)
 	{
-		__DebugDraw_FunctionParams* ptr = (__DebugDraw_FunctionParams*)(((long)stackalloc byte[43] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__DebugDraw_NativeFunctionPtr, ptr);
-		ptr->Color = Color;
-		ptr->LifeTime = LifeTime;
-		ptr->StartPointIndex = StartPointIndex;
-		ptr->EndPointIndex = EndPointIndex;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __DebugDraw_NativeFunctionPtr, ptr);
+		__DebugDraw_Internal(NativePtr, Color, LifeTime, StartPointIndex, EndPointIndex);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FVectorDouble D_GetStartPosition()
+	public FVectorDouble D_GetStartPosition()
 	{
-		__D_GetStartPosition_FunctionParams* ptr = (__D_GetStartPosition_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__D_GetStartPosition_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __D_GetStartPosition_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __D_GetStartPosition_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
 	public unsafe void D_GetNearestPointToPosition(FVectorDouble WorldPosition, ref FVectorDouble OutputNearestPoint, ref float OutputNearestPointKey, ref float OutputDistance)
 	{
-		__D_GetNearestPointToPosition_FunctionParams* ptr = (__D_GetNearestPointToPosition_FunctionParams*)(((long)stackalloc byte[71] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__D_GetNearestPointToPosition_NativeFunctionPtr, ptr);
-		ptr->WorldPosition = WorldPosition;
-		ptr->OutputNearestPoint = OutputNearestPoint;
-		ptr->OutputNearestPointKey = OutputNearestPointKey;
-		ptr->OutputDistance = OutputDistance;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __D_GetNearestPointToPosition_NativeFunctionPtr, ptr);
-		OutputNearestPoint = ptr->OutputNearestPoint;
-		OutputNearestPointKey = ptr->OutputNearestPointKey;
-		OutputDistance = ptr->OutputDistance;
+		fixed (FVectorDouble* ptr = &OutputNearestPoint)
+		{
+			void* ptr2 = ptr;
+			fixed (float* ptr3 = &OutputNearestPointKey)
+			{
+				void* ptr4 = ptr3;
+				fixed (float* ptr5 = &OutputDistance)
+				{
+					void* ptr6 = ptr5;
+					__D_GetNearestPointToPosition_Internal(NativePtr, WorldPosition, ref OutputNearestPoint, ref OutputNearestPointKey, ref OutputDistance);
+				}
+			}
+		}
 	}
 
-	[SkipLocalsInit]
-	public unsafe FVectorDouble D_GetEndPosition()
+	public FVectorDouble D_GetEndPosition()
 	{
-		__D_GetEndPosition_FunctionParams* ptr = (__D_GetEndPosition_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__D_GetEndPosition_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __D_GetEndPosition_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __D_GetEndPosition_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __DebugDraw_Internal(nint @this, FLinearColor Color, float LifeTime, int StartPointIndex, int EndPointIndex);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVectorDouble __D_GetStartPosition_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __D_GetNearestPointToPosition_Internal(nint @this, FVectorDouble WorldPosition, ref FVectorDouble OutputNearestPoint, ref float OutputNearestPointKey, ref float OutputDistance);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVectorDouble __D_GetEndPosition_Internal(nint @this);
 
 	static UKuroRoadway()
 	{

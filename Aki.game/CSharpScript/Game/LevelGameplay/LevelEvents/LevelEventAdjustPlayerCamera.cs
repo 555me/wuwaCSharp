@@ -394,11 +394,11 @@ public class LevelEventAdjustPlayerCamera(int id) : LevelEventBase(id)
 		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01dd: Expected Obj, but got Unknown
 		//IL_0246: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0384: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038b: Expected Obj, but got Unknown
-		//IL_0611: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06c6: Expected Obj, but got Unknown
+		//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0393: Expected Obj, but got Unknown
+		//IL_0619: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06ce: Expected Obj, but got Unknown
 		CameraNearClipController.Instance.ClearLevelEventAdjustPlayerCameraNearClip();
 		if (CheckNeedHookConfig() && !UpdateCameraHookConfig(@params, fadeInCurve, fadeOutCurve))
 		{
@@ -412,29 +412,29 @@ public class LevelEventAdjustPlayerCamera(int id) : LevelEventBase(id)
 		case 1:
 		{
 			EnableHookConfig(@params, NoAimGameplayTag);
-			IAdjustHorizontalCamera val3 = (IAdjustHorizontalCamera)@params.Option;
-			CameraModelInstance.FightCamera.LogicComponent.ApplyCameraSpline(val3.SplineEntityId, val3.YawAngle, val3.PitchAngle, @params.Option.FadeInTime, val3.IsCameraFollowSplineRoll, val3.RollAngle);
-			if (val3.DepthOfField != null)
+			IAdjustHorizontalCamera val = (IAdjustHorizontalCamera)@params.Option;
+			CameraModelInstance.FightCamera.LogicComponent.ApplyCameraSpline(val.SplineEntityId, val.YawAngle, val.PitchAngle, @params.Option.FadeInTime, val.IsCameraFollowSplineRoll, val.RollAngle);
+			if (val.DepthOfField != null)
 			{
-				CameraModelInstance.FightCamera.LogicComponent.ApplyDepthOfField(val3.DepthOfField.Fstop, val3.DepthOfField.Distance, val3.DepthOfField.BlurAmount, val3.DepthOfField.BlurRadius);
+				CameraModelInstance.FightCamera.LogicComponent.ApplyDepthOfField(val.DepthOfField.Fstop, val.DepthOfField.Distance, val.DepthOfField.BlurAmount, val.DepthOfField.BlurRadius);
 			}
 			else
 			{
 				CameraModelInstance.FightCamera.LogicComponent.ExitDepthOfField();
 			}
 			CameraModelInstance.SequenceCamera.PlayerComponent.SetPlayCameraSequenceEnabled(enabled: false);
-			CameraNearClipController.Instance.EnableLevelEventAdjustPlayerCameraNearClip(val3.NearClipDistanceToTarget);
+			CameraNearClipController.Instance.EnableLevelEventAdjustPlayerCameraNearClip(val.NearClipDistanceToTarget);
 			RenderUtil.CloseVelocityScreenSizeCull();
 			break;
 		}
 		case 2:
 		{
 			EnableHookConfig(@params, NoAimGameplayTag);
-			IAdjustDialogCamera val = (IAdjustDialogCamera)@params.Option;
-			float pitchAngle = 0f - val.PitchAngle;
-			float yawAngle = val.YawAngle + 180f;
+			IAdjustDialogCamera val2 = (IAdjustDialogCamera)@params.Option;
+			float pitchAngle = 0f - val2.PitchAngle;
+			float yawAngle = val2.YawAngle + 180f;
 			HookConfig.DefaultConfig.TryGetValue(EFightCameraDefault.基础臂长, out var value);
-			CameraModelInstance.FightCamera.LogicComponent.AdjustDialogueCamera(val.CenterPos, pitchAngle, yawAngle, value);
+			CameraModelInstance.FightCamera.LogicComponent.AdjustDialogueCamera(val2.CenterPos, pitchAngle, yawAngle, value);
 			break;
 		}
 		case 3:
@@ -468,6 +468,10 @@ public class LevelEventAdjustPlayerCamera(int id) : LevelEventBase(id)
 			if (val5.LockConfig != null)
 			{
 				EnterLockTargetCamera(val5.LockConfig);
+			}
+			else
+			{
+				ExitLockTargetCamera();
 			}
 			break;
 		}
@@ -526,10 +530,10 @@ public class LevelEventAdjustPlayerCamera(int id) : LevelEventBase(id)
 		}
 		case 5:
 		{
-			IAdjustFirstPersonCamera val2 = (IAdjustFirstPersonCamera)@params.Option;
+			IAdjustFirstPersonCamera val3 = (IAdjustFirstPersonCamera)@params.Option;
 			EnableHookConfig(@params, NoAimGameplayTag);
 			CameraController.Instance.SetHideHeadEnable(enable: true, EHideHeadEnum.LevelEvent, CameraModelInstance.CameraName);
-			if (val2.HidePlayer == true)
+			if (val3.HidePlayer == true)
 			{
 				CameraModelInstance.SetHidePlayer(v: true);
 			}
@@ -610,9 +614,15 @@ public class LevelEventAdjustPlayerCamera(int id) : LevelEventBase(id)
 	private void EnterLockTargetCamera(ICameraLockConfig lockConfig)
 	{
 		FightCameraLogicComponent? logicComponent = CameraModelInstance.FightCamera.LogicComponent;
-		VectorInfo pos = lockConfig.LockTarget.Pos;
+		ICameraLockTargetPosition lockTarget = lockConfig.LockTarget;
+		VectorInfo pos = lockTarget.Pos;
 		Vector location = Vector.Create((double)pos.X.GetValueOrDefault(), (double)pos.Y.GetValueOrDefault(), (double)pos.Z.GetValueOrDefault());
-		logicComponent.EnterLockTargetCameraByLocation(location, 100);
+		logicComponent.EnterLockTargetCameraByLocation(location, 100, ((ICameraLockTargetBase)lockTarget).IsDisableSoftLock != true);
+	}
+
+	private void ExitLockTargetCamera()
+	{
+		CameraModelInstance.FightCamera.LogicComponent.ExitLockTargetCamera();
 	}
 
 	private void SetFixedCamera(AdjustPlayerCamera @params, UCurveFloat? blendInCurve = null, UCurveFloat? blendOutCurve = null)
@@ -1347,7 +1357,7 @@ public class LevelEventAdjustPlayerCamera(int id) : LevelEventBase(id)
 						TickSystem.Instance.Remove(ExitCameraGuideTicker.Id);
 						ExitCameraGuideTicker = null;
 					}
-					Log.Instance.Warn((ELogModule)307, (ELogAuthor)75, "[环视]检测到相机碰撞, 退出CameraGuide", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)310, (ELogAuthor)75, "[环视]检测到相机碰撞, 退出CameraGuide", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 		}), "LevelEventAdjustPlayerCamera_TryEnterCameraGuide", (ETickingGroup)0, false, 0, false);

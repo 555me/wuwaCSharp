@@ -34,11 +34,6 @@ public struct IMonsterShowOnDeathEffect : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterShowOnDeathEffect GetRootAsIMonsterShowOnDeathEffect(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterShowOnDeathEffect(_bb, default);
@@ -60,60 +55,5 @@ public struct IMonsterShowOnDeathEffect : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterShowOnDeathEffect> CreateIMonsterShowOnDeathEffect(FlatBufferBuilder builder, EMonsterShowOnDeathType Type = EMonsterShowOnDeathType.Effect, int EffectId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEffectId(builder, EffectId);
-		AddType(builder, Type);
-		return EndIMonsterShowOnDeathEffect(builder);
-	}
-
-	public static void StartIMonsterShowOnDeathEffect(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMonsterShowOnDeathType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEffectId(FlatBufferBuilder builder, int effectId)
-	{
-		builder.AddInt(1, effectId, 0);
-	}
-
-	public static Offset<IMonsterShowOnDeathEffect> EndIMonsterShowOnDeathEffect(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterShowOnDeathEffect>(builder.EndTable());
-	}
-
-	public IMonsterShowOnDeathEffectT UnPack()
-	{
-		IMonsterShowOnDeathEffectT monsterShowOnDeathEffectT = new IMonsterShowOnDeathEffectT();
-		UnPackTo(monsterShowOnDeathEffectT);
-		return monsterShowOnDeathEffectT;
-	}
-
-	public void UnPackTo(IMonsterShowOnDeathEffectT _o)
-	{
-		_o.Type = Type;
-		_o.EffectId = EffectId;
-	}
-
-	public static Offset<IMonsterShowOnDeathEffect> Pack(FlatBufferBuilder builder, IMonsterShowOnDeathEffectT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterShowOnDeathEffect(builder, _o.Type, _o.EffectId);
 	}
 }

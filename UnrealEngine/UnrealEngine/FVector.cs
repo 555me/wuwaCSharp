@@ -170,11 +170,6 @@ public struct FVector : IEquatable<FVector>, IEqualityOperators<FVector, FVector
 	{
 	}
 
-	public unsafe Span<float> AsSpan()
-	{
-		return new Span<float>(Unsafe.AsPointer(ref this), sizeof(FVector) / 4);
-	}
-
 	public static implicit operator FVector(in FVector4 a)
 	{
 		return new FVector(a.X, a.Y, a.Z);

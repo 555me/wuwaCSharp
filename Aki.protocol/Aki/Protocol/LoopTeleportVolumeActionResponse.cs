@@ -13,13 +13,13 @@ public sealed class LoopTeleportVolumeActionResponse : IMessage<LoopTeleportVolu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int ConditionMetIdsFieldNumber = 15;
+	public const int ConditionMetIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_conditionMetIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_conditionMetIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> conditionMetIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class LoopTeleportVolumeActionResponse : IMessage<LoopTeleportVolu
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		conditionMetIds_.WriteTo(ref output, _repeated_conditionMetIds_codec);
@@ -205,11 +205,11 @@ public sealed class LoopTeleportVolumeActionResponse : IMessage<LoopTeleportVolu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
-			case 122u:
+			case 112u:
+			case 114u:
 				conditionMetIds_.AddEntriesFrom(ref input, _repeated_conditionMetIds_codec);
 				break;
 			}

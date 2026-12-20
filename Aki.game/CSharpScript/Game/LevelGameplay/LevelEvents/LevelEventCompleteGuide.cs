@@ -18,7 +18,7 @@ public class LevelEventCompleteGuide : LevelEventBase
 		CompleteGuide val = (CompleteGuide)(object)((inParams is CompleteGuide) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "行为缺少参数", new ReadOnlySpan<(string, object)>(("actionIndex", (object)ActionIndex)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "行为缺少参数", new ReadOnlySpan<(string, object)>(("actionIndex", (object)ActionIndex)));
 			FinishExecute(value: false);
 		}
 		else
@@ -31,11 +31,11 @@ public class LevelEventCompleteGuide : LevelEventBase
 	{
 		if (!GuideController.Instance.TryFinishGuide(groupId))
 		{
-			Log.Instance.Info((ELogModule)50, (ELogAuthor)16, "行为完成的引导组执行完毕 [执行前已经完成]", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+			Log.Instance.Info((ELogModule)52, (ELogAuthor)16, "行为完成的引导组执行完毕 [执行前已经完成]", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 			FinishExecute(value: true);
 			return;
 		}
-		Log.Instance.Info((ELogModule)50, (ELogAuthor)96, "行为完成的引导组执行完毕 [成功完成]", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+		Log.Instance.Info((ELogModule)52, (ELogAuthor)96, "行为完成的引导组执行完毕 [成功完成]", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 		GuideGroupId = groupId;
 		EventSystem.Instance.Add(EEventName.GuideGroupFinished, (Delegate)new Action<int>(OnGuideFinish));
 		EventSystem.Instance.Add(EEventName.GuideGroupBreak, (Delegate)new Action<int>(OnGuideFinish));
@@ -51,7 +51,7 @@ public class LevelEventCompleteGuide : LevelEventBase
 			EventSystem.Instance.Remove(EEventName.GuideGroupBreak, (Delegate)new Action<int>(OnGuideFinish));
 			EventSystem.Instance.Remove(EEventName.GuideGroupRest, (Delegate)new Action<int>(OnGuideFinish));
 			FinishExecute(value: true);
-			Log.Instance.Info((ELogModule)50, (ELogAuthor)16, "行为完成的引导组执行完毕[成功完成]", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+			Log.Instance.Info((ELogModule)52, (ELogAuthor)16, "行为完成的引导组执行完毕[成功完成]", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 		}
 	}
 }

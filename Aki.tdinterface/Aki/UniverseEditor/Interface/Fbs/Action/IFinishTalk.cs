@@ -8,11 +8,6 @@ public struct IFinishTalk : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFinishTalk GetRootAsIFinishTalk(ByteBuffer _bb)
 	{
 		return GetRootAsIFinishTalk(_bb, default);
@@ -34,40 +29,5 @@ public struct IFinishTalk : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIFinishTalk(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IFinishTalk> EndIFinishTalk(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFinishTalk>(builder.EndTable());
-	}
-
-	public IFinishTalkT UnPack()
-	{
-		IFinishTalkT finishTalkT = new IFinishTalkT();
-		UnPackTo(finishTalkT);
-		return finishTalkT;
-	}
-
-	public void UnPackTo(IFinishTalkT _o)
-	{
-	}
-
-	public static Offset<IFinishTalk> Pack(FlatBufferBuilder builder, IFinishTalkT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIFinishTalk(builder);
-		return EndIFinishTalk(builder);
 	}
 }

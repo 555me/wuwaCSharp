@@ -13,19 +13,19 @@ public sealed class SceneSubLevelsChangedNotify : IMessage<SceneSubLevelsChanged
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NewLoadedFieldNumber = 9;
+	public const int NewLoadedFieldNumber = 4;
 
-	private static readonly FieldCodec<string> _repeated_newLoaded_codec = FieldCodec.ForString(74u);
+	private static readonly FieldCodec<string> _repeated_newLoaded_codec = FieldCodec.ForString(34u);
 
 	private readonly RepeatedField<string> newLoaded_ = new RepeatedField<string>();
 
-	public const int NewUnloadedFieldNumber = 3;
+	public const int NewUnloadedFieldNumber = 5;
 
-	private static readonly FieldCodec<string> _repeated_newUnloaded_codec = FieldCodec.ForString(26u);
+	private static readonly FieldCodec<string> _repeated_newUnloaded_codec = FieldCodec.ForString(42u);
 
 	private readonly RepeatedField<string> newUnloaded_ = new RepeatedField<string>();
 
-	public const int TeleportEntityIdFieldNumber = 15;
+	public const int TeleportEntityIdFieldNumber = 13;
 
 	private int teleportEntityId_;
 
@@ -174,12 +174,12 @@ public sealed class SceneSubLevelsChangedNotify : IMessage<SceneSubLevelsChanged
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		newLoaded_.WriteTo(ref output, _repeated_newLoaded_codec);
 		newUnloaded_.WriteTo(ref output, _repeated_newUnloaded_codec);
 		hideSubLevels_.WriteTo(ref output, _repeated_hideSubLevels_codec);
-		newLoaded_.WriteTo(ref output, _repeated_newLoaded_codec);
 		if (TeleportEntityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(TeleportEntityId);
 		}
 		if (_unknownFields != null)
@@ -243,16 +243,16 @@ public sealed class SceneSubLevelsChangedNotify : IMessage<SceneSubLevelsChanged
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 34u:
+				newLoaded_.AddEntriesFrom(ref input, _repeated_newLoaded_codec);
+				break;
+			case 42u:
 				newUnloaded_.AddEntriesFrom(ref input, _repeated_newUnloaded_codec);
 				break;
 			case 50u:
 				hideSubLevels_.AddEntriesFrom(ref input, _repeated_hideSubLevels_codec);
 				break;
-			case 74u:
-				newLoaded_.AddEntriesFrom(ref input, _repeated_newLoaded_codec);
-				break;
-			case 120u:
+			case 104u:
 				TeleportEntityId = input.ReadInt32();
 				break;
 			}

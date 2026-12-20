@@ -11,11 +11,11 @@ public sealed class TowerStartResponse : IMessage<TowerStartResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int NeedUpdateSeasonFieldNumber = 12;
+	public const int NeedUpdateSeasonFieldNumber = 15;
 
 	private bool needUpdateSeason_;
 
@@ -153,12 +153,12 @@ public sealed class TowerStartResponse : IMessage<TowerStartResponse>, IMessage,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (NeedUpdateSeason)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(NeedUpdateSeason);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TowerStartResponse : IMessage<TowerStartResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 96u:
+			case 120u:
 				NeedUpdateSeason = input.ReadBool();
 				break;
 			}

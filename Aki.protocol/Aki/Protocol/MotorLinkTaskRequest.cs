@@ -11,7 +11,7 @@ public sealed class MotorLinkTaskRequest : IMessage<MotorLinkTaskRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorIpFieldNumber = 13;
+	public const int MotorIpFieldNumber = 2;
 
 	private int motorIp_;
 
@@ -126,7 +126,7 @@ public sealed class MotorLinkTaskRequest : IMessage<MotorLinkTaskRequest>, IMess
 	{
 		if (MotorIp != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(MotorIp);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorLinkTaskRequest : IMessage<MotorLinkTaskRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,19 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(96, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 96)]
 public class UKuroBinPatch : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 48)]
-	protected ref struct __BeginPatch_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FString Diff;
-
-		[FieldOffset(16)]
-		public FString OldDir;
-
-		[FieldOffset(32)]
-		public FString NewDir;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroHotPatch.KuroBinPatch";
 
 	private static nint _ClassPtr;
@@ -37,8 +23,6 @@ public class UKuroBinPatch : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_CompleteDelegate;
 
 	private FKuroBinPatchComplete? _CompleteDelegate;
-
-	private static nint __BeginPatch_NativeFunctionPtr;
 
 	public FKuroBinPatchProgress ProgressDelegate
 	{
@@ -81,17 +65,19 @@ public class UKuroBinPatch : UObject, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
 	public unsafe void BeginPatch(string Diff, string OldDir, string NewDir)
 	{
-		__BeginPatch_FunctionParams* ptr = (__BeginPatch_FunctionParams*)(((long)stackalloc byte[63] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__BeginPatch_NativeFunctionPtr, ptr);
-		FString.CopyFrom(&ptr->Diff, Diff);
-		FString.CopyFrom(&ptr->OldDir, OldDir);
-		FString.CopyFrom(&ptr->NewDir, NewDir);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __BeginPatch_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.DestroyStruct(__BeginPatch_NativeFunctionPtr, ptr);
+		FString Diff2 = FString.AllocTemp(Diff);
+		FString OldDir2 = FString.AllocTemp(OldDir);
+		FString NewDir2 = FString.AllocTemp(NewDir);
+		__BeginPatch_Internal(NativePtr, in Diff2, in OldDir2, in NewDir2);
+		FString.NativeDestruct(&Diff2);
+		FString.NativeDestruct(&OldDir2);
+		FString.NativeDestruct(&NewDir2);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __BeginPatch_Internal(nint @this, in FString Diff, in FString OldDir, in FString NewDir);
 
 	static UKuroBinPatch()
 	{

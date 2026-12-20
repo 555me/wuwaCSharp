@@ -87,7 +87,7 @@ public class SpecialTransitionController : ControllerBase
 					specialTransitionController.PlayFadeOutEffectIn(fadeOutEffect);
 					LevelLoadingController.Instance.CloseLoading(ELoadingReason.SpecialTransition, null, () =>
 					{
-						Log.Instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransition:关闭SpecialTransitionView(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransition:关闭SpecialTransitionView(完成)", default(ReadOnlySpan<(string, object)>));
 					});
 					val2 = specialTransitionController.WaitFadeOutEffectEnd(fadeOutEffect);
 					val = val2.GetAwaiter();
@@ -100,7 +100,7 @@ public class SpecialTransitionController : ControllerBase
 					}
 					goto IL_0167;
 				}
-				Log.Instance.Error((ELogModule)124, (ELogAuthor)88, "SpecialTransition:关闭失败，params为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)127, (ELogAuthor)88, "SpecialTransition:关闭失败，params为空", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00b8:
 				val.GetResult();
@@ -307,7 +307,7 @@ public class SpecialTransitionController : ControllerBase
 						UniTaskCompletionSource openFlowPromise = new UniTaskCompletionSource();
 						LevelLoadingController.Instance.OpenLoading(ELoadingReason.SpecialTransition, ELoadingPerform.SpecialTransition, null, () =>
 						{
-							Log.Instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransition:打开SpecialTransitionView(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransition:打开SpecialTransitionView(完成)", default(ReadOnlySpan<(string, object)>));
 							openFlowPromise.TrySetResult();
 						}, @params);
 						specialTransitionController.PlayFadeInOutPhase(fadeInEffect, fadeOutTime);
@@ -416,7 +416,7 @@ public class SpecialTransitionController : ControllerBase
 					}
 					goto IL_00aa;
 				}
-				Log.Instance.Error((ELogModule)124, (ELogAuthor)88, "OpenSpecialTransitionLoadingByConfig打开失败，params已存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)127, (ELogAuthor)88, "OpenSpecialTransitionLoadingByConfig打开失败，params已存在", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00aa:
 				val.GetResult();
@@ -508,7 +508,7 @@ public class SpecialTransitionController : ControllerBase
 					}
 					goto IL_00b1;
 				}
-				Log.Instance.Error((ELogModule)124, (ELogAuthor)88, "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)127, (ELogAuthor)88, "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00b1:
 				val.GetResult();
@@ -734,7 +734,7 @@ public class SpecialTransitionController : ControllerBase
 					}
 					goto IL_0193;
 				}
-				Log.Instance.Warn((ELogModule)124, (ELogAuthor)75, "SpecialTransition:无法等待特效Start", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)127, (ELogAuthor)75, "SpecialTransition:无法等待特效Start", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0193:
 				val.GetResult();
@@ -814,7 +814,7 @@ public class SpecialTransitionController : ControllerBase
 					{
 						CustomPromise val2 = new CustomPromise();
 						ScreenEffectModel.Instance.PlayScreenEffect(screenEffect, "Teleport", val2);
-						Log.Instance.Info((ELogModule)124, (ELogAuthor)75, "SpecialTransition:退出效果：屏幕特效淡入(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)127, (ELogAuthor)75, "SpecialTransition:退出效果：屏幕特效淡入(开始)", default(ReadOnlySpan<(string, object)>));
 						UniTask promise = val2.Promise;
 						val = promise.GetAwaiter();
 						if (!val.IsCompleted)
@@ -832,14 +832,14 @@ public class SpecialTransitionController : ControllerBase
 					{
 						LevelLoadingController.Instance.OpenLoading(ELoadingReason.Common, ELoadingPerform.CameraFade, "SpecialTransition", () =>
 						{
-							Log.Instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransition:退出效果：黑幕淡入(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransition:退出效果：黑幕淡入(完成)", default(ReadOnlySpan<(string, object)>));
 						}, fadeInTime, fadeColor);
 					}
 				}
 				goto end_IL_0007;
 				IL_00c4:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)124, (ELogAuthor)75, "SpecialTransition:退出效果：屏幕特效淡入(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)127, (ELogAuthor)75, "SpecialTransition:退出效果：屏幕特效淡入(完成)", default(ReadOnlySpan<(string, object)>));
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -925,7 +925,7 @@ public class SpecialTransitionController : ControllerBase
 				goto end_IL_0007;
 				IL_00a0:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransition:退出效果：黑幕淡出(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransition:退出效果：黑幕淡出(完成)", default(ReadOnlySpan<(string, object)>));
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -1065,7 +1065,7 @@ public class SpecialTransitionController : ControllerBase
 		if (!string.IsNullOrEmpty(screenEffect))
 		{
 			ScreenEffectModel.Instance.PlayScreenEffect(screenEffect, "Teleport");
-			Log.Instance.Info((ELogModule)124, (ELogAuthor)75, "SpecialTransition:进入效果：屏幕特效淡入(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)127, (ELogAuthor)75, "SpecialTransition:进入效果：屏幕特效淡入(开始)", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		float? fadeInTime = fadeInEffect.FadeInTime;
@@ -1074,7 +1074,7 @@ public class SpecialTransitionController : ControllerBase
 		{
 			LevelLoadingController.Instance.OpenLoading(ELoadingReason.Common, ELoadingPerform.CameraFade, "SpecialTransition", () =>
 			{
-				Log.Instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransition:进入效果：黑幕淡入(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransition:进入效果：黑幕淡入(完成)", default(ReadOnlySpan<(string, object)>));
 			}, fadeInTime, fadeColor);
 		}
 	}
@@ -1085,7 +1085,7 @@ public class SpecialTransitionController : ControllerBase
 		{
 			LevelLoadingController.Instance.CloseLoading(ELoadingReason.Common, "SpecialTransition", () =>
 			{
-				Log.Instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransition:进入效果：黑幕淡出(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransition:进入效果：黑幕淡出(完成)", default(ReadOnlySpan<(string, object)>));
 			}, fadeOutTime);
 		}
 	}
@@ -1096,7 +1096,7 @@ public class SpecialTransitionController : ControllerBase
 		{
 			LevelLoadingController.Instance.OpenLoading(ELoadingReason.SpecialTransitionKeep, ELoadingPerform.SpecialTransition, null, () =>
 			{
-				Log.Instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransitionView 等待显示完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransitionView 等待显示完成", default(ReadOnlySpan<(string, object)>));
 			}, @params);
 			LevelLoadingController.Instance.CloseLoading(ELoadingReason.SpecialTransitionKeep);
 		}

@@ -20,7 +20,7 @@ public static class SkinPreviewUtil
 				buffer[2] = ("SkinId", skinConfig.Id);
 				buffer[3] = ("SmallSpineAtlas", smallSpineAtlas);
 				buffer[4] = ("SpineSkeletonData", spineSkeletonData);
-				instance.Error((ELogModule)250, (ELogAuthor)118, "[TryGetSpinePreviewResources] Spine预览资源路径配置缺失或为默认值0", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)253, (ELogAuthor)118, "[TryGetSpinePreviewResources] Spine预览资源路径配置缺失或为默认值0", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return (Success: false, AtlasPath: smallSpineAtlas, SkeletonPath: spineSkeletonData);
 		}

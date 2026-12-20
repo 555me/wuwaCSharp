@@ -21,11 +21,6 @@ public struct ITakePhoto2KeepCameraOpen : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITakePhoto2KeepCameraOpen GetRootAsITakePhoto2KeepCameraOpen(ByteBuffer _bb)
 	{
 		return GetRootAsITakePhoto2KeepCameraOpen(_bb, default);
@@ -47,53 +42,5 @@ public struct ITakePhoto2KeepCameraOpen : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITakePhoto2KeepCameraOpen> CreateITakePhoto2KeepCameraOpen(FlatBufferBuilder builder, ETakePhoto2SuccessCameraBehavior Type = ETakePhoto2SuccessCameraBehavior.KeepOpen)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITakePhoto2KeepCameraOpen(builder);
-	}
-
-	public static void StartITakePhoto2KeepCameraOpen(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETakePhoto2SuccessCameraBehavior type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITakePhoto2KeepCameraOpen> EndITakePhoto2KeepCameraOpen(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITakePhoto2KeepCameraOpen>(builder.EndTable());
-	}
-
-	public ITakePhoto2KeepCameraOpenT UnPack()
-	{
-		ITakePhoto2KeepCameraOpenT takePhoto2KeepCameraOpenT = new ITakePhoto2KeepCameraOpenT();
-		UnPackTo(takePhoto2KeepCameraOpenT);
-		return takePhoto2KeepCameraOpenT;
-	}
-
-	public void UnPackTo(ITakePhoto2KeepCameraOpenT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITakePhoto2KeepCameraOpen> Pack(FlatBufferBuilder builder, ITakePhoto2KeepCameraOpenT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITakePhoto2KeepCameraOpen(builder, _o.Type);
 	}
 }

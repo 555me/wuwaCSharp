@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -21,11 +19,6 @@ public struct TComponentsData : IFlatbufferObject
 			}
 			return __p.__vector_len(num);
 		}
-	}
-
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
 	}
 
 	public static TComponentsData GetRootAsTComponentsData(ByteBuffer _bb)
@@ -59,115 +52,5 @@ public struct TComponentsData : IFlatbufferObject
 			return null;
 		}
 		return default(TComponentData).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<TComponentsData> CreateTComponentsData(FlatBufferBuilder builder, VectorOffset itemsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddItems(builder, itemsOffset);
-		return EndTComponentsData(builder);
-	}
-
-	public static void StartTComponentsData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddItems(FlatBufferBuilder builder, VectorOffset itemsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, itemsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateItemsVector(FlatBufferBuilder builder, Offset<TComponentData>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemsVectorBlock(FlatBufferBuilder builder, Offset<TComponentData>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<TComponentData>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<TComponentData>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<TComponentData>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<TComponentData>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartItemsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<TComponentsData> EndTComponentsData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<TComponentsData>(builder.EndTable());
-	}
-
-	public TComponentsDataT UnPack()
-	{
-		TComponentsDataT tComponentsDataT = new TComponentsDataT();
-		UnPackTo(tComponentsDataT);
-		return tComponentsDataT;
-	}
-
-	public void UnPackTo(TComponentsDataT _o)
-	{
-		_o.Items = new List<TComponentDataT>();
-		for (int i = 0; i < ItemsLength; i++)
-		{
-			_o.Items.Add(Items(i).HasValue ? Items(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<TComponentsData> Pack(FlatBufferBuilder builder, TComponentsDataT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset itemsOffset = default;
-		if (_o.Items != null)
-		{
-			Offset<TComponentData>[] array = new Offset<TComponentData>[_o.Items.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = TComponentData.Pack(builder, _o.Items[i]);
-			}
-			itemsOffset = CreateItemsVector(builder, array);
-		}
-		return CreateTComponentsData(builder, itemsOffset);
 	}
 }

@@ -254,7 +254,7 @@ public class RoleReplaceView(UiViewInfo info) : RogueSelectBaseView(info)
 	{
 		if (RoguelikeChooseData.RogueGainEntryList.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)8, "当前可选角色为0", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)8, "当前可选角色为0", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RoguelikeModel.Instance.CurrentRogueGainEntry = RoguelikeChooseData.RogueGainEntryList[0];

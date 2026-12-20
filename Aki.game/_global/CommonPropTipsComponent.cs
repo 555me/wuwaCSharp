@@ -43,7 +43,7 @@ public class CommonPropTipsComponent : UiPanelBase
 
 	private LevelSequencePlayer? LevelSequencePlayer;
 
-	private int DebugTextLoadId = LguiResourceManager.Instance.InvalidId;
+	private int DebugTextLoadId = -1;
 
 	public CommonPropTipsComponent(UUIItem uiItem)
 	{
@@ -165,16 +165,16 @@ public class CommonPropTipsComponent : UiPanelBase
 		}
 		if (DebugText == null)
 		{
-			LguiResourceManager.Instance.CancelLoadPrefab(DebugTextLoadId);
-			DebugTextLoadId = LguiResourceManager.Instance.LoadPrefabByResourceId("UiItem_DebugText_Prefab", RootItem, (AActor? actor, string _, ELguiLoadResultType _1) =>
+			LguiPrefabManager.Instance.CancelAsyncLoad(DebugTextLoadId);
+			DebugTextLoadId = LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync("UiItem_DebugText_Prefab", RootItem, (AActor? actor, string _, ELguiLoadResultType _1) =>
 			{
-				//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-				DebugTextLoadId = LguiResourceManager.Instance.InvalidId;
+				//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+				//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+				DebugTextLoadId = -1;
 				UActorComponent componentByClass = actor.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIText.StaticClass()));
 				DebugText = (UUIText?)(object)((componentByClass is UUIText) ? componentByClass : null);
 				LguiUtil.Instance.SetLocalText(DebugText, "CommonTipsDebugItemId", new _003C_003Ez__ReadOnlySingleElementList<object>(ConfigId));
-			});
+			}, "js_undefined", (EResourceLoadPriority)100);
 		}
 		else
 		{
@@ -195,7 +195,7 @@ public class CommonPropTipsComponent : UiPanelBase
 			doubleButtonItem.Destroy();
 		}
 		DoubleButtonItemList.Clear();
-		LguiResourceManager.Instance.CancelLoadPrefab(DebugTextLoadId);
+		LguiPrefabManager.Instance.CancelAsyncLoad(DebugTextLoadId);
 		if (DebugText != null)
 		{
 			ActorSystem.Instance.Put("CommonPropTipsComponent.OnBeforeDestroy", ((UActorComponent)DebugText).GetOwner(), (TClearFunction)null);

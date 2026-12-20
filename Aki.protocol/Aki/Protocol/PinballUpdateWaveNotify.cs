@@ -11,7 +11,7 @@ public sealed class PinballUpdateWaveNotify : IMessage<PinballUpdateWaveNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WaveIdFieldNumber = 8;
+	public const int WaveIdFieldNumber = 12;
 
 	private int waveId_;
 
@@ -126,7 +126,7 @@ public sealed class PinballUpdateWaveNotify : IMessage<PinballUpdateWaveNotify>,
 	{
 		if (WaveId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(WaveId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PinballUpdateWaveNotify : IMessage<PinballUpdateWaveNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

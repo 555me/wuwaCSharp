@@ -47,11 +47,6 @@ public struct IDestroyQuest : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDestroyQuest GetRootAsIDestroyQuest(ByteBuffer _bb)
 	{
 		return GetRootAsIDestroyQuest(_bb, default);
@@ -73,67 +68,5 @@ public struct IDestroyQuest : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDestroyQuest> CreateIDestroyQuest(FlatBufferBuilder builder, int QuestId = 0, bool IsDestroy = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddQuestId(builder, QuestId);
-		AddNullMask(builder, NullMask);
-		AddIsDestroy(builder, IsDestroy);
-		return EndIDestroyQuest(builder);
-	}
-
-	public static void StartIDestroyQuest(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddQuestId(FlatBufferBuilder builder, int questId)
-	{
-		builder.AddInt(0, questId, 0);
-	}
-
-	public static void AddIsDestroy(FlatBufferBuilder builder, bool isDestroy)
-	{
-		builder.AddBool(1, isDestroy, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IDestroyQuest> EndIDestroyQuest(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDestroyQuest>(builder.EndTable());
-	}
-
-	public IDestroyQuestT UnPack()
-	{
-		IDestroyQuestT destroyQuestT = new IDestroyQuestT();
-		UnPackTo(destroyQuestT);
-		return destroyQuestT;
-	}
-
-	public void UnPackTo(IDestroyQuestT _o)
-	{
-		_o.QuestId = QuestId;
-		_o.IsDestroy = IsDestroy;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IDestroyQuest> Pack(FlatBufferBuilder builder, IDestroyQuestT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDestroyQuest(builder, _o.QuestId, _o.IsDestroy, _o.NullMask);
 	}
 }

@@ -60,11 +60,6 @@ public struct IActorLookAtOtherActor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorLookAtOtherActor GetRootAsIActorLookAtOtherActor(ByteBuffer _bb)
 	{
 		return GetRootAsIActorLookAtOtherActor(_bb, default);
@@ -86,74 +81,5 @@ public struct IActorLookAtOtherActor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorLookAtOtherActor> CreateIActorLookAtOtherActor(FlatBufferBuilder builder, EActorLookAtMode Type = EActorLookAtMode.Talker, bool Lock = false, int ActorIndex = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddActorIndex(builder, ActorIndex);
-		AddNullMask(builder, NullMask);
-		AddLock(builder, Lock);
-		AddType(builder, Type);
-		return EndIActorLookAtOtherActor(builder);
-	}
-
-	public static void StartIActorLookAtOtherActor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorLookAtMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLock(FlatBufferBuilder builder, bool @lock)
-	{
-		builder.AddBool(1, @lock, false);
-	}
-
-	public static void AddActorIndex(FlatBufferBuilder builder, int actorIndex)
-	{
-		builder.AddInt(2, actorIndex, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IActorLookAtOtherActor> EndIActorLookAtOtherActor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorLookAtOtherActor>(builder.EndTable());
-	}
-
-	public IActorLookAtOtherActorT UnPack()
-	{
-		IActorLookAtOtherActorT actorLookAtOtherActorT = new IActorLookAtOtherActorT();
-		UnPackTo(actorLookAtOtherActorT);
-		return actorLookAtOtherActorT;
-	}
-
-	public void UnPackTo(IActorLookAtOtherActorT _o)
-	{
-		_o.Type = Type;
-		_o.Lock = Lock;
-		_o.ActorIndex = ActorIndex;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IActorLookAtOtherActor> Pack(FlatBufferBuilder builder, IActorLookAtOtherActorT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorLookAtOtherActor(builder, _o.Type, _o.Lock, _o.ActorIndex, _o.NullMask);
 	}
 }

@@ -11,19 +11,19 @@ public sealed class MailFavoriteResponse : IMessage<MailFavoriteResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 2;
 
 	private string id_ = "";
 
-	public const int StateFieldNumber = 12;
+	public const int StateFieldNumber = 13;
 
 	private int state_;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ExpiryTimeFieldNumber = 4;
+	public const int ExpiryTimeFieldNumber = 9;
 
 	private long expiryTime_;
 
@@ -205,24 +205,24 @@ public sealed class MailFavoriteResponse : IMessage<MailFavoriteResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Id.Length != 0)
+		{
+			output.WriteRawTag((byte)18);
+			output.WriteString(Id);
+		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ExpiryTime != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(ExpiryTime);
-		}
-		if (Id.Length != 0)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteString(Id);
 		}
 		if (State != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(State);
 		}
 		if (_unknownFields != null)
@@ -304,16 +304,16 @@ public sealed class MailFavoriteResponse : IMessage<MailFavoriteResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 32u:
-				ExpiryTime = input.ReadInt64();
-				break;
-			case 82u:
+			case 18u:
 				Id = input.ReadString();
 				break;
-			case 96u:
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 72u:
+				ExpiryTime = input.ReadInt64();
+				break;
+			case 104u:
 				State = input.ReadInt32();
 				break;
 			}

@@ -11,19 +11,19 @@ public sealed class SplineMoveNotify : IMessage<SplineMoveNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int PathIdFieldNumber = 10;
+	public const int PathIdFieldNumber = 9;
 
 	private int pathId_;
 
-	public const int PathRatioFieldNumber = 3;
+	public const int PathRatioFieldNumber = 8;
 
 	private int pathRatio_;
 
-	public const int PosFieldNumber = 1;
+	public const int PosFieldNumber = 10;
 
 	private Vector pos_;
 
@@ -205,25 +205,25 @@ public sealed class SplineMoveNotify : IMessage<SplineMoveNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (pos_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)Pos);
-		}
 		if (PathRatio != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(PathRatio);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(EntityId);
 		}
 		if (PathId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(PathId);
+		}
+		if (pos_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)Pos);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class SplineMoveNotify : IMessage<SplineMoveNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 64u:
+				PathRatio = input.ReadInt32();
+				break;
+			case 72u:
+				PathId = input.ReadInt32();
+				break;
+			case 82u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
 				break;
-			case 24u:
-				PathRatio = input.ReadInt32();
-				break;
-			case 72u:
+			case 96u:
 				EntityId = input.ReadInt64();
-				break;
-			case 80u:
-				PathId = input.ReadInt32();
 				break;
 			}
 		}

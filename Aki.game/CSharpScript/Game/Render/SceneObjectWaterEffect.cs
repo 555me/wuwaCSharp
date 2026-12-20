@@ -108,7 +108,7 @@ public class SceneObjectWaterEffect
 			LastPosition = Vector.Create();
 			IsReady = true;
 			InitTraceInfo();
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)26, "SceneObjectWaterEffect Start", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)26, "SceneObjectWaterEffect Start", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

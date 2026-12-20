@@ -47,11 +47,6 @@ public struct ITalkOptionRogueRandomEvent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkOptionRogueRandomEvent GetRootAsITalkOptionRogueRandomEvent(ByteBuffer _bb)
 	{
 		return GetRootAsITalkOptionRogueRandomEvent(_bb, default);
@@ -73,67 +68,5 @@ public struct ITalkOptionRogueRandomEvent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkOptionRogueRandomEvent> CreateITalkOptionRogueRandomEvent(FlatBufferBuilder builder, ETalkOptionParamType Type = ETalkOptionParamType.QteSucceed, int OptionId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddOptionId(builder, OptionId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndITalkOptionRogueRandomEvent(builder);
-	}
-
-	public static void StartITalkOptionRogueRandomEvent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETalkOptionParamType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddOptionId(FlatBufferBuilder builder, int optionId)
-	{
-		builder.AddInt(1, optionId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ITalkOptionRogueRandomEvent> EndITalkOptionRogueRandomEvent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkOptionRogueRandomEvent>(builder.EndTable());
-	}
-
-	public ITalkOptionRogueRandomEventT UnPack()
-	{
-		ITalkOptionRogueRandomEventT talkOptionRogueRandomEventT = new ITalkOptionRogueRandomEventT();
-		UnPackTo(talkOptionRogueRandomEventT);
-		return talkOptionRogueRandomEventT;
-	}
-
-	public void UnPackTo(ITalkOptionRogueRandomEventT _o)
-	{
-		_o.Type = Type;
-		_o.OptionId = OptionId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ITalkOptionRogueRandomEvent> Pack(FlatBufferBuilder builder, ITalkOptionRogueRandomEventT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkOptionRogueRandomEvent(builder, _o.Type, _o.OptionId, _o.NullMask);
 	}
 }

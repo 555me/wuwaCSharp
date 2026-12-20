@@ -444,17 +444,12 @@ public class VehicleMoveComponent : EntityComponent
 
 	public void SetGravityDirectWithoutRotateByNumber(double x, double y, double z, bool clearGround = true)
 	{
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 		TmpVector.X = x;
 		TmpVector.Y = y;
 		TmpVector.Z = z;
 		if (TmpVector.Normalize(9.99999993922529E-09) && !GravityDirectInternal.Equals(TmpVector, 9.999999747378752E-05))
 		{
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("Input", TmpVector);
-			buffer[1] = ("Current", GravityDirectInternal);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "SetGravityDirectWithoutRotateByNumber", (ReadOnlySpan<(string, object)>)buffer);
 			IsStandardGravityInternal = MathUtils.Instance.IsNearlyEqual(TmpVector.Z, -1.0, (double?)null);
 			if (IsStandardGravityInternal)
 			{
@@ -506,7 +501,7 @@ public class VehicleMoveComponent : EntityComponent
 		{
 			if (ForceSpeed.ContainsNaN())
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "ForceSpeed Nan.", new ReadOnlySpan<(string, object)>(("V", (object)ForceSpeed)));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "ForceSpeed Nan.", new ReadOnlySpan<(string, object)>(("V", (object)ForceSpeed)));
 			}
 			else
 			{
@@ -521,7 +516,7 @@ public class VehicleMoveComponent : EntityComponent
 	{
 		if (VectorExtension.ContainsNaN(speed))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "SetForceSpeed Contains NaN", new ReadOnlySpan<(string, object)>(("speed", (object)speed)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "SetForceSpeed Contains NaN", new ReadOnlySpan<(string, object)>(("speed", (object)speed)));
 		}
 		ForceSpeed.DeepCopy(speed);
 		if (ActorComp != null)
@@ -575,7 +570,7 @@ public class VehicleMoveComponent : EntityComponent
 				ref(string, object) reference = ref buffer[2];
 				UeVehicleMovementTickManageComponent? ueMovementMgrComp = UeMovementMgrComp;
 				reference = ("DisableInfo", (ueMovementMgrComp != null) ? ((EntityComponent)ueMovementMgrComp).DumpDisableInfo() : null);
-				instance.Info((ELogModule)243, (ELogAuthor)73, "关闭移动组件Tick时已经有人Disable了, 保持不变", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)246, (ELogAuthor)73, "关闭移动组件Tick时已经有人Disable了, 保持不变", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -780,7 +775,7 @@ public class VehicleMoveComponent : EntityComponent
 			UKuroVehicleMovementComponent? vehicleMovement2 = VehicleMovement;
 			reference = ("OldState", (vehicleMovement2 != null) ? new Nullable(vehicleMovement2.MotorSubState) : ((Nullable)null));
 			buffer[3] = ("NewState", subState);
-			instance.Info((ELogModule)308, (ELogAuthor)6, "SetMotorSubState", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)311, (ELogAuthor)6, "SetMotorSubState", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (VehicleMovement != null)
 		{

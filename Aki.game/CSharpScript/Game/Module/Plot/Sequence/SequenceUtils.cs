@@ -2,6 +2,7 @@ using System;
 using AkiClient.Game.Aki.Character.BaseSeqCharacter;
 using AkiClient.Game.Aki.Character.Vehicle.Seq;
 using AkiClient.Game.Aki.Sequence.Interface;
+using AkiClient.Game.Aki.Sequence.Manager;
 using AkiClient.Game.Aki.Sequence.Seq_BP;
 using AkiClient.Game.Aki.Sequence.Seq_BP.BpSeqCustom;
 using UnrealEngine;
@@ -53,6 +54,24 @@ public class SequenceUtils : IStaticVariableResetter
 		{
 			return false;
 		}
+		return true;
+	}
+
+	public static bool TryGetSequenceVelocityCmPerSecond(AActor? actor, out float velocityCmPerSecond)
+	{
+		velocityCmPerSecond = 0f;
+		if (actor == null || !((UnrealObject)actor).IsValid() || !(actor is IBPI_SequenceVelocity_C iBPI_SequenceVelocity_C))
+		{
+			return false;
+		}
+		float Velocity = 0f;
+		iBPI_SequenceVelocity_C.GetSequenceVelocity(ref Velocity);
+		float num = Velocity * 100f;
+		if (Velocity <= 0f || float.IsNaN(Velocity) || float.IsInfinity(Velocity) || num <= 0f || float.IsNaN(num) || float.IsInfinity(num))
+		{
+			return false;
+		}
+		velocityCmPerSecond = num;
 		return true;
 	}
 

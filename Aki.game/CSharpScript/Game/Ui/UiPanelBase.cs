@@ -3629,7 +3629,7 @@ public class UiPanelBase : ComponentAction
 		return RootItem.IsUIActiveInHierarchy();
 	}
 
-	public void SetUiActive(bool visibility)
+	public virtual void SetUiActive(bool visibility)
 	{
 		if (RootItem != null && ((UnrealObject)RootItem).IsValid())
 		{
@@ -3802,10 +3802,6 @@ public class UiPanelBase : ComponentAction
 
 	private void DestroyActor()
 	{
-		if (SkipDestroyActor)
-		{
-			return;
-		}
 		AUIBaseActor? originalActor = _originalActor;
 		if (originalActor != null && ((UnrealObject)originalActor).IsValid())
 		{
@@ -3815,6 +3811,10 @@ public class UiPanelBase : ComponentAction
 		if (rootActor != null && ((UnrealObject)rootActor).IsValid())
 		{
 			RootActor.OnPreDestroyed.Remove((Action<AActor>)DestroyCheck);
+		}
+		if (SkipDestroyActor)
+		{
+			return;
 		}
 		if (!DestroyOverride())
 		{
@@ -3845,7 +3845,7 @@ public class UiPanelBase : ComponentAction
 	{
 		if (!IsDestroyOrDestroying && !WaitToDestroy)
 		{
-			Log.Instance.Error((ELogModule)69, (ELogAuthor)38, "对象已销毁,生命周期不同步请检查", new ReadOnlySpan<(string, object)>(("Ts类名", (object)GetType().Name)));
+			Log.Instance.Error((ELogModule)71, (ELogAuthor)38, "对象已销毁,生命周期不同步请检查", new ReadOnlySpan<(string, object)>(("Ts类名", (object)GetType().Name)));
 		}
 	}
 
@@ -3964,7 +3964,7 @@ public class UiPanelBase : ComponentAction
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Name", GetType().Name);
 			buffer[1] = ("ComponentId", item.Item1);
-			instance.Error((ELogModule)69, (ELogAuthor)21, "检查BtnBindInfo中的项是否没有在ComponentsRegisterInfo中注册", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)71, (ELogAuthor)21, "检查BtnBindInfo中的项是否没有在ComponentsRegisterInfo中注册", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -4523,7 +4523,7 @@ public class UiPanelBase : ComponentAction
 
 	public virtual UUIItem[]? GetGuideUiItemAndUiItemForShowEx(string[] configParams)
 	{
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "引导步骤已配置的聚焦界面未实现GetGuideUiItemEx函数", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "引导步骤已配置的聚焦界面未实现GetGuideUiItemEx函数", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 

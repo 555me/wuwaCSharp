@@ -13,9 +13,9 @@ public sealed class PbGetRoleListNotify : IMessage<PbGetRoleListNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleListFieldNumber = 5;
+	public const int RoleListFieldNumber = 6;
 
-	private static readonly FieldCodec<roleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<roleInfo>(42u, roleInfo.Parser);
+	private static readonly FieldCodec<roleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<roleInfo>(50u, roleInfo.Parser);
 
 	private readonly RepeatedField<roleInfo> roleList_ = new RepeatedField<roleInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PbGetRoleListNotify : IMessage<PbGetRoleListNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

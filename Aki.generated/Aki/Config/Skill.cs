@@ -311,6 +311,32 @@ public struct Skill : IFlatbufferObject
 		}
 	}
 
+	public string SkillVideo
+	{
+		get
+		{
+			int num = __p.__offset(50);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public string SkillVideoFemale
+	{
+		get
+		{
+			int num = __p.__offset(52);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -499,6 +525,26 @@ public struct Skill : IFlatbufferObject
 			return null;
 		}
 		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
+	public Span<byte> GetSkillVideoBytes()
+	{
+		return __p.__vector_as_span<byte>(50, 1);
+	}
+
+	public byte[] GetSkillVideoArray()
+	{
+		return __p.__vector_as_array<byte>(50) ?? Array.Empty<byte>();
+	}
+
+	public Span<byte> GetSkillVideoFemaleBytes()
+	{
+		return __p.__vector_as_span<byte>(52, 1);
+	}
+
+	public byte[] GetSkillVideoFemaleArray()
+	{
+		return __p.__vector_as_array<byte>(52) ?? Array.Empty<byte>();
 	}
 
 	public long[] BuffList()

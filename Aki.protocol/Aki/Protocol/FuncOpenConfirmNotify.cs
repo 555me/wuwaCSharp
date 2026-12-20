@@ -11,7 +11,7 @@ public sealed class FuncOpenConfirmNotify : IMessage<FuncOpenConfirmNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FuncInfoFieldNumber = 9;
+	public const int FuncInfoFieldNumber = 3;
 
 	private ByteString funcInfo_ = ByteString.Empty;
 
@@ -126,7 +126,7 @@ public sealed class FuncOpenConfirmNotify : IMessage<FuncOpenConfirmNotify>, IMe
 	{
 		if (FuncInfo.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)26);
 			output.WriteBytes(FuncInfo);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FuncOpenConfirmNotify : IMessage<FuncOpenConfirmNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

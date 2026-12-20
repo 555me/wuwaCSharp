@@ -13,23 +13,23 @@ public sealed class MotorFightRoundInfoNotify : IMessage<MotorFightRoundInfoNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PassSubLevelIndexFieldNumber = 12;
+	public const int PassSubLevelIndexFieldNumber = 3;
 
 	private int passSubLevelIndex_;
 
-	public const int PlayerHpFieldNumber = 6;
+	public const int PlayerHpFieldNumber = 7;
 
 	private int playerHp_;
 
-	public const int BuffsFieldNumber = 1;
+	public const int BuffsFieldNumber = 13;
 
-	private static readonly FieldCodec<MotorFightRoundBuffPb> _repeated_buffs_codec = FieldCodec.ForMessage<MotorFightRoundBuffPb>(10u, MotorFightRoundBuffPb.Parser);
+	private static readonly FieldCodec<MotorFightRoundBuffPb> _repeated_buffs_codec = FieldCodec.ForMessage<MotorFightRoundBuffPb>(106u, MotorFightRoundBuffPb.Parser);
 
 	private readonly RepeatedField<MotorFightRoundBuffPb> buffs_ = new RepeatedField<MotorFightRoundBuffPb>();
 
-	public const int CollectionsFieldNumber = 4;
+	public const int CollectionsFieldNumber = 9;
 
-	private static readonly FieldCodec<MotorFightRoundCollectionPb> _repeated_collections_codec = FieldCodec.ForMessage<MotorFightRoundCollectionPb>(34u, MotorFightRoundCollectionPb.Parser);
+	private static readonly FieldCodec<MotorFightRoundCollectionPb> _repeated_collections_codec = FieldCodec.ForMessage<MotorFightRoundCollectionPb>(74u, MotorFightRoundCollectionPb.Parser);
 
 	private readonly RepeatedField<MotorFightRoundCollectionPb> collections_ = new RepeatedField<MotorFightRoundCollectionPb>();
 
@@ -43,17 +43,17 @@ public sealed class MotorFightRoundInfoNotify : IMessage<MotorFightRoundInfoNoti
 
 	private int refreshCollectionTimes_;
 
-	public const int BossIdsFieldNumber = 3;
+	public const int BossIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_bossIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_bossIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> bossIds_ = new RepeatedField<int>();
 
-	public const int GameTimeFieldNumber = 11;
+	public const int GameTimeFieldNumber = 4;
 
 	private int gameTime_;
 
-	public const int ScoreFieldNumber = 9;
+	public const int ScoreFieldNumber = 2;
 
 	private int score_;
 
@@ -298,34 +298,34 @@ public sealed class MotorFightRoundInfoNotify : IMessage<MotorFightRoundInfoNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		buffs_.WriteTo(ref output, _repeated_buffs_codec);
 		bossIds_.WriteTo(ref output, _repeated_bossIds_codec);
-		collections_.WriteTo(ref output, _repeated_collections_codec);
-		if (PlayerHp != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(PlayerHp);
-		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Score);
 		}
+		if (PassSubLevelIndex != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(PassSubLevelIndex);
+		}
+		if (GameTime != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(GameTime);
+		}
+		if (PlayerHp != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(PlayerHp);
+		}
+		collections_.WriteTo(ref output, _repeated_collections_codec);
 		if (RefreshCollectionTimes != 0)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteInt32(RefreshCollectionTimes);
 		}
-		if (GameTime != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(GameTime);
-		}
-		if (PassSubLevelIndex != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(PassSubLevelIndex);
-		}
+		buffs_.WriteTo(ref output, _repeated_buffs_codec);
 		enemyBuffs_.WriteTo(ref output, _repeated_enemyBuffs_codec);
 		if (_unknownFields != null)
 		{
@@ -422,30 +422,30 @@ public sealed class MotorFightRoundInfoNotify : IMessage<MotorFightRoundInfoNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
 			case 10u:
-				buffs_.AddEntriesFrom(ref input, _repeated_buffs_codec);
-				break;
-			case 24u:
-			case 26u:
 				bossIds_.AddEntriesFrom(ref input, _repeated_bossIds_codec);
 				break;
-			case 34u:
-				collections_.AddEntriesFrom(ref input, _repeated_collections_codec);
+			case 16u:
+				Score = input.ReadInt32();
 				break;
-			case 48u:
+			case 24u:
+				PassSubLevelIndex = input.ReadInt32();
+				break;
+			case 32u:
+				GameTime = input.ReadInt32();
+				break;
+			case 56u:
 				PlayerHp = input.ReadInt32();
 				break;
-			case 72u:
-				Score = input.ReadInt32();
+			case 74u:
+				collections_.AddEntriesFrom(ref input, _repeated_collections_codec);
 				break;
 			case 80u:
 				RefreshCollectionTimes = input.ReadInt32();
 				break;
-			case 88u:
-				GameTime = input.ReadInt32();
-				break;
-			case 96u:
-				PassSubLevelIndex = input.ReadInt32();
+			case 106u:
+				buffs_.AddEntriesFrom(ref input, _repeated_buffs_codec);
 				break;
 			case 114u:
 				enemyBuffs_.AddEntriesFrom(ref input, _repeated_enemyBuffs_codec);

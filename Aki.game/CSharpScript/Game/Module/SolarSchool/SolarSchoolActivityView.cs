@@ -89,7 +89,7 @@ public class SolarSchoolActivityView : ActivitySubViewBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("view", solarSchoolActivityView.GetType().Name);
 					buffer[1] = ("index", 8);
-					instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院入口缺少 Spine 组件", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院入口缺少 Spine 组件", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -99,7 +99,7 @@ public class SolarSchoolActivityView : ActivitySubViewBase
 					_003CspineItem_003E5__3 = (UUIItem)(object)((obj is UUIItem) ? obj : null);
 					if (_003CspineItem_003E5__3 == null || !((UnrealObject)_003CspineItem_003E5__3).IsValid())
 					{
-						Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院入口 Spine 缺少 UI 节点", new ReadOnlySpan<(string, object)>(("view", (object)solarSchoolActivityView.GetType().Name)));
+						Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院入口 Spine 缺少 UI 节点", new ReadOnlySpan<(string, object)>(("view", (object)solarSchoolActivityView.GetType().Name)));
 					}
 					else
 					{
@@ -127,7 +127,7 @@ public class SolarSchoolActivityView : ActivitySubViewBase
 						buffer2[0] = ("view", solarSchoolActivityView.GetType().Name);
 						buffer2[1] = ("atlasResourceId", text);
 						buffer2[2] = ("skeletonDataResourceId", text2);
-						instance2.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院入口 Spine 未配置资源", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院入口 Spine 未配置资源", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 				}
 				goto end_IL_000e;
@@ -142,7 +142,7 @@ public class SolarSchoolActivityView : ActivitySubViewBase
 						buffer3[0] = ("view", solarSchoolActivityView.GetType().Name);
 						buffer3[1] = ("atlasPath", _003CatlasPath_003E5__4);
 						buffer3[2] = ("skeletonDataPath", _003CskeletonDataPath_003E5__5);
-						instance3.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院入口 Spine 资源加载失败", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院入口 Spine 资源加载失败", (ReadOnlySpan<(string, object)>)buffer3);
 					}
 					else if (!((USpineSkeletonComponent)_003Cspine_003E5__2).HasAnimation("start") || !((USpineSkeletonComponent)_003Cspine_003E5__2).HasAnimation("idle"))
 					{
@@ -152,7 +152,7 @@ public class SolarSchoolActivityView : ActivitySubViewBase
 						buffer4[1] = ("skeletonDataPath", _003CskeletonDataPath_003E5__5);
 						buffer4[2] = ("startAnimation", "start");
 						buffer4[3] = ("idleAnimation", "idle");
-						instance4.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院入口 Spine 缺少动画", (ReadOnlySpan<(string, object)>)buffer4);
+						instance4.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院入口 Spine 缺少动画", (ReadOnlySpan<(string, object)>)buffer4);
 					}
 					else
 					{

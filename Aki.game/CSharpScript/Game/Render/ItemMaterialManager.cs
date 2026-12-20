@@ -108,7 +108,7 @@ public class ItemMaterialManager : Singleton
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)33, "单体交互物材质控制器队列已经没有目标控制器，卸载失败", new ReadOnlySpan<(string, object)>(("handle", (object)num)));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)33, "单体交互物材质控制器队列已经没有目标控制器，卸载失败", new ReadOnlySpan<(string, object)>(("handle", (object)num)));
 			}
 			ItemMaterialDataMap? dataMap = DataMap;
 			if (dataMap == null || !((UnrealObject)dataMap).IsValid())
@@ -134,12 +134,12 @@ public class ItemMaterialManager : Singleton
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)33, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)33, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
 			return -1;
 		}
 		if (materialData == null || !((UnrealObject)materialData).IsValid())
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)33, "想要添加单体交互物材质控制器，但是传入的Data是无效的", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)33, "想要添加单体交互物材质控制器，但是传入的Data是无效的", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
 			return -1;
 		}
 		ItemMaterialDataMap? dataMap = DataMap;
@@ -182,7 +182,7 @@ public class ItemMaterialManager : Singleton
 	{
 		if (AllActorControllerInfoMap == null)
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)33, "不满足删除单体交互物材质控制器的条件，返回false", new ReadOnlySpan<(string, object)>(("handle", (object)(-1))));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)33, "不满足删除单体交互物材质控制器的条件，返回false", new ReadOnlySpan<(string, object)>(("handle", (object)(-1))));
 			return false;
 		}
 		foreach (var (item, itemMaterialActorController2) in AllActorControllerInfoMap)
@@ -204,7 +204,7 @@ public class ItemMaterialManager : Singleton
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)33, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)33, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
 			return -1;
 		}
 		int num = 0;

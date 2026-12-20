@@ -11,11 +11,11 @@ public sealed class HitRequest : IMessage<HitRequest>, IMessage, IEquatable<HitR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 8;
+	public const int CombatCommonFieldNumber = 1;
 
 	private CombatCommon combatCommon_;
 
-	public const int HitInfoFieldNumber = 7;
+	public const int HitInfoFieldNumber = 8;
 
 	private HitInformation hitInfo_;
 
@@ -178,15 +178,15 @@ public sealed class HitRequest : IMessage<HitRequest>, IMessage, IEquatable<HitR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (hitInfo_ != null)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)HitInfo);
-		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)CombatCommon);
+		}
+		if (hitInfo_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)HitInfo);
 		}
 		if (SkillMessageId != 0L)
 		{
@@ -273,19 +273,19 @@ public sealed class HitRequest : IMessage<HitRequest>, IMessage, IEquatable<HitR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
-				if (hitInfo_ == null)
-				{
-					HitInfo = new HitInformation();
-				}
-				input.ReadMessage((IMessage)(object)HitInfo);
-				break;
-			case 66u:
+			case 10u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
+				break;
+			case 66u:
+				if (hitInfo_ == null)
+				{
+					HitInfo = new HitInformation();
+				}
+				input.ReadMessage((IMessage)(object)HitInfo);
 				break;
 			case 96u:
 				SkillMessageId = input.ReadInt64();

@@ -27,10 +27,10 @@ public class BulletLogicReboundController : BulletLogicController<LogicDataRebou
 
 	public override void BulletLogicAction(BulletInfo? otherBulletInfo = null)
 	{
-		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
@@ -49,8 +49,8 @@ public class BulletLogicReboundController : BulletLogicController<LogicDataRebou
 		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0309: Unknown result type (might be due to invalid IL or missing references)
 		int reboundChannel = otherBulletInfo.BulletDataMain.Logic.ReboundChannel;
 		if ((LogicController.ReboundBitMask & reboundChannel) <= 0)
 		{
@@ -83,7 +83,7 @@ public class BulletLogicReboundController : BulletLogicController<LogicDataRebou
 		if (LogicController.ScreenShake != (TSoftClassPtr<UCameraShakeBase>)null)
 		{
 			TSoftClassPtr<UObject> val6 = LogicController.ScreenShake.As<UObject>();
-			if (UKismetSystemLibrary.IsValidSoftClassReference(ref val6) && CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(BulletInfo.AttackerHandle))
+			if (UKismetSystemLibrary.IsValidSoftClassReference(ref val6) && CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(BulletInfo.AttackerHandle) && BulletUtil.CheckAttackerAiControlEffective(BulletInfo))
 			{
 				ResourceSystem.Instance.LoadAsync<UClass>(((FSoftObjectPtr)LogicController.ScreenShake).ToAssetPathName(), (Action<UClass, string>)((UClass? shakeType, string path) =>
 				{
@@ -96,7 +96,7 @@ public class BulletLogicReboundController : BulletLogicController<LogicDataRebou
 				}), 100, "js_undefined");
 			}
 		}
-		if ((UnrealScriptStructProxy)(object)LogicController.CameraModified != (UnrealScriptStructProxy)null)
+		if ((UnrealScriptStructProxy)(object)LogicController.CameraModified != (UnrealScriptStructProxy)null && (LogicController.CameraModified.摄像机配置.IsAiControlModifier || !CameraUtility.CheckIsAiControlRole((Entity?)(object)BulletInfo.AttackerHandle?.Entity)))
 		{
 			((Entity)CameraController.Instance.MainModel.FightCamera).GetComponent<FightCameraLogicComponent>().ApplyCameraModify(null, LogicController.CameraModified.持续时间, LogicController.CameraModified.淡入时间, LogicController.CameraModified.淡出时间, LogicController.CameraModified.摄像机配置, null);
 		}

@@ -21,11 +21,6 @@ public struct IGameplayPose3Interact : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGameplayPose3Interact GetRootAsIGameplayPose3Interact(ByteBuffer _bb)
 	{
 		return GetRootAsIGameplayPose3Interact(_bb, default);
@@ -47,53 +42,5 @@ public struct IGameplayPose3Interact : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGameplayPose3Interact> CreateIGameplayPose3Interact(FlatBufferBuilder builder, ELeisureInteract Type = ELeisureInteract.CustomSkill)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIGameplayPose3Interact(builder);
-	}
-
-	public static void StartIGameplayPose3Interact(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELeisureInteract type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IGameplayPose3Interact> EndIGameplayPose3Interact(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGameplayPose3Interact>(builder.EndTable());
-	}
-
-	public IGameplayPose3InteractT UnPack()
-	{
-		IGameplayPose3InteractT gameplayPose3InteractT = new IGameplayPose3InteractT();
-		UnPackTo(gameplayPose3InteractT);
-		return gameplayPose3InteractT;
-	}
-
-	public void UnPackTo(IGameplayPose3InteractT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IGameplayPose3Interact> Pack(FlatBufferBuilder builder, IGameplayPose3InteractT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGameplayPose3Interact(builder, _o.Type);
 	}
 }

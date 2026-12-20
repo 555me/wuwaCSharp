@@ -13,13 +13,13 @@ public sealed class PayShopItemUpdateResponse : IMessage<PayShopItemUpdateRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemsFieldNumber = 9;
+	public const int ItemsFieldNumber = 15;
 
-	private static readonly FieldCodec<PayShopItem> _repeated_items_codec = FieldCodec.ForMessage<PayShopItem>(74u, PayShopItem.Parser);
+	private static readonly FieldCodec<PayShopItem> _repeated_items_codec = FieldCodec.ForMessage<PayShopItem>(122u, PayShopItem.Parser);
 
 	private readonly RepeatedField<PayShopItem> items_ = new RepeatedField<PayShopItem>();
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
@@ -144,7 +144,7 @@ public sealed class PayShopItemUpdateResponse : IMessage<PayShopItemUpdateRespon
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		items_.WriteTo(ref output, _repeated_items_codec);
@@ -205,10 +205,10 @@ public sealed class PayShopItemUpdateResponse : IMessage<PayShopItemUpdateRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 74u:
+			case 122u:
 				items_.AddEntriesFrom(ref input, _repeated_items_codec);
 				break;
 			}

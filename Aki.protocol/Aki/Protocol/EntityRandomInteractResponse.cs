@@ -11,11 +11,11 @@ public sealed class EntityRandomInteractResponse : IMessage<EntityRandomInteract
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int InteractingFieldNumber = 15;
+	public const int InteractingFieldNumber = 4;
 
 	private bool interacting_;
 
@@ -151,15 +151,15 @@ public sealed class EntityRandomInteractResponse : IMessage<EntityRandomInteract
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (Interacting)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(Interacting);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityRandomInteractResponse : IMessage<EntityRandomInteract
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 120u:
+			case 32u:
 				Interacting = input.ReadBool();
+				break;
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class SurvivorsMonsterConsecutiveKillsNotify : IMessage<SurvivorsM
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConsecutiveKillCountFieldNumber = 13;
+	public const int ConsecutiveKillCountFieldNumber = 3;
 
 	private int consecutiveKillCount_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsMonsterConsecutiveKillsNotify : IMessage<SurvivorsM
 	{
 		if (ConsecutiveKillCount != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ConsecutiveKillCount);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SurvivorsMonsterConsecutiveKillsNotify : IMessage<SurvivorsM
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

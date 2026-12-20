@@ -34,11 +34,6 @@ public struct IMechascoutDragLongPress : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMechascoutDragLongPress GetRootAsIMechascoutDragLongPress(ByteBuffer _bb)
 	{
 		return GetRootAsIMechascoutDragLongPress(_bb, default);
@@ -60,60 +55,5 @@ public struct IMechascoutDragLongPress : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMechascoutDragLongPress> CreateIMechascoutDragLongPress(FlatBufferBuilder builder, EMechascoutDragType Type = EMechascoutDragType.Instant, float LongPressDuration = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLongPressDuration(builder, LongPressDuration);
-		AddType(builder, Type);
-		return EndIMechascoutDragLongPress(builder);
-	}
-
-	public static void StartIMechascoutDragLongPress(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMechascoutDragType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLongPressDuration(FlatBufferBuilder builder, float longPressDuration)
-	{
-		builder.AddFloat(1, longPressDuration, 0.0);
-	}
-
-	public static Offset<IMechascoutDragLongPress> EndIMechascoutDragLongPress(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMechascoutDragLongPress>(builder.EndTable());
-	}
-
-	public IMechascoutDragLongPressT UnPack()
-	{
-		IMechascoutDragLongPressT mechascoutDragLongPressT = new IMechascoutDragLongPressT();
-		UnPackTo(mechascoutDragLongPressT);
-		return mechascoutDragLongPressT;
-	}
-
-	public void UnPackTo(IMechascoutDragLongPressT _o)
-	{
-		_o.Type = Type;
-		_o.LongPressDuration = LongPressDuration;
-	}
-
-	public static Offset<IMechascoutDragLongPress> Pack(FlatBufferBuilder builder, IMechascoutDragLongPressT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMechascoutDragLongPress(builder, _o.Type, _o.LongPressDuration);
 	}
 }

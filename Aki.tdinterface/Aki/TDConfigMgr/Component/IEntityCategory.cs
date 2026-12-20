@@ -443,11 +443,43 @@ public class IEntityCategory
 		}
 	}
 
+	public virtual EMonsterChaseType? MonsterChaseType
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.MonsterChaseType;
+			}
+			return PocoInterface?.MonsterChaseType;
+		}
+		set
+		{
+			GetOrCreatePoco().MonsterChaseType = value;
+		}
+	}
+
+	public virtual EAbilityTransferGameplay? AbilityTransferType
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.AbilityTransferType;
+			}
+			return PocoInterface?.AbilityTransferType;
+		}
+		set
+		{
+			GetOrCreatePoco().AbilityTransferType = value;
+		}
+	}
+
 	private IEntityCategory_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IEntityCategory 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IEntityCategory_SetValue());
 	}
@@ -506,7 +538,9 @@ public class IEntityCategory
 			RaceType = RaceType,
 			ProfessionType = ProfessionType,
 			GenderType = GenderType,
-			CollectiblesDetectionId = CollectiblesDetectionId
+			CollectiblesDetectionId = CollectiblesDetectionId,
+			MonsterChaseType = MonsterChaseType,
+			AbilityTransferType = AbilityTransferType
 		};
 	}
 
@@ -625,6 +659,14 @@ public class IEntityCategory
 			return false;
 		}
 		if (configCategory.CollectiblesDetectionId.HasValue && configCategory.CollectiblesDetectionId != CollectiblesDetectionId)
+		{
+			return false;
+		}
+		if (configCategory.MonsterChaseType.HasValue && configCategory.MonsterChaseType != MonsterChaseType)
+		{
+			return false;
+		}
+		if (configCategory.AbilityTransferType.HasValue && configCategory.AbilityTransferType != AbilityTransferType)
 		{
 			return false;
 		}

@@ -13,13 +13,13 @@ public sealed class RoverRogueTaskRewardTakeRequest : IMessage<RoverRogueTaskRew
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int RewardIdsFieldNumber = 11;
+	public const int RewardIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> rewardIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class RoverRogueTaskRewardTakeRequest : IMessage<RoverRogueTaskRew
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
 		rewardIds_.WriteTo(ref output, _repeated_rewardIds_codec);
@@ -205,11 +205,11 @@ public sealed class RoverRogueTaskRewardTakeRequest : IMessage<RoverRogueTaskRew
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 88u:
-			case 90u:
+			case 120u:
+			case 122u:
 				rewardIds_.AddEntriesFrom(ref input, _repeated_rewardIds_codec);
 				break;
 			}

@@ -126,7 +126,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 		int? availableRouteNpc = NpcVehicleRiderController.Instance.GetAvailableRouteNpc(VehicleEntityId);
 		if (!availableRouteNpc.HasValue)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:无可用移动目标乘客", new ReadOnlySpan<(string, object)>(("VehicleEntityId", (object)VehicleEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:无可用移动目标乘客", new ReadOnlySpan<(string, object)>(("VehicleEntityId", (object)VehicleEntityId)));
 			FailExecute();
 			return;
 		}
@@ -137,7 +137,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("VehicleEntityId", VehicleEntityId);
 			buffer[1] = ("NpcEntityId", availableRouteNpc);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:乘客未登记有效样条", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:乘客未登记有效样条", (ReadOnlySpan<(string, object)>)buffer);
 			FailExecute();
 			return;
 		}
@@ -148,7 +148,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("VehicleEntityId", VehicleEntityId);
 			buffer2[1] = ("SplinePbDataId", npcTargetSplinePbDataId);
-			instance3.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:激活样条路线失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:激活样条路线失败", (ReadOnlySpan<(string, object)>)buffer2);
 			FailExecute();
 			return;
 		}
@@ -156,7 +156,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 		MoveComp = ((EntityComponent)charActorComp).Entity.GetComponent<BaseMoveComponent>();
 		if (MoveComp == null)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:载具缺少移动组件", new ReadOnlySpan<(string, object)>(("VehicleEntityId", (object)VehicleEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:载具缺少移动组件", new ReadOnlySpan<(string, object)>(("VehicleEntityId", (object)VehicleEntityId)));
 			FailExecute(releaseServedNpc: true);
 			return;
 		}
@@ -208,7 +208,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("VehicleEntityId", VehicleEntityId);
 			buffer[1] = ("ServedNpcEntityId", ServedNpcEntityId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:被服务NPC实体失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:被服务NPC实体失效", (ReadOnlySpan<(string, object)>)buffer);
 			NpcVehicleRiderController.Instance.ReleaseVehicle(ServedNpcEntityId);
 			FailExecute();
 		}
@@ -218,7 +218,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("VehicleEntityId", VehicleEntityId);
 			buffer2[1] = ("ServedNpcEntityId", ServedNpcEntityId);
-			instance2.Warn((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 样条移动超时, 按到达终点收尾", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 样条移动超时, 按到达终点收尾", (ReadOnlySpan<(string, object)>)buffer2);
 			ConcludeAtEndpoint();
 		}
 	}
@@ -281,7 +281,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("VehicleEntityId", VehicleEntityId);
 			buffer[1] = ("SplinePbDataId", splinePbDataId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:NPC移动组件初始化样条失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:NPC移动组件初始化样条失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		if (gameSplineComponent.PathPoint.Count < 2)
@@ -290,7 +290,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("VehicleEntityId", VehicleEntityId);
 			buffer2[1] = ("SplinePbDataId", splinePbDataId);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:NPC移动组件样条点数量不足", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 失败:NPC移动组件样条点数量不足", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		List<MoveCharacterPoint> list = new List<MoveCharacterPoint>();
@@ -319,7 +319,7 @@ public class TsTaskVehicleMoveAlongRoute : TsTaskAbortImmediatelyBase, IUnrealUO
 		buffer3[3] = ("主锚点数量", num);
 		buffer3[4] = ("起始点Index", num2);
 		buffer3[5] = ("载具位置", characterActorComponent?.ActorLocationProxy);
-		instance3.Info((ELogModule)243, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 创建移动配置完成", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)246, (ELogAuthor)104, "[TsTaskVehicleMoveAlongRoute] 创建移动配置完成", (ReadOnlySpan<(string, object)>)buffer3);
 		return new MoveCharacterConfig
 		{
 			Points = OneOf<MoveCharacterPoint, IList<MoveCharacterPoint>>.op_Implicit((IList<MoveCharacterPoint>)list),

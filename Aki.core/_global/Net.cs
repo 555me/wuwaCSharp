@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using Aki.Core.Net;
+using Aki.Core.Net.Channel;
 using Aki.Protocol;
 using CSharpScript.Core.Common;
 using CSharpScript.Core.Extensions;
@@ -14,7 +16,7 @@ using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
 using UnrealEngine;
 
-public class Net : Singleton
+public class Net : Singleton, INetChannelEvents
 {
 	public enum EMsgTypeIndex
 	{
@@ -69,7 +71,7 @@ public class Net : Singleton
 		Rsa
 	}
 
-	private enum EKcpConnectStatus
+	private enum ENetConnectStatus
 	{
 		NoConnect,
 		Connecting,
@@ -137,7 +139,7 @@ public class Net : Singleton
 
 		private readonly bool IsPausedInternal;
 
-		private readonly EMessageId MessageId;
+		public readonly EMessageId MessageId;
 
 		private readonly long ReceivedTimeMs;
 
@@ -147,7 +149,7 @@ public class Net : Singleton
 
 		private readonly IMessageCallBack? Handle;
 
-		private readonly IMessage? Message;
+		public readonly IMessage? Message;
 
 		public CallbackQueueItem(WrappedCallback callback, EMessageId messageId, bool isPaused)
 		{
@@ -375,7 +377,7 @@ public class Net : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCallAsync_003Ed__105 : IAsyncStateMachine
+	private struct _003CCallAsync_003Ed__128 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -421,7 +423,7 @@ public class Net : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CCallAsync_003Ed__105>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CCallAsync_003Ed__128>(ref val, ref this);
 						return;
 					}
 				}
@@ -464,7 +466,7 @@ public class Net : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CConnectAsync_003Ed__92 : IAsyncStateMachine
+	private struct _003CConnectAsync_003Ed__115 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -511,7 +513,7 @@ public class Net : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<EConnectResult>, _003CConnectAsync_003Ed__92>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<EConnectResult>, _003CConnectAsync_003Ed__115>(ref val, ref this);
 						return;
 					}
 				}
@@ -552,6 +554,10 @@ public class Net : Singleton
 		}
 	}
 
+	private NetChannelContext? ChannelContextInternal;
+
+	private bool SessionUseTcp;
+
 	public const bool ENABLE_NET_STAT = true;
 
 	public const bool ENABLE_NET_LOG = true;
@@ -571,8 +577,6 @@ public class Net : Singleton
 	private long LastReceiveTimeMsInternal;
 
 	public bool UseBudget = true;
-
-	private UKuroKcpClient? KcpClient;
 
 	[StaticVariableRuleIgnore]
 	private static readonly Random SharedRandom;
@@ -615,7 +619,7 @@ public class Net : Singleton
 
 	private int DownStreamSeqNo;
 
-	private EKcpConnectStatus KcpConnectStatus;
+	private ENetConnectStatus ConnectStatus;
 
 	private EServerLoginState LoginState;
 
@@ -637,6 +641,8 @@ public class Net : Singleton
 
 	private TNetworkErrorHandle NetErrorHandle;
 
+	private GameBudgetInterfaceController? OnceTaskOwner;
+
 	private CallbackQueueItem? CurrentProcessedCallback;
 
 	private readonly LinkedList<CallbackQueueItem> CallbackList = new LinkedList<CallbackQueueItem>(new CallbackQueueItem((CallbackStatus status) =>
@@ -655,9 +661,17 @@ public class Net : Singleton
 
 	private static Net? _instance;
 
+	private NetChannelContext ChannelContext => ChannelContextInternal;
+
+	public string CurrentChannelName => ChannelContext.Current?.Name ?? "KCP";
+
 	public float RttMs => NetInfo.Instance.RttMs;
 
 	public float LastReceiveTimeMs => LastReceiveTimeMsInternal;
+
+	public int PendingOnceCallbackCount => CallbackList.Count + ((CurrentProcessedCallback != null) ? 1 : 0);
+
+	public int RunnableOnceCallbackCount => (IsNotifyCallbackPausedInternal ? NonePausedCallbackCount : CallbackList.Count) + ((CurrentProcessedCallback != null) ? 1 : 0);
 
 	public static Net Instance
 	{
@@ -670,6 +684,57 @@ public class Net : Singleton
 			}
 			return _instance;
 		}
+	}
+
+	public event Action<bool>? KcpTimeoutFallback;
+
+	void INetChannelEvents.OnConnectSuccess()
+	{
+		OnChannelConnectSuccess();
+	}
+
+	void INetChannelEvents.OnConnectFailed()
+	{
+		OnTcpConnectFailed();
+	}
+
+	void INetChannelEvents.OnTcpConnected()
+	{
+		OnTcpConnected();
+	}
+
+	void INetChannelEvents.OnTcpException(uint errorCode)
+	{
+		OnReceiveTcpException(errorCode);
+	}
+
+	void INetChannelEvents.OnRecResp(int seqNo, short rpcId, ushort messageId, FArrayBuffer message)
+	{
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		OnReceiveResponse(seqNo, rpcId, messageId, message);
+	}
+
+	void INetChannelEvents.OnRecException(int seqNo, short rpcId, uint errorCode, FArrayBuffer message)
+	{
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		OnReceiveException(seqNo, rpcId, errorCode, message);
+	}
+
+	void INetChannelEvents.OnRecPush(int seqNo, ushort messageId, FArrayBuffer message)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		OnReceivePush(seqNo, messageId, message);
+	}
+
+	void INetChannelEvents.OnError(int code1, int code2, int code3, int code4, int code5)
+	{
+		OnError(code1, code2, code3, code4, code5);
+	}
+
+	private void FallbackToKcp()
+	{
+		SessionUseTcp = false;
+		ChannelContext.SwitchToKcp();
 	}
 
 	public void StartReconnecting()
@@ -784,76 +849,48 @@ public class Net : Singleton
 		RemoveRequestMaskHandle = handle;
 	}
 
+	protected override bool OnClear()
+	{
+		OnceTaskOwner?.UnregisterNetOnceTasks();
+		OnceTaskOwner = null;
+		return ((Singleton)this).OnClear();
+	}
+
 	public bool Initialize()
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Expected Obj, but got Unknown
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-		SetKcpConnectStatus(EKcpConnectStatus.NoConnect);
-		KcpClient = new UKuroKcpClient();
+		ChannelContextInternal = new NetChannelContext(this);
+		ChannelContext.IsTickDrivenOutside = true;
+		ChannelContext.IsMultiThreaded = true;
+		SetConnectStatus(ENetConnectStatus.NoConnect);
 		if (Info.Instance.PlatformType == ESourcePlatformType.IOS)
 		{
-			KcpClient.UseNewResolveIp = false;
+			ChannelContext.UseNewResolveIp = false;
 		}
-		KcpClient.IsTickDrivenOutside = true;
-		KcpClient.OnConnectSuccess.Add((Action)OnKcpConnectSuccess);
-		KcpClient.OnRecResp.Bind((Action<int, short, ushort, FArrayBuffer>)OnReceiveResponse);
-		KcpClient.OnRecException.Bind((Action<int, short, uint, FArrayBuffer>)OnReceiveException);
-		KcpClient.OnRecTcpException.Bind((Action<uint>)OnReceiveTcpException);
-		KcpClient.OnRecPush.Bind((Action<int, ushort, FArrayBuffer>)OnReceivePush);
-		KcpClient.OnError.Bind((Action<int, int, int, int, int>)OnError);
-		KcpClient.SetEnType((byte)2, (short)111);
-		KcpClient.SetEnType((byte)2, (short)112);
 		bool disableCrc = false;
 		UKuroVariableFunctionLibrary.GetBoolValue("DisableCrc", ref disableCrc);
 		NetInfo.Instance.DisableCrc = disableCrc;
+		Log.Instance.Info((ELogModule)18, (ELogAuthor)64, "Net force TCP", ("bUseTcpNet", (object)NetChannelSwitch.ForceTcp));
 		RpcId = 0;
 		UpStreamSeqNo = 0;
 		DownStreamSeqNo = 0;
+		SessionUseTcp = false;
 		FillMessageNameAndStatMap(NetDefine.PushMessageIds, "Net.Push", createStat: true);
 		FillMessageNameAndStatMap(NetDefine.RequestMessageIds, "Net.Request", createStat: false);
 		FillMessageNameAndStatMap(NetDefine.ResponseMessageIds, "Net.Response", createStat: true);
 		FillMessageNameAndStatMap(NetDefine.NotifyMessageIds, "Net.Notify", createStat: true);
-		uint num = 1000u;
-		if (KcpClient.RemoteMtu != 0)
-		{
-			num = KcpClient.RemoteMtu;
-		}
-		uint kcpSegmentSize = (num - 24) * 127;
-		KcpClient.SetKcpMtu((int)num);
-		KcpClient.SetKcpSegmentSize((int)kcpSegmentSize);
-		KcpClient.SetKcpWndSize(256, 256);
-		KcpClient.SetKcpNoDelay(1, 10, 2, 1);
-		KcpClient.SetKcpStream(true);
-		NetGameBudgetOnceTaskGroup groupObject = new NetGameBudgetOnceTaskGroup(new FName("NetOnceTaskGroup"), 100, IsCacheQueueEmpty, ConsumeCacheQueue);
-		GameBudgetInterfaceController.Instance.RegisterOnceTaskCustomGroup(groupObject);
+		OnceTaskOwner = GameBudgetInterfaceController.Instance;
+		OnceTaskOwner.RegisterNetOnceTasks(this);
 		return true;
 	}
 
 	public void Tick(float deltaTime)
 	{
-		if (KcpClient != null)
-		{
-			KcpClient.TickOutside(deltaTime);
-		}
+		ChannelContextInternal?.TickOutside(deltaTime);
 	}
 
 	public void InitCanTimerOutMessage(HashSet<ERequestMessageId> messageIdsSet)
 	{
 		CanTimeOutMessages = messageIdsSet;
-	}
-
-	private bool IsCacheQueueEmpty()
-	{
-		if (CallbackList.Count == 0)
-		{
-			return true;
-		}
-		if (IsNotifyCallbackPausedInternal && NonePausedCallbackCount == 0)
-		{
-			return true;
-		}
-		return false;
 	}
 
 	private bool CallCurrentCallback()
@@ -869,7 +906,7 @@ public class Net : Singleton
 		return false;
 	}
 
-	private void ConsumeCacheQueue()
+	internal void ConsumeCacheQueue()
 	{
 		if (CallCurrentCallback())
 		{
@@ -895,9 +932,37 @@ public class Net : Singleton
 		}
 	}
 
+	public bool PeekNextRunnableCallback(out OnceCallbackInfo info)
+	{
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Expected I4, but got Unknown
+		CallbackQueueItem callbackQueueItem = CurrentProcessedCallback;
+		if (callbackQueueItem == null)
+		{
+			LinkedNode<CallbackQueueItem> linkedNode = CallbackList.GetHeadNextNode();
+			while (linkedNode != null && IsNotifyCallbackPausedInternal)
+			{
+				CallbackQueueItem? element = linkedNode.Element;
+				if (element == null || !element.IsPaused())
+				{
+					break;
+				}
+				linkedNode = linkedNode.Next;
+			}
+			callbackQueueItem = linkedNode?.Element;
+		}
+		if (callbackQueueItem == null)
+		{
+			info = default;
+			return false;
+		}
+		info = new OnceCallbackInfo((int)callbackQueueItem.MessageId, callbackQueueItem.Message);
+		return true;
+	}
+
 	public void Connect(string ip, int port, TConnectResultCallback callback, int timeoutMsPerTry, int retryCount)
 	{
-		if (!CanKcpConnect())
+		if (!CanConnect())
 		{
 			Log.Instance.Error((ELogModule)18, (ELogAuthor)8, "已经连接或者正在连接中", default(ReadOnlySpan<(string, object)>));
 			callback(EConnectResult.Other);
@@ -912,13 +977,13 @@ public class Net : Singleton
 		DoConnect();
 	}
 
-	[AsyncStateMachine(typeof(_003CConnectAsync_003Ed__92))]
+	[AsyncStateMachine(typeof(_003CConnectAsync_003Ed__115))]
 	public UniTask<EConnectResult> ConnectAsync(string ip, int port, int timeoutMsPerTry, int retryCount)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CConnectAsync_003Ed__92 obj = default;
+		_003CConnectAsync_003Ed__115 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<EConnectResult>.Create();
 		obj._003C_003E4__this = this;
 		obj.ip = ip;
@@ -926,14 +991,14 @@ public class Net : Singleton
 		obj.timeoutMsPerTry = timeoutMsPerTry;
 		obj.retryCount = retryCount;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CConnectAsync_003Ed__92>(ref obj);
+		obj._003C_003Et__builder.Start<_003CConnectAsync_003Ed__115>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void Disconnect(EDisconnectReason disconnectReason)
 	{
 		Log.Instance.Info((ELogModule)18, (ELogAuthor)31, "断开连接", ("Reason", (object)disconnectReason));
-		SetKcpConnectStatus(EKcpConnectStatus.NoConnect);
+		SetConnectStatus(ENetConnectStatus.NoConnect);
 		if (ConnectCallback != null)
 		{
 			SetConnectResult(EConnectResult.Disconnect);
@@ -951,6 +1016,7 @@ public class Net : Singleton
 			CleanMessageCaches();
 			RpcId = 0;
 			UpStreamSeqNo = 0;
+			SessionUseTcp = false;
 			EndReconnecting();
 		}
 	}
@@ -964,12 +1030,12 @@ public class Net : Singleton
 		ChangeStateKeyReady();
 		fixed (byte* arrayDataReference = &MemoryMarshal.GetArrayDataReference(key))
 		{
-			FArrayBuffer val = new FArrayBuffer
+			FArrayBuffer key2 = new FArrayBuffer
 			{
 				Data = arrayDataReference,
 				Length = (ulong)key.Length
 			};
-			if (!KcpClient.SetK((byte)eClientEncryptType, ref val))
+			if (!ChannelContext.SetK((byte)eClientEncryptType, in key2))
 			{
 				Log.Instance.Warn((ELogModule)18, (ELogAuthor)22, "网络 key 设置失败", default(ReadOnlySpan<(string, object)>));
 			}
@@ -987,8 +1053,10 @@ public class Net : Singleton
 		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Expected I4, but got Unknown
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Expected I4, but got Unknown
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Expected I4, but got Unknown
 		LinkedNode<SendMessageCache> linkedNode = MessageCacheList.GetHeadNextNode();
 		SendMessageCache sendMessageCache = null;
 		while (linkedNode != null)
@@ -1011,8 +1079,13 @@ public class Net : Singleton
 				};
 				encodeMessage = sendMessageCache.EncodeMessage;
 				val.Length = (ulong)encodeMessage.Length;
-				FArrayBuffer val2 = val;
-				string[] array = KcpClient.GetDebugString(ref val2, ";", (short)sendMessageCache.MessageId, sendMessageCache.SeqNo).Split(';');
+				FArrayBuffer buffer = val;
+				string debugString = ChannelContext.GetDebugString(in buffer, ";", (short)sendMessageCache.MessageId, sendMessageCache.SeqNo);
+				if (string.IsNullOrEmpty(debugString))
+				{
+					return ((int)sendMessageCache.MessageId, 0, "", "");
+				}
+				string[] array = debugString.Split(';');
 				return ((int)sendMessageCache.MessageId, int.Parse(array[0]), array[1], array[3]);
 			}
 		}
@@ -1159,7 +1232,7 @@ public class Net : Singleton
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCallAsync_003Ed__105))]
+	[AsyncStateMachine(typeof(_003CCallAsync_003Ed__128))]
 	public UniTask<IMessage> CallAsync(ERequestMessageId requestMessageId, IMessage message, int timeoutMs = 0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -1167,14 +1240,14 @@ public class Net : Singleton
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCallAsync_003Ed__105 obj = default;
+		_003CCallAsync_003Ed__128 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IMessage>.Create();
 		obj._003C_003E4__this = this;
 		obj.requestMessageId = requestMessageId;
 		obj.message = message;
 		obj.timeoutMs = timeoutMs;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCallAsync_003Ed__105>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCallAsync_003Ed__128>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1307,33 +1380,39 @@ public class Net : Singleton
 		return false;
 	}
 
-	private void SetKcpConnectStatus(EKcpConnectStatus connectStatus)
+	private void SetConnectStatus(ENetConnectStatus connectStatus)
 	{
-		if (KcpConnectStatus != connectStatus)
+		if (ConnectStatus != connectStatus)
 		{
-			KcpConnectStatus = connectStatus;
-			if (connectStatus == EKcpConnectStatus.NoConnect && KcpClient != null)
+			ConnectStatus = connectStatus;
+			if (connectStatus == ENetConnectStatus.NoConnect)
 			{
-				KcpClient.Disconnect();
+				ChannelContext.Disconnect();
 			}
 		}
 	}
 
-	private bool CanKcpConnect()
+	private bool CanConnect()
 	{
-		return KcpConnectStatus == EKcpConnectStatus.NoConnect;
+		return ConnectStatus == ENetConnectStatus.NoConnect;
+	}
+
+	private void StartConnectTimeoutTimer(EConnectResult timeoutResult)
+	{
+		ConnectTimeoutTimer = TimerSystem.Instance.Delay((float id) =>
+		{
+			SetConnectResult(timeoutResult);
+		}, ConnectTimeoutMsPerTry);
 	}
 
 	private void DoConnect()
 	{
-		ConnectTimeoutTimer = TimerSystem.Instance.Delay((float id) =>
+		if ((!SessionUseTcp && !NetChannelSwitch.ForceTcp) || !StartTcpConnect())
 		{
-			SetConnectResult(EConnectResult.Timeout);
-		}, ConnectTimeoutMsPerTry);
-		SetKcpConnectStatus(EKcpConnectStatus.Connecting);
-		if (KcpClient != null)
-		{
-			KcpClient.Connect(ConnectServerIp, ConnectServerPort, NetInfo.Instance.DisableCrc);
+			FallbackToKcp();
+			StartConnectTimeoutTimer(EConnectResult.Timeout);
+			SetConnectStatus(ENetConnectStatus.Connecting);
+			ChannelContext.Connect(ConnectServerIp, ConnectServerPort);
 		}
 	}
 
@@ -1499,34 +1578,42 @@ public class Net : Singleton
 		return false;
 	}
 
-	private void OnKcpConnectSuccess()
+	private void OnChannelConnectSuccess()
 	{
-		Log.Instance.Info((ELogModule)18, (ELogAuthor)64, "[CSharp] OnKcpConnectSuccess", default(ReadOnlySpan<(string, object)>));
-		UKuroKcpClient? kcpClient = Instance.KcpClient;
-		if (kcpClient != null)
-		{
-			kcpClient.SetKcpStream(true);
-		}
+		Log.Instance.Info((ELogModule)18, (ELogAuthor)64, "Net channel connected", ("channel", (object)CurrentChannelName));
 		Instance.SetConnectResult(EConnectResult.Success);
 	}
 
 	private void SetConnectResult(EConnectResult result)
 	{
-		Log.Instance.Info((ELogModule)18, (ELogAuthor)31, "Kcp连接结果:", ("result", (object)result));
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("channel", CurrentChannelName);
+		buffer[1] = ("result", result);
+		instance.Info((ELogModule)18, (ELogAuthor)31, "Net connect result:", buffer);
 		if (ConnectTimeoutTimer != null && TimerSystem.Instance.Has(ConnectTimeoutTimer))
 		{
 			TimerSystem.Instance.Remove(ConnectTimeoutTimer);
 			ConnectTimeoutTimer = null;
 		}
-		if ((result != EConnectResult.Timeout || !Instance.HandleConnectTimeout(ignoreTcp: false)) && ((result != EConnectResult.TCPConnectFailed && result != EConnectResult.TCPConnectTimeOut) || !Instance.HandleConnectTimeout(ignoreTcp: true)))
+		if (result == EConnectResult.Timeout && Instance.HandleConnectTimeout(ignoreTcp: false))
 		{
-			if (ConnectCallback != null)
-			{
-				ConnectCallback(result);
-				ConnectCallback = null;
-			}
-			SetKcpConnectStatus((result == EConnectResult.Success) ? EKcpConnectStatus.Connected : EKcpConnectStatus.NoConnect);
+			return;
 		}
+		if (result == EConnectResult.TCPConnectFailed || result == EConnectResult.TCPConnectTimeOut)
+		{
+			if (Instance.HandleConnectTimeout(ignoreTcp: true))
+			{
+				return;
+			}
+			FallbackToKcp();
+		}
+		if (ConnectCallback != null)
+		{
+			ConnectCallback(result);
+			ConnectCallback = null;
+		}
+		SetConnectStatus((result == EConnectResult.Success) ? ENetConnectStatus.Connected : ENetConnectStatus.NoConnect);
 	}
 
 	private void OnError(int code1, int code2, int code3, int code4, int code5)
@@ -1594,8 +1681,15 @@ public class Net : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("TcpHosts", NetHostInfoExtensions.FormatNetHostInfo(NetInfo.Instance.TcpHosts));
 		buffer[1] = ("ErrorCode", errorCode);
-		instance.Error((ELogModule)18, (ELogAuthor)64, "TCP连接建立失败:", buffer);
-		SetConnectResult(EConnectResult.TCPConnectFailed);
+		instance.Error((ELogModule)18, (ELogAuthor)64, "Net TCP exception:", buffer);
+		if (LoginState == EServerLoginState.FinishedLogin)
+		{
+			NetErrorHandle?.Invoke((int)errorCode);
+		}
+		else
+		{
+			SetConnectResult(EConnectResult.TCPConnectFailed);
+		}
 	}
 
 	private void OnReceivePush(int seqNo, ushort messageId, FArrayBuffer messageBuffer)
@@ -1607,40 +1701,38 @@ public class Net : Singleton
 	private bool ProcessReceiveMessage(EMessageType messageType, int serverSeqNo, int messageIdOrErrorCode, FArrayBuffer messageBuffer, int? rpcId = null, bool recvFromTs = false)
 	{
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Invalid comparison between Unknown and I4
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b1: Expected I4, but got Unknown
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0385: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b8: Expected I4, but got Unknown
 		Span<byte> span = ArrayBufferExtension.ToSpan(messageBuffer);
 		SetDownStreamSeqNo(serverSeqNo);
-		LinkedNode<SendMessageCache> nodeRequestMsg = null;
+		LinkedNode<SendMessageCache> value = null;
 		IMessage val = null;
+		IMessage exceptionMessage = null;
 		IMessageCallBack messageCallBack = null;
 		EMessageId val2 = (EMessageId)messageIdOrErrorCode;
 		Nullable requestId = null;
-		if ((int)val2 == 3729)
-		{
-			ProcessKcpConvResponseMessage(val2, span);
-			return true;
-		}
 		bool flag = false;
 		long num = (LastReceiveTimeMsInternal = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
 		if (rpcId.HasValue)
 		{
-			RequestMessageMap.TryGetValue(rpcId.Value, out nodeRequestMsg);
-			if (nodeRequestMsg != null)
+			RequestMessageMap.TryGetValue(rpcId.Value, out value);
+			if (value != null)
 			{
-				DeleteServerReceivedRequest(nodeRequestMsg);
-				SendMessageCache element = nodeRequestMsg.Element;
+				if (messageType == EMessageType.Exception)
+				{
+					exceptionMessage = ParseToMessage(value.Element.MessageId, value.Element.EncodeMessage);
+				}
+				DeleteServerReceivedRequest(value);
+				SendMessageCache element = value.Element;
 				long num2 = num - element.SendTimeMs;
 				requestId = (ERequestMessageId)element.MessageId;
 				NetInfo.Instance.SetRttMs((int)num2);
@@ -1673,8 +1765,8 @@ public class Net : Singleton
 		}
 		else
 		{
-			NotifyHandles.TryGetValue((ENotifyMessageId)val2, out IMessageCallBack value);
-			messageCallBack = value;
+			NotifyHandles.TryGetValue((ENotifyMessageId)val2, out IMessageCallBack value2);
+			messageCallBack = value2;
 			if (messageCallBack == null && IsNetLogEnabled && !recvFromTs)
 			{
 				Log instance3 = Log.Instance;
@@ -1692,9 +1784,8 @@ public class Net : Singleton
 			messageCallBack = new MessageCallback((IMessage? resp, CallbackStatus? status) =>
 			{
 				//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-				//IL_006a: Expected I4, but got Unknown
-				ExceptionHandle?.Invoke(rpcId ?? 0, messageIdOrErrorCode, (int)requestId.Value, (nodeRequestMsg != null) ? ParseToMessage((EMessageId)requestId.Value, nodeRequestMsg.Element.EncodeMessage) : null, errMessage);
+				//IL_003f: Expected I4, but got Unknown
+				ExceptionHandle?.Invoke(rpcId ?? 0, messageIdOrErrorCode, (int)requestId.GetValueOrDefault(), exceptionMessage, errMessage);
 				originalHandle?.Invoke(null, null);
 			});
 		}
@@ -1731,7 +1822,6 @@ public class Net : Singleton
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0024: Expected I4, but got Unknown
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
@@ -1742,12 +1832,12 @@ public class Net : Singleton
 		}
 		fixed (byte* data = encodedMsg)
 		{
-			FArrayBuffer val = new FArrayBuffer
+			FArrayBuffer buffer = new FArrayBuffer
 			{
 				Data = data,
 				Length = (ulong)encodedMsg.Length
 			};
-			return KcpClient.SendM((sbyte)msgType, seqNo, (short)(rpcId ?? 0), (short)msgId, ref val, (NetDefine.ProtoConfig[msgId] & 0x20) == 0);
+			return ChannelContext.SendM((sbyte)msgType, seqNo, (short)(rpcId ?? 0), (short)msgId, in buffer);
 		}
 	}
 
@@ -1760,7 +1850,7 @@ public class Net : Singleton
 
 	private void LogNet(int id, int seqNo, int? rpcId, object? message)
 	{
-		if ((IsHeartLogEnabled || (id != 1650 && id != 1651 && id != 25350)) && id != 18855 && id != 17980 && id != 18826 && id != 21168 && id != 23069 && id != 23936 && id != 28799 && id != 28031 && id != 18938 && (IsSyncLogEnabled || (id != 29999 && id != 23977 && id != 19018 && id != 24670 && id != 18681 && id != 20922 && id != 26497 && id != 29973 && id != 24289)))
+		if ((IsHeartLogEnabled || (id != 1650 && id != 1651 && id != 20587)) && id != 26098 && id != 16536 && id != 16944 && id != 17145 && id != 27255 && id != 29755 && id != 22521 && id != 25841 && id != 23282 && (IsSyncLogEnabled || (id != 24990 && id != 20444 && id != 21304 && id != 29321 && id != 18734 && id != 17430 && id != 27155 && id != 21416 && id != 15423)))
 		{
 			_ = IsNetLogEnabled;
 		}
@@ -1807,7 +1897,7 @@ public class Net : Singleton
 				flag = num2 < NetInfo.Instance.TcpRatio && NetInfo.Instance.TcpRetry < NetInfo.Instance.TcpMaxRetry;
 			}
 			bool flag2 = NetInfo.Instance.TcpRetry >= NetInfo.Instance.TcpMaxRetry;
-			if (flag && !flag2)
+			if (flag && !flag2 && StartTcpConnect())
 			{
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray4<(string, object)> buffer = default;
@@ -1815,8 +1905,15 @@ public class Net : Singleton
 				buffer[1] = ("RandomValue", num2);
 				buffer[2] = ("RetryCount", ConnectRetryCount);
 				buffer[3] = ("TcpRetry", NetInfo.Instance.TcpRetry);
-				instance.Info((ELogModule)18, (ELogAuthor)64, "kcp会话id使用Tcp获取:", buffer);
-				StartTcpConnect();
+				instance.Info((ELogModule)18, (ELogAuthor)64, "Net KCP timeout, switch to TCP by TcpRatio:", buffer);
+				try
+				{
+					KcpTimeoutFallback?.Invoke(IsReconnecting);
+				}
+				catch (Exception error)
+				{
+					Log.Instance.ErrorWithStack((ELogModule)18, (ELogAuthor)64, "KcpTimeoutFallback 埋点上报异常", error, default(ReadOnlySpan<(string, object)>));
+				}
 				return true;
 			}
 		}
@@ -1825,117 +1922,55 @@ public class Net : Singleton
 			return false;
 		}
 		ConnectRetryCount++;
-		SetKcpConnectStatus(EKcpConnectStatus.NoConnect);
+		SetConnectStatus(ENetConnectStatus.NoConnect);
 		DoConnect();
 		return true;
 	}
 
-	private void StartTcpConnect()
+	private bool StartTcpConnect()
 	{
-		if (KcpClient == null)
+		if (ConnectStatus == ENetConnectStatus.Connected)
 		{
-			Log.Instance.Error((ELogModule)18, (ELogAuthor)64, "KCP未初始化,无法启动TCP连接", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)18, (ELogAuthor)64, "Net already connected, skip TCP connect", default(ReadOnlySpan<(string, object)>));
+			return false;
 		}
-		else if (KcpConnectStatus == EKcpConnectStatus.Connected)
+		if (NetInfo.Instance.TcpHosts == null || NetInfo.Instance.TcpHosts.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)18, (ELogAuthor)64, "KCP已连接,无需建立TCP连接", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)18, (ELogAuthor)64, "Net TCP host list is empty, skip TCP connect", default(ReadOnlySpan<(string, object)>));
+			return false;
 		}
-		else if (NetInfo.Instance.TcpHosts == null || NetInfo.Instance.TcpHosts.Count == 0)
-		{
-			Log.Instance.Error((ELogModule)18, (ELogAuthor)64, "TCP服务器列表为空, 无法建立TCP连接", default(ReadOnlySpan<(string, object)>));
-		}
-		else if (KcpClient != null)
-		{
-			KcpClient.CloseTcpConnect();
-			string host = NetInfo.Instance.TcpHosts[0].host;
-			int port = NetInfo.Instance.TcpHosts[0].port;
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
-			buffer[0] = ("addr", host);
-			buffer[1] = ("port", port);
-			buffer[2] = ("TcpHosts", NetHostInfoExtensions.FormatNetHostInfo(NetInfo.Instance.TcpHosts));
-			buffer[3] = ("LoginTraceId", NetInfo.Instance.LoginTraceId);
-			instance.Info((ELogModule)18, (ELogAuthor)64, "开始建立TCP连接:", buffer);
-			KcpClient.OnTcpConnected.Add((Action)OnTcpConnected);
-			KcpClient.OnTcpConnectFailed.Add((Action)OnTcpConnectFailed);
-			KcpClient.StartTcpConnect(host, port);
-			ConnectTimeoutTimer = TimerSystem.Instance.Delay((float id) =>
-			{
-				SetConnectResult(EConnectResult.TCPConnectTimeOut);
-			}, ConnectTimeoutMsPerTry);
-			NetInfo.Instance.TcpRetry++;
-		}
+		string host = NetInfo.Instance.TcpHosts[0].host;
+		int port = NetInfo.Instance.TcpHosts[0].port;
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+		buffer[0] = ("addr", host);
+		buffer[1] = ("port", port);
+		buffer[2] = ("TcpHosts", NetHostInfoExtensions.FormatNetHostInfo(NetInfo.Instance.TcpHosts));
+		buffer[3] = ("LoginTraceId", NetInfo.Instance.LoginTraceId);
+		instance.Info((ELogModule)18, (ELogAuthor)64, "Net TCP connecting:", buffer);
+		ChannelContext.SwitchToTcp();
+		SetConnectStatus(ENetConnectStatus.Connecting);
+		StartConnectTimeoutTimer(EConnectResult.TCPConnectTimeOut);
+		ChannelContext.Connect(host, port);
+		NetInfo.Instance.TcpRetry++;
+		return true;
 	}
 
-	private unsafe void OnTcpConnected()
+	private void OnTcpConnected()
 	{
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Expected Obj, but got Unknown
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("TcpHosts", NetHostInfoExtensions.FormatNetHostInfo(NetInfo.Instance.TcpHosts));
 		buffer[1] = ("LoginTraceId", NetInfo.Instance.LoginTraceId);
-		instance.Info((ELogModule)18, (ELogAuthor)64, "TCP连接建立成功:", buffer);
-		if (Instance.KcpClient == null)
-		{
-			Log.Instance.Error((ELogModule)18, (ELogAuthor)64, "获取KCPConv失败,KCP实例不存在", default(ReadOnlySpan<(string, object)>));
-			return;
-		}
-		KcpConvRequest message = new KcpConvRequest
-		{
-			LoginTraceId = NetInfo.Instance.LoginTraceId,
-			DeviceId = NetInfo.Instance.DeviceId,
-			UdpPort = ConnectServerPort,
-			Token = NetInfo.Instance.Token
-		};
-		using MessageSerializationBuffer messageSerializationBuffer = MessageSerializationBuffer.GetBuffer((EMessageId)3728, (IMessage)(object)message);
-		fixed (byte* data = messageSerializationBuffer.MessageSpan)
-		{
-			FArrayBuffer val = new FArrayBuffer
-			{
-				Data = data,
-				Length = (ulong)messageSerializationBuffer.Length
-			};
-			Instance.KcpClient.SendTcpMessage((short)0, (short)3728, ref val);
-		}
+		instance.Info((ELogModule)18, (ELogAuthor)64, "Net TCP connected, session uses TCP:", buffer);
+		SessionUseTcp = true;
+		SetConnectResult(EConnectResult.Success);
 	}
 
 	private void OnTcpConnectFailed()
 	{
-		Log.Instance.Info((ELogModule)18, (ELogAuthor)64, "TCP连接建立失败:", ("TcpHosts", (object)NetHostInfoExtensions.FormatNetHostInfo(NetInfo.Instance.TcpHosts)));
+		Log.Instance.Info((ELogModule)18, (ELogAuthor)64, "Net TCP connect failed:", ("TcpHosts", (object)NetHostInfoExtensions.FormatNetHostInfo(NetInfo.Instance.TcpHosts)));
 		Instance.SetConnectResult(EConnectResult.TCPConnectFailed);
-	}
-
-	private void ProcessKcpConvResponseMessage(EMessageId messageId, Span<byte> bufferSpan)
-	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		IMessage? val = ParseToMessage(messageId, bufferSpan);
-		KcpConvResponse val2 = (KcpConvResponse)(object)((val is KcpConvResponse) ? val : null);
-		if (val2 == null || (int)val2.Code != 0)
-		{
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("TcpHosts", NetHostInfoExtensions.FormatNetHostInfo(NetInfo.Instance.TcpHosts));
-			buffer[1] = ("Code", (val2 != null) ? new Nullable(val2.Code) : ((Nullable)null));
-			instance.Error((ELogModule)18, (ELogAuthor)64, "TCP连接建立失败:", buffer);
-			SetConnectResult(EConnectResult.TCPConnectFailed);
-		}
-		else
-		{
-			uint conv = val2.Conv;
-			KcpClient.CloseTcpConnect();
-			KcpClient.RemoteMtu = (uint)val2.KcpMtu;
-			KcpClient.HandleKcpConnect((uint)val2.CrcCheck, conv);
-		}
 	}
 
 	public static void CreateStaticDefaultValue()

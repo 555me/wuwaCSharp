@@ -11,15 +11,15 @@ public sealed class ShortMessageReplyRequest : IMessage<ShortMessageReplyRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigIdFieldNumber = 13;
+	public const int ConfigIdFieldNumber = 15;
 
 	private int configId_;
 
-	public const int CurOptionIdFieldNumber = 11;
+	public const int CurOptionIdFieldNumber = 6;
 
 	private int curOptionId_;
 
-	public const int SelectIdFieldNumber = 6;
+	public const int SelectIdFieldNumber = 4;
 
 	private int selectId_;
 
@@ -180,17 +180,17 @@ public sealed class ShortMessageReplyRequest : IMessage<ShortMessageReplyRequest
 	{
 		if (SelectId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(SelectId);
 		}
 		if (CurOptionId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(CurOptionId);
 		}
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ConfigId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ShortMessageReplyRequest : IMessage<ShortMessageReplyRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 32u:
 				SelectId = input.ReadInt32();
 				break;
-			case 88u:
+			case 48u:
 				CurOptionId = input.ReadInt32();
 				break;
-			case 104u:
+			case 120u:
 				ConfigId = input.ReadInt32();
 				break;
 			}

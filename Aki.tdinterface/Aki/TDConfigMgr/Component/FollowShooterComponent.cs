@@ -10,10 +10,6 @@ public class FollowShooterComponent : IComponentBase
 
 	protected new FollowShooterComponent_SetValue? PocoInterface;
 
-	private IFollowShooterJellyFishConfig _TypeConfigCache;
-
-	private bool _TypeConfigInited;
-
 	private List<IEntityCategory>? _LockableCategoriesCache;
 
 	private bool _LockableCategoriesInited;
@@ -70,29 +66,19 @@ public class FollowShooterComponent : IComponentBase
 		}
 	}
 
-	public virtual IFollowShooterJellyFishConfig? TypeConfig
+	public virtual IFollowShooterConfig? TypeConfig
 	{
 		get
 		{
-			if (_TypeConfigInited)
-			{
-				return _TypeConfigCache;
-			}
-			_TypeConfigInited = true;
 			if (FbInstance != null)
 			{
-				_TypeConfigCache = IFollowShooterJellyFishConfig.Create(FbInstance.TypeConfig);
+				return FbInstance.TypeConfig;
 			}
-			else
-			{
-				_TypeConfigCache = PocoInterface?.TypeConfig;
-			}
-			return _TypeConfigCache;
+			return PocoInterface?.TypeConfig;
 		}
 		set
 		{
 			GetOrCreatePoco().TypeConfig = value;
-			_TypeConfigInited = false;
 		}
 	}
 
@@ -134,7 +120,7 @@ public class FollowShooterComponent : IComponentBase
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("FollowShooterComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new FollowShooterComponent_SetValue());
 	}

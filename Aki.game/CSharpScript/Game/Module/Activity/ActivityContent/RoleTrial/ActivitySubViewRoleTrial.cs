@@ -7,9 +7,11 @@ using Aki.Config;
 using CSharpScript.Core.Extension;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Activity.ActivityContent.MoonChasing;
+using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Game.Module.GenericPrompt;
 using CSharpScript.Game.Module.RoleUi;
 using CSharpScript.Game.Module.Util;
+using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -73,6 +75,10 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 		public const int BtnNewPointL = 25;
 
 		public const int BtnNewPointR = 26;
+
+		public const int BtnGoTeaching = 27;
+
+		public const int BtnGoTeachingInner = 28;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -89,57 +95,59 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 
 		private void MoveNext()
 		{
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0266: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0337: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0349: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0232: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0280: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0287: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0336: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0212: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ActivitySubViewRoleTrial activitySubViewRoleTrial = _003C_003E4__this;
 			try
@@ -154,6 +162,7 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 				{
 				default:
 				{
+					((ULGUIBehaviour)activitySubViewRoleTrial.GetButton(27)).RootUIComp.Get().SetUIActive(false);
 					UUIItem item = activitySubViewRoleTrial.GetItem(3);
 					activitySubViewRoleTrial.TitleComponent = new ActivityTitleTypeA();
 					val2 = activitySubViewRoleTrial.TitleComponent.CreateThenShowByActorAsync(((UActorComponent)item).GetOwner());
@@ -165,28 +174,28 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val, ref this);
 						return;
 					}
-					goto IL_00a3;
+					goto IL_00bf;
 				}
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00a3;
+					goto IL_00bf;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0125;
+					goto IL_0141;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01a9;
+					goto IL_01c5;
 				case 3:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_022d;
+					goto IL_0249;
 				case 4:
 					{
 						val = _003C_003Eu__1;
@@ -194,7 +203,7 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_022d:
+					IL_0249:
 					val.GetResult();
 					item2 = activitySubViewRoleTrial.GetItem(8);
 					activitySubViewRoleTrial.FunctionalComponent = new ActivityFunctionalTypeA(activitySubViewRoleTrial.ActivityBaseData);
@@ -208,7 +217,7 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 						return;
 					}
 					break;
-					IL_00a3:
+					IL_00bf:
 					val.GetResult();
 					item3 = activitySubViewRoleTrial.GetItem(4);
 					activitySubViewRoleTrial.DescriptionComponent = new ActivityDescriptionTypeB();
@@ -221,8 +230,8 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val, ref this);
 						return;
 					}
-					goto IL_0125;
-					IL_01a9:
+					goto IL_0141;
+					IL_01c5:
 					val.GetResult();
 					item4 = activitySubViewRoleTrial.GetItem(5);
 					activitySubViewRoleTrial.RoleDescribeComponent = new ActivityRoleDescribeComponent();
@@ -235,8 +244,8 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val, ref this);
 						return;
 					}
-					goto IL_022d;
-					IL_0125:
+					goto IL_0249;
+					IL_0141:
 					val.GetResult();
 					item5 = activitySubViewRoleTrial.GetItem(7);
 					activitySubViewRoleTrial.RewardListComponent = new ActivityRewardList<ActivitySmallItemGrid, IItemGridData>();
@@ -249,7 +258,7 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val, ref this);
 						return;
 					}
-					goto IL_01a9;
+					goto IL_01c5;
 				}
 				val.GetResult();
 				UUIScrollViewWithScrollbarComponent scrollViewWithScrollbar = activitySubViewRoleTrial.GetScrollViewWithScrollbar(20);
@@ -322,7 +331,7 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 27;
+		int num = 29;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -380,8 +389,12 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 		span[num2] = (25, typeof(UUIButtonComponent));
 		num2++;
 		span[num2] = (26, typeof(UUIButtonComponent));
+		num2++;
+		span[num2] = (27, typeof(UUIButtonComponent));
+		num2++;
+		span[num2] = (28, typeof(UUIButtonComponent));
 		ComponentRegisterInfos = list;
-		num2 = 7;
+		num2 = 9;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
 		CollectionsMarshal.SetCount(list2, num2);
 		Span<(int, Delegate)> span2 = CollectionsMarshal.AsSpan(list2);
@@ -399,6 +412,10 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 		span2[num] = (25, new Action(ButtonNewPointLeftClick));
 		num++;
 		span2[num] = (26, new Action(ButtonNewPointRightClick));
+		num++;
+		span2[num] = (27, new Action(ButtonGoTeachingClick));
+		num++;
+		span2[num] = (28, new Action(ButtonGoTeachingClick));
 		BtnBindInfo = list2;
 	}
 
@@ -519,18 +536,25 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 			}
 		}
 		HasSelectedNewRole = false;
+		RefreshTeachingEntry();
 	}
 
 	protected override void OnAddEventListener()
 	{
 		EventSystem.Instance.Add<int>(EEventName.RefreshCommonActivityRedDot, OnStateChange);
 		EventSystem.Instance.Add<int>(EEventName.OnTrialRoleDataChanged, OnStateChange);
+		EventSystem.Instance.Add(EEventName.RedDotAdventureChallengeTabUpdate, (Action)RefreshTeachingEntry);
+		EventSystem.Instance.Add(EEventName.RedDotAdventureManualUpdate, (Action)RefreshTeachingEntry);
+		EventSystem.Instance.Add(EEventName.RoleSelectionListUpdate, (Action)RefreshTeachingEntry);
 	}
 
 	protected override void OnRemoveEventListener()
 	{
 		EventSystem.Instance.Remove(EEventName.RefreshCommonActivityRedDot, (Delegate)new Action<int>(OnStateChange));
 		EventSystem.Instance.Remove(EEventName.OnTrialRoleDataChanged, (Delegate)new Action<int>(OnStateChange));
+		EventSystem.Instance.Remove(EEventName.RedDotAdventureChallengeTabUpdate, (Action)RefreshTeachingEntry);
+		EventSystem.Instance.Remove(EEventName.RedDotAdventureManualUpdate, (Action)RefreshTeachingEntry);
+		EventSystem.Instance.Remove(EEventName.RoleSelectionListUpdate, (Action)RefreshTeachingEntry);
 	}
 
 	protected override void OnBeforeHide()
@@ -564,6 +588,40 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 		{
 			PlaySwitchSequence();
 		}
+		RefreshTeachingEntry();
+	}
+
+	private void RefreshTeachingEntry()
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		bool uIActive = GetVisibleTeachingRoleId() > 0;
+		((ULGUIBehaviour)GetButton(27)).RootUIComp.Get().SetUIActive(uIActive);
+		((ULGUIBehaviour)GetButton(28)).RootUIComp.Get().SetUIActive(uIActive);
+	}
+
+	private int GetVisibleTeachingRoleId()
+	{
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		if (CurrentRoleId == 0 || !ActivityBaseData.RoleIdList.Contains(CurrentRoleId))
+		{
+			return 0;
+		}
+		Nullable roleTrialInfoConfigByRoleId = ActivityRoleTrialConfig.Instance.GetRoleTrialInfoConfigByRoleId(CurrentRoleId);
+		if (!roleTrialInfoConfigByRoleId.HasValue)
+		{
+			return 0;
+		}
+		RoleTrialInfo value = roleTrialInfoConfigByRoleId.Value;
+		int roleId = value.RoleId;
+		if (!AdventureGuideModel.Instance.GetRoleTeachingDataList().Exists((RoleTeachingData data) => data.RoleInfo.Id == roleId))
+		{
+			return 0;
+		}
+		return roleId;
 	}
 
 	private void RefreshCondition()
@@ -704,43 +762,44 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 
 	private void RefreshRole(int roleId)
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
 		SetRoleId(roleId);
+		RefreshTeachingEntry();
 		Nullable roleTrialInfoConfigByRoleId = ActivityRoleTrialConfig.Instance.GetRoleTrialInfoConfigByRoleId(roleId);
 		ActivityRoleTrialConfig instance = ActivityRoleTrialConfig.Instance;
 		RoleTrialInfo value = roleTrialInfoConfigByRoleId.Value;
@@ -1068,6 +1127,20 @@ public class ActivitySubViewRoleTrial : ActivitySubViewBase
 					}));
 				}
 			}
+		});
+	}
+
+	private void ButtonGoTeachingClick()
+	{
+		int roleId = GetVisibleTeachingRoleId();
+		if (roleId == 0)
+		{
+			RefreshTeachingEntry();
+			return;
+		}
+		ActivityController.Instance.JumpAndLog(ActivityBaseData, () =>
+		{
+			AdventureGuideController.Instance.OpenGuideView(EUiTabViewName.RoleTeachingView, roleId);
 		});
 	}
 

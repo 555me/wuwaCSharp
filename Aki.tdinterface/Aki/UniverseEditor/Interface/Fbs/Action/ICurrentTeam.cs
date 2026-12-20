@@ -21,11 +21,6 @@ public struct ICurrentTeam : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICurrentTeam GetRootAsICurrentTeam(ByteBuffer _bb)
 	{
 		return GetRootAsICurrentTeam(_bb, default);
@@ -47,53 +42,5 @@ public struct ICurrentTeam : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICurrentTeam> CreateICurrentTeam(FlatBufferBuilder builder, ETeamType Type = ETeamType.Current)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICurrentTeam(builder);
-	}
-
-	public static void StartICurrentTeam(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeamType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICurrentTeam> EndICurrentTeam(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICurrentTeam>(builder.EndTable());
-	}
-
-	public ICurrentTeamT UnPack()
-	{
-		ICurrentTeamT currentTeamT = new ICurrentTeamT();
-		UnPackTo(currentTeamT);
-		return currentTeamT;
-	}
-
-	public void UnPackTo(ICurrentTeamT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICurrentTeam> Pack(FlatBufferBuilder builder, ICurrentTeamT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICurrentTeam(builder, _o.Type);
 	}
 }

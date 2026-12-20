@@ -13,19 +13,19 @@ public sealed class ClientPullResourcePackageResponse : IMessage<ClientPullResou
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 13;
+	public const int ErrorIdFieldNumber = 2;
 
 	private ErrorCode errorId_;
 
-	public const int FinishMp4QuestIdsFieldNumber = 7;
+	public const int FinishMp4QuestIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_finishMp4QuestIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_finishMp4QuestIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> finishMp4QuestIds_ = new RepeatedField<int>();
 
-	public const int NeedConfirmQuestIdsFieldNumber = 9;
+	public const int NeedConfirmQuestIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_needConfirmQuestIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_needConfirmQuestIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> needConfirmQuestIds_ = new RepeatedField<int>();
 
@@ -158,13 +158,13 @@ public sealed class ClientPullResourcePackageResponse : IMessage<ClientPullResou
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		finishMp4QuestIds_.WriteTo(ref output, _repeated_finishMp4QuestIds_codec);
-		needConfirmQuestIds_.WriteTo(ref output, _repeated_needConfirmQuestIds_codec);
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorId);
 		}
+		finishMp4QuestIds_.WriteTo(ref output, _repeated_finishMp4QuestIds_codec);
+		needConfirmQuestIds_.WriteTo(ref output, _repeated_needConfirmQuestIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,16 +224,16 @@ public sealed class ClientPullResourcePackageResponse : IMessage<ClientPullResou
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
+			case 16u:
+				ErrorId = (ErrorCode)input.ReadEnum();
+				break;
+			case 48u:
+			case 50u:
 				finishMp4QuestIds_.AddEntriesFrom(ref input, _repeated_finishMp4QuestIds_codec);
 				break;
-			case 72u:
-			case 74u:
+			case 120u:
+			case 122u:
 				needConfirmQuestIds_.AddEntriesFrom(ref input, _repeated_needConfirmQuestIds_codec);
-				break;
-			case 104u:
-				ErrorId = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

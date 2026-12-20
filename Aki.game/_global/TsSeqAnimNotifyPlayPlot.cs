@@ -2,7 +2,6 @@ using System;
 using CSharpScript.Game.Module.Plot;
 using CSharpScript.Game.Module.Plot.Flow;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -94,20 +93,20 @@ public class TsSeqAnimNotifyPlayPlot : TsAnimNotifyBase, IUnrealUObject, IUnreal
 		{
 			return false;
 		}
-		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)val));
+		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)val));
 		if (((int)worldType == 2 || (int)worldType == 4) ? true : false)
 		{
 			return false;
 		}
 		if (PlotName == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "TsSeqAnimNotifyPlayPlot 不存在的PlotName播放信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "TsSeqAnimNotifyPlayPlot 不存在的PlotName播放信息", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		string[] array = PlotName.Split(',');
 		if (array == null || array.Length != 3)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "TsSeqAnimNotifyPlayPlot PlotArray数量不对", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "TsSeqAnimNotifyPlayPlot PlotArray数量不对", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		string text = array[0];
@@ -120,7 +119,7 @@ public class TsSeqAnimNotifyPlayPlot : TsAnimNotifyBase, IUnrealUObject, IUnreal
 			buffer[0] = ("this.PlotName", text);
 			buffer[1] = ("this.PlotId", text2);
 			buffer[2] = ("this.StateId", text3);
-			instance.Error((ELogModule)112, (ELogAuthor)46, "TsSeqAnimNotifyPlayPlot 不存在的播放信息", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)46, "TsSeqAnimNotifyPlayPlot 不存在的播放信息", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		FlowController.Instance.StartFlowForView(text, int.Parse(text2), int.Parse(text3), new UiParam

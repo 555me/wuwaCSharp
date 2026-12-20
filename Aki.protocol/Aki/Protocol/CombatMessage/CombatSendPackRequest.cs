@@ -13,13 +13,13 @@ public sealed class CombatSendPackRequest : IMessage<CombatSendPackRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataFieldNumber = 11;
+	public const int DataFieldNumber = 13;
 
-	private static readonly FieldCodec<CombatSendData> _repeated_data_codec = FieldCodec.ForMessage<CombatSendData>(90u, CombatSendData.Parser);
+	private static readonly FieldCodec<CombatSendData> _repeated_data_codec = FieldCodec.ForMessage<CombatSendData>(106u, CombatSendData.Parser);
 
 	private readonly RepeatedField<CombatSendData> data_ = new RepeatedField<CombatSendData>();
 
-	public const int HostPlayerIdFieldNumber = 10;
+	public const int HostPlayerIdFieldNumber = 3;
 
 	private int hostPlayerId_;
 
@@ -144,7 +144,7 @@ public sealed class CombatSendPackRequest : IMessage<CombatSendPackRequest>, IMe
 	{
 		if (HostPlayerId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(HostPlayerId);
 		}
 		data_.WriteTo(ref output, _repeated_data_codec);
@@ -205,10 +205,10 @@ public sealed class CombatSendPackRequest : IMessage<CombatSendPackRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 24u:
 				HostPlayerId = input.ReadInt32();
 				break;
-			case 90u:
+			case 106u:
 				data_.AddEntriesFrom(ref input, _repeated_data_codec);
 				break;
 			}

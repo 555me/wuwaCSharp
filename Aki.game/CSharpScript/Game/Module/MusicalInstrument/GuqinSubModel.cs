@@ -40,23 +40,22 @@ public class GuqinSubModel : MusicalInstrumentSubModel
 		IInstrumentKeyConfigs val = KeyConfigsFbLru.Get(800001);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)340, (ELogAuthor)88, "古琴玩法:读取古琴按键配置FB数据失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)343, (ELogAuthor)88, "古琴玩法:读取古琴按键配置FB数据失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		IInstrumentKeyConfigs val2 = val;
-		List<IInstrumentKeyAttribute> grids = val2.Grids;
-		IInstrumentBoardSize boardSize = val2.BoardSize;
+		List<IInstrumentKeyAttribute> grids = val.Grids;
+		IInstrumentBoardSize boardSize = val.BoardSize;
 		for (int i = 0; i < boardSize.Y; i++)
 		{
 			List<GuqinKeyConfig> list = new List<GuqinKeyConfig>();
 			for (int j = 0; j < boardSize.X; j++)
 			{
-				IInstrumentKeyAttribute val3 = grids[i * boardSize.X + j];
+				IInstrumentKeyAttribute val2 = grids[i * boardSize.X + j];
 				list.Add(new GuqinKeyConfig
 				{
-					FundamentalToneAudioEvent = AudioSystem.Instance.parseAudioEventPath(val3.FundamentalToneAssetPath),
-					OverToneAudioEvent = AudioSystem.Instance.parseAudioEventPath(val3.OverToneAssetPath),
-					KeyIconPath = val3.TextureAssetPath
+					FundamentalToneAudioEvent = AudioSystem.Instance.parseAudioEventPath(val2.FundamentalToneAssetPath),
+					OverToneAudioEvent = AudioSystem.Instance.parseAudioEventPath(val2.OverToneAssetPath),
+					KeyIconPath = val2.TextureAssetPath
 				});
 			}
 			Configs.Add(list);
@@ -71,7 +70,7 @@ public class GuqinSubModel : MusicalInstrumentSubModel
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("rowIndex", rowIndex);
 			buffer[1] = ("columnIndex", columnIndex);
-			instance.Error((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取古琴按键配置数组越界", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取古琴按键配置数组越界", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return Configs[rowIndex][columnIndex];

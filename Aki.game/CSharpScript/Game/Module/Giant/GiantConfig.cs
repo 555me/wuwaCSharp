@@ -54,7 +54,7 @@ public class GiantConfig : IStaticVariableResetter
 				if (settingDataAsset == null || !((UnrealObject)settingDataAsset).IsValid())
 				{
 					CustomPromise<BP_GiantSystem_C?> loadType = new CustomPromise<BP_GiantSystem_C>();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)27), (Action)(() =>
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)31), (Action)(() =>
 					{
 						ResourceSystem.Instance.LoadAsync<BP_GiantSystem_C>("/Game/Aki/Data/Gameplay/Giant/DA_GiantSystem.DA_GiantSystem", (Action<BP_GiantSystem_C, string>)((BP_GiantSystem_C? result, string path) =>
 						{
@@ -78,7 +78,7 @@ public class GiantConfig : IStaticVariableResetter
 				BP_GiantSystem_C? settingDataAsset3 = SettingDataAsset;
 				if (settingDataAsset3 == null || !((UnrealObject)settingDataAsset3).IsValid())
 				{
-					Log.Instance.Error((ELogModule)347, (ELogAuthor)19, "[GiantConfig] Load Setting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/Giant/DA_GiantSystem.DA_GiantSystem")));
+					Log.Instance.Error((ELogModule)350, (ELogAuthor)19, "[GiantConfig] Load Setting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/Giant/DA_GiantSystem.DA_GiantSystem")));
 				}
 				settingDataAsset2 = SettingDataAsset;
 				end_IL_0007:;
@@ -127,7 +127,7 @@ public class GiantConfig : IStaticVariableResetter
 		{
 			if (SettingDataAsset == null)
 			{
-				Log.Instance.Error((ELogModule)347, (ELogAuthor)19, "[GiantConfig] SettingDataAsset is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)350, (ELogAuthor)19, "[GiantConfig] SettingDataAsset is undefined", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return SettingDataAsset;
@@ -241,7 +241,7 @@ public class GiantConfig : IStaticVariableResetter
 		IGiantAnimDataType val = GiantAnimFbLru.Get(giantAnimationId);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)347, (ELogAuthor)19, "[GiantConfig] GetGiantAnimation FB读取失败", new ReadOnlySpan<(string, object)>(("id", (object)giantAnimationId)));
+			Log.Instance.Error((ELogModule)350, (ELogAuthor)19, "[GiantConfig] GetGiantAnimation FB读取失败", new ReadOnlySpan<(string, object)>(("id", (object)giantAnimationId)));
 		}
 		return val;
 	}

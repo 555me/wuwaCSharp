@@ -113,7 +113,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)332, (ELogAuthor)68, "加载子弹DT失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+							Log.Instance.Error((ELogModule)335, (ELogAuthor)68, "加载子弹DT失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 						}
 						promise.SetResult(true);
 					}), 100, "js_undefined");
@@ -350,7 +350,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 				if (num != 0)
 				{
 					CustomPromise<bool> promise = new CustomPromise<bool>();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)19), (Action)(() =>
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)22), (Action)(() =>
 					{
 						promise.SetResult(true);
 					}), "js_undefined");
@@ -463,7 +463,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 							}
 							else
 							{
-								Log.Instance.Error((ELogModule)332, (ELogAuthor)68, "加载FeverBarMaterial失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+								Log.Instance.Error((ELogModule)335, (ELogAuthor)68, "加载FeverBarMaterial失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 							}
 							promise.SetResult(true);
 						}), 100, "js_undefined");
@@ -1105,7 +1105,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)332, (ELogAuthor)68, "加载ShapeMaterial失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+							Log.Instance.Error((ELogModule)335, (ELogAuthor)68, "加载ShapeMaterial失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 						}
 						promise.SetResult(true);
 					}), 100, "js_undefined");
@@ -1196,7 +1196,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)332, (ELogAuthor)68, "加载ShapeWorldBoundsDa失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+							Log.Instance.Error((ELogModule)335, (ELogAuthor)68, "加载ShapeWorldBoundsDa失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 						}
 						promise.SetResult(true);
 					}), 100, "js_undefined");
@@ -1287,7 +1287,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)332, (ELogAuthor)68, "加载ShapeWorldDa失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+							Log.Instance.Error((ELogModule)335, (ELogAuthor)68, "加载ShapeWorldDa失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 						}
 						promise.SetResult(true);
 					}), 100, "js_undefined");
@@ -2038,7 +2038,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 					PinballQuitRequest val = PinballQuitRequest.Create();
 					val.Payload = pinballBattleSubController.GetModel().GetPayloadData();
 					val.NeedNotify = false;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23709, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19357, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -2058,14 +2058,14 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 				{
 					if ((int)val3.ErrCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 21377);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 22483);
 					}
 					PinballBattleSubModel model = pinballBattleSubController.GetModel();
 					int levelId = model.LevelId;
 					Nullable pinballLevelConfigById = PinballConfig.Instance.GetPinballLevelConfigById(levelId);
 					if (!pinballLevelConfigById.HasValue)
 					{
-						Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "Restart,关卡配置为空", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
+						Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "Restart,关卡配置为空", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
 					}
 					else
 					{
@@ -2381,7 +2381,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 		int curLevelId = PinballModel.Instance.CurLevelId;
 		if (curLevelId == 0)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, "PinballBattleSubController OnWorldDone levelId is 0", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, "PinballBattleSubController OnWorldDone levelId is 0", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PinballBattleSubModel model = GetModel();
@@ -2882,7 +2882,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("creatureDataId", context.CreatureDataId);
 				buffer[1] = ("reasonName", context.ReasonName);
-				instance.Error((ELogModule)332, (ELogAuthor)91, "移除星弹奇游实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)335, (ELogAuthor)91, "移除星弹奇游实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -3083,7 +3083,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			list = GetModel()?.FormationData;
 			if (list == null || list.Count == 0)
 			{
-				Log.Instance.Error((ELogModule)332, (ELogAuthor)68, "角色编队加载失败", new ReadOnlySpan<(string, object)>(("FormationData", (object)list)));
+				Log.Instance.Error((ELogModule)335, (ELogAuthor)68, "角色编队加载失败", new ReadOnlySpan<(string, object)>(("FormationData", (object)list)));
 				return;
 			}
 			formationLength = list.Count;
@@ -3332,12 +3332,12 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 	protected override void OnInit()
 	{
 		base.OnInit();
-		Net.Instance.Register((ENotifyMessageId)29654, (Action<IMessage, CallbackStatus>)OnPinballStartNotify);
-		Net.Instance.Register((ENotifyMessageId)20926, (Action<IMessage, CallbackStatus>)OnPinballGameStateChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)24613, (Action<IMessage, CallbackStatus>)OnPinballSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)22124, (Action<IMessage, CallbackStatus>)OnPinballInGameStarChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)23526, (Action<IMessage, CallbackStatus>)OnPinballUpdateWaveNotify);
-		Net.Instance.Register((ENotifyMessageId)26869, (Action<IMessage, CallbackStatus>)OnPinballSpawnFinishNotify);
+		Net.Instance.Register((ENotifyMessageId)28143, (Action<IMessage, CallbackStatus>)OnPinballStartNotify);
+		Net.Instance.Register((ENotifyMessageId)20823, (Action<IMessage, CallbackStatus>)OnPinballGameStateChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)24220, (Action<IMessage, CallbackStatus>)OnPinballSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)20810, (Action<IMessage, CallbackStatus>)OnPinballInGameStarChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)18137, (Action<IMessage, CallbackStatus>)OnPinballUpdateWaveNotify);
+		Net.Instance.Register((ENotifyMessageId)28847, (Action<IMessage, CallbackStatus>)OnPinballSpawnFinishNotify);
 		GetModel().FirstWaveMonsterTracker.OnAllSpawned = () =>
 		{
 			FirstStartLaunch();
@@ -3351,12 +3351,12 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 	protected override void OnClear()
 	{
 		base.OnClear();
-		Net.Instance.UnRegister((ENotifyMessageId)29654);
-		Net.Instance.UnRegister((ENotifyMessageId)20926);
-		Net.Instance.UnRegister((ENotifyMessageId)24613);
-		Net.Instance.UnRegister((ENotifyMessageId)22124);
-		Net.Instance.UnRegister((ENotifyMessageId)23526);
-		Net.Instance.UnRegister((ENotifyMessageId)26869);
+		Net.Instance.UnRegister((ENotifyMessageId)28143);
+		Net.Instance.UnRegister((ENotifyMessageId)20823);
+		Net.Instance.UnRegister((ENotifyMessageId)24220);
+		Net.Instance.UnRegister((ENotifyMessageId)20810);
+		Net.Instance.UnRegister((ENotifyMessageId)18137);
+		Net.Instance.UnRegister((ENotifyMessageId)28847);
 		GetModel().FirstWaveMonsterTracker.OnAllSpawned = null;
 		GetModel().CurWaveMachineTracker.OnAllSpawned = null;
 	}
@@ -3578,7 +3578,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 		LastSyncRealTimeMs = Time.Instance.Now;
 		PinballInGameSyncPayloadRequest val = PinballInGameSyncPayloadRequest.Create();
 		val.Payload = GetModel().GetPayloadData();
-		Net.Instance.Call((ERequestMessageId)18030, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)22477, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3590,8 +3590,8 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("errorCode", val2.ErrorCode);
-				buffer[1] = ("messageId", 24557);
-				instance.Warn((ELogModule)332, (ELogAuthor)91, "战斗数据定时同步返回错误", (ReadOnlySpan<(string, object)>)buffer);
+				buffer[1] = ("messageId", 22966);
+				instance.Warn((ELogModule)335, (ELogAuthor)91, "战斗数据定时同步返回错误", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -3627,7 +3627,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 	public void RequestTeamAllDie()
 	{
 		PinballTeamDieRequest val = PinballTeamDieRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15247, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)26185, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3636,7 +3636,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			PinballTeamDieResponse val2 = (PinballTeamDieResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15684);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19311);
 			}
 		}), 0);
 	}
@@ -3644,7 +3644,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 	public void RequestTeamRevive()
 	{
 		PinballTeamReviveRequest val = PinballTeamReviveRequest.Create();
-		Net.Instance.Call((ERequestMessageId)26619, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)24066, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3653,7 +3653,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			PinballTeamReviveResponse val2 = (PinballTeamReviveResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15477);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23035);
 			}
 		}), 0);
 	}
@@ -3664,7 +3664,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 		PinballQuitRequest val = PinballQuitRequest.Create();
 		val.Payload = GetModel().GetPayloadData();
 		val.NeedNotify = true;
-		Net.Instance.Call((ERequestMessageId)23709, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)19357, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3673,7 +3673,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			PinballQuitResponse val2 = (PinballQuitResponse)msg;
 			if (val2 != null && (int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 21377);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 22483);
 			}
 		}), 0);
 	}
@@ -3698,7 +3698,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 		StopAllTimerTask();
 		PinballBonusFullWinRequest val = PinballBonusFullWinRequest.Create();
 		val.Payload = GetModel().GetPayloadData();
-		Net.Instance.Call((ERequestMessageId)19347, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)18973, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3707,7 +3707,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			PinballBonusFullWinResponse val2 = (PinballBonusFullWinResponse)msg;
 			if (val2 != null && (int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 16828);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 23674);
 			}
 		}), 0);
 	}
@@ -3717,7 +3717,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 		StopAllTimerTask();
 		PinballSetPayloadRequest val = PinballSetPayloadRequest.Create();
 		val.Payload = GetModel().GetPayloadData();
-		Net.Instance.Call((ERequestMessageId)23171, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)19434, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3726,7 +3726,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			PinballSetPayloadResponse val2 = (PinballSetPayloadResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26267);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27649);
 			}
 		}), 0);
 	}
@@ -3743,7 +3743,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 	private void RequestLaunch()
 	{
 		PinballInGameKickBallRequest val = PinballInGameKickBallRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22423, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)24538, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3752,7 +3752,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			PinballInGameKickBallResponse val2 = (PinballInGameKickBallResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23854);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22193);
 			}
 		}), 0);
 	}
@@ -3772,7 +3772,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
 		PinballCtx val = PinballCtx.Create();
@@ -3822,7 +3822,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 		bool flag2 = (int)headInfo.HeadUiType == 6;
 		if (!flag && !flag2)
 		{
-			Log.Instance.Warn((ELogModule)332, (ELogAuthor)91, $"未处理的KSC头部UI数据！EKSC_HeadUiType = {headInfo.HeadUiType}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)335, (ELogAuthor)91, $"未处理的KSC头部UI数据！EKSC_HeadUiType = {headInfo.HeadUiType}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (flag)
@@ -4759,13 +4759,13 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 			int? logicProxy = GetModel().GetLogicProxy(item.Uid);
 			if (!logicProxy.HasValue)
 			{
-				Log.Instance.Error((ELogModule)332, (ELogAuthor)91, $"获取怪物实体Id失败！ConfigId: {pinballBattleActivityEntityInfo.ConfigId}, Uid: {item.Uid}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)335, (ELogAuthor)91, $"获取怪物实体Id失败！ConfigId: {pinballBattleActivityEntityInfo.ConfigId}, Uid: {item.Uid}", default(ReadOnlySpan<(string, object)>));
 				continue;
 			}
 			Nullable pinballMonsterConfigById = PinballConfig.Instance.GetPinballMonsterConfigById(pinballBattleActivityEntityInfo.ConfigId);
 			if (!pinballMonsterConfigById.HasValue)
 			{
-				Log.Instance.Error((ELogModule)332, (ELogAuthor)91, $"获取怪物配置失败！ConfigId: {pinballBattleActivityEntityInfo.ConfigId}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)335, (ELogAuthor)91, $"获取怪物配置失败！ConfigId: {pinballBattleActivityEntityInfo.ConfigId}", default(ReadOnlySpan<(string, object)>));
 				continue;
 			}
 			PinballConfig instance = PinballConfig.Instance;
@@ -4780,7 +4780,7 @@ public class PinballBattleSubController : KscSubControllerBase, IStaticVariableR
 				defaultInterpolatedStringHandler.AppendLiteral(", MonsterTypeId: ");
 				value = pinballMonsterConfigById.Value;
 				defaultInterpolatedStringHandler.AppendFormatted(value.MonsterType);
-				instance2.Error((ELogModule)332, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+				instance2.Error((ELogModule)335, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 				continue;
 			}
 			PinballMonsterType value2 = pinballMonsterTypeConfigById.Value;

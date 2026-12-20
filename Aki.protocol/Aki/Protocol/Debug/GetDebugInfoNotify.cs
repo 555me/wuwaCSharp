@@ -11,7 +11,7 @@ public sealed class GetDebugInfoNotify : IMessage<GetDebugInfoNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 13;
+	public const int LogIdFieldNumber = 6;
 
 	private string logId_ = "";
 
@@ -126,7 +126,7 @@ public sealed class GetDebugInfoNotify : IMessage<GetDebugInfoNotify>, IMessage,
 	{
 		if (LogId.Length != 0)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)50);
 			output.WriteString(LogId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GetDebugInfoNotify : IMessage<GetDebugInfoNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

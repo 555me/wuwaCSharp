@@ -2073,11 +2073,11 @@ public class MatchThreePresenter : IMatchThreePresentation
 					UniTask val4 = _003Cview_003E5__2.PlaySkillCastEffectAsync(tips[_003Ci_003E5__3].CastEffect, tips[_003Ci_003E5__3].IsUltimate);
 					UniTaskExtensions.Forget(val2, (Action<Exception>)((Exception item) =>
 					{
-						Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[PlaySkillTipAsync] 技能招式横幅独立播放失败", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
+						Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[PlaySkillTipAsync] 技能招式横幅独立播放失败", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
 					}), true);
 					UniTaskExtensions.Forget(val3, (Action<Exception>)((Exception item) =>
 					{
-						Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[PlaySkillTipAsync] 角色 Spine 独立播放失败", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
+						Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[PlaySkillTipAsync] 角色 Spine 独立播放失败", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
 					}), true);
 					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4642,7 +4642,7 @@ public class MatchThreePresenter : IMatchThreePresentation
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Col", i);
 				buffer[1] = ("未报数", ColumnClearPending[i]);
-				instance.Error((ELogModule)346, (ELogAuthor)88, "[PlayBoardAsync] 列任务已收工但该列未报满腾空数，下落将卡死（已强行放行）", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)88, "[PlayBoardAsync] 列任务已收工但该列未报满腾空数，下落将卡死（已强行放行）", (ReadOnlySpan<(string, object)>)buffer);
 				ColumnClearPending[i] = 0;
 				UniTaskCompletionSource? obj = ColumnGates[i];
 				if (obj != null)
@@ -4739,7 +4739,7 @@ public class MatchThreePresenter : IMatchThreePresentation
 			buffer[0] = ("Origin", $"({origin.Row},{origin.Col})");
 			buffer[1] = ("ClearCount", clears.Count);
 			buffer[2] = ("HitCount", hits.Count);
-			instance.Error((ELogModule)346, (ELogAuthor)118, "[CreateStrikeGate] 拖尾源格本段无可放行事件，立即放行目标表现", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)349, (ELogAuthor)118, "[CreateStrikeGate] 拖尾源格本段无可放行事件，立即放行目标表现", (ReadOnlySpan<(string, object)>)buffer);
 			val.TrySetResult(0);
 		}
 		return val;
@@ -4818,7 +4818,7 @@ public class MatchThreePresenter : IMatchThreePresentation
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("Anchor", $"({anchor.Value.Row},{anchor.Value.Col})");
-				instance.Error((ELogModule)346, (ELogAuthor)88, "[BuildLandGates] 落地锚点本段无带拖尾的消除，等灯格将立刻起播", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)349, (ELogAuthor)88, "[BuildLandGates] 落地锚点本段无带拖尾的消除，等灯格将立刻起播", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			else
 			{
@@ -4893,7 +4893,7 @@ public class MatchThreePresenter : IMatchThreePresentation
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("Source", $"({source.Value.Row},{source.Value.Col})");
-				instance.Error((ELogModule)346, (ELogAuthor)118, "[BuildDetonationGates] 引爆源本段无消除或受击事件，波及格将立刻起播", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)349, (ELogAuthor)118, "[BuildDetonationGates] 引爆源本段无消除或受击事件，波及格将立刻起播", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			else
 			{

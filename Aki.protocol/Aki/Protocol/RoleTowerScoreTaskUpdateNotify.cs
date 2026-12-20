@@ -13,9 +13,9 @@ public sealed class RoleTowerScoreTaskUpdateNotify : IMessage<RoleTowerScoreTask
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ScoreTasksFieldNumber = 5;
+	public const int ScoreTasksFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_scoreTasks_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_scoreTasks_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> scoreTasks_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleTowerScoreTaskUpdateNotify : IMessage<RoleTowerScoreTask
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40 && num != 42)
+			if (num != 48 && num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

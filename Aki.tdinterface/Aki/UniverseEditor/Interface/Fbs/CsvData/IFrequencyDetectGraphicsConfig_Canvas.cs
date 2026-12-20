@@ -34,11 +34,6 @@ public struct IFrequencyDetectGraphicsConfig_Canvas : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFrequencyDetectGraphicsConfig_Canvas GetRootAsIFrequencyDetectGraphicsConfig_Canvas(ByteBuffer _bb)
 	{
 		return GetRootAsIFrequencyDetectGraphicsConfig_Canvas(_bb, default);
@@ -60,60 +55,5 @@ public struct IFrequencyDetectGraphicsConfig_Canvas : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFrequencyDetectGraphicsConfig_Canvas> CreateIFrequencyDetectGraphicsConfig_Canvas(FlatBufferBuilder builder, float Width = 0f, float Height = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddHeight(builder, Height);
-		AddWidth(builder, Width);
-		return EndIFrequencyDetectGraphicsConfig_Canvas(builder);
-	}
-
-	public static void StartIFrequencyDetectGraphicsConfig_Canvas(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddWidth(FlatBufferBuilder builder, float width)
-	{
-		builder.AddFloat(0, width, 0.0);
-	}
-
-	public static void AddHeight(FlatBufferBuilder builder, float height)
-	{
-		builder.AddFloat(1, height, 0.0);
-	}
-
-	public static Offset<IFrequencyDetectGraphicsConfig_Canvas> EndIFrequencyDetectGraphicsConfig_Canvas(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFrequencyDetectGraphicsConfig_Canvas>(builder.EndTable());
-	}
-
-	public IFrequencyDetectGraphicsConfig_CanvasT UnPack()
-	{
-		IFrequencyDetectGraphicsConfig_CanvasT frequencyDetectGraphicsConfig_CanvasT = new IFrequencyDetectGraphicsConfig_CanvasT();
-		UnPackTo(frequencyDetectGraphicsConfig_CanvasT);
-		return frequencyDetectGraphicsConfig_CanvasT;
-	}
-
-	public void UnPackTo(IFrequencyDetectGraphicsConfig_CanvasT _o)
-	{
-		_o.Width = Width;
-		_o.Height = Height;
-	}
-
-	public static Offset<IFrequencyDetectGraphicsConfig_Canvas> Pack(FlatBufferBuilder builder, IFrequencyDetectGraphicsConfig_CanvasT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFrequencyDetectGraphicsConfig_Canvas(builder, _o.Width, _o.Height);
 	}
 }

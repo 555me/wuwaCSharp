@@ -11,7 +11,7 @@ public sealed class ActiveDragonPoolRequest : IMessage<ActiveDragonPoolRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DragonPoolIdFieldNumber = 6;
+	public const int DragonPoolIdFieldNumber = 1;
 
 	private int dragonPoolId_;
 
@@ -126,7 +126,7 @@ public sealed class ActiveDragonPoolRequest : IMessage<ActiveDragonPoolRequest>,
 	{
 		if (DragonPoolId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(DragonPoolId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ActiveDragonPoolRequest : IMessage<ActiveDragonPoolRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

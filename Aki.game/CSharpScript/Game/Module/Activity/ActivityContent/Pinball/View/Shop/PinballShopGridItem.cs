@@ -2,9 +2,9 @@ using CSharpScript.Game.Module.Util;
 
 namespace CSharpScript.Game.Module.Activity.ActivityContent.Pinball.View.Shop;
 
-public class PinballShopGridItem : PinballShopItem, IGridProxy<PinballShopItemProxy>
+public class PinballShopGridItem : PinballShopItem, IGridProxy<PinballShopItemProxy>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<PinballShopItemProxy>, PinballShopItemProxy>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

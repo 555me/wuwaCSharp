@@ -52,6 +52,10 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 
 	private bool isPreView_;
 
+	public const int NeedAutoOpenTipsFieldNumber = 10;
+
+	private bool needAutoOpenTips_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<GachaAccumulateRewardInfo> Parser => _parser;
@@ -180,6 +184,20 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool NeedAutoOpenTips
+	{
+		get
+		{
+			return needAutoOpenTips_;
+		}
+		set
+		{
+			needAutoOpenTips_ = value;
+		}
+	}
+
 	public static GachaAccumulateRewardInfo Create()
 	{
 		return new GachaAccumulateRewardInfo();
@@ -205,6 +223,7 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 		cycleCount_ = other.cycleCount_;
 		cycleRewardedTimes_ = other.cycleRewardedTimes_;
 		isPreView_ = other.isPreView_;
+		needAutoOpenTips_ = other.needAutoOpenTips_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -270,6 +289,10 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 		{
 			return false;
 		}
+		if (NeedAutoOpenTips != other.NeedAutoOpenTips)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -310,6 +333,10 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 		if (IsPreView)
 		{
 			num ^= IsPreView.GetHashCode();
+		}
+		if (NeedAutoOpenTips)
+		{
+			num ^= NeedAutoOpenTips.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -377,6 +404,11 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 			output.WriteRawTag((byte)72);
 			output.WriteBool(IsPreView);
 		}
+		if (NeedAutoOpenTips)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(NeedAutoOpenTips);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -418,6 +450,10 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 			num += 1 + CodedOutputStream.ComputeInt32Size(CycleRewardedTimes);
 		}
 		if (IsPreView)
+		{
+			num += 2;
+		}
+		if (NeedAutoOpenTips)
 		{
 			num += 2;
 		}
@@ -466,6 +502,10 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 			if (other.IsPreView)
 			{
 				IsPreView = other.IsPreView;
+			}
+			if (other.NeedAutoOpenTips)
+			{
+				NeedAutoOpenTips = other.NeedAutoOpenTips;
 			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
@@ -516,6 +556,9 @@ public sealed class GachaAccumulateRewardInfo : IMessage<GachaAccumulateRewardIn
 				break;
 			case 72u:
 				IsPreView = input.ReadBool();
+				break;
+			case 80u:
+				NeedAutoOpenTips = input.ReadBool();
 				break;
 			}
 		}

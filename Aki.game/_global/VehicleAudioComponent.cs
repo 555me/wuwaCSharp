@@ -11,7 +11,13 @@ public class VehicleAudioComponent : BaseAudioComponent
 
 	public override bool NeedStartInternal => true;
 
+	public override bool NeedPostActivateInternal => true;
+
 	public override bool NeedEndInternal => true;
+
+	public override bool NeedEnableInternal => true;
+
+	public override bool NeedDisableInternal => true;
 
 	protected override bool OnInit()
 	{

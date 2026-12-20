@@ -11,27 +11,27 @@ public sealed class ReportPlayerRequest : IMessage<ReportPlayerRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetPlayerIdFieldNumber = 9;
+	public const int TargetPlayerIdFieldNumber = 3;
 
 	private int targetPlayerId_;
 
-	public const int ChatInfoFieldNumber = 7;
+	public const int ChatInfoFieldNumber = 13;
 
 	private ReportChatInfo chatInfo_;
 
-	public const int ReportReasonFieldNumber = 15;
+	public const int ReportReasonFieldNumber = 11;
 
 	private int reportReason_;
 
-	public const int ReportMessageFieldNumber = 8;
+	public const int ReportMessageFieldNumber = 6;
 
 	private string reportMessage_ = "";
 
-	public const int ReportSourceFieldNumber = 12;
+	public const int ReportSourceFieldNumber = 4;
 
 	private int reportSource_;
 
-	public const int TargetInfoFieldNumber = 2;
+	public const int TargetInfoFieldNumber = 8;
 
 	private ReportTargetInfo targetInfo_;
 
@@ -259,35 +259,35 @@ public sealed class ReportPlayerRequest : IMessage<ReportPlayerRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (targetInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)TargetInfo);
-		}
-		if (chatInfo_ != null)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)ChatInfo);
-		}
-		if (ReportMessage.Length != 0)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteString(ReportMessage);
-		}
 		if (TargetPlayerId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(TargetPlayerId);
 		}
 		if (ReportSource != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ReportSource);
+		}
+		if (ReportMessage.Length != 0)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteString(ReportMessage);
+		}
+		if (targetInfo_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)TargetInfo);
 		}
 		if (ReportReason != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ReportReason);
+		}
+		if (chatInfo_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)ChatInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -393,31 +393,31 @@ public sealed class ReportPlayerRequest : IMessage<ReportPlayerRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 24u:
+				TargetPlayerId = input.ReadInt32();
+				break;
+			case 32u:
+				ReportSource = input.ReadInt32();
+				break;
+			case 50u:
+				ReportMessage = input.ReadString();
+				break;
+			case 66u:
 				if (targetInfo_ == null)
 				{
 					TargetInfo = new ReportTargetInfo();
 				}
 				input.ReadMessage((IMessage)(object)TargetInfo);
 				break;
-			case 58u:
+			case 88u:
+				ReportReason = input.ReadInt32();
+				break;
+			case 106u:
 				if (chatInfo_ == null)
 				{
 					ChatInfo = new ReportChatInfo();
 				}
 				input.ReadMessage((IMessage)(object)ChatInfo);
-				break;
-			case 66u:
-				ReportMessage = input.ReadString();
-				break;
-			case 72u:
-				TargetPlayerId = input.ReadInt32();
-				break;
-			case 96u:
-				ReportSource = input.ReadInt32();
-				break;
-			case 120u:
-				ReportReason = input.ReadInt32();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class TransformBuffStackNotify : IMessage<TransformBuffStackNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuffHandleFieldNumber = 4;
+	public const int BuffHandleFieldNumber = 14;
 
 	private long buffHandle_;
 
-	public const int BuffIdFieldNumber = 12;
+	public const int BuffIdFieldNumber = 5;
 
 	private long buffId_;
 
@@ -178,20 +178,20 @@ public sealed class TransformBuffStackNotify : IMessage<TransformBuffStackNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BuffHandle != 0L)
+		if (BuffId != 0L)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(BuffHandle);
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(BuffId);
 		}
 		if (StackLimit != 0)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt32(StackLimit);
 		}
-		if (BuffId != 0L)
+		if (BuffHandle != 0L)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(BuffId);
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(BuffHandle);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class TransformBuffStackNotify : IMessage<TransformBuffStackNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				BuffHandle = input.ReadInt64();
+			case 40u:
+				BuffId = input.ReadInt64();
 				break;
 			case 48u:
 				StackLimit = input.ReadInt32();
 				break;
-			case 96u:
-				BuffId = input.ReadInt64();
+			case 112u:
+				BuffHandle = input.ReadInt64();
 				break;
 			}
 		}

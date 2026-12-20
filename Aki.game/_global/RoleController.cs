@@ -37,7 +37,93 @@ public class RoleController : UiControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__21 : IAsyncStateMachine
+	private struct _003CInitRoleDevelopDataOnWorldDone_003Ed__29 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public RoleController _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			RoleController roleController = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UniTask val = UniTask.WhenAll(new UniTask[2]
+					{
+						roleController.RequestRoleDevelopConfig(),
+						HandBookController.Instance.RoleIllustratedInfoRequest()
+					});
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitRoleDevelopDataOnWorldDone_003Ed__29>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+				RoleDevelopModel.Instance.PrebuildNeedItemCaches();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -85,7 +171,7 @@ public class RoleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__21>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__23>(ref val, ref this);
 						return;
 					}
 				}
@@ -131,7 +217,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshUiSceneRoleActorAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003CRefreshUiSceneRoleActorAsync_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -179,7 +265,7 @@ public class RoleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CRefreshUiSceneRoleActorAsync_003Ed__17>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CRefreshUiSceneRoleActorAsync_003Ed__19>(ref val, ref this);
 						return;
 					}
 				}
@@ -222,7 +308,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPlayerRoleVoiceSet_003Ed__88 : IAsyncStateMachine
+	private struct _003CRequestPlayerRoleVoiceSet_003Ed__93 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -262,12 +348,12 @@ public class RoleController : UiControllerBase
 				{
 					PlayerRoleVoiceSetRequest val2 = PlayerRoleVoiceSetRequest.Create();
 					val2.RoleVoices.AddRange((IEnumerable<RoleVoiceSetting>)roleList);
-					val = Net.Instance.CallAsync((ERequestMessageId)22391, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)24889, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestPlayerRoleVoiceSet_003Ed__88>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestPlayerRoleVoiceSet_003Ed__93>(ref val, ref this);
 						return;
 					}
 					goto IL_0098;
@@ -276,7 +362,7 @@ public class RoleController : UiControllerBase
 				goto end_IL_0007;
 				IL_0098:
 				PlayerRoleVoiceSetResponse val3 = (PlayerRoleVoiceSetResponse)val.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)22358);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20943);
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -310,7 +396,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPlayerVoiceLanguage_003Ed__87 : IAsyncStateMachine
+	private struct _003CRequestPlayerVoiceLanguage_003Ed__92 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -363,12 +449,12 @@ public class RoleController : UiControllerBase
 						goto IL_0102;
 					}
 					PlayerVoiceLanguageRequest val2 = PlayerVoiceLanguageRequest.Create();
-					val3 = Net.Instance.CallAsync((ERequestMessageId)22437, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)24655, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestPlayerVoiceLanguage_003Ed__87>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestPlayerVoiceLanguage_003Ed__92>(ref val3, ref this);
 						return;
 					}
 				}
@@ -388,12 +474,12 @@ public class RoleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRequestPlayerVoiceLanguage_003Ed__87>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRequestPlayerVoiceLanguage_003Ed__92>(ref val, ref this);
 						return;
 					}
 					goto IL_0102;
 				}
-				if (!ErrorCodeController.Instance.CheckErrorCode(_003Cresponse_003E5__2.ErrorCode, (EResponseMessageId)27315))
+				if (!ErrorCodeController.Instance.CheckErrorCode(_003Cresponse_003E5__2.ErrorCode, (EResponseMessageId)23971))
 				{
 					goto IL_0131;
 				}
@@ -440,7 +526,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestRoleDevelopConfig_003Ed__74 : IAsyncStateMachine
+	private struct _003CRequestRoleDevelopConfig_003Ed__79 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -475,12 +561,12 @@ public class RoleController : UiControllerBase
 				{
 					RoleDevelopConfigRequest val = RoleDevelopConfigRequest.Create();
 					val.Version = RoleDevelopModel.Instance.Version;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29877, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22622, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestRoleDevelopConfig_003Ed__74>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestRoleDevelopConfig_003Ed__79>(ref val2, ref this);
 						return;
 					}
 				}
@@ -498,7 +584,7 @@ public class RoleController : UiControllerBase
 					{
 						if ((int)errorCode != 200675)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(errorCode, (EResponseMessageId)23021);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(errorCode, (EResponseMessageId)16500);
 						}
 					}
 					else
@@ -506,7 +592,7 @@ public class RoleController : UiControllerBase
 						RoleDevelopConfigs configs = val3.Configs;
 						if (configs == null)
 						{
-							Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "RoleDevelopConfig Configs为空", new ReadOnlySpan<(string, object)>(("response", (object)val3)));
+							Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "RoleDevelopConfig Configs为空", new ReadOnlySpan<(string, object)>(("response", (object)val3)));
 						}
 						else
 						{
@@ -546,7 +632,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestRoleDevelopDependentData_003Ed__75 : IAsyncStateMachine
+	private struct _003CRequestRoleDevelopDependentData_003Ed__80 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -594,7 +680,7 @@ public class RoleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRequestRoleDevelopDependentData_003Ed__75>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRequestRoleDevelopDependentData_003Ed__80>(ref val2, ref this);
 						return;
 					}
 				}
@@ -637,7 +723,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestTeamRecommendData_003Ed__76 : IAsyncStateMachine
+	private struct _003CRequestTeamRecommendData_003Ed__81 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -665,12 +751,12 @@ public class RoleController : UiControllerBase
 				if (num != 0)
 				{
 					TeamRecommendRequest val = TeamRecommendRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19191, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24257, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestTeamRecommendData_003Ed__76>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestTeamRecommendData_003Ed__81>(ref val2, ref this);
 						return;
 					}
 				}
@@ -683,7 +769,7 @@ public class RoleController : UiControllerBase
 				TeamRecommendResponse val3 = (TeamRecommendResponse)val2.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "TeamRecommend请求无响应", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "TeamRecommend请求无响应", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -721,7 +807,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRobotRolePropRequest_003Ed__54 : IAsyncStateMachine
+	private struct _003CRobotRolePropRequest_003Ed__59 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -754,12 +840,12 @@ public class RoleController : UiControllerBase
 				{
 					RolePropRequest val = RolePropRequest.Create();
 					val.RoleIds.Add((IEnumerable<int>)idList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29283, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16206, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRobotRolePropRequest_003Ed__54>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRobotRolePropRequest_003Ed__59>(ref val2, ref this);
 						return;
 					}
 				}
@@ -829,7 +915,7 @@ public class RoleController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, (EResponseMessageId)16928);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, (EResponseMessageId)21978);
 					}
 				}
 			}
@@ -864,7 +950,7 @@ public class RoleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSendRoleFavorListRequestAsync_003Ed__45 : IAsyncStateMachine
+	private struct _003CSendRoleFavorListRequestAsync_003Ed__50 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -893,7 +979,7 @@ public class RoleController : UiControllerBase
 				{
 					RoleFavorListRequest val = RoleFavorListRequest.Create();
 					CustomPromise customPromise = new CustomPromise();
-					Net.Instance.Call((ERequestMessageId)22639, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)15873, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -913,7 +999,7 @@ public class RoleController : UiControllerBase
 						}
 						else
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)28736);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)24604);
 							customPromise.SetResult();
 						}
 					}), UiDefine.UI_REQUEST_TIMEOUT);
@@ -923,7 +1009,7 @@ public class RoleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSendRoleFavorListRequestAsync_003Ed__45>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSendRoleFavorListRequestAsync_003Ed__50>(ref val2, ref this);
 						return;
 					}
 				}
@@ -964,6 +1050,8 @@ public class RoleController : UiControllerBase
 		}
 	}
 
+	private bool IsRoleDevelopDataInit;
+
 	private readonly Action OpenRoleMainViewByInput = () =>
 	{
 		Instance.OpenRoleMainViewByParam(new OpenRoleMainViewData
@@ -980,6 +1068,13 @@ public class RoleController : UiControllerBase
 	protected override bool OnInit()
 	{
 		InputManager.Instance.RegisterOpenViewFunc(EUiViewName.RoleRootView, OpenRoleMainViewByInput);
+		IsRoleDevelopDataInit = false;
+		return true;
+	}
+
+	protected override bool OnClear()
+	{
+		IsRoleDevelopDataInit = false;
 		return true;
 	}
 
@@ -1085,7 +1180,7 @@ public class RoleController : UiControllerBase
 		RoleInstance roleInstanceById = RoleModel.Instance.GetRoleInstanceById(roleId);
 		if (roleInstanceById == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)79, $"角色不存在: {roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)79, $"角色不存在: {roleId}", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		RoleLevelData levelData = roleInstanceById.GetLevelData();
@@ -1103,7 +1198,7 @@ public class RoleController : UiControllerBase
 		{
 			return true;
 		}
-		Log.Instance.Error((ELogModule)63, (ELogAuthor)79, $"无法通过该接口打开界面: {viewName}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)65, (ELogAuthor)79, $"无法通过该接口打开界面: {viewName}", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 
@@ -1156,7 +1251,7 @@ public class RoleController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ignoreList", readOnlyList);
 		buffer[1] = ("id", instanceId);
-		instance.Info((ELogModule)63, (ELogAuthor)96, "检查无视战斗状态的副本列表", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)65, (ELogAuthor)96, "检查无视战斗状态的副本列表", (ReadOnlySpan<(string, object)>)buffer);
 		if (instanceId == 0)
 		{
 			return true;
@@ -1203,13 +1298,13 @@ public class RoleController : UiControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshUiSceneRoleActorAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003CRefreshUiSceneRoleActorAsync_003Ed__19))]
 	public UniTask RefreshUiSceneRoleActorAsync(TsUiSceneRoleActor roleActor, int roleId, int roleSkinId, Action callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshUiSceneRoleActorAsync_003Ed__17 obj = default;
+		_003CRefreshUiSceneRoleActorAsync_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.roleActor = roleActor;
@@ -1217,7 +1312,7 @@ public class RoleController : UiControllerBase
 		obj.roleSkinId = roleSkinId;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshUiSceneRoleActorAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshUiSceneRoleActorAsync_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1262,19 +1357,19 @@ public class RoleController : UiControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__21))]
+	[AsyncStateMachine(typeof(_003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__23))]
 	public UniTask<TsUiSceneRoleActor> LoadUiSceneRoleActorByConfigIdAsync(EUiModelUseWay uiModelUseWay, int roleId, int skinId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__21 obj = default;
+		_003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<TsUiSceneRoleActor>.Create();
 		obj.uiModelUseWay = uiModelUseWay;
 		obj.roleId = roleId;
 		obj.skinId = skinId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadUiSceneRoleActorByConfigIdAsync_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1299,6 +1394,7 @@ public class RoleController : UiControllerBase
 		EventSystem.Instance.Add(EEventName.LeaveInstanceDungeon, (Action)ResetRoleTrialState);
 		EventSystem.Instance.Add(EEventName.TextLanguageChange, (Delegate)new Action<string, string>(OnTextLanguageChange));
 		EventSystem.Instance.Add(EEventName.OnResponseCommonItemFinished, (Action)OnResponseCommonItemFinished);
+		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
 	}
 
 	protected override void OnRemoveEvents()
@@ -1308,6 +1404,7 @@ public class RoleController : UiControllerBase
 		EventSystem.Instance.Remove(EEventName.LeaveInstanceDungeon, (Action)ResetRoleTrialState);
 		EventSystem.Instance.Remove(EEventName.TextLanguageChange, (Delegate)new Action<string, string>(OnTextLanguageChange));
 		EventSystem.Instance.Remove(EEventName.OnResponseCommonItemFinished, (Action)OnResponseCommonItemFinished);
+		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
 	}
 
 	private void OnLoadingNetDataDone()
@@ -1315,6 +1412,33 @@ public class RoleController : UiControllerBase
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		SendRoleFavorListRequest();
 		UniTaskExtensions.Forget(RequestRoleDevelopDependentData());
+	}
+
+	private void OnWorldDone()
+	{
+		if (!IsRoleDevelopDataInit)
+		{
+			IsRoleDevelopDataInit = true;
+			GameModeController.Instance.AddWorldDoneBlocker(InitRoleDevelopDataOnWorldDone);
+		}
+		else
+		{
+			RoleDevelopModel.Instance.PrebuildNeedItemCaches();
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CInitRoleDevelopDataOnWorldDone_003Ed__29))]
+	private UniTask InitRoleDevelopDataOnWorldDone()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitRoleDevelopDataOnWorldDone_003Ed__29 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitRoleDevelopDataOnWorldDone_003Ed__29>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	private void OnResponseCommonItemFinished()
@@ -1347,7 +1471,7 @@ public class RoleController : UiControllerBase
 	{
 		if (RoleModel.Instance.IsInRoleTrial)
 		{
-			Log.Instance.Info((ELogModule)63, (ELogAuthor)10, "切换地图,重置进入试用角色状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "切换地图,重置进入试用角色状态", default(ReadOnlySpan<(string, object)>));
 			RoleModel.Instance.RoleTrialIdList.Clear();
 			RoleModel.Instance.RoleTrialShowMap.Clear();
 			RoleModel.Instance.IsInRoleTrial = false;
@@ -1383,7 +1507,7 @@ public class RoleController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23798, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)17182, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -1392,7 +1516,7 @@ public class RoleController : UiControllerBase
 			val.RoleList.CopyTo(array, 0);
 			RoleModel.Instance.UpdateRoleInfoByServerData(array);
 		}));
-		Net.Instance.Register((ENotifyMessageId)17579, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)27346, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1403,7 +1527,7 @@ public class RoleController : UiControllerBase
 			val.AddProp.CopyTo(array2, 0);
 			RoleModel.Instance.RoleAttrUpdate(val.RoleId, array, array2);
 		}));
-		Net.Instance.Register((ENotifyMessageId)16014, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29549, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1416,14 +1540,14 @@ public class RoleController : UiControllerBase
 			EventSystem.Instance.Emit(EEventName.RoleSelectionListUpdate);
 			EventSystem.Instance.Emit(EEventName.ActiveRole, roleId);
 		}));
-		Net.Instance.Register((ENotifyMessageId)26249, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20088, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			PbRoleExpNotify val = (PbRoleExpNotify)msg;
 			RoleModel.Instance.RoleLevelUp(val.RoleId, val.Exp, val.Level);
 		}));
-		Net.Instance.Register((ENotifyMessageId)26928, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23325, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1433,7 +1557,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.RoleResonanceLockFinish(val);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)16361, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20474, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1443,7 +1567,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.RoleSkillLevelUp(val.RoleId, val.SkillInfo);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)27785, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)25173, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1453,7 +1577,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.RoleNameUpdate(val.RoleId, val.Name);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)17675, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29965, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1476,10 +1600,10 @@ public class RoleController : UiControllerBase
 			if (!RoleModel.Instance.IsInRoleTrial && RoleModel.Instance.RoleTrialIdList.Count > 0)
 			{
 				RoleModel.Instance.IsInRoleTrial = true;
-				Log.Instance.Info((ELogModule)63, (ELogAuthor)10, "进入角色试用状态", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "进入角色试用状态", default(ReadOnlySpan<(string, object)>));
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)16731, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)22196, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1507,10 +1631,10 @@ public class RoleController : UiControllerBase
 			if (RoleModel.Instance.IsInRoleTrial && RoleModel.Instance.RoleTrialIdList.Count <= 0)
 			{
 				RoleModel.Instance.IsInRoleTrial = false;
-				Log.Instance.Info((ELogModule)63, (ELogAuthor)10, "角色试用状态结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "角色试用状态结束", default(ReadOnlySpan<(string, object)>));
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)24848, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)19963, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1522,7 +1646,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.UpdateRoleSkillNodeData(val.RoleId, array);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)29381, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)21489, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1542,7 +1666,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.UpdateRoleFavorData(array);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)18931, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)15569, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1552,7 +1676,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.UpdateRoleFavorDataSingle(val.RoleFavorInfo);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)18293, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24175, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1566,7 +1690,7 @@ public class RoleController : UiControllerBase
 				});
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)25609, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)28094, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1583,7 +1707,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.UpdateRoleFavorCondition(dictionary);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)24807, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)28500, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1593,7 +1717,7 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.UpdateRoleFavorNewCanUnLockId(val);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)18110, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)17332, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1603,8 +1727,8 @@ public class RoleController : UiControllerBase
 				RoleModel.Instance.UpdateRoleFavorLevelAndExp(val);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)16509, (Action<IMessage, CallbackStatus>)OnRoleSkinChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)18911, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)17891, (Action<IMessage, CallbackStatus>)OnRoleSkinChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)21082, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			foreach (RoleConfigInfo roleConfig in ((RoleConfigInfoNotify)msg).RoleConfigs)
@@ -1612,7 +1736,7 @@ public class RoleController : UiControllerBase
 				UpdateRoleSkillBranch(roleConfig.RoleId, roleConfig.SkillBranch, notify: false);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)16265, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23308, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			foreach (RoleConfigInfo roleConfig2 in ((RoleConfigInfoUpdateNotify)msg).RoleConfigs)
@@ -1620,40 +1744,40 @@ public class RoleController : UiControllerBase
 				UpdateRoleSkillBranch(roleConfig2.RoleId, roleConfig2.SkillBranch);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)29070, (Action<IMessage, CallbackStatus>)OnRoleUpdateDevelopTargetNotify);
-		Net.Instance.Register((ENotifyMessageId)25103, (Action<IMessage, CallbackStatus>)OnRoleDevelopConfigUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15327, (Action<IMessage, CallbackStatus>)OnOrnamentInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)27985, (Action<IMessage, CallbackStatus>)OnOrnamentUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)24410, (Action<IMessage, CallbackStatus>)OnEntityDressOrnamentChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)29379, (Action<IMessage, CallbackStatus>)OnOrnamentDressInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18040, (Action<IMessage, CallbackStatus>)OnRoleUpdateDevelopTargetNotify);
+		Net.Instance.Register((ENotifyMessageId)26497, (Action<IMessage, CallbackStatus>)OnRoleDevelopConfigUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19664, (Action<IMessage, CallbackStatus>)OnOrnamentInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)17025, (Action<IMessage, CallbackStatus>)OnOrnamentUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)16335, (Action<IMessage, CallbackStatus>)OnEntityDressOrnamentChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)21034, (Action<IMessage, CallbackStatus>)OnOrnamentDressInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23798);
-		Net.Instance.UnRegister((ENotifyMessageId)17579);
-		Net.Instance.UnRegister((ENotifyMessageId)16014);
-		Net.Instance.UnRegister((ENotifyMessageId)26249);
-		Net.Instance.UnRegister((ENotifyMessageId)26928);
-		Net.Instance.UnRegister((ENotifyMessageId)16361);
-		Net.Instance.UnRegister((ENotifyMessageId)27785);
-		Net.Instance.UnRegister((ENotifyMessageId)17675);
-		Net.Instance.UnRegister((ENotifyMessageId)16731);
-		Net.Instance.UnRegister((ENotifyMessageId)24848);
-		Net.Instance.UnRegister((ENotifyMessageId)29381);
-		Net.Instance.UnRegister((ENotifyMessageId)18931);
-		Net.Instance.UnRegister((ENotifyMessageId)18293);
-		Net.Instance.UnRegister((ENotifyMessageId)24807);
-		Net.Instance.UnRegister((ENotifyMessageId)18110);
-		Net.Instance.UnRegister((ENotifyMessageId)16509);
-		Net.Instance.UnRegister((ENotifyMessageId)18911);
-		Net.Instance.UnRegister((ENotifyMessageId)16265);
-		Net.Instance.UnRegister((ENotifyMessageId)15327);
-		Net.Instance.UnRegister((ENotifyMessageId)27985);
-		Net.Instance.UnRegister((ENotifyMessageId)24410);
-		Net.Instance.UnRegister((ENotifyMessageId)29379);
-		Net.Instance.UnRegister((ENotifyMessageId)29070);
-		Net.Instance.UnRegister((ENotifyMessageId)25103);
+		Net.Instance.UnRegister((ENotifyMessageId)17182);
+		Net.Instance.UnRegister((ENotifyMessageId)27346);
+		Net.Instance.UnRegister((ENotifyMessageId)29549);
+		Net.Instance.UnRegister((ENotifyMessageId)20088);
+		Net.Instance.UnRegister((ENotifyMessageId)23325);
+		Net.Instance.UnRegister((ENotifyMessageId)20474);
+		Net.Instance.UnRegister((ENotifyMessageId)25173);
+		Net.Instance.UnRegister((ENotifyMessageId)29965);
+		Net.Instance.UnRegister((ENotifyMessageId)22196);
+		Net.Instance.UnRegister((ENotifyMessageId)19963);
+		Net.Instance.UnRegister((ENotifyMessageId)21489);
+		Net.Instance.UnRegister((ENotifyMessageId)15569);
+		Net.Instance.UnRegister((ENotifyMessageId)24175);
+		Net.Instance.UnRegister((ENotifyMessageId)28500);
+		Net.Instance.UnRegister((ENotifyMessageId)17332);
+		Net.Instance.UnRegister((ENotifyMessageId)17891);
+		Net.Instance.UnRegister((ENotifyMessageId)21082);
+		Net.Instance.UnRegister((ENotifyMessageId)23308);
+		Net.Instance.UnRegister((ENotifyMessageId)19664);
+		Net.Instance.UnRegister((ENotifyMessageId)17025);
+		Net.Instance.UnRegister((ENotifyMessageId)16335);
+		Net.Instance.UnRegister((ENotifyMessageId)21034);
+		Net.Instance.UnRegister((ENotifyMessageId)18040);
+		Net.Instance.UnRegister((ENotifyMessageId)26497);
 	}
 
 	public bool IsInRoleTrial()
@@ -1670,7 +1794,7 @@ public class RoleController : UiControllerBase
 		PbUpLevelRoleRequest val = PbUpLevelRoleRequest.Create();
 		val.RoleId = roleId;
 		val.ItemList.Add((IEnumerable<ArrayIntInt>)itemList);
-		Net.Instance.Call((ERequestMessageId)17360, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22518, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1687,7 +1811,7 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)24873);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)23120);
 				}
 			}
 		}), 0);
@@ -1697,7 +1821,7 @@ public class RoleController : UiControllerBase
 	{
 		PbOverRoleRequest val = PbOverRoleRequest.Create();
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)17152, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19795, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1712,7 +1836,7 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)25986);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)18578);
 				}
 			}
 		}), 0);
@@ -1732,7 +1856,7 @@ public class RoleController : UiControllerBase
 		SkillTree value = skillTreeNode.Value;
 		val.SkillId = value.SkillId;
 		int lastLevel = RoleModel.Instance.GetRoleSkillTreeNodeLevel(roleId, skillNodeId);
-		Net.Instance.Call((ERequestMessageId)25868, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19397, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1749,7 +1873,7 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)26023);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)27981);
 				}
 			}
 		}), 0);
@@ -1770,7 +1894,7 @@ public class RoleController : UiControllerBase
 		val.SkillId = value.SkillId;
 		val.TargetLevel = targetLevel;
 		int lastLevel = RoleModel.Instance.GetRoleSkillTreeNodeLevel(roleId, skillNodeId);
-		Net.Instance.Call((ERequestMessageId)29438, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21741, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1790,7 +1914,7 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24928);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23241);
 				}
 			}
 		}), 0);
@@ -1809,7 +1933,7 @@ public class RoleController : UiControllerBase
 		}
 		ResonantChainUnlockRequest val = ResonantChainUnlockRequest.Create();
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)17339, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15231, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1845,7 +1969,7 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)21735);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)28622);
 				}
 			}
 		}), 0);
@@ -1866,6 +1990,14 @@ public class RoleController : UiControllerBase
 	public void OpenTeamRoleSelectView(TeamRoleSelectViewData data)
 	{
 		UiManager.Instance.OpenView(EUiViewName.TeamRoleSelectView, data);
+	}
+
+	public UiRoleNatureAudioRequest? PlayRoleNature(string source, bool reLoopFromLoopToStart = false)
+	{
+		UiModelBase? uiModelBase = UiSceneManager.Instance.GetRoleSystemRoleActor()?.Model;
+		UiRoleNatureAudioRequest result = (uiModelBase?.CheckGetComponent<UiRoleNatureAudioComponent>())?.Request(source);
+		uiModelBase?.CheckGetComponent<UiRoleStateMachineComponent>()?.SetState(EPerformanceRoleState.Attribute_Perform, reLoop: false, reLoopFromLoopToStart);
+		return result;
 	}
 
 	public void PlayRoleMontage(EPerformanceRoleState roleState, bool reLoop = false, bool reLoopFromLoopToStart = false, bool waitLaseStateEnd = false)
@@ -1892,7 +2024,7 @@ public class RoleController : UiControllerBase
 		RoleActivateSkillRequest val = RoleActivateSkillRequest.Create();
 		val.RoleId = roleId;
 		val.SkillNodeId = skillNodeId;
-		Net.Instance.Call((ERequestMessageId)17616, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21550, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1908,7 +2040,7 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)17055);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)15009);
 				}
 			}
 		}), 0);
@@ -1917,7 +2049,7 @@ public class RoleController : UiControllerBase
 	public void SendRoleFavorListRequest()
 	{
 		RoleFavorListRequest val = RoleFavorListRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22639, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15873, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1934,22 +2066,22 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)28736);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)24604);
 				}
 			}
 		}), 0);
 	}
 
-	[AsyncStateMachine(typeof(_003CSendRoleFavorListRequestAsync_003Ed__45))]
+	[AsyncStateMachine(typeof(_003CSendRoleFavorListRequestAsync_003Ed__50))]
 	public UniTask SendRoleFavorListRequestAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CSendRoleFavorListRequestAsync_003Ed__45 obj = default;
+		_003CSendRoleFavorListRequestAsync_003Ed__50 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSendRoleFavorListRequestAsync_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSendRoleFavorListRequestAsync_003Ed__50>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1960,7 +2092,7 @@ public class RoleController : UiControllerBase
 		val.ItemType = favorItemType;
 		val.RoleId = roleId;
 		val.UnLockId = unLockId;
-		Net.Instance.Call((ERequestMessageId)18650, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25709, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1977,7 +2109,7 @@ public class RoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)21000);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)24406);
 				}
 			}
 		}), 0);
@@ -2162,17 +2294,17 @@ public class RoleController : UiControllerBase
 		RoleLevelUpSuccessController.Instance.OpenSuccessAttributeView(data);
 	}
 
-	[AsyncStateMachine(typeof(_003CRobotRolePropRequest_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CRobotRolePropRequest_003Ed__59))]
 	public UniTask RobotRolePropRequest(int[] idList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRobotRolePropRequest_003Ed__54 obj = default;
+		_003CRobotRolePropRequest_003Ed__59 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.idList = idList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRobotRolePropRequest_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRobotRolePropRequest_003Ed__59>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2182,7 +2314,7 @@ public class RoleController : UiControllerBase
 		val.RoleId = roleId;
 		val.SkinId = skinId;
 		val.SignatureWeapon = signatureWeapon;
-		Net.Instance.Call((ERequestMessageId)26398, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15511, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2193,7 +2325,7 @@ public class RoleController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)27229);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16387);
 				}
 				else
 				{
@@ -2229,7 +2361,7 @@ public class RoleController : UiControllerBase
 		RoleOperateSelfBgmRequest val = new RoleOperateSelfBgmRequest();
 		val.RoleId = roleId;
 		val.IsOpen = enabled;
-		Net.Instance.Call((ERequestMessageId)19564, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29441, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2240,7 +2372,7 @@ public class RoleController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)25411);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)19750);
 				}
 				else
 				{
@@ -2267,7 +2399,7 @@ public class RoleController : UiControllerBase
 		RoleSkillBranchModifyRequest val = RoleSkillBranchModifyRequest.Create();
 		val.RoleId = roleId;
 		val.SkillBranch = skillBranch;
-		Net.Instance.Call((ERequestMessageId)26316, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18270, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2279,7 +2411,7 @@ public class RoleController : UiControllerBase
 			RoleSkillBranchModifyResponse val2 = (RoleSkillBranchModifyResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25832);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20001);
 			}
 			else
 			{
@@ -2420,7 +2552,7 @@ public class RoleController : UiControllerBase
 		val.RoleSkinId = normalizedOrnamentSkinId;
 		val.OrnamentId = ornamentId;
 		val.IsDress = isDress;
-		Net.Instance.Call((ERequestMessageId)16754, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25185, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2429,7 +2561,7 @@ public class RoleController : UiControllerBase
 			ChangeOrnamentResponse val2 = (ChangeOrnamentResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23664);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21483);
 			}
 			else
 			{
@@ -2568,7 +2700,7 @@ public class RoleController : UiControllerBase
 		RoleDevelopConfigs configs = ((RoleDevelopConfigUpdateNotify)msg).Configs;
 		if (configs == null)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "RoleDevelopConfigUpdateNotify Configs为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "RoleDevelopConfigUpdateNotify Configs为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -2576,43 +2708,43 @@ public class RoleController : UiControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestRoleDevelopConfig_003Ed__74))]
+	[AsyncStateMachine(typeof(_003CRequestRoleDevelopConfig_003Ed__79))]
 	public UniTask RequestRoleDevelopConfig()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestRoleDevelopConfig_003Ed__74 obj = default;
+		_003CRequestRoleDevelopConfig_003Ed__79 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestRoleDevelopConfig_003Ed__74>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestRoleDevelopConfig_003Ed__79>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestRoleDevelopDependentData_003Ed__75))]
+	[AsyncStateMachine(typeof(_003CRequestRoleDevelopDependentData_003Ed__80))]
 	public UniTask RequestRoleDevelopDependentData()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestRoleDevelopDependentData_003Ed__75 obj = default;
+		_003CRequestRoleDevelopDependentData_003Ed__80 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestRoleDevelopDependentData_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestRoleDevelopDependentData_003Ed__80>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestTeamRecommendData_003Ed__76))]
+	[AsyncStateMachine(typeof(_003CRequestTeamRecommendData_003Ed__81))]
 	public UniTask RequestTeamRecommendData()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestTeamRecommendData_003Ed__76 obj = default;
+		_003CRequestTeamRecommendData_003Ed__81 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestTeamRecommendData_003Ed__76>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestTeamRecommendData_003Ed__81>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2635,7 +2767,7 @@ public class RoleController : UiControllerBase
 		val.FirstPhantomId = firstPhantomId.GetValueOrDefault();
 		int roleId2 = ((roleId != 0) ? roleId : RoleDevelopModel.Instance.DevTargetRoleId);
 		val.Core = (RoleDevelopUtil.IsKeyPropertyReached(roleId2) ? 1 : 0);
-		Net.Instance.Call((ERequestMessageId)29614, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22269, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2644,11 +2776,11 @@ public class RoleController : UiControllerBase
 			RoleUpdateDevelopTargetResponse val2 = (RoleUpdateDevelopTargetResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleUpdateDevelopTarget请求无响应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
+				Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleUpdateDevelopTarget请求无响应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29614);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22269);
 			}
 		}), 0);
 	}
@@ -2719,30 +2851,30 @@ public class RoleController : UiControllerBase
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPlayerVoiceLanguage_003Ed__87))]
+	[AsyncStateMachine(typeof(_003CRequestPlayerVoiceLanguage_003Ed__92))]
 	public UniTask<bool> RequestPlayerVoiceLanguage()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPlayerVoiceLanguage_003Ed__87 obj = default;
+		_003CRequestPlayerVoiceLanguage_003Ed__92 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPlayerVoiceLanguage_003Ed__87>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPlayerVoiceLanguage_003Ed__92>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPlayerRoleVoiceSet_003Ed__88))]
+	[AsyncStateMachine(typeof(_003CRequestPlayerRoleVoiceSet_003Ed__93))]
 	public UniTask<bool> RequestPlayerRoleVoiceSet(List<RoleVoiceSetting> roleList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPlayerRoleVoiceSet_003Ed__88 obj = default;
+		_003CRequestPlayerRoleVoiceSet_003Ed__93 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.roleList = roleList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPlayerRoleVoiceSet_003Ed__88>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPlayerRoleVoiceSet_003Ed__93>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

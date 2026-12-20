@@ -11,7 +11,7 @@ public class LevelConditionMotorMovieModeStateChange : LevelConditionBase
 		string limitParams = inConditionInfo.GetLimitParams("State");
 		if (limitParams == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)96, "条件：检查摩托车状态 需要配置状态作为参数", new ReadOnlySpan<(string, object)>(("condition id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)96, "条件：检查摩托车状态 需要配置状态作为参数", new ReadOnlySpan<(string, object)>(("condition id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		int num = int.Parse(limitParams);

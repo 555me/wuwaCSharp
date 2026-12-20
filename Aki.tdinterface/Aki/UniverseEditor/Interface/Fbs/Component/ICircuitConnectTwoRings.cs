@@ -21,11 +21,6 @@ public struct ICircuitConnectTwoRings : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICircuitConnectTwoRings GetRootAsICircuitConnectTwoRings(ByteBuffer _bb)
 	{
 		return GetRootAsICircuitConnectTwoRings(_bb, default);
@@ -47,53 +42,5 @@ public struct ICircuitConnectTwoRings : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICircuitConnectTwoRings> CreateICircuitConnectTwoRings(FlatBufferBuilder builder, ECircuitConnectMode Type = ECircuitConnectMode.TwoRings)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICircuitConnectTwoRings(builder);
-	}
-
-	public static void StartICircuitConnectTwoRings(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECircuitConnectMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICircuitConnectTwoRings> EndICircuitConnectTwoRings(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICircuitConnectTwoRings>(builder.EndTable());
-	}
-
-	public ICircuitConnectTwoRingsT UnPack()
-	{
-		ICircuitConnectTwoRingsT circuitConnectTwoRingsT = new ICircuitConnectTwoRingsT();
-		UnPackTo(circuitConnectTwoRingsT);
-		return circuitConnectTwoRingsT;
-	}
-
-	public void UnPackTo(ICircuitConnectTwoRingsT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICircuitConnectTwoRings> Pack(FlatBufferBuilder builder, ICircuitConnectTwoRingsT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICircuitConnectTwoRings(builder, _o.Type);
 	}
 }

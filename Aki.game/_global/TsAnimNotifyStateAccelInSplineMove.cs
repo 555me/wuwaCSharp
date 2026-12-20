@@ -186,7 +186,7 @@ public class TsAnimNotifyStateAccelInSplineMove : TsAnimNotifyStateBase, IUnreal
 			buffer[1] = ("OwnerVelocity", ((UMovementComponent)((ACharacter)owner).CharacterMovement).Velocity);
 			buffer[2] = ("newSizeSquared", num5);
 			buffer[3] = ("maxSpeedSquared", num4);
-			instance.Error((ELogModule)83, (ELogAuthor)6, "TsAnimNotifyStateAccelInSplineMove Nan Speed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)6, "TsAnimNotifyStateAccelInSplineMove Nan Speed", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;

@@ -60,11 +60,6 @@ public struct IVisualNovelPerformanceTransition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelPerformanceTransition GetRootAsIVisualNovelPerformanceTransition(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelPerformanceTransition(_bb, default);
@@ -86,82 +81,5 @@ public struct IVisualNovelPerformanceTransition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelPerformanceTransition> CreateIVisualNovelPerformanceTransition(FlatBufferBuilder builder, EVisualNovelPerformanceType Type = EVisualNovelPerformanceType.Enter, float StartTime = 0f, Offset<IVisualNovelTransitionPerformanceSolarSchool> TransitionPerformanceConfigOffset = default(Offset<IVisualNovelTransitionPerformanceSolarSchool>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTransitionPerformanceConfig(builder, TransitionPerformanceConfigOffset);
-		AddStartTime(builder, StartTime);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIVisualNovelPerformanceTransition(builder);
-	}
-
-	public static void StartIVisualNovelPerformanceTransition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelPerformanceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStartTime(FlatBufferBuilder builder, float startTime)
-	{
-		builder.AddFloat(1, startTime, 0.0);
-	}
-
-	public static void AddTransitionPerformanceConfig(FlatBufferBuilder builder, Offset<IVisualNovelTransitionPerformanceSolarSchool> transitionPerformanceConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, transitionPerformanceConfigOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IVisualNovelPerformanceTransition> EndIVisualNovelPerformanceTransition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelPerformanceTransition>(builder.EndTable());
-	}
-
-	public IVisualNovelPerformanceTransitionT UnPack()
-	{
-		IVisualNovelPerformanceTransitionT visualNovelPerformanceTransitionT = new IVisualNovelPerformanceTransitionT();
-		UnPackTo(visualNovelPerformanceTransitionT);
-		return visualNovelPerformanceTransitionT;
-	}
-
-	public void UnPackTo(IVisualNovelPerformanceTransitionT _o)
-	{
-		_o.Type = Type;
-		_o.StartTime = StartTime;
-		_o.TransitionPerformanceConfig = (TransitionPerformanceConfig.HasValue ? TransitionPerformanceConfig.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVisualNovelPerformanceTransition> Pack(FlatBufferBuilder builder, IVisualNovelPerformanceTransitionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVisualNovelTransitionPerformanceSolarSchool> transitionPerformanceConfigOffset = ((_o.TransitionPerformanceConfig == null) ? default(Offset<IVisualNovelTransitionPerformanceSolarSchool>) : IVisualNovelTransitionPerformanceSolarSchool.Pack(builder, _o.TransitionPerformanceConfig));
-		return CreateIVisualNovelPerformanceTransition(builder, _o.Type, _o.StartTime, transitionPerformanceConfigOffset, _o.NullMask);
 	}
 }

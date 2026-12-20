@@ -60,7 +60,7 @@ public class MapRogueModel : ModelBase
 	{
 		Log instance = Log.Instance;
 		(string, object) reference = ("InBattle", GameInfo?.InBattle);
-		instance.Info((ELogModule)218, (ELogAuthor)38, "[MapRogue] 指令队列打印开始", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)221, (ELogAuthor)38, "[MapRogue] 指令队列打印开始", new ReadOnlySpan<(string, object)>(in reference));
 		for (int i = 0; i < GameOpList.Count; i++)
 		{
 			MapRogueOp mapRogueOp = GameOpList[i];
@@ -68,7 +68,7 @@ public class MapRogueModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Index", i);
 			buffer[1] = ("Data", mapRogueOp.ToString());
-			instance2.Info((ELogModule)218, (ELogAuthor)38, "[MapRogue] 指令", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)221, (ELogAuthor)38, "[MapRogue] 指令", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -127,7 +127,7 @@ public class MapRogueModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Index", GameOpList.Count - 1);
 			buffer[1] = ("Data", mapRogueOp.ToString());
-			instance.Info((ELogModule)218, (ELogAuthor)38, "[MapRogue] 新增指令", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)221, (ELogAuthor)38, "[MapRogue] 新增指令", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -146,7 +146,7 @@ public class MapRogueModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Index", num);
 			buffer[1] = ("IncId", incId);
-			instance.Info((ELogModule)218, (ELogAuthor)38, "[MapRogue] 删除指令", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)221, (ELogAuthor)38, "[MapRogue] 删除指令", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

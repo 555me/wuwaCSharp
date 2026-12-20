@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Aki.TDConfigMgr.Component.Fb;
 
 namespace Aki.TDConfigMgr.Component;
@@ -9,9 +10,9 @@ public class ICircuitConnect : ITurntableConnectorGameplayBase
 
 	protected new ICircuitConnect_SetValue? PocoInterface;
 
-	private ICircuitConnectLevelData _LevelDataCache;
+	private List<ICircuitConnectLinkageGroup> _LinkageGroupsCache;
 
-	private bool _LevelDataInited;
+	private bool _LinkageGroupsInited;
 
 	public override ETurntableConnectorGameplayType Type
 	{
@@ -33,49 +34,125 @@ public class ICircuitConnect : ITurntableConnectorGameplayBase
 		}
 	}
 
-	public virtual int AssetConfigId
+	public virtual ICircuitConnectModeBase Mode
 	{
 		get
 		{
 			if (FbInstance != null)
 			{
-				return FbInstance.AssetConfigId;
+				return FbInstance.Mode;
 			}
-			if (PocoInterface == null)
-			{
-				return 0;
-			}
-			return PocoInterface.AssetConfigId;
+			return PocoInterface?.Mode;
 		}
 		set
 		{
-			GetOrCreatePoco().AssetConfigId = value;
+			GetOrCreatePoco().Mode = value;
 		}
 	}
 
-	public virtual ICircuitConnectLevelData LevelData
+	public virtual ICircuitConnectPowerOutputDirectionBase? PowerOutputDirection
 	{
 		get
 		{
-			if (_LevelDataInited)
-			{
-				return _LevelDataCache;
-			}
-			_LevelDataInited = true;
 			if (FbInstance != null)
 			{
-				_LevelDataCache = ICircuitConnectLevelData.Create(FbInstance.LevelData);
+				return FbInstance.PowerOutputDirection;
 			}
-			else
-			{
-				_LevelDataCache = PocoInterface?.LevelData;
-			}
-			return _LevelDataCache;
+			return PocoInterface?.PowerOutputDirection;
 		}
 		set
 		{
-			GetOrCreatePoco().LevelData = value;
-			_LevelDataInited = false;
+			GetOrCreatePoco().PowerOutputDirection = value;
+		}
+	}
+
+	public virtual float RotationSpeed
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.RotationSpeed;
+			}
+			if (PocoInterface == null)
+			{
+				return 0f;
+			}
+			return PocoInterface.RotationSpeed;
+		}
+		set
+		{
+			GetOrCreatePoco().RotationSpeed = value;
+		}
+	}
+
+	public virtual float ConnectTolerance
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.ConnectTolerance;
+			}
+			if (PocoInterface == null)
+			{
+				return 0f;
+			}
+			return PocoInterface.ConnectTolerance;
+		}
+		set
+		{
+			GetOrCreatePoco().ConnectTolerance = value;
+		}
+	}
+
+	public virtual float? AngleTolerance
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.AngleTolerance;
+			}
+			return PocoInterface?.AngleTolerance;
+		}
+		set
+		{
+			GetOrCreatePoco().AngleTolerance = value;
+		}
+	}
+
+	public virtual List<ICircuitConnectLinkageGroup> LinkageGroups
+	{
+		get
+		{
+			if (_LinkageGroupsInited)
+			{
+				return _LinkageGroupsCache;
+			}
+			_LinkageGroupsInited = true;
+			if (FbInstance != null)
+			{
+				List<Aki.TDConfigMgr.Component.Fb.ICircuitConnectLinkageGroup> linkageGroups = FbInstance.LinkageGroups;
+				if (linkageGroups != null)
+				{
+					_LinkageGroupsCache = new List<ICircuitConnectLinkageGroup>(linkageGroups.Count);
+					for (int i = 0; i < linkageGroups.Count; i++)
+					{
+						_LinkageGroupsCache.Add(ICircuitConnectLinkageGroup.Create(linkageGroups[i]));
+					}
+				}
+			}
+			else
+			{
+				_LinkageGroupsCache = PocoInterface?.LinkageGroups;
+			}
+			return _LinkageGroupsCache;
+		}
+		set
+		{
+			GetOrCreatePoco().LinkageGroups = value;
+			_LinkageGroupsInited = false;
 		}
 	}
 
@@ -83,7 +160,7 @@ public class ICircuitConnect : ITurntableConnectorGameplayBase
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ICircuitConnect 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ICircuitConnect_SetValue());
 	}
@@ -117,8 +194,12 @@ public class ICircuitConnect : ITurntableConnectorGameplayBase
 		return new ICircuitConnect_SetValue
 		{
 			Type = Type,
-			AssetConfigId = AssetConfigId,
-			LevelData = LevelData
+			Mode = Mode,
+			PowerOutputDirection = PowerOutputDirection,
+			RotationSpeed = RotationSpeed,
+			ConnectTolerance = ConnectTolerance,
+			AngleTolerance = AngleTolerance,
+			LinkageGroups = LinkageGroups
 		};
 	}
 }

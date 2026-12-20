@@ -14,6 +14,7 @@ public static class ERenderFlagTypeExtensions
 			ERenderFlagType.InstancedGrass => "InstancedGrass", 
 			ERenderFlagType.VolumetricFog => "VolumetricFog", 
 			ERenderFlagType.PostProcessing => "PostProcessing", 
+			ERenderFlagType.SkeletalMeshes => "SkeletalMeshes", 
 			_ => value.ToString(), 
 		};
 	}
@@ -54,6 +55,9 @@ public static class ERenderFlagTypeExtensions
 		case "PostProcessing":
 			value = ERenderFlagType.PostProcessing;
 			return true;
+		case "SkeletalMeshes":
+			value = ERenderFlagType.SkeletalMeshes;
+			return true;
 		default:
 			value = ERenderFlagType.Fog;
 			return false;
@@ -62,24 +66,25 @@ public static class ERenderFlagTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[6] { "Fog", "Atmosphere", "InstancedFoliage", "InstancedGrass", "VolumetricFog", "PostProcessing" };
+		return new string[7] { "Fog", "Atmosphere", "InstancedFoliage", "InstancedGrass", "VolumetricFog", "PostProcessing", "SkeletalMeshes" };
 	}
 
 	public static ERenderFlagType[] GetValues()
 	{
-		return new ERenderFlagType[6]
+		return new ERenderFlagType[7]
 		{
 			ERenderFlagType.Fog,
 			ERenderFlagType.Atmosphere,
 			ERenderFlagType.InstancedFoliage,
 			ERenderFlagType.InstancedGrass,
 			ERenderFlagType.VolumetricFog,
-			ERenderFlagType.PostProcessing
+			ERenderFlagType.PostProcessing,
+			ERenderFlagType.SkeletalMeshes
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[6] { "Fog", "Atmosphere", "InstancedFoliage", "InstancedGrass", "VolumetricFog", "PostProcessing" };
+		return new string[7] { "Fog", "Atmosphere", "InstancedFoliage", "InstancedGrass", "VolumetricFog", "PostProcessing", "SkeletalMeshes" };
 	}
 }

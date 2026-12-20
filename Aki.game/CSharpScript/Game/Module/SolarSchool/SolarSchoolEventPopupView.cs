@@ -56,7 +56,7 @@ public class SolarSchoolEventPopupView : UiViewBase
 			Row = SolarSchoolConfig.Instance.GetSolarSchoolPopup((int)Param.PopupId);
 			if (!Row.HasValue)
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 弹窗样式缺配置", new ReadOnlySpan<(string, object)>(("popupId", (object)(int)Param.PopupId)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 弹窗样式缺配置", new ReadOnlySpan<(string, object)>(("popupId", (object)(int)Param.PopupId)));
 				return;
 			}
 			UiBehaviorLevelSequence? uiViewSequence = UiViewSequence;

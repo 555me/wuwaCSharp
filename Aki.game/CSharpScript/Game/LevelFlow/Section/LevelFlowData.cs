@@ -23,7 +23,7 @@ public class LevelFlowData
 	{
 		if (!SectionMap.TryGetValue(index, out TSectionCreator value))
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, $"LevelFlowSection index={index} not registered.", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, $"LevelFlowSection index={index} not registered.", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return value();

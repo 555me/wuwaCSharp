@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Protocol;
-using CSharpScript.Game.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -213,7 +212,7 @@ public class QuestReviewController : ControllerBase
 				if (num != 0)
 				{
 					QuestReviewInfoRequest val = QuestReviewInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23616, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17910, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -231,7 +230,7 @@ public class QuestReviewController : ControllerBase
 				QuestReviewInfoResponse val3 = (QuestReviewInfoResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25121);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20134);
 				}
 			}
 			catch (Exception exception)
@@ -380,14 +379,14 @@ public class QuestReviewController : ControllerBase
 
 	private void AddListeners()
 	{
-		Net.Instance.Register((ENotifyMessageId)25208, OnQuestReviewInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)16455, OnQuestReviewInfoNotify);
 		EventSystem.Instance.Add(EEventName.EnterGameSuccess, OnEnterGameSuccess);
 	}
 
 	private void RemoveListeners()
 	{
 		EventSystem.Instance.Remove(EEventName.EnterGameSuccess, OnEnterGameSuccess);
-		Net.Instance.UnRegister((ENotifyMessageId)25208);
+		Net.Instance.UnRegister((ENotifyMessageId)16455);
 	}
 
 	[AsyncStateMachine(typeof(_003CRequestQuestReviewData_003Ed__13))]
@@ -432,13 +431,18 @@ public class QuestReviewController : ControllerBase
 		}
 	}
 
+	public void ResetPlayPromises()
+	{
+		BurnFinishPromise = new CustomPromise<object>();
+		FusionFinishPromise = new CustomPromise<object>();
+		NewTabUnlockPromise = new CustomPromise<object>();
+	}
+
 	public void GmResetBurn()
 	{
 		SetBurnFinish();
 		SetFusionFinish();
-		BurnFinishPromise = new CustomPromise<object>();
-		FusionFinishPromise = new CustomPromise<object>();
-		NewTabUnlockPromise = new CustomPromise<object>();
+		ResetPlayPromises();
 		QuestReviewModel.Instance.GetQuestReviewLineDataById(3200).HasFused = false;
 		QuestReviewModel.Instance.GetQuestReviewLineDataById(3200).IsFirstTimeShow = true;
 		QuestReviewModel.Instance.GetQuestReviewLineDataById(3100).IsFirstTimeDestroy = true;
@@ -446,7 +450,7 @@ public class QuestReviewController : ControllerBase
 		QuestReviewModel.Instance.GetQuestReviewLineDataById(3500).IsFirstTimeDestroy = true;
 		QuestReviewModel.Instance.GetQuestReviewLineDataById(3600).IsFirstTimeDestroy = true;
 		QuestReviewModel.Instance.GetQuestReviewTabDataById(3).IsFirstTimeShow = true;
-		LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewHasFused, value: false);
+		QuestReviewModel.Instance.SetQuestLineFused(value: false);
 	}
 
 	public static QuestReviewController GetOrCreateInstance()

@@ -157,6 +157,19 @@ public class TsMediaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	protected ref struct __SetMechaAttackAudioLevel_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public int level;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 8)]
 	protected ref struct __EmitFootOnTheGroundEvent_FunctionParams
 	{
@@ -250,6 +263,21 @@ public class TsMediaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static void SetMechaAttackAudioLevel(int entityId, int level)
+	{
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		AActor val = EntitySystem.Instance.GetComponent<MechaAudioComponent>(entityId)?.GetAudioOwner();
+		if (val != null)
+		{
+			AudioSystem.Instance.SetRtpcValue("role_suikai_attack05_em_level", (float)level, (Nullable)new SetRtpcValueArgs
+			{
+				Actor = val
+			});
+		}
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static void EmitFootOnTheGroundEvent()
 	{
 		EventSystem.Instance.Emit(EEventName.OnCharFootOnTheGround, p1: false);
@@ -295,8 +323,6 @@ public class TsMediaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 
 	protected unsafe static void __CPPCALL_PostAkEventByTs_Implementation(__PostAkEventByTs_FunctionParams* __Params)
 	{
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		UAkComponent orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAkComponent>(__Params->charAkComponent);
 		UAkAudioEvent orCreateUObjectByNativePointer2 = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAkAudioEvent>(__Params->eventPtr);
 		string attachName = FString.ToString((void*)(&__Params->attachName));
@@ -304,14 +330,12 @@ public class TsMediaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 		PostAkEventByTs(__Params->entityId, orCreateUObjectByNativePointer, orCreateUObjectByNativePointer2, attachName, ref switchDataRef, __Params->bFollow);
 		if (switchDataRef != null)
 		{
-			((UnrealProxyObject)switchDataRef).CopyTo((nint)(&__Params->switchDataRef), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)switchDataRef).CopyTo((nint)(&__Params->switchDataRef));
 		}
 	}
 
 	protected unsafe static void __CPPCALL_PostAkEventByTsWithoutData_Implementation(__PostAkEventByTsWithoutData_FunctionParams* __Params)
 	{
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		UAkComponent orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAkComponent>(__Params->charAkComponent);
 		UAkAudioEvent orCreateUObjectByNativePointer2 = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAkAudioEvent>(__Params->eventPtr);
 		string attachName = FString.ToString((void*)(&__Params->attachName));
@@ -319,7 +343,7 @@ public class TsMediaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 		__Params->__Result = PostAkEventByTsWithoutData(__Params->entityId, orCreateUObjectByNativePointer, orCreateUObjectByNativePointer2, attachName, ref switchData, __Params->bFollow);
 		if (switchData != null)
 		{
-			((UnrealProxyObject)switchData).CopyTo((nint)(&__Params->switchData), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)switchData).CopyTo((nint)(&__Params->switchData));
 		}
 	}
 
@@ -356,6 +380,11 @@ public class TsMediaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 	{
 		string action = FString.ToString((void*)(&__Params->action));
 		PostRoleAudioEvent(__Params->entityId, action);
+	}
+
+	protected unsafe static void __CPPCALL_SetMechaAttackAudioLevel_Implementation(__SetMechaAttackAudioLevel_FunctionParams* __Params)
+	{
+		SetMechaAttackAudioLevel(__Params->entityId, __Params->level);
 	}
 
 	protected unsafe static void __CPPCALL_EmitFootOnTheGroundEvent_Implementation(__EmitFootOnTheGroundEvent_FunctionParams* __Params)

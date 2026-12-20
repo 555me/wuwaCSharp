@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct CalabashLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BuffDescriptionMapCache;
+	private Dictionary<int, int>? BuffDescriptionMapCache;
 
-	private FrozenDictionary<int, int>? QualityDropWeightCache;
+	private Dictionary<int, int>? QualityDropWeightCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -488,7 +487,7 @@ public struct CalabashLevel : IFlatbufferObject
 	{
 		if (BuffDescriptionMapCache == null)
 		{
-			BuffDescriptionMapCache = BuffDescriptionMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BuffDescriptionMapCache = BuffDescriptionMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -496,19 +495,7 @@ public struct CalabashLevel : IFlatbufferObject
 	{
 		if (QualityDropWeightCache == null)
 		{
-			QualityDropWeightCache = QualityDropWeightIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			QualityDropWeightCache = QualityDropWeightIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBuffDescriptionMapFrozenDict()
-	{
-		EnsureBuffDescriptionMapCacheIfNeeded();
-		return BuffDescriptionMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetQualityDropWeightFrozenDict()
-	{
-		EnsureQualityDropWeightCacheIfNeeded();
-		return QualityDropWeightCache;
 	}
 }

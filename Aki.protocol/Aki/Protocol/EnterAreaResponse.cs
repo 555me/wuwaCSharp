@@ -11,11 +11,11 @@ public sealed class EnterAreaResponse : IMessage<EnterAreaResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 11;
 
 	private int id_;
 
@@ -153,12 +153,12 @@ public sealed class EnterAreaResponse : IMessage<EnterAreaResponse>, IMessage, I
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(Id);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EnterAreaResponse : IMessage<EnterAreaResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 88u:
 				Id = input.ReadInt32();
 				break;
-			case 104u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

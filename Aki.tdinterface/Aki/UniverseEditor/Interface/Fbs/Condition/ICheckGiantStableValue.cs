@@ -35,11 +35,6 @@ public struct ICheckGiantStableValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckGiantStableValue GetRootAsICheckGiantStableValue(ByteBuffer _bb)
 	{
 		return GetRootAsICheckGiantStableValue(_bb, default);
@@ -81,78 +76,5 @@ public struct ICheckGiantStableValue : IFlatbufferObject
 	public IGiantStableValueTotal StableValueOptionAsIGiantStableValueTotal()
 	{
 		return this.StableValueOption<IGiantStableValueTotal>().Value;
-	}
-
-	public static Offset<ICheckGiantStableValue> CreateICheckGiantStableValue(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, TGiantStableValue StableValueOption_type = TGiantStableValue.NONE, int StableValueOptionOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddStableValueOption(builder, StableValueOptionOffset);
-		AddStableValueOptionType(builder, StableValueOption_type);
-		AddType(builder, Type);
-		return EndICheckGiantStableValue(builder);
-	}
-
-	public static void StartICheckGiantStableValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStableValueOptionType(FlatBufferBuilder builder, TGiantStableValue stableValueOptionType)
-	{
-		builder.AddByte(1, (byte)stableValueOptionType, (byte)0);
-	}
-
-	public static void AddStableValueOption(FlatBufferBuilder builder, int stableValueOptionOffset)
-	{
-		builder.AddOffset(2, stableValueOptionOffset, 0);
-	}
-
-	public static Offset<ICheckGiantStableValue> EndICheckGiantStableValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckGiantStableValue>(builder.EndTable());
-	}
-
-	public ICheckGiantStableValueT UnPack()
-	{
-		ICheckGiantStableValueT checkGiantStableValueT = new ICheckGiantStableValueT();
-		UnPackTo(checkGiantStableValueT);
-		return checkGiantStableValueT;
-	}
-
-	public void UnPackTo(ICheckGiantStableValueT _o)
-	{
-		_o.Type = Type;
-		_o.StableValueOption = new TGiantStableValueUnion();
-		_o.StableValueOption.Type = StableValueOptionType;
-		switch (StableValueOptionType)
-		{
-		case TGiantStableValue.IGiantStableValueRegion:
-			_o.StableValueOption.Value = (this.StableValueOption<IGiantStableValueRegion>().HasValue ? this.StableValueOption<IGiantStableValueRegion>().Value.UnPack() : null);
-			break;
-		case TGiantStableValue.IGiantStableValueTotal:
-			_o.StableValueOption.Value = (this.StableValueOption<IGiantStableValueTotal>().HasValue ? this.StableValueOption<IGiantStableValueTotal>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ICheckGiantStableValue> Pack(FlatBufferBuilder builder, ICheckGiantStableValueT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TGiantStableValue stableValueOption_type = ((_o.StableValueOption != null) ? _o.StableValueOption.Type : TGiantStableValue.NONE);
-		int stableValueOptionOffset = ((_o.StableValueOption != null) ? TGiantStableValueUnion.Pack(builder, _o.StableValueOption) : 0);
-		return CreateICheckGiantStableValue(builder, _o.Type, stableValueOption_type, stableValueOptionOffset);
 	}
 }

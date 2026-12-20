@@ -15,20 +15,20 @@ public class LevelConditionCheckFightEnergyBar : LevelConditionBase
 		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		int num = int.Parse(inConditionInfo.GetLimitParams("机制条状态"));
 		if (num < 0 || num > 2)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的机制条状态只能是0，1", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的机制条状态只能是0，1", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		SpecialEnergyAttributeIdInfo currentSpecialEnergyAttributeId = GetCurrentSpecialEnergyAttributeId((Entity)(object)getCurrentEntity.Entity);
 		if (currentSpecialEnergyAttributeId == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "查询角色特殊能量条属性错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "查询角色特殊能量条属性错误", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		float? num2 = ((Entity)getCurrentEntity.Entity).GetComponent<BaseAttributeComponent>()?.GetCurrentValue(currentSpecialEnergyAttributeId.AttributeId);

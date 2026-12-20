@@ -11,11 +11,11 @@ public sealed class GravityFlipInteractRequest : IMessage<GravityFlipInteractReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GravityFlipEntityIdFieldNumber = 9;
+	public const int GravityFlipEntityIdFieldNumber = 5;
 
 	private long gravityFlipEntityId_;
 
-	public const int TargetGravityFlipTypeFieldNumber = 13;
+	public const int TargetGravityFlipTypeFieldNumber = 4;
 
 	private GravityFlipType targetGravityFlipType_;
 
@@ -151,15 +151,15 @@ public sealed class GravityFlipInteractRequest : IMessage<GravityFlipInteractReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (GravityFlipEntityId != 0L)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(GravityFlipEntityId);
-		}
 		if (TargetGravityFlipType != GravityFlipType.GravityUp)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)TargetGravityFlipType);
+		}
+		if (GravityFlipEntityId != 0L)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(GravityFlipEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GravityFlipInteractRequest : IMessage<GravityFlipInteractReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				GravityFlipEntityId = input.ReadInt64();
-				break;
-			case 104u:
+			case 32u:
 				TargetGravityFlipType = (GravityFlipType)input.ReadEnum();
+				break;
+			case 40u:
+				GravityFlipEntityId = input.ReadInt64();
 				break;
 			}
 		}

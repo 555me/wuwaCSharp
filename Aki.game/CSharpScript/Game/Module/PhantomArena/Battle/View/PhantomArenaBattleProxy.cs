@@ -228,7 +228,7 @@ public class PhantomArenaBattleProxy
 							_003CskillTriggerInfo_003E5__2 = PhantomArenaBattleModel.Instance.BuffEffectData.CardSkillTriggerInfo;
 							if (_003CskillTriggerInfo_003E5__2 != null)
 							{
-								Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行领域技能", new ReadOnlySpan<(string, object)>(("领域", (object)fieldData.CardConfigId)));
+								Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行领域技能", new ReadOnlySpan<(string, object)>(("领域", (object)fieldData.CardConfigId)));
 								if (phantomArenaBattleProxy.OwnArea.FiledArea != null)
 								{
 									UniTask val4 = phantomArenaBattleProxy.OwnArea.FiledArea.TriggerSkill();
@@ -266,7 +266,7 @@ public class PhantomArenaBattleProxy
 				catch
 				{
 					phantomArenaBattleProxy.UnRegisterCantDragReason(EPhantomArenaCantDragReason.ExecuteFiledSkill);
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "使用领域失败", new ReadOnlySpan<(string, object)>(("领域", (object)fieldData.CardConfigId)));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "使用领域失败", new ReadOnlySpan<(string, object)>(("领域", (object)fieldData.CardConfigId)));
 				}
 			}
 			catch (Exception exception)
@@ -1171,7 +1171,7 @@ public class PhantomArenaBattleProxy
 
 	public void RefreshByWorldDone()
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "世界加载完成,刷新界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "世界加载完成,刷新界面", default(ReadOnlySpan<(string, object)>));
 		PhantomArenaBattleController.RequestPhantomBattleStart();
 		Show(isFromWorldDone: true);
 	}
@@ -1251,7 +1251,7 @@ public class PhantomArenaBattleProxy
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("状态", reason);
 		buffer[1] = ("状态集合", InCantDragStateSet);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "添加不可拖动状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "添加不可拖动状态", (ReadOnlySpan<(string, object)>)buffer);
 		InCantDragStateSet.Add(reason);
 	}
 
@@ -1262,7 +1262,7 @@ public class PhantomArenaBattleProxy
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("状态", reason);
 		buffer[1] = ("状态集合", InCantDragStateSet);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "删除不可拖动状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "删除不可拖动状态", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool InCantDragState()
@@ -1312,13 +1312,13 @@ public class PhantomArenaBattleProxy
 
 	public void PlayRoundOverEffect()
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "播放回合结束扫光效果", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "播放回合结束扫光效果", default(ReadOnlySpan<(string, object)>));
 		View.SetRoundEffectActive(bActive: true);
 	}
 
 	public void HideRoundOverEffect()
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "隐藏回合结束扫光效果", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "隐藏回合结束扫光效果", default(ReadOnlySpan<(string, object)>));
 		View.SetRoundEffectActive(bActive: false);
 	}
 
@@ -1600,7 +1600,7 @@ public class PhantomArenaBattleProxy
 	public void OnOwnHandCardAdd(IReadOnlyList<int> addCardList)
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "刷新手牌", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "刷新手牌", default(ReadOnlySpan<(string, object)>));
 		UniTaskExtensions.Forget(OwnArea.HandArea.AddCard(new List<int>(addCardList)));
 	}
 
@@ -1960,7 +1960,7 @@ public class PhantomArenaBattleProxy
 			}
 			else if (fieldData.IsCanInteractive)
 			{
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "使用领域", new ReadOnlySpan<(string, object)>(("领域", (object)fieldData.CardConfigId)));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "使用领域", new ReadOnlySpan<(string, object)>(("领域", (object)fieldData.CardConfigId)));
 				UniTaskExtensions.Forget(OnHandleFiledClick(fieldData, fieldItem));
 			}
 		}

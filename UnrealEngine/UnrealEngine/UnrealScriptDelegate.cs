@@ -8,7 +8,7 @@ public abstract class UnrealScriptDelegate : UnrealProxyObject
 {
 	protected unsafe delegate void CallbackType(nint Handle, byte* Parameters);
 
-	private static readonly List<CallbackType> Registered = new List<CallbackType>();
+	private static readonly List<CallbackType> Registered;
 
 	protected UnrealScriptDelegate()
 	{
@@ -41,4 +41,15 @@ public abstract class UnrealScriptDelegate : UnrealProxyObject
 	}
 
 	public abstract void DynamicBind(Delegate Callback);
+
+	static UnrealScriptDelegate()
+	{
+		int num = 1;
+		List<CallbackType> list = new List<CallbackType>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<CallbackType> span = CollectionsMarshal.AsSpan(list);
+		int index = 0;
+		span[index] = null;
+		Registered = list;
+	}
 }

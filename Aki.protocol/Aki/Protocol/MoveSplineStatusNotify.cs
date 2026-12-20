@@ -12,28 +12,28 @@ public sealed class MoveSplineStatusNotify : IMessage<MoveSplineStatusNotify>, I
 	public enum RuntimeDataOneofCase
 	{
 		None = 0,
-		SceneItemRuntimeData = 3
+		SceneItemRuntimeData = 13
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int SplineEntityIdFieldNumber = 11;
+	public const int SplineEntityIdFieldNumber = 7;
 
 	private int splineEntityId_;
 
-	public const int MoveSplineConfigFieldNumber = 12;
+	public const int MoveSplineConfigFieldNumber = 2;
 
 	private MoveSplineConfig moveSplineConfig_;
 
-	public const int MoveStatusFieldNumber = 7;
+	public const int MoveStatusFieldNumber = 12;
 
 	private MoveStatus moveStatus_;
 
-	public const int SceneItemRuntimeDataFieldNumber = 3;
+	public const int SceneItemRuntimeDataFieldNumber = 13;
 
 	private object runtimeData_;
 
@@ -265,30 +265,30 @@ public sealed class MoveSplineStatusNotify : IMessage<MoveSplineStatusNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (runtimeDataCase_ == RuntimeDataOneofCase.SceneItemRuntimeData)
+		if (moveSplineConfig_ != null)
 		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)SceneItemRuntimeData);
-		}
-		if (MoveStatus != MoveStatus.Stop)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)MoveStatus);
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)MoveSplineConfig);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
 		}
 		if (SplineEntityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SplineEntityId);
 		}
-		if (moveSplineConfig_ != null)
+		if (MoveStatus != MoveStatus.Stop)
 		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)MoveSplineConfig);
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)MoveStatus);
+		}
+		if (runtimeDataCase_ == RuntimeDataOneofCase.SceneItemRuntimeData)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)SceneItemRuntimeData);
 		}
 		if (_unknownFields != null)
 		{
@@ -386,7 +386,23 @@ public sealed class MoveSplineStatusNotify : IMessage<MoveSplineStatusNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 18u:
+				if (moveSplineConfig_ == null)
+				{
+					MoveSplineConfig = new MoveSplineConfig();
+				}
+				input.ReadMessage((IMessage)(object)MoveSplineConfig);
+				break;
+			case 32u:
+				EntityId = input.ReadInt64();
+				break;
+			case 56u:
+				SplineEntityId = input.ReadInt32();
+				break;
+			case 96u:
+				MoveStatus = (MoveStatus)input.ReadEnum();
+				break;
+			case 106u:
 			{
 				SceneItemSplineRuntimeData sceneItemSplineRuntimeData = new SceneItemSplineRuntimeData();
 				if (runtimeDataCase_ == RuntimeDataOneofCase.SceneItemRuntimeData)
@@ -397,22 +413,6 @@ public sealed class MoveSplineStatusNotify : IMessage<MoveSplineStatusNotify>, I
 				SceneItemRuntimeData = sceneItemSplineRuntimeData;
 				break;
 			}
-			case 56u:
-				MoveStatus = (MoveStatus)input.ReadEnum();
-				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
-			case 88u:
-				SplineEntityId = input.ReadInt32();
-				break;
-			case 98u:
-				if (moveSplineConfig_ == null)
-				{
-					MoveSplineConfig = new MoveSplineConfig();
-				}
-				input.ReadMessage((IMessage)(object)MoveSplineConfig);
-				break;
 			}
 		}
 	}

@@ -255,7 +255,7 @@ public class ActivityRegressModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("activityId:", ActivityId);
 			buffer[1] = ("grade:", Grade);
-			instance.Error((ELogModule)242, (ELogAuthor)64, "回归活动->未初始化签到奖励配置!", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)245, (ELogAuthor)64, "回归活动->未初始化签到奖励配置!", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		if (index < 0 || index >= RegressSignRewardConfigs.Count)
@@ -265,7 +265,7 @@ public class ActivityRegressModel : ModelBase
 			buffer2[0] = ("activityId:", ActivityId);
 			buffer2[1] = ("grade:", Grade);
 			buffer2[2] = ("index:", index);
-			instance2.Error((ELogModule)242, (ELogAuthor)64, "回归活动->获取签到配置的索引越界", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)245, (ELogAuthor)64, "回归活动->获取签到配置的索引越界", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		return RegressSignRewardConfigs[index];
@@ -296,7 +296,7 @@ public class ActivityRegressModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("签到奖励的掉落包预览道具配置不存在, itemId:", num);
 			buffer[1] = ("itemConfig:", config2);
-			instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetSignRewardPreviewItemInfo()->", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetSignRewardPreviewItemInfo()->", (ReadOnlySpan<(string, object)>)buffer);
 			return new IRegressRewardItemInfo
 			{
 				ItemCount = 0,
@@ -360,7 +360,7 @@ public class ActivityRegressModel : ModelBase
 				return (item, item2);
 			}
 		}
-		Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回归活动->掉落包预览道具不存在", new ReadOnlySpan<(string, object)>(("dropId:", (object)dropId)));
+		Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回归活动->掉落包预览道具不存在", new ReadOnlySpan<(string, object)>(("dropId:", (object)dropId)));
 		return (null, 0);
 	}
 
@@ -398,7 +398,7 @@ public class ActivityRegressModel : ModelBase
 				return list;
 			}
 		}
-		Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回归活动->掉落包预览道具不存在", new ReadOnlySpan<(string, object)>(("dropId:", (object)dropId)));
+		Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回归活动->掉落包预览道具不存在", new ReadOnlySpan<(string, object)>(("dropId:", (object)dropId)));
 		return list;
 	}
 
@@ -914,7 +914,7 @@ public class ActivityRegressModel : ModelBase
 		var (num, count) = GetDropPreviewRewardTupleForPreview(config.TargetReward);
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetRegressCultivateTaskRewardItemDataList()->", new ReadOnlySpan<(string, object)>(("问卷调查奖励的掉落包预览道具配置不存在, itemId:", (object)num)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetRegressCultivateTaskRewardItemDataList()->", new ReadOnlySpan<(string, object)>(("问卷调查奖励的掉落包预览道具配置不存在, itemId:", (object)num)));
 		}
 		return new TItem(new InventoryDefine.GetItemData(num.GetValueOrDefault(), 0), count);
 	}
@@ -925,7 +925,7 @@ public class ActivityRegressModel : ModelBase
 		var (num, itemCount) = GetDropPreviewRewardTupleForPreview(config.Reward);
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetQuestionRewardPreviewItemInfo()->", new ReadOnlySpan<(string, object)>(("问卷调查奖励的掉落包预览道具配置不存在, itemId:", (object)num)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetQuestionRewardPreviewItemInfo()->", new ReadOnlySpan<(string, object)>(("问卷调查奖励的掉落包预览道具配置不存在, itemId:", (object)num)));
 			return new IRegressRewardItemInfo
 			{
 				ItemCount = 0,
@@ -939,7 +939,7 @@ public class ActivityRegressModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("问卷调查奖励的掉落包预览道具配置不存在, itemId:", num);
 			buffer[1] = ("itemConfig:", config2);
-			instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetQuestionRewardPreviewItemInfo()->", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetQuestionRewardPreviewItemInfo()->", (ReadOnlySpan<(string, object)>)buffer);
 			return new IRegressRewardItemInfo
 			{
 				ItemCount = 0,
@@ -1051,7 +1051,7 @@ public class ActivityRegressModel : ModelBase
 		var (num, itemCount) = GetDropPreviewRewardTupleForPreview(config.TargetReward);
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRegressModel.GetRegressTaskRewardItemInfo()->", new ReadOnlySpan<(string, object)>(("回归任务的奖励掉落包预览道具不存在, itemId:", (object)num)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRegressModel.GetRegressTaskRewardItemInfo()->", new ReadOnlySpan<(string, object)>(("回归任务的奖励掉落包预览道具不存在, itemId:", (object)num)));
 			return new IRegressRewardItemInfo
 			{
 				ItemCount = 0,
@@ -1061,7 +1061,7 @@ public class ActivityRegressModel : ModelBase
 		Nullable config2 = CSharpScript.Game.Module.Item.ItemConfig.Instance.GetConfig(num.Value);
 		if (!config2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRegressModel.GetRegressTaskRewardItemInfo()->", new ReadOnlySpan<(string, object)>(("回归任务的奖励掉落包预览道具不存在, itemId:", (object)num)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRegressModel.GetRegressTaskRewardItemInfo()->", new ReadOnlySpan<(string, object)>(("回归任务的奖励掉落包预览道具不存在, itemId:", (object)num)));
 			return new IRegressRewardItemInfo
 			{
 				ItemCount = 0,
@@ -1128,13 +1128,13 @@ public class ActivityRegressModel : ModelBase
 						buffer[0] = ("itemId:", key);
 						buffer[1] = ("itemCount:", value4);
 						buffer[2] = ("RegressBonusReward", config.Id);
-						instance.Warn((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励的掉落包预览道具不存在", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励的掉落包预览道具不存在", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 				return list;
 			}
 		}
-		Log.Instance.Warn((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励配置异常，请检查积分奖励|RegressBonusReward配置!", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励配置异常，请检查积分奖励|RegressBonusReward配置!", default(ReadOnlySpan<(string, object)>));
 		return list;
 	}
 

@@ -42,7 +42,7 @@ public class PinballItemGridRoleHeadComponent : PinballItemGridComponentBase
 		Nullable val = PinballConfig.Instance?.GetPinballRoleConfigById(num);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("roleId", (object)num)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("roleId", (object)num)));
 			SetActive(visibility: false);
 		}
 		else

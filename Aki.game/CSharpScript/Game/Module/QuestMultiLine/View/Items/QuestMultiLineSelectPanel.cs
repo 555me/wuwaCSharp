@@ -189,7 +189,7 @@ public class QuestMultiLineSelectPanel : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("pageId", branchPageData.Id);
 				buffer[1] = ("count", list.Count);
-				instance.Error((ELogModule)341, (ELogAuthor)106, "QuestMultiLineSelectPanel: 分线数据数量异常，应为2条", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)344, (ELogAuthor)106, "QuestMultiLineSelectPanel: 分线数据数量异常，应为2条", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			QuestMultiLineBranchData branchData = list[0];
 			QuestMultiLineBranchData branchData2 = list[1];

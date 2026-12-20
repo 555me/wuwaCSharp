@@ -15,7 +15,7 @@ public sealed class DangoMonopolyGridRewardResponse : IMessage<DangoMonopolyGrid
 
 	private ErrorCode errorCode_;
 
-	public const int HasRewardFieldNumber = 13;
+	public const int HasRewardFieldNumber = 8;
 
 	private bool hasReward_;
 
@@ -151,15 +151,15 @@ public sealed class DangoMonopolyGridRewardResponse : IMessage<DangoMonopolyGrid
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (HasReward)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(HasReward);
+		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (HasReward)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteBool(HasReward);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DangoMonopolyGridRewardResponse : IMessage<DangoMonopolyGrid
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 64u:
+				HasReward = input.ReadBool();
+				break;
 			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
-				HasReward = input.ReadBool();
 				break;
 			}
 		}

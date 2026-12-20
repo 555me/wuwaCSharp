@@ -24,7 +24,7 @@ public class SolarSchoolEndingState : SolarSchoolInProgressStateBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("activityId", activityId);
 		buffer[1] = ("startNodeId", CurrentNodeId);
-		instance.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 进入配置化结局流程", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 进入配置化结局流程", (ReadOnlySpan<(string, object)>)buffer);
 		AdvanceFlow();
 	}
 
@@ -39,7 +39,7 @@ public class SolarSchoolEndingState : SolarSchoolInProgressStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("nodeId", CurrentNodeId);
 			buffer[1] = ("taskId", taskId);
-			instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 结局 Action Task 完成回调异常，停止结局流程", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 结局 Action Task 完成回调异常，停止结局流程", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!currentActionTask.ActionSucceeded)
 		{
@@ -47,7 +47,7 @@ public class SolarSchoolEndingState : SolarSchoolInProgressStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("nodeId", CurrentNodeId);
 			buffer2[1] = ("taskId", taskId);
-			instance2.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 结局 Action 执行失败，停止结局流程", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 结局 Action 执行失败，停止结局流程", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -86,7 +86,7 @@ public class SolarSchoolEndingState : SolarSchoolInProgressStateBase
 				buffer2[0] = ("nodeId", node.Id);
 				buffer2[1] = ("conditionId", node.ConditionId);
 				buffer2[2] = ("result", flag);
-				instance2.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局流程条件分支", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局流程条件分支", (ReadOnlySpan<(string, object)>)buffer2);
 				CurrentNodeId = flowGraph.GetNextNodeId(node, flag);
 				break;
 			}
@@ -99,7 +99,7 @@ public class SolarSchoolEndingState : SolarSchoolInProgressStateBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("nodeId", node.Id);
 					buffer[1] = ("actionId", node.ActionId);
-					instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局流程 Action 创建失败，跳过当前节点并继续流程", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局流程 Action 创建失败，跳过当前节点并继续流程", (ReadOnlySpan<(string, object)>)buffer);
 					CurrentNodeId = flowGraph.GetNextNodeId(node, conditionResult: false);
 					break;
 				}
@@ -120,7 +120,7 @@ public class SolarSchoolEndingState : SolarSchoolInProgressStateBase
 				return;
 			}
 		}
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 结局流程走到空后继节点，结束流程", new ReadOnlySpan<(string, object)>(("activityId", (object)flowGraph.ActivityId)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 结局流程走到空后继节点，结束流程", new ReadOnlySpan<(string, object)>(("activityId", (object)flowGraph.ActivityId)));
 		ReportCycleFinish();
 		SolarSchoolGamePlayModel.Instance.ChangeState(ESolarSchoolStageStateType.GameExit);
 	}
@@ -132,7 +132,7 @@ public class SolarSchoolEndingState : SolarSchoolInProgressStateBase
 
 	private static void ExitWithError(string message, params (string Key, object? Value)[] args)
 	{
-		Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] " + message + "，安全退出结局流程", (ReadOnlySpan<(string, object)>)args);
+		Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] " + message + "，安全退出结局流程", (ReadOnlySpan<(string, object)>)args);
 		SolarSchoolGamePlayModel.Instance.ChangeState(ESolarSchoolStageStateType.GameExit);
 	}
 }

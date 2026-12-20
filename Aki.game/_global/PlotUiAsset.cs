@@ -362,7 +362,7 @@ public class PlotUiAsset
 							while (enumerator.MoveNext())
 							{
 								ActionInfo current = enumerator.Current;
-								if (flag2 && (int)current.Name == 79)
+								if (flag2 && (int)current.Name == 81)
 								{
 									ActionParams val2 = current.Params;
 									SetPlotMode plotMode = (SetPlotMode)(object)((val2 is SetPlotMode) ? val2 : null);
@@ -370,7 +370,7 @@ public class PlotUiAsset
 									flag = true;
 								}
 								flag2 = false;
-								if ((int)current.Name != 85)
+								if ((int)current.Name != 87)
 								{
 									continue;
 								}

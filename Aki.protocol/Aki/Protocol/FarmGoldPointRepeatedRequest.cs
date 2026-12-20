@@ -13,13 +13,13 @@ public sealed class FarmGoldPointRepeatedRequest : IMessage<FarmGoldPointRepeate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int IdsFieldNumber = 10;
+	public const int IdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class FarmGoldPointRepeatedRequest : IMessage<FarmGoldPointRepeate
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
 		ids_.WriteTo(ref output, _repeated_ids_codec);
@@ -205,11 +205,11 @@ public sealed class FarmGoldPointRepeatedRequest : IMessage<FarmGoldPointRepeate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 96u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 80u:
-			case 82u:
+			case 120u:
+			case 122u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}

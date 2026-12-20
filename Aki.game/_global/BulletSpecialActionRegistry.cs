@@ -42,7 +42,7 @@ public class BulletSpecialActionRegistry : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("modelId", modelId);
 			buffer[1] = ("type", type);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "特殊Action声明未指定子弹RowName（如需该发射者全部子弹生效请用RegisterForAllBullets）", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "特殊Action声明未指定子弹RowName（如需该发射者全部子弹生效请用RegisterForAllBullets）", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -76,7 +76,7 @@ public class BulletSpecialActionRegistry : IStaticVariableResetter
 		{
 			if (value is Dictionary<string, List<BulletActionOverride>>)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "该发射者已按RowName注册特殊子弹，不能再注册全量", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "该发射者已按RowName注册特殊子弹，不能再注册全量", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
 			}
 			else if (value == null)
 			{
@@ -97,7 +97,7 @@ public class BulletSpecialActionRegistry : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("modelId", modelId);
 			buffer[1] = ("bulletRowName", bulletRowName);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "该发射者已注册全量特殊子弹，不能再按RowName注册", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "该发射者已注册全量特殊子弹，不能再按RowName注册", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!dictionary.TryGetValue(bulletRowName, out value2))
 		{
@@ -118,7 +118,7 @@ public class BulletSpecialActionRegistry : IStaticVariableResetter
 			buffer[0] = ("modelId", modelId);
 			buffer[1] = ("bulletRowName", bulletRowName ?? "");
 			buffer[2] = ("type", slot.Type);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "特殊Action声明过晚：该替换集已被子弹配置使用，新增槽位不会生效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "特殊Action声明过晚：该替换集已被子弹配置使用，新增槽位不会生效", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		foreach (BulletActionOverride @override in overrides)
@@ -130,7 +130,7 @@ public class BulletSpecialActionRegistry : IStaticVariableResetter
 				buffer2[0] = ("modelId", modelId);
 				buffer2[1] = ("bulletRowName", bulletRowName ?? "");
 				buffer2[2] = ("type", slot.Type);
-				instance2.Error((ELogModule)72, (ELogAuthor)21, "特殊Action槽位重复声明", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)74, (ELogAuthor)21, "特殊Action槽位重复声明", (ReadOnlySpan<(string, object)>)buffer2);
 				return;
 			}
 		}

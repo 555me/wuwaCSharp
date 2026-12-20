@@ -11,7 +11,7 @@ public sealed class SceneGamePlayFirstNotify : IMessage<SceneGamePlayFirstNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GamePlayIdFieldNumber = 10;
+	public const int GamePlayIdFieldNumber = 6;
 
 	private int gamePlayId_;
 
@@ -126,7 +126,7 @@ public sealed class SceneGamePlayFirstNotify : IMessage<SceneGamePlayFirstNotify
 	{
 		if (GamePlayId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(GamePlayId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SceneGamePlayFirstNotify : IMessage<SceneGamePlayFirstNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct FloroRanchSubIns : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CardCache;
+	private Dictionary<int, int>? CardCache;
 
-	private FrozenDictionary<int, string>? FirstWinRewardCache;
+	private Dictionary<int, string>? FirstWinRewardCache;
 
-	private FrozenDictionary<int, int>? TerrainCache;
+	private Dictionary<int, int>? TerrainCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -771,7 +770,7 @@ public struct FloroRanchSubIns : IFlatbufferObject
 	{
 		if (CardCache == null)
 		{
-			CardCache = CardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CardCache = CardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -779,7 +778,7 @@ public struct FloroRanchSubIns : IFlatbufferObject
 	{
 		if (FirstWinRewardCache == null)
 		{
-			FirstWinRewardCache = FirstWinRewardIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			FirstWinRewardCache = FirstWinRewardIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -787,25 +786,7 @@ public struct FloroRanchSubIns : IFlatbufferObject
 	{
 		if (TerrainCache == null)
 		{
-			TerrainCache = TerrainIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			TerrainCache = TerrainIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCardFrozenDict()
-	{
-		EnsureCardCacheIfNeeded();
-		return CardCache;
-	}
-
-	public FrozenDictionary<int, string> GetFirstWinRewardFrozenDict()
-	{
-		EnsureFirstWinRewardCacheIfNeeded();
-		return FirstWinRewardCache;
-	}
-
-	public FrozenDictionary<int, int> GetTerrainFrozenDict()
-	{
-		EnsureTerrainCacheIfNeeded();
-		return TerrainCache;
 	}
 }

@@ -155,7 +155,7 @@ public class TsAnimNotifyStateKeepAwayFromGround : TsAnimNotifyStateBase, IStati
 		TsTmpVector = Vector.Create();
 		if (TsMaxHeight > 0f && TsMaxHeight < TsMinHeight)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)29, "Z轴帧事件参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)29, "Z轴帧事件参数错误", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (TsMaxSpeed <= 0f)

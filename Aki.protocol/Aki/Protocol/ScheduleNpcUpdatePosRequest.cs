@@ -11,11 +11,11 @@ public sealed class ScheduleNpcUpdatePosRequest : IMessage<ScheduleNpcUpdatePosR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 14;
+	public const int InstIdFieldNumber = 4;
 
 	private int instId_;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
@@ -151,15 +151,15 @@ public sealed class ScheduleNpcUpdatePosRequest : IMessage<ScheduleNpcUpdatePosR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(EntityId);
-		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(InstId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ScheduleNpcUpdatePosRequest : IMessage<ScheduleNpcUpdatePosR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
-			case 112u:
+			case 32u:
 				InstId = input.ReadInt32();
+				break;
+			case 88u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

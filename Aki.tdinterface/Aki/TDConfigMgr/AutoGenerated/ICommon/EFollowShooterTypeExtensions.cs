@@ -6,11 +6,12 @@ public static class EFollowShooterTypeExtensions
 {
 	public static string ToEnumString(this EFollowShooterType value)
 	{
-		if (value == EFollowShooterType.JellyFish)
+		return value switch
 		{
-			return "JellyFish";
-		}
-		return value.ToString();
+			EFollowShooterType.JellyFish => "JellyFish", 
+			EFollowShooterType.BlackRockGun => "BlackRockGun", 
+			_ => value.ToString(), 
+		};
 	}
 
 	public static EFollowShooterType FromString(string name)
@@ -29,27 +30,36 @@ public static class EFollowShooterTypeExtensions
 			value = EFollowShooterType.JellyFish;
 			return false;
 		}
-		if (name == "JellyFish")
+		if (!(name == "JellyFish"))
 		{
+			if (name == "BlackRockGun")
+			{
+				value = EFollowShooterType.BlackRockGun;
+				return true;
+			}
 			value = EFollowShooterType.JellyFish;
-			return true;
+			return false;
 		}
 		value = EFollowShooterType.JellyFish;
-		return false;
+		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[1] { "JellyFish" };
+		return new string[2] { "JellyFish", "BlackRockGun" };
 	}
 
 	public static EFollowShooterType[] GetValues()
 	{
-		return new EFollowShooterType[1];
+		return new EFollowShooterType[2]
+		{
+			EFollowShooterType.JellyFish,
+			EFollowShooterType.BlackRockGun
+		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[1] { "JellyFish" };
+		return new string[2] { "JellyFish", "BlackRockGun" };
 	}
 }

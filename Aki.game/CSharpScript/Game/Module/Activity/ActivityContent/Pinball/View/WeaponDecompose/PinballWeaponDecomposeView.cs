@@ -193,7 +193,7 @@ public class PinballWeaponDecomposeView(UiViewInfo info) : UiViewBase(info)
 								Nullable pinballWeaponConfigById = PinballConfig.Instance.GetPinballWeaponConfigById(weaponDataByIncId.Id);
 								if (!pinballWeaponConfigById.HasValue)
 								{
-									Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "找不到武器配置", new ReadOnlySpan<(string, object)>(("Id", (object)weaponDataByIncId.Id)));
+									Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "找不到武器配置", new ReadOnlySpan<(string, object)>(("Id", (object)weaponDataByIncId.Id)));
 									continue;
 								}
 								int num3 = num2;
@@ -549,7 +549,7 @@ public class PinballWeaponDecomposeView(UiViewInfo info) : UiViewBase(info)
 		PinballWeaponData weaponDataByIncId = PinballModel.Instance.GetWeaponDataByIncId(CurrentSelectedIncId);
 		if (weaponDataByIncId == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "找不到武器数据", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentSelectedIncId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "找不到武器数据", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentSelectedIncId)));
 			return;
 		}
 		TipsTopView?.Refresh(weaponDataByIncId);
@@ -655,7 +655,7 @@ public class PinballWeaponDecomposeView(UiViewInfo info) : UiViewBase(info)
 		PinballWeaponData weaponDataByIncId = PinballModel.Instance.GetWeaponDataByIncId(incId);
 		if (weaponDataByIncId == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "找不到武器数据", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "找不到武器数据", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return false;
 		}
 		if (weaponDataByIncId.GetIsLock())

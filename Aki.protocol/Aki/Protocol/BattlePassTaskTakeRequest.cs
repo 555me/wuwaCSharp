@@ -13,9 +13,9 @@ public sealed class BattlePassTaskTakeRequest : IMessage<BattlePassTaskTakeReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 1;
+	public const int IdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class BattlePassTaskTakeRequest : IMessage<BattlePassTaskTakeReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8 && num != 10)
+			if (num != 32 && num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

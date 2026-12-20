@@ -30,6 +30,10 @@ public class BaseCharacterComponent : BaseActorComponent
 
 	public bool IsDefaultPerformanceFaceActive;
 
+	private bool IsNpcCombineAssetLoaded;
+
+	private USkeletalMesh? NpcCombineOriginalFace;
+
 	public TsBaseCharacter Actor => ActorInternal as TsBaseCharacter;
 
 	public override USkeletalMeshComponent? SkeletalMesh => ((ACharacter)Actor).Mesh;
@@ -268,16 +272,17 @@ public class BaseCharacterComponent : BaseActorComponent
 		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_052a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_052f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0544: Unknown result type (might be due to invalid IL or missing references)
+		//IL_054b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0411: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d4: Unknown result type (might be due to invalid IL or missing references)
 		CreatureDataComponent creatureDataInternal = CreatureDataInternal;
 		FTransformDouble transform = creatureDataInternal.D_GetTransform();
 		AActor result = null;
@@ -306,11 +311,84 @@ public class BaseCharacterComponent : BaseActorComponent
 			string text = ((object)modelConfig.DA.AssetPathName/*cast due to constrained. prefix*/).ToString();
 			if (text != null && text.Length > 0 && text != "None")
 			{
-				PD_NpcSetupData_C loadedAsset2 = ResourceSystem.Instance.GetLoadedAsset<PD_NpcSetupData_C>(((object)modelConfig.DA.AssetPathName/*cast due to constrained. prefix*/).ToString());
+				UObject loadedAsset2 = ResourceSystem.Instance.GetLoadedAsset<UObject>(((object)modelConfig.DA.AssetPathName/*cast due to constrained. prefix*/).ToString());
+				if (loadedAsset2 == null || !((UnrealObject)loadedAsset2).IsValid())
+				{
+					Log instance2 = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+					buffer2[0] = ("PbDataId", CreatureDataInternal.GetPbDataId());
+					buffer2[1] = ("Actor", ((UnrealUObject)result).GetPathName());
+					buffer2[2] = ("DA", text);
+					instance2.Error((ELogModule)29, (ELogAuthor)125, "[NpcCombine] NPC DA 未完成预加载", (ReadOnlySpan<(string, object)>)buffer2);
+					ActorSystem.Instance.Put("NPC DA is not loaded", result, (TClearFunction)null);
+					return null;
+				}
 				if (loadedAsset2 != null && ((UnrealObject)loadedAsset2).IsValid() && result is TsBaseCharacter tsBaseCharacter)
 				{
-					FTransform relativeTransform = ((USceneComponent)((ACharacter)tsBaseCharacter).Mesh).GetRelativeTransform();
-					CombineMeshTool.LoadDaConfig(result, relativeTransform, ((ACharacter)tsBaseCharacter).Mesh, loadedAsset2);
+					FTransform partTransform = ((USceneComponent)((ACharacter)tsBaseCharacter).Mesh).GetRelativeTransform();
+					UKuroNpcCombineAsset val = (UKuroNpcCombineAsset)(object)((loadedAsset2 is UKuroNpcCombineAsset) ? loadedAsset2 : null);
+					if (val != null)
+					{
+						ModelComponent? modelComponent = CreatureDataInternal.GetModelComponent();
+						IModelConfig obj = ((modelComponent != null) ? modelComponent.ModelType : null);
+						IModelConfig obj2 = ((obj is INpcModel) ? obj : null);
+						INpcModelConfig obj3 = ((obj2 != null) ? ((INpcModel)obj2).NpcModel : null);
+						INpcModelConfig obj4 = ((obj3 is ICombineDaNpcModel) ? obj3 : null);
+						List<string> initialHiddenAttachTypes = ((obj4 != null) ? ((ICombineDaNpcModel)obj4).InitialHiddenAttachTypes : null);
+						if (Log.Instance.CheckInfo())
+						{
+							Log instance3 = Log.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+							buffer3[0] = ("PbDataId", CreatureDataInternal.GetPbDataId());
+							buffer3[1] = ("Actor", ((UnrealUObject)result).GetPathName());
+							buffer3[2] = ("DA", text);
+							instance3.Info((ELogModule)29, (ELogAuthor)125, "[NpcCombine] 普通实体进入新 DA 组装分支", (ReadOnlySpan<(string, object)>)buffer3);
+						}
+						if (!NpcCombineLoader.Load(result, ((ACharacter)tsBaseCharacter).Mesh, val, in partTransform, initialHiddenAttachTypes))
+						{
+							Log instance4 = Log.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer4 = default;
+							buffer4[0] = ("PbDataId", CreatureDataInternal.GetPbDataId());
+							buffer4[1] = ("Actor", ((UnrealUObject)result).GetPathName());
+							buffer4[2] = ("DA", text);
+							instance4.Error((ELogModule)29, (ELogAuthor)125, "[NpcCombine] 普通实体组装失败，回收 Actor", (ReadOnlySpan<(string, object)>)buffer4);
+							ActorSystem.Instance.Put("NpcCombineLoader.Load failed", result, (TClearFunction)null);
+							return null;
+						}
+						IsNpcCombineAssetLoaded = true;
+						UKuroMaterialControllerComponent val2 = UKuroMaterialControllerComponent.AddOrGetMaterialControllerComponentFromActor(result);
+						object npcCombineOriginalFace;
+						if (val2 == null)
+						{
+							npcCombineOriginalFace = null;
+						}
+						else
+						{
+							USkeletalMeshComponent registeredSkeletalMeshComponent = val2.GetRegisteredSkeletalMeshComponent(new FName("Face"));
+							npcCombineOriginalFace = ((registeredSkeletalMeshComponent != null) ? ((USkinnedMeshComponent)registeredSkeletalMeshComponent).SkeletalMesh : null);
+						}
+						NpcCombineOriginalFace = (USkeletalMesh?)npcCombineOriginalFace;
+						if (!Log.Instance.CheckDebug())
+						{
+						}
+					}
+					else
+					{
+						if (!(loadedAsset2 is PD_NpcSetupData_C config))
+						{
+							Log instance5 = Log.Instance;
+							_003C_003Ey__InlineArray5<(string, object)> buffer5 = default;
+							buffer5[0] = ("PbDataId", CreatureDataInternal.GetPbDataId());
+							buffer5[1] = ("Actor", ((UnrealUObject)result).GetPathName());
+							buffer5[2] = ("DA", text);
+							buffer5[3] = ("ActualType", ((object)loadedAsset2).GetType().Name);
+							buffer5[4] = ("ExpectedType", "UKuroNpcCombineAsset / PD_NpcSetupData_C");
+							instance5.Error((ELogModule)29, (ELogAuthor)125, "[NpcCombine] NPC DA 资源类型错误", (ReadOnlySpan<(string, object)>)buffer5);
+							ActorSystem.Instance.Put("Unsupported NPC DA type", result, (TClearFunction)null);
+							return null;
+						}
+						CombineMeshTool.LoadDaConfig(result, partTransform, ((ACharacter)tsBaseCharacter).Mesh, config);
+					}
 					ApplyDefaultPerformanceFace(tsBaseCharacter);
 					if (tsBaseCharacter.RenderType == ECharacterRenderingType.Npc)
 					{
@@ -320,10 +398,10 @@ public class BaseCharacterComponent : BaseActorComponent
 			}
 			if (((FSoftObjectPtr)modelConfig.动画蓝图).IsValid())
 			{
-				UClassStackOnlyPtr val = modelConfig.动画蓝图.Get();
+				UClassStackOnlyPtr val3 = modelConfig.动画蓝图.Get();
 				if (result is TsBaseCharacter tsBaseCharacter2)
 				{
-					((ACharacter)tsBaseCharacter2).Mesh.SetAnimClass(new UClassStackOnlyPtr(val._NativePtr));
+					((ACharacter)tsBaseCharacter2).Mesh.SetAnimClass(new UClassStackOnlyPtr(val3._NativePtr));
 				}
 			}
 		}
@@ -375,13 +453,15 @@ public class BaseCharacterComponent : BaseActorComponent
 
 	public void SwitchFace(bool isSeqFace, USkeletalMesh? seqFace = null)
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000c: Invalid comparison between Unknown and I4
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		if ((int)CreatureDataInternal.GetEntityType() != 1)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Invalid comparison between Unknown and I4
+		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+		if (IsDefaultPerformanceFaceActive || (int)CreatureDataInternal.GetEntityType() != 1)
 		{
 			return;
 		}
@@ -395,6 +475,36 @@ public class BaseCharacterComponent : BaseActorComponent
 			if (seqFace != null && ((UnrealObject)seqFace).IsValid() && ActorInternal is TsBaseCharacter actor)
 			{
 				CombineMeshTool.SetFace(actor, seqFace);
+			}
+			return;
+		}
+		if (IsNpcCombineAssetLoaded)
+		{
+			USkeletalMesh? npcCombineOriginalFace = NpcCombineOriginalFace;
+			if (npcCombineOriginalFace != null && ((UnrealObject)npcCombineOriginalFace).IsValid() && ActorInternal is TsBaseCharacter tsBaseCharacter)
+			{
+				CombineMeshTool.SetFace(tsBaseCharacter, NpcCombineOriginalFace);
+				if (Log.Instance.CheckInfo())
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+					buffer[0] = ("PbDataId", CreatureDataInternal.GetPbDataId());
+					buffer[1] = ("Actor", ((UnrealUObject)tsBaseCharacter).GetPathName());
+					buffer[2] = ("Face", ((UnrealUObject)NpcCombineOriginalFace).GetPathName());
+					instance.Info((ELogModule)29, (ELogAuthor)125, "[NpcCombine] 恢复新 DA 初始 Face", (ReadOnlySpan<(string, object)>)buffer);
+				}
+			}
+			else
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+				buffer2[0] = ("PbDataId", CreatureDataInternal.GetPbDataId());
+				buffer2[1] = ("DA", ((object)modelConfig.DA.AssetPathName/*cast due to constrained. prefix*/).ToString());
+				ref(string, object) reference = ref buffer2[2];
+				USkeletalMesh? npcCombineOriginalFace2 = NpcCombineOriginalFace;
+				reference = ("FaceValid", npcCombineOriginalFace2 != null && ((UnrealObject)npcCombineOriginalFace2).IsValid());
+				buffer2[3] = ("ActorType", ((object)ActorInternal)?.GetType().Name);
+				instance2.Warn((ELogModule)29, (ELogAuthor)125, "[NpcCombine] 跳过 Face 恢复：初始 Face 为空、已失效或 Actor 类型不匹配", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			return;
 		}
@@ -450,6 +560,12 @@ public class BaseCharacterComponent : BaseActorComponent
 
 	protected override bool OnClear()
 	{
+		if (IsNpcCombineAssetLoaded)
+		{
+			NpcCombineLoader.Clear(ActorInternal);
+			IsNpcCombineAssetLoaded = false;
+		}
+		NpcCombineOriginalFace = null;
 		IsDefaultPerformanceFaceActive = false;
 		return base.OnClear();
 	}
@@ -480,6 +596,15 @@ public class BaseCharacterComponent : BaseActorComponent
 			return false;
 		}
 		IsDefaultPerformanceFaceActive = baseCharacterComponent.IsDefaultPerformanceFaceActive;
+		IsNpcCombineAssetLoaded = baseCharacterComponent.IsNpcCombineAssetLoaded;
+		if (baseCharacterComponent.NpcCombineOriginalFace == null)
+		{
+			NpcCombineOriginalFace = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)NpcCombineOriginalFace), "NpcCombineOriginalFace"))
+		{
+			return false;
+		}
 		return true;
 	}
 

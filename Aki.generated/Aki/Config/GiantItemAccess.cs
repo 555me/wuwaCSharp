@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct GiantItemAccess : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ItemCountsCache;
+	private Dictionary<int, int>? ItemCountsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -198,13 +197,7 @@ public struct GiantItemAccess : IFlatbufferObject
 	{
 		if (ItemCountsCache == null)
 		{
-			ItemCountsCache = ItemCountsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ItemCountsCache = ItemCountsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetItemCountsFrozenDict()
-	{
-		EnsureItemCountsCacheIfNeeded();
-		return ItemCountsCache;
 	}
 }

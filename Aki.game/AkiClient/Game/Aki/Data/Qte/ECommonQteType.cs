@@ -11,5 +11,6 @@ public enum ECommonQteType : byte
 	单按钮滑动型,
 	单按钮长按型,
 	多按钮选项型,
+	单按钮连续输入型,
 	ECommonQteType_MAX
 }

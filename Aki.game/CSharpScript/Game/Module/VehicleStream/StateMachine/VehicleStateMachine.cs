@@ -14,7 +14,7 @@ public class VehicleStateMachine
 	{
 		if (CurrentNode != null)
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "状态机重复启动", new ReadOnlySpan<(string, object)>(("state", (object)state)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "状态机重复启动", new ReadOnlySpan<(string, object)>(("state", (object)state)));
 			return false;
 		}
 		CurrentNode = GetState(state);
@@ -62,7 +62,7 @@ public class VehicleStateMachine
 	{
 		if (CurrentNode == null)
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "状态机没有开始", new ReadOnlySpan<(string, object)>(("state", (object)state)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "状态机没有开始", new ReadOnlySpan<(string, object)>(("state", (object)state)));
 			return false;
 		}
 		VehicleStateBase state2 = GetState(state);
@@ -81,7 +81,7 @@ public class VehicleStateMachine
 	{
 		if (StateMap.ContainsKey(stateType))
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "状态重复添加", new ReadOnlySpan<(string, object)>(("state", (object)stateType)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "状态重复添加", new ReadOnlySpan<(string, object)>(("state", (object)stateType)));
 		}
 		else
 		{
@@ -93,7 +93,7 @@ public class VehicleStateMachine
 	{
 		if (!StateMap.TryGetValue(state, out VehicleStateBase value))
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "状态不存在", new ReadOnlySpan<(string, object)>(("state", (object)state)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "状态不存在", new ReadOnlySpan<(string, object)>(("state", (object)state)));
 		}
 		return value;
 	}

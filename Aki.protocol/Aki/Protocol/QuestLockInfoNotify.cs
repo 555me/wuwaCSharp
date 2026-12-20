@@ -13,9 +13,9 @@ public sealed class QuestLockInfoNotify : IMessage<QuestLockInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestLockInfosFieldNumber = 14;
+	public const int QuestLockInfosFieldNumber = 11;
 
-	private static readonly FieldCodec<QuestLockInfo> _repeated_questLockInfos_codec = FieldCodec.ForMessage<QuestLockInfo>(114u, QuestLockInfo.Parser);
+	private static readonly FieldCodec<QuestLockInfo> _repeated_questLockInfos_codec = FieldCodec.ForMessage<QuestLockInfo>(90u, QuestLockInfo.Parser);
 
 	private readonly RepeatedField<QuestLockInfo> questLockInfos_ = new RepeatedField<QuestLockInfo>();
 
@@ -160,7 +160,7 @@ public sealed class QuestLockInfoNotify : IMessage<QuestLockInfoNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

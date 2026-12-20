@@ -29,20 +29,20 @@ public class ScanController : ControllerBase
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)32, "ScanController.StartScan:当前编队实体为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)32, "ScanController.StartScan:当前编队实体为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		WorldEntity? entity = getCurrentEntity.Entity;
 		BaseActorComponent baseActorComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null);
 		if (baseActorComponent == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)32, "ScanController.StartScan:当前角色组件为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)32, "ScanController.StartScan:当前角色组件为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AActor val = ActorSystem.Instance.Spawn(BP_Fx_Scanning_C.StaticClass(), baseActorComponent.ActorTransform, baseActorComponent.Owner);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)32, "ScanController.StartScan:扫描特效Actor为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)32, "ScanController.StartScan:扫描特效Actor为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		val.D_K2_SetActorLocation(baseActorComponent.ActorLocation, false, ref WorldGlobal.SweepHitResult, false);

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using Aki.Game.Module.Activity.ActivityContent.Tetris.Activity;
 using Aki.Game.Module.Activity.ActivityContent.Tetris.View;
@@ -624,7 +623,7 @@ public class TetrisPlayController
 			}
 			list.Add(handShape with
 			{
-				Offsets = handShape.Offsets.ToArray()
+				Offsets = NoLinq.ToArray<(int, int)>((IEnumerable<(int, int)>)handShape.Offsets)
 			});
 		}
 		return list;
@@ -899,7 +898,7 @@ public class TetrisPlayController
 			}
 			HandShapes.Add(snapshotShape with
 			{
-				Offsets = snapshotShape.Offsets.ToArray()
+				Offsets = NoLinq.ToArray<(int, int)>((IEnumerable<(int, int)>)snapshotShape.Offsets)
 			});
 		}
 	}
@@ -1475,7 +1474,7 @@ public class TetrisPlayController
 		{
 			EGemType[] array = neededGems.ToArray();
 			RandomNumberGenerator.Shuffle(array);
-			GemModel.CurrentGemBag = array.ToList();
+			GemModel.CurrentGemBag = NoLinq.ToList<EGemType>((IEnumerable<EGemType>)array);
 		}
 		List<EGemType> currentGemBag = GemModel.CurrentGemBag;
 		EGemType result = currentGemBag[currentGemBag.Count - 1];

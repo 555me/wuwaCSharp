@@ -18,10 +18,6 @@ public class ISceneItemPatrol : ISceneItemAiType
 
 	private bool _DisableConditionInited;
 
-	private ISceneItemAiPatrolByGameTime _PatrolTypeCache;
-
-	private bool _PatrolTypeInited;
-
 	public override ESceneItemAiType Type
 	{
 		get
@@ -114,29 +110,19 @@ public class ISceneItemPatrol : ISceneItemAiType
 		}
 	}
 
-	public virtual ISceneItemAiPatrolByGameTime PatrolType
+	public virtual ISceneItemAiPatrolType PatrolType
 	{
 		get
 		{
-			if (_PatrolTypeInited)
-			{
-				return _PatrolTypeCache;
-			}
-			_PatrolTypeInited = true;
 			if (FbInstance != null)
 			{
-				_PatrolTypeCache = ISceneItemAiPatrolByGameTime.Create(FbInstance.PatrolType);
+				return FbInstance.PatrolType;
 			}
-			else
-			{
-				_PatrolTypeCache = PocoInterface?.PatrolType;
-			}
-			return _PatrolTypeCache;
+			return PocoInterface?.PatrolType;
 		}
 		set
 		{
 			GetOrCreatePoco().PatrolType = value;
-			_PatrolTypeInited = false;
 		}
 	}
 
@@ -144,7 +130,7 @@ public class ISceneItemPatrol : ISceneItemAiType
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ISceneItemPatrol 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ISceneItemPatrol_SetValue());
 	}

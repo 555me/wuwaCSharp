@@ -47,7 +47,7 @@ public class ChargeSlashCurveControl : CurveControlBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)271, (ELogAuthor)32, "[ChargeSlashCurveControl.OnInit] RiseCurve Load Failed", new ReadOnlySpan<(string, object)>(("Path", (object)chargeSlashConfig.UpCurvePath)));
+				Log.Instance.Error((ELogModule)274, (ELogAuthor)32, "[ChargeSlashCurveControl.OnInit] RiseCurve Load Failed", new ReadOnlySpan<(string, object)>(("Path", (object)chargeSlashConfig.UpCurvePath)));
 			}
 		}), 100, "js_undefined");
 	}
@@ -67,7 +67,7 @@ public class ChargeSlashCurveControl : CurveControlBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)271, (ELogAuthor)32, "[ChargeSlashCurveControl.TickStartStage] RiseCurve is null", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)274, (ELogAuthor)32, "[ChargeSlashCurveControl.TickStartStage] RiseCurve is null", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		if (!StartRaiseMaterial)

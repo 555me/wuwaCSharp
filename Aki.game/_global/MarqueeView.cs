@@ -98,7 +98,7 @@ public class MarqueeView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		MarqueeData nextMarquee = MarqueeModel.Instance.GetNextMarquee();
 		if (nextMarquee != null && nextMarquee.BeginTime <= serverTime)
 		{
-			Log.Instance.Info((ELogModule)111, (ELogAuthor)8, "下一条跑马灯到播放时间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)114, (ELogAuthor)8, "下一条跑马灯到播放时间", default(ReadOnlySpan<(string, object)>));
 			MarqueeController.Instance.CloseMarqueeView();
 			return;
 		}

@@ -25,4 +25,6 @@ public class InputKeyItemData
 	public bool? IsShowTextArrowWhenRelease;
 
 	public string? DescriptionId;
+
+	public string? DescriptionText;
 }

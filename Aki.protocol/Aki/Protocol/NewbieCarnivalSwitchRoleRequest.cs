@@ -11,11 +11,11 @@ public sealed class NewbieCarnivalSwitchRoleRequest : IMessage<NewbieCarnivalSwi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 14;
 
 	private int activityId_;
 
-	public const int RoleIdFieldNumber = 9;
+	public const int RoleIdFieldNumber = 11;
 
 	private int roleId_;
 
@@ -151,15 +151,15 @@ public sealed class NewbieCarnivalSwitchRoleRequest : IMessage<NewbieCarnivalSwi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ActivityId);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RoleId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class NewbieCarnivalSwitchRoleRequest : IMessage<NewbieCarnivalSwi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 72u:
+			case 88u:
 				RoleId = input.ReadInt32();
+				break;
+			case 112u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

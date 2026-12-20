@@ -21,11 +21,6 @@ public struct IRemovePreloadResourceAction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRemovePreloadResourceAction GetRootAsIRemovePreloadResourceAction(ByteBuffer _bb)
 	{
 		return GetRootAsIRemovePreloadResourceAction(_bb, default);
@@ -59,6 +54,11 @@ public struct IRemovePreloadResourceAction : IFlatbufferObject
 		return __p.__union<TTable>(num + __p.bb_pos);
 	}
 
+	public IRemovePreloadFightDataTable RemovePreloadResourceObjectTypeAsIRemovePreloadFightDataTable()
+	{
+		return this.RemovePreloadResourceObjectType<IRemovePreloadFightDataTable>().Value;
+	}
+
 	public IRemovePreloadFlows RemovePreloadResourceObjectTypeAsIRemovePreloadFlows()
 	{
 		return this.RemovePreloadResourceObjectType<IRemovePreloadFlows>().Value;
@@ -77,77 +77,5 @@ public struct IRemovePreloadResourceAction : IFlatbufferObject
 	public IRemovePreloadResourceTrialCharacter RemovePreloadResourceObjectTypeAsIRemovePreloadResourceTrialCharacter()
 	{
 		return this.RemovePreloadResourceObjectType<IRemovePreloadResourceTrialCharacter>().Value;
-	}
-
-	public static Offset<IRemovePreloadResourceAction> CreateIRemovePreloadResourceAction(FlatBufferBuilder builder, TRemovePreloadResourceConfig RemovePreloadResourceObjectType_type = TRemovePreloadResourceConfig.NONE, int RemovePreloadResourceObjectTypeOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRemovePreloadResourceObjectType(builder, RemovePreloadResourceObjectTypeOffset);
-		AddRemovePreloadResourceObjectTypeType(builder, RemovePreloadResourceObjectType_type);
-		return EndIRemovePreloadResourceAction(builder);
-	}
-
-	public static void StartIRemovePreloadResourceAction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddRemovePreloadResourceObjectTypeType(FlatBufferBuilder builder, TRemovePreloadResourceConfig removePreloadResourceObjectTypeType)
-	{
-		builder.AddByte(0, (byte)removePreloadResourceObjectTypeType, (byte)0);
-	}
-
-	public static void AddRemovePreloadResourceObjectType(FlatBufferBuilder builder, int removePreloadResourceObjectTypeOffset)
-	{
-		builder.AddOffset(1, removePreloadResourceObjectTypeOffset, 0);
-	}
-
-	public static Offset<IRemovePreloadResourceAction> EndIRemovePreloadResourceAction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRemovePreloadResourceAction>(builder.EndTable());
-	}
-
-	public IRemovePreloadResourceActionT UnPack()
-	{
-		IRemovePreloadResourceActionT removePreloadResourceActionT = new IRemovePreloadResourceActionT();
-		UnPackTo(removePreloadResourceActionT);
-		return removePreloadResourceActionT;
-	}
-
-	public void UnPackTo(IRemovePreloadResourceActionT _o)
-	{
-		_o.RemovePreloadResourceObjectType = new TRemovePreloadResourceConfigUnion();
-		_o.RemovePreloadResourceObjectType.Type = RemovePreloadResourceObjectTypeType;
-		switch (RemovePreloadResourceObjectTypeType)
-		{
-		case TRemovePreloadResourceConfig.IRemovePreloadFlows:
-			_o.RemovePreloadResourceObjectType.Value = (this.RemovePreloadResourceObjectType<IRemovePreloadFlows>().HasValue ? this.RemovePreloadResourceObjectType<IRemovePreloadFlows>().Value.UnPack() : null);
-			break;
-		case TRemovePreloadResourceConfig.IRemovePreloadLinkResource:
-			_o.RemovePreloadResourceObjectType.Value = (this.RemovePreloadResourceObjectType<IRemovePreloadLinkResource>().HasValue ? this.RemovePreloadResourceObjectType<IRemovePreloadLinkResource>().Value.UnPack() : null);
-			break;
-		case TRemovePreloadResourceConfig.IRemovePreloadResourcePhantomCharacter:
-			_o.RemovePreloadResourceObjectType.Value = (this.RemovePreloadResourceObjectType<IRemovePreloadResourcePhantomCharacter>().HasValue ? this.RemovePreloadResourceObjectType<IRemovePreloadResourcePhantomCharacter>().Value.UnPack() : null);
-			break;
-		case TRemovePreloadResourceConfig.IRemovePreloadResourceTrialCharacter:
-			_o.RemovePreloadResourceObjectType.Value = (this.RemovePreloadResourceObjectType<IRemovePreloadResourceTrialCharacter>().HasValue ? this.RemovePreloadResourceObjectType<IRemovePreloadResourceTrialCharacter>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IRemovePreloadResourceAction> Pack(FlatBufferBuilder builder, IRemovePreloadResourceActionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TRemovePreloadResourceConfig removePreloadResourceObjectType_type = ((_o.RemovePreloadResourceObjectType != null) ? _o.RemovePreloadResourceObjectType.Type : TRemovePreloadResourceConfig.NONE);
-		int removePreloadResourceObjectTypeOffset = ((_o.RemovePreloadResourceObjectType != null) ? TRemovePreloadResourceConfigUnion.Pack(builder, _o.RemovePreloadResourceObjectType) : 0);
-		return CreateIRemovePreloadResourceAction(builder, removePreloadResourceObjectType_type, removePreloadResourceObjectTypeOffset);
 	}
 }

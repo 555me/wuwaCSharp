@@ -11,19 +11,19 @@ public sealed class BossPilingSettleNotify : IMessage<BossPilingSettleNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeLevelIdFieldNumber = 2;
+	public const int ChallengeLevelIdFieldNumber = 12;
 
 	private int challengeLevelId_;
 
-	public const int BossHpNumFieldNumber = 6;
+	public const int BossHpNumFieldNumber = 13;
 
 	private int bossHpNum_;
 
-	public const int IsSucFieldNumber = 3;
+	public const int IsSucFieldNumber = 11;
 
 	private bool isSuc_;
 
-	public const int IsUpdateBossHpNumFieldNumber = 7;
+	public const int IsUpdateBossHpNumFieldNumber = 10;
 
 	private bool isUpdateBossHpNum_;
 
@@ -205,25 +205,25 @@ public sealed class BossPilingSettleNotify : IMessage<BossPilingSettleNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChallengeLevelId != 0)
+		if (IsUpdateBossHpNum)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ChallengeLevelId);
+			output.WriteRawTag((byte)80);
+			output.WriteBool(IsUpdateBossHpNum);
 		}
 		if (IsSuc)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(IsSuc);
+		}
+		if (ChallengeLevelId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(ChallengeLevelId);
 		}
 		if (BossHpNum != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(BossHpNum);
-		}
-		if (IsUpdateBossHpNum)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(IsUpdateBossHpNum);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class BossPilingSettleNotify : IMessage<BossPilingSettleNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ChallengeLevelId = input.ReadInt32();
+			case 80u:
+				IsUpdateBossHpNum = input.ReadBool();
 				break;
-			case 24u:
+			case 88u:
 				IsSuc = input.ReadBool();
 				break;
-			case 48u:
-				BossHpNum = input.ReadInt32();
+			case 96u:
+				ChallengeLevelId = input.ReadInt32();
 				break;
-			case 56u:
-				IsUpdateBossHpNum = input.ReadBool();
+			case 104u:
+				BossHpNum = input.ReadInt32();
 				break;
 			}
 		}

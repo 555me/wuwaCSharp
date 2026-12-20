@@ -11,7 +11,7 @@ public sealed class PhantomBattleSlotInsteadResponse : IMessage<PhantomBattleSlo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
@@ -19,7 +19,7 @@ public sealed class PhantomBattleSlotInsteadResponse : IMessage<PhantomBattleSlo
 
 	private int startSlotIndex_;
 
-	public const int TargetSlotIndexFieldNumber = 3;
+	public const int TargetSlotIndexFieldNumber = 12;
 
 	private int targetSlotIndex_;
 
@@ -178,20 +178,20 @@ public sealed class PhantomBattleSlotInsteadResponse : IMessage<PhantomBattleSlo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TargetSlotIndex != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)24);
-			output.WriteInt32(TargetSlotIndex);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (StartSlotIndex != 0)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteInt32(StartSlotIndex);
 		}
-		if (ErrorCode != ErrorCode.Success)
+		if (TargetSlotIndex != 0)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(TargetSlotIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class PhantomBattleSlotInsteadResponse : IMessage<PhantomBattleSlo
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 24u:
-				TargetSlotIndex = input.ReadInt32();
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 80u:
 				StartSlotIndex = input.ReadInt32();
 				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 96u:
+				TargetSlotIndex = input.ReadInt32();
 				break;
 			}
 		}

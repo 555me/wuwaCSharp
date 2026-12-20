@@ -25,6 +25,8 @@ using AkiClient.Game.Aki.Data.QuickTimeAction.Customization;
 using AkiClient.Game.Aki.Data.Sequence.Struct;
 using AkiClient.Game.Aki.Data.Server.Struct;
 using AkiClient.Game.Aki.Data.SpineMouthAnimation.Struct;
+using AkiClient.Game.Aki.Editor.ExportServerFightData;
+using AkiClient.Game.Aki.GamePlay.ConsciousnessManifest;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.Npc;
 using AkiClient.Game.Aki.Render.RuntimeBP.Effect.ClusteredStuff;
@@ -48,6 +50,8 @@ public static class NativeArrayProcessorFactory
 
 	private static BlittableUnrealScriptStructArrayProcessor<SFollowShooterEnablePriorityInfo> SFollowShooterEnablePriorityInfo_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SFollowShooterEnablePriorityInfo>();
 
+	private static BlittableUnrealScriptStructArrayProcessor<STeamCoopBulletItem> STeamCoopBulletItem_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<STeamCoopBulletItem>();
+
 	private static BlittableUnrealScriptStructArrayProcessor<SSpecialEnergyBarKey> SSpecialEnergyBarKey_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SSpecialEnergyBarKey>();
 
 	private static BlittableUnrealScriptStructArrayProcessor<SFloatThresholdAndBuff> SFloatThresholdAndBuff_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SFloatThresholdAndBuff>();
@@ -55,6 +59,14 @@ public static class NativeArrayProcessorFactory
 	private static BlittableUnrealScriptStructArrayProcessor<SManipulatePointInfo> SManipulatePointInfo_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SManipulatePointInfo>();
 
 	private static BlittableUnrealScriptStructArrayProcessor<SSpineMouthKey> SSpineMouthKey_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SSpineMouthKey>();
+
+	private static BlittableUnrealScriptStructArrayProcessor<SExportBulletDataChildren> SExportBulletDataChildren_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SExportBulletDataChildren>();
+
+	private static BlittableUnrealScriptStructArrayProcessor<SExportEmitterData> SExportEmitterData_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SExportEmitterData>();
+
+	private static BlittableUnrealScriptStructArrayProcessor<SExportGameplayData> SExportGameplayData_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SExportGameplayData>();
+
+	private static BlittableUnrealScriptStructArrayProcessor<SExportMontageSection> SExportMontageSection_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SExportMontageSection>();
 
 	private static BlittableUnrealScriptStructArrayProcessor<SEffectColorParameter> SEffectColorParameter_ArrayProcessor => new BlittableUnrealScriptStructArrayProcessor<SEffectColorParameter>();
 
@@ -165,6 +177,16 @@ public static class NativeArrayProcessorFactory
 	private static UnrealScriptStructProxyArrayProcessor<SpineThingsInfo> SpineThingsInfo_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<SpineThingsInfo>();
 
 	private static UnrealScriptStructProxyArrayProcessor<SServerInfo> SServerInfo_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<SServerInfo>();
+
+	private static UnrealScriptStructProxyArrayProcessor<SExportMontageNotifyData> SExportMontageNotifyData_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<SExportMontageNotifyData>();
+
+	private static UnrealScriptStructProxyArrayProcessor<SExportSkillData> SExportSkillData_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<SExportSkillData>();
+
+	private static UnrealScriptStructProxyArrayProcessor<SReadTemplate> SReadTemplate_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<SReadTemplate>();
+
+	private static UnrealScriptStructProxyArrayProcessor<ST_ConsciousnessManifestBubbleColorRule> ST_ConsciousnessManifestBubbleColorRule_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<ST_ConsciousnessManifestBubbleColorRule>();
+
+	private static UnrealScriptStructProxyArrayProcessor<ST_ConsciousnessManifestBubbleComboStage> ST_ConsciousnessManifestBubbleComboStage_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<ST_ConsciousnessManifestBubbleComboStage>();
 
 	private static UnrealScriptStructProxyArrayProcessor<SMaterialControllerColorParameter> SMaterialControllerColorParameter_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<SMaterialControllerColorParameter>();
 

@@ -34,11 +34,6 @@ public struct ICustomAlertValueChangeSpeed : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICustomAlertValueChangeSpeed GetRootAsICustomAlertValueChangeSpeed(ByteBuffer _bb)
 	{
 		return GetRootAsICustomAlertValueChangeSpeed(_bb, default);
@@ -60,60 +55,5 @@ public struct ICustomAlertValueChangeSpeed : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICustomAlertValueChangeSpeed> CreateICustomAlertValueChangeSpeed(FlatBufferBuilder builder, EValueChangeType Type = EValueChangeType.AddOrSub, float CustomValue = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCustomValue(builder, CustomValue);
-		AddType(builder, Type);
-		return EndICustomAlertValueChangeSpeed(builder);
-	}
-
-	public static void StartICustomAlertValueChangeSpeed(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EValueChangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCustomValue(FlatBufferBuilder builder, float customValue)
-	{
-		builder.AddFloat(1, customValue, 0.0);
-	}
-
-	public static Offset<ICustomAlertValueChangeSpeed> EndICustomAlertValueChangeSpeed(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICustomAlertValueChangeSpeed>(builder.EndTable());
-	}
-
-	public ICustomAlertValueChangeSpeedT UnPack()
-	{
-		ICustomAlertValueChangeSpeedT customAlertValueChangeSpeedT = new ICustomAlertValueChangeSpeedT();
-		UnPackTo(customAlertValueChangeSpeedT);
-		return customAlertValueChangeSpeedT;
-	}
-
-	public void UnPackTo(ICustomAlertValueChangeSpeedT _o)
-	{
-		_o.Type = Type;
-		_o.CustomValue = CustomValue;
-	}
-
-	public static Offset<ICustomAlertValueChangeSpeed> Pack(FlatBufferBuilder builder, ICustomAlertValueChangeSpeedT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICustomAlertValueChangeSpeed(builder, _o.Type, _o.CustomValue);
 	}
 }

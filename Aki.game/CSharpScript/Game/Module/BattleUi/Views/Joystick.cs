@@ -22,15 +22,15 @@ public class Joystick : BattleChildView
 		MaskArea
 	}
 
-	private const float JOYSTICK_RADIU = 200f;
+	protected const float JOYSTICK_RADIU = 200f;
 
-	private const float JOYSTICK_RADIU_SQUARED = 40000f;
+	protected const float JOYSTICK_RADIU_SQUARED = 40000f;
 
-	private const double CHECK_IN_TOUCH_INTERVAL = 500.0;
+	protected const double CHECK_IN_TOUCH_INTERVAL = 500.0;
 
-	private const float MASK_AREA_MAX_X = 400f;
+	protected const float MASK_AREA_MAX_X = 400f;
 
-	private const float MASK_AREA_MAX_Y = 400f;
+	protected const float MASK_AREA_MAX_Y = 400f;
 
 	private UUIDraggableComponent? DraggableComponent;
 
@@ -44,7 +44,7 @@ public class Joystick : BattleChildView
 
 	private UUIItem? MaskArea;
 
-	private readonly Vector2D TempVector2D = Vector2D.Create(0.0, 0.0);
+	protected readonly Vector2D TempVector2D = Vector2D.Create(0.0, 0.0);
 
 	protected EJoystickType CurrentJoystickType;
 
@@ -86,7 +86,7 @@ public class Joystick : BattleChildView
 
 	protected bool JoystickVisible;
 
-	private float WalkRunRate;
+	protected float WalkRunRate;
 
 	public override void Initialize(object? param = null)
 	{
@@ -530,7 +530,7 @@ public class Joystick : BattleChildView
 		}
 	}
 
-	protected void SetNormalInputAxis(Vector targetVector)
+	protected virtual void SetNormalInputAxis(Vector targetVector)
 	{
 		TempVector2D.X = targetVector.X / 200.0;
 		TempVector2D.Y = targetVector.Y / 200.0;
@@ -699,5 +699,14 @@ public class Joystick : BattleChildView
 
 	public void SetForbidMove(bool isForbidMove)
 	{
+	}
+
+	protected void RefreshContextAreaVisible(bool bVisible)
+	{
+		UUIItem? contextArea = ContextArea;
+		if (contextArea != null)
+		{
+			contextArea.SetUIActive(bVisible);
+		}
 	}
 }

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace CSharpScript.Game.Module.Battle;
 
 public static class BattleLinkDefine
@@ -27,4 +29,24 @@ public static class BattleLinkDefine
 	public const string ZHEZHI_WEAPON_MESH = "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/Model/EZhezhiMaobixiaoMd10011.EZhezhiMaobixiaoMd10011";
 
 	public const string ZHEZHI_WEAPON_ANIM = "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/BaseAnim/Maobi_CosPose.Maobi_CosPose";
+
+	public const int MECHA_LINK_ROLE_ID = 7101;
+
+	public const int MECHA_LINK_MODEL_ID = 710100101;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyDictionary<int, int> ChangeGenderMap = new Dictionary<int, int>
+	{
+		[1501] = 1502,
+		[1502] = 1501,
+		[1605] = 1604,
+		[1604] = 1605,
+		[1406] = 1408,
+		[1408] = 1406,
+		[1309] = 1310,
+		[1310] = 1309
+	};
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyDictionary<int, int> MorphModelIdMap = new Dictionary<int, int> { [100038] = 100041 };
 }

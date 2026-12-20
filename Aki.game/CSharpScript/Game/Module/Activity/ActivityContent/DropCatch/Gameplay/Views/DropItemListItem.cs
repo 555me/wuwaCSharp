@@ -32,7 +32,7 @@ internal class DropItemListItem : GridProxyAbstract<IDropItemListItemData>
 		Nullable dropCatchDropItemById = DropCatchConfig.Instance.GetDropCatchDropItemById(data.Id);
 		if (!dropCatchDropItemById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取掉落物配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)data.Id)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取掉落物配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)data.Id)));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;

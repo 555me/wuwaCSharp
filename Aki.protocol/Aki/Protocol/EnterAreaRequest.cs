@@ -11,7 +11,7 @@ public sealed class EnterAreaRequest : IMessage<EnterAreaRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 14;
 
 	private int id_;
 
@@ -151,15 +151,15 @@ public sealed class EnterAreaRequest : IMessage<EnterAreaRequest>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(Id);
-		}
 		if (LeaveId != 0)
 		{
 			output.WriteRawTag((byte)56);
 			output.WriteInt32(LeaveId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EnterAreaRequest : IMessage<EnterAreaRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				Id = input.ReadInt32();
-				break;
 			case 56u:
 				LeaveId = input.ReadInt32();
+				break;
+			case 112u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

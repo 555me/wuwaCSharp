@@ -13,19 +13,19 @@ public sealed class EntityLoadCompleteNotify : IMessage<EntityLoadCompleteNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 1;
+	public const int PlayerIdFieldNumber = 6;
 
 	private int playerId_;
 
-	public const int EntityIdsFieldNumber = 4;
+	public const int EntityIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(34u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(58u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
-	public const int EntityIdsUnloadFieldNumber = 12;
+	public const int EntityIdsUnloadFieldNumber = 13;
 
-	private static readonly FieldCodec<long> _repeated_entityIdsUnload_codec = FieldCodec.ForInt64(98u);
+	private static readonly FieldCodec<long> _repeated_entityIdsUnload_codec = FieldCodec.ForInt64(106u);
 
 	private readonly RepeatedField<long> entityIdsUnload_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class EntityLoadCompleteNotify : IMessage<EntityLoadCompleteNotify
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(PlayerId);
 		}
 		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
@@ -224,15 +224,15 @@ public sealed class EntityLoadCompleteNotify : IMessage<EntityLoadCompleteNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 48u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 32u:
-			case 34u:
+			case 56u:
+			case 58u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
-			case 96u:
-			case 98u:
+			case 104u:
+			case 106u:
 				entityIdsUnload_.AddEntriesFrom(ref input, _repeated_entityIdsUnload_codec);
 				break;
 			}

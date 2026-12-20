@@ -17,7 +17,7 @@ public class ItemConfig : ConfigBase
 		Nullable config = ConfigItemInfoById.GetConfig(itemConfigId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "获取物品配置错误", new ReadOnlySpan<(string, object)>(("itemConfigId", (object)itemConfigId)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)16, "获取物品配置错误", new ReadOnlySpan<(string, object)>(("itemConfigId", (object)itemConfigId)));
 			return null;
 		}
 		return config;
@@ -33,7 +33,7 @@ public class ItemConfig : ConfigBase
 		Nullable config = ConfigSpecialItemById.GetConfig(specialItemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)38, "获取特殊物品配置错误", new ReadOnlySpan<(string, object)>(("specialItemId", (object)specialItemId)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)38, "获取特殊物品配置错误", new ReadOnlySpan<(string, object)>(("specialItemId", (object)specialItemId)));
 			return null;
 		}
 		return config;
@@ -44,7 +44,7 @@ public class ItemConfig : ConfigBase
 		Nullable config = ConfigItemMainTypeById.GetConfig(mainType, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "获取物品主类型配置错误", new ReadOnlySpan<(string, object)>(("mainType", (object)mainType)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)16, "获取物品主类型配置错误", new ReadOnlySpan<(string, object)>(("mainType", (object)mainType)));
 			return null;
 		}
 		return config;
@@ -55,7 +55,7 @@ public class ItemConfig : ConfigBase
 		Nullable config = ConfigQualityInfoById.GetConfig(qualityId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "获取获取物品品质配置错误", new ReadOnlySpan<(string, object)>(("qualityId", (object)qualityId)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)16, "获取获取物品品质配置错误", new ReadOnlySpan<(string, object)>(("qualityId", (object)qualityId)));
 			return null;
 		}
 		return config;
@@ -66,7 +66,7 @@ public class ItemConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("item_list_max_size");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "外入包列表最大数量无法找到, 请检测c.参数字段\"item_list_max_size\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "外入包列表最大数量无法找到, 请检测c.参数字段\"item_list_max_size\"", default(ReadOnlySpan<(string, object)>));
 		}
 		return intConfig.Value;
 	}
@@ -76,7 +76,7 @@ public class ItemConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("item_prior_list_max_size");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)5, "外入包列表最大数量无法找到, 请检测c.参数字段\"item_prior_list_max_size\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)5, "外入包列表最大数量无法找到, 请检测c.参数字段\"item_prior_list_max_size\"", default(ReadOnlySpan<(string, object)>));
 		}
 		return intConfig.Value;
 	}

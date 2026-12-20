@@ -13,9 +13,9 @@ public sealed class CombatReceivePackNotify : IMessage<CombatReceivePackNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataFieldNumber = 4;
+	public const int DataFieldNumber = 11;
 
-	private static readonly FieldCodec<CombatReceiveData> _repeated_data_codec = FieldCodec.ForMessage<CombatReceiveData>(34u, CombatReceiveData.Parser);
+	private static readonly FieldCodec<CombatReceiveData> _repeated_data_codec = FieldCodec.ForMessage<CombatReceiveData>(90u, CombatReceiveData.Parser);
 
 	private readonly RepeatedField<CombatReceiveData> data_ = new RepeatedField<CombatReceiveData>();
 
@@ -160,7 +160,7 @@ public sealed class CombatReceivePackNotify : IMessage<CombatReceivePackNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

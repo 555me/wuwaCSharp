@@ -21,11 +21,6 @@ public struct IUnlockAllExploreSkill : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUnlockAllExploreSkill GetRootAsIUnlockAllExploreSkill(ByteBuffer _bb)
 	{
 		return GetRootAsIUnlockAllExploreSkill(_bb, default);
@@ -47,53 +42,5 @@ public struct IUnlockAllExploreSkill : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUnlockAllExploreSkill> CreateIUnlockAllExploreSkill(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIUnlockAllExploreSkill(builder);
-	}
-
-	public static void StartIUnlockAllExploreSkill(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IUnlockAllExploreSkill> EndIUnlockAllExploreSkill(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUnlockAllExploreSkill>(builder.EndTable());
-	}
-
-	public IUnlockAllExploreSkillT UnPack()
-	{
-		IUnlockAllExploreSkillT unlockAllExploreSkillT = new IUnlockAllExploreSkillT();
-		UnPackTo(unlockAllExploreSkillT);
-		return unlockAllExploreSkillT;
-	}
-
-	public void UnPackTo(IUnlockAllExploreSkillT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IUnlockAllExploreSkill> Pack(FlatBufferBuilder builder, IUnlockAllExploreSkillT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUnlockAllExploreSkill(builder, _o.Type);
 	}
 }

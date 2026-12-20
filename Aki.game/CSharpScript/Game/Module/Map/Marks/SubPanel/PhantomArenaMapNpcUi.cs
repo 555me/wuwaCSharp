@@ -97,7 +97,7 @@ public class PhantomArenaMapNpcUi : UiPanelBase
 		Nullable val = PhantomArenaConfig.Instance?.GetPhantomBattleChallengeByMarkId(markId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "PhantomArenaMapNpcUi找不到对应的挑战数据", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "PhantomArenaMapNpcUi找不到对应的挑战数据", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 			return;
 		}
 		PhantomArenaModel instance = PhantomArenaModel.Instance;

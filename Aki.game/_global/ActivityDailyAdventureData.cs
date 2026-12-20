@@ -31,7 +31,7 @@ public class ActivityDailyAdventureData : ActivityBaseData
 		Nullable activityDailyAdventureConfig = ActivityDailyAdventureConfig.Instance.GetActivityDailyAdventureConfig(Id);
 		if (!activityDailyAdventureConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[日常探险活动] 活动数据未找到", new ReadOnlySpan<(string, object)>(("ActivityId", (object)Id)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[日常探险活动] 活动数据未找到", new ReadOnlySpan<(string, object)>(("ActivityId", (object)Id)));
 			return;
 		}
 		DailyAdventureActivity value = activityDailyAdventureConfig.Value;
@@ -55,7 +55,7 @@ public class ActivityDailyAdventureData : ActivityBaseData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("TaskId", dailyAdventureActivityTask.Id);
 			buffer[1] = ("State", dailyAdventureTaskData.TaskState);
-			instance.Info((ELogModule)199, (ELogAuthor)38, "[日常探险活动] 任务信息打印", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)202, (ELogAuthor)38, "[日常探险活动] 任务信息打印", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		foreach (DailyAdventureRewardData value2 in PointRewardMap.Values)
 		{
@@ -74,7 +74,7 @@ public class ActivityDailyAdventureData : ActivityBaseData
 			Nullable dailyAdventurePointConfig = ActivityDailyAdventureConfig.Instance.GetDailyAdventurePointConfig(rewardId);
 			if (!dailyAdventurePointConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[日常探险活动] 积分奖励数据不存在", new ReadOnlySpan<(string, object)>(("Id", (object)rewardId)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[日常探险活动] 积分奖励数据不存在", new ReadOnlySpan<(string, object)>(("Id", (object)rewardId)));
 			}
 			DailyAdventureRewardData dailyAdventureRewardData = new DailyAdventureRewardData();
 			dailyAdventureRewardData.RewardId = rewardId;

@@ -8,11 +8,6 @@ public struct IRogueActivatePortal : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRogueActivatePortal GetRootAsIRogueActivatePortal(ByteBuffer _bb)
 	{
 		return GetRootAsIRogueActivatePortal(_bb, default);
@@ -34,40 +29,5 @@ public struct IRogueActivatePortal : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIRogueActivatePortal(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IRogueActivatePortal> EndIRogueActivatePortal(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRogueActivatePortal>(builder.EndTable());
-	}
-
-	public IRogueActivatePortalT UnPack()
-	{
-		IRogueActivatePortalT rogueActivatePortalT = new IRogueActivatePortalT();
-		UnPackTo(rogueActivatePortalT);
-		return rogueActivatePortalT;
-	}
-
-	public void UnPackTo(IRogueActivatePortalT _o)
-	{
-	}
-
-	public static Offset<IRogueActivatePortal> Pack(FlatBufferBuilder builder, IRogueActivatePortalT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIRogueActivatePortal(builder);
-		return EndIRogueActivatePortal(builder);
 	}
 }

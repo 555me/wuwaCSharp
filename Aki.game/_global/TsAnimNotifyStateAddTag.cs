@@ -108,13 +108,18 @@ public class TsAnimNotifyStateAddTag : TsAnimNotifyStateBase, IUnrealUObject, IU
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", owner);
 				buffer[1] = ("location", owner.D_K2_GetActorLocation());
-				instance.Warn((ELogModule)84, (ELogAuthor)6, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)86, (ELogAuthor)6, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else if (num != 0 && owner is TsUiSceneRoleActor tsUiSceneRoleActor)
 		{
 			UiTagAnsContext = new UiTagAnsContext(num);
 			tsUiSceneRoleActor.Model?.CheckGetComponent<UiModelAnsControllerComponent>().AddAns(UiTagAnsContext);
+		}
+		else if (num != 0 && owner is TsSkeletalObserver tsSkeletalObserver)
+		{
+			UiTagAnsContext = new UiTagAnsContext(num);
+			tsSkeletalObserver.Model?.GetComponent<UiModelAnsControllerComponent>()?.AddAns(UiTagAnsContext);
 		}
 		return false;
 	}
@@ -176,12 +181,16 @@ public class TsAnimNotifyStateAddTag : TsAnimNotifyStateBase, IUnrealUObject, IU
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", owner);
 				buffer[1] = ("location", owner.D_K2_GetActorLocation());
-				instance.Warn((ELogModule)84, (ELogAuthor)6, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)86, (ELogAuthor)6, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
-		else if (UiTagAnsContext != null && owner is TsUiSceneRoleActor { Model: { } model })
+		else if (UiTagAnsContext != null && owner is TsUiSceneRoleActor { Model: var model })
 		{
-			model.CheckGetComponent<UiModelAnsControllerComponent>().ReduceAns(UiTagAnsContext);
+			model?.CheckGetComponent<UiModelAnsControllerComponent>().ReduceAns(UiTagAnsContext);
+		}
+		else if (UiTagAnsContext != null && owner is TsSkeletalObserver { Model: { } model2 })
+		{
+			model2.GetComponent<UiModelAnsControllerComponent>()?.ReduceAns(UiTagAnsContext);
 		}
 		return false;
 	}

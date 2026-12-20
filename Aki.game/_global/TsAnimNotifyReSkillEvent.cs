@@ -3,7 +3,6 @@ using System.Runtime.CompilerServices;
 using AkiClient.Game.Aki.Character.BaseCharacter.Tools;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -388,7 +387,7 @@ public class TsAnimNotifyReSkillEvent : TsAnimNotifyBase, IUnrealUObject, IUnrea
 		{
 			return false;
 		}
-		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)owner));
+		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)owner));
 		if ((int)worldType != 2 && (int)worldType != 4)
 		{
 			return false;
@@ -408,21 +407,21 @@ public class TsAnimNotifyReSkillEvent : TsAnimNotifyBase, IUnrealUObject, IUnrea
 				if (randomIndex2 >= 0 && randomIndex2 < num4)
 				{
 					AActor Ret = null;
-					BPL_BulletPreview_C.ShowBulletPreview(path, new FName(val2.Get(randomIndex2)), owner, MeshComp, (UObject?)(object)UObjectExtensions.GetWorld((UObject)(object)owner), ref Ret);
+					BPL_BulletPreview_C.ShowBulletPreview(path, new FName(val2.Get(randomIndex2)), owner, MeshComp, (UObject?)(object)UObjectGlobals.GetWorld((UObject)(object)owner), ref Ret);
 				}
 				else
 				{
 					for (int j = 0; j < num4; j++)
 					{
 						AActor Ret2 = null;
-						BPL_BulletPreview_C.ShowBulletPreview(path, new FName(val2.Get(j)), owner, MeshComp, (UObject?)(object)UObjectExtensions.GetWorld((UObject)(object)owner), ref Ret2);
+						BPL_BulletPreview_C.ShowBulletPreview(path, new FName(val2.Get(j)), owner, MeshComp, (UObject?)(object)UObjectGlobals.GetWorld((UObject)(object)owner), ref Ret2);
 					}
 				}
 			}
 			else
 			{
 				AActor Ret3 = null;
-				BPL_BulletPreview_C.ShowBulletPreview(path, 子弹数据名, owner, MeshComp, (UObject?)(object)UObjectExtensions.GetWorld((UObject)(object)owner), ref Ret3);
+				BPL_BulletPreview_C.ShowBulletPreview(path, 子弹数据名, owner, MeshComp, (UObject?)(object)UObjectGlobals.GetWorld((UObject)(object)owner), ref Ret3);
 			}
 		}), "js_undefined");
 		return false;
@@ -525,7 +524,7 @@ public class TsAnimNotifyReSkillEvent : TsAnimNotifyBase, IUnrealUObject, IUnrea
 		}
 		if (num != 子弹id数组.Num())
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)29, "随机子弹权重数量对不上！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)29, "随机子弹权重数量对不上！", default(ReadOnlySpan<(string, object)>));
 			return -1;
 		}
 		float num2 = 0f;

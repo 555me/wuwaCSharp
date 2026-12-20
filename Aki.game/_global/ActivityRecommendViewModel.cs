@@ -297,7 +297,7 @@ public class ActivityRecommendViewModel
 		List<TItem> rewardList;
 		if (!rewardId.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)199, (ELogAuthor)96, "[活动推荐] 当前主线任务奖励ID不可用", new ReadOnlySpan<(string, object)>(("currentQuestId", (object)currentMainLineQuest)));
+			Log.Instance.Warn((ELogModule)202, (ELogAuthor)96, "[活动推荐] 当前主线任务奖励ID不可用", new ReadOnlySpan<(string, object)>(("currentQuestId", (object)currentMainLineQuest)));
 			rewardList = new List<TItem>();
 		}
 		else
@@ -342,7 +342,7 @@ public class ActivityRecommendViewModel
 		string text2 = (ActivityRecommendModel.Instance.IsPeriodActivity(activityId) ? PeriodRemainTimePrefix : RemainTimePrefix);
 		string text3 = ActivityModel.Instance.GetRemainTimeText(activityById.EndShowTime, text2) ?? "";
 		value = activityById.LocalConfig.Value;
-		string iconSpritePath = PickActivityTagIconPath(value.GetShowActTypeIdsArray());
+		string iconSpritePath = PickActivityTagIconPath(value.OpenType);
 		value = activityById.LocalConfig.Value;
 		string title = ConfigMultiTextLang.GetLocalTextNew(value.Title, (string)null) ?? "";
 		bool finishShowState = activityById.FinishShowState;
@@ -388,7 +388,7 @@ public class ActivityRecommendViewModel
 		Activity value = activityById.LocalConfig.Value;
 		string text = PickActivityTexture(value.TabTexture());
 		value = activityById.LocalConfig.Value;
-		string iconSpritePath = PickActivityTagIconPath(value.GetShowActTypeIdsArray());
+		string iconSpritePath = PickActivityTagIconPath(value.OpenType);
 		value = activityById.LocalConfig.Value;
 		string title = ConfigMultiTextLang.GetLocalTextNew(value.Title, (string)null) ?? "";
 		string text2 = ConfigMultiTextLang.GetLocalTextNew("Regress_Recommend_Tag_NormalActivity", (string)null) ?? "";
@@ -482,7 +482,7 @@ public class ActivityRecommendViewModel
 		Activity value = activityConfig.Value;
 		string text = PickActivityTexture(value.TabTexture());
 		value = activityConfig.Value;
-		string iconSpritePath = PickActivityTagIconPath(value.GetShowActTypeIdsArray());
+		string iconSpritePath = PickActivityTagIconPath(value.OpenType);
 		value = activityConfig.Value;
 		string title = ConfigMultiTextLang.GetLocalTextNew(value.Title, (string)null) ?? "";
 		string text2 = ConfigMultiTextLang.GetLocalTextNew("ActivityPreOpenTime_001", (string)null) ?? "";
@@ -665,15 +665,12 @@ public class ActivityRecommendViewModel
 		return texturePathList[0];
 	}
 
-	private string? PickActivityTagIconPath(int[]? showActTypeIds)
+	private string? PickActivityTagIconPath(int openType)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		if (showActTypeIds == null || showActTypeIds.Length == 0)
-		{
-			return null;
-		}
-		Nullable activityTitleTags = ActivityConfig.Instance.GetActivityTitleTags(showActTypeIds[0]);
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		int id = ((openType != 0) ? 1 : 2);
+		Nullable activityTitleTags = ActivityConfig.Instance.GetActivityTitleTags(id);
 		if (!activityTitleTags.HasValue)
 		{
 			return null;

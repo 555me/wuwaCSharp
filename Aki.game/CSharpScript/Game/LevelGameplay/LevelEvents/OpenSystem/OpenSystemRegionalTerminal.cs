@@ -68,7 +68,7 @@ public class OpenSystemRegionalTerminal : OpenSystemBase
 					}
 					goto IL_00f6;
 				}
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)88, "OpenSystemRegionalTerminal failed, 找不到对应的终端配置数据", new ReadOnlySpan<(string, object)>(("id", (object)inParams.BoardId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)88, "OpenSystemRegionalTerminal failed, 找不到对应的终端配置数据", new ReadOnlySpan<(string, object)>(("id", (object)inParams.BoardId)));
 				result = false;
 				goto end_IL_0007;
 				IL_00f6:

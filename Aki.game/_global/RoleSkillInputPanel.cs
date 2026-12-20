@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.Protocol;
+using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Game.Module.GenericPrompt;
 using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Module.RoleUi;
@@ -16,6 +17,12 @@ using UnrealEngine;
 
 public class RoleSkillInputPanel : UiPanelBase
 {
+	private enum ETeachingJumpType
+	{
+		RoleTeachingView,
+		InstanceDungeon
+	}
+
 	private enum EComponent
 	{
 		FeatureTitleItem,
@@ -35,7 +42,7 @@ public class RoleSkillInputPanel : UiPanelBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass9_0
+	private sealed class _003C_003Ec__DisplayClass12_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CRefresh_003Eb__0_003Ed : IAsyncStateMachine
@@ -44,7 +51,7 @@ public class RoleSkillInputPanel : UiPanelBase
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass9_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass12_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -60,7 +67,7 @@ public class RoleSkillInputPanel : UiPanelBase
 				//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 				//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass9_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass12_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter val2;
@@ -138,7 +145,7 @@ public class RoleSkillInputPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshUiAsync_003Ed__10 : IAsyncStateMachine
+	private struct _003CRefreshUiAsync_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -293,7 +300,7 @@ public class RoleSkillInputPanel : UiPanelBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshUiAsync_003Ed__10>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshUiAsync_003Ed__13>(ref val, ref this);
 								return;
 							}
 							goto IL_0333;
@@ -383,7 +390,7 @@ public class RoleSkillInputPanel : UiPanelBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshUiAsync_003Ed__10>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshUiAsync_003Ed__13>(ref val, ref this);
 					return;
 				}
 				goto IL_055f;
@@ -508,8 +515,45 @@ public class RoleSkillInputPanel : UiPanelBase
 
 	private void OnClickTrailBtn()
 	{
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		RoleSkillInput value = RoleSkillConfig.Instance.GetRoleSkillInputConfigById(RoleId).Value;
+		if (value.TeachingJumpType == 1)
+		{
+			OpenTeachingDungeon();
+		}
+		else
+		{
+			OpenRoleTeachingView();
+		}
+	}
+
+	private void OpenRoleTeachingView()
+	{
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		if (!AdventureGuideModel.Instance.GetRoleTeachingDataList().Exists((RoleTeachingData data) => data.RoleInfo.Id == RoleId))
+		{
+			RoleInfo value = RoleConfig.Instance.GetRoleConfig(RoleId).Value;
+			string roleName = RoleConfig.Instance.GetRoleName(value.Name);
+			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice02", roleName);
+		}
+		else
+		{
+			int roleId = RoleId;
+			UiManager.Instance.CloseView(EUiViewName.RoleSkillInputView, (bool _) =>
+			{
+				AdventureGuideController.Instance.OpenGuideView(EUiTabViewName.RoleTeachingView, roleId);
+			});
+		}
+	}
+
+	private void OpenTeachingDungeon()
+	{
 		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
 		if (GameModeController.Instance.IsInInstance())
 		{
 			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice01");
@@ -526,24 +570,31 @@ public class RoleSkillInputPanel : UiPanelBase
 			return;
 		}
 		RoleInfo value = RoleConfig.Instance.GetRoleConfig(RoleId).Value;
-		string roleName = RoleConfig.Instance.GetRoleName(value.Name);
 		int dungeonId = value.RoleGuide;
 		if (dungeonId == 0)
 		{
-			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice02", roleName);
+			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice02", string.Empty);
 			return;
 		}
+		Nullable config = InstanceDungeonConfig.Instance.GetConfig(dungeonId);
+		if (!config.HasValue)
+		{
+			return;
+		}
+		InstanceDungeon value2 = config.Value;
+		string text = ConfigMultiTextLang.GetLocalTextNew(value2.MapName, (string)null) ?? string.Empty;
+		string localTextNew = ConfigMultiTextLang.GetLocalTextNew("ConfirmBox_94_Content_01", (string)null);
 		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.RoleTeachTip);
-		confirmBoxDataNew.SetTextArgs(roleName);
+		confirmBoxDataNew.CustomContentText = StringUtils.Format(localTextNew, new string[1] { text });
 		confirmBoxDataNew.FunctionMap.Add(2, () =>
 		{
 			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			InstanceDungeon value2 = InstanceDungeonConfig.Instance.GetConfig(dungeonId).Value;
-			int fightFormationId = value2.FightFormationId;
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			InstanceDungeon value3 = InstanceDungeonConfig.Instance.GetConfig(dungeonId).Value;
+			int fightFormationId = value3.FightFormationId;
 			Nullable fightFormationConfig = FormationConfig.Instance.GetFightFormationConfig(fightFormationId);
 			object obj;
 			if (!fightFormationConfig.HasValue)
@@ -571,7 +622,7 @@ public class RoleSkillInputPanel : UiPanelBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "未配置出战人物", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "未配置出战人物", default(ReadOnlySpan<(string, object)>));
 			}
 		});
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
@@ -580,40 +631,40 @@ public class RoleSkillInputPanel : UiPanelBase
 	public void Refresh(int roleId, bool isTrial, bool showSkipButton = false)
 	{
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass9_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass9_0();
+		_003C_003Ec__DisplayClass12_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass12_0();
 		CS_0024_003C_003E8__locals5._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals5.roleId = roleId;
 		CS_0024_003C_003E8__locals5.isTrial = isTrial;
 		CS_0024_003C_003E8__locals5.showSkipButton = showSkipButton;
-		UiAsyncTask task = new UiAsyncTask("Refresh", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass9_0._003C_003CRefresh_003Eb__0_003Ed))] () =>
+		UiAsyncTask task = new UiAsyncTask("Refresh", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass12_0._003C_003CRefresh_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass9_0._003C_003CRefresh_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass12_0._003C_003CRefresh_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals5;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass9_0._003C_003CRefresh_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass12_0._003C_003CRefresh_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		});
 		RunAsyncTask(task);
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshUiAsync_003Ed__10))]
+	[AsyncStateMachine(typeof(_003CRefreshUiAsync_003Ed__13))]
 	public UniTask RefreshUiAsync(int roleId, bool isTrial, bool showSkipButton = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshUiAsync_003Ed__10 obj = default;
+		_003CRefreshUiAsync_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.roleId = roleId;
 		obj.isTrial = isTrial;
 		obj.showSkipButton = showSkipButton;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshUiAsync_003Ed__10>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshUiAsync_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

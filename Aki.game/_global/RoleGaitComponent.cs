@@ -19,6 +19,8 @@ public class RoleGaitComponent : EntityComponent
 
 	private BaseTagComponent? TagComponent;
 
+	private CharacterAiComponent? AiComponent;
+
 	public RoleForbidMovementHelper? RoleForbidMovementHelper;
 
 	public Dictionary<ERoleGaitEnableType, HashSet<int>> RoleGaitUnEnableState = new Dictionary<ERoleGaitEnableType, HashSet<int>>();
@@ -119,6 +121,7 @@ public class RoleGaitComponent : EntityComponent
 		CharacterInputComponent? inputComp = InputComp;
 		MoveInputGaitSwitchEnabled = inputComp == null || !inputComp.IsMoveInputOuterRingEnabled();
 		BuffComp = ((EntityComponent)this).Entity.CheckGetComponent<CharacterBuffComponent>();
+		AiComponent = ((EntityComponent)this).Entity.CheckGetComponent<CharacterAiComponent>();
 		RoleGaitStatic.Init();
 		InitRoleForbidMovementHelper();
 		return true;
@@ -161,22 +164,27 @@ public class RoleGaitComponent : EntityComponent
 	private void RefreshMoveState()
 	{
 		CharacterActorComponent? actorComp = ActorComp;
-		if (actorComp != null && actorComp.IsAutonomousProxy)
+		if (actorComp == null || !actorComp.IsAutonomousProxy)
 		{
-			UpdateMoveStateByControllerType();
-			ECharMoveState moveState = UnifiedStateComponent.MoveState;
-			ECharPositionState positionState = UnifiedStateComponent.PositionState;
-			bool hasSprintRetain = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.冲刺保持"]) ?? false;
-			ECharDirectionState directionState = UnifiedStateComponent.DirectionState;
-			CharacterMoveComponent? moveComp = MoveComp;
-			if (moveComp != null && moveComp.HasMoveInput)
+			return;
+		}
+		UpdateMoveStateByControllerType();
+		ECharMoveState moveState = UnifiedStateComponent.MoveState;
+		ECharPositionState positionState = UnifiedStateComponent.PositionState;
+		bool hasSprintRetain = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.冲刺保持"]) ?? false;
+		bool flag = AiComponent != null && AiComponent.IsActorUnderControl() && positionState == ECharPositionState.Ground;
+		ECharDirectionState directionState = UnifiedStateComponent.DirectionState;
+		CharacterMoveComponent? moveComp = MoveComp;
+		if (moveComp != null && moveComp.HasMoveInput)
+		{
+			if (!flag)
 			{
 				UpdateMovePressing(hasSprintRetain, positionState, moveState, directionState);
 			}
-			else
-			{
-				UpdateMoveReleasing(hasSprintRetain, positionState, moveState, directionState);
-			}
+		}
+		else
+		{
+			UpdateMoveReleasing(hasSprintRetain, positionState, moveState, directionState);
 		}
 	}
 
@@ -273,9 +281,17 @@ public class RoleGaitComponent : EntityComponent
 			break;
 		}
 		case ECharPositionState.Water:
-			if (moveState != ECharMoveState.FastSwim && moveState != ECharMoveState.NormalSwim)
+			switch (moveState)
 			{
+			case ECharMoveState.Diving:
+				UnifiedStateComponent?.SetMoveState(ECharMoveState.Diving);
+				break;
+			default:
 				UnifiedStateComponent?.SetMoveState(ECharMoveState.NormalSwim);
+				break;
+			case ECharMoveState.FastSwim:
+			case ECharMoveState.NormalSwim:
+				break;
 			}
 			break;
 		case ECharPositionState.Climb:
@@ -291,7 +307,11 @@ public class RoleGaitComponent : EntityComponent
 				}
 			}
 			break;
-		case ECharPositionState.Air:
+		case ECharPositionState.MechAllTerrain:
+			if (moveState == ECharMoveState.MechHover || (uint)(moveState - 44) <= 1u)
+			{
+				UnifiedStateComponent?.SetMoveState(ECharMoveState.MechHoverMoving);
+			}
 			break;
 		}
 	}
@@ -321,8 +341,8 @@ public class RoleGaitComponent : EntityComponent
 					SetRunStop();
 					break;
 				}
-				CharacterMoveComponent? moveComp2 = MoveComp;
-				if (moveComp2 != null && moveComp2.Speed < 5f)
+				CharacterMoveComponent? moveComp3 = MoveComp;
+				if (moveComp3 != null && moveComp3.Speed < 5f)
 				{
 					UnifiedStateComponent?.SetMoveState(ECharMoveState.Stand);
 				}
@@ -330,8 +350,8 @@ public class RoleGaitComponent : EntityComponent
 			}
 			default:
 			{
-				CharacterMoveComponent? moveComp = MoveComp;
-				if (moveComp != null && moveComp.Speed < 5f)
+				CharacterMoveComponent? moveComp2 = MoveComp;
+				if (moveComp2 != null && moveComp2.Speed < 5f)
 				{
 					UnifiedStateComponent?.SetMoveState(ECharMoveState.Stand);
 				}
@@ -348,7 +368,14 @@ public class RoleGaitComponent : EntityComponent
 			}
 			break;
 		case ECharPositionState.Water:
-			UnifiedStateComponent?.SetMoveState(ECharMoveState.Other);
+			if (moveState == ECharMoveState.Diving)
+			{
+				UnifiedStateComponent?.SetMoveState(ECharMoveState.Diving);
+			}
+			else
+			{
+				UnifiedStateComponent?.SetMoveState(ECharMoveState.Other);
+			}
 			break;
 		case ECharPositionState.Climb:
 		{
@@ -363,7 +390,19 @@ public class RoleGaitComponent : EntityComponent
 			}
 			break;
 		}
-		case ECharPositionState.Air:
+		case ECharPositionState.MechAllTerrain:
+			if ((uint)(moveState - 44) <= 1u)
+			{
+				CharacterMoveComponent? moveComp = MoveComp;
+				if (moveComp != null && moveComp.Speed >= 5f)
+				{
+					UnifiedStateComponent?.SetMoveState(ECharMoveState.MechHoverMoveStop);
+				}
+				else
+				{
+					UnifiedStateComponent?.SetMoveState(ECharMoveState.MechHover);
+				}
+			}
 			break;
 		}
 	}
@@ -549,6 +588,14 @@ public class RoleGaitComponent : EntityComponent
 			TagComponent = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TagComponent), "TagComponent"))
+		{
+			return false;
+		}
+		if (roleGaitComponent.AiComponent == null)
+		{
+			AiComponent = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AiComponent), "AiComponent"))
 		{
 			return false;
 		}

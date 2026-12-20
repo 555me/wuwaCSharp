@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using CSharpScript.Game.Module.RoleUi;
+using UnrealEngine;
 
 namespace CSharpScript.Game.Module.BattleUi;
 
@@ -13,9 +15,31 @@ public class BattleUiFormationPanelData
 
 	private readonly Dictionary<EFormationInputType, Action<string>> InputHandlerMap = new Dictionary<EFormationInputType, Action<string>>();
 
+	private readonly HashSet<object> KeyHintHideOwners = new HashSet<object>(ReferenceEqualityComparer.Instance);
+
 	public Dictionary<int, FormationItemData> PositionItemMap = new Dictionary<int, FormationItemData>();
 
+	public Dictionary<int, FormationItemData> OverrideItemMap = new Dictionary<int, FormationItemData>();
+
 	public ETeamGroupType DataSource = ETeamGroupType.Battle;
+
+	public bool ActionInputEnabled = true;
+
+	public bool KeyHintsVisible => KeyHintHideOwners.Count == 0;
+
+	public bool SetKeyHintsVisible(object owner, bool visible)
+	{
+		bool keyHintsVisible = KeyHintsVisible;
+		if (visible)
+		{
+			KeyHintHideOwners.Remove(owner);
+		}
+		else
+		{
+			KeyHintHideOwners.Add(owner);
+		}
+		return keyHintsVisible != KeyHintsVisible;
+	}
 
 	public void Init()
 	{
@@ -24,11 +48,40 @@ public class BattleUiFormationPanelData
 	public void Clear()
 	{
 		PositionItemMap.Clear();
+		OverrideItemMap.Clear();
+		KeyHintHideOwners.Clear();
+		ActionInputEnabled = true;
+	}
+
+	public bool RoleIsMecha(long roleId)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig((int)roleId);
+		if (!roleConfig.HasValue)
+		{
+			return false;
+		}
+		RoleInfo value = roleConfig.Value;
+		if (value.RoleType != 7)
+		{
+			value = roleConfig.Value;
+			return ListExtensions.IndexOf<int>((IReadOnlyList<int>)value.GetRoleSubTypeArray(), 7) >= 0;
+		}
+		return true;
+	}
+
+	public bool RoleIsUsing(int playerId, long roleId)
+	{
+		return SceneTeamModel.Instance.GetTeamPlayerData(playerId)?.GetCurrentGroup()?.GetCurrentRole()?.RoleId == roleId;
 	}
 
 	public void UpdateFormationPanelData()
 	{
 		PositionItemMap.Clear();
+		OverrideItemMap.Clear();
 		int valueOrDefault = PlayerInfoModel.Instance.GetId().GetValueOrDefault();
 		bool flag = !GameModeController.Instance.IsInInstance();
 		int[] array = (GameModeModel.Instance.IsMulti ? OnlineModel.Instance.GetAllWorldTeamPlayer() : new int[1] { valueOrDefault });
@@ -49,7 +102,10 @@ public class BattleUiFormationPanelData
 				}
 				foreach (WorldTeamRoleInfo item in list)
 				{
-					AddPositionItem(num, item.RoleId, item.RoleSkinId);
+					if (!RoleIsMecha(item.RoleId))
+					{
+						AddPositionItem(num, item.RoleId, item.RoleSkinId);
+					}
 				}
 				continue;
 			}
@@ -71,7 +127,10 @@ public class BattleUiFormationPanelData
 				{
 					int roleId = item2.RoleId;
 					int roleSkinIdByRoleId = RoleSkinModel.Instance.GetRoleSkinIdByRoleId(roleId);
-					AddPositionItem(num, roleId, roleSkinIdByRoleId, item2.CreatureDataId);
+					if (!RoleIsMecha(item2.RoleId))
+					{
+						AddPositionItem(num, roleId, roleSkinIdByRoleId, item2.CreatureDataId);
+					}
 				}
 				continue;
 			}
@@ -79,6 +138,10 @@ public class BattleUiFormationPanelData
 			foreach (SceneTeamRole item3 in list2)
 			{
 				int roleId2 = item3.RoleId;
+				if (RoleIsMecha(item3.RoleId))
+				{
+					continue;
+				}
 				WorldTeamRoleInfo worldTeamRoleInfo = worldTeamPlayerFightInfo?.GetRoleInfoByConfigId(roleId2);
 				int roleSkinId;
 				if (worldTeamRoleInfo != null)
@@ -152,14 +215,70 @@ public class BattleUiFormationPanelData
 		PositionItemMap[key] = formationItemData;
 	}
 
+	private void SetOverridePositionItem(int position, int playerId, int roleId, int roleSkinId, long? creatureDataId = null)
+	{
+		FormationItemData formationItemData = new FormationItemData();
+		formationItemData.PlayerId = playerId;
+		formationItemData.RoleId = roleId;
+		formationItemData.RoleSkinId = roleSkinId;
+		if (creatureDataId.HasValue)
+		{
+			formationItemData.CreatureDataId = creatureDataId.Value;
+		}
+		OverrideItemMap[position] = formationItemData;
+	}
+
+	private void RemoveOverridePositionItemByPosition(int position)
+	{
+		OverrideItemMap.Remove(position);
+	}
+
+	private void RemoveOverridePositionItem(int playerId, int roleId)
+	{
+		OverrideItemMap.Remove(GetOverrideRolePosition(playerId, roleId));
+	}
+
 	public FormationItemData? GetItemData(int position)
 	{
+		FormationItemData valueOrDefault = OverrideItemMap.GetValueOrDefault(position);
+		if (valueOrDefault != null)
+		{
+			return valueOrDefault;
+		}
 		return PositionItemMap.GetValueOrDefault(position);
+	}
+
+	public FormationItemData? GetItemData(int playerId, int roleId)
+	{
+		int overrideRolePosition = GetOverrideRolePosition(playerId, roleId);
+		if (overrideRolePosition > 0)
+		{
+			return OverrideItemMap.GetValueOrDefault(overrideRolePosition);
+		}
+		int rolePosition = GetRolePosition(playerId, roleId);
+		return PositionItemMap.GetValueOrDefault(rolePosition);
 	}
 
 	public int GetRolePosition(int playerId, int roleId)
 	{
+		int overrideRolePosition = GetOverrideRolePosition(playerId, roleId);
+		if (overrideRolePosition > 0)
+		{
+			return overrideRolePosition;
+		}
 		foreach (KeyValuePair<int, FormationItemData> item in PositionItemMap)
+		{
+			if (item.Value.PlayerId == playerId && item.Value.RoleId == roleId)
+			{
+				return item.Key;
+			}
+		}
+		return 0;
+	}
+
+	public int GetOverrideRolePosition(int playerId, int roleId)
+	{
+		foreach (KeyValuePair<int, FormationItemData> item in OverrideItemMap)
 		{
 			if (item.Value.PlayerId == playerId && item.Value.RoleId == roleId)
 			{

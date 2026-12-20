@@ -13,9 +13,9 @@ public sealed class PayGiftConditionFinishNotify : IMessage<PayGiftConditionFini
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GiftsFieldNumber = 8;
+	public const int GiftsFieldNumber = 11;
 
-	private static readonly FieldCodec<PayGiftInfo> _repeated_gifts_codec = FieldCodec.ForMessage<PayGiftInfo>(66u, PayGiftInfo.Parser);
+	private static readonly FieldCodec<PayGiftInfo> _repeated_gifts_codec = FieldCodec.ForMessage<PayGiftInfo>(90u, PayGiftInfo.Parser);
 
 	private readonly RepeatedField<PayGiftInfo> gifts_ = new RepeatedField<PayGiftInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PayGiftConditionFinishNotify : IMessage<PayGiftConditionFini
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -25,7 +25,9 @@ public enum IUiGame_Union : byte
 	IRideFlyingCar,
 	IFrequencyPaint,
 	IFrequencyDetect,
+	IFrequencyPaintPhoto,
 	ITurntableConnectorUiGameplay,
+	IGridPaintingGameplay,
 	IFishingRoulette,
 	IDaolingAuthentication,
 	IDragActor,
@@ -38,5 +40,6 @@ public enum IUiGame_Union : byte
 	ISceneInspection,
 	ITuningStand,
 	ITraceTracing,
-	ISheriffReasoning
+	ISheriffReasoning,
+	IMechaRailParkourGameplay
 }

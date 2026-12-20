@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroMaterialControllerDataAsset")]
-[UnrealStructLayout(3160, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3160)]
+[UnrealStructLayout(3176, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3176)]
 public class UKuroMaterialControllerDataAsset : UPrimaryDataAsset, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroMaterialControllerDataAsset";
@@ -41,6 +41,10 @@ public class UKuroMaterialControllerDataAsset : UPrimaryDataAsset, IUnrealUObjec
 	private TArray<FName>? _ExtraBodyNames;
 
 	internal static int __PropertyOffset_AlwaysApplyToExtraBodies;
+
+	internal static int __PropertyOffset_SyncTargetNames;
+
+	private TArray<FName>? _SyncTargetNames;
 
 	internal static int __PropertyOffset_ReplaceMaterialMac;
 
@@ -200,6 +204,19 @@ public class UKuroMaterialControllerDataAsset : UPrimaryDataAsset, IUnrealUObjec
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_AlwaysApplyToExtraBodies) = value;
+		}
+	}
+
+	public TArray<FName> SyncTargetNames
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _SyncTargetNames ?? (_SyncTargetNames = new TArray<FName>(NativePtr + __PropertyOffset_SyncTargetNames, this));
+		}
+		set
+		{
+			SyncTargetNames.CopyAssign(value);
 		}
 	}
 

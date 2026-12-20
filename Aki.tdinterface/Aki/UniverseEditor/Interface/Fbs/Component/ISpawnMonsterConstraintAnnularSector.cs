@@ -60,11 +60,6 @@ public struct ISpawnMonsterConstraintAnnularSector : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISpawnMonsterConstraintAnnularSector GetRootAsISpawnMonsterConstraintAnnularSector(ByteBuffer _bb)
 	{
 		return GetRootAsISpawnMonsterConstraintAnnularSector(_bb, default);
@@ -86,74 +81,5 @@ public struct ISpawnMonsterConstraintAnnularSector : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISpawnMonsterConstraintAnnularSector> CreateISpawnMonsterConstraintAnnularSector(FlatBufferBuilder builder, ESpawnMonsterConstraint Type = ESpawnMonsterConstraint.CharacterForwardAnnularSector, float InnerRadius = 0f, float OuterRadius = 0f, float Angle = 0f)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddAngle(builder, Angle);
-		AddOuterRadius(builder, OuterRadius);
-		AddInnerRadius(builder, InnerRadius);
-		AddType(builder, Type);
-		return EndISpawnMonsterConstraintAnnularSector(builder);
-	}
-
-	public static void StartISpawnMonsterConstraintAnnularSector(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpawnMonsterConstraint type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddInnerRadius(FlatBufferBuilder builder, float innerRadius)
-	{
-		builder.AddFloat(1, innerRadius, 0.0);
-	}
-
-	public static void AddOuterRadius(FlatBufferBuilder builder, float outerRadius)
-	{
-		builder.AddFloat(2, outerRadius, 0.0);
-	}
-
-	public static void AddAngle(FlatBufferBuilder builder, float angle)
-	{
-		builder.AddFloat(3, angle, 0.0);
-	}
-
-	public static Offset<ISpawnMonsterConstraintAnnularSector> EndISpawnMonsterConstraintAnnularSector(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISpawnMonsterConstraintAnnularSector>(builder.EndTable());
-	}
-
-	public ISpawnMonsterConstraintAnnularSectorT UnPack()
-	{
-		ISpawnMonsterConstraintAnnularSectorT spawnMonsterConstraintAnnularSectorT = new ISpawnMonsterConstraintAnnularSectorT();
-		UnPackTo(spawnMonsterConstraintAnnularSectorT);
-		return spawnMonsterConstraintAnnularSectorT;
-	}
-
-	public void UnPackTo(ISpawnMonsterConstraintAnnularSectorT _o)
-	{
-		_o.Type = Type;
-		_o.InnerRadius = InnerRadius;
-		_o.OuterRadius = OuterRadius;
-		_o.Angle = Angle;
-	}
-
-	public static Offset<ISpawnMonsterConstraintAnnularSector> Pack(FlatBufferBuilder builder, ISpawnMonsterConstraintAnnularSectorT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISpawnMonsterConstraintAnnularSector(builder, _o.Type, _o.InnerRadius, _o.OuterRadius, _o.Angle);
 	}
 }

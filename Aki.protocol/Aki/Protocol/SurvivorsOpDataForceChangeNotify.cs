@@ -11,7 +11,7 @@ public sealed class SurvivorsOpDataForceChangeNotify : IMessage<SurvivorsOpDataF
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ForceIncIdFieldNumber = 1;
+	public const int ForceIncIdFieldNumber = 13;
 
 	private int forceIncId_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsOpDataForceChangeNotify : IMessage<SurvivorsOpDataF
 	{
 		if (ForceIncId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ForceIncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SurvivorsOpDataForceChangeNotify : IMessage<SurvivorsOpDataF
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

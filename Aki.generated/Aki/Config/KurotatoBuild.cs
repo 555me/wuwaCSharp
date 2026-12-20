@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct KurotatoBuild : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? WeightMultiplyCache;
+	private Dictionary<int, int>? WeightMultiplyCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -179,13 +178,7 @@ public struct KurotatoBuild : IFlatbufferObject
 	{
 		if (WeightMultiplyCache == null)
 		{
-			WeightMultiplyCache = WeightMultiplyIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WeightMultiplyCache = WeightMultiplyIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetWeightMultiplyFrozenDict()
-	{
-		EnsureWeightMultiplyCacheIfNeeded();
-		return WeightMultiplyCache;
 	}
 }

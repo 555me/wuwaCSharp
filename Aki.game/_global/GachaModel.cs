@@ -146,21 +146,21 @@ public class GachaModel : ModelBase
 			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0191: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			GachaModel gachaModel = _003C_003E4__this;
 			try
@@ -173,7 +173,7 @@ public class GachaModel : ModelBase
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_01c5;
+						goto IL_01c8;
 					}
 					_003C_003E8__1 = new _003C_003Ec__DisplayClass53_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
@@ -211,7 +211,7 @@ public class GachaModel : ModelBase
 					num2 = UiModelResourcesManager.Instance.LoadUiModelResources(weaponResourcesPath, (EUiRoleLoadResult result, Dictionary<string, UObject>? resultMap) =>
 					{
 						_003C_003E8__1.loadWeaponPromise.SetResult(true);
-					});
+					}, (EResourceLoadPriority)100);
 					gachaModel.UiModelLoadHandlers.Add(num2);
 					val = _003C_003E8__1.loadWeaponPromise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
@@ -221,10 +221,10 @@ public class GachaModel : ModelBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadGachaSequenceOne_003Ed__53>(ref val, ref this);
 						return;
 					}
-					goto IL_01c5;
+					goto IL_01c8;
 				}
 				goto end_IL_000e;
-				IL_01c5:
+				IL_01c8:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -784,7 +784,7 @@ public class GachaModel : ModelBase
 
 	public bool CheckNewGachaPool()
 	{
-		Log.Instance.Warn((ELogModule)157, (ELogAuthor)8, "当前打开过的卡池", new ReadOnlySpan<(string, object)>(("GachaPoolOpenRecord", (object)GachaPoolOpenRecord)));
+		Log.Instance.Warn((ELogModule)160, (ELogAuthor)8, "当前打开过的卡池", new ReadOnlySpan<(string, object)>(("GachaPoolOpenRecord", (object)GachaPoolOpenRecord)));
 		if (GachaInfoArray == null)
 		{
 			return false;
@@ -1000,7 +1000,7 @@ public class GachaModel : ModelBase
 			break;
 		}
 		default:
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "抽卡获得物品的类型错误，必须是角色或武器", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "抽卡获得物品的类型错误，必须是角色或武器", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			break;
 		}
 		return (GachaDefine.EItemQuality)result;

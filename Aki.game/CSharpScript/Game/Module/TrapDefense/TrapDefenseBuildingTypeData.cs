@@ -158,7 +158,7 @@ public class TrapDefenseBuildingTypeData
 		ITrapDefenseMachineIdInfo trapDefenseMachineIdInfo = TrapDefenseModel.Instance.DecomposeMachineId(id);
 		if (!DataMap.ContainsKey(trapDefenseMachineIdInfo.DataType))
 		{
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "机关养成更新无效", new ReadOnlySpan<(string, object)>(("ID", (object)id)));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "机关养成更新无效", new ReadOnlySpan<(string, object)>(("ID", (object)id)));
 			return;
 		}
 		TrapDefenseBuildingDevelopItemData p = DataMap[trapDefenseMachineIdInfo.DataType];

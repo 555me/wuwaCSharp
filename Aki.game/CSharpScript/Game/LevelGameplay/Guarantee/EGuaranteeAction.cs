@@ -26,5 +26,7 @@ public enum EGuaranteeAction
 	[EnumStringMember("ActionExitMovieMode")]
 	ActionExitMovieMode,
 	[EnumStringMember("StopGamepadShake")]
-	StopGamepadShake
+	StopGamepadShake,
+	[EnumStringMember("StopLevelPlayRoleMontage")]
+	StopLevelPlayRoleMontage
 }

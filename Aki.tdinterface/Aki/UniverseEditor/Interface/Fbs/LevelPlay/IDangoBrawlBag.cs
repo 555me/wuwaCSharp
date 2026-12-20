@@ -99,11 +99,6 @@ public struct IDangoBrawlBag : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDangoBrawlBag GetRootAsIDangoBrawlBag(ByteBuffer _bb)
 	{
 		return GetRootAsIDangoBrawlBag(_bb, default);
@@ -125,103 +120,5 @@ public struct IDangoBrawlBag : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDangoBrawlBag> CreateIDangoBrawlBag(FlatBufferBuilder builder, int Id = 0, ETwoDimensionLevelType Type = ETwoDimensionLevelType.Marble, Offset<ITwoDimensionTransform> TransformOffset = default(Offset<ITwoDimensionTransform>), int DataId = 0, EDangoBrawlDirection Direction = EDangoBrawlDirection.Up, int TemplateId = 0, EDangoBrawlObjectType SubType = EDangoBrawlObjectType.Bag)
-	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(7);
-		AddTemplateId(builder, TemplateId);
-		AddDataId(builder, DataId);
-		AddTransform(builder, TransformOffset);
-		AddId(builder, Id);
-		AddSubType(builder, SubType);
-		AddDirection(builder, Direction);
-		AddType(builder, Type);
-		return EndIDangoBrawlBag(builder);
-	}
-
-	public static void StartIDangoBrawlBag(FlatBufferBuilder builder)
-	{
-		builder.StartTable(7);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETwoDimensionLevelType type)
-	{
-		builder.AddByte(1, (byte)type, (byte)0);
-	}
-
-	public static void AddTransform(FlatBufferBuilder builder, Offset<ITwoDimensionTransform> transformOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, transformOffset.Value, 0);
-	}
-
-	public static void AddDataId(FlatBufferBuilder builder, int dataId)
-	{
-		builder.AddInt(3, dataId, 0);
-	}
-
-	public static void AddDirection(FlatBufferBuilder builder, EDangoBrawlDirection direction)
-	{
-		builder.AddByte(4, (byte)direction, (byte)0);
-	}
-
-	public static void AddTemplateId(FlatBufferBuilder builder, int templateId)
-	{
-		builder.AddInt(5, templateId, 0);
-	}
-
-	public static void AddSubType(FlatBufferBuilder builder, EDangoBrawlObjectType subType)
-	{
-		builder.AddByte(6, (byte)subType, (byte)0);
-	}
-
-	public static Offset<IDangoBrawlBag> EndIDangoBrawlBag(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDangoBrawlBag>(builder.EndTable());
-	}
-
-	public IDangoBrawlBagT UnPack()
-	{
-		IDangoBrawlBagT dangoBrawlBagT = new IDangoBrawlBagT();
-		UnPackTo(dangoBrawlBagT);
-		return dangoBrawlBagT;
-	}
-
-	public void UnPackTo(IDangoBrawlBagT _o)
-	{
-		_o.Id = Id;
-		_o.Type = Type;
-		_o.Transform = (Transform.HasValue ? Transform.Value.UnPack() : null);
-		_o.DataId = DataId;
-		_o.Direction = Direction;
-		_o.TemplateId = TemplateId;
-		_o.SubType = SubType;
-	}
-
-	public static Offset<IDangoBrawlBag> Pack(FlatBufferBuilder builder, IDangoBrawlBagT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<ITwoDimensionTransform> transformOffset = ((_o.Transform == null) ? default(Offset<ITwoDimensionTransform>) : ITwoDimensionTransform.Pack(builder, _o.Transform));
-		return CreateIDangoBrawlBag(builder, _o.Id, _o.Type, transformOffset, _o.DataId, _o.Direction, _o.TemplateId, _o.SubType);
 	}
 }

@@ -48,7 +48,7 @@ public class KurotatoActivityData : ActivityBaseData
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		if (data.KurotatoActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "Kurotato活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "Kurotato活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable activityConfig = KurotatoConfig.Instance.GetActivityConfig(Id);
@@ -74,7 +74,7 @@ public class KurotatoActivityData : ActivityBaseData
 		KurotatoActivityData kurotatoActivityData = data.KurotatoActivityData;
 		if (kurotatoActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "Kurotato活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "Kurotato活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UpdateLevelData((IList<KurotatoLevelInfo>)kurotatoActivityData.KurotatoLevelInfos);
@@ -137,7 +137,7 @@ public class KurotatoActivityData : ActivityBaseData
 	{
 		if (!LevelMap.TryGetValue(id, out KurotatoLevelData value))
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoLevelData失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoLevelData失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return value;
@@ -197,7 +197,7 @@ public class KurotatoActivityData : ActivityBaseData
 		int num = 0;
 		if (!LevelGroupMap.TryGetValue(levelGroup, out List<KurotatoLevelData> value))
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", new ReadOnlySpan<(string, object)>(("LevelGroupId", (object)levelGroup)));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", new ReadOnlySpan<(string, object)>(("LevelGroupId", (object)levelGroup)));
 			return (0, 0);
 		}
 		foreach (KurotatoLevelData item in value)
@@ -214,7 +214,7 @@ public class KurotatoActivityData : ActivityBaseData
 	{
 		if (!LevelGroupMap.TryGetValue(levelGroupId, out List<KurotatoLevelData> value) || value.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", new ReadOnlySpan<(string, object)>(("LevelGroupId", (object)levelGroupId)));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", new ReadOnlySpan<(string, object)>(("LevelGroupId", (object)levelGroupId)));
 			return 0;
 		}
 		foreach (KurotatoLevelData item in value)
@@ -349,7 +349,7 @@ public class KurotatoActivityData : ActivityBaseData
 	{
 		if (!RoleMap.TryGetValue(id, out KurotatoRoleData value))
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoRoleData失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoRoleData失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return value;
@@ -477,7 +477,7 @@ public class KurotatoActivityData : ActivityBaseData
 		IReadOnlyList<KurotatoHandbook> kurotatoHandBookListByActivityIdAndType = KurotatoConfig.Instance.GetKurotatoHandBookListByActivityIdAndType(KurotatoConfigId, EKurotatoHandBookType.Item);
 		if (kurotatoHandBookListByActivityIdAndType == null)
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoHandbook道具列表失败", new ReadOnlySpan<(string, object)>(("activityId", (object)Id)));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoHandbook道具列表失败", new ReadOnlySpan<(string, object)>(("activityId", (object)Id)));
 			return;
 		}
 		foreach (KurotatoHandbook item in kurotatoHandBookListByActivityIdAndType)
@@ -486,7 +486,7 @@ public class KurotatoActivityData : ActivityBaseData
 			Nullable itemConfigByItemId = KurotatoConfig.Instance.GetItemConfigByItemId(current.Index);
 			if (!itemConfigByItemId.HasValue)
 			{
-				Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoItem配置失败", new ReadOnlySpan<(string, object)>(("index", (object)current.Index)));
+				Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoItem配置失败", new ReadOnlySpan<(string, object)>(("index", (object)current.Index)));
 				continue;
 			}
 			KurotatoItemData kurotatoItemData = new KurotatoItemData(itemConfigByItemId.Value, Id);
@@ -615,7 +615,7 @@ public class KurotatoActivityData : ActivityBaseData
 		IReadOnlyList<KurotatoHandbook> kurotatoHandBookListByActivityIdAndType = KurotatoConfig.Instance.GetKurotatoHandBookListByActivityIdAndType(KurotatoConfigId, EKurotatoHandBookType.Weapon);
 		if (kurotatoHandBookListByActivityIdAndType == null)
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoHandbook武器列表失败", new ReadOnlySpan<(string, object)>(("activityId", (object)Id)));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoHandbook武器列表失败", new ReadOnlySpan<(string, object)>(("activityId", (object)Id)));
 			return;
 		}
 		foreach (KurotatoHandbook item in kurotatoHandBookListByActivityIdAndType)
@@ -624,7 +624,7 @@ public class KurotatoActivityData : ActivityBaseData
 			Nullable weaponConfigByWeaponId = KurotatoConfig.Instance.GetWeaponConfigByWeaponId(current.Index);
 			if (!weaponConfigByWeaponId.HasValue)
 			{
-				Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "获取KurotatoWeapon配置失败", new ReadOnlySpan<(string, object)>(("index", (object)current.Index)));
+				Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "获取KurotatoWeapon配置失败", new ReadOnlySpan<(string, object)>(("index", (object)current.Index)));
 				continue;
 			}
 			KurotatoWeaponData kurotatoWeaponData = new KurotatoWeaponData(weaponConfigByWeaponId.Value, Id);

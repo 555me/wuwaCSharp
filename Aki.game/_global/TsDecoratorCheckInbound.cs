@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -129,7 +128,7 @@ public class TsDecoratorCheckInbound : UBTDecorator_BlueprintBase, IUnrealUObjec
 			((UTraceBaseElement)TsTraceElement).bIgnoreSelf = true;
 			((UTraceBaseElement)TsTraceElement).SetTraceTypeQuery(KuroTraceTypeQuery.Visible);
 		}
-		((UTraceBaseElement)TsTraceElement).WorldContextObject = (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)this);
+		((UTraceBaseElement)TsTraceElement).WorldContextObject = (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)this);
 	}
 
 	private void InitData()

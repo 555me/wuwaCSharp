@@ -47,11 +47,6 @@ public struct ISetSubScreenData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetSubScreenData GetRootAsISetSubScreenData(ByteBuffer _bb)
 	{
 		return GetRootAsISetSubScreenData(_bb, default);
@@ -93,101 +88,5 @@ public struct ISetSubScreenData : IFlatbufferObject
 	public ISubScreen TargetScreenAsISubScreen()
 	{
 		return this.TargetScreen<ISubScreen>().Value;
-	}
-
-	public static Offset<ISetSubScreenData> CreateISetSubScreenData(FlatBufferBuilder builder, TScreen TargetScreen_type = TScreen.NONE, int TargetScreenOffset = 0, Offset<ISubScreenConfig> TargetSubScreenConfigOffset = default(Offset<ISubScreenConfig>), Offset<ISubScreenTransition> TransitionOffset = default(Offset<ISubScreenTransition>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTransition(builder, TransitionOffset);
-		AddTargetSubScreenConfig(builder, TargetSubScreenConfigOffset);
-		AddTargetScreen(builder, TargetScreenOffset);
-		AddTargetScreenType(builder, TargetScreen_type);
-		return EndISetSubScreenData(builder);
-	}
-
-	public static void StartISetSubScreenData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddTargetScreenType(FlatBufferBuilder builder, TScreen targetScreenType)
-	{
-		builder.AddByte(0, (byte)targetScreenType, (byte)0);
-	}
-
-	public static void AddTargetScreen(FlatBufferBuilder builder, int targetScreenOffset)
-	{
-		builder.AddOffset(1, targetScreenOffset, 0);
-	}
-
-	public static void AddTargetSubScreenConfig(FlatBufferBuilder builder, Offset<ISubScreenConfig> targetSubScreenConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, targetSubScreenConfigOffset.Value, 0);
-	}
-
-	public static void AddTransition(FlatBufferBuilder builder, Offset<ISubScreenTransition> transitionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, transitionOffset.Value, 0);
-	}
-
-	public static Offset<ISetSubScreenData> EndISetSubScreenData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetSubScreenData>(builder.EndTable());
-	}
-
-	public ISetSubScreenDataT UnPack()
-	{
-		ISetSubScreenDataT setSubScreenDataT = new ISetSubScreenDataT();
-		UnPackTo(setSubScreenDataT);
-		return setSubScreenDataT;
-	}
-
-	public void UnPackTo(ISetSubScreenDataT _o)
-	{
-		_o.TargetScreen = new TScreenUnion();
-		_o.TargetScreen.Type = TargetScreenType;
-		switch (TargetScreenType)
-		{
-		case TScreen.IMainScreen:
-			_o.TargetScreen.Value = (this.TargetScreen<IMainScreen>().HasValue ? this.TargetScreen<IMainScreen>().Value.UnPack() : null);
-			break;
-		case TScreen.ISubScreen:
-			_o.TargetScreen.Value = (this.TargetScreen<ISubScreen>().HasValue ? this.TargetScreen<ISubScreen>().Value.UnPack() : null);
-			break;
-		}
-		_o.TargetSubScreenConfig = (TargetSubScreenConfig.HasValue ? TargetSubScreenConfig.Value.UnPack() : null);
-		_o.Transition = (Transition.HasValue ? Transition.Value.UnPack() : null);
-	}
-
-	public static Offset<ISetSubScreenData> Pack(FlatBufferBuilder builder, ISetSubScreenDataT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TScreen targetScreen_type = ((_o.TargetScreen != null) ? _o.TargetScreen.Type : TScreen.NONE);
-		int targetScreenOffset = ((_o.TargetScreen != null) ? TScreenUnion.Pack(builder, _o.TargetScreen) : 0);
-		Offset<ISubScreenConfig> targetSubScreenConfigOffset = ((_o.TargetSubScreenConfig == null) ? default(Offset<ISubScreenConfig>) : ISubScreenConfig.Pack(builder, _o.TargetSubScreenConfig));
-		Offset<ISubScreenTransition> transitionOffset = ((_o.Transition == null) ? default(Offset<ISubScreenTransition>) : ISubScreenTransition.Pack(builder, _o.Transition));
-		return CreateISetSubScreenData(builder, targetScreen_type, targetScreenOffset, targetSubScreenConfigOffset, transitionOffset);
 	}
 }

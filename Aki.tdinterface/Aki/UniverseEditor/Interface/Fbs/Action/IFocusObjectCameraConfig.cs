@@ -47,11 +47,6 @@ public struct IFocusObjectCameraConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFocusObjectCameraConfig GetRootAsIFocusObjectCameraConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIFocusObjectCameraConfig(_bb, default);
@@ -73,75 +68,5 @@ public struct IFocusObjectCameraConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFocusObjectCameraConfig> CreateIFocusObjectCameraConfig(FlatBufferBuilder builder, Offset<ICameraParams> CameraConfigOffset = default(Offset<ICameraParams>), float BlendInTime = 0f, byte NullMask = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddBlendInTime(builder, BlendInTime);
-		AddCameraConfig(builder, CameraConfigOffset);
-		AddNullMask(builder, NullMask);
-		return EndIFocusObjectCameraConfig(builder);
-	}
-
-	public static void StartIFocusObjectCameraConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddCameraConfig(FlatBufferBuilder builder, Offset<ICameraParams> cameraConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, cameraConfigOffset.Value, 0);
-	}
-
-	public static void AddBlendInTime(FlatBufferBuilder builder, float blendInTime)
-	{
-		builder.AddFloat(1, blendInTime, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IFocusObjectCameraConfig> EndIFocusObjectCameraConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFocusObjectCameraConfig>(builder.EndTable());
-	}
-
-	public IFocusObjectCameraConfigT UnPack()
-	{
-		IFocusObjectCameraConfigT focusObjectCameraConfigT = new IFocusObjectCameraConfigT();
-		UnPackTo(focusObjectCameraConfigT);
-		return focusObjectCameraConfigT;
-	}
-
-	public void UnPackTo(IFocusObjectCameraConfigT _o)
-	{
-		_o.CameraConfig = (CameraConfig.HasValue ? CameraConfig.Value.UnPack() : null);
-		_o.BlendInTime = BlendInTime;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IFocusObjectCameraConfig> Pack(FlatBufferBuilder builder, IFocusObjectCameraConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<ICameraParams> cameraConfigOffset = ((_o.CameraConfig == null) ? default(Offset<ICameraParams>) : ICameraParams.Pack(builder, _o.CameraConfig));
-		return CreateIFocusObjectCameraConfig(builder, cameraConfigOffset, _o.BlendInTime, _o.NullMask);
 	}
 }

@@ -19,11 +19,14 @@ public class PatrolRecord
 
 	public Action? OnResetLocationCallback;
 
+	public EPatrolStartMode StartMode { get; }
+
 	public PatrolRecord(IPatrolParams config)
 	{
 		OnArrivePointHandle = config.OnArrivePointHandle;
 		OnTriggerActionsHandle = config.OnTriggerActionsHandle;
 		OnPatrolEndHandle = config.OnPatrolEndHandle;
 		OnResetLocationCallback = config.OnResetLocationCallback;
+		StartMode = config.StartMode.GetValueOrDefault();
 	}
 }

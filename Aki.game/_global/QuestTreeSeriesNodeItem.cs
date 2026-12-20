@@ -47,7 +47,7 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowHideChildren_003Ed__20 : IAsyncStateMachine
+	private struct _003CShowHideChildren_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -111,7 +111,7 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowHideChildren_003Ed__20>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowHideChildren_003Ed__22>(ref val, ref this);
 							return;
 						}
 						goto IL_00d5;
@@ -124,7 +124,7 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowHideChildren_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowHideChildren_003Ed__22>(ref val, ref this);
 						return;
 					}
 					goto IL_0167;
@@ -152,7 +152,7 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowHideChildren_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowHideChildren_003Ed__22>(ref val, ref this);
 						return;
 					}
 					break;
@@ -211,6 +211,18 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 	private float OriginalAdditionalHeight;
 
 	public override EQuestTreeNodeType Type => EQuestTreeNodeType.Series;
+
+	public override bool IsNodeTreeReady
+	{
+		get
+		{
+			if (base.IsNodeTreeReady)
+			{
+				return QuestTreeNodeItemBase<QuestTreeNodeData>.AreLayoutNodesReady(LayoutChildren);
+			}
+			return false;
+		}
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -291,8 +303,9 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 
 	public override void UpdateData(QuestTreeNodeData data)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		HasRefreshedData = false;
 		Data = data;
 		int num;
 		if (data.PreQuestNodes.Count != 0)
@@ -318,6 +331,7 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 		GetItem(10).SetUIActive(flag);
 		GetItem(9).SetUIActive(!flag);
 		SetSizeItemActive(active: true);
+		HasRefreshedData = true;
 	}
 
 	public override float GetAdditionalHeight()
@@ -379,18 +393,18 @@ public class QuestTreeSeriesNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CShowHideChildren_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CShowHideChildren_003Ed__22))]
 	private UniTask ShowHideChildren(bool hide)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowHideChildren_003Ed__20 obj = default;
+		_003CShowHideChildren_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.hide = hide;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowHideChildren_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowHideChildren_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

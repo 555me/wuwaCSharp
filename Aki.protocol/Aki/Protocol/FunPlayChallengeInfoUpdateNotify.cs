@@ -13,9 +13,9 @@ public sealed class FunPlayChallengeInfoUpdateNotify : IMessage<FunPlayChallenge
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FunPlayChallengeInfosFieldNumber = 13;
+	public const int FunPlayChallengeInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<FunPlayChallengeInfo> _repeated_funPlayChallengeInfos_codec = FieldCodec.ForMessage<FunPlayChallengeInfo>(106u, FunPlayChallengeInfo.Parser);
+	private static readonly FieldCodec<FunPlayChallengeInfo> _repeated_funPlayChallengeInfos_codec = FieldCodec.ForMessage<FunPlayChallengeInfo>(74u, FunPlayChallengeInfo.Parser);
 
 	private readonly RepeatedField<FunPlayChallengeInfo> funPlayChallengeInfos_ = new RepeatedField<FunPlayChallengeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class FunPlayChallengeInfoUpdateNotify : IMessage<FunPlayChallenge
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

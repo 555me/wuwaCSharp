@@ -22,7 +22,7 @@ public static class ILevelPlayDefine
 		["[ELevelPlayType.RebornBoss]"] = "大世界复刷领主",
 		["[ELevelPlayType.Dungeon]"] = "副本主控",
 		["[ELevelPlayType.DecisionBt]"] = "副本决策行为树",
-		["[ELevelPlayType.DynamicLevelPlay]"] = "动态玩法"
+		["[ELevelPlayType.RedNameMonster]"] = "红名怪挑战"
 	};
 
 	public static readonly IReadOnlyDictionary<string, string> decisionBtTypeNameMap = new Dictionary<string, string> { ["[EDecisionBtType.Bvb]"] = "声骸竞技场" };

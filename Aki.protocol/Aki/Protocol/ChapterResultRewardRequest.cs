@@ -15,11 +15,11 @@ public sealed class ChapterResultRewardRequest : IMessage<ChapterResultRewardReq
 
 	private int activityId_;
 
-	public const int ChapterIdFieldNumber = 13;
+	public const int ChapterIdFieldNumber = 14;
 
 	private int chapterId_;
 
-	public const int ResultIdFieldNumber = 6;
+	public const int ResultIdFieldNumber = 4;
 
 	private int resultId_;
 
@@ -180,7 +180,7 @@ public sealed class ChapterResultRewardRequest : IMessage<ChapterResultRewardReq
 	{
 		if (ResultId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ResultId);
 		}
 		if (ActivityId != 0)
@@ -190,7 +190,7 @@ public sealed class ChapterResultRewardRequest : IMessage<ChapterResultRewardReq
 		}
 		if (ChapterId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(ChapterId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ChapterResultRewardRequest : IMessage<ChapterResultRewardReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 32u:
 				ResultId = input.ReadInt32();
 				break;
 			case 88u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 104u:
+			case 112u:
 				ChapterId = input.ReadInt32();
 				break;
 			}

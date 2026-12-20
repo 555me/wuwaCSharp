@@ -528,7 +528,7 @@ public class PowerController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24514, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)15434, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -544,7 +544,7 @@ public class PowerController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24514);
+		Net.Instance.UnRegister((ENotifyMessageId)15434);
 	}
 
 	protected override void OnAddEvents()
@@ -644,7 +644,7 @@ public class PowerController : UiControllerBase
 		EnergySyncRequest val = EnergySyncRequest.Create();
 		val.Ids.AddRange((IEnumerable<int>)itemList);
 		CurrentRequestPowerTime = TimeUtil.Instance.GetServerTime();
-		Net.Instance.Call((ERequestMessageId)17150, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16179, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -664,7 +664,7 @@ public class PowerController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 16637);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 23716);
 				}
 			}
 		}), 0);

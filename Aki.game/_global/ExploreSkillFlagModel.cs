@@ -50,7 +50,7 @@ public class ExploreSkillFlagModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("skillType", skillType);
 			buffer[1] = ("enable", enable);
-			instance.Info((ELogModule)48, (ELogAuthor)32, "探索技能标记更新", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)32, "探索技能标记更新", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

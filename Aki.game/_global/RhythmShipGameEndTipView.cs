@@ -70,11 +70,11 @@ public class RhythmShipGameEndTipView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 				val2.GetResult();
 				if (!(rhythmShipGameEndTipView.OpenParam is RhythmShipGameEndTipViewOpenParam rhythmShipGameEndTipViewOpenParam))
 				{
-					Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "RhythmShipGameEndTipView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "RhythmShipGameEndTipView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (rhythmShipGameEndTipViewOpenParam.Level < 1)
 				{
-					Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "RhythmShipGameEndTipView Level is less than 1", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "RhythmShipGameEndTipView Level is less than 1", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -136,12 +136,12 @@ public class RhythmShipGameEndTipView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 	{
 		if (!(OpenParam is RhythmShipGameEndTipViewOpenParam rhythmShipGameEndTipViewOpenParam))
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "RhythmShipGameEndTipView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "RhythmShipGameEndTipView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (rhythmShipGameEndTipViewOpenParam.Level < 1)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "RhythmShipGameEndTipView Level is less than 1", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "RhythmShipGameEndTipView Level is less than 1", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		string resourcePath = UiResourceConfig.Instance.GetResourcePath(RhythmShipDefine.rhythmShipLevelRatingBgTexture[rhythmShipGameEndTipViewOpenParam.Level]);

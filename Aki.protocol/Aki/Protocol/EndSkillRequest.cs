@@ -15,15 +15,15 @@ public sealed class EndSkillRequest : IMessage<EndSkillRequest>, IMessage, IEqua
 
 	private CombatCommon combatCommon_;
 
-	public const int UseSkillInfoFieldNumber = 14;
+	public const int UseSkillInfoFieldNumber = 13;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillSingleIdFieldNumber = 13;
+	public const int SkillSingleIdFieldNumber = 3;
 
 	private int skillSingleId_;
 
-	public const int ReasonFieldNumber = 8;
+	public const int ReasonFieldNumber = 9;
 
 	private EEndSkillReason reason_;
 
@@ -237,6 +237,11 @@ public sealed class EndSkillRequest : IMessage<EndSkillRequest>, IMessage, IEqua
 			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)InterruptSkillInfo);
 		}
+		if (SkillSingleId != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(SkillSingleId);
+		}
 		if (combatCommon_ != null)
 		{
 			output.WriteRawTag((byte)50);
@@ -244,17 +249,12 @@ public sealed class EndSkillRequest : IMessage<EndSkillRequest>, IMessage, IEqua
 		}
 		if (Reason != EEndSkillReason.Default)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Reason);
-		}
-		if (SkillSingleId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(SkillSingleId);
 		}
 		if (useSkillInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)UseSkillInfo);
 		}
 		if (_unknownFields != null)
@@ -364,6 +364,9 @@ public sealed class EndSkillRequest : IMessage<EndSkillRequest>, IMessage, IEqua
 				}
 				input.ReadMessage((IMessage)(object)InterruptSkillInfo);
 				break;
+			case 24u:
+				SkillSingleId = input.ReadInt32();
+				break;
 			case 50u:
 				if (combatCommon_ == null)
 				{
@@ -371,13 +374,10 @@ public sealed class EndSkillRequest : IMessage<EndSkillRequest>, IMessage, IEqua
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 64u:
+			case 72u:
 				Reason = (EEndSkillReason)input.ReadEnum();
 				break;
-			case 104u:
-				SkillSingleId = input.ReadInt32();
-				break;
-			case 114u:
+			case 106u:
 				if (useSkillInfo_ == null)
 				{
 					UseSkillInfo = new UseSkillInformation();

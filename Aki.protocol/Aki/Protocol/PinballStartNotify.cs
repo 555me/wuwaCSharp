@@ -11,11 +11,11 @@ public sealed class PinballStartNotify : IMessage<PinballStartNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RealLevelIdFieldNumber = 13;
+	public const int RealLevelIdFieldNumber = 6;
 
 	private int realLevelId_;
 
-	public const int InProgressPbFieldNumber = 7;
+	public const int InProgressPbFieldNumber = 12;
 
 	private PinballInProgressPb inProgressPb_;
 
@@ -151,15 +151,15 @@ public sealed class PinballStartNotify : IMessage<PinballStartNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (inProgressPb_ != null)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)InProgressPb);
-		}
 		if (RealLevelId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(RealLevelId);
+		}
+		if (inProgressPb_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)InProgressPb);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PinballStartNotify : IMessage<PinballStartNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 48u:
+				RealLevelId = input.ReadInt32();
+				break;
+			case 98u:
 				if (inProgressPb_ == null)
 				{
 					InProgressPb = new PinballInProgressPb();
 				}
 				input.ReadMessage((IMessage)(object)InProgressPb);
-				break;
-			case 104u:
-				RealLevelId = input.ReadInt32();
 				break;
 			}
 		}

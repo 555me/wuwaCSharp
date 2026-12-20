@@ -348,7 +348,7 @@ public class RunningState(VehicleSmBlackBoard blackBoard) : VehicleStateBase(EVe
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("SelfCreatureDataId", BlackBoard.CreatureDataId);
 				buffer[1] = ("TargetCreatureDataId", BlackBoard.CreatureDataId);
-				instance2.Error((ELogModule)306, (ELogAuthor)19, "发现载具重叠", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)309, (ELogAuthor)19, "发现载具重叠", (ReadOnlySpan<(string, object)>)buffer);
 				break;
 			}
 			case EPositionRelationship.CompleteOverlap:

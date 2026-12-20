@@ -123,9 +123,7 @@ public class LevelGeneralBpBridge : UObject, IUnrealUObject, IUnrealObject
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 		nint num = default;
 		int num2 = default;
 		if (((object)this).GetType() == typeof(LevelGeneralBpBridge) || !UnrealReflectionUtils.GetUFunctionPtrAndSizeAndNeedVirtualChecked(((UnrealObject)this).NativePtr, new FName("HandleConditionalEventListen"), StaticClass(), ref num, ref num2))
@@ -137,7 +135,7 @@ public class LevelGeneralBpBridge : UObject, IUnrealUObject, IUnrealObject
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(num), (void*)ptr, 1);
 		if (inTargetMap != null)
 		{
-			((UnrealProxyObject)inTargetMap).CopyTo((nint)(&ptr->inTargetMap), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)inTargetMap).CopyTo((nint)(&ptr->inTargetMap));
 		}
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, num, (void*)ptr);
 		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(num), (void*)ptr, 1);

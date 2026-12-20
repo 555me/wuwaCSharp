@@ -11,19 +11,19 @@ public sealed class WorldTeamPlayerInfoChangeNotify : IMessage<WorldTeamPlayerIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 12;
+	public const int PlayerIdFieldNumber = 6;
 
 	private int playerId_;
 
-	public const int ChangeTypeFieldNumber = 10;
+	public const int ChangeTypeFieldNumber = 11;
 
 	private WorldTeamPlayerChangeType changeType_;
 
-	public const int IntValueFieldNumber = 2;
+	public const int IntValueFieldNumber = 9;
 
 	private int intValue_;
 
-	public const int StringValueFieldNumber = 14;
+	public const int StringValueFieldNumber = 4;
 
 	private string stringValue_ = "";
 
@@ -205,25 +205,25 @@ public sealed class WorldTeamPlayerInfoChangeNotify : IMessage<WorldTeamPlayerIn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (StringValue.Length != 0)
+		{
+			output.WriteRawTag((byte)34);
+			output.WriteString(StringValue);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(PlayerId);
+		}
 		if (IntValue != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(IntValue);
 		}
 		if (ChangeType != WorldTeamPlayerChangeType.Name)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ChangeType);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(PlayerId);
-		}
-		if (StringValue.Length != 0)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteString(StringValue);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class WorldTeamPlayerInfoChangeNotify : IMessage<WorldTeamPlayerIn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				IntValue = input.ReadInt32();
+			case 34u:
+				StringValue = input.ReadString();
 				break;
-			case 80u:
-				ChangeType = (WorldTeamPlayerChangeType)input.ReadEnum();
-				break;
-			case 96u:
+			case 48u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 114u:
-				StringValue = input.ReadString();
+			case 72u:
+				IntValue = input.ReadInt32();
+				break;
+			case 88u:
+				ChangeType = (WorldTeamPlayerChangeType)input.ReadEnum();
 				break;
 			}
 		}

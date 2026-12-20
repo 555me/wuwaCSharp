@@ -145,7 +145,7 @@ public class LetterBackupDisplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				_003Cparam_003E5__2 = NormalizeOpenParam(letterBackupDisplayView.OpenParam);
 				if (_003Cparam_003E5__2 == null)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[LetterBackupDisplayView] OpenParam非法或缺失", new ReadOnlySpan<(string, object)>(("OpenParam", (object)letterBackupDisplayView.OpenParam?.ToString())));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[LetterBackupDisplayView] OpenParam非法或缺失", new ReadOnlySpan<(string, object)>(("OpenParam", (object)letterBackupDisplayView.OpenParam?.ToString())));
 					letterBackupDisplayView.CloseMe();
 				}
 				else
@@ -213,7 +213,7 @@ public class LetterBackupDisplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						}
 						goto IL_0216;
 					}
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)7, "[LetterBackupDisplayView] 信件面板parent缺失", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)7, "[LetterBackupDisplayView] 信件面板parent缺失", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_0216:

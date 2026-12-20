@@ -21,11 +21,6 @@ public struct IVisualNovelDisplayItemBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelDisplayItemBase GetRootAsIVisualNovelDisplayItemBase(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelDisplayItemBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IVisualNovelDisplayItemBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelDisplayItemBase> CreateIVisualNovelDisplayItemBase(FlatBufferBuilder builder, EVisualNovelDisplayItemType Type = EVisualNovelDisplayItemType.Image)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIVisualNovelDisplayItemBase(builder);
-	}
-
-	public static void StartIVisualNovelDisplayItemBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelDisplayItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IVisualNovelDisplayItemBase> EndIVisualNovelDisplayItemBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelDisplayItemBase>(builder.EndTable());
-	}
-
-	public IVisualNovelDisplayItemBaseT UnPack()
-	{
-		IVisualNovelDisplayItemBaseT visualNovelDisplayItemBaseT = new IVisualNovelDisplayItemBaseT();
-		UnPackTo(visualNovelDisplayItemBaseT);
-		return visualNovelDisplayItemBaseT;
-	}
-
-	public void UnPackTo(IVisualNovelDisplayItemBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IVisualNovelDisplayItemBase> Pack(FlatBufferBuilder builder, IVisualNovelDisplayItemBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisualNovelDisplayItemBase(builder, _o.Type);
 	}
 }

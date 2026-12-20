@@ -344,7 +344,7 @@ public class DrinksMenuPanel : UiPanelBase
 		{
 			if (CurrentSelectedBatching.Count >= 2)
 			{
-				Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "CurrentSelectedBatching Size Error", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "CurrentSelectedBatching Size Error", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			CurrentSelectedBatching.Add(id);
@@ -353,7 +353,7 @@ public class DrinksMenuPanel : UiPanelBase
 		{
 			if (!CurrentSelectedBatching.Contains(id))
 			{
-				Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "CurrentSelectedBatching includes Error", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+				Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "CurrentSelectedBatching includes Error", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 				return;
 			}
 			CurrentSelectedBatching.Remove(id);
@@ -381,7 +381,7 @@ public class DrinksMenuPanel : UiPanelBase
 		{
 			if (CurrentSelectedBatching.Count > 2)
 			{
-				Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "Batching Select Size Error", new ReadOnlySpan<(string, object)>(("set", (object)CurrentSelectedBatching)));
+				Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "Batching Select Size Error", new ReadOnlySpan<(string, object)>(("set", (object)CurrentSelectedBatching)));
 				return;
 			}
 			if (CurrentSelectedBatching.Count > 0)

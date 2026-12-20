@@ -255,7 +255,7 @@ public class DropCatchGameplayRoleView : UiPanelBase
 						}
 						goto IL_0189;
 					}
-					Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "RoleConfig not found", new ReadOnlySpan<(string, object)>(("RoleId", (object)dropCatchGameplayRoleViewParams.RoleId)));
+					Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "RoleConfig not found", new ReadOnlySpan<(string, object)>(("RoleId", (object)dropCatchGameplayRoleViewParams.RoleId)));
 				}
 				goto end_IL_000e;
 				IL_0189:

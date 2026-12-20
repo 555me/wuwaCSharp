@@ -52,7 +52,7 @@ public class SubLevel
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("LinkId", subLevel.LinkId);
 					buffer[1] = ("Level", subLevel.Path);
-					instance.Error((ELogModule)82, (ELogAuthor)3, "SubLevelController:加载的子关卡不存在", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)84, (ELogAuthor)3, "SubLevelController:加载的子关卡不存在", (ReadOnlySpan<(string, object)>)buffer);
 					subLevel.LoadPromise.SetResult(value: true);
 				}
 				else
@@ -197,7 +197,7 @@ public class SubLevel
 					buffer[1] = ("LinkId", subLevel.LinkId);
 					buffer[2] = ("bVisible", bVisible);
 					buffer[3] = ("reason", reason);
-					instance.Error((ELogModule)82, (ELogAuthor)19, "SetLevelVisible:失败,Level未加载完毕", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)84, (ELogAuthor)19, "SetLevelVisible:失败,Level未加载完毕", (ReadOnlySpan<(string, object)>)buffer);
 					goto end_IL_000e;
 				}
 				case 0:
@@ -348,7 +348,7 @@ public class SubLevel
 					buffer[1] = ("LinkId", subLevel.LinkId);
 					buffer[2] = ("bVisible", bVisible);
 					buffer[3] = ("reason", reason);
-					instance.Error((ELogModule)82, (ELogAuthor)19, "SetLevelVisibleNoBeginPlay:失败,Actors为空", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)84, (ELogAuthor)19, "SetLevelVisibleNoBeginPlay:失败,Actors为空", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				end_IL_000e:;
 			}

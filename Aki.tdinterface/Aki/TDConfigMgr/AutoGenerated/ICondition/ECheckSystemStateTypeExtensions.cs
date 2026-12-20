@@ -26,6 +26,7 @@ public static class ECheckSystemStateTypeExtensions
 			ECheckSystemStateType.VillageInfrLevel => "VillageInfrLevel", 
 			ECheckSystemStateType.DangoBrawlChallengeComplete => "DangoBrawlChallengeComplete", 
 			ECheckSystemStateType.HandBookPageComplete => "HandBookPageComplete", 
+			ECheckSystemStateType.PoolPartyMemoryLevel => "PoolPartyMemoryLevel", 
 			_ => value.ToString(), 
 		};
 	}
@@ -102,6 +103,9 @@ public static class ECheckSystemStateTypeExtensions
 		case "HandBookPageComplete":
 			value = ECheckSystemStateType.HandBookPageComplete;
 			return true;
+		case "PoolPartyMemoryLevel":
+			value = ECheckSystemStateType.PoolPartyMemoryLevel;
+			return true;
 		default:
 			value = ECheckSystemStateType.TrackMoonBuilding;
 			return false;
@@ -110,16 +114,16 @@ public static class ECheckSystemStateTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[18]
+		return new string[19]
 		{
 			"TrackMoonBuilding", "CollectionShopFull", "TrackMoonPopularity", "InfrastructureStage", "RoadBuildState", "InfrActivityExp", "EncircleLevelComplete", "CoopRoleCoopLevel", "SpringFestivalAtmosphereLevel", "SpringFestivalGuessJokerFirstComplete",
-			"SunSpiritDeliveryLevel", "RhythmSpaceshipReachLevelRank", "DropCatchGameplayCompleteLevel", "CheckRogueState", "VillageInfrTreeState", "VillageInfrLevel", "DangoBrawlChallengeComplete", "HandBookPageComplete"
+			"SunSpiritDeliveryLevel", "RhythmSpaceshipReachLevelRank", "DropCatchGameplayCompleteLevel", "CheckRogueState", "VillageInfrTreeState", "VillageInfrLevel", "DangoBrawlChallengeComplete", "HandBookPageComplete", "PoolPartyMemoryLevel"
 		};
 	}
 
 	public static ECheckSystemStateType[] GetValues()
 	{
-		return new ECheckSystemStateType[18]
+		return new ECheckSystemStateType[19]
 		{
 			ECheckSystemStateType.TrackMoonBuilding,
 			ECheckSystemStateType.CollectionShopFull,
@@ -138,16 +142,17 @@ public static class ECheckSystemStateTypeExtensions
 			ECheckSystemStateType.VillageInfrTreeState,
 			ECheckSystemStateType.VillageInfrLevel,
 			ECheckSystemStateType.DangoBrawlChallengeComplete,
-			ECheckSystemStateType.HandBookPageComplete
+			ECheckSystemStateType.HandBookPageComplete,
+			ECheckSystemStateType.PoolPartyMemoryLevel
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[18]
+		return new string[19]
 		{
 			"TrackMoonBuilding", "CollectionShopFull", "TrackMoonPopularity", "InfrastructureStage", "RoadBuildState", "InfrActivityExp", "EncircleLevelComplete", "CoopRoleCoopLevel", "SpringFestivalAtmosphereLevel", "SpringFestivalGuessJokerFirstComplete",
-			"SunSpiritDeliveryLevel", "RhythmSpaceshipReachLevelRank", "DropCatchGameplayCompleteLevel", "CheckRogueState", "VillageInfrTreeState", "VillageInfrLevel", "DangoBrawlChallengeComplete", "HandBookPageComplete"
+			"SunSpiritDeliveryLevel", "RhythmSpaceshipReachLevelRank", "DropCatchGameplayCompleteLevel", "CheckRogueState", "VillageInfrTreeState", "VillageInfrLevel", "DangoBrawlChallengeComplete", "HandBookPageComplete", "PoolPartyMemoryLevel"
 		};
 	}
 }

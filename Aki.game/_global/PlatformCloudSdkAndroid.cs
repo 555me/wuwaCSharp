@@ -14,7 +14,7 @@ public class PlatformCloudSdkAndroid : PlatformCloudSdkBase
 	public override void AnnounceRedPointCallBack(string result)
 	{
 		AndroidSdkRePointSt androidSdkRePointSt = Json.Parse<AndroidSdkRePointSt>(result, (JsonSerializerOptions)null);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "公告红点", new ReadOnlySpan<(string, object)>(("data", (object)androidSdkRePointSt)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "公告红点", new ReadOnlySpan<(string, object)>(("data", (object)androidSdkRePointSt)));
 		KuroSdkController.Instance.SetPostWebViewRedPointState(androidSdkRePointSt.showRed);
 		EventSystem.Instance.Emit(EEventName.SdkPostWebViewRedPointRefresh);
 	}
@@ -33,7 +33,7 @@ public class PlatformCloudSdkAndroid : PlatformCloudSdkBase
 		openCustomerServiceParamAndroid.IsLandscape = "0";
 		openCustomerServiceParamAndroid.ExtendsInfo = GetCustomServerExtendsInfo();
 		string text = JsonSerializer.Serialize(openCustomerServiceParamAndroid, KuroSdkJsonOptions.Unescaped);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "AndroidCustomerService", new ReadOnlySpan<(string, object)>(("json", (object)text)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "AndroidCustomerService", new ReadOnlySpan<(string, object)>(("json", (object)text)));
 		CloudGameManager.Instance.SendDataByKey(ECloudGameSendData.OpenCustomerService, text ?? "");
 	}
 
@@ -45,7 +45,7 @@ public class PlatformCloudSdkAndroid : PlatformCloudSdkBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("json", androidPaymentInfo);
 		buffer[1] = ("paymentInfo", paymentInfo);
-		instance.Info((ELogModule)225, (ELogAuthor)59, "AndroidPayment", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)228, (ELogAuthor)59, "AndroidPayment", (ReadOnlySpan<(string, object)>)buffer);
 		CloudGameManager.Instance.SendDataByKey(ECloudGameSendData.SDKPay, androidPaymentInfo);
 	}
 
@@ -86,7 +86,7 @@ public class PlatformCloudSdkAndroid : PlatformCloudSdkBase
 		text += "}";
 		string text2 = JsonSerializer.Serialize(roleInfo, KuroSdkJsonOptions.Unescaped);
 		string text3 = StringUtils.Format("{\"RoleInfo\":{0},\"OrderInfo\":{1}}", new string[2] { text2, text });
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "SdkJson", new ReadOnlySpan<(string, object)>(("sdkJson", (object)text3)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "SdkJson", new ReadOnlySpan<(string, object)>(("sdkJson", (object)text3)));
 		return text3 ?? "";
 	}
 
@@ -98,7 +98,7 @@ public class PlatformCloudSdkAndroid : PlatformCloudSdkBase
 		initializePostWebViewParam.serverId = currentSelectServerId;
 		initializePostWebViewParam.cdn = new string[1] { PublicUtil.Instance.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil.Instance.GetGameId() };
 		string text = Json.Stringify((object)initializePostWebViewParam, (JsonSerializerOptions)null);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
 		CloudGameManager.Instance.SendDataByKey(ECloudGameSendData.InitPostWebView, text);
 	}
 }

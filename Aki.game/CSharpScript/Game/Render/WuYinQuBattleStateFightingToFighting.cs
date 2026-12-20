@@ -1,7 +1,6 @@
 using System;
 using AkiClient.Game.Aki.Render.RuntimeBP.Battle;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Render;
 
@@ -39,7 +38,7 @@ public class WuYinQuBattleStateFightingToFighting(WuYinQuBattleActor Owner, EWuY
 			OnEnterAsync();
 			return;
 		}
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)39, "进入战斗过渡状态时没有Sequence资源，开始资源加载。", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)39, "进入战斗过渡状态时没有Sequence资源，开始资源加载。", default(ReadOnlySpan<(string, object)>));
 		SeqenceDataLoading = ResourceSystem.Instance.LoadAsync<ULevelSequence>(((object)((ALevelSequenceActor)levelSequenceActor).LevelSequence.AssetPathName/*cast due to constrained. prefix*/).ToString(), (Action<ULevelSequence, string>)((ULevelSequence? data, string path) =>
 		{
 			SeqenceDataLoading = -1;
@@ -51,7 +50,7 @@ public class WuYinQuBattleStateFightingToFighting(WuYinQuBattleActor Owner, EWuY
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)76, (ELogAuthor)39, "进入战斗过渡状态时没有Sequence资源，资源加载失败。", new ReadOnlySpan<(string, object)>(("WuYinQuBattleActor", (object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner)));
+				Log.Instance.Error((ELogModule)78, (ELogAuthor)39, "进入战斗过渡状态时没有Sequence资源，资源加载失败。", new ReadOnlySpan<(string, object)>(("WuYinQuBattleActor", (object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner)));
 			}
 		}), 100, "js_undefined");
 	}
@@ -146,17 +145,17 @@ public class WuYinQuBattleStateFightingToFighting(WuYinQuBattleActor Owner, EWuY
 		if (globalMPC != null)
 		{
 			FVectorDouble val = ((AActor)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner).D_K2_GetActorLocation();
-			UWorld world = UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
+			UWorld world = UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
 			FName globalLandscapeCenterAndIntensity = WuYinQuBattleNameDefines.GlobalLandscapeCenterAndIntensity;
 			FLinearColor val2 = new FLinearColor((float)val.X, (float)val.Y, (float)val.Z, 1f);
 			UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world, globalMPC, globalLandscapeCenterAndIntensity, ref val2);
-			UWorld world2 = UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
+			UWorld world2 = UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
 			FName globalLandscapeRadiusAndHardness = WuYinQuBattleNameDefines.GlobalLandscapeRadiusAndHardness;
 			val2 = new FLinearColor(wuYinQuFightingData.LandscapeShowingRadiusCurve.GetFloatValue(1f), 0.0001f, 0f, 0f);
 			UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world2, globalMPC, globalLandscapeRadiusAndHardness, ref val2);
 		}
 		((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.当前状态 = "从:" + text + "到:" + text2;
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "进入战斗过度阶段", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "进入战斗过度阶段", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected override void OnUpdate(float delta)
@@ -173,20 +172,20 @@ public class WuYinQuBattleStateFightingToFighting(WuYinQuBattleActor Owner, EWuY
 				((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).StateMachine.Switch(EWuYinQuBattleState.Fighting3);
 				return;
 			}
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)11, "战斗过度状态错误!!!!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)11, "战斗过度状态错误!!!!", default(ReadOnlySpan<(string, object)>));
 		}
 		Timer += delta / 1000f;
 	}
 
 	protected override void OnExit(EWuYinQuBattleState lastState)
 	{
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "退出战斗过度阶段", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "退出战斗过度阶段", default(ReadOnlySpan<(string, object)>));
 		SeqenceData = null;
 		if (SeqenceDataLoading != -1)
 		{
 			ResourceSystem.Instance.CancelAsyncLoad(SeqenceDataLoading);
 			SeqenceDataLoading = -1;
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)39, "退出战斗过渡状态时还在加载资源，取消资源加载", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)39, "退出战斗过渡状态时还在加载资源，取消资源加载", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 }

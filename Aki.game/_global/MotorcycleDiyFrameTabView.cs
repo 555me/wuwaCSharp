@@ -45,6 +45,8 @@ public class MotorcycleDiyFrameTabView : UiTabViewBase, IMotorcycleDiyTabViewReg
 
 	private int JumpId;
 
+	public Func<SkeletalObserverHandle?>? GetModelHandle { get; set; }
+
 	public Action<int>? OnTabCameraClick { get; set; }
 
 	public Action<EOutlookType, int, int>? OnSelectItemClick { get; set; }
@@ -237,22 +239,22 @@ public class MotorcycleDiyFrameTabView : UiTabViewBase, IMotorcycleDiyTabViewReg
 		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0233: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0238: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0318: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0339: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033e: Unknown result type (might be due to invalid IL or missing references)
 		EOutLookState frameState = MotorcycleDiyModel.Instance.GetFrameState(frameId);
 		if (frameState == EOutLookState.IsBan)
 		{
@@ -286,7 +288,7 @@ public class MotorcycleDiyFrameTabView : UiTabViewBase, IMotorcycleDiyTabViewReg
 			StickerIds = selectedStickerIdList.ToArray(),
 			DecorationIds = selectedDecorationIdList.ToArray()
 		};
-		MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+		MotorcycleUiModelUtil.Instance.LoadMotorByParam(GetModelHandle?.Invoke(), param);
 		MotorcycleDiyModel.Instance.SetSelectFrame(frameId);
 		if (frameState == EOutLookState.CanEquipped)
 		{
@@ -294,6 +296,7 @@ public class MotorcycleDiyFrameTabView : UiTabViewBase, IMotorcycleDiyTabViewReg
 		}
 		OnSelectItemClick?.Invoke(EOutlookType.Frame, 0, frameId);
 		EventSystem.Instance.Emit(EEventName.MotorDiyInfoRedDotUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		RefreshScrollViewByData(isNeedRefresh: false);
 		UUIItem item = GetItem(5);
 		UUIItem item2 = GetItem(9);

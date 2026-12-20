@@ -162,7 +162,7 @@ public class WuWaGoGrid(Vector coordinate, Rotator rotator, EGridShape gridShape
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("id", wuWaGoGrid.Id);
 					buffer[1] = ("InitPosition", _003CinitPosition_003E5__2);
-					instance.Error((ELogModule)348, (ELogAuthor)19, "创建Grid贴花失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)351, (ELogAuthor)19, "创建Grid贴花失败", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				else
@@ -545,7 +545,7 @@ public class WuWaGoGrid(Vector coordinate, Rotator rotator, EGridShape gridShape
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("id", Id);
 			buffer[1] = ("coordinate", ((object)Coordinate).ToString());
-			instance.Error((ELogModule)348, (ELogAuthor)19, "VerticalGrid 坐标非法或两侧均无归属cube,放弃构建link", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)351, (ELogAuthor)19, "VerticalGrid 坐标非法或两侧均无归属cube,放弃构建link", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

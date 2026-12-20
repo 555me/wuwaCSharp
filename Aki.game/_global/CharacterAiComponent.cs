@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.Protocol;
 using Aki.Protocol.Ai;
@@ -13,11 +16,218 @@ using CSharpScript.Game.LevelGamePlay.LevelAi.BehaviorTree;
 using CSharpScript.Game.Module.CombatMessage;
 using CSharpScript.Game.NewWorld.Character.Common.Component;
 using CSharpScript.Game.NewWorld.Character.Npc.Controller;
+using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
 public class CharacterAiComponent : EntityComponent
 {
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnUeControllerLoaded_003Ed__65 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public CharacterAiComponent _003C_003E4__this;
+
+		public long requestId;
+
+		public UClass result;
+
+		public string controllerPath;
+
+		public bool isAlreadyLoaded;
+
+		private TsAiController _003CaiCtrl_003E5__2;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0286: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0205: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0244: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0249: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			CharacterAiComponent characterAiComponent = _003C_003E4__this;
+			try
+			{
+				_ = 1;
+				try
+				{
+					Awaiter val;
+					if (num == 0)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0158;
+					}
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0295;
+					}
+					if (characterAiComponent.IsCurrentUeControllerRequest(requestId))
+					{
+						AController controller = ((APawn)characterAiComponent.ActorComp.Actor).GetController();
+						UClass val2 = result;
+						if (val2 == null || !((UnrealObject)val2).IsValid())
+						{
+							if (controller != null && ((UnrealObject)controller).IsValid())
+							{
+								characterAiComponent.SetUeController(controller, "AiController加载失败，使用默认AIController配置");
+							}
+						}
+						else
+						{
+							if (controller == null || !((UnrealObject)controller).IsValid())
+							{
+								goto IL_00b4;
+							}
+							UClassStackOnlyPtr val3 = ((UnrealUObject)controller).GetClass();
+							if (!(val3.GetFName() == ((UnrealUObject)result).GetFName()))
+							{
+								goto IL_00b4;
+							}
+							characterAiComponent.SetUeController(controller);
+						}
+					}
+					goto end_IL_0013;
+					IL_0295:
+					val.GetResult();
+					if (characterAiComponent.IsCurrentUeControllerRequest(requestId) && characterAiComponent.PendingAiCtrl == _003CaiCtrl_003E5__2 && ((UnrealObject)_003CaiCtrl_003E5__2).IsValid() && AttachToActorController.Instance.AttachToActor((AActor?)(object)_003CaiCtrl_003E5__2, characterAiComponent.ActorComp.Owner, EDetachType.DestroyExternal, "CharacterAiComponent.LoadUeControllerByConfig", null, (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, bWeldSimulatedBodies: false))
+					{
+						characterAiComponent.SetUeController((AController?)(object)characterAiComponent.TakePendingAiCtrl(), "AiController加载成功");
+						_003CaiCtrl_003E5__2 = null;
+					}
+					goto end_IL_0013;
+					IL_015f:
+					UniTask val5;
+					if (characterAiComponent.IsCurrentUeControllerRequest(requestId) && ((UnrealObject)result).IsValid())
+					{
+						_003CaiCtrl_003E5__2 = ActorSystem.Instance.Get(result.ClassStackOnlyPtr, characterAiComponent.ActorComp.ActorTransform, (AActor)null, true) as TsAiController;
+						if (!characterAiComponent.IsCurrentUeControllerRequest(requestId))
+						{
+							characterAiComponent.ReleasePendingUeController(_003CaiCtrl_003E5__2);
+						}
+						else
+						{
+							characterAiComponent.PendingAiCtrl = _003CaiCtrl_003E5__2;
+							TsAiController tsAiController = _003CaiCtrl_003E5__2;
+							if (tsAiController != null && ((UnrealObject)tsAiController).IsValid())
+							{
+								((AActor)_003CaiCtrl_003E5__2).SetActorTickEnabled(false);
+								TArray<UActorComponent> val4 = ((AActor)_003CaiCtrl_003E5__2).K2_GetComponentsByClass(TSubclassOf<UActorComponent>.op_Implicit(UActorComponent.StaticClass()));
+								for (int i = 0; i < val4.Num(); i++)
+								{
+									val4.Get(i).SetComponentTickEnabled(false);
+								}
+								val5 = GameUtils.WaitFrame();
+								val = val5.GetAwaiter();
+								if (!val.IsCompleted)
+								{
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__1 = val;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnUeControllerLoaded_003Ed__65>(ref val, ref this);
+									return;
+								}
+								goto IL_0295;
+							}
+						}
+					}
+					goto end_IL_0013;
+					IL_0158:
+					val.GetResult();
+					goto IL_015f;
+					IL_00b4:
+					if (result.IsChildOf(global::TsAiController.StaticClass()))
+					{
+						if (isAlreadyLoaded)
+						{
+							val5 = GameUtils.WaitFrame();
+							val = val5.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnUeControllerLoaded_003Ed__65>(ref val, ref this);
+								return;
+							}
+							goto IL_0158;
+						}
+						goto IL_015f;
+					}
+					Log.Instance.Error((ELogModule)97, (ELogAuthor)30, "配置的AI控制器不是TsAiController", new ReadOnlySpan<(string, object)>(("Path", (object)controllerPath)));
+					end_IL_0013:;
+				}
+				finally
+				{
+					if (num < 0 && characterAiComponent.UeControllerRequestId == requestId)
+					{
+						characterAiComponent.CancelUeControllerRequest();
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
 	private const string DEFAULT_LEVELAI_AIC_PATH = "/Game/Aki/AI/AINPC/Common/AIC_CommonNPC.AIC_CommonNPC_C";
+
+	private const string PLAYER_CONTROL_AI_DISABLE_KEY = "玩家主控权";
 
 	[StaticVariableRuleIgnore]
 	public static readonly Vector TmpVector;
@@ -25,6 +235,11 @@ public class CharacterAiComponent : EntityComponent
 	private TsAiController? TsAiControllerInternal;
 
 	private AiController? AiControllerInternal;
+
+	[UnResetProperty]
+	private long UeControllerRequestId;
+
+	private TsAiController? PendingAiCtrlInternal;
 
 	private int? DisableKey;
 
@@ -68,9 +283,21 @@ public class CharacterAiComponent : EntityComponent
 
 	private static readonly Stat StartUeControllerStat;
 
+	private static readonly Stat OnStartStat;
+
 	public string? CurrentAiBehaviorTree;
 
 	private int BehaviorTreeLoadVersion;
+
+	private bool HasPendingBehaviorTree;
+
+	private int? LoadingBehaviorTreeVersion;
+
+	private UBehaviorTree? PlayerControlBehaviorTree;
+
+	private int PlayerControlSessionId;
+
+	private bool PlayerControlRestoreAiConfigDisable;
 
 	private ICommonBtOverride? PendingCommonBtOverride;
 
@@ -84,9 +311,100 @@ public class CharacterAiComponent : EntityComponent
 		typeof(CreatureDataComponent)
 	};
 
+	private TsAiController? PendingAiCtrl
+	{
+		get
+		{
+			return PendingAiCtrlInternal;
+		}
+		set
+		{
+			if (PendingAiCtrlInternal != value)
+			{
+				TsAiController pendingAiCtrlInternal = PendingAiCtrlInternal;
+				PendingAiCtrlInternal = value;
+				ReleasePendingUeController(pendingAiCtrlInternal);
+			}
+		}
+	}
+
+	public MonsterWaterMoveComponent? WaterMoveComp { get; private set; }
+
+	public bool Force3DMoveAndFacing
+	{
+		get
+		{
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			MonsterWaterMoveComponent waterMoveComp = WaterMoveComp;
+			if (waterMoveComp == null || !waterMoveComp.IsInWaterMiddle)
+			{
+				CharacterActorComponent? actorComp = ActorComp;
+				Nullable val;
+				if (actorComp == null)
+				{
+					val = null;
+				}
+				else
+				{
+					TsBaseCharacter actor = actorComp.Actor;
+					if (actor == null)
+					{
+						val = null;
+					}
+					else
+					{
+						UCharacterMovementComponent characterMovement = ((ACharacter)actor).CharacterMovement;
+						val = ((characterMovement != null) ? new Nullable(characterMovement.MovementMode) : ((Nullable)null));
+					}
+				}
+				Nullable val2 = val;
+				TEnumAsByte<EMovementMode> val3 = TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)5);
+				if (val2.HasValue && val2.GetValueOrDefault() == val3)
+				{
+					return !InWater;
+				}
+				return false;
+			}
+			return true;
+		}
+	}
+
+	public bool InWater => WaterMoveComp?.IsInWater ?? false;
+
 	public TsAiController TsAiController => TsAiControllerInternal;
 
 	public AiController AiController => AiControllerInternal;
+
+	internal bool HasPlayerBehaviorTreeOverride => PlayerControlBehaviorTree != null;
+
+	public bool IsPlayerBehaviorTreeControlled
+	{
+		get
+		{
+			UBehaviorTree? playerControlBehaviorTree = PlayerControlBehaviorTree;
+			if (playerControlBehaviorTree != null && ((UnrealObject)playerControlBehaviorTree).IsValid())
+			{
+				return IsActorUnderControl();
+			}
+			return false;
+		}
+	}
+
+	public int PlayerBehaviorTreeControlId
+	{
+		get
+		{
+			if (!IsPlayerBehaviorTreeControlled)
+			{
+				return 0;
+			}
+			return PlayerControlSessionId;
+		}
+	}
 
 	public bool IsAiDriver
 	{
@@ -95,6 +413,11 @@ public class CharacterAiComponent : EntityComponent
 			if (TsAiControllerInternal == null)
 			{
 				return false;
+			}
+			UBehaviorTree? playerControlBehaviorTree = PlayerControlBehaviorTree;
+			if (playerControlBehaviorTree != null && ((UnrealObject)playerControlBehaviorTree).IsValid())
+			{
+				return true;
 			}
 			if (BehaviorTreeDefines.CanUseLevelAiBehaviorTree(((EntityComponent)this).Entity))
 			{
@@ -139,11 +462,58 @@ public class CharacterAiComponent : EntityComponent
 
 	public override bool NeedEntityWasRecentlyRenderedOnScreenChangeInternal => true;
 
+	private TsAiController? TakePendingAiCtrl()
+	{
+		TsAiController? pendingAiCtrlInternal = PendingAiCtrlInternal;
+		PendingAiCtrlInternal = null;
+		return pendingAiCtrlInternal;
+	}
+
+	private long BeginUeControllerRequest()
+	{
+		CancelUeControllerRequest();
+		return UeControllerRequestId;
+	}
+
+	private bool IsCurrentUeControllerRequest(long requestId)
+	{
+		if (UeControllerRequestId == requestId && ((EntityComponent)this).Valid && !((EntityComponent)this).Entity.IsEnd)
+		{
+			CharacterActorComponent? actorComp = ActorComp;
+			if (actorComp != null && ((EntityComponent)actorComp).Valid)
+			{
+				TsBaseCharacter actor = ActorComp.Actor;
+				if (actor == null)
+				{
+					return false;
+				}
+				return ((UnrealObject)actor).IsValid();
+			}
+		}
+		return false;
+	}
+
+	private void CancelUeControllerRequest()
+	{
+		UeControllerRequestId++;
+		PendingAiCtrl = null;
+	}
+
+	private void ReleasePendingUeController(TsAiController? controller)
+	{
+		if (controller != null && ((UnrealObject)controller).IsValid())
+		{
+			controller.Clear();
+			ActorSystem.Instance.Put("CharacterAiComponent.CancelPendingUeController", (AActor)(object)controller, (TClearFunction)null);
+		}
+	}
+
 	static CharacterAiComponent()
 	{
 		TmpVector = Vector.Create();
 		SetUeControllerStat = Stat.Create("SetUeController", "", "");
 		StartUeControllerStat = Stat.Create("StartUeController", "", "");
+		OnStartStat = Stat.Create("CharacterAiComponent.OnStart", "", "");
 	}
 
 	protected override bool OnInitData(IEntityArgs? args = null)
@@ -160,7 +530,8 @@ public class CharacterAiComponent : EntityComponent
 
 	public void CheckAndInitTsAiController()
 	{
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		CancelUeControllerRequest();
 		CharacterActorComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterActorComponent>();
 		if (TsAiControllerInternal != null)
 		{
@@ -177,6 +548,7 @@ public class CharacterAiComponent : EntityComponent
 		ConfigId = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId() ?? 0;
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<CharacterActorComponent>();
 		StateMachineComp = ((EntityComponent)this).Entity.GetComponent<CharacterStateMachineNewComponent>();
+		WaterMoveComp = ((EntityComponent)this).Entity.GetComponent<MonsterWaterMoveComponent>();
 		AController controller = ((APawn)ActorComp.Actor).GetController();
 		if (controller != null)
 		{
@@ -186,7 +558,7 @@ public class CharacterAiComponent : EntityComponent
 			buffer[0] = ("ConfigId", ConfigId);
 			buffer[1] = ("Actor", ((UnrealUObject)ActorComp.Actor).GetName());
 			buffer[2] = ("AIController", controller);
-			instance.Warn((ELogModule)95, (ELogAuthor)30, "AIC配置在AI基础表，请清理BP自带的AIC配置信息", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)30, "AIC配置在AI基础表，请清理BP自带的AIC配置信息", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return true;
 	}
@@ -254,8 +626,13 @@ public class CharacterAiComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		CancelUeControllerRequest();
 		IsActivated = false;
 		BehaviorTreeLoadVersion++;
+		HasPendingBehaviorTree = false;
+		LoadingBehaviorTreeVersion = null;
+		PlayerControlBehaviorTree = null;
+		PlayerControlRestoreAiConfigDisable = false;
 		PendingCommonBtOverride = null;
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.OnSkillEnd, (Delegate)new Action<int, int>(OnSkillEnd));
 		EventSystem.Instance.Remove(EEventName.ChangeMode, (Action)AiController.OnChangeMode);
@@ -268,6 +645,7 @@ public class CharacterAiComponent : EntityComponent
 		RemoveTsAiController();
 		AiControllerInternal?.Clear();
 		AiControllerInternal = null;
+		WaterMoveComp = null;
 		DisableAiHandle.Clear();
 		UeActorComps.Clear();
 		return true;
@@ -275,17 +653,21 @@ public class CharacterAiComponent : EntityComponent
 
 	protected override bool OnClear()
 	{
+		CancelUeControllerRequest();
 		DisableKeyMap.Clear();
 		return true;
 	}
 
 	private void GenerateAiConfig()
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 		int num = 0;
 		CreatureDataComponent creatureData = ActorComp.CreatureData;
 		IEntityData pbEntityInitData = creatureData.GetPbEntityInitData();
+		Nullable roleConfig = creatureData.GetRoleConfig();
 		if (creatureData.IsAutoRole())
 		{
 			Nullable autoRoleConfig = creatureData.GetAutoRoleConfig();
@@ -312,6 +694,11 @@ public class CharacterAiComponent : EntityComponent
 					creatureData.SetBlackboardsByConfig(component.InitBlackBoard.ToArray());
 				}
 			}
+		}
+		if (num == 0 && roleConfig.HasValue)
+		{
+			RoleInfo value2 = roleConfig.Value;
+			num = value2.DefaultAiConfig;
 		}
 		if (num != 0)
 		{
@@ -350,12 +737,13 @@ public class CharacterAiComponent : EntityComponent
 
 	public void LoadAiConfigs(int id)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Invalid comparison between Unknown and I4
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Invalid comparison between Unknown and I4
 		if (id == 0)
 		{
+			CancelUeControllerRequest();
 			DisableAi("Ai Config");
 			return;
 		}
@@ -368,6 +756,7 @@ public class CharacterAiComponent : EntityComponent
 				return;
 			}
 		}
+		CancelUeControllerRequest();
 		bool isNpc = (int)ActorComp.CreatureData.GetEntityType() == 1;
 		AiControllerInternal.LoadAiConfigs(id, isNpc);
 		Nullable aiBase2 = AiControllerInternal.AiBase;
@@ -385,94 +774,50 @@ public class CharacterAiComponent : EntityComponent
 
 	private void LoadUeControllerByConfig()
 	{
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		Nullable baseConfig = AiControllerInternal.AiBase;
-		if (!baseConfig.HasValue)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		Nullable aiBase = AiControllerInternal.AiBase;
+		if (!aiBase.HasValue)
 		{
 			return;
 		}
-		AiBase value = baseConfig.Value;
-		if (string.IsNullOrEmpty(value.AiController))
+		AiBase value = aiBase.Value;
+		if (!string.IsNullOrEmpty(value.AiController))
 		{
-			return;
-		}
-		value = baseConfig.Value;
-		string text = value.AiController;
-		if (!text.EndsWith("_C"))
-		{
-			text += "_C";
-		}
-		AController defaultController = ((APawn)ActorComp.Actor).GetController();
-		ResourceSystem.Instance.LoadAsync<UClass>(text, (Action<UClass, string>)((UClass? result, string _) =>
-		{
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-			if (result != null && ((UnrealObject)result).IsValid())
+			value = aiBase.Value;
+			string loadPath = value.AiController;
+			if (!loadPath.EndsWith("_C"))
 			{
-				AController val = defaultController;
-				Nullable val2;
-				if (val == null)
-				{
-					val2 = null;
-				}
-				else
-				{
-					UClassStackOnlyPtr val3 = ((UnrealUObject)val).GetClass();
-					val2 = val3.GetFName();
-				}
-				Nullable val4 = val2;
-				FName fName = ((UnrealUObject)result).GetFName();
-				if (val4.HasValue && val4.GetValueOrDefault() == fName)
-				{
-					SetUeController(defaultController);
-				}
-				else
-				{
-					CharacterActorComponent? actorComp = ActorComp;
-					if (actorComp != null && ((EntityComponent)actorComp).Valid)
-					{
-						if (!result.IsChildOf(global::TsAiController.StaticClass()))
-						{
-							Log instance = Log.Instance;
-							AiBase value2 = baseConfig.Value;
-							(string, object) reference = ("Path", value2.AiController);
-							instance.Error((ELogModule)95, (ELogAuthor)30, "配置的AI控制器不是TsAiController", new ReadOnlySpan<(string, object)>(in reference));
-						}
-						else
-						{
-							TsAiController tsAiController = ActorSystem.Instance.Get(result.ClassStackOnlyPtr, ActorComp.ActorTransform, (AActor)null, true) as TsAiController;
-							((AActor)tsAiController).SetActorTickEnabled(false);
-							TArray<UActorComponent> val5 = ((AActor)tsAiController).K2_GetComponentsByClass(TSubclassOf<UActorComponent>.op_Implicit(UActorComponent.StaticClass()));
-							for (int i = 0; i < val5.Num(); i++)
-							{
-								val5.Get(i).SetComponentTickEnabled(false);
-							}
-							AttachToActorController.Instance.AttachToActor((AActor?)(object)tsAiController, ActorComp.Owner, EDetachType.DestroyExternal, "CharacterAiComponent.LoadUeControllerByConfig", null, (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, bWeldSimulatedBodies: false);
-							SetUeController((AController?)(object)tsAiController, "AiController加载成功");
-						}
-					}
-				}
+				loadPath += "_C";
 			}
-			else
+			long requestId = BeginUeControllerRequest();
+			bool isAlreadyLoaded = ResourceSystem.Instance.CheckAssetLoaded<UClass>(loadPath);
+			ResourceSystem.Instance.LoadAsync<UClass>(loadPath, (Action<UClass, string>)((UClass? result, string _) =>
 			{
-				SetUeController(defaultController, "AiController加载失败，使用默认AIController配置");
-			}
-		}), 100, "js_undefined");
+				//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+				UniTaskExtensions.Forget(OnUeControllerLoaded(result, requestId, loadPath, isAlreadyLoaded));
+			}), 100, "js_undefined");
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003COnUeControllerLoaded_003Ed__65))]
+	private UniTask OnUeControllerLoaded(UClass? result, long requestId, string controllerPath, bool isAlreadyLoaded)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		_003COnUeControllerLoaded_003Ed__65 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.result = result;
+		obj.requestId = requestId;
+		obj.controllerPath = controllerPath;
+		obj.isAlreadyLoaded = isAlreadyLoaded;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnUeControllerLoaded_003Ed__65>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	public void SetAiHateConfig(string configId)
@@ -516,12 +861,17 @@ public class CharacterAiComponent : EntityComponent
 		{
 			foreach (KeyValuePair<int, bool> item in CacheExtraAiSense)
 			{
-				tsAiController.AiController.AiPerception.AddOrRemoveAiSense(item.Key, item.Value);
+				tsAiController.AiController.AiPerception?.AddOrRemoveAiSense(item.Key, item.Value);
 			}
 		}
 		if (!CacheAllEnableAiSense && tsAiController.AiController.AiPerception is AiPerception aiPerception)
 		{
 			aiPerception.SetAiSenseEnableWithoutForbidAllSense(enable: false);
+		}
+		if (!IsEnabled())
+		{
+			CombatLog.Instance.Info(CombatLog.EDebugModule.Ai, ((EntityComponent)this).Entity, "CharacterAiComponent.SetUeController， Ai Component is disable", ("reason", (object)reason));
+			return;
 		}
 		((AController)tsAiController).Possess((APawn)(object)ActorComp.Actor);
 		if (IsActivated)
@@ -532,17 +882,20 @@ public class CharacterAiComponent : EntityComponent
 
 	private void StartUeController()
 	{
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		CombatLog.Instance.Info(CombatLog.EDebugModule.Ai, ((EntityComponent)this).Entity, "CharacterAiComponent.StartUeController", default(ReadOnlySpan<(string, object)>));
-		if (!string.IsNullOrEmpty(CurrentAiBehaviorTree))
+		if (PlayerControlBehaviorTree == null)
 		{
-			ChangeAiBehaviorTree(CurrentAiBehaviorTree);
-		}
-		else if (AiControllerInternal.AiBase.HasValue)
-		{
-			AiBase value = AiControllerInternal.AiBase.Value;
-			ChangeAiBehaviorTree(value.BehaviorTree);
+			if (!string.IsNullOrEmpty(CurrentAiBehaviorTree))
+			{
+				ChangeAiBehaviorTree(CurrentAiBehaviorTree);
+			}
+			else if (AiControllerInternal.AiBase.HasValue)
+			{
+				AiBase value = AiControllerInternal.AiBase.Value;
+				ChangeAiBehaviorTree(value.BehaviorTree);
+			}
 		}
 		TsAiControllerInternal.OnStart();
 		if (GameModeModel.Instance.IsMulti)
@@ -557,6 +910,10 @@ public class CharacterAiComponent : EntityComponent
 			TsAiControllerInternal.获取控制权时();
 		}
 		UeActorComps.Clear();
+		if (PlayerControlBehaviorTree != null)
+		{
+			RunLoadedBehaviorTree(PlayerControlBehaviorTree, null, BehaviorTreeLoadVersion);
+		}
 	}
 
 	public void RestartBehaviorTree()
@@ -571,7 +928,7 @@ public class CharacterAiComponent : EntityComponent
 		}
 	}
 
-	public bool EnableAi(string key)
+	public bool EnableAi(string key, bool restartLogic = true)
 	{
 		if (!DisableKeyMap.TryGetValue(key, out var value) || !DisableKeyMap.Remove(key))
 		{
@@ -585,14 +942,47 @@ public class CharacterAiComponent : EntityComponent
 		{
 			return true;
 		}
-		if (IsAiDriver)
+		((EntityComponent)this).Enable(DisableKey, "CharacterAiComponent.EnableAi");
+		DisableKey = null;
+		AiControllerInternal?.SetEnable(value: true);
+		if (key != "玩家主控权")
+		{
+			TsAiController? tsAiControllerInternal = TsAiControllerInternal;
+			if (tsAiControllerInternal != null && ((UnrealObject)tsAiControllerInternal).IsValid())
+			{
+				CharacterActorComponent? actorComp = ActorComp;
+				if (actorComp != null)
+				{
+					TsBaseCharacter actor = actorComp.Actor;
+					if (((actor != null) ? new bool?(((UnrealObject)actor).IsValid()) : ((bool?)null)) == true && !IsActorUnderControl())
+					{
+						((AController)TsAiControllerInternal).Possess((APawn)(object)ActorComp.Actor);
+						if (IsActivated)
+						{
+							StartUeController();
+						}
+					}
+				}
+			}
+		}
+		if (restartLogic && HasPendingBehaviorTree && PlayerControlBehaviorTree == null)
+		{
+			if (!string.IsNullOrEmpty(CurrentAiBehaviorTree))
+			{
+				LoadAndRunBehaviorTree(CurrentAiBehaviorTree, BehaviorTreeLoadVersion);
+			}
+		}
+		else if (restartLogic && IsAiDriver && IsEnabled())
 		{
 			UBrainComponent brainComponent = ((AAIController)TsAiController).BrainComponent;
 			if (brainComponent != null)
 			{
 				brainComponent.RestartLogic();
-				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnAiEnable);
 			}
+		}
+		if (IsAiDriver && IsEnabled() && ((AAIController)TsAiController).BrainComponent != null)
+		{
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnAiEnable);
 		}
 		CombatLog instance = CombatLog.Instance;
 		Entity entity = ((EntityComponent)this).Entity;
@@ -600,9 +990,6 @@ public class CharacterAiComponent : EntityComponent
 		buffer[0] = ("enabled", true);
 		buffer[1] = ("key", key);
 		instance.Info(CombatLog.EDebugModule.Ai, entity, "CharacterAiComponent.SetEnable", buffer);
-		((EntityComponent)this).Enable(DisableKey, "CharacterAiComponent.EnableAi");
-		DisableKey = null;
-		AiControllerInternal?.SetEnable(value: true);
 		return true;
 	}
 
@@ -615,7 +1002,7 @@ public class CharacterAiComponent : EntityComponent
 			buffer[0] = ("entity", ((object)((EntityComponent)this).Entity).GetType().Name);
 			buffer[1] = ("PbDataId", ConfigId);
 			buffer[2] = ("Key", key);
-			instance.Warn((ELogModule)95, (ELogAuthor)30, "[CharacterAiComponent] 重复使用关闭Ai的Key", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)30, "[CharacterAiComponent] 重复使用关闭Ai的Key", (ReadOnlySpan<(string, object)>)buffer);
 			ClearBehaviorTreeBubble();
 			return;
 		}
@@ -652,7 +1039,7 @@ public class CharacterAiComponent : EntityComponent
 		CacheExtraAiSense[aiSenseId] = enable;
 		if (TsAiControllerInternal != null)
 		{
-			TsAiControllerInternal.AiController.AiPerception.AddOrRemoveAiSense(aiSenseId, enable);
+			TsAiControllerInternal.AiController.AiPerception?.AddOrRemoveAiSense(aiSenseId, enable);
 		}
 	}
 
@@ -677,6 +1064,7 @@ public class CharacterAiComponent : EntityComponent
 
 	public void RemoveTsAiController()
 	{
+		CancelUeControllerRequest();
 		if (ObjectUtils.IsValid((UObject)(object)TsAiControllerInternal))
 		{
 			if (AttachToActorModel.Instance.GetEntityIdByActor((AActor)(object)TsAiControllerInternal) != 0)
@@ -735,84 +1123,120 @@ public class CharacterAiComponent : EntityComponent
 
 	private void LoadAndRunBehaviorTree(string path, int loadVersion)
 	{
-		if (string.IsNullOrEmpty(path) || !IsActivated || TsAiControllerInternal == null)
+		if (string.IsNullOrEmpty(path) || !IsActivated || TsAiControllerInternal == null || BehaviorTreeLoadVersion != loadVersion || LoadingBehaviorTreeVersion == loadVersion)
 		{
 			return;
 		}
+		LoadingBehaviorTreeVersion = loadVersion;
 		TsAiController aiController = TsAiControllerInternal;
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 		buffer[0] = ("Id", AiControllerInternal?.CharActorComp?.CreatureData.GetPbDataId());
 		buffer[1] = ("Path", path);
 		buffer[2] = ("LoadId", loadVersion);
-		instance.Info((ELogModule)95, (ELogAuthor)30, "准备加载行为树AI", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)97, (ELogAuthor)30, "准备加载行为树AI", (ReadOnlySpan<(string, object)>)buffer);
 		ResourceSystem.Instance.LoadAsync<UBehaviorTree>(path, (Action<UBehaviorTree, string>)((UBehaviorTree? behaviorTree, string _) =>
 		{
+			if (LoadingBehaviorTreeVersion == loadVersion)
+			{
+				LoadingBehaviorTreeVersion = null;
+			}
 			if (BehaviorTreeLoadVersion == loadVersion && IsActivated && !(CurrentAiBehaviorTree != path) && TsAiControllerInternal == aiController)
 			{
 				if (behaviorTree == null || !((UnrealObject)behaviorTree).IsValid())
 				{
+					HasPendingBehaviorTree = false;
+					PendingCommonBtOverride = null;
 					Log instance2 = Log.Instance;
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("PbDataId", AiControllerInternal.CharActorComp.CreatureData.GetPbDataId());
 					buffer2[1] = ("Path", path);
-					instance2.Error((ELogModule)95, (ELogAuthor)51, "加载行为树AI资源失败", (ReadOnlySpan<(string, object)>)buffer2);
-					PendingCommonBtOverride = null;
-				}
-				else
-				{
-					if (TsAiControllerInternal.SetupBehaviorTree(behaviorTree))
+					instance2.Error((ELogModule)97, (ELogAuthor)43, "[BehaviorTree] 加载行为树AI资源失败，取消本次切换", (ReadOnlySpan<(string, object)>)buffer2);
+					UBrainComponent brainComponent = ((AAIController)aiController).BrainComponent;
+					if (IsEnabled() && IsAiDriver && IsActorUnderControl() && brainComponent != null && !brainComponent.IsRunning())
 					{
-						Log instance3 = Log.Instance;
-						_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
-						buffer3[0] = ("Id", AiControllerInternal.CharActorComp.CreatureData.GetPbDataId());
-						buffer3[1] = ("TreeName", behaviorTree);
-						buffer3[2] = ("LoadId", loadVersion);
-						instance3.Info((ELogModule)95, (ELogAuthor)30, "开始运行行为树AI", (ReadOnlySpan<(string, object)>)buffer3);
-						BrainComponent = ((AAIController)TsAiControllerInternal).BrainComponent;
-						UBrainComponent? brainComponent = BrainComponent;
-						if (brainComponent != null)
-						{
-							((UActorComponent)brainComponent).SetComponentTickEnabled(false);
-						}
-						TryInitPendingCommonBt(path);
-						Log instance4 = Log.Instance;
-						_003C_003Ey__InlineArray4<(string, object)> buffer4 = default;
-						ref(string, object) reference = ref buffer4[0];
-						CharacterActorComponent? actorComp = ActorComp;
-						object item;
-						if (actorComp == null)
-						{
-							item = null;
-						}
-						else
-						{
-							TsBaseCharacter actor = actorComp.Actor;
-							item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
-						}
-						reference = ("EntityName", item);
-						buffer4[1] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-						buffer4[2] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-						buffer4[3] = ("BehaviorTree", ((UnrealUObject)behaviorTree).GetName());
-						instance4.Info((ELogModule)27, (ELogAuthor)116, "[OnRunBehaviorTree链路] CharacterAiComponent派发事件", (ReadOnlySpan<(string, object)>)buffer4);
-						EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRunBehaviorTree);
-						if (GlobalData.IsPlayInEditor)
-						{
-							TsCharacterDebugComponent tsCharacterDebugComponent = AiControllerInternal.CharActorComp.Actor.TsCharacterDebugComponent;
-							if (tsCharacterDebugComponent != null)
-							{
-								tsCharacterDebugComponent.BehaviorTree = behaviorTree;
-							}
-						}
-						if (IsActivated)
-						{
-							HandleRealAiStart();
-						}
+						brainComponent.RestartLogic();
 					}
-					RandomNodesInTree.Clear();
+				}
+				else if (IsEnabled() && IsActorUnderControl())
+				{
+					RunLoadedBehaviorTree(behaviorTree, path, loadVersion);
 				}
 			}
 		}), 100, "js_undefined");
+	}
+
+	private bool RunLoadedBehaviorTree(UBehaviorTree behaviorTree, string? path, int loadVersion)
+	{
+		if (!IsActivated || !IsEnabled() || !IsActorUnderControl() || !((UnrealObject)behaviorTree).IsValid())
+		{
+			return false;
+		}
+		TsAiController tsAiControllerInternal = TsAiControllerInternal;
+		bool flag = tsAiControllerInternal.SetupBehaviorTree(behaviorTree);
+		if (!flag && !tsAiControllerInternal.IsBehaviorTreeRunning(behaviorTree))
+		{
+			return false;
+		}
+		if (!IsActivated || TsAiControllerInternal != tsAiControllerInternal || BehaviorTreeLoadVersion != loadVersion)
+		{
+			return false;
+		}
+		if (path != null && CurrentAiBehaviorTree == path)
+		{
+			HasPendingBehaviorTree = false;
+		}
+		if (!flag)
+		{
+			return true;
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("Id", AiControllerInternal.CharActorComp.CreatureData.GetPbDataId());
+		buffer[1] = ("TreeName", behaviorTree);
+		buffer[2] = ("LoadId", loadVersion);
+		instance.Info((ELogModule)97, (ELogAuthor)30, "开始运行行为树AI", (ReadOnlySpan<(string, object)>)buffer);
+		BrainComponent = ((AAIController)TsAiControllerInternal).BrainComponent;
+		UBrainComponent? brainComponent = BrainComponent;
+		if (brainComponent != null)
+		{
+			((UActorComponent)brainComponent).SetComponentTickEnabled(false);
+		}
+		if (path != null)
+		{
+			TryInitPendingCommonBt(path);
+		}
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+		ref(string, object) reference = ref buffer2[0];
+		CharacterActorComponent? actorComp = ActorComp;
+		object item;
+		if (actorComp == null)
+		{
+			item = null;
+		}
+		else
+		{
+			TsBaseCharacter actor = actorComp.Actor;
+			item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
+		}
+		reference = ("EntityName", item);
+		buffer2[1] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
+		buffer2[2] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
+		buffer2[3] = ("BehaviorTree", ((UnrealUObject)behaviorTree).GetName());
+		instance2.Info((ELogModule)27, (ELogAuthor)116, "[OnRunBehaviorTree链路] CharacterAiComponent派发事件", (ReadOnlySpan<(string, object)>)buffer2);
+		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRunBehaviorTree);
+		if (GlobalData.IsPlayInEditor)
+		{
+			TsCharacterDebugComponent tsCharacterDebugComponent = AiControllerInternal.CharActorComp.Actor.TsCharacterDebugComponent;
+			if (tsCharacterDebugComponent != null)
+			{
+				tsCharacterDebugComponent.BehaviorTree = behaviorTree;
+			}
+		}
+		HandleRealAiStart();
+		RandomNodesInTree.Clear();
+		return true;
 	}
 
 	private void HandleRealAiStart()
@@ -909,26 +1333,27 @@ public class CharacterAiComponent : EntityComponent
 
 	public void TrySetLevelAiController()
 	{
-		AController currentController = ((APawn)ActorComp.Actor).GetController();
+		long requestId = BeginUeControllerRequest();
 		ResourceSystem.Instance.LoadAsync<UClass>("/Game/Aki/AI/AINPC/Common/AIC_CommonNPC.AIC_CommonNPC_C", (Action<UClass, string>)((UClass? result, string _) =>
 		{
-			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			if (result != null && ((UnrealObject)result).IsValid())
+			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+			if (IsCurrentUeControllerRequest(requestId) && result != null && ((UnrealObject)result).IsValid())
 			{
-				if (currentController != null)
+				AController controller = ((APawn)ActorComp.Actor).GetController();
+				if (controller != null && ((UnrealObject)controller).IsValid())
 				{
-					UClassStackOnlyPtr val = ((UnrealUObject)currentController).GetClass();
+					UClassStackOnlyPtr val = ((UnrealUObject)controller).GetClass();
 					if (val.GetFName() == ((UnrealUObject)result).GetFName())
 					{
-						SetUeController(currentController);
+						SetUeController(controller);
 						return;
 					}
 				}
@@ -937,7 +1362,7 @@ public class CharacterAiComponent : EntityComponent
 				{
 					if (!(UKuroStaticLibrary.GetDefaultObject(result.ClassStackOnlyPtr) is TsAiController))
 					{
-						Log.Instance.Error((ELogModule)95, (ELogAuthor)30, "配置的AI控制器不是TsAiController", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/AI/AINPC/Common/AIC_CommonNPC.AIC_CommonNPC_C")));
+						Log.Instance.Error((ELogModule)97, (ELogAuthor)30, "配置的AI控制器不是TsAiController", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/AI/AINPC/Common/AIC_CommonNPC.AIC_CommonNPC_C")));
 					}
 					else
 					{
@@ -1151,7 +1576,8 @@ public class CharacterAiComponent : EntityComponent
 			}
 			CurrentAiBehaviorTree = path;
 			int loadVersion = ++BehaviorTreeLoadVersion;
-			if (IsActivated && TsAiControllerInternal != null)
+			HasPendingBehaviorTree = true;
+			if (IsActivated && TsAiControllerInternal != null && PlayerControlBehaviorTree == null)
 			{
 				LoadAndRunBehaviorTree(path, loadVersion);
 			}
@@ -1176,6 +1602,8 @@ public class CharacterAiComponent : EntityComponent
 		CurrentAiBehaviorTree = null;
 		PendingCommonBtOverride = null;
 		BehaviorTreeLoadVersion++;
+		HasPendingBehaviorTree = false;
+		LoadingBehaviorTreeVersion = null;
 		if (IsActivated && TsAiControllerInternal != null)
 		{
 			StartUeController();
@@ -1320,6 +1748,109 @@ public class CharacterAiComponent : EntityComponent
 		return true;
 	}
 
+	public void SetAiEnableByPlayerControl(bool enable, bool restartLogic = true)
+	{
+		CreatureDataComponent component = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
+		if (!component.IsRole() || component.IsAutoRole())
+		{
+			return;
+		}
+		if (enable)
+		{
+			EnableAi("玩家主控权", restartLogic);
+			return;
+		}
+		((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>()?.EndPlayerAiInput();
+		((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>()?.RemovePlayerAISightTarget();
+		DisableAi("玩家主控权");
+		if (PlayerControlBehaviorTree != null)
+		{
+			if (PlayerControlRestoreAiConfigDisable && !DisableKeyMap.ContainsKey("Ai Config"))
+			{
+				DisableAi("Ai Config");
+			}
+			PlayerControlRestoreAiConfigDisable = false;
+			PlayerControlBehaviorTree = null;
+			BehaviorTreeLoadVersion++;
+		}
+	}
+
+	public bool CanStartPlayerBehaviorTree()
+	{
+		if (IsActivated)
+		{
+			CharacterActorComponent? actorComp = ActorComp;
+			if (actorComp != null && actorComp.CreatureData.IsRole() && !ActorComp.CreatureData.IsAutoRole())
+			{
+				foreach (string key in DisableKeyMap.Keys)
+				{
+					if (key != "玩家主控权" && key != "Ai Config")
+					{
+						return false;
+					}
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public bool PerformPossess(UBehaviorTree behaviorTree)
+	{
+		if (!((UnrealObject)behaviorTree).IsValid() || !CanStartPlayerBehaviorTree())
+		{
+			return false;
+		}
+		PlayerControlBehaviorTree = behaviorTree;
+		PlayerControlSessionId++;
+		BehaviorTreeLoadVersion++;
+		PlayerControlRestoreAiConfigDisable = DisableKeyMap.ContainsKey("Ai Config");
+		if (PlayerControlRestoreAiConfigDisable)
+		{
+			EnableAi("Ai Config", restartLogic: false);
+		}
+		SetAiEnableByPlayerControl(enable: true, restartLogic: false);
+		PerformPossess();
+		if (IsActorUnderControl())
+		{
+			return TsAiControllerInternal.IsBehaviorTreeRunning(behaviorTree);
+		}
+		return false;
+	}
+
+	public void PerformPossess()
+	{
+		if (IsEnabled() && !IsActorUnderControl())
+		{
+			CheckAndInitTsAiController();
+			SwitchControl(control: true);
+			StartUeController();
+		}
+	}
+
+	public bool HasAiConfig()
+	{
+		return !DisableKeyMap.ContainsKey("Ai Config");
+	}
+
+	public bool IsActorUnderControl()
+	{
+		TsAiController? tsAiControllerInternal = TsAiControllerInternal;
+		if (tsAiControllerInternal != null && ((UnrealObject)tsAiControllerInternal).IsValid())
+		{
+			CharacterActorComponent? actorComp = ActorComp;
+			if (actorComp != null)
+			{
+				TsBaseCharacter actor = actorComp.Actor;
+				if (((actor != null) ? new bool?(((UnrealObject)actor).IsValid()) : ((bool?)null)) == true)
+				{
+					return (object)((APawn)ActorComp.Actor).GetController() == TsAiControllerInternal;
+				}
+			}
+		}
+		return false;
+	}
+
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
@@ -1340,6 +1871,14 @@ public class CharacterAiComponent : EntityComponent
 			AiControllerInternal = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AiControllerInternal), "AiControllerInternal"))
+		{
+			return false;
+		}
+		if (characterAiComponent.PendingAiCtrlInternal == null)
+		{
+			PendingAiCtrlInternal = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PendingAiCtrlInternal), "PendingAiCtrlInternal"))
 		{
 			return false;
 		}
@@ -1369,6 +1908,14 @@ public class CharacterAiComponent : EntityComponent
 			StateMachineComp = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)StateMachineComp), "StateMachineComp"))
+		{
+			return false;
+		}
+		if (characterAiComponent.WaterMoveComp == null)
+		{
+			WaterMoveComp = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)WaterMoveComp), "WaterMoveComp"))
 		{
 			return false;
 		}
@@ -1421,6 +1968,18 @@ public class CharacterAiComponent : EntityComponent
 		IsDebugDraw = characterAiComponent.IsDebugDraw;
 		CurrentAiBehaviorTree = characterAiComponent.CurrentAiBehaviorTree;
 		BehaviorTreeLoadVersion = characterAiComponent.BehaviorTreeLoadVersion;
+		HasPendingBehaviorTree = characterAiComponent.HasPendingBehaviorTree;
+		LoadingBehaviorTreeVersion = characterAiComponent.LoadingBehaviorTreeVersion;
+		if (characterAiComponent.PlayerControlBehaviorTree == null)
+		{
+			PlayerControlBehaviorTree = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PlayerControlBehaviorTree), "PlayerControlBehaviorTree"))
+		{
+			return false;
+		}
+		PlayerControlSessionId = characterAiComponent.PlayerControlSessionId;
+		PlayerControlRestoreAiConfigDisable = characterAiComponent.PlayerControlRestoreAiConfigDisable;
 		if (characterAiComponent.PendingCommonBtOverride == null)
 		{
 			PendingCommonBtOverride = null;

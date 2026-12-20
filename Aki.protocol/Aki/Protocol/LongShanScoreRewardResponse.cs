@@ -13,13 +13,13 @@ public sealed class LongShanScoreRewardResponse : IMessage<LongShanScoreRewardRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 2;
+	public const int ErrorFieldNumber = 1;
 
 	private ErrorCode error_;
 
-	public const int ScoreRewardedIdsFieldNumber = 9;
+	public const int ScoreRewardedIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_scoreRewardedIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_scoreRewardedIds_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> scoreRewardedIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class LongShanScoreRewardResponse : IMessage<LongShanScoreRewardRe
 	{
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Error);
 		}
 		scoreRewardedIds_.WriteTo(ref output, _repeated_scoreRewardedIds_codec);
@@ -205,11 +205,11 @@ public sealed class LongShanScoreRewardResponse : IMessage<LongShanScoreRewardRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				Error = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-			case 74u:
+			case 40u:
+			case 42u:
 				scoreRewardedIds_.AddEntriesFrom(ref input, _repeated_scoreRewardedIds_codec);
 				break;
 			}

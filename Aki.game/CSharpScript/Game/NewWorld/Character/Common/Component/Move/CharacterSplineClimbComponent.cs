@@ -167,7 +167,7 @@ public class CharacterSplineClimbComponent : EntityComponent
 		buffer[3] = ("WallSplineLength", splineRuntime.WallSpline.GetSplineLength());
 		buffer[4] = ("SplineLocation", splineRuntime.SourceSpline.SplineTransform.GetLocation());
 		buffer[5] = ("ActorLocation", ActorComp.ActorLocationProxy);
-		instance.Info((ELogModule)83, (ELogAuthor)83, "开始样条跑墙", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)83, "开始样条跑墙", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void ExitSplineClimb(string reason, bool tryChangeState = true, bool jumpExit = true)
@@ -222,7 +222,7 @@ public class CharacterSplineClimbComponent : EntityComponent
 		buffer[4] = ("bChangeState", flag2);
 		buffer[5] = ("bToFall", flag);
 		buffer[6] = ("hasClimbComp", ClimbComp != null);
-		instance.Info((ELogModule)83, (ELogAuthor)83, "退出样条跑墙", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)83, "退出样条跑墙", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void OnExitSplineClimbState(bool falling)
@@ -381,7 +381,7 @@ public class CharacterSplineClimbComponent : EntityComponent
 
 	private void OnPositionStateChange(ECharPositionState oldPositionState, ECharPositionState newPositionState)
 	{
-		StateChangeExit = true;
+		StateChangeExit = newPositionState != ECharPositionState.Climb;
 	}
 
 	private void MoveToTarget(float deltaSeconds)
@@ -554,7 +554,7 @@ public class CharacterSplineClimbComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("distance", num5);
 				buffer[1] = ("maxDistance", num);
-				instance.Warn((ELogModule)83, (ELogAuthor)83, "[CharacterSplineClimbComponent] 未检测到墙壁", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)85, (ELogAuthor)83, "[CharacterSplineClimbComponent] 未检测到墙壁", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (num5 >= num)
 			{
@@ -622,7 +622,7 @@ public class CharacterSplineClimbComponent : EntityComponent
 		BP_SplineClimbConfig_C bP_SplineClimbConfig_C = ResourceSystem.Instance.Load<BP_SplineClimbConfig_C>(text, "js_undefined");
 		if (bP_SplineClimbConfig_C == null || !((UnrealObject)bP_SplineClimbConfig_C).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)83, "[CharacterSplineClimbComponent] 获取样条跑墙DA参数失败", new ReadOnlySpan<(string, object)>(("DaPath", (object)text)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)83, "[CharacterSplineClimbComponent] 获取样条跑墙DA参数失败", new ReadOnlySpan<(string, object)>(("DaPath", (object)text)));
 			return new SplineClimbParams();
 		}
 		return CommonParams = new SplineClimbParams(bP_SplineClimbConfig_C);

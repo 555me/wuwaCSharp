@@ -11,11 +11,11 @@ public sealed class RTimeStopInstRequest : IMessage<RTimeStopInstRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlagFieldNumber = 13;
+	public const int FlagFieldNumber = 4;
 
 	private bool flag_;
 
-	public const int DurationFieldNumber = 10;
+	public const int DurationFieldNumber = 6;
 
 	private int duration_;
 
@@ -151,15 +151,15 @@ public sealed class RTimeStopInstRequest : IMessage<RTimeStopInstRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Duration != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(Duration);
-		}
 		if (Flag)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(Flag);
+		}
+		if (Duration != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Duration);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RTimeStopInstRequest : IMessage<RTimeStopInstRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				Duration = input.ReadInt32();
-				break;
-			case 104u:
+			case 32u:
 				Flag = input.ReadBool();
+				break;
+			case 48u:
+				Duration = input.ReadInt32();
 				break;
 			}
 		}

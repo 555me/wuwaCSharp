@@ -15,7 +15,7 @@ public sealed class RacingBetMatchRoundActionRequest : IMessage<RacingBetMatchRo
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 4;
+	public const int LegMatchIdFieldNumber = 11;
 
 	private int legMatchId_;
 
@@ -180,7 +180,7 @@ public sealed class RacingBetMatchRoundActionRequest : IMessage<RacingBetMatchRo
 	{
 		if (LegMatchId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(LegMatchId);
 		}
 		if (ActivityId != 0)
@@ -264,7 +264,7 @@ public sealed class RacingBetMatchRoundActionRequest : IMessage<RacingBetMatchRo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 88u:
 				LegMatchId = input.ReadInt32();
 				break;
 			case 112u:

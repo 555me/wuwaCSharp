@@ -43,7 +43,6 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 [TickController(0)]
 public class GameModeController : ControllerBase
@@ -53,7 +52,7 @@ public class GameModeController : ControllerBase
 	private sealed class _003C_003Ec
 	{
 		[StructLayout(LayoutKind.Auto)]
-		private struct _003C_003CLoad_003Eb__26_12_003Ed : IAsyncStateMachine
+		private struct _003C_003CLoad_003Eb__35_12_003Ed : IAsyncStateMachine
 		{
 			public int _003C_003E1__state;
 
@@ -102,7 +101,7 @@ public class GameModeController : ControllerBase
 								{
 									if (!flag)
 									{
-										Log.Instance.Error((ELogModule)82, (ELogAuthor)3, "加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
+										Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
 									}
 								}));
 								list2.Add(val2.Promise);
@@ -120,7 +119,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003C_003CLoad_003Eb__26_12_003Ed>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003C_003CLoad_003Eb__35_12_003Ed>(ref val, ref this);
 							return;
 						}
 						goto IL_00fa;
@@ -162,7 +161,7 @@ public class GameModeController : ControllerBase
 		}
 
 		[StructLayout(LayoutKind.Auto)]
-		private struct _003C_003CLoad_003Eb__26_9_003Ed : IAsyncStateMachine
+		private struct _003C_003CLoad_003Eb__35_9_003Ed : IAsyncStateMachine
 		{
 			public int _003C_003E1__state;
 
@@ -194,7 +193,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CLoad_003Eb__26_9_003Ed>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CLoad_003Eb__35_9_003Ed>(ref val, ref this);
 							return;
 						}
 					}
@@ -237,84 +236,84 @@ public class GameModeController : ControllerBase
 
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TTimerAction _003C_003E9__26_1;
+		public static TTimerAction _003C_003E9__35_1;
 
-		public static Action<bool> _003C_003E9__26_14;
+		public static Action<bool> _003C_003E9__35_14;
 
-		public static Func<UniTask<bool>> _003C_003E9__26_9;
+		public static Func<UniTask<bool>> _003C_003E9__35_9;
 
-		public static Func<UniTask<bool>> _003C_003E9__26_12;
+		public static Func<UniTask<bool>> _003C_003E9__35_12;
 
-		public static SequenceStep _003C_003E9__44_3;
+		public static SequenceStep _003C_003E9__53_3;
 
-		public static Comparison<(string, int)> _003C_003E9__54_0;
+		public static Comparison<(string, int)> _003C_003E9__63_0;
 
-		public static TTimerAction _003C_003E9__54_2;
+		public static TTimerAction _003C_003E9__63_2;
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__65_0;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__74_0;
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__80_1;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__89_1;
 
-		public static Action _003C_003E9__80_0;
+		public static Action _003C_003E9__89_0;
 
-		internal void _003CLoad_003Eb__26_1(float _)
+		internal void _003CLoad_003Eb__35_1(float _)
 		{
 			WorldController.Instance.ManuallyGarbageCollection(EGarbageCollectionReason.InLoading);
 			WorldController.Instance.ForceGarbageCollection(bFullPurge: false);
 		}
 
-		internal void _003CLoad_003Eb__26_14(bool _)
+		internal void _003CLoad_003Eb__35_14(bool _)
 		{
 			WorldModel.Instance.SetMapDone(value: true);
 			GameModeModel.Instance.RemoveLoadMapHandle("GameModeController.Load");
 			EventSystem.Instance.Emit(EEventName.AfterLoadMap);
 		}
 
-		[AsyncStateMachine(typeof(_003C_003CLoad_003Eb__26_9_003Ed))]
-		internal UniTask<bool> _003CLoad_003Eb__26_9()
+		[AsyncStateMachine(typeof(_003C_003CLoad_003Eb__35_9_003Ed))]
+		internal UniTask<bool> _003CLoad_003Eb__35_9()
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CLoad_003Eb__26_9_003Ed obj = default;
+			_003C_003CLoad_003Eb__35_9_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CLoad_003Eb__26_9_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CLoad_003Eb__35_9_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 
-		[AsyncStateMachine(typeof(_003C_003CLoad_003Eb__26_12_003Ed))]
-		internal UniTask<bool> _003CLoad_003Eb__26_12()
+		[AsyncStateMachine(typeof(_003C_003CLoad_003Eb__35_12_003Ed))]
+		internal UniTask<bool> _003CLoad_003Eb__35_12()
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CLoad_003Eb__26_12_003Ed obj = default;
+			_003C_003CLoad_003Eb__35_12_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CLoad_003Eb__26_12_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CLoad_003Eb__35_12_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 
-		internal UniTask _003CNormalSwitchDataLayerInternal_003Eb__44_3(SequenceContext _)
+		internal UniTask _003CNormalSwitchDataLayerInternal_003Eb__53_3(SequenceContext _)
 		{
 			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
 			CreatureController.Instance.CreateEntityFromPending((EAddEntityType)1);
 			return UniTask.CompletedTask;
 		}
 
-		internal int _003CPrintLoadDetail_003Eb__54_0((string, int) a, (string, int) b)
+		internal int _003CPrintLoadDetail_003Eb__63_0((string, int) a, (string, int) b)
 		{
 			return b.Item2.CompareTo(a.Item2);
 		}
 
-		internal void _003CPrintLoadDetail_003Eb__54_2(float _)
+		internal void _003CPrintLoadDetail_003Eb__63_2(float _)
 		{
 			FThinkingAnalyticsForCSharp.Flush(21);
 		}
 
-		internal void _003CChangeDataLayerFinishRequest_003Eb__65_0(IMessage? msg, CallbackStatus? _)
+		internal void _003CChangeDataLayerFinishRequest_003Eb__74_0(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -323,15 +322,15 @@ public class GameModeController : ControllerBase
 			ChangeDataLayerFinishResponse val = (ChangeDataLayerFinishResponse)msg;
 			if ((int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20475);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 29509);
 			}
 		}
 
-		internal void _003COpenLoading_003Eb__80_0()
+		internal void _003COpenLoading_003Eb__89_0()
 		{
 			TeleportFlowEndRequest val = TeleportFlowEndRequest.Create();
 			val.FlowName = GameModeModel.Instance.TravelMp4Path ?? "";
-			Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -342,13 +341,13 @@ public class GameModeController : ControllerBase
 				{
 					Log instance = Log.Instance;
 					(string, object) reference = ("ErrorCode", (val2 != null) ? new Nullable(val2.Code) : ((Nullable)null));
-					instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(in reference));
+					instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(in reference));
 				}
 				GameModeModel.Instance.VideoStartPromise.SetResult(value: true);
 			}), 0);
 		}
 
-		internal void _003COpenLoading_003Eb__80_1(IMessage? msg, CallbackStatus? _)
+		internal void _003COpenLoading_003Eb__89_1(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -359,14 +358,14 @@ public class GameModeController : ControllerBase
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("ErrorCode", (val != null) ? new Nullable(val.Code) : ((Nullable)null));
-				instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			GameModeModel.Instance.VideoStartPromise.SetResult(value: true);
 		}
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass15_0
+	private sealed class _003C_003Ec__DisplayClass24_0
 	{
 		public int index;
 
@@ -376,13 +375,13 @@ public class GameModeController : ControllerBase
 
 		internal void _003CExecuteBlockerWithTimeout_003Eb__0(float _)
 		{
-			Log.Instance.Warn((ELogModule)82, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行超时 ({timeout}ms)，强制继续", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)84, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行超时 ({timeout}ms)，强制继续", default(ReadOnlySpan<(string, object)>));
 			timeoutSource.TrySetResult();
 		}
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass26_0
+	private sealed class _003C_003Ec__DisplayClass35_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CLoad_003Eb__0_003Ed : IAsyncStateMachine
@@ -391,7 +390,7 @@ public class GameModeController : ControllerBase
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass26_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass35_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -752,7 +751,7 @@ public class GameModeController : ControllerBase
 				//IL_2073: Unknown result type (might be due to invalid IL or missing references)
 				//IL_2075: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass26_0 CS_0024_003C_003E8__locals133 = _003C_003E4__this;
+				_003C_003Ec__DisplayClass35_0 CS_0024_003C_003E8__locals133 = _003C_003E4__this;
 				bool result;
 				try
 				{
@@ -762,7 +761,7 @@ public class GameModeController : ControllerBase
 					Nullable bornLocation;
 					UniTask val3;
 					Nullable val4;
-					_003C_003Ec__DisplayClass26_0 obj;
+					_003C_003Ec__DisplayClass35_0 obj;
 					LoadGroup loadGroup;
 					int relativeProgress;
 					bool flag;
@@ -971,7 +970,7 @@ public class GameModeController : ControllerBase
 						}
 						IL_07d8:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待进入目标场景(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待进入目标场景(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_0800;
 						IL_016b:
 						val2.GetResult();
@@ -1031,14 +1030,14 @@ public class GameModeController : ControllerBase
 						CreatureController.Instance.RegisterClientEntityStreamingStateChangedHandle();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:OpenLevel End");
 						UiManager.Instance.UnLockOpen();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)10, "加载场景:恢复网络消息处理", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)10, "加载场景:恢复网络消息处理", default(ReadOnlySpan<(string, object)>));
 						Net.Instance.ResumeAllNotifyCallback();
 						LevelSequencePlayer.SetBanned(value: false);
 						LguiEventSystemManager.Instance.RefreshCurrentInputModule();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:加载地图(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:加载地图(完成)", default(ReadOnlySpan<(string, object)>));
 						LoadingController.Instance.SetProgress(30);
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.OpenLevelEnd;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(开始)", default(ReadOnlySpan<(string, object)>));
 						val2 = CS_0024_003C_003E8__locals133.gameModeModel.AfterJoinSceneNotifyPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1050,7 +1049,7 @@ public class GameModeController : ControllerBase
 						goto IL_09bb;
 						IL_0800:
 						ActorSystem.Instance.State = (EActorSystemState)1;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:加载地图，BeginLoadMap完成", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:加载地图，BeginLoadMap完成", default(ReadOnlySpan<(string, object)>));
 						val2 = CS_0024_003C_003E8__locals133.gameModeModel.OpenLevelPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1062,7 +1061,7 @@ public class GameModeController : ControllerBase
 						goto IL_088c;
 						IL_12cc:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待地板消失(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待地板消失(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_12f4;
 						IL_1f4f:
 						val.GetResult();
@@ -1077,7 +1076,7 @@ public class GameModeController : ControllerBase
 						}
 						goto IL_1fb6;
 						IL_12f4:
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:加载编队(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:加载编队(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:LoadFormation Start");
 						val4 = SceneTeamModel.Instance.LoadTeamPromise?.Promise;
 						val3 = (val4.HasValue ? UniTask<bool>.op_Implicit(val4.GetValueOrDefault()) : UniTask.CompletedTask);
@@ -1092,20 +1091,20 @@ public class GameModeController : ControllerBase
 						goto IL_13b8;
 						IL_09bb:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(完成)", default(ReadOnlySpan<(string, object)>));
 						FKuroPerfSightHelper.EndExtTag("Load.OpenLevel");
 						CS_0024_003C_003E8__locals133.gameModeModel.OpenLevelProfiler.Stop();
 						obj = CS_0024_003C_003E8__locals133;
 						CS_0024_003C_003E8__locals133.gameModeModel.PreloadProfiler.Restart();
 						FKuroPerfSightHelper.BeginExtTag("Load.Preload");
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.PreloadStart;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:预加载(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:预加载(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:Preload Start");
 						loadGroup = new LoadGroup("Preload阶段");
 						relativeProgress = 5;
 						loadGroup.Add("应用MPC", () =>
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:ApplyMaterialParameterCollection Start");
 							CS_0024_003C_003E8__locals133.gameModeModel.PreloadApplyMaterialParameterCollectionProfiler.Restart();
 							CS_0024_003C_003E8__locals133._003C_003E4__this.ApplyMaterialParameterCollection((IDictionary<int, int>)CS_0024_003C_003E8__locals133.sceneInformation.AreaMpc);
@@ -1129,11 +1128,11 @@ public class GameModeController : ControllerBase
 							}
 							obj.gameModeModel.PreloadApplyMaterialParameterCollectionProfiler.Stop();
 							obj._003C_003E4__this.CreateStat("GameModeController.Load:ApplyMaterialParameterCollection End");
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:应用MPC(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:应用MPC(完成)", default(ReadOnlySpan<(string, object)>));
 						});
 						loadGroup.Add("预加载Common、Entity资源", () =>
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CommonAndEntityAsset Start");
 							CS_0024_003C_003E8__locals133.gameModeModel.PreloadCommonAndEntityProfiler.Restart();
 							CS_0024_003C_003E8__locals133._003C_003E4__this.CheckPreload((bool _) =>
@@ -1162,21 +1161,21 @@ public class GameModeController : ControllerBase
 							}
 							obj.gameModeModel.PreloadCommonAndEntityProfiler.Stop();
 							obj._003C_003E4__this.CreateStat("GameModeController.Load:CommonAndEntityAsset End");
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(完成)", new ReadOnlySpan<(string, object)>(("结果", (object)flag3)));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(完成)", new ReadOnlySpan<(string, object)>(("结果", (object)flag3)));
 						});
 						loadGroup.Add("LoadBattleView", () =>
 						{
 							CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:PreloadBattleViewFromLoading Start");
 							return true;
-						}, [AsyncStateMachine(typeof(_003C_003Ec._003C_003CLoad_003Eb__26_9_003Ed))] () =>
+						}, [AsyncStateMachine(typeof(_003C_003Ec._003C_003CLoad_003Eb__35_9_003Ed))] () =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec._003C_003CLoad_003Eb__26_9_003Ed obj2 = default;
+							_003C_003Ec._003C_003CLoad_003Eb__35_9_003Ed obj2 = default;
 							obj2._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 							obj2._003C_003E1__state = -1;
-							obj2._003C_003Et__builder.Start<_003C_003Ec._003C_003CLoad_003Eb__26_9_003Ed>(ref obj2);
+							obj2._003C_003Et__builder.Start<_003C_003Ec._003C_003CLoad_003Eb__35_9_003Ed>(ref obj2);
 							return obj2._003C_003Et__builder.Task;
 						}, (bool flag3) =>
 						{
@@ -1191,15 +1190,15 @@ public class GameModeController : ControllerBase
 							CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:Controller Preload Start");
 							CS_0024_003C_003E8__locals133.gameModeModel.PreloadControllerProfiler.Restart();
 							return true;
-						}, [AsyncStateMachine(typeof(_003C_003Ec._003C_003CLoad_003Eb__26_12_003Ed))] () =>
+						}, [AsyncStateMachine(typeof(_003C_003Ec._003C_003CLoad_003Eb__35_12_003Ed))] () =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec._003C_003CLoad_003Eb__26_12_003Ed obj2 = default;
+							_003C_003Ec._003C_003CLoad_003Eb__35_12_003Ed obj2 = default;
 							obj2._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 							obj2._003C_003E1__state = -1;
-							obj2._003C_003Et__builder.Start<_003C_003Ec._003C_003CLoad_003Eb__26_12_003Ed>(ref obj2);
+							obj2._003C_003Et__builder.Start<_003C_003Ec._003C_003CLoad_003Eb__35_12_003Ed>(ref obj2);
 							return obj2._003C_003Et__builder.Task;
 						}, (bool flag3) =>
 						{
@@ -1267,16 +1266,16 @@ public class GameModeController : ControllerBase
 						val.GetResult();
 						GameModeModel.Instance.PlayFlowPb = null;
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_2217;
 						IL_21e4:
 						val.GetResult();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CloseLoading End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_2217;
 						IL_2217:
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.CloseLoadingEnd;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:通知服务端加载完成（开始）", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:通知服务端加载完成（开始）", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:SceneLoadingFinishRequest Start");
 						val3 = CreatureController.Instance.SceneLoadingFinishRequest(CS_0024_003C_003E8__locals133.sceneInformation.SceneId);
 						val = val3.GetAwaiter();
@@ -1330,8 +1329,8 @@ public class GameModeController : ControllerBase
 						IL_13b8:
 						val.GetResult();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:LoadFormation End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:加载编队(完成)", default(ReadOnlySpan<(string, object)>));
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:加载编队(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(开始)", default(ReadOnlySpan<(string, object)>));
 						val2 = (BulletModel.Instance.WaitSceneBulletOwnerInit()?.Promise ?? UniTask.FromResult<bool>(true)).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1348,7 +1347,7 @@ public class GameModeController : ControllerBase
 						IL_03b6:
 						if (VideoResUpdate.Instance.GetIsSeparateVideo())
 						{
-							Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "加载场景:开始检查视频资源", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "加载场景:开始检查视频资源", default(ReadOnlySpan<(string, object)>));
 							val2 = QuestResourceModel.Instance.CheckQuestData().GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1426,7 +1425,7 @@ public class GameModeController : ControllerBase
 						}
 						if (GameModeModel.Instance.UseAsBlackScreen)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val3 = LoadingController.Instance.GameModeCloseLoading();
 							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
@@ -1440,7 +1439,7 @@ public class GameModeController : ControllerBase
 						}
 						if (GameModeModel.Instance.PlayTravelMp4)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:等待CG结束(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:等待CG结束(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = GameModeModel.Instance.VideoStartPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1453,7 +1452,7 @@ public class GameModeController : ControllerBase
 						}
 						if (GameModeModel.Instance.UseShowCenterText)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val3 = LoadingController.Instance.GameModeCloseLoading();
 							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
@@ -1467,7 +1466,7 @@ public class GameModeController : ControllerBase
 						}
 						if (GameModeModel.Instance.PlayFlowPb != null)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = GameModeModel.Instance.PlayFlowEndPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1481,7 +1480,7 @@ public class GameModeController : ControllerBase
 						if (GameModeModel.Instance.SpecialTransitionPb != null)
 						{
 							_003CisLoadingMode_003E5__2 = SpecialTransitionController.IsTeleportPbLoadingMode(GameModeModel.Instance.SpecialTransitionPb);
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(开始)", new ReadOnlySpan<(string, object)>(("isLoadingMode", (object)_003CisLoadingMode_003E5__2)));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(开始)", new ReadOnlySpan<(string, object)>(("isLoadingMode", (object)_003CisLoadingMode_003E5__2)));
 							val3 = SpecialTransitionController.Instance.CloseSpecialTransitionLoading();
 							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
@@ -1493,7 +1492,7 @@ public class GameModeController : ControllerBase
 							}
 							goto IL_20aa;
 						}
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CloseLoading Start");
 						val3 = LoadingController.Instance.GameModeCloseLoading();
 						val = val3.GetAwaiter();
@@ -1509,7 +1508,7 @@ public class GameModeController : ControllerBase
 						val.GetResult();
 						goto IL_04bb;
 						IL_04bb:
-						Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "加载场景:完成检查视频资源", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "加载场景:完成检查视频资源", default(ReadOnlySpan<(string, object)>));
 						goto IL_04d8;
 						IL_04d8:
 						CS_0024_003C_003E8__locals133.gameModeModel.OpenLevelProfiler.Restart();
@@ -1520,11 +1519,11 @@ public class GameModeController : ControllerBase
 						LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)3, (ELoadModeReason)8);
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:SetLoadModeInLoading End");
 						AActor.SetKuroNetMode((EKuroNetMode)1);
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)10, "加载场景:暂停网络消息处理并缓存", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)10, "加载场景:暂停网络消息处理并缓存", default(ReadOnlySpan<(string, object)>));
 						Net.Instance.PauseAllNotifyCallback();
 						UiManager.Instance.LockOpen();
 						ALGUIManagerActor.ForceClearBatchDestroyUIBaseActors();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:加载地图(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:加载地图(开始)", default(ReadOnlySpan<(string, object)>));
 						GameModeModel.Instance.AddLoadMapHandle("GameModeController.Load");
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:OpenLevel Start");
 						flag = true;
@@ -1563,7 +1562,7 @@ public class GameModeController : ControllerBase
 						goto IL_0682;
 						IL_1479:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(完成)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133.gameModeModel.CreateEntitiesProfiler.Stop();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CreateEntities End");
 						LoadingController.Instance.SetProgress(80);
@@ -1584,7 +1583,7 @@ public class GameModeController : ControllerBase
 							goto IL_1577;
 						}
 						CS_0024_003C_003E8__locals133.gameModeModel.RenderAssetDone = true;
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)42, "加载场景:编辑器跳过等待Streaming阶段，加速进入场景。你可以在UGS勾选发布模式来恢复等待。", new ReadOnlySpan<(string, object)>(("DoWaitStreamingCompleted", (object)flag2)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)42, "加载场景:编辑器跳过等待Streaming阶段，加速进入场景。你可以在UGS勾选发布模式来恢复等待。", new ReadOnlySpan<(string, object)>(("DoWaitStreamingCompleted", (object)flag2)));
 						goto IL_15b9;
 						IL_1577:
 						val2.GetResult();
@@ -1593,14 +1592,14 @@ public class GameModeController : ControllerBase
 						val.GetResult();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CloseLoading End");
 						CS_0024_003C_003E8__locals133._003C_003E4__this.SetTravelMp4(play: false);
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:等待CG结束(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:等待CG结束(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_2217;
 						IL_1e07:
 						val.GetResult();
 						GameModeModel.Instance.ShowCenterTextFlow = null;
 						GameModeModel.Instance.UseShowCenterText = false;
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_2217;
 						IL_19a3:
 						val.GetResult();
@@ -1609,7 +1608,7 @@ public class GameModeController : ControllerBase
 						IL_15b9:
 						CS_0024_003C_003E8__locals133.gameModeModel.WaitRenderAssetsProfiler.Stop();
 						EventSystem.Instance.Emit(EEventName.FixBornLocation);
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(开始)", default(ReadOnlySpan<(string, object)>));
 						if (CS_0024_003C_003E8__locals133.isSeamlessTravel)
 						{
 							SeamlessTravelController.Instance.SetCurrentEntityAction(CS_0024_003C_003E8__locals133.instanceDungeonConfig.Value);
@@ -1626,7 +1625,7 @@ public class GameModeController : ControllerBase
 						{
 							CS_0024_003C_003E8__locals133._003C_003E4__this.FixBornLocation();
 						}
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(完成)", default(ReadOnlySpan<(string, object)>));
 						RoleTriggerController.Instance.UpdateTransform();
 						CS_0024_003C_003E8__locals133.gameModeModel.AttachStreamingSourcesToActor(RoleTriggerController.Instance.GetMyRoleTriggerOrUndefined());
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.CreateEntityEnd;
@@ -1640,7 +1639,7 @@ public class GameModeController : ControllerBase
 						LevelEventLockInputState.Instance.Unlock();
 						InputDistributeController.Instance.RefreshInputTag();
 						GlobalData.BpEventManager.WorldDoneNotify.Broadcast();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:派发WorldDone事件通知", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:派发WorldDone事件通知", default(ReadOnlySpan<(string, object)>));
 						EventSystem.Instance.Emit(EEventName.WorldDone);
 						val3 = CS_0024_003C_003E8__locals133._003C_003E4__this.ExecuteWorldDoneBlockers();
 						val = val3.GetAwaiter();
@@ -1655,7 +1654,7 @@ public class GameModeController : ControllerBase
 						IL_0c2f:
 						val2.GetResult();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:Preload End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:预加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:预加载(完成)", default(ReadOnlySpan<(string, object)>));
 						LoadingController.Instance.SetProgress(35);
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.PreloadEnd;
 						FKuroPerfSightHelper.EndExtTag("Load.Preload");
@@ -1663,15 +1662,15 @@ public class GameModeController : ControllerBase
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadDataLayerAndSubLevelProfiler.Restart();
 						FKuroPerfSightHelper.BeginExtTag("Load.SetDataLayerAndLoadSubLevel");
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.SetDataLayerAndLoadSubLevelStart;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:检测加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:检测加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:LoadDataLayer Start");
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadDataLayerProfiler.Restart();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.LoadDataLayers(CS_0024_003C_003E8__locals133.sceneInformation);
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadDataLayerProfiler.Stop();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:LoadDataLayer End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:检测加载DataLayer(结束)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:检测加载DataLayer(结束)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.UpdateStreamingQualityLevel();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:检测加载子关卡(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:检测加载子关卡(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:LoadSubLevel Start");
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadSubLevelProfiler.Start();
 						val2 = SubLevelController.Instance.CheckLoadSubLevels(CS_0024_003C_003E8__locals133.sceneInformation).GetAwaiter();
@@ -1687,7 +1686,7 @@ public class GameModeController : ControllerBase
 						val2.GetResult();
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadSubLevelProfiler.Stop();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:LoadSubLevel End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:检测加载子关卡(结束)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:检测加载子关卡(结束)", default(ReadOnlySpan<(string, object)>));
 						LoadingController.Instance.SetProgress(40);
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.SetDataLayerAndLoadSubLevelEnd;
 						FKuroPerfSightHelper.EndExtTag("Load.SetDataLayerAndLoadSubLevel");
@@ -1698,7 +1697,7 @@ public class GameModeController : ControllerBase
 						CS_0024_003C_003E8__locals133.gameModeModel.StartIndependentStreaming();
 						FKuroPerfSightHelper.BeginExtTag("Load.CheckVoxelStreaming");
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.CheckVoxelStreamingStart;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:检测体素流送(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:检测体素流送(开始)", default(ReadOnlySpan<(string, object)>));
 						WorldController.Instance.ManuallyClearStreamingPool();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.AddOrRemoveRenderAssetsQueryViewInfo(CS_0024_003C_003E8__locals133.gameModeModel.BornLocation.Value, 42f);
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CheckVoxelStreamingCompleted Start");
@@ -1732,7 +1731,7 @@ public class GameModeController : ControllerBase
 						if (SeamlessTravelModel.Instance.IsSeamlessTravel)
 						{
 							TimerSystemInstance instance = TimerSystem.Instance;
-							TTimerAction val5 = _003C_003Ec._003C_003E9__26_1;
+							TTimerAction val5 = _003C_003Ec._003C_003E9__35_1;
 							if (val5 == null)
 							{
 								TTimerAction val6 = (float _) =>
@@ -1740,7 +1739,7 @@ public class GameModeController : ControllerBase
 									WorldController.Instance.ManuallyGarbageCollection(EGarbageCollectionReason.InLoading);
 									WorldController.Instance.ForceGarbageCollection(bFullPurge: false);
 								};
-								_003C_003Ec._003C_003E9__26_1 = val6;
+								_003C_003Ec._003C_003E9__35_1 = val6;
 								val5 = val6;
 							}
 							instance.Next(val5, (Stat)null, (string)null);
@@ -1780,7 +1779,7 @@ public class GameModeController : ControllerBase
 						CS_0024_003C_003E8__locals133.gameModeModel.CheckStreamingSourceProfiler.Restart();
 						FKuroPerfSightHelper.BeginExtTag("Load.CheckStreaming");
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.CheckStreamingStart;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)7, "加载场景:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)7, "加载场景:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CheckStreamingCompleted Start");
 						val3 = CS_0024_003C_003E8__locals133._003C_003E4__this.CheckStreamingCompleted(25f, 75);
 						val = val3.GetAwaiter();
@@ -1800,12 +1799,12 @@ public class GameModeController : ControllerBase
 						GameModeModel.Instance.UseAsBlackScreen = false;
 						GameModeModel.Instance.BlackScreenColor = (EFadeInScreenShowType)1;
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_2217;
 						IL_0f84:
 						val.GetResult();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CheckVoxelStreamingCompleted End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:检测体素流送(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:检测体素流送(完成)", default(ReadOnlySpan<(string, object)>));
 						WorldController.Instance.ForceGarbageCollection(bFullPurge: false);
 						LoadingController.Instance.SetProgress(50);
 						CS_0024_003C_003E8__locals133.gameModeModel.LoadingPhase = ELoadingPhase.CheckVoxelStreamingEnd;
@@ -1842,7 +1841,7 @@ public class GameModeController : ControllerBase
 						val2.GetResult();
 						if (CS_0024_003C_003E8__locals133.isSeamlessTravel)
 						{
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待进入目标场景(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待进入目标场景(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = SeamlessTravelModel.Instance.EnterDestinationMapPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1857,7 +1856,7 @@ public class GameModeController : ControllerBase
 						IL_1144:
 						val.GetResult();
 						CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:CheckStreamingCompleted End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)7, "加载场景:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)7, "加载场景:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
 						WorldController.Instance.ForceGarbageCollection(bFullPurge: false);
 						WorldController.Instance.ManuallyResetStreamingPool();
 						LoadingController.Instance.SetProgress(75);
@@ -1873,7 +1872,7 @@ public class GameModeController : ControllerBase
 						CreatureController.Instance.CreateEntityFromPending((EAddEntityType)0);
 						if (CS_0024_003C_003E8__locals133.isSeamlessTravel && SeamlessTravelModel.Instance.UseTreadmill)
 						{
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待地板消失(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待地板消失(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = SeamlessTravelModel.Instance.TransitionFloorUnloadedPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1888,12 +1887,12 @@ public class GameModeController : ControllerBase
 						IL_2120:
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
 						GameModeModel.Instance.SpecialTransitionPb = null;
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_2217;
 					}
 					val.GetResult();
 					CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load:SceneLoadingFinishRequest End");
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:通知服务端加载完成（完成）", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:通知服务端加载完成（完成）", default(ReadOnlySpan<(string, object)>));
 					InstanceDungeon value = GameModeModel.Instance.InstanceDungeon.Value;
 					int mapConfigId = value.MapConfigId;
 					value = GameModeModel.Instance.InstanceDungeon.Value;
@@ -1901,9 +1900,9 @@ public class GameModeController : ControllerBase
 					Vector inputP = Vector.Create((IVector)(object)CS_0024_003C_003E8__locals133.gameModeModel.BornLocation.Value);
 					if (!UnopenedAreaController.Instance.OnCheckUnopenedArea(inputP, mapConfigId, id))
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:检测到处于未开放区域，请求传送", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:检测到处于未开放区域，请求传送", default(ReadOnlySpan<(string, object)>));
 						UnOpenedAreaPullbackRequest val7 = UnOpenedAreaPullbackRequest.Create();
-						Net.Instance.Call((ERequestMessageId)17532, (IMessage)(object)val7, (Action<IMessage, CallbackStatus>)null, 0);
+						Net.Instance.Call((ERequestMessageId)29247, (IMessage)(object)val7, (Action<IMessage, CallbackStatus>)null, 0);
 					}
 					AkiMapSource mapConfig = GameModeModel.Instance.MapConfig;
 					if (mapConfig.IgnoreWorldOrigin != 0)
@@ -1925,7 +1924,7 @@ public class GameModeController : ControllerBase
 					EventSystem.Instance.Emit(EEventName.RestartHangingPreloadTask);
 					CS_0024_003C_003E8__locals133.gameModeModel.ResetPromise();
 					CS_0024_003C_003E8__locals133._003C_003E4__this.CreateStat("GameModeController.Load: End");
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:加载完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:加载完成", default(ReadOnlySpan<(string, object)>));
 					string s_device_type = "Unknown";
 					FBasicInfo basicInfo = KuroSdkModel.Instance.GetBasicInfo();
 					if ((UnrealScriptStructProxy)(object)basicInfo != (UnrealScriptStructProxy)null)
@@ -1934,7 +1933,7 @@ public class GameModeController : ControllerBase
 					}
 					if (CloudGameManagerLauncher.Instance.IsPreLaunch)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)16, "CloudGame 进入游戏", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)16, "CloudGame 进入游戏", default(ReadOnlySpan<(string, object)>));
 						UKuroCloudGameWrapper.SendDataToPipeBinary("HotPatchEnterGame");
 					}
 					GameModeModel.Instance.CloseLoadingProfiler.Stop();
@@ -1991,7 +1990,7 @@ public class GameModeController : ControllerBase
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass26_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass35_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -2007,7 +2006,7 @@ public class GameModeController : ControllerBase
 				//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 				//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass26_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass35_0 obj = _003C_003E4__this;
 				bool result;
 				try
 				{
@@ -2067,7 +2066,7 @@ public class GameModeController : ControllerBase
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass26_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass35_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -2083,7 +2082,7 @@ public class GameModeController : ControllerBase
 				//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 				//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass26_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass35_0 obj = _003C_003E4__this;
 				bool result;
 				try
 				{
@@ -2176,7 +2175,7 @@ public class GameModeController : ControllerBase
 
 		internal bool _003CLoad_003Eb__2()
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.CreateStat("GameModeController.Load:ApplyMaterialParameterCollection Start");
 			gameModeModel.PreloadApplyMaterialParameterCollectionProfiler.Restart();
 			_003C_003E4__this.ApplyMaterialParameterCollection((IDictionary<int, int>)sceneInformation.AreaMpc);
@@ -2199,7 +2198,7 @@ public class GameModeController : ControllerBase
 
 		internal bool _003CLoad_003Eb__5()
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.CreateStat("GameModeController.Load:CommonAndEntityAsset Start");
 			gameModeModel.PreloadCommonAndEntityProfiler.Restart();
 			_003C_003E4__this.CheckPreload((bool _) =>
@@ -2240,7 +2239,7 @@ public class GameModeController : ControllerBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass28_0
+	private sealed class _003C_003Ec__DisplayClass37_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CChange_003Eb__0_003Ed : IAsyncStateMachine
@@ -2249,7 +2248,7 @@ public class GameModeController : ControllerBase
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass28_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass37_0 _003C_003E4__this;
 
 			private LogProfiler _003CchangeModeProfiler_003E5__2;
 
@@ -2333,7 +2332,7 @@ public class GameModeController : ControllerBase
 				//IL_0473: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0475: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass28_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass37_0 obj = _003C_003E4__this;
 				bool result;
 				try
 				{
@@ -2353,7 +2352,7 @@ public class GameModeController : ControllerBase
 						_003CchangeModeProfiler_003E5__2.Start();
 						LoadingController.Instance.SetProgress(0, null, 1, reset: true);
 						obj._003C_003E4__this.PreventEntityFalling();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:打开Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:打开Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 						_003CopenLoadingProfiler_003E5__3.Restart();
 						val5 = LoadingController.Instance.GameModeOpenLoading();
 						val = val5.GetAwaiter();
@@ -2405,7 +2404,7 @@ public class GameModeController : ControllerBase
 							{
 								Log instance = Log.Instance;
 								AActor? streamingSource2 = obj.gameModeModel.StreamingSource;
-								instance.Info((ELogModule)82, (ELogAuthor)71, "改变场景模式:检测场景流送(开始)", new ReadOnlySpan<(string, object)>(("流送源Pos", (object)((streamingSource2 != null) ? new Nullable(streamingSource2.D_K2_GetActorLocation()) : ((Nullable)null)))));
+								instance.Info((ELogModule)84, (ELogAuthor)71, "改变场景模式:检测场景流送(开始)", new ReadOnlySpan<(string, object)>(("流送源Pos", (object)((streamingSource2 != null) ? new Nullable(streamingSource2.D_K2_GetActorLocation()) : ((Nullable)null)))));
 								obj._003C_003E4__this.CreateStat("GameModeController.Change:CheckStreaming Start");
 								val5 = obj._003C_003E4__this.CheckWorldPartitionStreamingCompleted(obj.gameModeModel.ChangeSceneModeVoxelPromise, obj.gameModeModel.ChangeSceneModeStreamingPromise);
 								val = val5.GetAwaiter();
@@ -2423,8 +2422,8 @@ public class GameModeController : ControllerBase
 						IL_0117:
 						val.GetResult();
 						_003CopenLoadingProfiler_003E5__3.Stop();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:打开Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:打开ChangeSceneModeEndNotify协议(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:打开Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:打开ChangeSceneModeEndNotify协议(开始)", default(ReadOnlySpan<(string, object)>));
 						val4 = obj.gameModeModel.ChangeSceneModeEndNotifyPromise.Promise.GetAwaiter();
 						if (!val4.IsCompleted)
 						{
@@ -2436,7 +2435,7 @@ public class GameModeController : ControllerBase
 						goto IL_01c6;
 						IL_04de:
 						obj._003C_003E4__this.EnableEntityFalling();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 						_003CcloseLoadingProfiler_003E5__4.Start();
 						val5 = LoadingController.Instance.GameModeCloseLoading();
 						val = val5.GetAwaiter();
@@ -2450,10 +2449,10 @@ public class GameModeController : ControllerBase
 						break;
 						IL_01c6:
 						val4.GetResult();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:打开ChangeSceneModeEndNotify协议(完成)", default(ReadOnlySpan<(string, object)>));
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:请求服务器SceneModeChangeFinishRequest(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:打开ChangeSceneModeEndNotify协议(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:请求服务器SceneModeChangeFinishRequest(开始)", default(ReadOnlySpan<(string, object)>));
 						val6 = SceneModeChangeFinishRequest.Create();
-						val3 = Net.Instance.CallAsync((ERequestMessageId)16826, (IMessage)(object)val6, 0).GetAwaiter();
+						val3 = Net.Instance.CallAsync((ERequestMessageId)15487, (IMessage)(object)val6, 0).GetAwaiter();
 						if (!val3.IsCompleted)
 						{
 							num = (_003C_003E1__state = 2);
@@ -2465,16 +2464,16 @@ public class GameModeController : ControllerBase
 						IL_04aa:
 						val.GetResult();
 						obj._003C_003E4__this.CreateStat("GameModeController.Change:CheckStreaming End");
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)71, "改变场景模式:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)71, "改变场景模式:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_04de;
 						IL_0272:
 						val7 = (SceneModeChangeFinishResponse)val3.GetResult();
 						if (val7 == null || (int)val7.ErrorCode == 0)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:请求服务器SceneModeChangeFinishRequest(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:请求服务器SceneModeChangeFinishRequest(完成)", default(ReadOnlySpan<(string, object)>));
 							if (SceneTeamModel.Instance.LoadTeamPromise != null)
 							{
-								Log.Instance.Info((ELogModule)82, (ELogAuthor)71, "改变场景模式:等待加载编队(开始)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)84, (ELogAuthor)71, "改变场景模式:等待加载编队(开始)", default(ReadOnlySpan<(string, object)>));
 								val2 = UniTask.WhenAny<bool>(new UniTask<bool>[2]
 								{
 									SceneTeamModel.Instance.LoadTeamPromise.Promise,
@@ -2491,27 +2490,27 @@ public class GameModeController : ControllerBase
 							}
 							goto IL_03a7;
 						}
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val7.ErrorCode, 20026);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val7.ErrorCode, 22755);
 						result = false;
 						goto end_IL_000e;
 						IL_0382:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)71, "改变场景模式:等待加载编队(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)71, "改变场景模式:等待加载编队(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_03a7;
 					}
 					val.GetResult();
 					_003CcloseLoadingProfiler_003E5__4.Stop();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
 					obj.gameModeModel.ResetChangeModePromise();
 					obj.gameModeModel.ChangeModeState = false;
 					_003CchangeModeProfiler_003E5__2.Stop();
 					EventSystem.Instance.Emit(EEventName.ChangeModeFinish);
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:完成", default(ReadOnlySpan<(string, object)>));
 					Log instance2 = Log.Instance;
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("MapPath", GameModeModel.Instance.MapPath);
 					buffer[1] = ("耗时", ((object)_003CchangeModeProfiler_003E5__2).ToString());
-					instance2.Info((ELogModule)81, (ELogAuthor)3, "改变场景模式", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Info((ELogModule)83, (ELogAuthor)3, "改变场景模式", (ReadOnlySpan<(string, object)>)buffer);
 					result = true;
 					end_IL_000e:;
 				}
@@ -2570,7 +2569,7 @@ public class GameModeController : ControllerBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass38_0
+	private sealed class _003C_003Ec__DisplayClass47_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CCreateSwitchDataLayerTask_003Eb__3_003Ed : IAsyncStateMachine
@@ -2579,7 +2578,7 @@ public class GameModeController : ControllerBase
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass38_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass47_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -2595,7 +2594,7 @@ public class GameModeController : ControllerBase
 				//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 				//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass38_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass47_0 obj = _003C_003E4__this;
 				bool result;
 				try
 				{
@@ -2702,7 +2701,7 @@ public class GameModeController : ControllerBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass44_0
+	private sealed class _003C_003Ec__DisplayClass53_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CNormalSwitchDataLayerInternal_003Eb__2_003Ed : IAsyncStateMachine
@@ -2711,7 +2710,7 @@ public class GameModeController : ControllerBase
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass44_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass53_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -2727,19 +2726,19 @@ public class GameModeController : ControllerBase
 				//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
 				//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass44_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass53_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter val2;
 					if (num != 0)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
 						obj._003C_003E4__this.CreateStat("GameModeController.SwitchDataLayer:CheckStreaming Start");
 						if (obj.actorComponent == null)
 						{
 							goto IL_00f2;
 						}
-						_003C_003Ec__DisplayClass44_0 obj2 = obj;
+						_003C_003Ec__DisplayClass53_0 obj2 = obj;
 						Vector startLocation = obj.actorComponent.ActorLocationProxy;
 						UniTask val = obj._003C_003E4__this.CheckWorldPartitionStreamingCompleted(obj.switchCtx.DataLayerChangeVoxelPromise, obj.switchCtx.DataLayerChangeStreamingPromise, () =>
 						{
@@ -2750,7 +2749,7 @@ public class GameModeController : ControllerBase
 							buffer[0] = ("提前结束", flag);
 							buffer[1] = ("距离变动", obj2._003C_003E4__this.TmpLocation.Size());
 							buffer[2] = ("强制打断", obj2.switchCtx.DataLayerSwitchAborted);
-							instance.Info((ELogModule)81, (ELogAuthor)80, "切换DataLayer:检测场景流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)83, (ELogAuthor)80, "切换DataLayer:检测场景流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
 							return flag;
 						});
 						val2 = val.GetAwaiter();
@@ -2772,7 +2771,7 @@ public class GameModeController : ControllerBase
 					goto IL_00f2;
 					IL_00f2:
 					obj._003C_003E4__this.CreateStat("GameModeController.SwitchDataLayer:CheckStreaming End");
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
 					obj.cleanupLoadScaffold();
 				}
 				catch (Exception exception)
@@ -2811,7 +2810,7 @@ public class GameModeController : ControllerBase
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass44_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass53_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -2828,7 +2827,7 @@ public class GameModeController : ControllerBase
 				//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 				//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass44_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass53_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val;
@@ -2839,8 +2838,8 @@ public class GameModeController : ControllerBase
 						num = (_003C_003E1__state = -1);
 						goto IL_00dc;
 					}
-					_003C_003Ec__DisplayClass44_0 obj2 = obj;
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:步骤-等待渲染资源流送完成", default(ReadOnlySpan<(string, object)>));
+					_003C_003Ec__DisplayClass53_0 obj2 = obj;
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:步骤-等待渲染资源流送完成", default(ReadOnlySpan<(string, object)>));
 					if (obj.bWaitingRenderAssetDone && obj.actorComponent != null)
 					{
 						Vector startLocation = obj.actorComponent.ActorLocationProxy;
@@ -2853,7 +2852,7 @@ public class GameModeController : ControllerBase
 							buffer[0] = ("提前结束", flag);
 							buffer[1] = ("距离变动", obj2._003C_003E4__this.TmpLocation.Size());
 							buffer[2] = ("强制打断", obj2.switchCtx.DataLayerSwitchAborted);
-							instance.Info((ELogModule)81, (ELogAuthor)80, "切换DataLayer:检测渲染资源流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)83, (ELogAuthor)80, "切换DataLayer:检测渲染资源流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
 							return flag;
 						}).GetAwaiter();
 						if (!val.IsCompleted)
@@ -2924,7 +2923,7 @@ public class GameModeController : ControllerBase
 			if (!loadScaffoldCleaned)
 			{
 				loadScaffoldCleaned = true;
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
 				if (bEnterLoadingMode)
 				{
 					LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)9);
@@ -2951,24 +2950,24 @@ public class GameModeController : ControllerBase
 			IList<string> list3 = unloadDataLayers;
 			if (list3 != null && list3.Count > 0)
 			{
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 				for (int i = 0; i < unloadDataLayers.Count; i++)
 				{
 					string dataLayerPath = unloadDataLayers[i];
 					_003C_003E4__this.UnloadDataLayer(dataLayerPath);
 				}
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 			}
 			IList<string> list4 = activateDataLayers;
 			if (list4 != null && list4.Count > 0)
 			{
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 				for (int j = 0; j < activateDataLayers.Count; j++)
 				{
 					string dataLayerPath2 = activateDataLayers[j];
 					_003C_003E4__this.ActivateDataLayer(dataLayerPath2);
 				}
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 			}
 			if (bWaitingRenderAssetDone)
 			{
@@ -3013,7 +3012,7 @@ public class GameModeController : ControllerBase
 				EventSystem.Instance.Emit(EEventName.FixBornLocation);
 			}
 			switchCtx.ClearDataLayerStreamingData();
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
 			return UniTask.CompletedTask;
 		}
 
@@ -3027,7 +3026,7 @@ public class GameModeController : ControllerBase
 			ref(string, object) reference2 = ref buffer[1];
 			IList<string> list2 = activateDataLayers;
 			reference2 = ("加载的DataLayer", (list2 != null && list2.Count > 0) ? string.Join(",", activateDataLayers) : "");
-			instance.Info((ELogModule)82, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)84, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer);
 			IList<string> list3 = unloadDataLayers;
 			if (list3 != null && list3.Count > 0)
 			{
@@ -3052,7 +3051,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAwaitSwitchDataLayer_003Ed__37 : IAsyncStateMachine
+	private struct _003CAwaitSwitchDataLayer_003Ed__46 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3097,14 +3096,14 @@ public class GameModeController : ControllerBase
 				{
 					if (TeleportModel.Instance.IsTeleport || GameModeModel.Instance.Loading)
 					{
-						Log.Instance.Warn((ELogModule)82, (ELogAuthor)40, "切换DataLayer时正在传送/加载中，会被TaskSystem按序延后处理", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)84, (ELogAuthor)40, "切换DataLayer时正在传送/加载中，会被TaskSystem按序延后处理", default(ReadOnlySpan<(string, object)>));
 					}
 					Log instance = Log.Instance;
 					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 					buffer[0] = ("卸载", string.Join(",", unloadDataLayers ?? Array.Empty<string>()));
 					buffer[1] = ("加载", string.Join(",", activateDataLayers ?? Array.Empty<string>()));
 					buffer[2] = ("sequencePath", sequencePath ?? "");
-					instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:请求切换DataLayer", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:请求切换DataLayer", (ReadOnlySpan<(string, object)>)buffer);
 					AsyncTask asyncTask = gameModeController.CreateSwitchDataLayerTask(unloadDataLayers, activateDataLayers, callback, sequencePath, sequenceMarkBeforeModifyMaterial, materialDataForLoadedLayers, materialDataForUnloadLayers);
 					TaskSystem.Instance.AddTask(asyncTask);
 					TaskSystem.Instance.Run();
@@ -3113,7 +3112,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAwaitSwitchDataLayer_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAwaitSwitchDataLayer_003Ed__46>(ref val, ref this);
 						return;
 					}
 				}
@@ -3156,7 +3155,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChange_003Ed__28 : IAsyncStateMachine
+	private struct _003CChange_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3197,7 +3196,7 @@ public class GameModeController : ControllerBase
 				Awaiter<bool> val;
 				if (num != 0)
 				{
-					_003C_003Ec__DisplayClass28_0 CS_0024_003C_003E8__locals9 = new _003C_003Ec__DisplayClass28_0();
+					_003C_003Ec__DisplayClass37_0 CS_0024_003C_003E8__locals9 = new _003C_003Ec__DisplayClass37_0();
 					CS_0024_003C_003E8__locals9._003C_003E4__this = _003C_003E4__this;
 					SceneMode mode = data.Mode;
 					CS_0024_003C_003E8__locals9.gameModeModel = GameModeModel.Instance;
@@ -3213,23 +3212,23 @@ public class GameModeController : ControllerBase
 					ref(string, object) reference3 = ref buffer[3];
 					mapConfig = CS_0024_003C_003E8__locals9.gameModeModel.MapConfig;
 					reference3 = ("MapPath", mapConfig.MapPath);
-					instance.Info((ELogModule)82, (ELogAuthor)3, "改变场景模式:开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)84, (ELogAuthor)3, "改变场景模式:开始", (ReadOnlySpan<(string, object)>)buffer);
 					CS_0024_003C_003E8__locals9.gameModeModel.ChangeModeState = true;
 					CS_0024_003C_003E8__locals9.gameModeModel.IsMulti = (int)mode == 1;
 					CreatureModel.Instance.SetSceneId(data.SceneId);
 					gameModeController.ChangeGameMode();
 					EventSystem.Instance.Emit(EEventName.ChangeMode);
 					CS_0024_003C_003E8__locals9.gameModeModel.CreateChangeModePromise();
-					AsyncTask task = new AsyncTask("GameModeController.Change", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass28_0._003C_003CChange_003Eb__0_003Ed))] () =>
+					AsyncTask task = new AsyncTask("GameModeController.Change", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass37_0._003C_003CChange_003Eb__0_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass28_0._003C_003CChange_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass37_0._003C_003CChange_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 						obj._003C_003E4__this = CS_0024_003C_003E8__locals9;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass28_0._003C_003CChange_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass37_0._003C_003CChange_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					}, null, null, new TaskInterruptOptions(ETaskPriority.High));
 					TaskSystem.Instance.AddTask(task);
@@ -3238,7 +3237,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChange_003Ed__28>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChange_003Ed__37>(ref val, ref this);
 						return;
 					}
 				}
@@ -3281,7 +3280,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckRenderAssetsStreamingCompleted_003Ed__78 : IAsyncStateMachine
+	private struct _003CCheckRenderAssetsStreamingCompleted_003Ed__87 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3343,7 +3342,7 @@ public class GameModeController : ControllerBase
 				GameModeController gameModeController2 = _003C_003E4__this;
 				Func<bool> abortCheckCondition = this.abortCheckCondition;
 				GameModeModel gameModeModel = GameModeModel.Instance;
-				if (UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
+				if (UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 				{
 					UWorldSubsystem subsystem = UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UWorldPartitionSubsystem.StaticClass()));
 					UWorldPartitionSubsystem worldPartitionSubsystem = (UWorldPartitionSubsystem)(object)((subsystem is UWorldPartitionSubsystem) ? subsystem : null);
@@ -3351,7 +3350,7 @@ public class GameModeController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Reason", reason);
 					buffer[1] = ("坐标", viewOrigin);
-					instance.Info((ELogModule)81, (ELogAuthor)3, "检查渲染资源(开始)", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)83, (ELogAuthor)3, "检查渲染资源(开始)", (ReadOnlySpan<(string, object)>)buffer);
 					FWorldPartitionStreamingQuerySource querySource = new FWorldPartitionStreamingQuerySource
 					{
 						Location = FVectorDouble.op_Implicit(ref viewOrigin),
@@ -3381,7 +3380,7 @@ public class GameModeController : ControllerBase
 						buffer2[3] = ("画质", GameSettingsDeviceRender.Instance.GameQualitySettingLevel);
 						buffer2[4] = ("相机位置", ((object)CameraController.Instance.MainModel.CameraLocation).ToString());
 						buffer2[5] = ("相机旋转", ((object)CameraController.Instance.MainModel.CameraRotator).ToString());
-						instance2.Error((ELogModule)81, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)83, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
 						gameModeController2.ResetRenderAssetsQuery(worldPartitionSubsystem, querySource);
 						gameModeModel.RenderAssetDone = true;
 						renderAssetsCompletedInternal.SetResult(value: true);
@@ -3393,7 +3392,7 @@ public class GameModeController : ControllerBase
 						Func<bool> func = abortCheckCondition;
 						if (func != null && func())
 						{
-							Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "检查渲染资源提前结束", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "检查渲染资源提前结束", default(ReadOnlySpan<(string, object)>));
 						}
 						else
 						{
@@ -3408,7 +3407,7 @@ public class GameModeController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("Reason", reason);
 						buffer2[1] = ("是否超时", false);
-						instance2.Info((ELogModule)81, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)83, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
 						TimerHandle? checkRenderAssetsTimeoutId2 = gameModeModel.CheckRenderAssetsTimeoutId;
 						if (checkRenderAssetsTimeoutId2 != null && checkRenderAssetsTimeoutId2.Valid())
 						{
@@ -3426,7 +3425,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckRenderAssetsStreamingCompleted_003Ed__78>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckRenderAssetsStreamingCompleted_003Ed__87>(ref val, ref this);
 						return;
 					}
 					goto IL_025f;
@@ -3469,7 +3468,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckStreamingCompleted_003Ed__75 : IAsyncStateMachine
+	private struct _003CCheckStreamingCompleted_003Ed__84 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3536,7 +3535,7 @@ public class GameModeController : ControllerBase
 					if (bornLocation.HasValue)
 					{
 						FVectorDouble valueOrDefault = bornLocation.GetValueOrDefault();
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)7, "[SoloGameMode.CheckStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)valueOrDefault)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)7, "[SoloGameMode.CheckStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)valueOrDefault)));
 						UActorComponent componentByClass = GameModeModel.Instance.StreamingSource.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UWorldPartitionStreamingSourceComponent.StaticClass()));
 						UWorldPartitionStreamingSourceComponent val2 = (UWorldPartitionStreamingSourceComponent)(object)((componentByClass is UWorldPartitionStreamingSourceComponent) ? componentByClass : null);
 						val2.EnableStreamingSource();
@@ -3549,7 +3548,7 @@ public class GameModeController : ControllerBase
 						else
 						{
 							bool flag = true;
-							Log.Instance.Info((ELogModule)81, (ELogAuthor)42, "Wait HLOD data layers in loading", new ReadOnlySpan<(string, object)>(("DoWaitHLODDataLayers", (object)flag)));
+							Log.Instance.Info((ELogModule)83, (ELogAuthor)42, "Wait HLOD data layers in loading", new ReadOnlySpan<(string, object)>(("DoWaitHLODDataLayers", (object)flag)));
 							if (flag)
 							{
 								string[] dataLayerRuntimeHLOD = WorldDefine.dataLayerRuntimeHLOD;
@@ -3570,7 +3569,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckStreamingCompleted_003Ed__75>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckStreamingCompleted_003Ed__84>(ref val, ref this);
 							return;
 						}
 						goto IL_02bf;
@@ -3583,7 +3582,7 @@ public class GameModeController : ControllerBase
 					ref(string, object) reference2 = ref buffer[1];
 					InstanceDungeon value = _003CgameModeModel_003E5__2.InstanceDungeon.Value;
 					reference2 = ("副本Id", value.Id);
-					instance.Error((ELogModule)82, (ELogAuthor)3, "[SoloGameMode.CheckStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)84, (ELogAuthor)3, "[SoloGameMode.CheckStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				goto end_IL_000e;
 				IL_02bf:
@@ -3624,7 +3623,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckVoxelStreamingCompleted_003Ed__73 : IAsyncStateMachine
+	private struct _003CCheckVoxelStreamingCompleted_003Ed__82 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3673,7 +3672,7 @@ public class GameModeController : ControllerBase
 				float relativeProgress = this.relativeProgress;
 				int maxProgress = this.maxProgress;
 				_003CgameModeModel_003E5__2 = GameModeModel.Instance;
-				if (!UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
+				if (!UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 				{
 					_003CgameModeModel_003E5__2.UseWorldPartition = false;
 					_003CgameModeModel_003E5__2.VoxelStreamingCompleted.SetResult(value: true);
@@ -3685,7 +3684,7 @@ public class GameModeController : ControllerBase
 					Nullable bornLocation = _003CgameModeModel_003E5__2.BornLocation;
 					if (bornLocation.HasValue)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)bornLocation)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)bornLocation)));
 						UActorComponent componentByClass = GameModeModel.Instance.VoxelStreamingSource.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UWorldPartitionStreamingSourceComponent.StaticClass()));
 						UWorldPartitionStreamingSourceComponent val2 = (UWorldPartitionStreamingSourceComponent)(object)((componentByClass is UWorldPartitionStreamingSourceComponent) ? componentByClass : null);
 						val2.EnableStreamingSource();
@@ -3699,7 +3698,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckVoxelStreamingCompleted_003Ed__73>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckVoxelStreamingCompleted_003Ed__82>(ref val, ref this);
 							return;
 						}
 						goto IL_0220;
@@ -3712,7 +3711,7 @@ public class GameModeController : ControllerBase
 					ref(string, object) reference2 = ref buffer[1];
 					InstanceDungeon value = _003CgameModeModel_003E5__2.InstanceDungeon.Value;
 					reference2 = ("副本Id", value.Id);
-					instance.Error((ELogModule)82, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)84, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				goto end_IL_000e;
 				IL_0220:
@@ -3753,7 +3752,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckWorldPartitionStreamingCompleted_003Ed__70 : IAsyncStateMachine
+	private struct _003CCheckWorldPartitionStreamingCompleted_003Ed__79 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3832,7 +3831,7 @@ public class GameModeController : ControllerBase
 					ref(string, object) reference2 = ref buffer[1];
 					InstanceDungeon value = _003CgameModeModel_003E5__2.InstanceDungeon.Value;
 					reference2 = ("副本Id", value.Id);
-					instance.Error((ELogModule)82, (ELogAuthor)30, "[CheckWorldPartitionStreamingCompleted] 重复检查场景流送", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)84, (ELogAuthor)30, "[CheckWorldPartitionStreamingCompleted] 重复检查场景流送", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else if (_003CgameModeModel_003E5__2.UseWorldPartition)
 				{
@@ -3844,7 +3843,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckWorldPartitionStreamingCompleted_003Ed__70>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckWorldPartitionStreamingCompleted_003Ed__79>(ref val, ref this);
 						return;
 					}
 					goto IL_0188;
@@ -3864,7 +3863,7 @@ public class GameModeController : ControllerBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckWorldPartitionStreamingCompleted_003Ed__70>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckWorldPartitionStreamingCompleted_003Ed__79>(ref val, ref this);
 					return;
 				}
 				goto IL_0232;
@@ -3903,7 +3902,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteBlockerWithErrorHandler_003Ed__16 : IAsyncStateMachine
+	private struct _003CExecuteBlockerWithErrorHandler_003Ed__25 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3940,7 +3939,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteBlockerWithErrorHandler_003Ed__16>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteBlockerWithErrorHandler_003Ed__25>(ref val2, ref this);
 							return;
 						}
 					}
@@ -3954,7 +3953,7 @@ public class GameModeController : ControllerBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)82, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行失败", new ReadOnlySpan<(string, object)>(("Error", (object)ex.ToString())));
+					Log.Instance.Error((ELogModule)84, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行失败", new ReadOnlySpan<(string, object)>(("Error", (object)ex.ToString())));
 				}
 			}
 			catch (Exception exception)
@@ -3988,7 +3987,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteBlockerWithTimeout_003Ed__15 : IAsyncStateMachine
+	private struct _003CExecuteBlockerWithTimeout_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4031,11 +4030,11 @@ public class GameModeController : ControllerBase
 			GameModeController gameModeController = _003C_003E4__this;
 			try
 			{
-				_003C_003Ec__DisplayClass15_0 obj = default;
+				_003C_003Ec__DisplayClass24_0 obj = default;
 				UniTask val = default;
 				if (num != 0)
 				{
-					obj = new _003C_003Ec__DisplayClass15_0();
+					obj = new _003C_003Ec__DisplayClass24_0();
 					obj.index = index;
 					obj.timeout = timeout;
 					_003CtimerHandle_003E5__2 = null;
@@ -4057,7 +4056,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CExecuteBlockerWithTimeout_003Ed__15>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CExecuteBlockerWithTimeout_003Ed__24>(ref val2, ref this);
 							return;
 						}
 					}
@@ -4111,7 +4110,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteWorldDoneBlockers_003Ed__14 : IAsyncStateMachine
+	private struct _003CExecuteWorldDoneBlockers_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4150,7 +4149,7 @@ public class GameModeController : ControllerBase
 				{
 					List<(Func<UniTask>, int)> list = new List<(Func<UniTask>, int)>(gameModeController.WorldDoneBlockers);
 					gameModeController.WorldDoneBlockers.Clear();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)32, $"开始执行 WorldDone 阻塞器，共 {list.Count} 个", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)32, $"开始执行 WorldDone 阻塞器，共 {list.Count} 个", default(ReadOnlySpan<(string, object)>));
 					List<UniTask> list2 = new List<UniTask>();
 					for (int i = 0; i < list.Count; i++)
 					{
@@ -4163,7 +4162,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteWorldDoneBlockers_003Ed__14>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteWorldDoneBlockers_003Ed__23>(ref val, ref this);
 						return;
 					}
 					goto IL_012e;
@@ -4171,7 +4170,7 @@ public class GameModeController : ControllerBase
 				goto end_IL_000e;
 				IL_012e:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)32, "所有 WorldDone 阻塞器执行完毕", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)32, "所有 WorldDone 阻塞器执行完毕", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -4205,7 +4204,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoad_003Ed__26 : IAsyncStateMachine
+	private struct _003CLoad_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4246,7 +4245,7 @@ public class GameModeController : ControllerBase
 					num = (_003C_003E1__state = -1);
 					goto IL_030b;
 				}
-				_003C_003Ec__DisplayClass26_0 CS_0024_003C_003E8__locals23 = new _003C_003Ec__DisplayClass26_0();
+				_003C_003Ec__DisplayClass35_0 CS_0024_003C_003E8__locals23 = new _003C_003Ec__DisplayClass35_0();
 				CS_0024_003C_003E8__locals23._003C_003E4__this = _003C_003E4__this;
 				CS_0024_003C_003E8__locals23.sceneInformation = sceneInformation;
 				gameModeController.IsWorldDoneBlockersExecuted = false;
@@ -4267,10 +4266,10 @@ public class GameModeController : ControllerBase
 				buffer[4] = ("出生点位置", CS_0024_003C_003E8__locals23.gameModeModel.BornLocation);
 				buffer[5] = ("出生点旋转", CS_0024_003C_003E8__locals23.gameModeModel.BornRotator);
 				buffer[6] = ("LoadingPhase", CS_0024_003C_003E8__locals23.gameModeModel.LoadingPhase);
-				instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:开始", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:开始", (ReadOnlySpan<(string, object)>)buffer);
 				if (!CS_0024_003C_003E8__locals23.gameModeModel.BornLocation.HasValue)
 				{
-					Log.Instance.Error((ELogModule)82, (ELogAuthor)3, "加载场景:出生点坐标无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "加载场景:出生点坐标无效", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -4283,16 +4282,16 @@ public class GameModeController : ControllerBase
 						CS_0024_003C_003E8__locals23.gameModeModel.CreatePromise();
 						CS_0024_003C_003E8__locals23.gameModeModel.SkipChangeSceneModeWait();
 						CS_0024_003C_003E8__locals23.isSeamlessTravel = SeamlessTravelModel.Instance.IsSeamlessTravel;
-						AsyncTask task = new AsyncTask("GameModeController.Load", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass26_0._003C_003CLoad_003Eb__0_003Ed))] () =>
+						AsyncTask task = new AsyncTask("GameModeController.Load", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass35_0._003C_003CLoad_003Eb__0_003Ed))] () =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec__DisplayClass26_0._003C_003CLoad_003Eb__0_003Ed obj = default;
+							_003C_003Ec__DisplayClass35_0._003C_003CLoad_003Eb__0_003Ed obj = default;
 							obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 							obj._003C_003E4__this = CS_0024_003C_003E8__locals23;
 							obj._003C_003E1__state = -1;
-							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass26_0._003C_003CLoad_003Eb__0_003Ed>(ref obj);
+							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass35_0._003C_003CLoad_003Eb__0_003Ed>(ref obj);
 							return obj._003C_003Et__builder.Task;
 						}, null, null, new TaskInterruptOptions(ETaskPriority.High));
 						TaskSystem.Instance.AddTask(task);
@@ -4301,12 +4300,12 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoad_003Ed__26>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoad_003Ed__35>(ref val, ref this);
 							return;
 						}
 						goto IL_030b;
 					}
-					Log.Instance.Error((ELogModule)82, (ELogAuthor)3, "加载场景:出生点旋转无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "加载场景:出生点旋转无效", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_030b:
@@ -4344,7 +4343,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNormalSwitchDataLayerInternal_003Ed__44 : IAsyncStateMachine
+	private struct _003CNormalSwitchDataLayerInternal_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4379,7 +4378,7 @@ public class GameModeController : ControllerBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003Ec__DisplayClass44_0 CS_0024_003C_003E8__locals51 = new _003C_003Ec__DisplayClass44_0();
+					_003C_003Ec__DisplayClass53_0 CS_0024_003C_003E8__locals51 = new _003C_003Ec__DisplayClass53_0();
 					CS_0024_003C_003E8__locals51.bEnterLoadingMode = bEnterLoadingMode;
 					CS_0024_003C_003E8__locals51.unloadDataLayers = unloadDataLayers;
 					CS_0024_003C_003E8__locals51.activateDataLayers = activateDataLayers;
@@ -4395,7 +4394,7 @@ public class GameModeController : ControllerBase
 					ref(string, object) reference2 = ref buffer[1];
 					IList<string> list2 = CS_0024_003C_003E8__locals51.activateDataLayers;
 					reference2 = ("加载的DataLayer", (list2 != null && list2.Count > 0) ? string.Join(",", CS_0024_003C_003E8__locals51.activateDataLayers) : "");
-					instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
 					CS_0024_003C_003E8__locals51.switchCtx.InitDataLayerStreamingData();
 					GameModeModel.Instance.AddLoadMapHandle("SwitchDataLayerInternal");
 					if (CS_0024_003C_003E8__locals51.bEnterLoadingMode)
@@ -4409,7 +4408,7 @@ public class GameModeController : ControllerBase
 						if (!CS_0024_003C_003E8__locals51.loadScaffoldCleaned)
 						{
 							CS_0024_003C_003E8__locals51.loadScaffoldCleaned = true;
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
 							if (CS_0024_003C_003E8__locals51.bEnterLoadingMode)
 							{
 								LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)9);
@@ -4435,58 +4434,58 @@ public class GameModeController : ControllerBase
 						IList<string> list5 = CS_0024_003C_003E8__locals51.unloadDataLayers;
 						if (list5 != null && list5.Count > 0)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 							for (int i = 0; i < CS_0024_003C_003E8__locals51.unloadDataLayers.Count; i++)
 							{
 								string dataLayerPath = CS_0024_003C_003E8__locals51.unloadDataLayers[i];
 								CS_0024_003C_003E8__locals51._003C_003E4__this.UnloadDataLayer(dataLayerPath);
 							}
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 						}
 						IList<string> list6 = CS_0024_003C_003E8__locals51.activateDataLayers;
 						if (list6 != null && list6.Count > 0)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 							for (int j = 0; j < CS_0024_003C_003E8__locals51.activateDataLayers.Count; j++)
 							{
 								string dataLayerPath2 = CS_0024_003C_003E8__locals51.activateDataLayers[j];
 								CS_0024_003C_003E8__locals51._003C_003E4__this.ActivateDataLayer(dataLayerPath2);
 							}
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 						}
 						if (CS_0024_003C_003E8__locals51.bWaitingRenderAssetDone)
 						{
 							CS_0024_003C_003E8__locals51.gameModeModel.RenderAssetDone = false;
 						}
 						return UniTask.CompletedTask;
-					}).AddStep([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass44_0._003C_003CNormalSwitchDataLayerInternal_003Eb__2_003Ed))] (SequenceContext _) =>
+					}).AddStep([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass53_0._003C_003CNormalSwitchDataLayerInternal_003Eb__2_003Ed))] (SequenceContext _) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass44_0._003C_003CNormalSwitchDataLayerInternal_003Eb__2_003Ed obj = default;
+						_003C_003Ec__DisplayClass53_0._003C_003CNormalSwitchDataLayerInternal_003Eb__2_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 						obj._003C_003E4__this = CS_0024_003C_003E8__locals51;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass44_0._003C_003CNormalSwitchDataLayerInternal_003Eb__2_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass53_0._003C_003CNormalSwitchDataLayerInternal_003Eb__2_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					}).AddStep((SequenceContext _) =>
 					{
 						//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
 						CreatureController.Instance.CreateEntityFromPending((EAddEntityType)1);
 						return UniTask.CompletedTask;
 					})
-						.AddStep([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass44_0._003C_003CNormalSwitchDataLayerInternal_003Eb__4_003Ed))] (SequenceContext _) =>
+						.AddStep([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass53_0._003C_003CNormalSwitchDataLayerInternal_003Eb__4_003Ed))] (SequenceContext _) =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec__DisplayClass44_0._003C_003CNormalSwitchDataLayerInternal_003Eb__4_003Ed obj = default;
+							_003C_003Ec__DisplayClass53_0._003C_003CNormalSwitchDataLayerInternal_003Eb__4_003Ed obj = default;
 							obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 							obj._003C_003E4__this = CS_0024_003C_003E8__locals51;
 							obj._003C_003E1__state = -1;
-							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass44_0._003C_003CNormalSwitchDataLayerInternal_003Eb__4_003Ed>(ref obj);
+							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass53_0._003C_003CNormalSwitchDataLayerInternal_003Eb__4_003Ed>(ref obj);
 							return obj._003C_003Et__builder.Task;
 						})
 						.AddStep((SequenceContext _) =>
@@ -4497,7 +4496,7 @@ public class GameModeController : ControllerBase
 								EventSystem.Instance.Emit(EEventName.FixBornLocation);
 							}
 							CS_0024_003C_003E8__locals51.switchCtx.ClearDataLayerStreamingData();
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
 							return UniTask.CompletedTask;
 						})
 						.SetOnAbort(() =>
@@ -4510,7 +4509,7 @@ public class GameModeController : ControllerBase
 							ref(string, object) reference4 = ref buffer2[1];
 							IList<string> list4 = CS_0024_003C_003E8__locals51.activateDataLayers;
 							reference4 = ("加载的DataLayer", (list4 != null && list4.Count > 0) ? string.Join(",", CS_0024_003C_003E8__locals51.activateDataLayers) : "");
-							instance2.Info((ELogModule)82, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Info((ELogModule)84, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer2);
 							IList<string> list5 = CS_0024_003C_003E8__locals51.unloadDataLayers;
 							if (list5 != null && list5.Count > 0)
 							{
@@ -4538,7 +4537,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNormalSwitchDataLayerInternal_003Ed__44>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNormalSwitchDataLayerInternal_003Ed__53>(ref val2, ref this);
 						return;
 					}
 				}
@@ -4581,7 +4580,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenLoading_003Ed__80 : IAsyncStateMachine
+	private struct _003COpenLoading_003Ed__89 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4749,7 +4748,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 							return;
 						}
 						goto IL_00cf;
@@ -4764,19 +4763,19 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 							return;
 						}
 						goto IL_0173;
 					}
 					if (GameModeModel.Instance.PlayTravelMp4)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:播放CG(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:播放CG(开始)", default(ReadOnlySpan<(string, object)>));
 						val3 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.CG, ELoadingPerform.CG, null, GameModeModel.Instance.TravelMp4Path, (Action)(() =>
 						{
 							TeleportFlowEndRequest val4 = TeleportFlowEndRequest.Create();
 							val4.FlowName = GameModeModel.Instance.TravelMp4Path ?? "";
-							Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val4, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+							Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val4, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 							{
 								//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 								//IL_0007: Expected Obj, but got Unknown
@@ -4787,7 +4786,7 @@ public class GameModeController : ControllerBase
 								{
 									Log instance = Log.Instance;
 									(string, object) reference = ("ErrorCode", (val5 != null) ? new Nullable(val5.Code) : ((Nullable)null));
-									instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(in reference));
+									instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(in reference));
 								}
 								GameModeModel.Instance.VideoStartPromise.SetResult(value: true);
 							}), 0);
@@ -4797,14 +4796,14 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__80>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__89>(ref val2, ref this);
 							return;
 						}
 						goto IL_024d;
 					}
 					if (GameModeModel.Instance.UseAsBlackScreen)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:打开纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:打开纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
 						LoadingModel.Instance.SetIsLoading(isLoading: true);
 						bool isBanMapSound = InstanceDungeonEntranceModel.Instance.IsBanMapSound;
 						InstanceDungeonEntranceModel.Instance.IsBanMapSound = false;
@@ -4814,14 +4813,14 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 4);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__80>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__89>(ref val2, ref this);
 							return;
 						}
 						goto IL_0416;
 					}
 					if (GameModeModel.Instance.UseShowCenterText)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:打开黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:打开黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
 						LoadingModel.Instance.SetIsLoading(isLoading: true);
 						val3 = TeleportTransitionHelper.PlayTransitionCenterText(GameModeModel.Instance.ShowCenterTextFlow);
 						val2 = val3.GetAwaiter();
@@ -4829,7 +4828,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 6);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__80>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__89>(ref val2, ref this);
 							return;
 						}
 						goto IL_058c;
@@ -4839,14 +4838,14 @@ public class GameModeController : ControllerBase
 					if (_003CspecialTransitionPb_003E5__4 != null)
 					{
 						_003CisSpecialTransitionLoadingMode_003E5__5 = SpecialTransitionController.IsTeleportPbLoadingMode(_003CspecialTransitionPb_003E5__4);
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)88, "加载场景:打开特殊过渡界面(开始)", new ReadOnlySpan<(string, object)>(("isLoadingMode", (object)_003CisSpecialTransitionLoadingMode_003E5__5)));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)88, "加载场景:打开特殊过渡界面(开始)", new ReadOnlySpan<(string, object)>(("isLoadingMode", (object)_003CisSpecialTransitionLoadingMode_003E5__5)));
 						val3 = TeleportTransitionHelper.PlayTransitionSpecial(_003CspecialTransitionPb_003E5__4, "GameModeController");
 						val2 = val3.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 8);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__80>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__89>(ref val2, ref this);
 							return;
 						}
 						goto IL_071b;
@@ -4931,7 +4930,7 @@ public class GameModeController : ControllerBase
 					playFlowPb = GameModeModel.Instance.PlayFlowPb;
 					if (playFlowPb != null)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)75, "加载场景:打开剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)75, "加载场景:打开剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
 						LoadingModel.Instance.SetIsLoading(isLoading: true);
 						GameModePromise playFlowEndPromise = GameModeModel.Instance.PlayFlowEndPromise;
 						val3 = TeleportTransitionHelper.PlayTransitionWithPlayFlow(playFlowPb, () =>
@@ -4943,19 +4942,19 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 10);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__80>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__89>(ref val2, ref this);
 							return;
 						}
 						goto IL_08c3;
 					}
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:打开Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:打开Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 					val3 = LoadingController.Instance.GameModeOpenLoading();
 					val2 = val3.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 12);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__80>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoading_003Ed__89>(ref val2, ref this);
 						return;
 					}
 					goto IL_0a08;
@@ -4968,7 +4967,7 @@ public class GameModeController : ControllerBase
 					IL_08c3:
 					val2.GetResult();
 					BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)75, "加载场景:打开剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)75, "加载场景:打开剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -4976,7 +4975,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 11);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 						return;
 					}
 					goto IL_097e;
@@ -4990,7 +4989,7 @@ public class GameModeController : ControllerBase
 					val2.GetResult();
 					BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
 					LevelLoadingController.Instance.ReleaseMuteForLeaveScene();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:打开纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:打开纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -4998,7 +4997,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 5);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 						return;
 					}
 					goto IL_04da;
@@ -5007,7 +5006,7 @@ public class GameModeController : ControllerBase
 					goto end_IL_0007;
 					IL_071b:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)88, "加载场景:打开特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)88, "加载场景:打开特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 					if (!_003CisSpecialTransitionLoadingMode_003E5__5)
 					{
 						BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
@@ -5019,7 +5018,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 9);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 							return;
 						}
 						goto IL_07ec;
@@ -5028,7 +5027,7 @@ public class GameModeController : ControllerBase
 					goto IL_0809;
 					IL_0a08:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:打开Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:打开Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -5036,14 +5035,14 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 13);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 						return;
 					}
 					break;
 					IL_058c:
 					val2.GetResult();
 					BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:打开黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:打开黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -5051,7 +5050,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 7);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 						return;
 					}
 					goto IL_0646;
@@ -5059,14 +5058,14 @@ public class GameModeController : ControllerBase
 					val2.GetResult();
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "加载场景:播放CG(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "加载场景:播放CG(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__80>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLoading_003Ed__89>(ref val, ref this);
 						return;
 					}
 					goto IL_0307;
@@ -5114,7 +5113,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CResetStreamingSourceAttachment_003Ed__69 : IAsyncStateMachine
+	private struct _003CResetStreamingSourceAttachment_003Ed__78 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5145,7 +5144,7 @@ public class GameModeController : ControllerBase
 					AActor myRoleTriggerOrUndefined = RoleTriggerController.Instance.GetMyRoleTriggerOrUndefined();
 					if (myRoleTriggerOrUndefined == null)
 					{
-						Log.Instance.Error((ELogModule)82, (ELogAuthor)62, "重置流送源异常，MyRoleTrigger为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)84, (ELogAuthor)62, "重置流送源异常，MyRoleTrigger为空", default(ReadOnlySpan<(string, object)>));
 						goto IL_00a4;
 					}
 					val = gameModeController.SwitchStreamingSource(myRoleTriggerOrUndefined, waitForStreaming: true, bLockMovementDuringStreaming: true, EMovementLockMode.None).GetAwaiter();
@@ -5153,7 +5152,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CResetStreamingSourceAttachment_003Ed__69>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CResetStreamingSourceAttachment_003Ed__78>(ref val, ref this);
 						return;
 					}
 				}
@@ -5199,7 +5198,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRunLevelSeqSwitchTask_003Ed__42 : IAsyncStateMachine
+	private struct _003CRunLevelSeqSwitchTask_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5246,7 +5245,7 @@ public class GameModeController : ControllerBase
 					num = (_003C_003E1__state = -1);
 					goto IL_023a;
 				}
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:执行序列切换Task", new ReadOnlySpan<(string, object)>(("sequencePath", (object)sequencePath)));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:执行序列切换Task", new ReadOnlySpan<(string, object)>(("sequencePath", (object)sequencePath)));
 				gameModeController.PrepareSwitchDataLayer();
 				if (!gameModeController.CheckAndTryFakeSwitchDataLayer(unloadDataLayers, activateDataLayers, callback))
 				{
@@ -5305,7 +5304,7 @@ public class GameModeController : ControllerBase
 						tcs.TrySetResult();
 					};
 					dataLayersTransitionTask.AbortSignal = new DataLayerSwitchAbortSignal();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:序列切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:序列切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
 					dataLayersTransitionTask.StartTask();
 					UniTask task = tcs.Task;
 					val = task.GetAwaiter();
@@ -5313,7 +5312,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLevelSeqSwitchTask_003Ed__42>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLevelSeqSwitchTask_003Ed__51>(ref val, ref this);
 						return;
 					}
 					goto IL_023a;
@@ -5359,7 +5358,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRunMaterialSwitchTask_003Ed__43 : IAsyncStateMachine
+	private struct _003CRunMaterialSwitchTask_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5416,7 +5415,7 @@ public class GameModeController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("MatPathForActivating", materialDataForLoadedLayers ?? "");
 				buffer[1] = ("MatPathForDeactivating", materialDataForUnloadLayers ?? "");
-				instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:执行材质过渡切换Task", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:执行材质过渡切换Task", (ReadOnlySpan<(string, object)>)buffer);
 				gameModeController.PrepareSwitchDataLayer();
 				if (!gameModeController.CheckAndTryFakeSwitchDataLayer(unloadDataLayers, activateDataLayers, callback))
 				{
@@ -5470,7 +5469,7 @@ public class GameModeController : ControllerBase
 						tcs.TrySetResult();
 					};
 					dataLayersTransitionTask.AbortSignal = new DataLayerSwitchAbortSignal();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:材质过渡切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:材质过渡切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
 					dataLayersTransitionTask.StartTask();
 					UniTask task = tcs.Task;
 					val = task.GetAwaiter();
@@ -5478,7 +5477,7 @@ public class GameModeController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunMaterialSwitchTask_003Ed__43>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunMaterialSwitchTask_003Ed__52>(ref val, ref this);
 						return;
 					}
 					goto IL_025d;
@@ -5524,7 +5523,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRunNormalSwitchTask_003Ed__41 : IAsyncStateMachine
+	private struct _003CRunNormalSwitchTask_003Ed__50 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5565,11 +5564,11 @@ public class GameModeController : ControllerBase
 					num = (_003C_003E1__state = -1);
 					goto IL_010b;
 				}
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:执行普通切换Task", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:执行普通切换Task", default(ReadOnlySpan<(string, object)>));
 				_003CswitchCtx_003E5__2 = GameModeModel.Instance.SwitchDataLayerContext;
 				if (_003CswitchCtx_003E5__2.DataLayerStreaming)
 				{
-					Log.Instance.Error((ELogModule)82, (ELogAuthor)30, "当前正在切换DataLayer", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)84, (ELogAuthor)30, "当前正在切换DataLayer", default(ReadOnlySpan<(string, object)>));
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -5583,7 +5582,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunNormalSwitchTask_003Ed__41>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunNormalSwitchTask_003Ed__50>(ref val, ref this);
 							return;
 						}
 						goto IL_010b;
@@ -5630,7 +5629,7 @@ public class GameModeController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSwitchStreamingSource_003Ed__68 : IAsyncStateMachine
+	private struct _003CSwitchStreamingSource_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5670,7 +5669,7 @@ public class GameModeController : ControllerBase
 				}
 				if (actor == null)
 				{
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)62, "SwitchStreamingSource：Actor为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)62, "SwitchStreamingSource：Actor为空", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -5683,7 +5682,7 @@ public class GameModeController : ControllerBase
 						}
 						goto IL_0152;
 					}
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)62, "SwitchStreamingSource：AttachStreamingSourcesToActor异常", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)62, "SwitchStreamingSource：AttachStreamingSourcesToActor异常", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				goto end_IL_000e;
@@ -5705,7 +5704,7 @@ public class GameModeController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchStreamingSource_003Ed__68>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchStreamingSource_003Ed__77>(ref val2, ref this);
 							return;
 						}
 					}
@@ -5723,7 +5722,7 @@ public class GameModeController : ControllerBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)82, (ELogAuthor)62, "SwitchStreamingSource：等待流送源流送，发生异常", ex, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.ErrorWithStack((ELogModule)84, (ELogAuthor)62, "SwitchStreamingSource：等待流送源流送，发生异常", ex, default(ReadOnlySpan<(string, object)>));
 					if (bLockMovementDuringStreaming)
 					{
 						MovementLockController.Instance.Unlock();
@@ -5776,6 +5775,8 @@ public class GameModeController : ControllerBase
 
 	private const int GAME_MODE_CTRL_THINKING_INDEX = 21;
 
+	private bool IsApplicationDeactivated;
+
 	private const int SANWANGFENG_INSTANCEID = 1550;
 
 	public const int LOG_STREAMING_STUCK_INTERVAL = 60000;
@@ -5798,13 +5799,47 @@ public class GameModeController : ControllerBase
 
 	private static GameModeController? _Instance;
 
+	public float? NetworkGlobalTimeDilation { get; private set; }
+
 	public static GameModeController Instance => _Instance;
+
+	public void SetNetworkGlobalTimeDilation(float? timeDilation)
+	{
+		NetworkGlobalTimeDilation = timeDilation;
+		SyncTimeDilation();
+	}
+
+	public float GetTimeCheckDilation()
+	{
+		_ = NetworkGlobalTimeDilation.HasValue;
+		return GetNetworkTimeDilation();
+	}
+
+	private float GetNetworkTimeDilation()
+	{
+		if (NetworkGlobalTimeDilation.HasValue)
+		{
+			if (!IsApplicationDeactivated)
+			{
+				return Time.Instance.TimeDilation * NetworkGlobalTimeDilation.Value;
+			}
+			return 0f;
+		}
+		return Time.Instance.TimeDilation;
+	}
+
+	private void SyncTimeDilation()
+	{
+		TimeStopPush val = TimeStopPush.Create();
+		val.TimeDilation = GetNetworkTimeDilation();
+		Net.Instance.Send((EPushMessageId)23501, (IMessage)(object)val);
+	}
 
 	public void AddWorldDoneBlocker(Func<UniTask> blocker, int timeout = 60000)
 	{
 		if (IsWorldDoneBlockersExecuted)
 		{
-			Log.Instance.Warn((ELogModule)82, (ELogAuthor)32, "'WorldDoneBlockers 已经执行完毕，新注册的 Blocker 将不会被执行！请检查调用时机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)84, (ELogAuthor)32, "'WorldDoneBlockers 已经执行完毕，新注册的 Blocker 将不会被执行！请检查调用时机", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -5812,49 +5847,49 @@ public class GameModeController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteWorldDoneBlockers_003Ed__14))]
+	[AsyncStateMachine(typeof(_003CExecuteWorldDoneBlockers_003Ed__23))]
 	private UniTask ExecuteWorldDoneBlockers()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteWorldDoneBlockers_003Ed__14 obj = default;
+		_003CExecuteWorldDoneBlockers_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteWorldDoneBlockers_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteWorldDoneBlockers_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteBlockerWithTimeout_003Ed__15))]
+	[AsyncStateMachine(typeof(_003CExecuteBlockerWithTimeout_003Ed__24))]
 	private UniTask ExecuteBlockerWithTimeout(Func<UniTask> blocker, int timeout, int index)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteBlockerWithTimeout_003Ed__15 obj = default;
+		_003CExecuteBlockerWithTimeout_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.blocker = blocker;
 		obj.timeout = timeout;
 		obj.index = index;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteBlockerWithTimeout_003Ed__15>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteBlockerWithTimeout_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteBlockerWithErrorHandler_003Ed__16))]
+	[AsyncStateMachine(typeof(_003CExecuteBlockerWithErrorHandler_003Ed__25))]
 	private UniTask ExecuteBlockerWithErrorHandler(Func<UniTask> blocker, int index)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteBlockerWithErrorHandler_003Ed__16 obj = default;
+		_003CExecuteBlockerWithErrorHandler_003Ed__25 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.blocker = blocker;
 		obj.index = index;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteBlockerWithErrorHandler_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteBlockerWithErrorHandler_003Ed__25>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5881,28 +5916,30 @@ public class GameModeController : ControllerBase
 
 	private void ApplicationHasDeactivated()
 	{
+		IsApplicationDeactivated = true;
 		if (Net.Instance.IsServerConnected())
 		{
 			TimeStopPush val = TimeStopPush.Create();
 			val.TimeDilation = 0f;
-			Net.Instance.Send((EPushMessageId)16707, (IMessage)(object)val);
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "ApplicationHasDeactivated 发生时停协议", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)Time.Instance.TimeDilation)));
+			Net.Instance.Send((EPushMessageId)23501, (IMessage)(object)val);
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "ApplicationHasDeactivated 发生时停协议", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)Time.Instance.TimeDilation)));
 		}
 	}
 
 	private void ApplicationHasReactivated()
 	{
+		IsApplicationDeactivated = false;
 		if (Net.Instance.IsServerConnected())
 		{
-			TimeStopPush val = TimeStopPush.Create();
-			val.TimeDilation = Time.Instance.TimeDilation;
-			Net.Instance.Send((EPushMessageId)16707, (IMessage)(object)val);
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "ApplicationHasReactivated 发生时停协议", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)Time.Instance.TimeDilation)));
+			SyncTimeDilation();
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "ApplicationHasReactivated 发生时停协议", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)Time.Instance.TimeDilation)));
 		}
 	}
 
 	protected override bool OnClear()
 	{
+		NetworkGlobalTimeDilation = null;
+		IsApplicationDeactivated = false;
 		if (Info.Instance.IsMobilePlatform() || Info.Instance.IsGamepadPlatform())
 		{
 			Application.Instance.RemoveApplicationHandler((EApplicationLifetimeDelegate)0, (Action)ApplicationHasDeactivated);
@@ -5973,7 +6010,7 @@ public class GameModeController : ControllerBase
 		Nullable config = ConfigInstanceDungeonById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[GameModeController.InitGameModeData] 不存在副本表id:", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[GameModeController.InitGameModeData] 不存在副本表id:", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return false;
 		}
 		WorldMapConfig instance2 = WorldMapConfig.Instance;
@@ -5984,7 +6021,7 @@ public class GameModeController : ControllerBase
 			Log instance3 = Log.Instance;
 			value = config.Value;
 			(string, object) reference = ("MapConfigId", value.MapConfigId);
-			instance3.Error((ELogModule)81, (ELogAuthor)3, "[WorldGlobal.LoadMapFromInstanceDungeon] 不存在Id", new ReadOnlySpan<(string, object)>(in reference));
+			instance3.Error((ELogModule)83, (ELogAuthor)3, "[WorldGlobal.LoadMapFromInstanceDungeon] 不存在Id", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		instance.HasGameModeData = true;
@@ -6016,7 +6053,7 @@ public class GameModeController : ControllerBase
 		Nullable config = ConfigInstanceDungeonById.GetConfig(targetDungeonId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)19, "[GameModeController.CheckIsSameMapTravel] 不存在副本表id:", new ReadOnlySpan<(string, object)>(("id", (object)targetDungeonId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)19, "[GameModeController.CheckIsSameMapTravel] 不存在副本表id:", new ReadOnlySpan<(string, object)>(("id", (object)targetDungeonId)));
 			return false;
 		}
 		WorldMapConfig instance = WorldMapConfig.Instance;
@@ -6027,7 +6064,7 @@ public class GameModeController : ControllerBase
 			Log instance2 = Log.Instance;
 			value = config.Value;
 			(string, object) reference = ("MapConfigId", value.MapConfigId);
-			instance2.Error((ELogModule)81, (ELogAuthor)3, "[GameModeController.CheckIsSameMapTravel] 不存在Id", new ReadOnlySpan<(string, object)>(in reference));
+			instance2.Error((ELogModule)83, (ELogAuthor)3, "[GameModeController.CheckIsSameMapTravel] 不存在Id", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		string mapPath = GameModeModel.Instance.MapPath;
@@ -6035,18 +6072,18 @@ public class GameModeController : ControllerBase
 		return mapPath == value2.MapPath;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoad_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CLoad_003Ed__35))]
 	public UniTask Load(SceneInformation sceneInformation)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoad_003Ed__26 obj = default;
+		_003CLoad_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sceneInformation = sceneInformation;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoad_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoad_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6055,18 +6092,18 @@ public class GameModeController : ControllerBase
 		Stat.CreateNoFlameGraph(name, "", "");
 	}
 
-	[AsyncStateMachine(typeof(_003CChange_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CChange_003Ed__37))]
 	public UniTask Change(ChangeSceneModeNotify data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CChange_003Ed__28 obj = default;
+		_003CChange_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChange_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChange_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6091,11 +6128,11 @@ public class GameModeController : ControllerBase
 				RenderModuleController.Instance.SetWorldPartitionDataLayerState(((object)WorldDefine.SpecificVolumeDatalayer2/*cast due to constrained. prefix*/).ToString(), isEnable: false);
 			}
 			val.OnGlobalDataLayerActivationStateChanged.Add((Action<FName, bool>)OnDatalayerChange);
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)71, "注册DataLayer变化监听", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)71, "注册DataLayer变化监听", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)82, (ELogAuthor)71, "注册DataLayer变化监听失败", new ReadOnlySpan<(string, object)>(("DatalayerSubSystem", (object)val)));
+			Log.Instance.Error((ELogModule)84, (ELogAuthor)71, "注册DataLayer变化监听失败", new ReadOnlySpan<(string, object)>(("DatalayerSubSystem", (object)val)));
 		}
 	}
 
@@ -6110,7 +6147,7 @@ public class GameModeController : ControllerBase
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		if (bIsActive && datalayerLabel != FName.NAME_None && (datalayerLabel == WorldDefine.SpecificVolumeDatalayer1 || datalayerLabel == WorldDefine.SpecificVolumeDatalayer2) && !GameModeModel.Instance.HasDataLayer(((object)datalayerLabel/*cast due to constrained. prefix*/).ToString()))
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)71, "DataLayer在业务端未激活", new ReadOnlySpan<(string, object)>(("Datalayer", (object)datalayerLabel)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)71, "DataLayer在业务端未激活", new ReadOnlySpan<(string, object)>(("Datalayer", (object)datalayerLabel)));
 			RenderModuleController.Instance.SetWorldPartitionDataLayerState(((object)datalayerLabel/*cast due to constrained. prefix*/).ToString(), isEnable: false);
 		}
 	}
@@ -6133,12 +6170,12 @@ public class GameModeController : ControllerBase
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		if (streamingSourceComponent == null)
 		{
-			Log.Instance.Error((ELogModule)82, (ELogAuthor)71, "WorldPartitionStreamingSourceComponent不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)84, (ELogAuthor)71, "WorldPartitionStreamingSourceComponent不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!(UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UWorldPartitionSubsystem.StaticClass())) is UWorldPartitionSubsystem))
 		{
-			Log.Instance.Error((ELogModule)82, (ELogAuthor)71, "WorldPartitionSubsystem不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)84, (ELogAuthor)71, "WorldPartitionSubsystem不存在", default(ReadOnlySpan<(string, object)>));
 		}
 		streamingSourceComponent.LogStreamingStuckInfo2(inDataLayerLabels ?? new TArray<FName>(), bUseGridLoadingRange, radius, bRequirePhysics);
 	}
@@ -6151,23 +6188,23 @@ public class GameModeController : ControllerBase
 
 	private void OnInterruptDataLayerSwitchTask()
 	{
-		Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:Task被打断,触发OnInterrupt收尾", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:Task被打断,触发OnInterrupt收尾", default(ReadOnlySpan<(string, object)>));
 		InterruptDataLayerSwitch();
 	}
 
 	public void InterruptDataLayerSwitch()
 	{
-		Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:打断DataLayer切换(InterruptDataLayerSwitch)", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:打断DataLayer切换(InterruptDataLayerSwitch)", default(ReadOnlySpan<(string, object)>));
 		GameModeModel.Instance?.SwitchDataLayerContext.AbortDataLayerSwitch();
 	}
 
-	[AsyncStateMachine(typeof(_003CAwaitSwitchDataLayer_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CAwaitSwitchDataLayer_003Ed__46))]
 	public UniTask AwaitSwitchDataLayer(IList<string> unloadDataLayers, IList<string> activateDataLayers, Action<bool>? callback = null, string? sequencePath = null, string? sequenceMarkBeforeModifyMaterial = null, string? materialDataForLoadedLayers = null, string? materialDataForUnloadLayers = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		_003CAwaitSwitchDataLayer_003Ed__37 obj = default;
+		_003CAwaitSwitchDataLayer_003Ed__46 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.unloadDataLayers = unloadDataLayers;
@@ -6178,13 +6215,13 @@ public class GameModeController : ControllerBase
 		obj.materialDataForLoadedLayers = materialDataForLoadedLayers;
 		obj.materialDataForUnloadLayers = materialDataForUnloadLayers;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAwaitSwitchDataLayer_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAwaitSwitchDataLayer_003Ed__46>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	private AsyncTask CreateSwitchDataLayerTask(IList<string> unloadDataLayers, IList<string> activateDataLayers, Action<bool>? callback = null, string? sequencePath = null, string? sequenceMarkBeforeModifyMaterial = null, string? materialDataForLoadedLayers = null, string? materialDataForUnloadLayers = null)
 	{
-		_003C_003Ec__DisplayClass38_0 CS_0024_003C_003E8__locals32 = new _003C_003Ec__DisplayClass38_0();
+		_003C_003Ec__DisplayClass47_0 CS_0024_003C_003E8__locals32 = new _003C_003Ec__DisplayClass47_0();
 		CS_0024_003C_003E8__locals32._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals32.unloadDataLayers = unloadDataLayers;
 		CS_0024_003C_003E8__locals32.activateDataLayers = activateDataLayers;
@@ -6195,7 +6232,7 @@ public class GameModeController : ControllerBase
 		CS_0024_003C_003E8__locals32.materialDataForUnloadLayers = materialDataForUnloadLayers;
 		if (!StringUtils.IsBlank(CS_0024_003C_003E8__locals32.materialDataForLoadedLayers) || !StringUtils.IsBlank(CS_0024_003C_003E8__locals32.materialDataForUnloadLayers))
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:选择材质过渡切换模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:选择材质过渡切换模式", default(ReadOnlySpan<(string, object)>));
 			CS_0024_003C_003E8__locals32.runner = () =>
 			{
 				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
@@ -6204,7 +6241,7 @@ public class GameModeController : ControllerBase
 		}
 		else if (!StringUtils.IsBlank(CS_0024_003C_003E8__locals32.sequencePath))
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:选择序列切换模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:选择序列切换模式", default(ReadOnlySpan<(string, object)>));
 			CS_0024_003C_003E8__locals32.runner = () =>
 			{
 				//IL_001e: Unknown result type (might be due to invalid IL or missing references)
@@ -6213,23 +6250,23 @@ public class GameModeController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:选择普通切换模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:选择普通切换模式", default(ReadOnlySpan<(string, object)>));
 			CS_0024_003C_003E8__locals32.runner = () =>
 			{
 				//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 				return CS_0024_003C_003E8__locals32._003C_003E4__this.RunNormalSwitchTask(CS_0024_003C_003E8__locals32.unloadDataLayers, CS_0024_003C_003E8__locals32.activateDataLayers, CS_0024_003C_003E8__locals32.callback);
 			};
 		}
-		return new AsyncTask("SwitchDataLayer", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass38_0._003C_003CCreateSwitchDataLayerTask_003Eb__3_003Ed))] () =>
+		return new AsyncTask("SwitchDataLayer", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass47_0._003C_003CCreateSwitchDataLayerTask_003Eb__3_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass38_0._003C_003CCreateSwitchDataLayerTask_003Eb__3_003Ed obj = default;
+			_003C_003Ec__DisplayClass47_0._003C_003CCreateSwitchDataLayerTask_003Eb__3_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals32;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass38_0._003C_003CCreateSwitchDataLayerTask_003Eb__3_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass47_0._003C_003CCreateSwitchDataLayerTask_003Eb__3_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, null, null, new TaskInterruptOptions(ETaskPriority.Normal, interruptible: true, OnInterruptDataLayerSwitchTask));
 	}
@@ -6258,7 +6295,7 @@ public class GameModeController : ControllerBase
 			num = valueOrDefault.Id;
 		}
 		(string, object) reference = ("InstId", num);
-		instance.Info((ELogModule)82, (ELogAuthor)40, "GameMode:准备切换DataLayer", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)84, (ELogAuthor)40, "GameMode:准备切换DataLayer", new ReadOnlySpan<(string, object)>(in reference));
 		instanceDungeon = GameModeModel.Instance.InstanceDungeon;
 		int? num2;
 		if (!instanceDungeon.HasValue)
@@ -6286,7 +6323,7 @@ public class GameModeController : ControllerBase
 				num4 = valueOrDefault.Id;
 			}
 			(string, object) reference2 = ("InstId", num4);
-			instance2.Error((ELogModule)82, (ELogAuthor)40, "切换DataLayer:InstId为0或空", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)84, (ELogAuthor)40, "切换DataLayer:InstId为0或空", new ReadOnlySpan<(string, object)>(in reference2));
 		}
 		DataLayerSwitchContext switchDataLayerContext = GameModeModel.Instance.SwitchDataLayerContext;
 		switchDataLayerContext.ResetDataLayerSwitchAbort();
@@ -6315,30 +6352,30 @@ public class GameModeController : ControllerBase
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CRunNormalSwitchTask_003Ed__41))]
+	[AsyncStateMachine(typeof(_003CRunNormalSwitchTask_003Ed__50))]
 	private UniTask RunNormalSwitchTask(IList<string> unloadDataLayers, IList<string> activateDataLayers, Action<bool>? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CRunNormalSwitchTask_003Ed__41 obj = default;
+		_003CRunNormalSwitchTask_003Ed__50 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.unloadDataLayers = unloadDataLayers;
 		obj.activateDataLayers = activateDataLayers;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRunNormalSwitchTask_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRunNormalSwitchTask_003Ed__50>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRunLevelSeqSwitchTask_003Ed__42))]
+	[AsyncStateMachine(typeof(_003CRunLevelSeqSwitchTask_003Ed__51))]
 	private UniTask RunLevelSeqSwitchTask(IList<string> unloadDataLayers, IList<string> activateDataLayers, string sequencePath, Action<bool>? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CRunLevelSeqSwitchTask_003Ed__42 obj = default;
+		_003CRunLevelSeqSwitchTask_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.unloadDataLayers = unloadDataLayers;
@@ -6346,17 +6383,17 @@ public class GameModeController : ControllerBase
 		obj.sequencePath = sequencePath;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRunLevelSeqSwitchTask_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRunLevelSeqSwitchTask_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRunMaterialSwitchTask_003Ed__43))]
+	[AsyncStateMachine(typeof(_003CRunMaterialSwitchTask_003Ed__52))]
 	private UniTask RunMaterialSwitchTask(IList<string> unloadDataLayers, IList<string> activateDataLayers, Action<bool>? callback = null, string? sequencePath = null, string? sequenceMarkBeforeModifyMaterial = null, string? materialDataForLoadedLayers = null, string? materialDataForUnloadLayers = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		_003CRunMaterialSwitchTask_003Ed__43 obj = default;
+		_003CRunMaterialSwitchTask_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.unloadDataLayers = unloadDataLayers;
@@ -6367,17 +6404,17 @@ public class GameModeController : ControllerBase
 		obj.materialDataForLoadedLayers = materialDataForLoadedLayers;
 		obj.materialDataForUnloadLayers = materialDataForUnloadLayers;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRunMaterialSwitchTask_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRunMaterialSwitchTask_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNormalSwitchDataLayerInternal_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CNormalSwitchDataLayerInternal_003Ed__53))]
 	private UniTask NormalSwitchDataLayerInternal(IList<string> unloadDataLayers, IList<string> activateDataLayers, bool bEnterLoadingMode = true, bool bWaitingRenderAssetDone = true)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CNormalSwitchDataLayerInternal_003Ed__44 obj = default;
+		_003CNormalSwitchDataLayerInternal_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.unloadDataLayers = unloadDataLayers;
@@ -6385,7 +6422,7 @@ public class GameModeController : ControllerBase
 		obj.bEnterLoadingMode = bEnterLoadingMode;
 		obj.bWaitingRenderAssetDone = bWaitingRenderAssetDone;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNormalSwitchDataLayerInternal_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNormalSwitchDataLayerInternal_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6395,12 +6432,12 @@ public class GameModeController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("卸载的DataLayer", (unloadDataLayers != null && unloadDataLayers.Count > 0) ? string.Join(",", unloadDataLayers) : "");
 		buffer[1] = ("加载的DataLayer", (activateDataLayers != null && activateDataLayers.Count > 0) ? string.Join(",", activateDataLayers) : "");
-		instance.Info((ELogModule)82, (ELogAuthor)30, "伪切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
-		Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "伪切换DataLayer:更新缓存的DataLayer变更信息", default(ReadOnlySpan<(string, object)>));
+		instance.Info((ELogModule)84, (ELogAuthor)30, "伪切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
+		Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "伪切换DataLayer:更新缓存的DataLayer变更信息", default(ReadOnlySpan<(string, object)>));
 		AutoRunModel.Instance.UpdateCachedDataLayerInfo(activateDataLayers, unloadDataLayers);
-		Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "伪切换DataLayer:通知服务器切换完成", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "伪切换DataLayer:通知服务器切换完成", default(ReadOnlySpan<(string, object)>));
 		ChangeDataLayerFinishRequest(instId);
-		Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "伪切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "伪切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
 		GameModeModel.Instance?.SwitchDataLayerContext.FinishDataLayerSwitch();
 		callback?.Invoke(obj: true);
 	}
@@ -6500,15 +6537,15 @@ public class GameModeController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("MapPath", GameModeModel.Instance.MapPath);
 		buffer[1] = ("耗时", ((object)loadWorldProfiler).ToString());
-		instance.Info((ELogModule)81, (ELogAuthor)3, "加载详情", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)3, "加载详情", (ReadOnlySpan<(string, object)>)buffer);
 		List<(string, int)> resourcesLoadTime = PreloadModelNew.Instance.ResourcesLoadTime;
 		resourcesLoadTime.Sort(((string, int) a, (string, int) b) => b.Item2.CompareTo(a.Item2));
 		if (UKuroStaticLibrary.IsWithEditor())
 		{
 			float pIEStartTimeInSeconds = UKuroStaticLibrary.GetPIEStartTimeInSeconds();
 			float platformTimeInSeconds = UKuroStaticLibrary.GetPlatformTimeInSeconds();
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)110, "[LoadPhase] LoadingTime Start", new ReadOnlySpan<(string, object)>(("time", (object)pIEStartTimeInSeconds)));
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)110, "[LoadPhase] LoadingTime End", new ReadOnlySpan<(string, object)>(("time", (object)platformTimeInSeconds)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)110, "[LoadPhase] LoadingTime Start", new ReadOnlySpan<(string, object)>(("time", (object)pIEStartTimeInSeconds)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)110, "[LoadPhase] LoadingTime End", new ReadOnlySpan<(string, object)>(("time", (object)platformTimeInSeconds)));
 			string commandLine = UKismetSystemLibrary.GetCommandLine();
 			string value = GetCmdValue(commandLine, "-KuroPipelineTag=");
 			string value2 = GetCmdValue(commandLine, "-KuroTsSilentLoginTestFile=").Replace('/', '\\').Split('\\')[^1];
@@ -6521,25 +6558,25 @@ public class GameModeController : ControllerBase
 				["TestName"] = value2,
 				["PipelineTag"] = value
 			}, (JsonSerializerOptions)null);
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)77, "UE_TraceProfile_Event", new ReadOnlySpan<(string, object)>(("value", (object)text)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)77, "UE_TraceProfile_Event", new ReadOnlySpan<(string, object)>(("value", (object)text)));
 			if (FThinkingAnalyticsForCSharp.Track("UE_TraceProfile_Event", text, 21))
 			{
 				TimerSystemInstance instance2 = TimerSystem.Instance;
-				TTimerAction val = _003C_003Ec._003C_003E9__54_2;
+				TTimerAction val = _003C_003Ec._003C_003E9__63_2;
 				if (val == null)
 				{
 					TTimerAction val2 = (float _) =>
 					{
 						FThinkingAnalyticsForCSharp.Flush(21);
 					};
-					_003C_003Ec._003C_003E9__54_2 = val2;
+					_003C_003Ec._003C_003E9__63_2 = val2;
 					val = val2;
 				}
 				instance2.Next(val, (Stat)null, (string)null);
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)82, (ELogAuthor)77, "TraceProfile report fail", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)84, (ELogAuthor)77, "TraceProfile report fail", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		if (PreloadModelNew.Instance.LoadAssetOneByOneState)
@@ -6553,7 +6590,7 @@ public class GameModeController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("耗时", item2);
 				buffer2[1] = ("资源路径", tuple.Item1);
-				instance3.Info((ELogModule)81, (ELogAuthor)3, "资源耗时Top20", (ReadOnlySpan<(string, object)>)buffer2);
+				instance3.Info((ELogModule)83, (ELogAuthor)3, "资源耗时Top20", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			PreloadModelNew.Instance.ClearResourcesLoadTime();
 		}
@@ -6600,7 +6637,7 @@ public class GameModeController : ControllerBase
 		string appId = obj?.AppID ?? "0d45e80772374d95a961daf5316265e3";
 		if (obj == null)
 		{
-			Log.Instance.Warn((ELogModule)82, (ELogAuthor)77, "Thinking Analytics init fail, TDCfg is empty", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)84, (ELogAuthor)77, "Thinking Analytics init fail, TDCfg is empty", default(ReadOnlySpan<(string, object)>));
 		}
 		int maxNumInBatch = 1000;
 		if (!UThinkingAnalytics.HasInstanceInitialized(21))
@@ -6632,7 +6669,7 @@ public class GameModeController : ControllerBase
 			};
 			if (!UThinkingAnalytics.CreateSimpleInstance(ref val))
 			{
-				Log.Instance.Warn((ELogModule)82, (ELogAuthor)77, "Thinking Analytics instance create fail", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)84, (ELogAuthor)77, "Thinking Analytics instance create fail", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -6648,10 +6685,10 @@ public class GameModeController : ControllerBase
 		buffer[0] = ("bPaused", bPaused);
 		buffer[1] = ("reason", reason);
 		buffer[2] = ("unPausedTimeDilation", unPausedTimeDilation);
-		instance.Info((ELogModule)82, (ELogAuthor)55, "时停:调用真时停", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)84, (ELogAuthor)55, "时停:调用真时停", (ReadOnlySpan<(string, object)>)buffer);
 		if (GameModeModel.Instance.ForceDisableGamePaused)
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:缓存真时停:由于强制设置时停", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:缓存真时停:由于强制设置时停", default(ReadOnlySpan<(string, object)>));
 			if (!bPaused)
 			{
 				if (gamePausedReasons.Contains(reason))
@@ -6671,7 +6708,7 @@ public class GameModeController : ControllerBase
 		{
 			if (gamePausedReasons.Contains(reason))
 			{
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:已存在该时停", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:已存在该时停", default(ReadOnlySpan<(string, object)>));
 				return true;
 			}
 			gamePausedReasons.Add(reason);
@@ -6680,7 +6717,7 @@ public class GameModeController : ControllerBase
 			UKuroGameBudgetAllocatorCSharpInterface.SetPauseFrame((ulong)UKismetSystemLibrary.GetFrameCount());
 			SetTimeDilation(0f, ETimeDilationType.Pause);
 			Time.Instance.LastPauseTimeFrame = Time.Instance.Frame;
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:执行真时停", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:执行真时停", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Emit(EEventName.OnSetGamePaused, p1: true);
 			if (val != null)
 			{
@@ -6698,7 +6735,7 @@ public class GameModeController : ControllerBase
 			EventSystem.Instance.Emit(EEventName.TsSyncTickPauseState, TickSystem.Instance.IsSetPaused);
 			SetTimeDilation(unPausedTimeDilation, ETimeDilationType.Pause);
 			Time.Instance.LastResumeTimeFrame = Time.Instance.Frame;
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:解除真时停", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:解除真时停", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Emit(EEventName.OnSetGamePaused, p1: false);
 			if (val != null)
 			{
@@ -6712,14 +6749,14 @@ public class GameModeController : ControllerBase
 	public void CheckAndUpdateGamePaused()
 	{
 		HashSet<string> gamePausedReasons = GameModeModel.Instance.GamePausedReasons;
-		Log.Instance.Info((ELogModule)82, (ELogAuthor)46, "时停:调用真时停检查", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)84, (ELogAuthor)46, "时停:调用真时停检查", default(ReadOnlySpan<(string, object)>));
 		if (gamePausedReasons.Count == 0)
 		{
 			TickSystem.Instance.IsPaused = false;
 			EventSystem.Instance.Emit(EEventName.TsSyncTickPauseState, TickSystem.Instance.IsSetPaused);
 			SetTimeDilation(1f, ETimeDilationType.Pause);
 			Time.Instance.LastResumeTimeFrame = Time.Instance.Frame;
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:gamePausedReasons = 0,解除真时停", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:gamePausedReasons = 0,解除真时停", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Emit(EEventName.OnSetGamePaused, p1: false);
 			UGameplayStatics.SetGamePaused((UObject)(object)GlobalData.World, false);
 		}
@@ -6734,7 +6771,7 @@ public class GameModeController : ControllerBase
 			EventSystem.Instance.Emit(EEventName.TsSyncTickPauseState, TickSystem.Instance.IsSetPaused);
 			SetTimeDilation(1f, ETimeDilationType.Teleport);
 			Time.Instance.LastResumeTimeFrame = Time.Instance.Frame;
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:强制解除真时停", new ReadOnlySpan<(string, object)>(("timeDilation", (object)Time.Instance.OriginTimeDilation)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:强制解除真时停", new ReadOnlySpan<(string, object)>(("timeDilation", (object)Time.Instance.OriginTimeDilation)));
 			EventSystem.Instance.Emit(EEventName.OnSetGamePaused, p1: false);
 			UGameplayStatics.SetGamePaused((UObject)(object)GlobalData.World, false);
 			return;
@@ -6747,7 +6784,7 @@ public class GameModeController : ControllerBase
 			UKuroGameBudgetAllocatorCSharpInterface.SetPauseFrame((ulong)UKismetSystemLibrary.GetFrameCount());
 			SetTimeDilation(1f, ETimeDilationType.Teleport);
 			Time.Instance.LastPauseTimeFrame = Time.Instance.Frame;
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:恢复强制解除, Set中存在reason, 执行真时停", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:恢复强制解除, Set中存在reason, 执行真时停", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Emit(EEventName.OnSetGamePaused, p1: true);
 			UGameplayStatics.SetGamePaused((UObject)(object)GlobalData.World, true);
 		}
@@ -6755,7 +6792,7 @@ public class GameModeController : ControllerBase
 		{
 			SetTimeDilation(1f, ETimeDilationType.Teleport);
 			Instance.CheckAndUpdateGamePaused();
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)55, "时停:恢复强制解除, Set中不存在reason, 不执行真时停", new ReadOnlySpan<(string, object)>(("timeDilation", (object)Time.Instance.OriginTimeDilation)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)55, "时停:恢复强制解除, Set中不存在reason, 不执行真时停", new ReadOnlySpan<(string, object)>(("timeDilation", (object)Time.Instance.OriginTimeDilation)));
 		}
 	}
 
@@ -6765,7 +6802,7 @@ public class GameModeController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("timeDilation", timeDilation);
 		buffer[1] = ("timeDilationType", timeDilationType);
-		instance.Info((ELogModule)82, (ELogAuthor)55, "时停:调用假时停", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)84, (ELogAuthor)55, "时停:调用假时停", (ReadOnlySpan<(string, object)>)buffer);
 		Dictionary<ETimeDilationType, float> timeDilationMap = GameModeModel.Instance.TimeDilationMap;
 		if (timeDilation == 1f)
 		{
@@ -6781,7 +6818,7 @@ public class GameModeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("timeDilation", timeDilation);
 			buffer2[1] = ("timeDilationType", timeDilationType);
-			instance2.Info((ELogModule)82, (ELogAuthor)46, "时停:由于在传送过程中，不执行假时停，只保存", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)84, (ELogAuthor)46, "时停:由于在传送过程中，不执行假时停，只保存", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		float num = 1f;
@@ -6811,7 +6848,7 @@ public class GameModeController : ControllerBase
 		buffer3[0] = ("finalDilation", num);
 		buffer3[1] = ("finalDilationWithoutPause", num2);
 		buffer3[2] = ("Time.OriginTimeDilation", Time.Instance.OriginTimeDilation);
-		instance3.Info((ELogModule)82, (ELogAuthor)55, "时停:假时停计算后的值", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)84, (ELogAuthor)55, "时停:假时停计算后的值", (ReadOnlySpan<(string, object)>)buffer3);
 		if (TickSystem.Instance.IsSetPaused && !TickSystem.Instance.IsPaused)
 		{
 			GameModeModel.Instance.SetCacheTimeDilationValue(num);
@@ -6833,9 +6870,7 @@ public class GameModeController : ControllerBase
 		CameraController.Instance.SetTimeDilation(finalDilation);
 		ComponentForceTickController.Instance.SetTimeDilation(finalDilation);
 		EffectEnvironment.Instance.GlobalTimeScale = finalDilation;
-		TimeStopPush val = TimeStopPush.Create();
-		val.TimeDilation = finalDilation;
-		Net.Instance.Send((EPushMessageId)16707, (IMessage)(object)val);
+		SyncTimeDilation();
 		if (finalDilation == 0f)
 		{
 			EventSystem.Instance.Emit(EEventName.PauseGame, 1);
@@ -6905,7 +6940,7 @@ public class GameModeController : ControllerBase
 			Nullable config = ConfigDataLayerConfigById.GetConfig(dataLayer2, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Error((ELogModule)82, (ELogAuthor)3, "加载场景:加载DataLayer失败,不存在的配置Id", new ReadOnlySpan<(string, object)>(("DataLayerId", (object)dataLayer2)));
+				Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "加载场景:加载DataLayer失败,不存在的配置Id", new ReadOnlySpan<(string, object)>(("DataLayerId", (object)dataLayer2)));
 				continue;
 			}
 			DataLayerConfig value = config.Value;
@@ -6915,7 +6950,7 @@ public class GameModeController : ControllerBase
 				list.Remove(dataLayer);
 				continue;
 			}
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "加载场景:加载DataLayer", new ReadOnlySpan<(string, object)>(("DataLayer", (object)dataLayer)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "加载场景:加载DataLayer", new ReadOnlySpan<(string, object)>(("DataLayer", (object)dataLayer)));
 			Instance.ActivateDataLayer(dataLayer);
 		}
 		foreach (string item in list)
@@ -6940,7 +6975,7 @@ public class GameModeController : ControllerBase
 	{
 		ChangeDataLayerFinishRequest val = ChangeDataLayerFinishRequest.Create();
 		val.InstId = instId;
-		Net.Instance.Call((ERequestMessageId)16648, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21449, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -6949,7 +6984,7 @@ public class GameModeController : ControllerBase
 			ChangeDataLayerFinishResponse val2 = (ChangeDataLayerFinishResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20475);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29509);
 			}
 		}), 0);
 	}
@@ -6970,7 +7005,7 @@ public class GameModeController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("AreaId", key);
 				buffer[1] = ("MpcData", mpcData);
-				instance.Error((ELogModule)82, (ELogAuthor)30, "加载场景: 未配置对应区域的MPCData", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)84, (ELogAuthor)30, "加载场景: 未配置对应区域的MPCData", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -6988,7 +7023,7 @@ public class GameModeController : ControllerBase
 			{
 				if (data == null || !((UnrealObject)data).IsValid())
 				{
-					Log.Instance.Error((ELogModule)82, (ELogAuthor)30, "加载场景: MPCData无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)84, (ELogAuthor)30, "加载场景: MPCData无效", default(ReadOnlySpan<(string, object)>));
 					GameModeModel.Instance.MaterialParameterCollectionMap[inPath] = true;
 					Instance.CheckMaterialParameterCollectionLoaded();
 				}
@@ -7015,13 +7050,13 @@ public class GameModeController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSwitchStreamingSource_003Ed__68))]
+	[AsyncStateMachine(typeof(_003CSwitchStreamingSource_003Ed__77))]
 	public UniTask<bool> SwitchStreamingSource(AActor actor, bool waitForStreaming, bool bLockMovementDuringStreaming, EMovementLockMode? movementLockModeAfterStreaming)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CSwitchStreamingSource_003Ed__68 obj = default;
+		_003CSwitchStreamingSource_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.actor = actor;
@@ -7029,38 +7064,38 @@ public class GameModeController : ControllerBase
 		obj.bLockMovementDuringStreaming = bLockMovementDuringStreaming;
 		obj.movementLockModeAfterStreaming = movementLockModeAfterStreaming;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSwitchStreamingSource_003Ed__68>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSwitchStreamingSource_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CResetStreamingSourceAttachment_003Ed__69))]
+	[AsyncStateMachine(typeof(_003CResetStreamingSourceAttachment_003Ed__78))]
 	public UniTask ResetStreamingSourceAttachment()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CResetStreamingSourceAttachment_003Ed__69 obj = default;
+		_003CResetStreamingSourceAttachment_003Ed__78 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CResetStreamingSourceAttachment_003Ed__69>(ref obj);
+		obj._003C_003Et__builder.Start<_003CResetStreamingSourceAttachment_003Ed__78>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckWorldPartitionStreamingCompleted_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CCheckWorldPartitionStreamingCompleted_003Ed__79))]
 	private UniTask CheckWorldPartitionStreamingCompleted(CustomPromise<bool> voxelPromise, CustomPromise<bool> streamingPromise, Func<bool>? abortCheckCondition = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckWorldPartitionStreamingCompleted_003Ed__70 obj = default;
+		_003CCheckWorldPartitionStreamingCompleted_003Ed__79 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.voxelPromise = voxelPromise;
 		obj.streamingPromise = streamingPromise;
 		obj.abortCheckCondition = abortCheckCondition;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckWorldPartitionStreamingCompleted_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckWorldPartitionStreamingCompleted_003Ed__79>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7079,7 +7114,7 @@ public class GameModeController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("dataLayers", (dataLayerLabels != null && dataLayerLabels.Num() > 0) ? ((object)dataLayerLabels.Get(0)/*cast due to constrained. prefix*/).ToString() : null);
 		buffer[1] = ("targetGrids", (targetGrids != null && targetGrids.Num() > 0) ? ((object)targetGrids.Get(0)/*cast due to constrained. prefix*/).ToString() : null);
-		instance.Info((ELogModule)81, (ELogAuthor)61, "[CheckTargetStreamingCompleted] 检测参数", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)61, "[CheckTargetStreamingCompleted] 检测参数", (ReadOnlySpan<(string, object)>)buffer);
 		bool isCheckingPhysics = false;
 		int streamingStuckLogInternal = 0;
 		TimerHandle timerId = null;
@@ -7088,7 +7123,7 @@ public class GameModeController : ControllerBase
 			Func<bool>? func = abortCheckCondition;
 			if (func != null && func())
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "检查加载场景提前结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "检查加载场景提前结束", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -7104,7 +7139,7 @@ public class GameModeController : ControllerBase
 					isCheckingPhysics = checkPhysics;
 					if (isCheckingPhysics)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "加载场景:检测场景物理体(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "加载场景:检测场景物理体(开始)", default(ReadOnlySpan<(string, object)>));
 					}
 				}
 				if (isCheckingPhysics)
@@ -7114,7 +7149,7 @@ public class GameModeController : ControllerBase
 						TimerStreamingStuckLog(isCheckingPhysics);
 						return;
 					}
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "加载场景:检测场景物理体(结束)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "加载场景:检测场景物理体(结束)", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			TimerSystem.Instance.Remove(timerId);
@@ -7142,25 +7177,25 @@ public class GameModeController : ControllerBase
 	public void InitStreamingSources()
 	{
 		GameModeModel instance = GameModeModel.Instance;
-		if (UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition && instance.BornLocation.HasValue)
+		if (UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition && instance.BornLocation.HasValue)
 		{
 			instance.InitStreamingSources();
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckVoxelStreamingCompleted_003Ed__73))]
+	[AsyncStateMachine(typeof(_003CCheckVoxelStreamingCompleted_003Ed__82))]
 	public UniTask CheckVoxelStreamingCompleted(float relativeProgress, int maxProgress)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckVoxelStreamingCompleted_003Ed__73 obj = default;
+		_003CCheckVoxelStreamingCompleted_003Ed__82 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.relativeProgress = relativeProgress;
 		obj.maxProgress = maxProgress;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckVoxelStreamingCompleted_003Ed__73>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckVoxelStreamingCompleted_003Ed__82>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7176,19 +7211,19 @@ public class GameModeController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckStreamingCompleted_003Ed__75))]
+	[AsyncStateMachine(typeof(_003CCheckStreamingCompleted_003Ed__84))]
 	public UniTask CheckStreamingCompleted(float relativeProgress, int maxProgress)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckStreamingCompleted_003Ed__75 obj = default;
+		_003CCheckStreamingCompleted_003Ed__84 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.relativeProgress = relativeProgress;
 		obj.maxProgress = maxProgress;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckStreamingCompleted_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckStreamingCompleted_003Ed__84>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7196,7 +7231,7 @@ public class GameModeController : ControllerBase
 	{
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		if (UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
+		if (UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 		{
 			UWorldSubsystem subsystem = UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UWorldPartitionSubsystem.StaticClass()));
 			UWorldPartitionSubsystem val = (UWorldPartitionSubsystem)(object)((subsystem is UWorldPartitionSubsystem) ? subsystem : null);
@@ -7231,12 +7266,12 @@ public class GameModeController : ControllerBase
 			worldPartitionSubsystem.IsRenderAssetsStreamingCompleted(ref querySource, false, false, true);
 			if (raiseError)
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)61, "检查渲染资源(异常结束)", new ReadOnlySpan<(string, object)>(("是否超时", (object)false)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)61, "检查渲染资源(异常结束)", new ReadOnlySpan<(string, object)>(("是否超时", (object)false)));
 			}
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckRenderAssetsStreamingCompleted_003Ed__78))]
+	[AsyncStateMachine(typeof(_003CCheckRenderAssetsStreamingCompleted_003Ed__87))]
 	public UniTask<bool> CheckRenderAssetsStreamingCompleted(FVectorDouble viewOrigin, string reason, Func<bool> abortCheckCondition = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -7244,14 +7279,14 @@ public class GameModeController : ControllerBase
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckRenderAssetsStreamingCompleted_003Ed__78 obj = default;
+		_003CCheckRenderAssetsStreamingCompleted_003Ed__87 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.viewOrigin = viewOrigin;
 		obj.reason = reason;
 		obj.abortCheckCondition = abortCheckCondition;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckRenderAssetsStreamingCompleted_003Ed__78>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckRenderAssetsStreamingCompleted_003Ed__87>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7269,16 +7304,16 @@ public class GameModeController : ControllerBase
 		}));
 	}
 
-	[AsyncStateMachine(typeof(_003COpenLoading_003Ed__80))]
+	[AsyncStateMachine(typeof(_003COpenLoading_003Ed__89))]
 	public UniTask<bool> OpenLoading()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenLoading_003Ed__80 obj = default;
+		_003COpenLoading_003Ed__89 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenLoading_003Ed__80>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenLoading_003Ed__89>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7293,7 +7328,7 @@ public class GameModeController : ControllerBase
 
 	public void ChangeGameMode()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[Game.ChangeMode] ChangeMode", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[Game.ChangeMode] ChangeMode", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			ControllerManager.Instance.ChangeMode();
@@ -7314,7 +7349,7 @@ public class GameModeController : ControllerBase
 
 	public void UpdateFoliageDataLayer()
 	{
-		AWorldSettings val = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
+		AWorldSettings val = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
 		if (val != null && val.bEnableWorldPartition)
 		{
 			EGameQualitySettingLevel gameQualitySettingLevel = GameSettingsDeviceRender.Instance.GameQualitySettingLevel;
@@ -7328,7 +7363,7 @@ public class GameModeController : ControllerBase
 		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		AWorldSettings val = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
+		AWorldSettings val = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
 		DeviceRenderFeature valueOrDefault;
 		Nullable currentDeviceRenderFeature;
 		if (val == null || !val.bEnableWorldPartition)
@@ -7349,7 +7384,7 @@ public class GameModeController : ControllerBase
 				num = valueOrDefault.StreamLevel;
 			}
 			reference = ("streamLevel", num);
-			instance.Info((ELogModule)81, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		currentDeviceRenderFeature = GameSettingsDeviceRender.Instance.GetCurrentDeviceRenderFeature();
@@ -7374,7 +7409,7 @@ public class GameModeController : ControllerBase
 		buffer2[1] = ("modifyQualityLevelStreamingValue", text);
 		buffer2[2] = ("curStreamingQualityLevel", text2);
 		buffer2[3] = ("streamLevel", num3);
-		instance2.Info((ELogModule)81, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)83, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	public static GameModeController GetOrCreateInstance()

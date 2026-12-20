@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Text.Json;
 using Aki.Config;
-using CSharpScript.Core.Common;
 using CSharpScript.Game.Ui;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Typing;
@@ -47,10 +45,10 @@ public class LogReportController : UiControllerBase
 	{
 		if (logData.event_id == "")
 		{
-			Log.Instance.Error((ELogModule)137, (ELogAuthor)31, "event_id 不能为空", new ReadOnlySpan<(string, object)>(("logData", (object)logData)));
+			Log.Instance.Error((ELogModule)140, (ELogAuthor)31, "event_id 不能为空", new ReadOnlySpan<(string, object)>(("logData", (object)logData)));
 		}
 		SetLogDataInfo(logData);
-		ThinkingAnalyticsReporter.Instance.Report("c" + logData.event_id, Json.Encode((object)logData, (JsonSerializerOptions)null) ?? "");
+		ThinkingAnalyticsReporter.Instance.Report("c" + logData.event_id, LogReportJsonWriter.Write(logData) ?? "");
 	}
 
 	public void UnitLogReport(IUnitLogData logData)
@@ -98,12 +96,12 @@ public class LogReportController : UiControllerBase
 					list.Add(item.AssemblyId);
 					CommonLogData assemblyLogInfo = item.AssemblyLogInfo;
 					SetLogDataInfo(assemblyLogInfo);
-					ThinkingAnalyticsReporter.Instance.Report("c" + assemblyLogInfo.event_id, Json.Encode((object)assemblyLogInfo, (JsonSerializerOptions)null) ?? "");
+					ThinkingAnalyticsReporter.Instance.Report("c" + assemblyLogInfo.event_id, LogReportJsonWriter.Write(assemblyLogInfo) ?? "");
 					item.AfterSend();
 				}
 			}
 		}
-		Log.Instance.Info((ELogModule)137, (ELogAuthor)38, "已发送集合日志Id", new ReadOnlySpan<(string, object)>(("AssemblyIdList", (object)list)));
+		Log.Instance.Info((ELogModule)140, (ELogAuthor)38, "已发送集合日志Id", new ReadOnlySpan<(string, object)>(("AssemblyIdList", (object)list)));
 	}
 
 	public static LogReportController GetOrCreateInstance()

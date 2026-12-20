@@ -34,11 +34,6 @@ public struct IQuestBranchPageId : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestBranchPageId GetRootAsIQuestBranchPageId(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestBranchPageId(_bb, default);
@@ -60,60 +55,5 @@ public struct IQuestBranchPageId : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestBranchPageId> CreateIQuestBranchPageId(FlatBufferBuilder builder, ESystemVarName Type = ESystemVarName.CommonHotFixVar, int QuestBranchPageId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddQuestBranchPageId(builder, QuestBranchPageId);
-		AddType(builder, Type);
-		return EndIQuestBranchPageId(builder);
-	}
-
-	public static void StartIQuestBranchPageId(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemVarName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddQuestBranchPageId(FlatBufferBuilder builder, int questBranchPageId)
-	{
-		builder.AddInt(1, questBranchPageId, 0);
-	}
-
-	public static Offset<IQuestBranchPageId> EndIQuestBranchPageId(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestBranchPageId>(builder.EndTable());
-	}
-
-	public IQuestBranchPageIdT UnPack()
-	{
-		IQuestBranchPageIdT questBranchPageIdT = new IQuestBranchPageIdT();
-		UnPackTo(questBranchPageIdT);
-		return questBranchPageIdT;
-	}
-
-	public void UnPackTo(IQuestBranchPageIdT _o)
-	{
-		_o.Type = Type;
-		_o.QuestBranchPageId = QuestBranchPageId;
-	}
-
-	public static Offset<IQuestBranchPageId> Pack(FlatBufferBuilder builder, IQuestBranchPageIdT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestBranchPageId(builder, _o.Type, _o.QuestBranchPageId);
 	}
 }

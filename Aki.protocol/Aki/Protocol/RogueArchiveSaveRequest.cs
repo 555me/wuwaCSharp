@@ -11,7 +11,7 @@ public sealed class RogueArchiveSaveRequest : IMessage<RogueArchiveSaveRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotIdFieldNumber = 3;
+	public const int SlotIdFieldNumber = 10;
 
 	private int slotId_;
 
@@ -126,7 +126,7 @@ public sealed class RogueArchiveSaveRequest : IMessage<RogueArchiveSaveRequest>,
 	{
 		if (SlotId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(SlotId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueArchiveSaveRequest : IMessage<RogueArchiveSaveRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

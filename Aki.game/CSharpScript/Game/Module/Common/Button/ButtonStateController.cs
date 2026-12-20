@@ -77,13 +77,13 @@ public class ButtonStateController : ControllerBase
 			return;
 		}
 		LastServerTime = Time.Instance.ServerTimeStamp;
-		Log.Instance.Info((ELogModule)287, (ELogAuthor)88, "向服务器请求按钮状态", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)290, (ELogAuthor)88, "向服务器请求按钮状态", default(ReadOnlySpan<(string, object)>));
 		ButtonIsEnableRequest val = ButtonIsEnableRequest.Create();
 		foreach (ButtonType key in ButtonTypeMap.Keys)
 		{
 			val.Types_.Add(key);
 		}
-		Net.Instance.Call((ERequestMessageId)18232, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27542, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -102,7 +102,7 @@ public class ButtonStateController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Type", item.Type);
 						buffer[1] = ("Enable", item.Enable);
-						instance.Info((ELogModule)287, (ELogAuthor)88, "服务器下发按钮状态", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)290, (ELogAuthor)88, "服务器下发按钮状态", (ReadOnlySpan<(string, object)>)buffer);
 						if (ButtonTypeMap.TryGetValue(item.Type, out ModelBase value))
 						{
 							EventSystem.Instance.EmitWithTarget(value, EEventName.BtnStateUpdate, item.Enable);
@@ -110,7 +110,7 @@ public class ButtonStateController : ControllerBase
 					}
 					return;
 				}
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)25924);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29453);
 			}
 		}), 0);
 	}

@@ -347,7 +347,7 @@ public static class SolarSchoolVisualNovelEntry
 							}
 							if (!_003Ccontext_003E5__2.IsReady)
 							{
-								Log.Instance.Error((ELogModule)353, (ELogAuthor)79, "第二索拉学院视觉小说场景初始化失败", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)356, (ELogAuthor)79, "第二索拉学院视觉小说场景初始化失败", default(ReadOnlySpan<(string, object)>));
 								SolarSchoolModel.Instance.CloseLoadingView();
 								_003C_003E7__wrap6 = false;
 								break;
@@ -595,7 +595,7 @@ public static class SolarSchoolVisualNovelEntry
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("step", step);
 					buffer[1] = ("timeoutMs", 1000);
-					instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 视频收尾等待超时，跳过等待继续流程", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 视频收尾等待超时，跳过等待继续流程", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			catch (Exception exception)

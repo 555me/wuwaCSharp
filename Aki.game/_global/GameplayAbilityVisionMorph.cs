@@ -18,7 +18,7 @@ public class GameplayAbilityVisionMorph : GameplayAbilityVisionBase
 
 	protected CharacterBuffComponent? VisionBuffComponent;
 
-	private CharacterGameplayCueComponent? VisionCueComponent;
+	protected CharacterGameplayCueComponent? VisionCueComponent;
 
 	protected CharacterMoveComponent? VisionMoveComponent;
 
@@ -102,8 +102,8 @@ public class GameplayAbilityVisionMorph : GameplayAbilityVisionBase
 
 	protected override bool OnActivateAbility()
 	{
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Expected Obj, but got Unknown
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Expected Obj, but got Unknown
 		if (IsActivating || !Init())
 		{
 			return false;
@@ -116,7 +116,7 @@ public class GameplayAbilityVisionMorph : GameplayAbilityVisionBase
 		SetCollision(enable: false);
 		GameplayTagComponent.AddTag(GameplayAbilityVisionMisc.invincibleTag);
 		BuffComponent.RemoveBuff(1101004005L, -1, "幻象变身技能激活时移除角色禁止闪避的Buff");
-		CueComponent.AddCue(19000000191L, new GameplayCueParam
+		CueComponent.AddCue(GetRoleHideCueId(), new GameplayCueParam
 		{
 			Sync = true,
 			Instant = true
@@ -124,7 +124,7 @@ public class GameplayAbilityVisionMorph : GameplayAbilityVisionBase
 		CharacterHiddenTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 		{
 			SetCharacterHidden(hidden: true);
-		}), 300f * (CharacterModel.Instance?.SelfCenteredTimeDilation ?? 1f), (Stat)null, (string)null, true, 1f);
+		}), (float)GetRoleHideDelay() * (CharacterModel.Instance?.SelfCenteredTimeDilation ?? 1f), (Stat)null, (string)null, true, 1f);
 		MorphBegin();
 		return true;
 	}
@@ -305,10 +305,10 @@ public class GameplayAbilityVisionMorph : GameplayAbilityVisionBase
 
 	protected void SetCharacterHidden(bool hidden)
 	{
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		if (!hidden)
 		{
-			CueComponent.AddCue(19000000201L, new GameplayCueParam
+			CueComponent.AddCue(GetRoleAppearCueId(), new GameplayCueParam
 			{
 				Sync = true,
 				Instant = true
@@ -353,18 +353,18 @@ public class GameplayAbilityVisionMorph : GameplayAbilityVisionBase
 
 	protected void PlayEndEffect()
 	{
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Expected Obj, but got Unknown
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Expected Obj, but got Unknown
 		EntityHandle capturedVisionEntity = VisionEntity;
 		CharacterGameplayCueComponent capturedVisionCueComponent = VisionCueComponent;
 		TimerHandle capturedVisionHiddenTimer = null;
-		capturedVisionCueComponent?.AddCue(19000000182L, new GameplayCueParam
+		capturedVisionCueComponent?.AddCue(GetVisionHideParticleCueId(), new GameplayCueParam
 		{
 			Sync = true,
 			Instant = true
 		});
 		int cueHandle = 0;
-		cueHandle = capturedVisionCueComponent.AddCue(19000000181L, new GameplayCueParam
+		cueHandle = capturedVisionCueComponent.AddCue(GetVisionHideMaterialCueId(), new GameplayCueParam
 		{
 			EndCallback = () =>
 			{
@@ -449,6 +449,31 @@ public class GameplayAbilityVisionMorph : GameplayAbilityVisionBase
 	protected virtual ECheckVisionType GetCheckVisionType()
 	{
 		return ECheckVisionType.Vision;
+	}
+
+	protected virtual long GetRoleHideCueId()
+	{
+		return 19000000191L;
+	}
+
+	protected virtual long GetRoleAppearCueId()
+	{
+		return 19000000201L;
+	}
+
+	protected virtual int GetRoleHideDelay()
+	{
+		return 300;
+	}
+
+	protected virtual long GetVisionHideParticleCueId()
+	{
+		return 19000000182L;
+	}
+
+	protected virtual long GetVisionHideMaterialCueId()
+	{
+		return 19000000181L;
 	}
 
 	public virtual bool CanInterruptMorph()

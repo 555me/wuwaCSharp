@@ -17,9 +17,9 @@ public sealed class RhythmRoleUpdateNotify : IMessage<RhythmRoleUpdateNotify>, I
 
 	private int activityId_;
 
-	public const int UnlockedRoleFieldNumber = 4;
+	public const int UnlockedRoleFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_unlockedRole_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_unlockedRole_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> unlockedRole_ = new RepeatedField<int>();
 
@@ -208,8 +208,8 @@ public sealed class RhythmRoleUpdateNotify : IMessage<RhythmRoleUpdateNotify>, I
 			case 16u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 32u:
-			case 34u:
+			case 104u:
+			case 106u:
 				unlockedRole_.AddEntriesFrom(ref input, _repeated_unlockedRole_codec);
 				break;
 			}

@@ -82,7 +82,7 @@ public class PullRodController : GameplayEntityControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("entityId", pullRodController.Entity.Id);
 					buffer[1] = ("state", pullRodController.PullRod.State);
-					instance.Info((ELogModule)348, (ELogAuthor)19, "拉杆触发", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)351, (ELogAuthor)19, "拉杆触发", (ReadOnlySpan<(string, object)>)buffer);
 					UniTask val2 = GameplayEntityActionExecutor.ExecuteActionList(pullRodController.GameMode, actionByState.ActionList);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)

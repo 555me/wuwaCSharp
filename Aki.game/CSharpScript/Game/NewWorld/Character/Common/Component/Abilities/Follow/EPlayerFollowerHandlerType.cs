@@ -4,5 +4,6 @@ public enum EPlayerFollowerHandlerType
 {
 	FollowShooter,
 	Vehicle,
-	Chair
+	Chair,
+	Mecha
 }

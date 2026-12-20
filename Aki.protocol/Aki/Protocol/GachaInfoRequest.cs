@@ -11,7 +11,7 @@ public sealed class GachaInfoRequest : IMessage<GachaInfoRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LanguageFieldNumber = 1;
+	public const int LanguageFieldNumber = 12;
 
 	private int language_;
 
@@ -126,7 +126,7 @@ public sealed class GachaInfoRequest : IMessage<GachaInfoRequest>, IMessage, IEq
 	{
 		if (Language != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Language);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GachaInfoRequest : IMessage<GachaInfoRequest>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

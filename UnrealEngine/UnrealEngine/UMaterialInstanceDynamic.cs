@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.MaterialInstanceDynamic")]
-[UnrealStructLayout(1968, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1968)]
+[UnrealStructLayout(2088, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2088)]
 public class UMaterialInstanceDynamic : UMaterialInstance, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.MaterialInstanceDynamic";

@@ -35,11 +35,6 @@ public struct IBvbAiChangeData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbAiChangeData GetRootAsIBvbAiChangeData(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbAiChangeData(_bb, default);
@@ -96,87 +91,5 @@ public struct IBvbAiChangeData : IFlatbufferObject
 	public ISystemVarRef HandCardAsISystemVarRef()
 	{
 		return this.HandCard<ISystemVarRef>().Value;
-	}
-
-	public static Offset<IBvbAiChangeData> CreateIBvbAiChangeData(FlatBufferBuilder builder, EBvbEventName Type = EBvbEventName.AIEvolution, TVarRef HandCard_type = TVarRef.NONE, int HandCardOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddHandCard(builder, HandCardOffset);
-		AddHandCardType(builder, HandCard_type);
-		AddType(builder, Type);
-		return EndIBvbAiChangeData(builder);
-	}
-
-	public static void StartIBvbAiChangeData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbEventName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddHandCardType(FlatBufferBuilder builder, TVarRef handCardType)
-	{
-		builder.AddByte(1, (byte)handCardType, (byte)0);
-	}
-
-	public static void AddHandCard(FlatBufferBuilder builder, int handCardOffset)
-	{
-		builder.AddOffset(2, handCardOffset, 0);
-	}
-
-	public static Offset<IBvbAiChangeData> EndIBvbAiChangeData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbAiChangeData>(builder.EndTable());
-	}
-
-	public IBvbAiChangeDataT UnPack()
-	{
-		IBvbAiChangeDataT bvbAiChangeDataT = new IBvbAiChangeDataT();
-		UnPackTo(bvbAiChangeDataT);
-		return bvbAiChangeDataT;
-	}
-
-	public void UnPackTo(IBvbAiChangeDataT _o)
-	{
-		_o.Type = Type;
-		_o.HandCard = new TVarRefUnion();
-		_o.HandCard.Type = HandCardType;
-		switch (HandCardType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.HandCard.Value = (this.HandCard<IConstVarRef>().HasValue ? this.HandCard<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.HandCard.Value = (this.HandCard<IGlobalVarRef>().HasValue ? this.HandCard<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.HandCard.Value = (this.HandCard<IOtherVarRef>().HasValue ? this.HandCard<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.HandCard.Value = (this.HandCard<ISelfVarRef>().HasValue ? this.HandCard<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.HandCard.Value = (this.HandCard<ISystemVarRef>().HasValue ? this.HandCard<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IBvbAiChangeData> Pack(FlatBufferBuilder builder, IBvbAiChangeDataT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef handCard_type = ((_o.HandCard != null) ? _o.HandCard.Type : TVarRef.NONE);
-		int handCardOffset = ((_o.HandCard != null) ? TVarRefUnion.Pack(builder, _o.HandCard) : 0);
-		return CreateIBvbAiChangeData(builder, _o.Type, handCard_type, handCardOffset);
 	}
 }

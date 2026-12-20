@@ -178,7 +178,7 @@ public class FishingQteController : ControllerBase
 	{
 		FishingCompleteRequest val = FishingCompleteRequest.Create();
 		val.EntityId = creatureDataId;
-		Net.Instance.Call((ERequestMessageId)21375, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22340, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -195,7 +195,7 @@ public class FishingQteController : ControllerBase
 				bool flag = (int)val2.ErrorCode == 0;
 				if (!flag)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23801);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26914);
 					callback?.Invoke(arg1: false, 0);
 				}
 				else

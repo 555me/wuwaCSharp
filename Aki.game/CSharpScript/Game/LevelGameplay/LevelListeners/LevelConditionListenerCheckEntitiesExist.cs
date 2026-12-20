@@ -62,7 +62,7 @@ public class LevelConditionListenerCheckEntitiesExist : LevelListenerBase
 		buffer[1] = ("IsExist", val.IsExist);
 		buffer[2] = ("IsFinishLoading", val.IsFinishLoading);
 		buffer[3] = ("InitCache", EntityExistCache);
-		instance.Info((ELogModule)120, (ELogAuthor)80, "[CheckEntitiesExist] 开始监听, 初始化缓存", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)123, (ELogAuthor)80, "[CheckEntitiesExist] 开始监听, 初始化缓存", (ReadOnlySpan<(string, object)>)buffer);
 		if (!EventSystem.Instance.Has<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, AddEntityEventHandle))
 		{
 			EventSystem.Instance.Add<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, AddEntityEventHandle);
@@ -79,7 +79,7 @@ public class LevelConditionListenerCheckEntitiesExist : LevelListenerBase
 		object? listeningInfo = ListeningInfo;
 		object? obj = ((listeningInfo is ICheckEntitiesExist) ? listeningInfo : null);
 		(string, object) reference = ("EntityIds", (obj != null) ? ((ICheckEntitiesExist)obj).EntityIds : null);
-		instance.Info((ELogModule)120, (ELogAuthor)80, "[CheckEntitiesExist] 取消监听", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)123, (ELogAuthor)80, "[CheckEntitiesExist] 取消监听", new ReadOnlySpan<(string, object)>(in reference));
 		EntityExistCache.Clear();
 		if (EventSystem.Instance.Has<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, AddEntityEventHandle))
 		{
@@ -110,7 +110,7 @@ public class LevelConditionListenerCheckEntitiesExist : LevelListenerBase
 			buffer[0] = ("PbDataId", pbDataId);
 			buffer[1] = ("OldExist", value);
 			buffer[2] = ("NewExist", newExist);
-			instance.Info((ELogModule)120, (ELogAuthor)80, "[CheckEntitiesExist] 实体存在状态变化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)123, (ELogAuthor)80, "[CheckEntitiesExist] 实体存在状态变化", (ReadOnlySpan<(string, object)>)buffer);
 			EntityExistCache[pbDataId] = newExist;
 			object? listeningInfo = ListeningInfo;
 			ICheckEntitiesExist val = (ICheckEntitiesExist)((listeningInfo is ICheckEntitiesExist) ? listeningInfo : null);
@@ -124,7 +124,7 @@ public class LevelConditionListenerCheckEntitiesExist : LevelListenerBase
 				buffer2[1] = ("OldConditionResult", flag);
 				buffer2[2] = ("NewConditionResult", flag2);
 				buffer2[3] = ("ChangedEntity", pbDataId);
-				instance2.Info((ELogModule)120, (ELogAuthor)80, "[CheckEntitiesExist] 条件结果变化, 触发回调", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)123, (ELogAuthor)80, "[CheckEntitiesExist] 条件结果变化, 触发回调", (ReadOnlySpan<(string, object)>)buffer2);
 				Callback?.Invoke(context);
 			}
 		}

@@ -1254,42 +1254,8 @@ public class TsPhotographer : AActor, IUnrealUObject, IUnrealObject
 
 	protected void SetFov_Implementation(float fov)
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 		double num = 50.0;
-		if (PhotographController.Instance.CheckIfInEntityCamera())
-		{
-			MathUtils instance = MathUtils.Instance;
-			double num2 = fov;
-			double num3;
-			GlobalConfigFromCsv value;
-			if (!PhotographController.Instance.MinFov.HasValue)
-			{
-				num3 = 30.0;
-			}
-			else
-			{
-				value = PhotographController.Instance.MinFov.Value;
-				num3 = double.Parse(value.Value);
-			}
-			double num4;
-			if (!PhotographController.Instance.MaxFov.HasValue)
-			{
-				num4 = 90.0;
-			}
-			else
-			{
-				value = PhotographController.Instance.MaxFov.Value;
-				num4 = double.Parse(value.Value);
-			}
-			num = instance.Clamp(num2, num3, num4);
-		}
-		else
-		{
-			num = MathUtils.Instance.Clamp(fov, MinFov, MaxFov);
-		}
+		num = ((!PhotographController.Instance.CheckIfInEntityCamera()) ? ((double)MathUtils.Instance.Clamp(fov, MinFov, MaxFov)) : MathUtils.Instance.Clamp((double)fov, (double)PhotographController.Instance.EffectiveMinFov, (double)PhotographController.Instance.EffectiveMaxFov));
 		((ACameraActor)CameraActor).CameraComponent.SetFieldOfView((float)num);
 	}
 

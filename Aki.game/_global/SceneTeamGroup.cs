@@ -11,6 +11,8 @@ public class SceneTeamGroup
 
 	private SceneTeamRole? CurrentRole;
 
+	private SceneTeamRole? Mecha;
+
 	public bool IsFixedLocation;
 
 	private ETeamLivingState LivingState;
@@ -30,6 +32,7 @@ public class SceneTeamGroup
 		RoleList.Clear();
 		LivingState = ETeamLivingState.Unknown;
 		CurrentRole = null;
+		Mecha = null;
 	}
 
 	public ETeamGroupType GetGroupType()
@@ -71,8 +74,22 @@ public class SceneTeamGroup
 			if (role.CreatureDataId == creatureDataId)
 			{
 				CurrentRole = role;
+				break;
 			}
 		}
+	}
+
+	public bool SetCurrentRoleByRoleId(int roleId)
+	{
+		foreach (SceneTeamRole role in RoleList)
+		{
+			if (role.RoleId == roleId)
+			{
+				CurrentRole = role;
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public ETeamLivingState GetLivingState()
@@ -95,6 +112,7 @@ public class SceneTeamGroup
 	{
 		RoleList.Clear();
 		CurrentRole = null;
+		Mecha = null;
 		UpdateLivingState(livingState);
 		if (groupRoleList.Count <= 0)
 		{
@@ -117,5 +135,39 @@ public class SceneTeamGroup
 		{
 			RoleList.Add(item);
 		}
+	}
+
+	public SceneTeamRole? GetMecha()
+	{
+		if (Mecha != null)
+		{
+			return Mecha;
+		}
+		foreach (SceneTeamRole role in RoleList)
+		{
+			EntityHandle? entity = CreatureModel.Instance.GetEntity(role.CreatureDataId);
+			if (entity != null)
+			{
+				WorldEntity? entity2 = entity.Entity;
+				if (((entity2 == null) ? ((bool?)null) : ((Entity)entity2).GetComponent<CreatureDataComponent>()?.IsMecha()) == true)
+				{
+					Mecha = role;
+					break;
+				}
+			}
+		}
+		return Mecha;
+	}
+
+	public SceneTeamRole? GetRoleByConfigId(int configId)
+	{
+		foreach (SceneTeamRole role in RoleList)
+		{
+			if (role.RoleId == configId)
+			{
+				return role;
+			}
+		}
+		return null;
 	}
 }

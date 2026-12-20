@@ -46,8 +46,6 @@ public static class IGlobalDefine
 
 		public string LevelPlayListExportDir { get; set; }
 
-		public string DynamicLevelPlayListExportDir { get; set; }
-
 		public string TwoDimensionLevelListDir { get; set; }
 
 		public string DangoBrawlObjectTemplateDir { get; set; }
@@ -152,6 +150,8 @@ public static class IGlobalDefine
 
 		public string? QuestRefMp4Path { get; set; }
 
+		public string AudioRefDataPath { get; set; }
+
 		public string? BehaviorTreeFragmentDir { get; set; }
 
 		public string? CommonBtDir { get; set; }
@@ -163,6 +163,8 @@ public static class IGlobalDefine
 		public string GlobalFixConfigPath { get; set; }
 
 		public string AreaFunctionConfigPath { get; set; }
+
+		public string GridPaintingLevelConfigPath { get; set; }
 
 		public string DynamicSpawnMonsterRandomPoolConfigPath { get; set; }
 
@@ -341,9 +343,13 @@ public static class IGlobalDefine
 
 		public const string QuestRefMp4Path = "Content/Aki/UniverseEditorConfig/Json/QuestRefMp4Config.json";
 
+		public const string AudioRefDataPath = "Content/Aki/UniverseEditorConfig/AudioRefData.json";
+
 		public const string GlobalFixConfigPath = "Content/Aki/UniverseEditorConfig/Json/GlobalFixConfig.json";
 
 		public const string AreaFunctionConfigPath = "Content/Aki/UniverseEditorConfig/Json/AreaFunctionConfig.json";
+
+		public const string GridPaintingLevelConfigPath = "Content/Aki/UniverseEditorConfig/Json/GridPaintingLevel.json";
 
 		public const string DynamicSpawnMonsterRandomPoolConfigPath = "Content/Aki/UniverseEditorConfig/Json/DynamicSpawnMonsterRandomPoolConfig.json";
 
@@ -372,8 +378,6 @@ public static class IGlobalDefine
 		public const string QuestListExportDir = "Content/Aki/UniverseEditorConfig/Quest";
 
 		public const string LevelPlayListExportDir = "Content/Aki/UniverseEditorConfig/LevelPlay";
-
-		public const string DynamicLevelPlayListExportDir = "Content/Aki/UniverseEditorConfig/DynamicLevelPlay";
 
 		public const string RecallDataConfigPath = "Content/Aki/UniverseEditorConfig/Json/RecallData.json";
 
@@ -433,8 +437,6 @@ public static class IGlobalDefine
 		public const string QuestListExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Quest";
 
 		public const string LevelPlayListExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/LevelPlay";
-
-		public const string DynamicLevelPlayListExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/DynamicLevelPlay";
 
 		public const string CommonBtExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/CommonBt";
 
@@ -536,6 +538,8 @@ public static class IGlobalDefine
 
 		public const string QuestRefMp4Path = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/QuestRefMp4Config.json";
 
+		public const string AudioRefDataPath = "../Config/Raw/Tables/k.可视化编辑/AudioRefData.json";
+
 		public const string UltraLeaveRadiusLevelPlayPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/UltraLeaveRadiusLevelPlay.json";
 
 		public const string TypeScriptRoot = "TypeScript/Src";
@@ -551,6 +555,8 @@ public static class IGlobalDefine
 		public const string GlobalFixConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/GlobalFixConfig.json";
 
 		public const string AreaFunctionConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AreaFunctionConfig.json";
+
+		public const string GridPaintingLevelConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/GridPaintingLevel.json";
 
 		public const string DynamicSpawnMonsterRandomPoolConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DynamicSpawnMonsterRandomPoolConfig.json";
 
@@ -651,8 +657,10 @@ public static class IGlobalDefine
 		ActorRefComponentsConfigPath = "Content/Aki/UniverseEditorConfig/Json/ActorRefComponentsConfig.json",
 		SeqRefComponentsConfigPath = "Content/Aki/UniverseEditorConfig/Json/SeqRefComponentsConfig.json",
 		QuestRefMp4Path = "Content/Aki/UniverseEditorConfig/Json/QuestRefMp4Config.json",
+		AudioRefDataPath = "Content/Aki/UniverseEditorConfig/AudioRefData.json",
 		GlobalFixConfigPath = "Content/Aki/UniverseEditorConfig/Json/GlobalFixConfig.json",
 		AreaFunctionConfigPath = "Content/Aki/UniverseEditorConfig/Json/AreaFunctionConfig.json",
+		GridPaintingLevelConfigPath = "Content/Aki/UniverseEditorConfig/Json/GridPaintingLevel.json",
 		DynamicSpawnMonsterRandomPoolConfigPath = "Content/Aki/UniverseEditorConfig/Json/DynamicSpawnMonsterRandomPoolConfig.json",
 		EntityCustomPrimitiveData = "Content/Aki/UniverseEditorConfig/Json/EntityCustomPrimitiveData.json",
 		AnimalStandbyTagPath = "Content/Aki/UniverseEditorConfig/Json/AnimalStandbyTag.json",
@@ -667,7 +675,6 @@ public static class IGlobalDefine
 		AiBehaviorTreePath = "Content/Aki/UniverseEditorConfig/Json/AiBehaviorTree.json",
 		QuestListExportDir = "Content/Aki/UniverseEditorConfig/Quest",
 		LevelPlayListExportDir = "Content/Aki/UniverseEditorConfig/LevelPlay",
-		DynamicLevelPlayListExportDir = "Content/Aki/UniverseEditorConfig/DynamicLevelPlay",
 		RecallDataConfigPath = "Content/Aki/UniverseEditorConfig/Json/RecallData.json",
 		CombatOperationCaptureDir = "Content/Aki/UniverseEditorConfig/CombatOperationCapture",
 		RecallEntityConfigPath = "Content/Aki/UniverseEditorConfig/Json/RecallEntityConfig.json"
@@ -704,7 +711,6 @@ public static class IGlobalDefine
 			EntityCustomPrimitiveData = "../Config/Raw/Tables/k.可视化编辑/EntityCustomPrimitiveData.json",
 			QuestListExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Quest",
 			LevelPlayListExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/LevelPlay",
-			DynamicLevelPlayListExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/DynamicLevelPlay",
 			CommonBtExportDir = "../Config/Raw/Tables/k.可视化编辑/__Temp__/CommonBt",
 			LevelsConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Level.json",
 			SubWpMapConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/SubWpMap.json",
@@ -755,6 +761,7 @@ public static class IGlobalDefine
 			ActorRefComponentsConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/ActorRefComponentsConfig.json",
 			SeqRefComponentsConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/SeqRefComponentsConfig.json",
 			QuestRefMp4Path = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/QuestRefMp4Config.json",
+			AudioRefDataPath = "../Config/Raw/Tables/k.可视化编辑/AudioRefData.json",
 			UltraLeaveRadiusLevelPlayPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/UltraLeaveRadiusLevelPlay.json",
 			TypeScriptRoot = "TypeScript/Src",
 			GlobalVarConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/GlobalVar.json",
@@ -763,6 +770,7 @@ public static class IGlobalDefine
 			GridItemShapeConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/GridItemShapeConfig.json",
 			GlobalFixConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/GlobalFixConfig.json",
 			AreaFunctionConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AreaFunctionConfig.json",
+			GridPaintingLevelConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/GridPaintingLevel.json",
 			DynamicSpawnMonsterRandomPoolConfigPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DynamicSpawnMonsterRandomPoolConfig.json",
 			AnimalStandbyTagPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AnimalStandbyTag.json",
 			AnsPerformDataPath = "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AnsPerformData.json",

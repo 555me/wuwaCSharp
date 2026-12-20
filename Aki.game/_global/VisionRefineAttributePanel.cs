@@ -151,7 +151,7 @@ public class VisionRefineAttributePanel : UiPanelBase
 	{
 		if (dataList.Length < 2)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)76, "声骸属性少于2", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)76, "声骸属性少于2", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AttrListScrollData attributeData = dataList[0];

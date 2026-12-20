@@ -56,7 +56,7 @@ public class FloroRanchEntityDataComponent : FloroRanchEntityDataBaseComponent
 		FRActionSelfDefineValue selfDefineValue = entityData.SelfDefineValue;
 		if (selfDefineValue != null)
 		{
-			TagData.SetDynamicParams((int)MathUtils.Instance.LongToBigInt(selfDefineValue.N), (int)MathUtils.Instance.LongToBigInt(selfDefineValue.M), (int)MathUtils.Instance.LongToBigInt(selfDefineValue.P));
+			TagData.SetDynamicParams(selfDefineValue.N, selfDefineValue.M, selfDefineValue.P);
 		}
 		InitBuffList((IEnumerable<FloroRanchPlayBuff>)entityData.BuffList);
 		Count = entityData.Num;
@@ -106,7 +106,7 @@ public class FloroRanchEntityDataComponent : FloroRanchEntityDataBaseComponent
 			buffer[1] = ("BuffId", value.GetConfigId());
 			buffer[2] = ("BuffInstanceId", value.GetInstanceId());
 			buffer[3] = ("AddBuffInstanceId", buff.PlayIncId);
-			instance.Error((ELogModule)246, (ELogAuthor)59, "Buff is already exist!", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)249, (ELogAuthor)59, "Buff is already exist!", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -126,7 +126,7 @@ public class FloroRanchEntityDataComponent : FloroRanchEntityDataBaseComponent
 			buffer[0] = ("Entity", Info());
 			buffer[1] = ("BuffId", buff.Id);
 			buffer[2] = ("BuffInstanceId", buff.PlayIncId);
-			instance.Error((ELogModule)246, (ELogAuthor)59, "Buff is not exist!", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)249, (ELogAuthor)59, "Buff is not exist!", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		BuffMap.Remove(value.GetInstanceId());
@@ -149,7 +149,7 @@ public class FloroRanchEntityDataComponent : FloroRanchEntityDataBaseComponent
 			buffer[0] = ("Entity", Info());
 			buffer[1] = ("BuffId", buff.Id);
 			buffer[2] = ("BuffInstanceId", buff.PlayIncId);
-			instance.Error((ELogModule)246, (ELogAuthor)59, "Buff is not exist!", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)249, (ELogAuthor)59, "Buff is not exist!", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

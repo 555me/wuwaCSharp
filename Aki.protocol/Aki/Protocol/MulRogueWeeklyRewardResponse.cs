@@ -13,13 +13,13 @@ public sealed class MulRogueWeeklyRewardResponse : IMessage<MulRogueWeeklyReward
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int ConfigIdFieldNumber = 14;
+	public const int ConfigIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_configId_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_configId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> configId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class MulRogueWeeklyRewardResponse : IMessage<MulRogueWeeklyReward
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		configId_.WriteTo(ref output, _repeated_configId_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
+		configId_.WriteTo(ref output, _repeated_configId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class MulRogueWeeklyRewardResponse : IMessage<MulRogueWeeklyReward
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
-			case 114u:
-				configId_.AddEntriesFrom(ref input, _repeated_configId_codec);
-				break;
-			case 120u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 80u:
+			case 82u:
+				configId_.AddEntriesFrom(ref input, _repeated_configId_codec);
 				break;
 			}
 		}

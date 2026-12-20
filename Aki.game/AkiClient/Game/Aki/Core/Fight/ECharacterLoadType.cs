@@ -23,9 +23,11 @@ public enum ECharacterLoadType : byte
 	主线重楼副本3_5,
 	御剑流程3_6,
 	无冠者战斗3_6,
-	占位1,
-	占位2,
+	黑潮玩法4_2,
+	主线聚偶追逐4_1,
 	主线溯心副本3_7,
 	角色爬塔3_8,
+	_4_0机甲同步率玩法,
+	_4_0机甲同步率玩法_终局,
 	ECharacterLoadType_MAX
 }

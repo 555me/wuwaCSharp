@@ -21,11 +21,6 @@ public struct ICharacterLookAtData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICharacterLookAtData GetRootAsICharacterLookAtData(ByteBuffer _bb)
 	{
 		return GetRootAsICharacterLookAtData(_bb, default);
@@ -47,53 +42,5 @@ public struct ICharacterLookAtData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICharacterLookAtData> CreateICharacterLookAtData(FlatBufferBuilder builder, ECharacterLookAt Type = ECharacterLookAt.Empty)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICharacterLookAtData(builder);
-	}
-
-	public static void StartICharacterLookAtData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECharacterLookAt type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICharacterLookAtData> EndICharacterLookAtData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICharacterLookAtData>(builder.EndTable());
-	}
-
-	public ICharacterLookAtDataT UnPack()
-	{
-		ICharacterLookAtDataT characterLookAtDataT = new ICharacterLookAtDataT();
-		UnPackTo(characterLookAtDataT);
-		return characterLookAtDataT;
-	}
-
-	public void UnPackTo(ICharacterLookAtDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICharacterLookAtData> Pack(FlatBufferBuilder builder, ICharacterLookAtDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICharacterLookAtData(builder, _o.Type);
 	}
 }

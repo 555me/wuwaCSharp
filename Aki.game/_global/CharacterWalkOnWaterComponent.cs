@@ -162,7 +162,32 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 		RegisterEvent();
 		InitTraceElements();
 		OriginChannelResponse = TEnumAsByte<ECollisionResponse>.op_Implicit(((UPrimitiveComponent)((ACharacter)ActorComp.Actor).CapsuleComponent).GetCollisionResponseToChannel(KuroCollisionChannel.KuroWater));
+		if (CheckPerformanceOptimizationCondition())
+		{
+			((EntityComponent)this).Disable("场景性能优化禁用水上行走");
+			UnregisterEvent();
+			IsActive = false;
+		}
 		return true;
+	}
+
+	private bool CheckPerformanceOptimizationCondition()
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		int instanceId = CreatureModel.Instance.GetInstanceId();
+		Nullable config = InstanceDungeonConfig.Instance.GetConfig(instanceId);
+		int? num;
+		if (!config.HasValue)
+		{
+			num = null;
+		}
+		else
+		{
+			InstanceDungeon valueOrDefault = config.GetValueOrDefault();
+			num = valueOrDefault.InstSubType;
+		}
+		return num == 27;
 	}
 
 	protected override bool OnEnd()
@@ -309,7 +334,7 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 		UKuroTrailCollisionAsset val = ResourceSystem.Instance.Load<UKuroTrailCollisionAsset>(text, "js_undefined");
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "CharacterWalkOnWaterComponent: kuroTrailCollisionAsset is invalid", new ReadOnlySpan<(string, object)>(("path", (object)text)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "CharacterWalkOnWaterComponent: kuroTrailCollisionAsset is invalid", new ReadOnlySpan<(string, object)>(("path", (object)text)));
 			return;
 		}
 		FreezeWaterRenderCapability = new FreezeWaterRenderCapability(ActorComp.Owner, val);

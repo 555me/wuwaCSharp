@@ -11,11 +11,11 @@ public sealed class RogueResEndingRewardRequest : IMessage<RogueResEndingRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonIdFieldNumber = 3;
+	public const int SeasonIdFieldNumber = 9;
 
 	private int seasonId_;
 
-	public const int IndexFieldNumber = 4;
+	public const int IndexFieldNumber = 8;
 
 	private int index_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResEndingRewardRequest : IMessage<RogueResEndingRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SeasonId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(SeasonId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Index);
+		}
+		if (SeasonId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(SeasonId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueResEndingRewardRequest : IMessage<RogueResEndingRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SeasonId = input.ReadInt32();
-				break;
-			case 32u:
+			case 64u:
 				Index = input.ReadInt32();
+				break;
+			case 72u:
+				SeasonId = input.ReadInt32();
 				break;
 			}
 		}

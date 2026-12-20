@@ -13,9 +13,9 @@ public sealed class RoleQuestNewUnlockNotify : IMessage<RoleQuestNewUnlockNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdsFieldNumber = 3;
+	public const int QuestIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> questIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleQuestNewUnlockNotify : IMessage<RoleQuestNewUnlockNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24 && num != 26)
+			if (num != 32 && num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

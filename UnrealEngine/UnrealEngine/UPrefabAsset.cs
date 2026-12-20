@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/PrefabSystem.PrefabAsset")]
-[UnrealStructLayout(296, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 296)]
+[UnrealStructLayout(312, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 312)]
 public class UPrefabAsset : UPrimaryDataAsset, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/PrefabSystem.PrefabAsset";

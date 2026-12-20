@@ -11,7 +11,7 @@ public sealed class FishingActivityMilestoneItemNumNotify : IMessage<FishingActi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MilestoneItemNumFieldNumber = 2;
+	public const int MilestoneItemNumFieldNumber = 11;
 
 	private int milestoneItemNum_;
 
@@ -126,7 +126,7 @@ public sealed class FishingActivityMilestoneItemNumNotify : IMessage<FishingActi
 	{
 		if (MilestoneItemNum != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(MilestoneItemNum);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FishingActivityMilestoneItemNumNotify : IMessage<FishingActi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -18,6 +18,7 @@ public static class EQteItemExtensions
 			EQteItem.FocusSingleButtonItem => "UiItem_FocusSingleButton", 
 			EQteItem.RingTapItem => "UiItem_QteBtnRingTab", 
 			EQteItem.RingMatchTapItem => "UiItem_QteBtnRingMatch", 
+			EQteItem.IntervalTapItem => "UiItem_QteBtnBossShaduolisi", 
 			EQteItem.CompassRotateItem => "UiItem_CompassRotate", 
 			EQteItem.FullScreenLongPressItem => "UiItem_FullScreenLongPress", 
 			EQteItem.SingleTap37Item => "UiItem_QteBtnSingleTap37", 
@@ -26,6 +27,8 @@ public static class EQteItemExtensions
 			EQteItem.SuisuiRight => "UiItem_PlotQteSuisuiRight", 
 			EQteItem.SuisuiDown => "UiItem_PlotQteSuisuiDown", 
 			EQteItem.PlotQteDragItem => "UiItem_PlotQteDragItem", 
+			EQteItem.HuntBulbsItem => "UiItem_QteHuntBulbs", 
+			EQteItem.HuntBulbsComboItem => "UiItem_QteHuntBulbsCombo", 
 			_ => value.ToString(), 
 		};
 	}
@@ -84,6 +87,9 @@ public static class EQteItemExtensions
 		case "UiItem_QteBtnRingMatch":
 			value = EQteItem.RingMatchTapItem;
 			return true;
+		case "UiItem_QteBtnBossShaduolisi":
+			value = EQteItem.IntervalTapItem;
+			return true;
 		case "UiItem_CompassRotate":
 			value = EQteItem.CompassRotateItem;
 			return true;
@@ -108,6 +114,12 @@ public static class EQteItemExtensions
 		case "UiItem_PlotQteDragItem":
 			value = EQteItem.PlotQteDragItem;
 			return true;
+		case "UiItem_QteHuntBulbs":
+			value = EQteItem.HuntBulbsItem;
+			return true;
+		case "UiItem_QteHuntBulbsCombo":
+			value = EQteItem.HuntBulbsComboItem;
+			return true;
 		default:
 			value = EQteItem.SingleClickItem;
 			return false;
@@ -116,16 +128,17 @@ public static class EQteItemExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[20]
+		return new string[23]
 		{
 			"UiItem_QteBtnSingleTap", "UiItem_QteBtnTapRapidly", "UiItem_QteDrag", "UiItem_QteBtnLongPress", "UiView_PlotInteraction", "UiItem_QteObjectPos", "UiItem_PullUp", "UiItem_PullDown", "UiItem_PullLeft", "UiItem_FocusSingleButton",
-			"UiItem_QteBtnRingTab", "UiItem_QteBtnRingMatch", "UiItem_CompassRotate", "UiItem_FullScreenLongPress", "UiItem_QteBtnSingleTap37", "UiItem_RightScreenDragItem", "UiItem_PlotQteSuisui", "UiItem_PlotQteSuisuiRight", "UiItem_PlotQteSuisuiDown", "UiItem_PlotQteDragItem"
+			"UiItem_QteBtnRingTab", "UiItem_QteBtnRingMatch", "UiItem_QteBtnBossShaduolisi", "UiItem_CompassRotate", "UiItem_FullScreenLongPress", "UiItem_QteBtnSingleTap37", "UiItem_RightScreenDragItem", "UiItem_PlotQteSuisui", "UiItem_PlotQteSuisuiRight", "UiItem_PlotQteSuisuiDown",
+			"UiItem_PlotQteDragItem", "UiItem_QteHuntBulbs", "UiItem_QteHuntBulbsCombo"
 		};
 	}
 
 	public static EQteItem[] GetValues()
 	{
-		return new EQteItem[20]
+		return new EQteItem[23]
 		{
 			EQteItem.SingleClickItem,
 			EQteItem.ContinuousClickItem,
@@ -139,6 +152,7 @@ public static class EQteItemExtensions
 			EQteItem.FocusSingleButtonItem,
 			EQteItem.RingTapItem,
 			EQteItem.RingMatchTapItem,
+			EQteItem.IntervalTapItem,
 			EQteItem.CompassRotateItem,
 			EQteItem.FullScreenLongPressItem,
 			EQteItem.SingleTap37Item,
@@ -146,16 +160,19 @@ public static class EQteItemExtensions
 			EQteItem.SuisuiSlideItem,
 			EQteItem.SuisuiRight,
 			EQteItem.SuisuiDown,
-			EQteItem.PlotQteDragItem
+			EQteItem.PlotQteDragItem,
+			EQteItem.HuntBulbsItem,
+			EQteItem.HuntBulbsComboItem
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[20]
+		return new string[23]
 		{
 			"SingleClickItem", "ContinuousClickItem", "DragItem", "LongPressItem", "SelectOptionItem", "CustomOptionItem", "PullUpItem", "PullDownItem", "PullLeftItem", "FocusSingleButtonItem",
-			"RingTapItem", "RingMatchTapItem", "CompassRotateItem", "FullScreenLongPressItem", "SingleTap37Item", "RightScreenDragItem", "SuisuiSlideItem", "SuisuiRight", "SuisuiDown", "PlotQteDragItem"
+			"RingTapItem", "RingMatchTapItem", "IntervalTapItem", "CompassRotateItem", "FullScreenLongPressItem", "SingleTap37Item", "RightScreenDragItem", "SuisuiSlideItem", "SuisuiRight", "SuisuiDown",
+			"PlotQteDragItem", "HuntBulbsItem", "HuntBulbsComboItem"
 		};
 	}
 }

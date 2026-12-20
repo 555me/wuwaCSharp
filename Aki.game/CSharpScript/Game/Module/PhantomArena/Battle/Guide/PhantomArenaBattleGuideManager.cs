@@ -49,7 +49,7 @@ public class PhantomArenaBattleGuideManager
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Type", type);
 		buffer[1] = ("HasNextGuide", HasNextGuide);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "行为引导操作限制", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "行为引导操作限制", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool CheckCanExecuteAndShowFailTips(EBvbPlayerOperationType type, params object[] params_)
@@ -97,7 +97,7 @@ public class PhantomArenaBattleGuideManager
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Type", CurrentGuideData.Type);
 			buffer[1] = ("HasNextGuide", HasNextGuide);
-			instance.Info((ELogModule)269, (ELogAuthor)10, "行为引导操作限制完成", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)272, (ELogAuthor)10, "行为引导操作限制完成", (ReadOnlySpan<(string, object)>)buffer);
 			CurrentGuideData = null;
 			if (GuideInterface != null)
 			{

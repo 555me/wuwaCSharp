@@ -57,7 +57,7 @@ public class ResourceManagerController : ControllerBase
 			defaultInterpolatedStringHandler.AppendLiteral("/");
 			ResourceDiffUpdater val2 = testBlockUpdate;
 			defaultInterpolatedStringHandler.AppendFormatted((val2 == null) ? ((long?)null) : val2.ViewInfo?.TotalProgress);
-			instance.Info((ELogModule)105, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+			instance.Info((ELogModule)107, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 			Log instance2 = Log.Instance;
 			defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(10, 2);
 			defaultInterpolatedStringHandler.AppendLiteral("视频资源下载进度:");
@@ -66,7 +66,7 @@ public class ResourceManagerController : ControllerBase
 			defaultInterpolatedStringHandler.AppendLiteral("/");
 			VideoResourceDiffUpdater val4 = testVideoUpdate;
 			defaultInterpolatedStringHandler.AppendFormatted((val4 == null) ? ((long?)null) : ((ResourceDiffUpdater)val4).ViewInfo?.TotalProgress);
-			instance2.Info((ELogModule)105, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+			instance2.Info((ELogModule)107, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 			if (!stoped)
 			{
 				stoped = true;
@@ -75,7 +75,7 @@ public class ResourceManagerController : ControllerBase
 				{
 					((ResourceDiffUpdater)val5).Stop();
 				}
-				Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "停止下载", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "停止下载", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -84,7 +84,7 @@ public class ResourceManagerController : ControllerBase
 				{
 					UniTaskExtensions.Forget(((ResourceDiffUpdater)val6).UpdateResourceProcedure());
 				}
-				Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "继续下载", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "继续下载", default(ReadOnlySpan<(string, object)>));
 				stoped = false;
 			}
 		}
@@ -340,7 +340,7 @@ public class ResourceManagerController : ControllerBase
 							defaultInterpolatedStringHandler.AppendLiteral("/");
 							ResourceDiffUpdater val6 = _003C_003E8__1.testBlockUpdate;
 							defaultInterpolatedStringHandler.AppendFormatted((val6 == null) ? ((long?)null) : val6.ViewInfo?.TotalProgress);
-							instance.Info((ELogModule)105, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+							instance.Info((ELogModule)107, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 							Log instance2 = Log.Instance;
 							defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(10, 2);
 							defaultInterpolatedStringHandler.AppendLiteral("视频资源下载进度:");
@@ -349,7 +349,7 @@ public class ResourceManagerController : ControllerBase
 							defaultInterpolatedStringHandler.AppendLiteral("/");
 							VideoResourceDiffUpdater val8 = _003C_003E8__1.testVideoUpdate;
 							defaultInterpolatedStringHandler.AppendFormatted((val8 == null) ? ((long?)null) : ((ResourceDiffUpdater)val8).ViewInfo?.TotalProgress);
-							instance2.Info((ELogModule)105, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+							instance2.Info((ELogModule)107, (ELogAuthor)71, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 							if (!_003C_003E8__1.stoped)
 							{
 								_003C_003E8__1.stoped = true;
@@ -358,7 +358,7 @@ public class ResourceManagerController : ControllerBase
 								{
 									((ResourceDiffUpdater)val9).Stop();
 								}
-								Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "停止下载", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "停止下载", default(ReadOnlySpan<(string, object)>));
 							}
 							else
 							{
@@ -367,7 +367,7 @@ public class ResourceManagerController : ControllerBase
 								{
 									UniTaskExtensions.Forget(((ResourceDiffUpdater)val10).UpdateResourceProcedure());
 								}
-								Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "继续下载", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "继续下载", default(ReadOnlySpan<(string, object)>));
 								_003C_003E8__1.stoped = false;
 							}
 						}
@@ -508,7 +508,7 @@ public class ResourceManagerController : ControllerBase
 				hashSet.Add(valueOrDefault);
 				continue;
 			}
-			Log.Instance.Warn((ELogModule)105, (ELogAuthor)71, $"地块{blockId}没有配置资源包", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)107, (ELogAuthor)71, $"地块{blockId}没有配置资源包", default(ReadOnlySpan<(string, object)>));
 		}
 		foreach (string item in hashSet)
 		{
@@ -519,7 +519,7 @@ public class ResourceManagerController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)105, (ELogAuthor)71, "资源包" + item + "不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)107, (ELogAuthor)71, "资源包" + item + "不存在", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		return list;
@@ -587,10 +587,10 @@ public class ResourceManagerController : ControllerBase
 
 	public void PushCurBlock(IReadOnlyList<int> blockIds, string? reason)
 	{
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "推送当前地块:" + string.Join(",", blockIds) + " 原因:" + reason, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "推送当前地块:" + string.Join(",", blockIds) + " 原因:" + reason, default(ReadOnlySpan<(string, object)>));
 		SceneBlockSplitPlayerNeedBlockPush val = SceneBlockSplitPlayerNeedBlockPush.Create();
 		val.PlayerNeedBlockId.AddRange((IEnumerable<int>)blockIds);
-		Net.Instance.Send((EPushMessageId)29579, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)26153, (IMessage)(object)val);
 	}
 
 	public int GetMapBlockFromPosition(int mapId, Vector position)
@@ -608,7 +608,7 @@ public class ResourceManagerController : ControllerBase
 			long item2 = tuple.Item8;
 			return (valueOrDefault.IsCompleteUpdate(), item2, item);
 		}
-		Log.Instance.Error((ELogModule)105, (ELogAuthor)71, "资源包" + packName + "不存在", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)107, (ELogAuthor)71, "资源包" + packName + "不存在", default(ReadOnlySpan<(string, object)>));
 		return (true, 0L, 0L);
 	}
 
@@ -624,7 +624,7 @@ public class ResourceManagerController : ControllerBase
 		if (num > 0)
 		{
 			ResourceDiffUpdaterManager.Instance.VideoModule.DeleteByVideoIds(hashSet);
-			Log.Instance.Info((ELogModule)105, (ELogAuthor)71, $"删除不需要的视频资源,释放空间:{num}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)107, (ELogAuthor)71, $"删除不需要的视频资源,释放空间:{num}", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -644,7 +644,7 @@ public class ResourceManagerController : ControllerBase
 		List<string> videoResPakByVideoIds = VideoResUpdate.Instance.GetVideoResPakByVideoIds((IReadOnlyList<int>)new List<int> { videoId }, (Nullable)null);
 		if (videoResPakByVideoIds.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)71, $"视频资源{videoId}没有配置资源包", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)71, $"视频资源{videoId}没有配置资源包", default(ReadOnlySpan<(string, object)>));
 			return (true, 0L, 0L);
 		}
 		(List<RequireFileInfo>, long, long, List<LocalFileInfo>) tuple = VideoResUpdate.Instance.AnalyzeRequireFilesByNames((IReadOnlyList<string>)videoResPakByVideoIds);
@@ -695,7 +695,7 @@ public class ResourceManagerController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("sdkId", uid);
 			buffer[1] = ("finishedQuests", finishQuestList);
-			instance.Info((ELogModule)301, (ELogAuthor)71, "保存已完成任务列表到本地存储", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)304, (ELogAuthor)71, "保存已完成任务列表到本地存储", (ReadOnlySpan<(string, object)>)buffer);
 			LauncherStorageLib.Instance.SetGlobal<Dictionary<string, HashSet<int>>>((ELauncherStorageGlobalKey)21, dictionary);
 		}
 	}
@@ -743,18 +743,18 @@ public class ResourceManagerController : ControllerBase
 			}
 		}
 		LauncherStorageLib.Instance.SetDeviceSaved<EVideoResSizeType>((ELauncherStorageDeviceKey)15, newResState);
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "登录后上报服务器本地资源状态", new ReadOnlySpan<(string, object)>(("ResState", (object)newResState)));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "登录后上报服务器本地资源状态", new ReadOnlySpan<(string, object)>(("ResState", (object)newResState)));
 		if ((int)newResState != 2)
 		{
 			SetQuestResourceStateRequest val = SetQuestResourceStateRequest.Create();
 			val.QuestResourceState = (int)newResState;
-			Net.Instance.Call((ERequestMessageId)23014, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)27436, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 				if ((int)(SetQuestResourceStateResponse)msg != 0)
 				{
-					Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "计算出新状态后通知服务器任务资源状态改变", new ReadOnlySpan<(string, object)>(("新状态", (object)newResState)));
+					Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "计算出新状态后通知服务器任务资源状态改变", new ReadOnlySpan<(string, object)>(("新状态", (object)newResState)));
 				}
 			}), 0);
 		}
@@ -763,10 +763,10 @@ public class ResourceManagerController : ControllerBase
 		{
 			val2 = (ESceneBlockSwithState)((!flag) ? 1 : 2);
 		}
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "登录后上报服务器地块资源状态", new ReadOnlySpan<(string, object)>(("BlockState", (object)val2)));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "登录后上报服务器地块资源状态", new ReadOnlySpan<(string, object)>(("BlockState", (object)val2)));
 		SceneBlockSplitSwitchStatePush val3 = SceneBlockSplitSwitchStatePush.Create();
 		val3.SwitchState = val2;
-		Net.Instance.Send((EPushMessageId)29772, (IMessage)(object)val3);
+		Net.Instance.Send((EPushMessageId)26230, (IMessage)(object)val3);
 	}
 
 	public void UpdateBlockDownloadState(int blockId, bool downloaded)
@@ -846,8 +846,8 @@ public class ResourceManagerController : ControllerBase
 		}
 		FinishDownloadQuestResourceRequest val = FinishDownloadQuestResourceRequest.Create();
 		val.QuestIds.AddRange((IEnumerable<int>)hashSet);
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "通知服务器登录任务下载完成", new ReadOnlySpan<(string, object)>(("LoginQuests", (object)hashSet)));
-		Net.Instance.Call((ERequestMessageId)21668, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "通知服务器登录任务下载完成", new ReadOnlySpan<(string, object)>(("LoginQuests", (object)hashSet)));
+		Net.Instance.Call((ERequestMessageId)28211, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -856,7 +856,7 @@ public class ResourceManagerController : ControllerBase
 			FinishDownloadQuestResourceResponse val2 = (FinishDownloadQuestResourceResponse)msg;
 			if (val2 != null && (int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, (EResponseMessageId)19405);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, (EResponseMessageId)24775);
 			}
 		}), 0);
 	}
@@ -897,7 +897,7 @@ public class ResourceManagerController : ControllerBase
 				list.Add(item2);
 			}
 		}
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)71, $"登录前已完成资源下载的任务列表:{string.Join(",", list)}, 性别:{gender}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)71, $"登录前已完成资源下载的任务列表:{string.Join(",", list)}, 性别:{gender}", default(ReadOnlySpan<(string, object)>));
 		return list;
 	}
 
@@ -916,7 +916,7 @@ public class ResourceManagerController : ControllerBase
 					ResPackageInfo valueOrDefault3 = ResPackageInfo.OptionalDownLoadInfo.GetValueOrDefault(valueOrDefault2);
 					if (valueOrDefault3 != null && !valueOrDefault3.IsCompleteDownload())
 					{
-						Log.Instance.Info((ELogModule)105, (ELogAuthor)71, $"任务{questId}依赖地块{num}资源未下载完成", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)107, (ELogAuthor)71, $"任务{questId}依赖地块{num}资源未下载完成", default(ReadOnlySpan<(string, object)>));
 						return false;
 					}
 				}
@@ -929,7 +929,7 @@ public class ResourceManagerController : ControllerBase
 		bool flag = item == item2;
 		if (!flag)
 		{
-			Log.Instance.Info((ELogModule)105, (ELogAuthor)71, $"任务{questId}依赖视频资源未下载完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)107, (ELogAuthor)71, $"任务{questId}依赖视频资源未下载完成", default(ReadOnlySpan<(string, object)>));
 		}
 		return flag;
 	}
@@ -958,7 +958,7 @@ public class ResourceManagerController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)105, (ELogAuthor)71, $"地块{key},packName:{value}对应的ResPackageInfo不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)107, (ELogAuthor)71, $"地块{key},packName:{value}对应的ResPackageInfo不存在", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -979,14 +979,14 @@ public class ResourceManagerController : ControllerBase
 
 	public void ChangeHttpTickFrequency()
 	{
-		Log.Instance.Info((ELogModule)301, (ELogAuthor)71, "ChangeHttpTickFrequency: set http tick to max", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)304, (ELogAuthor)71, "ChangeHttpTickFrequency: set http tick to max", default(ReadOnlySpan<(string, object)>));
 		Http.SetHttpThreadActiveMinimumSleepTimeInSeconds(0f);
 		Http.SetHttpThreadIdleMinimumSleepTimeInSeconds(0f);
 	}
 
 	public void RestoreHttpTickFrequency()
 	{
-		Log.Instance.Info((ELogModule)301, (ELogAuthor)71, "RestoreHttpTickFrequency: restore http tick to game default", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)304, (ELogAuthor)71, "RestoreHttpTickFrequency: restore http tick to game default", default(ReadOnlySpan<(string, object)>));
 		Http.SetHttpThreadActiveMinimumSleepTimeInSeconds(0.005f);
 		Http.SetHttpThreadIdleMinimumSleepTimeInSeconds(0.033f);
 	}

@@ -11,11 +11,11 @@ public sealed class RoleMotionNewCanUnLockNotify : IMessage<RoleMotionNewCanUnLo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 5;
 
 	private int roleId_;
 
-	public const int CanUnLockIdFieldNumber = 7;
+	public const int CanUnLockIdFieldNumber = 9;
 
 	private int canUnLockId_;
 
@@ -151,15 +151,15 @@ public sealed class RoleMotionNewCanUnLockNotify : IMessage<RoleMotionNewCanUnLo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CanUnLockId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(CanUnLockId);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(RoleId);
+		}
+		if (CanUnLockId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(CanUnLockId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoleMotionNewCanUnLockNotify : IMessage<RoleMotionNewCanUnLo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				CanUnLockId = input.ReadInt32();
-				break;
-			case 80u:
+			case 40u:
 				RoleId = input.ReadInt32();
+				break;
+			case 72u:
+				CanUnLockId = input.ReadInt32();
 				break;
 			}
 		}

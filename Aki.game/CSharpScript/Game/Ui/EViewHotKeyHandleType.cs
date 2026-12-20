@@ -24,6 +24,8 @@ public readonly struct EViewHotKeyHandleType : IEquatable<EViewHotKeyHandleType>
 
 	public static readonly EViewHotKeyHandleType ViewHotKeyHandleFormation = new EViewHotKeyHandleType("ViewHotKeyHandleFormation");
 
+	public static readonly EViewHotKeyHandleType ViewHotKeyHandleDarkTideRoulette = new EViewHotKeyHandleType("ViewHotKeyHandleDarkTideRoulette");
+
 	private EViewHotKeyHandleType(string value)
 	{
 		_Value = value;

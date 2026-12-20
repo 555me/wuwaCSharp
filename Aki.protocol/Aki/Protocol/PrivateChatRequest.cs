@@ -13,21 +13,21 @@ public sealed class PrivateChatRequest : IMessage<PrivateChatRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetUIDFieldNumber = 9;
+	public const int TargetUIDFieldNumber = 3;
 
 	private int targetUID_;
 
-	public const int ChatContentTypeFieldNumber = 3;
+	public const int ChatContentTypeFieldNumber = 13;
 
 	private ChatContentType chatContentType_;
 
-	public const int ContentFieldNumber = 12;
+	public const int ContentFieldNumber = 14;
 
 	private string content_ = "";
 
-	public const int XboxBlockedPlayerIdsFieldNumber = 8;
+	public const int XboxBlockedPlayerIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_xboxBlockedPlayerIds_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_xboxBlockedPlayerIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> xboxBlockedPlayerIds_ = new RepeatedField<int>();
 
@@ -196,20 +196,20 @@ public sealed class PrivateChatRequest : IMessage<PrivateChatRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChatContentType != ChatContentType.Text)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ChatContentType);
-		}
-		xboxBlockedPlayerIds_.WriteTo(ref output, _repeated_xboxBlockedPlayerIds_codec);
 		if (TargetUID != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(TargetUID);
+		}
+		xboxBlockedPlayerIds_.WriteTo(ref output, _repeated_xboxBlockedPlayerIds_codec);
+		if (ChatContentType != ChatContentType.Text)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ChatContentType);
 		}
 		if (Content.Length != 0)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)114);
 			output.WriteString(Content);
 		}
 		if (_unknownFields != null)
@@ -286,16 +286,16 @@ public sealed class PrivateChatRequest : IMessage<PrivateChatRequest>, IMessage,
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 24u:
-				ChatContentType = (ChatContentType)input.ReadEnum();
-				break;
-			case 64u:
-			case 66u:
-				xboxBlockedPlayerIds_.AddEntriesFrom(ref input, _repeated_xboxBlockedPlayerIds_codec);
-				break;
-			case 72u:
 				TargetUID = input.ReadInt32();
 				break;
-			case 98u:
+			case 88u:
+			case 90u:
+				xboxBlockedPlayerIds_.AddEntriesFrom(ref input, _repeated_xboxBlockedPlayerIds_codec);
+				break;
+			case 104u:
+				ChatContentType = (ChatContentType)input.ReadEnum();
+				break;
+			case 114u:
 				Content = input.ReadString();
 				break;
 			}

@@ -7,5 +7,6 @@ public enum ERenderFlagType : byte
 	InstancedFoliage,
 	InstancedGrass,
 	VolumetricFog,
-	PostProcessing
+	PostProcessing,
+	SkeletalMeshes
 }

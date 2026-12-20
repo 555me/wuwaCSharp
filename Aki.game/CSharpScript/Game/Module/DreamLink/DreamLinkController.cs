@@ -92,18 +92,18 @@ public class DreamLinkController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27640, (Action<IMessage, CallbackStatus>)OnRogueWhiteCatDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28734, (Action<IMessage, CallbackStatus>)OnRogueWhiteCatLimitedUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29192, (Action<IMessage, CallbackStatus>)OnRogueLevelPlayNotify);
-		Net.Instance.Register((ENotifyMessageId)19729, (Action<IMessage, CallbackStatus>)OnRogueBossLinkSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)28444, (Action<IMessage, CallbackStatus>)OnRogueWhiteCatDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23152, (Action<IMessage, CallbackStatus>)OnRogueWhiteCatLimitedUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28137, (Action<IMessage, CallbackStatus>)OnRogueLevelPlayNotify);
+		Net.Instance.Register((ENotifyMessageId)18607, (Action<IMessage, CallbackStatus>)OnRogueBossLinkSettleNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27640);
-		Net.Instance.UnRegister((ENotifyMessageId)28734);
-		Net.Instance.UnRegister((ENotifyMessageId)29192);
-		Net.Instance.UnRegister((ENotifyMessageId)19729);
+		Net.Instance.UnRegister((ENotifyMessageId)28444);
+		Net.Instance.UnRegister((ENotifyMessageId)23152);
+		Net.Instance.UnRegister((ENotifyMessageId)28137);
+		Net.Instance.UnRegister((ENotifyMessageId)18607);
 	}
 
 	private void OnQuestStateChange(int questId, QuestState state, EQuestStatusUpdateReason arg3)
@@ -192,7 +192,7 @@ public class DreamLinkController : ActivityControllerBase
 		RogueWhiteCatRecordRequest val = RogueWhiteCatRecordRequest.Create();
 		val.Value = progress;
 		val.ActivityId = GetCurrentActivityData().Id;
-		Net.Instance.Call((ERequestMessageId)23990, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21883, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -201,7 +201,7 @@ public class DreamLinkController : ActivityControllerBase
 			RogueWhiteCatRecordResponse val2 = (RogueWhiteCatRecordResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23990);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21883);
 			}
 			else
 			{
@@ -230,7 +230,7 @@ public class DreamLinkController : ActivityControllerBase
 		RoguelikeRoleInstStartRequest val = RoguelikeRoleInstStartRequest.Create();
 		val.Index = dungeonIndex;
 		val.ActivityId = currentActivityData.Id;
-		Net.Instance.Call((ERequestMessageId)27659, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22643, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -239,11 +239,11 @@ public class DreamLinkController : ActivityControllerBase
 			RoguelikeRoleInstStartResponse val2 = (RoguelikeRoleInstStartResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)249, (ELogAuthor)35, "RoleInstStartRequest response is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)252, (ELogAuthor)35, "RoleInstStartRequest response is undefined", default(ReadOnlySpan<(string, object)>));
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27659);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22643);
 			}
 		}), 0);
 	}
@@ -258,7 +258,7 @@ public class DreamLinkController : ActivityControllerBase
 		RoguelikeWriteCatLevelPlayRewardRequest val = RoguelikeWriteCatLevelPlayRewardRequest.Create();
 		val.Index = id;
 		val.ActivityId = dreamLinkData.Id;
-		Net.Instance.Call((ERequestMessageId)25589, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18541, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -269,7 +269,7 @@ public class DreamLinkController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25589);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18541);
 				}
 				else
 				{
@@ -290,7 +290,7 @@ public class DreamLinkController : ActivityControllerBase
 		MulRoguelikeWriteCatRewardRequest val = MulRoguelikeWriteCatRewardRequest.Create();
 		val.Index.AddRange((IEnumerable<int>)ids);
 		val.ActivityId = dreamLinkData.Id;
-		Net.Instance.Call((ERequestMessageId)24493, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16859, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -301,7 +301,7 @@ public class DreamLinkController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24493);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16859);
 				}
 				else
 				{
@@ -325,7 +325,7 @@ public class DreamLinkController : ActivityControllerBase
 		}
 		RogueWhiteCatLimitedRewardRequest val = RogueWhiteCatLimitedRewardRequest.Create();
 		val.Index = id;
-		Net.Instance.Call((ERequestMessageId)29426, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22931, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -336,7 +336,7 @@ public class DreamLinkController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29426);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22931);
 				}
 				else
 				{
@@ -357,7 +357,7 @@ public class DreamLinkController : ActivityControllerBase
 		RoguelikeWriteCatBossRewardRequest val = RoguelikeWriteCatBossRewardRequest.Create();
 		val.Index = id;
 		val.ActivityId = dreamLinkData.Id;
-		Net.Instance.Call((ERequestMessageId)19415, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19271, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -368,7 +368,7 @@ public class DreamLinkController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19415);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19271);
 				}
 				else
 				{

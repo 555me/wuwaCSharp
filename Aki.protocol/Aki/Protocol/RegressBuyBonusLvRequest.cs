@@ -11,7 +11,7 @@ public sealed class RegressBuyBonusLvRequest : IMessage<RegressBuyBonusLvRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuyLvFieldNumber = 2;
+	public const int BuyLvFieldNumber = 11;
 
 	private int buyLv_;
 
@@ -126,7 +126,7 @@ public sealed class RegressBuyBonusLvRequest : IMessage<RegressBuyBonusLvRequest
 	{
 		if (BuyLv != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(BuyLv);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RegressBuyBonusLvRequest : IMessage<RegressBuyBonusLvRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

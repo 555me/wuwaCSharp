@@ -11,7 +11,7 @@ public sealed class EquipSkinTakeOnRequest : IMessage<EquipSkinTakeOnRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataFieldNumber = 10;
+	public const int DataFieldNumber = 1;
 
 	private RoleSkinEquipData data_;
 
@@ -126,7 +126,7 @@ public sealed class EquipSkinTakeOnRequest : IMessage<EquipSkinTakeOnRequest>, I
 	{
 		if (data_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Data);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class EquipSkinTakeOnRequest : IMessage<EquipSkinTakeOnRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -21,11 +21,6 @@ public struct ISunSpiritGearPerformToGearRelativePos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISunSpiritGearPerformToGearRelativePos GetRootAsISunSpiritGearPerformToGearRelativePos(ByteBuffer _bb)
 	{
 		return GetRootAsISunSpiritGearPerformToGearRelativePos(_bb, default);
@@ -47,53 +42,5 @@ public struct ISunSpiritGearPerformToGearRelativePos : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISunSpiritGearPerformToGearRelativePos> CreateISunSpiritGearPerformToGearRelativePos(FlatBufferBuilder builder, ESunSpiritGearPerformType Type = ESunSpiritGearPerformType.ToGearRelativePos)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISunSpiritGearPerformToGearRelativePos(builder);
-	}
-
-	public static void StartISunSpiritGearPerformToGearRelativePos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESunSpiritGearPerformType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISunSpiritGearPerformToGearRelativePos> EndISunSpiritGearPerformToGearRelativePos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISunSpiritGearPerformToGearRelativePos>(builder.EndTable());
-	}
-
-	public ISunSpiritGearPerformToGearRelativePosT UnPack()
-	{
-		ISunSpiritGearPerformToGearRelativePosT sunSpiritGearPerformToGearRelativePosT = new ISunSpiritGearPerformToGearRelativePosT();
-		UnPackTo(sunSpiritGearPerformToGearRelativePosT);
-		return sunSpiritGearPerformToGearRelativePosT;
-	}
-
-	public void UnPackTo(ISunSpiritGearPerformToGearRelativePosT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISunSpiritGearPerformToGearRelativePos> Pack(FlatBufferBuilder builder, ISunSpiritGearPerformToGearRelativePosT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISunSpiritGearPerformToGearRelativePos(builder, _o.Type);
 	}
 }

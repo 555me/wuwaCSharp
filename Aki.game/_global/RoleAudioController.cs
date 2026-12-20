@@ -2,14 +2,13 @@ using System;
 using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
-using CSharpScript.Core.Common;
-using CSharpScript.Core.Framework;
 using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Audio;
 using Google.Protobuf;
 using UnrealEngine;
 
-[TickController(0)]
+[Controller(0)]
 public class RoleAudioController : ControllerBase
 {
 	private List<int>? FixHookSkillList;
@@ -27,16 +26,6 @@ public class RoleAudioController : ControllerBase
 	private readonly HashSet<int> SkillAudioId = new HashSet<int>();
 
 	private readonly Dictionary<ERoleAudioType, RoleAudioCoolDownTime> IntervalCoolDownTimeMap = new Dictionary<ERoleAudioType, RoleAudioCoolDownTime>();
-
-	private int IntervalTime = 500;
-
-	private double LastTime;
-
-	private bool LastSetDynamicTrace;
-
-	private bool UpdateDynamicTrace;
-
-	private bool ForceUpdateDynamicTrace;
 
 	private int RoleAudioIgnoreType;
 
@@ -130,34 +119,8 @@ public class RoleAudioController : ControllerBase
 		EventSystem.Instance.Add<int>(EEventName.OpenTreasureBox, OnOpenTreasureBox);
 		EventSystem.Instance.Add(EEventName.OnUpdateSceneTeam, (Action)OnUpdateSceneTeam);
 		FormationAttributeController.Instance.AddValueListener(EFormationAttributeId.Strength, OnStrengthChanged);
-		Net.Instance.Register((ENotifyMessageId)23430, (Action<IMessage, CallbackStatus>)OnUpdateAudioIgnoreNotify);
+		Net.Instance.Register((ENotifyMessageId)26168, (Action<IMessage, CallbackStatus>)OnUpdateAudioIgnoreNotify);
 		return true;
-	}
-
-	protected override void OnTick(float delta)
-	{
-		if (UpdateDynamicTrace)
-		{
-			UpdateAudioDynamicTrace();
-			LastTime = Time.Instance.Now;
-		}
-		else if (Global.BaseCharacter != null && ActorComponent != null && GameModeModel.Instance.WorldDone && !GameModeModel.Instance.IsTeleport)
-		{
-			BaseMoveComponent? moveComp = ActorComponent.MoveComp;
-			if (moveComp != null && moveComp.IsMoving)
-			{
-				IntervalTime = 50;
-			}
-			else
-			{
-				IntervalTime = 500;
-			}
-			if (!(Time.Instance.Now - LastTime < (double)IntervalTime))
-			{
-				LastTime = Time.Instance.Now;
-				SetUpdateAudioDynamicTrace();
-			}
-		}
 	}
 
 	protected override bool OnClear()
@@ -167,54 +130,13 @@ public class RoleAudioController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.OpenTreasureBox, (Delegate)new Action<int>(OnOpenTreasureBox));
 		EventSystem.Instance.Remove(EEventName.OnUpdateSceneTeam, (Action)OnUpdateSceneTeam);
 		FormationAttributeController.Instance.RemoveValueListener(EFormationAttributeId.Strength, OnStrengthChanged);
-		Net.Instance.UnRegister((ENotifyMessageId)23430);
+		Net.Instance.UnRegister((ENotifyMessageId)26168);
 		return true;
 	}
 
 	public void SetUpdateAudioDynamicTrace(bool force = false)
 	{
-		ForceUpdateDynamicTrace = force;
-		if (!UpdateDynamicTrace)
-		{
-			UpdateDynamicTrace = true;
-			LastSetDynamicTrace = false;
-		}
-	}
-
-	private void UpdateAudioDynamicTrace()
-	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		UKuroAudioEnvironmentSubsystem audioEnvironmentSubsystem = UKuroAudioStatics.GetAudioEnvironmentSubsystem(Info.Instance.World);
-		if (audioEnvironmentSubsystem == null)
-		{
-			LastSetDynamicTrace = false;
-			UpdateDynamicTrace = false;
-		}
-		else if (!LastSetDynamicTrace)
-		{
-			if (ActorComponent != null)
-			{
-				FVectorDouble actorLocation = ActorComponent.ActorLocation;
-				audioEnvironmentSubsystem.D_DynamicReverbTrace(ref actorLocation, ForceUpdateDynamicTrace);
-				ForceUpdateDynamicTrace = false;
-				LastSetDynamicTrace = true;
-			}
-			else
-			{
-				UpdateDynamicTrace = false;
-			}
-		}
-		else
-		{
-			audioEnvironmentSubsystem.DynamicReverbApply();
-			LastSetDynamicTrace = false;
-			UpdateDynamicTrace = false;
-			if (ForceUpdateDynamicTrace)
-			{
-				SetUpdateAudioDynamicTrace(force: true);
-			}
-		}
+		GameAudioController.Instance.SetUpdatePlayerAudioDynamicTrace(force);
 	}
 
 	public int PlayRoleAudio(Entity entity, ERoleAudioType type, Action<EAkCallbackType, UAkCallbackInfo?>? callback = null)
@@ -327,7 +249,7 @@ public class RoleAudioController : ControllerBase
 	private void OnUseSkill(int charId, int skillId, bool isAutonomousProxy)
 	{
 		Entity val = EntitySystem.Instance.Get(charId);
-		if (val != null)
+		if (val != null && val.GetComponent<MechaAudioComponent>() == null)
 		{
 			List<int>? fixHookSkillList = FixHookSkillList;
 			if ((fixHookSkillList != null && fixHookSkillList.Contains(skillId)) || skillId == 210001)
@@ -355,7 +277,7 @@ public class RoleAudioController : ControllerBase
 		foreach (EntityHandle teamEntity in SceneTeamModel.Instance.GetTeamEntities())
 		{
 			WorldEntity? entity = teamEntity.Entity;
-			RoleAudioComponent roleAudioComponent = ((entity != null) ? ((Entity)entity).CheckGetComponent<RoleAudioComponent>() : null);
+			RoleAudioComponent roleAudioComponent = ((entity != null) ? ((Entity)entity).GetComponent<RoleAudioComponent>() : null);
 			if (roleAudioComponent != null && roleAudioComponent.IsConfig())
 			{
 				string text = roleAudioComponent?.GetFootstepEvent();
@@ -391,7 +313,7 @@ public class RoleAudioController : ControllerBase
 		WorldEntity? entity = newEntity.Entity;
 		ActorComponent = ((entity != null) ? ((Entity)entity).CheckGetComponent<CharacterActorComponent>() : null);
 		WorldEntity? entity2 = newEntity.Entity;
-		AudioComponent = ((entity2 != null) ? ((Entity)entity2).CheckGetComponent<RoleAudioComponent>() : null);
+		AudioComponent = ((entity2 != null) ? ((Entity)entity2).GetComponent<RoleAudioComponent>() : null);
 		RoleAudioComponent? audioComponent = AudioComponent;
 		if (audioComponent != null && audioComponent.IsConfig())
 		{
@@ -448,13 +370,16 @@ public class RoleAudioController : ControllerBase
 
 	public void OnPlayerIsHit(Entity entity)
 	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Expected Obj, but got Unknown
-		ResetDodgeAudioLevel();
-		TimerSystem.Instance.Next((TTimerAction)((float _) =>
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Expected Obj, but got Unknown
+		if (entity.GetComponent<MechaAudioComponent>() == null)
 		{
-			PlayRoleAudio(entity, ERoleAudioType.UnderAttack);
-		}), (Stat)null, (string)null);
+			ResetDodgeAudioLevel();
+			TimerSystem.Instance.Next((TTimerAction)((float _) =>
+			{
+				PlayRoleAudio(entity, ERoleAudioType.UnderAttack);
+			}), (Stat)null, (string)null);
+		}
 	}
 
 	public void OnPlayerEnterFight(Entity entity, double distance)

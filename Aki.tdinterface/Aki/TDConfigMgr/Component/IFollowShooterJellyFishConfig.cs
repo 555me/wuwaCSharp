@@ -67,19 +67,19 @@ public class IFollowShooterJellyFishConfig : IFollowShooterConfig
 		}
 	}
 
-	public virtual int? ShineEffect
+	public virtual List<int>? ShineEffects
 	{
 		get
 		{
 			if (FbInstance != null)
 			{
-				return FbInstance.ShineEffect;
+				return FbInstance.ShineEffects;
 			}
-			return PocoInterface?.ShineEffect;
+			return PocoInterface?.ShineEffects;
 		}
 		set
 		{
-			GetOrCreatePoco().ShineEffect = value;
+			GetOrCreatePoco().ShineEffects = value;
 		}
 	}
 
@@ -121,7 +121,7 @@ public class IFollowShooterJellyFishConfig : IFollowShooterConfig
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IFollowShooterJellyFishConfig 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IFollowShooterJellyFishConfig_SetValue());
 	}
@@ -157,7 +157,7 @@ public class IFollowShooterJellyFishConfig : IFollowShooterConfig
 			Type = Type,
 			ResetRange = ResetRange,
 			ShineRadius = ShineRadius,
-			ShineEffect = ShineEffect,
+			ShineEffects = ShineEffects,
 			MontageList = MontageList
 		};
 	}

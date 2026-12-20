@@ -11,11 +11,11 @@ public sealed class TriggerExitSkillPush : IMessage<TriggerExitSkillPush>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EnterEntityIdFieldNumber = 5;
+	public const int EnterEntityIdFieldNumber = 12;
 
 	private long enterEntityId_;
 
-	public const int LeaveEntityIdFieldNumber = 7;
+	public const int LeaveEntityIdFieldNumber = 3;
 
 	private long leaveEntityId_;
 
@@ -151,15 +151,15 @@ public sealed class TriggerExitSkillPush : IMessage<TriggerExitSkillPush>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EnterEntityId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EnterEntityId);
-		}
 		if (LeaveEntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(LeaveEntityId);
+		}
+		if (EnterEntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EnterEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class TriggerExitSkillPush : IMessage<TriggerExitSkillPush>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				EnterEntityId = input.ReadInt64();
-				break;
-			case 56u:
+			case 24u:
 				LeaveEntityId = input.ReadInt64();
+				break;
+			case 96u:
+				EnterEntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -63,7 +63,7 @@ public class GuessJokerCheckItem : UiPanelBase
 		GuessJokerCardItem guessJokerCardItem = cardItemList[0];
 		if (guessJokerCardItem == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "第一张卡牌不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "第一张卡牌不存在", default(ReadOnlySpan<(string, object)>));
 			onComplete?.Invoke();
 			return;
 		}
@@ -109,7 +109,7 @@ public class GuessJokerCheckItem : UiPanelBase
 		GuessJokerCardItem guessJokerCardItem = cardItemList[currentIndex];
 		if (guessJokerCardItem == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, $"卡牌索引{currentIndex}不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, $"卡牌索引{currentIndex}不存在", default(ReadOnlySpan<(string, object)>));
 			StayAndComplete(cardItemList[cardItemList.Count - 1], onComplete);
 		}
 		else

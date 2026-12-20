@@ -17,5 +17,7 @@ public enum ESummonType
 	[OriginalName("ESummonTypeConcomitantMotorcycle")]
 	ConcomitantMotorcycle,
 	[OriginalName("ESummonTypeConcomitantSkillAvatar")]
-	ConcomitantSkillAvatar
+	ConcomitantSkillAvatar,
+	[OriginalName("ESummonTypeConcomitantClone")]
+	ConcomitantClone
 }

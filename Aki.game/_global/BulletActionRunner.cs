@@ -70,7 +70,7 @@ public class BulletActionRunner : IStaticVariableResetter
 	{
 		if (State != EBulletActionRunnerState.Idle)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "当前不是空闲状态，不允许切换到运行状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "当前不是空闲状态，不允许切换到运行状态", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		State = EBulletActionRunnerState.Running;
@@ -179,7 +179,7 @@ public class BulletActionRunner : IStaticVariableResetter
 				buffer[0] = ("BulletEntityId", bulletInfo.BulletEntityId);
 				buffer[1] = ("BulletRowName", bulletInfo.BulletRowName);
 				buffer[2] = ("error", ex.Message);
-				instance.ErrorWithStack((ELogModule)72, (ELogAuthor)17, "Run BulletAction Error", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)74, (ELogAuthor)17, "Run BulletAction Error", ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (PerformanceController.Instance.IsEntityTickPerformanceTest)
 			{
@@ -209,10 +209,10 @@ public class BulletActionRunner : IStaticVariableResetter
 			}
 			break;
 		case EBulletActionRunnerState.ClearBullet:
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "清理子弹数据期间不允许有新的行为进来，请检查代码逻辑", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "清理子弹数据期间不允许有新的行为进来，请检查代码逻辑", default(ReadOnlySpan<(string, object)>));
 			break;
 		default:
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "当前状态异常", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "当前状态异常", default(ReadOnlySpan<(string, object)>));
 			break;
 		}
 	}
@@ -228,7 +228,7 @@ public class BulletActionRunner : IStaticVariableResetter
 		{
 			return;
 		}
-		for (int i = 0; i < 20; i++)
+		for (int i = 0; i < 21; i++)
 		{
 			switch (i)
 			{

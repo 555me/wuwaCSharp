@@ -13,27 +13,27 @@ public sealed class FoodProcessResponse : IMessage<FoodProcessResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 1;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 15;
+	public const int IdFieldNumber = 6;
 
 	private int id_;
 
-	public const int FinalFoodFieldNumber = 12;
+	public const int FinalFoodFieldNumber = 3;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_finalFood_codec = FieldCodec.ForMessage<SingleItemInfo>(98u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_finalFood_codec = FieldCodec.ForMessage<SingleItemInfo>(26u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> finalFood_ = new RepeatedField<SingleItemInfo>();
 
-	public const int LockStateFieldNumber = 11;
+	public const int LockStateFieldNumber = 14;
 
 	private bool lockState_;
 
-	public const int UnlockParamFieldNumber = 14;
+	public const int UnlockParamFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_unlockParam_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_unlockParam_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> unlockParam_ = new RepeatedField<int>();
 
@@ -212,22 +212,22 @@ public sealed class FoodProcessResponse : IMessage<FoodProcessResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Code);
-		}
-		if (LockState)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(LockState);
-		}
 		finalFood_.WriteTo(ref output, _repeated_finalFood_codec);
 		unlockParam_.WriteTo(ref output, _repeated_unlockParam_codec);
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Id);
+		}
+		if (LockState)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(LockState);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,21 +304,21 @@ public sealed class FoodProcessResponse : IMessage<FoodProcessResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 88u:
-				LockState = input.ReadBool();
-				break;
-			case 98u:
+			case 26u:
 				finalFood_.AddEntriesFrom(ref input, _repeated_finalFood_codec);
 				break;
-			case 112u:
-			case 114u:
+			case 32u:
+			case 34u:
 				unlockParam_.AddEntriesFrom(ref input, _repeated_unlockParam_codec);
 				break;
-			case 120u:
+			case 48u:
 				Id = input.ReadInt32();
+				break;
+			case 112u:
+				LockState = input.ReadBool();
+				break;
+			case 120u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

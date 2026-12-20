@@ -13,47 +13,47 @@ public sealed class AcceptEntrustResponse : IMessage<AcceptEntrustResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TriggerIdeaFieldNumber = 13;
+	public const int TriggerIdeaFieldNumber = 2;
 
 	private bool triggerIdea_;
 
-	public const int EvaluationLevelFieldNumber = 15;
+	public const int EvaluationLevelFieldNumber = 5;
 
 	private int evaluationLevel_;
 
-	public const int RoleProperSettleFieldNumber = 4;
+	public const int RoleProperSettleFieldNumber = 14;
 
-	private static readonly FieldCodec<RoleProperSettle> _repeated_roleProperSettle_codec = FieldCodec.ForMessage<RoleProperSettle>(34u, Aki.Protocol.RoleProperSettle.Parser);
+	private static readonly FieldCodec<RoleProperSettle> _repeated_roleProperSettle_codec = FieldCodec.ForMessage<RoleProperSettle>(114u, Aki.Protocol.RoleProperSettle.Parser);
 
 	private readonly RepeatedField<RoleProperSettle> roleProperSettle_ = new RepeatedField<RoleProperSettle>();
 
-	public const int RoleGoodsFieldNumber = 14;
+	public const int RoleGoodsFieldNumber = 3;
 
-	private static readonly FieldCodec<RoleGood> _repeated_roleGoods_codec = FieldCodec.ForMessage<RoleGood>(114u, RoleGood.Parser);
+	private static readonly FieldCodec<RoleGood> _repeated_roleGoods_codec = FieldCodec.ForMessage<RoleGood>(26u, RoleGood.Parser);
 
 	private readonly RepeatedField<RoleGood> roleGoods_ = new RepeatedField<RoleGood>();
 
-	public const int GoldFieldNumber = 8;
+	public const int GoldFieldNumber = 15;
 
 	private int gold_;
 
-	public const int WishFieldNumber = 7;
+	public const int WishFieldNumber = 8;
 
 	private int wish_;
 
-	public const int HeatFieldNumber = 12;
+	public const int HeatFieldNumber = 7;
 
 	private int heat_;
 
-	public const int TriggerIdeaRoleFieldNumber = 5;
+	public const int TriggerIdeaRoleFieldNumber = 1;
 
 	private int triggerIdeaRole_;
 
-	public const int AddEntrustFieldNumber = 1;
+	public const int AddEntrustFieldNumber = 10;
 
 	private EntrustInfo addEntrust_;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -347,47 +347,47 @@ public sealed class AcceptEntrustResponse : IMessage<AcceptEntrustResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (addEntrust_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)AddEntrust);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
-		}
-		roleProperSettle_.WriteTo(ref output, _repeated_roleProperSettle_codec);
 		if (TriggerIdeaRole != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TriggerIdeaRole);
-		}
-		if (Wish != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Wish);
-		}
-		if (Gold != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(Gold);
-		}
-		if (Heat != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(Heat);
 		}
 		if (TriggerIdea)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(TriggerIdea);
 		}
 		roleGoods_.WriteTo(ref output, _repeated_roleGoods_codec);
 		if (EvaluationLevel != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(EvaluationLevel);
+		}
+		if (Heat != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(Heat);
+		}
+		if (Wish != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Wish);
+		}
+		if (addEntrust_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)AddEntrust);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
+		}
+		roleProperSettle_.WriteTo(ref output, _repeated_roleProperSettle_codec);
+		if (Gold != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(Gold);
 		}
 		if (_unknownFields != null)
 		{
@@ -509,39 +509,39 @@ public sealed class AcceptEntrustResponse : IMessage<AcceptEntrustResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 8u:
+				TriggerIdeaRole = input.ReadInt32();
+				break;
+			case 16u:
+				TriggerIdea = input.ReadBool();
+				break;
+			case 26u:
+				roleGoods_.AddEntriesFrom(ref input, _repeated_roleGoods_codec);
+				break;
+			case 40u:
+				EvaluationLevel = input.ReadInt32();
+				break;
+			case 56u:
+				Heat = input.ReadInt32();
+				break;
+			case 64u:
+				Wish = input.ReadInt32();
+				break;
+			case 82u:
 				if (addEntrust_ == null)
 				{
 					AddEntrust = new EntrustInfo();
 				}
 				input.ReadMessage((IMessage)(object)AddEntrust);
 				break;
-			case 16u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 34u:
+			case 114u:
 				roleProperSettle_.AddEntriesFrom(ref input, _repeated_roleProperSettle_codec);
 				break;
-			case 40u:
-				TriggerIdeaRole = input.ReadInt32();
-				break;
-			case 56u:
-				Wish = input.ReadInt32();
-				break;
-			case 64u:
-				Gold = input.ReadInt32();
-				break;
-			case 96u:
-				Heat = input.ReadInt32();
-				break;
-			case 104u:
-				TriggerIdea = input.ReadBool();
-				break;
-			case 114u:
-				roleGoods_.AddEntriesFrom(ref input, _repeated_roleGoods_codec);
-				break;
 			case 120u:
-				EvaluationLevel = input.ReadInt32();
+				Gold = input.ReadInt32();
 				break;
 			}
 		}

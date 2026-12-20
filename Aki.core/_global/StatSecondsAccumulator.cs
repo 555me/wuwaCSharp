@@ -25,7 +25,7 @@ public class StatSecondsAccumulator : IStaticVariableResetter
 		string text = nameIn;
 		if (text.Length > 800)
 		{
-			Log.Instance.Warn((ELogModule)136, (ELogAuthor)31, "名字过长", ("name", (object)nameIn));
+			Log.Instance.Warn((ELogModule)139, (ELogAuthor)31, "名字过长", ("name", (object)nameIn));
 			text = nameIn.Substring(0, 800);
 		}
 		KuroJsStatsLibrary.CreateSimpleSeconds(text, desc, group, bEnable: true);

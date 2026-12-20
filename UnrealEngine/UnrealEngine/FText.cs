@@ -109,7 +109,7 @@ public class FText : UnrealProxyObject
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	internal static extern void FromString(nint TextPtr, in FCSharpStringView view);
 
-	public unsafe override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public unsafe override void CopyTo(nint DestPtr)
 	{
 		NativeCopy((void*)DestPtr, (void*)NativePtr);
 	}

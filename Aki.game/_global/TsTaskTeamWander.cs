@@ -58,6 +58,8 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 
 	private float NavigationInterval;
 
+	private AiRootMotionSuppressState RootMotionSuppressState;
+
 	public new const string __ObjectPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/TsTaskTeamWander.TsTaskTeamWander_C";
 
 	private static nint _ClassPtr;
@@ -146,9 +148,13 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 	{
 		InitTsVariables();
 		CurrentMoveDirect = EMoveDirection.None;
-		if (ownerController is TsAiController tsAiController)
+		if (!(ownerController is TsAiController tsAiController))
 		{
-			AiController aiController = tsAiController.AiController;
+			return;
+		}
+		AiController aiController = tsAiController.AiController;
+		if (aiController.CharAiDesignComp != null)
+		{
 			if (!TsWalkOff)
 			{
 				((EntityComponent)aiController.CharActorComp).Entity.GetComponent<BaseMoveComponent>()?.SetWalkOffLedgeRecord(walkOff: false);
@@ -176,6 +182,7 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			NextDetectAllyTime = 0.0;
 			NextTriggerTime = Time.Instance.Now;
 			FirstFrame = true;
+			AiControllerLibrary.SetRootMotionSuppressed(aiController.CharActorComp, aiController.CharAiDesignComp.Force3DMoveAndFacing, ref RootMotionSuppressState);
 		}
 	}
 
@@ -206,6 +213,8 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 	{
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
 		NavigationInterval += deltaSeconds;
 		if (!(ownerController is TsAiController tsAiController))
 		{
@@ -229,15 +238,23 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			Finish(bSuccess: true);
 			return;
 		}
+		CharacterAiComponent charAiDesignComp = aiController.CharAiDesignComp;
+		bool force3DMoveAndFacing = charAiDesignComp.Force3DMoveAndFacing;
+		CharacterActorComponent charActorComp = aiController.CharActorComp;
+		AiControllerLibrary.SetRootMotionSuppressed(charActorComp, force3DMoveAndFacing, ref RootMotionSuppressState);
+		if (force3DMoveAndFacing)
+		{
+			StopMoveToLocation(charActorComp);
+		}
 		if (Time.Instance.Now < NextTriggerTime)
 		{
-			component.ActorLocationProxy.Subtraction(aiController.CharActorComp.ActorLocationProxy, TmpSelfToTarget);
+			component.ActorLocationProxy.Subtraction(charActorComp.ActorLocationProxy, TmpSelfToTarget);
 			TmpDirection.DeepCopy(TmpSelfToTarget);
-			BaseMoveComponent component2 = ((EntityComponent)aiController.CharActorComp).Entity.GetComponent<BaseMoveComponent>();
-			if (component2 == null || !component2.MoveController.IsMovingToLocation())
+			if (!force3DMoveAndFacing)
 			{
-				SetInputParams(aiController.CharActorComp, TmpSelfToTarget, TmpDirection);
+				GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpSelfToTarget);
 			}
+			SetInputParams(charActorComp, TmpSelfToTarget, TmpDirection, force3DMoveAndFacing);
 			return;
 		}
 		NextTriggerTime = Time.Instance.Now + 500.0;
@@ -260,13 +277,23 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			Finish(bSuccess: true);
 			return;
 		}
-		CharacterActorComponent charActorComp = aiController.CharActorComp;
 		Vector actorLocationProxy = component.ActorLocationProxy;
 		float num = (aiTeamAreaMemberData.CachedControllerYaw + aiTeamAreaMemberData.AngleCenter) * ((float)Math.PI / 180f);
 		TmpVector.Set(Math.Cos(num) * (double)aiTeamAreaMemberData.DistanceCenter, Math.Sin(num) * (double)aiTeamAreaMemberData.DistanceCenter, 0.0);
 		aiTeamAreaMemberData.Group.GravityQuat.RotateVector(TmpVector, Destination);
 		Destination.AdditionEqual(aiTeamAreaMemberData.CachedTargetLocation);
-		GravityUtils.Instance.SetZnInGravityForActor(charActorComp, Destination, GravityUtils.Instance.GetZnInGravityForActor(charActorComp, charActorComp.ActorLocationProxy));
+		if (charAiDesignComp.InWater)
+		{
+			FVectorDouble point = Destination.ToUeVector(false);
+			if (AiWaterHelper.TryClampPoint(charActorComp, ref point, 0f))
+			{
+				Destination.FromUeVector(ref point);
+			}
+		}
+		if (!force3DMoveAndFacing)
+		{
+			GravityUtils.Instance.SetZnInGravityForActor(charActorComp, Destination, GravityUtils.Instance.GetZnInGravityForActor(charActorComp, charActorComp.ActorLocationProxy));
+		}
 		actorLocationProxy.Subtraction(aiController.CharActorComp.ActorLocationProxy, TmpSelfToTarget);
 		TmpDirection.DeepCopy(TmpSelfToTarget);
 		actorLocationProxy.Subtraction(Destination, TmpDestinationToTarget);
@@ -298,8 +325,8 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			NextDetectAllyTime = Time.Instance.Now + 1000.0;
 			AiControllerLibrary.AllyBlockDirections(aiController, TmpSelfToTarget, TsAllyDetect, BlockDirectionsCache);
 		}
-		UpdateCurrentMoveDirection(forwardBackwardLength, rightLeftLength, aiTeamAreaMemberData, BlockDirectionsCache, charActorComp.ActorLocationProxy, TmpSelfToTarget);
-		if (NavigationInterval > 3f)
+		UpdateCurrentMoveDirection(forwardBackwardLength, rightLeftLength, aiTeamAreaMemberData, BlockDirectionsCache, charActorComp.ActorLocationProxy, TmpSelfToTarget, force3DMoveAndFacing);
+		if (!force3DMoveAndFacing && NavigationInterval > 3f)
 		{
 			NavigationInterval = 0f;
 			if (SetMoveToLocation(Destination, aiController.CharActorComp, component))
@@ -308,14 +335,10 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			}
 			StopMoveToLocation(aiController.CharActorComp);
 		}
-		BaseMoveComponent component3 = ((EntityComponent)charActorComp).Entity.GetComponent<BaseMoveComponent>();
-		if (component3 == null || !component3.MoveController.IsMovingToLocation())
-		{
-			SetInputParams(charActorComp, TmpSelfToTarget, TmpDirection);
-		}
+		SetInputParams(charActorComp, TmpSelfToTarget, TmpDirection, force3DMoveAndFacing);
 	}
 
-	private void UpdateCurrentMoveDirection(double forwardBackwardLength, double rightLeftLength, AiAreaMemberData areaMemberData, HashSet<EMoveDirection> blockDirections, Vector selfLocation, Vector forwardDirect)
+	private void UpdateCurrentMoveDirection(double forwardBackwardLength, double rightLeftLength, AiAreaMemberData areaMemberData, HashSet<EMoveDirection> blockDirections, Vector selfLocation, Vector forwardDirect, bool force3DMoveAndFacing)
 	{
 		if (forwardBackwardLength > (double)areaMemberData.MaxDistanceOffset)
 		{
@@ -328,11 +351,11 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			return;
 		}
 		var (eMoveDirection, eMoveDirection2) = GetMoveDirection(forwardBackwardLength, rightLeftLength);
-		if (blockDirections.Contains(eMoveDirection2) || AiControllerLibrary.NavigationBlockDirectionE(((UBTTask_BlueprintBase)this).AIOwner, selfLocation, forwardDirect, eMoveDirection2))
+		if (blockDirections.Contains(eMoveDirection2) || (!force3DMoveAndFacing && AiControllerLibrary.NavigationBlockDirectionE(((UBTTask_BlueprintBase)this).AIOwner, selfLocation, forwardDirect, eMoveDirection2)))
 		{
 			eMoveDirection2 = EMoveDirection.None;
 		}
-		if (blockDirections.Contains(eMoveDirection) || AiControllerLibrary.NavigationBlockDirectionE(((UBTTask_BlueprintBase)this).AIOwner, selfLocation, forwardDirect, eMoveDirection))
+		if (blockDirections.Contains(eMoveDirection) || (!force3DMoveAndFacing && AiControllerLibrary.NavigationBlockDirectionE(((UBTTask_BlueprintBase)this).AIOwner, selfLocation, forwardDirect, eMoveDirection)))
 		{
 			eMoveDirection = eMoveDirection2;
 			eMoveDirection2 = EMoveDirection.None;
@@ -388,9 +411,35 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 		}, true, clear: false, "TsTaskTeamWander.SetMoveToLocation");
 	}
 
-	private void SetInputParams(CharacterActorComponent actorComp, Vector faceToTargetActor, Vector forwardDirect)
+	private void SetInputParams(CharacterActorComponent actorComp, Vector faceToTargetActor, Vector forwardDirect, bool force3DMoveAndFacing)
 	{
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+		CharacterAiComponent charAiDesignComp = ((TsAiController)(object)((UBTTask_BlueprintBase)this).AIOwner).AiController.CharAiDesignComp;
+		if (force3DMoveAndFacing)
+		{
+			FVectorDouble val = Destination.ToUeVector(false);
+			FVectorDouble actorLocation = actorComp.ActorLocation;
+			FVectorDouble moveDirect = (ref val) - (ref actorLocation);
+			if (moveDirect.Size() < 10.0)
+			{
+				AiControllerLibrary.ClearInput((TsAiController)(object)((UBTTask_BlueprintBase)this).AIOwner);
+				return;
+			}
+			if (moveDirect.SizeSquared() > 9.99999993922529E-09)
+			{
+				moveDirect.Normalize(9.99999993922529E-09);
+			}
+			AiControllerLibrary.Apply3DMoveInput(charAiDesignComp, actorComp, ECharMoveState.Walk, in moveDirect, forwardDirect.ToUeVector(false), TsTurnSpeed);
+			return;
+		}
 		if (CurrentMoveDirect == EMoveDirection.None)
 		{
 			AiControllerLibrary.ClearInput((TsAiController)(object)((UBTTask_BlueprintBase)this).AIOwner);
@@ -398,15 +447,20 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 		}
 		TmpVector.DeepCopy(forwardDirect);
 		GravityUtils.Instance.TurnVectorByDirectionInGravityForActor(actorComp, TmpVector, CurrentMoveDirect);
-		BaseUnifiedStateComponent component = ((EntityComponent)actorComp).Entity.GetComponent<BaseUnifiedStateComponent>();
-		if (component == null || component.MoveState != ECharMoveState.Walk)
+		BaseMoveComponent component = ((EntityComponent)actorComp).Entity.GetComponent<BaseMoveComponent>();
+		if (component == null || !component.MoveController.IsMovingToLocation())
 		{
-			AiControllerLibrary.TurnToDirect(actorComp, TmpVector, TsTurnSpeed);
-			actorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(actorComp.ActorForwardProxy));
-		}
-		else
-		{
-			AiControllerLibrary.InputNearestDirection(actorComp, TmpVector, TmpQuat, TmpVector2, TsTurnSpeed, useNearestDirection: true, faceToTargetActor);
+			BaseUnifiedStateComponent component2 = ((EntityComponent)actorComp).Entity.GetComponent<BaseUnifiedStateComponent>();
+			if (component2 == null || component2.MoveState != ECharMoveState.Walk)
+			{
+				AiControllerLibrary.TurnToDirect(actorComp, TmpVector, TsTurnSpeed);
+				actorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(actorComp.ActorForwardProxy), clearGravityDirect: true);
+			}
+			else
+			{
+				GravityUtils.Instance.ConvertToPlanarVectorForActor(actorComp, TmpVector);
+				AiControllerLibrary.InputNearestDirection(actorComp, TmpVector, TmpQuat, TmpVector2, TsTurnSpeed, useNearestDirection: true, faceToTargetActor);
+			}
 		}
 	}
 
@@ -468,6 +522,7 @@ public class TsTaskTeamWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			component?.MoveController.StopMoveToLocation("TsTaskTeamWander.OnClear");
 			LastDestination.Reset();
 			AiControllerLibrary.ClearInput(tsAiController);
+			AiControllerLibrary.RestoreRootMotion(tsAiController.AiController?.CharActorComp, ref RootMotionSuppressState);
 			if (!TsWalkOff)
 			{
 				component?.SetWalkOffLedgeRecord(walkOff: true);

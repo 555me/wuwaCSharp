@@ -13,7 +13,7 @@ public sealed class RoverRogueResourcesUpdateNotify : IMessage<RoverRogueResourc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HpMaxFieldNumber = 7;
+	public const int HpMaxFieldNumber = 5;
 
 	private int hpMax_;
 
@@ -21,21 +21,21 @@ public sealed class RoverRogueResourcesUpdateNotify : IMessage<RoverRogueResourc
 
 	private int coin_;
 
-	public const int TalentPointFieldNumber = 15;
+	public const int TalentPointFieldNumber = 12;
 
 	private int talentPoint_;
 
-	public const int GoldEfficiencyFieldNumber = 9;
+	public const int GoldEfficiencyFieldNumber = 1;
 
 	private int goldEfficiency_;
 
-	public const int ItemFieldNumber = 13;
+	public const int ItemFieldNumber = 9;
 
-	private static readonly FieldCodec<RoverRogueResourcesItem> _repeated_item_codec = FieldCodec.ForMessage<RoverRogueResourcesItem>(106u, RoverRogueResourcesItem.Parser);
+	private static readonly FieldCodec<RoverRogueResourcesItem> _repeated_item_codec = FieldCodec.ForMessage<RoverRogueResourcesItem>(74u, RoverRogueResourcesItem.Parser);
 
 	private readonly RepeatedField<RoverRogueResourcesItem> item_ = new RepeatedField<RoverRogueResourcesItem>();
 
-	public const int EffectIdFieldNumber = 5;
+	public const int EffectIdFieldNumber = 3;
 
 	private int effectId_;
 
@@ -266,31 +266,31 @@ public sealed class RoverRogueResourcesUpdateNotify : IMessage<RoverRogueResourc
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (GoldEfficiency != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(GoldEfficiency);
+		}
+		if (EffectId != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(EffectId);
+		}
 		if (Coin != 0)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteInt32(Coin);
 		}
-		if (EffectId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(EffectId);
-		}
 		if (HpMax != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(HpMax);
 		}
 		attChange_.WriteTo(ref output, _repeated_attChange_codec);
-		if (GoldEfficiency != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(GoldEfficiency);
-		}
 		item_.WriteTo(ref output, _repeated_item_codec);
 		if (TalentPoint != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TalentPoint);
 		}
 		if (_unknownFields != null)
@@ -384,25 +384,25 @@ public sealed class RoverRogueResourcesUpdateNotify : IMessage<RoverRogueResourc
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				GoldEfficiency = input.ReadInt32();
+				break;
+			case 24u:
+				EffectId = input.ReadInt32();
+				break;
 			case 32u:
 				Coin = input.ReadInt32();
 				break;
 			case 40u:
-				EffectId = input.ReadInt32();
-				break;
-			case 56u:
 				HpMax = input.ReadInt32();
 				break;
 			case 66u:
 				attChange_.AddEntriesFrom(ref input, _repeated_attChange_codec);
 				break;
-			case 72u:
-				GoldEfficiency = input.ReadInt32();
-				break;
-			case 106u:
+			case 74u:
 				item_.AddEntriesFrom(ref input, _repeated_item_codec);
 				break;
-			case 120u:
+			case 96u:
 				TalentPoint = input.ReadInt32();
 				break;
 			}

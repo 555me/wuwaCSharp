@@ -205,7 +205,7 @@ public class WuWaGoMovableFloorEntity(int pbDataId, Vector coordinate, Rotator r
 				buffer[0] = ("pbDataId", EntityPbDataId);
 				buffer[1] = ("stateIndex", i);
 				buffer[2] = ("worldPosition", ((object)val2).ToString());
-				instance.Error((ELogModule)348, (ELogAuthor)19, "移动板状态坐标不合法，无法推断Shape", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)351, (ELogAuthor)19, "移动板状态坐标不合法，无法推断Shape", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			MoveCoordinates.Add(val3);
 		}

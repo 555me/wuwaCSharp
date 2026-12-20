@@ -13,17 +13,17 @@ public sealed class RecallItemBagObtainNotify : IMessage<RecallItemBagObtainNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallIdFieldNumber = 9;
+	public const int RecallIdFieldNumber = 7;
 
 	private int recallId_;
 
-	public const int ItemsFieldNumber = 4;
+	public const int ItemsFieldNumber = 6;
 
-	private static readonly FieldCodec<RecallItemBagItem> _repeated_items_codec = FieldCodec.ForMessage<RecallItemBagItem>(34u, RecallItemBagItem.Parser);
+	private static readonly FieldCodec<RecallItemBagItem> _repeated_items_codec = FieldCodec.ForMessage<RecallItemBagItem>(50u, RecallItemBagItem.Parser);
 
 	private readonly RepeatedField<RecallItemBagItem> items_ = new RepeatedField<RecallItemBagItem>();
 
-	public const int ReasonFieldNumber = 15;
+	public const int ReasonFieldNumber = 13;
 
 	private int reason_;
 
@@ -172,12 +172,12 @@ public sealed class RecallItemBagObtainNotify : IMessage<RecallItemBagObtainNoti
 		items_.WriteTo(ref output, _repeated_items_codec);
 		if (RecallId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RecallId);
 		}
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Reason);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class RecallItemBagObtainNotify : IMessage<RecallItemBagObtainNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 50u:
 				items_.AddEntriesFrom(ref input, _repeated_items_codec);
 				break;
-			case 72u:
+			case 56u:
 				RecallId = input.ReadInt32();
 				break;
-			case 120u:
+			case 104u:
 				Reason = input.ReadInt32();
 				break;
 			}

@@ -21,35 +21,95 @@ public struct ICircuitConnect : IFlatbufferObject
 		}
 	}
 
-	public int AssetConfigId
+	public TCircuitConnectMode ModeType
 	{
 		get
 		{
 			int num = __p.__offset(6);
 			if (num == 0)
 			{
-				return 0;
+				return TCircuitConnectMode.NONE;
 			}
-			return __p.bb.GetInt(num + __p.bb_pos);
+			return (TCircuitConnectMode)__p.bb.Get(num + __p.bb_pos);
 		}
 	}
 
-	public ICircuitConnectLevelData? LevelData
+	public TCircuitConnectPowerOutputDirection PowerOutputDirectionType
 	{
 		get
 		{
-			int num = __p.__offset(8);
+			int num = __p.__offset(10);
 			if (num == 0)
 			{
-				return null;
+				return TCircuitConnectPowerOutputDirection.NONE;
 			}
-			return default(ICircuitConnectLevelData).__assign(__p.__indirect(num + __p.bb_pos), __p.bb);
+			return (TCircuitConnectPowerOutputDirection)__p.bb.Get(num + __p.bb_pos);
 		}
 	}
 
-	public static void ValidateVersion()
+	public float RotationSpeed
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(14);
+			if (num == 0)
+			{
+				return 0f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
+	public float ConnectTolerance
+	{
+		get
+		{
+			int num = __p.__offset(16);
+			if (num == 0)
+			{
+				return 0f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
+	public float AngleTolerance
+	{
+		get
+		{
+			int num = __p.__offset(18);
+			if (num == 0)
+			{
+				return 0f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
+	public int LinkageGroupsLength
+	{
+		get
+		{
+			int num = __p.__offset(20);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(22);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
 	}
 
 	public static ICircuitConnect GetRootAsICircuitConnect(ByteBuffer _bb)
@@ -75,73 +135,53 @@ public struct ICircuitConnect : IFlatbufferObject
 		return this;
 	}
 
-	public static Offset<ICircuitConnect> CreateICircuitConnect(FlatBufferBuilder builder, ETurntableConnectorGameplayType Type = ETurntableConnectorGameplayType.CircuitConnect, int AssetConfigId = 0, Offset<ICircuitConnectLevelData> LevelDataOffset = default(Offset<ICircuitConnectLevelData>))
+	public TTable? Mode<TTable>() where TTable : struct, IFlatbufferObject
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddLevelData(builder, LevelDataOffset);
-		AddAssetConfigId(builder, AssetConfigId);
-		AddType(builder, Type);
-		return EndICircuitConnect(builder);
-	}
-
-	public static void StartICircuitConnect(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETurntableConnectorGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddAssetConfigId(FlatBufferBuilder builder, int assetConfigId)
-	{
-		builder.AddInt(1, assetConfigId, 0);
-	}
-
-	public static void AddLevelData(FlatBufferBuilder builder, Offset<ICircuitConnectLevelData> levelDataOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, levelDataOffset.Value, 0);
-	}
-
-	public static Offset<ICircuitConnect> EndICircuitConnect(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICircuitConnect>(builder.EndTable());
-	}
-
-	public ICircuitConnectT UnPack()
-	{
-		ICircuitConnectT circuitConnectT = new ICircuitConnectT();
-		UnPackTo(circuitConnectT);
-		return circuitConnectT;
-	}
-
-	public void UnPackTo(ICircuitConnectT _o)
-	{
-		_o.Type = Type;
-		_o.AssetConfigId = AssetConfigId;
-		_o.LevelData = (LevelData.HasValue ? LevelData.Value.UnPack() : null);
-	}
-
-	public static Offset<ICircuitConnect> Pack(FlatBufferBuilder builder, ICircuitConnectT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
+		int num = __p.__offset(8);
+		if (num == 0)
 		{
-			return default;
+			return null;
 		}
-		Offset<ICircuitConnectLevelData> levelDataOffset = ((_o.LevelData == null) ? default(Offset<ICircuitConnectLevelData>) : ICircuitConnectLevelData.Pack(builder, _o.LevelData));
-		return CreateICircuitConnect(builder, _o.Type, _o.AssetConfigId, levelDataOffset);
+		return __p.__union<TTable>(num + __p.bb_pos);
+	}
+
+	public ICircuitConnectThreeRings ModeAsICircuitConnectThreeRings()
+	{
+		return this.Mode<ICircuitConnectThreeRings>().Value;
+	}
+
+	public ICircuitConnectTwoRings ModeAsICircuitConnectTwoRings()
+	{
+		return this.Mode<ICircuitConnectTwoRings>().Value;
+	}
+
+	public TTable? PowerOutputDirection<TTable>() where TTable : struct, IFlatbufferObject
+	{
+		int num = __p.__offset(12);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__union<TTable>(num + __p.bb_pos);
+	}
+
+	public ICircuitConnectPowerOutputInward PowerOutputDirectionAsICircuitConnectPowerOutputInward()
+	{
+		return this.PowerOutputDirection<ICircuitConnectPowerOutputInward>().Value;
+	}
+
+	public ICircuitConnectPowerOutputOutward PowerOutputDirectionAsICircuitConnectPowerOutputOutward()
+	{
+		return this.PowerOutputDirection<ICircuitConnectPowerOutputOutward>().Value;
+	}
+
+	public ICircuitConnectLinkageGroup? LinkageGroups(int j)
+	{
+		int num = __p.__offset(20);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(ICircuitConnectLinkageGroup).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 }

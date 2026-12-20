@@ -13,9 +13,9 @@ public sealed class ActivityUpdateNotify : IMessage<ActivityUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivitiesFieldNumber = 3;
+	public const int ActivitiesFieldNumber = 11;
 
-	private static readonly FieldCodec<ActivityData> _repeated_activities_codec = FieldCodec.ForMessage<ActivityData>(26u, ActivityData.Parser);
+	private static readonly FieldCodec<ActivityData> _repeated_activities_codec = FieldCodec.ForMessage<ActivityData>(90u, ActivityData.Parser);
 
 	private readonly RepeatedField<ActivityData> activities_ = new RepeatedField<ActivityData>();
 
@@ -160,7 +160,7 @@ public sealed class ActivityUpdateNotify : IMessage<ActivityUpdateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

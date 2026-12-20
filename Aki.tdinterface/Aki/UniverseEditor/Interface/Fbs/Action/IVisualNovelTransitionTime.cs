@@ -73,11 +73,6 @@ public struct IVisualNovelTransitionTime : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelTransitionTime GetRootAsIVisualNovelTransitionTime(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelTransitionTime(_bb, default);
@@ -99,89 +94,5 @@ public struct IVisualNovelTransitionTime : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelTransitionTime> CreateIVisualNovelTransitionTime(FlatBufferBuilder builder, EVisualNovelTransitionType Type = EVisualNovelTransitionType.Location, Offset<IVisualNovelDate> EndDateOffset = default(Offset<IVisualNovelDate>), int EndPeriodId = 0, bool IsFullScreen = false, byte NullMask = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddEndPeriodId(builder, EndPeriodId);
-		AddEndDate(builder, EndDateOffset);
-		AddNullMask(builder, NullMask);
-		AddIsFullScreen(builder, IsFullScreen);
-		AddType(builder, Type);
-		return EndIVisualNovelTransitionTime(builder);
-	}
-
-	public static void StartIVisualNovelTransitionTime(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelTransitionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEndDate(FlatBufferBuilder builder, Offset<IVisualNovelDate> endDateOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, endDateOffset.Value, 0);
-	}
-
-	public static void AddEndPeriodId(FlatBufferBuilder builder, int endPeriodId)
-	{
-		builder.AddInt(2, endPeriodId, 0);
-	}
-
-	public static void AddIsFullScreen(FlatBufferBuilder builder, bool isFullScreen)
-	{
-		builder.AddBool(3, isFullScreen, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IVisualNovelTransitionTime> EndIVisualNovelTransitionTime(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelTransitionTime>(builder.EndTable());
-	}
-
-	public IVisualNovelTransitionTimeT UnPack()
-	{
-		IVisualNovelTransitionTimeT visualNovelTransitionTimeT = new IVisualNovelTransitionTimeT();
-		UnPackTo(visualNovelTransitionTimeT);
-		return visualNovelTransitionTimeT;
-	}
-
-	public void UnPackTo(IVisualNovelTransitionTimeT _o)
-	{
-		_o.Type = Type;
-		_o.EndDate = (EndDate.HasValue ? EndDate.Value.UnPack() : null);
-		_o.EndPeriodId = EndPeriodId;
-		_o.IsFullScreen = IsFullScreen;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVisualNovelTransitionTime> Pack(FlatBufferBuilder builder, IVisualNovelTransitionTimeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVisualNovelDate> endDateOffset = ((_o.EndDate == null) ? default(Offset<IVisualNovelDate>) : IVisualNovelDate.Pack(builder, _o.EndDate));
-		return CreateIVisualNovelTransitionTime(builder, _o.Type, endDateOffset, _o.EndPeriodId, _o.IsFullScreen, _o.NullMask);
 	}
 }

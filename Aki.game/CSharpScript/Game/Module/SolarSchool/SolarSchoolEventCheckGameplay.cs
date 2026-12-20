@@ -169,7 +169,7 @@ public sealed class SolarSchoolEventCheckGameplay : SolarSchoolGameplayBase, ISo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", GameplayId);
 			buffer[1] = ("optionId", ChosenOptionId);
-			instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][EventCheck] 选项表缺行，按失败结算", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][EventCheck] 选项表缺行，按失败结算", (ReadOnlySpan<(string, object)>)buffer);
 			JudgeSuccess = false;
 			LowRateThreshold = 0;
 			GotoState("FakeAnim");
@@ -204,7 +204,7 @@ public sealed class SolarSchoolEventCheckGameplay : SolarSchoolGameplayBase, ISo
 		buffer2[2] = ("realPercent", num2);
 		buffer2[3] = ("finalPercent", num3);
 		buffer2[4] = ("success", JudgeSuccess);
-		instance2.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][EventCheck] 概率判定", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][EventCheck] 概率判定", (ReadOnlySpan<(string, object)>)buffer2);
 		GotoState("FakeAnim");
 	}
 
@@ -251,7 +251,7 @@ public sealed class SolarSchoolEventCheckGameplay : SolarSchoolGameplayBase, ISo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("actionId", actionId);
 			buffer[1] = ("actionType", solarSchoolActionBase.GetType().Name);
-			instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][EventCheck] 结束串行 Action 加入当前 Task 失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][EventCheck] 结束串行 Action 加入当前 Task 失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

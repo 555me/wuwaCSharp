@@ -13,9 +13,9 @@ public sealed class LevelPlayStateListRequest : IMessage<LevelPlayStateListReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstLevelPlayStateReqsFieldNumber = 4;
+	public const int InstLevelPlayStateReqsFieldNumber = 9;
 
-	private static readonly FieldCodec<InstLevelPlayStateReq> _repeated_instLevelPlayStateReqs_codec = FieldCodec.ForMessage<InstLevelPlayStateReq>(34u, InstLevelPlayStateReq.Parser);
+	private static readonly FieldCodec<InstLevelPlayStateReq> _repeated_instLevelPlayStateReqs_codec = FieldCodec.ForMessage<InstLevelPlayStateReq>(74u, InstLevelPlayStateReq.Parser);
 
 	private readonly RepeatedField<InstLevelPlayStateReq> instLevelPlayStateReqs_ = new RepeatedField<InstLevelPlayStateReq>();
 
@@ -160,7 +160,7 @@ public sealed class LevelPlayStateListRequest : IMessage<LevelPlayStateListReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

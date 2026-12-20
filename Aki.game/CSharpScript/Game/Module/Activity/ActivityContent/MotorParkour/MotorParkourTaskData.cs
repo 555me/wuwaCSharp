@@ -43,7 +43,7 @@ public class MotorParkourTaskData
 		Nullable motorParkourTaskById = MotorParkourConfig.Instance.GetMotorParkourTaskById(id);
 		if (!motorParkourTaskById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托跑酷任务不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托跑酷任务不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return;
 		}
 		Config = motorParkourTaskById.Value;

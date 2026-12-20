@@ -44,7 +44,7 @@ public class PlotSwitchSubLevel
 				}
 				if (SubLevelLoadingModel.Instance.LoadSubLevelPromise != null)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "开始检查切换子关卡", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "开始检查切换子关卡", default(ReadOnlySpan<(string, object)>));
 					val = SubLevelLoadingModel.Instance.LoadSubLevelPromise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -58,7 +58,7 @@ public class PlotSwitchSubLevel
 				goto end_IL_0007;
 				IL_0092:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "检查切换子关卡完成通过", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "检查切换子关卡完成通过", default(ReadOnlySpan<(string, object)>));
 				end_IL_0007:;
 			}
 			catch (Exception exception)

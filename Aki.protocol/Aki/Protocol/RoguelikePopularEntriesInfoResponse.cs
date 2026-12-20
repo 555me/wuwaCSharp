@@ -11,11 +11,11 @@ public sealed class RoguelikePopularEntriesInfoResponse : IMessage<RoguelikePopu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int PopularEntrieFieldNumber = 9;
+	public const int PopularEntrieFieldNumber = 3;
 
 	private PopularEntrie popularEntrie_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikePopularEntriesInfoResponse : IMessage<RoguelikePopu
 	{
 		if (popularEntrie_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)PopularEntrie);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RoguelikePopularEntriesInfoResponse : IMessage<RoguelikePopu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 26u:
 				if (popularEntrie_ == null)
 				{
 					PopularEntrie = new PopularEntrie();
 				}
 				input.ReadMessage((IMessage)(object)PopularEntrie);
 				break;
-			case 88u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

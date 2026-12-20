@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct RecallConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DungeonIdMapCache;
+	private Dictionary<int, int>? DungeonIdMapCache;
 
-	private FrozenDictionary<int, int>? RecallLevelsCache;
+	private Dictionary<int, int>? RecallLevelsCache;
 
-	private FrozenDictionary<int, int>? RecallQuestsCache;
+	private Dictionary<int, int>? RecallQuestsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -724,7 +723,7 @@ public struct RecallConfig : IFlatbufferObject
 	{
 		if (DungeonIdMapCache == null)
 		{
-			DungeonIdMapCache = DungeonIdMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DungeonIdMapCache = DungeonIdMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -732,7 +731,7 @@ public struct RecallConfig : IFlatbufferObject
 	{
 		if (RecallLevelsCache == null)
 		{
-			RecallLevelsCache = RecallLevelsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RecallLevelsCache = RecallLevelsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -740,25 +739,7 @@ public struct RecallConfig : IFlatbufferObject
 	{
 		if (RecallQuestsCache == null)
 		{
-			RecallQuestsCache = RecallQuestsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RecallQuestsCache = RecallQuestsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDungeonIdMapFrozenDict()
-	{
-		EnsureDungeonIdMapCacheIfNeeded();
-		return DungeonIdMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetRecallLevelsFrozenDict()
-	{
-		EnsureRecallLevelsCacheIfNeeded();
-		return RecallLevelsCache;
-	}
-
-	public FrozenDictionary<int, int> GetRecallQuestsFrozenDict()
-	{
-		EnsureRecallQuestsCacheIfNeeded();
-		return RecallQuestsCache;
 	}
 }

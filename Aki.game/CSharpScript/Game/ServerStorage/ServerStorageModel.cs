@@ -65,12 +65,12 @@ public class ServerStorageModel : ModelBase
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		if (Cache.TryGetValue(key, out ServerStorageEntryBase value))
 		{
-			Log.Instance.Error((ELogModule)182, (ELogAuthor)59, "Container is already created", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)185, (ELogAuthor)59, "Container is already created", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return value;
 		}
 		if (!ServerStorageDefine.ServerStorageEntryRegistry.TryGetValue(key, out Func<EClientStorageSystemIdType, ServerStorageEntryBase> value2))
 		{
-			Log.Instance.Error((ELogModule)182, (ELogAuthor)59, "Container ctor not found", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)185, (ELogAuthor)59, "Container ctor not found", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return null;
 		}
 		ServerStorageEntryBase serverStorageEntryBase = value2(key);
@@ -86,7 +86,7 @@ public class ServerStorageModel : ModelBase
 			ServerStorageEntryBase serverStorageEntryBase = Get((EClientStorageSystemIdType)storageInfo.SystemId);
 			if (serverStorageEntryBase == null)
 			{
-				Log.Instance.Error((ELogModule)182, (ELogAuthor)59, "Container is undefined", new ReadOnlySpan<(string, object)>(("key", (object)storageInfo.SystemId)));
+				Log.Instance.Error((ELogModule)185, (ELogAuthor)59, "Container is undefined", new ReadOnlySpan<(string, object)>(("key", (object)storageInfo.SystemId)));
 				continue;
 			}
 			serverStorageEntryBase.Serialize(storageInfo);
@@ -149,7 +149,7 @@ public class ServerStorageModel : ModelBase
 			ClientStorageInfo val2 = Instance.Get(item).Deserialize();
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)182, (ELogAuthor)59, "Deserialize Info is undefined", new ReadOnlySpan<(string, object)>(("key", (object)item)));
+				Log.Instance.Error((ELogModule)185, (ELogAuthor)59, "Deserialize Info is undefined", new ReadOnlySpan<(string, object)>(("key", (object)item)));
 				continue;
 			}
 			val.Infos.Add(val2);
@@ -159,7 +159,7 @@ public class ServerStorageModel : ModelBase
 				serverKeysToDelete.Add(item);
 			}
 		}
-		Log.Instance.Info((ELogModule)182, (ELogAuthor)59, "DelaySaveDirtyCache", new ReadOnlySpan<(string, object)>(("storageInfo", (object)val.Infos)));
+		Log.Instance.Info((ELogModule)185, (ELogAuthor)59, "DelaySaveDirtyCache", new ReadOnlySpan<(string, object)>(("storageInfo", (object)val.Infos)));
 		ServerStorageController.Instance.SendStorageInfoUpdateRequest(val, (bool success) =>
 		{
 			//IL_0013: Unknown result type (might be due to invalid IL or missing references)

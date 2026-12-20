@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Match;
@@ -36,11 +34,6 @@ public struct IMatchAssistCharacterRole : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMatchAssistCharacterRole GetRootAsIMatchAssistCharacterRole(ByteBuffer _bb)
 	{
 		return GetRootAsIMatchAssistCharacterRole(_bb, default);
@@ -72,126 +65,5 @@ public struct IMatchAssistCharacterRole : IFlatbufferObject
 			return 0;
 		}
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
-	}
-
-	public Span<int> GetCharactersBytes()
-	{
-		return __p.__vector_as_span<int>(6, 4);
-	}
-
-	public int[] GetCharactersArray()
-	{
-		return __p.__vector_as_array<int>(6);
-	}
-
-	public static Offset<IMatchAssistCharacterRole> CreateIMatchAssistCharacterRole(FlatBufferBuilder builder, EMatchRoleType Type = EMatchRoleType.Player, VectorOffset CharactersOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCharacters(builder, CharactersOffset);
-		AddType(builder, Type);
-		return EndIMatchAssistCharacterRole(builder);
-	}
-
-	public static void StartIMatchAssistCharacterRole(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMatchRoleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCharacters(FlatBufferBuilder builder, VectorOffset charactersOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, charactersOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateCharactersVector(FlatBufferBuilder builder, int[] data)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddInt(data[num]);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateCharactersVectorBlock(FlatBufferBuilder builder, int[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<int>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateCharactersVectorBlock(FlatBufferBuilder builder, ArraySegment<int> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<int>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateCharactersVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<int>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartCharactersVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IMatchAssistCharacterRole> EndIMatchAssistCharacterRole(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMatchAssistCharacterRole>(builder.EndTable());
-	}
-
-	public IMatchAssistCharacterRoleT UnPack()
-	{
-		IMatchAssistCharacterRoleT matchAssistCharacterRoleT = new IMatchAssistCharacterRoleT();
-		UnPackTo(matchAssistCharacterRoleT);
-		return matchAssistCharacterRoleT;
-	}
-
-	public void UnPackTo(IMatchAssistCharacterRoleT _o)
-	{
-		_o.Type = Type;
-		_o.Characters = new List<int>();
-		for (int i = 0; i < CharactersLength; i++)
-		{
-			_o.Characters.Add(Characters(i));
-		}
-	}
-
-	public static Offset<IMatchAssistCharacterRole> Pack(FlatBufferBuilder builder, IMatchAssistCharacterRoleT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset charactersOffset = default;
-		if (_o.Characters != null)
-		{
-			int[] data = _o.Characters.ToArray();
-			charactersOffset = CreateCharactersVector(builder, data);
-		}
-		return CreateIMatchAssistCharacterRole(builder, _o.Type, charactersOffset);
 	}
 }

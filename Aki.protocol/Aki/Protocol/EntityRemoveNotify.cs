@@ -13,13 +13,13 @@ public sealed class EntityRemoveNotify : IMessage<EntityRemoveNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RemoveInfosFieldNumber = 14;
+	public const int RemoveInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<EntityRemoveInfo> _repeated_removeInfos_codec = FieldCodec.ForMessage<EntityRemoveInfo>(114u, EntityRemoveInfo.Parser);
+	private static readonly FieldCodec<EntityRemoveInfo> _repeated_removeInfos_codec = FieldCodec.ForMessage<EntityRemoveInfo>(18u, EntityRemoveInfo.Parser);
 
 	private readonly RepeatedField<EntityRemoveInfo> removeInfos_ = new RepeatedField<EntityRemoveInfo>();
 
-	public const int IsRemoveFieldNumber = 10;
+	public const int IsRemoveFieldNumber = 4;
 
 	private bool isRemove_;
 
@@ -142,12 +142,12 @@ public sealed class EntityRemoveNotify : IMessage<EntityRemoveNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		removeInfos_.WriteTo(ref output, _repeated_removeInfos_codec);
 		if (IsRemove)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsRemove);
 		}
-		removeInfos_.WriteTo(ref output, _repeated_removeInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class EntityRemoveNotify : IMessage<EntityRemoveNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				IsRemove = input.ReadBool();
-				break;
-			case 114u:
+			case 18u:
 				removeInfos_.AddEntriesFrom(ref input, _repeated_removeInfos_codec);
+				break;
+			case 32u:
+				IsRemove = input.ReadBool();
 				break;
 			}
 		}

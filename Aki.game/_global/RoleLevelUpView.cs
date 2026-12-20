@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -256,7 +255,7 @@ public class RoleLevelUpView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				default:
 					if (!(roleLevelUpView.OpenParam is RoleViewViewModel viewModel))
 					{
-						Log.Instance.Error((ELogModule)63, (ELogAuthor)89, "进入角色升级界面未传参", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)65, (ELogAuthor)89, "进入角色升级界面未传参", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -278,7 +277,7 @@ public class RoleLevelUpView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							}
 							goto IL_0199;
 						}
-						Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "无效的roleId", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleLevelUpView")));
+						Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "无效的roleId", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleLevelUpView")));
 					}
 					goto end_IL_000e;
 				case 0:
@@ -1065,7 +1064,7 @@ public class RoleLevelUpView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void RoleLevelUpReceiveItem(IReadOnlyList<TItem> itemList)
 	{
-		ReceiveItemList = itemList.ToArray();
+		ReceiveItemList = NoLinq.ToArray<TItem>((IEnumerable<TItem>)itemList);
 	}
 
 	private void OnCommonItemCountAnyChange(int i, int i1)

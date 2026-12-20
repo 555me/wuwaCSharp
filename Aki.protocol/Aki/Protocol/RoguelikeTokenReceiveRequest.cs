@@ -11,11 +11,11 @@ public sealed class RoguelikeTokenReceiveRequest : IMessage<RoguelikeTokenReceiv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonIdFieldNumber = 3;
+	public const int SeasonIdFieldNumber = 2;
 
 	private int seasonId_;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 9;
 
 	private int id_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikeTokenReceiveRequest : IMessage<RoguelikeTokenReceiv
 	{
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SeasonId);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoguelikeTokenReceiveRequest : IMessage<RoguelikeTokenReceiv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 16u:
 				SeasonId = input.ReadInt32();
 				break;
-			case 40u:
+			case 72u:
 				Id = input.ReadInt32();
 				break;
 			}

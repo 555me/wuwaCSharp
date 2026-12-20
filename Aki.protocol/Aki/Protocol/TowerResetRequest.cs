@@ -11,7 +11,7 @@ public sealed class TowerResetRequest : IMessage<TowerResetRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerConfigIdFieldNumber = 11;
+	public const int TowerConfigIdFieldNumber = 2;
 
 	private int towerConfigId_;
 
@@ -126,7 +126,7 @@ public sealed class TowerResetRequest : IMessage<TowerResetRequest>, IMessage, I
 	{
 		if (TowerConfigId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TowerConfigId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TowerResetRequest : IMessage<TowerResetRequest>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

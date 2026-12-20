@@ -20,8 +20,6 @@ public class UTimelineComponent : UActorComponent, IUnrealUObject, IUnrealObject
 
 	internal static byte __PropertyMask_bIgnoreTimeDilation;
 
-	private static nint __OnRep_Timeline_NativeFunctionPtr;
-
 	public unsafe bool bIgnoreTimeDilation
 	{
 		get
@@ -114,10 +112,9 @@ public class UTimelineComponent : UActorComponent, IUnrealUObject, IUnrealObject
 		__Play_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnRep_Timeline()
+	public void OnRep_Timeline()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnRep_Timeline_NativeFunctionPtr, null);
+		__OnRep_Timeline_Internal(NativePtr);
 	}
 
 	public void MoveInterpFloatForLastKey(FName FloatTrackName, float Time)
@@ -198,6 +195,9 @@ public class UTimelineComponent : UActorComponent, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __Play_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnRep_Timeline_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __MoveInterpFloatForLastKey_Internal(nint @this, FName FloatTrackName, float Time);

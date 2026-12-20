@@ -260,7 +260,7 @@ public class PinballItemView : UiPanelBase
 				Nullable pinballRoleConfigById = PinballConfig.Instance.GetPinballRoleConfigById(data.Id);
 				if (!pinballRoleConfigById.HasValue)
 				{
-					Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)data.Id)));
+					Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)data.Id)));
 				}
 				else
 				{
@@ -296,7 +296,7 @@ public class PinballItemView : UiPanelBase
 					}
 					Log instance2 = Log.Instance;
 					value = pinballRoleConfigById.Value;
-					instance2.Error((ELogModule)332, (ELogAuthor)88, "角色表角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)value.RoleId)));
+					instance2.Error((ELogModule)335, (ELogAuthor)88, "角色表角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)value.RoleId)));
 				}
 				goto end_IL_000e;
 				IL_03dc:
@@ -426,7 +426,7 @@ public class PinballItemView : UiPanelBase
 				Nullable val2 = PinballConfig.Instance?.GetPinballWeaponConfigById(data.Id);
 				if (!val2.HasValue)
 				{
-					Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "没有对应武器配置", new ReadOnlySpan<(string, object)>(("id", (object)data.Id)));
+					Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "没有对应武器配置", new ReadOnlySpan<(string, object)>(("id", (object)data.Id)));
 				}
 				else
 				{
@@ -469,7 +469,7 @@ public class PinballItemView : UiPanelBase
 					}
 					Log instance = Log.Instance;
 					value = val2.Value;
-					instance.Error((ELogModule)332, (ELogAuthor)88, "没有对应品质颜色列表", new ReadOnlySpan<(string, object)>(("qualityId", (object)value.QualityId)));
+					instance.Error((ELogModule)335, (ELogAuthor)88, "没有对应品质颜色列表", new ReadOnlySpan<(string, object)>(("qualityId", (object)value.QualityId)));
 				}
 				goto end_IL_000e;
 				IL_034e:
@@ -1380,7 +1380,7 @@ public class PinballItemView : UiPanelBase
 				Log instance = Log.Instance;
 				value = val.Value;
 				(string, object) reference = ("qualityId", value.QualityId);
-				instance.Error((ELogModule)332, (ELogAuthor)88, "没有对应品质颜色列表", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)335, (ELogAuthor)88, "没有对应品质颜色列表", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			else
 			{
@@ -1433,7 +1433,7 @@ public class PinballItemView : UiPanelBase
 		Nullable val = PinballConfig.Instance?.GetPinballMonsterTypeConfigById(data.Id);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "没有对应怪物配置", new ReadOnlySpan<(string, object)>(("id", (object)data.Id)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "没有对应怪物配置", new ReadOnlySpan<(string, object)>(("id", (object)data.Id)));
 			return;
 		}
 		int key = 1;

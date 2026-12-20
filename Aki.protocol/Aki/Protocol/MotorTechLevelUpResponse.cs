@@ -11,11 +11,11 @@ public sealed class MotorTechLevelUpResponse : IMessage<MotorTechLevelUpResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int TreeFieldNumber = 10;
+	public const int TreeFieldNumber = 11;
 
 	private MotorTechOneTreePb tree_;
 
@@ -153,12 +153,12 @@ public sealed class MotorTechLevelUpResponse : IMessage<MotorTechLevelUpResponse
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (tree_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Tree);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class MotorTechLevelUpResponse : IMessage<MotorTechLevelUpResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 90u:
 				if (tree_ == null)
 				{
 					Tree = new MotorTechOneTreePb();

@@ -236,12 +236,12 @@ public class LineCrossActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27261, (Action<IMessage, CallbackStatus>)OnLineCrossUpdate);
+		Net.Instance.Register((ENotifyMessageId)19751, (Action<IMessage, CallbackStatus>)OnLineCrossUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27261);
+		Net.Instance.UnRegister((ENotifyMessageId)19751);
 	}
 
 	private LineCrossActivityData? GetActivityDataById(int id)
@@ -294,7 +294,7 @@ public class LineCrossActivityController : ActivityControllerBase
 		LineCrossChallengeStartRequest val = LineCrossChallengeStartRequest.Create();
 		val.Id = challengeId;
 		LineCrossModel.Instance.CurrentChallengeFinishState = LineCrossModel.Instance.GetChallengeFinishState(activityId, challengeId);
-		Net.Instance.Call((ERequestMessageId)26440, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24466, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -303,7 +303,7 @@ public class LineCrossActivityController : ActivityControllerBase
 			LineCrossChallengeStartResponse val2 = (LineCrossChallengeStartResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21987);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20051);
 			}
 		}), 0);
 	}

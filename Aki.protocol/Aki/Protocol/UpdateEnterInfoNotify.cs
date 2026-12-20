@@ -13,9 +13,9 @@ public sealed class UpdateEnterInfoNotify : IMessage<UpdateEnterInfoNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EnterInfosFieldNumber = 1;
+	public const int EnterInfosFieldNumber = 8;
 
-	private static readonly FieldCodec<InstEnterInfoPb> _repeated_enterInfos_codec = FieldCodec.ForMessage<InstEnterInfoPb>(10u, InstEnterInfoPb.Parser);
+	private static readonly FieldCodec<InstEnterInfoPb> _repeated_enterInfos_codec = FieldCodec.ForMessage<InstEnterInfoPb>(66u, InstEnterInfoPb.Parser);
 
 	private readonly RepeatedField<InstEnterInfoPb> enterInfos_ = new RepeatedField<InstEnterInfoPb>();
 
@@ -160,7 +160,7 @@ public sealed class UpdateEnterInfoNotify : IMessage<UpdateEnterInfoNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

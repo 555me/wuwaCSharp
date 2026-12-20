@@ -21,9 +21,30 @@ public struct IFishState : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
+	public int FishCount
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(6);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
 	}
 
 	public static IFishState GetRootAsIFishState(ByteBuffer _bb)
@@ -47,53 +68,5 @@ public struct IFishState : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFishState> CreateIFishState(FlatBufferBuilder builder, EFishState Type = EFishState.Idle)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIFishState(builder);
-	}
-
-	public static void StartIFishState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EFishState type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IFishState> EndIFishState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFishState>(builder.EndTable());
-	}
-
-	public IFishStateT UnPack()
-	{
-		IFishStateT fishStateT = new IFishStateT();
-		UnPackTo(fishStateT);
-		return fishStateT;
-	}
-
-	public void UnPackTo(IFishStateT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IFishState> Pack(FlatBufferBuilder builder, IFishStateT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFishState(builder, _o.Type);
 	}
 }

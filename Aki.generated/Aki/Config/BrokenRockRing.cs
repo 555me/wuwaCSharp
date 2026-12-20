@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct BrokenRockRing : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BonusRateCache;
+	private Dictionary<int, int>? BonusRateCache;
 
-	private FrozenDictionary<int, int>? SpeedCache;
+	private Dictionary<int, int>? SpeedCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -389,7 +388,7 @@ public struct BrokenRockRing : IFlatbufferObject
 	{
 		if (BonusRateCache == null)
 		{
-			BonusRateCache = BonusRateIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BonusRateCache = BonusRateIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -397,19 +396,7 @@ public struct BrokenRockRing : IFlatbufferObject
 	{
 		if (SpeedCache == null)
 		{
-			SpeedCache = SpeedIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SpeedCache = SpeedIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBonusRateFrozenDict()
-	{
-		EnsureBonusRateCacheIfNeeded();
-		return BonusRateCache;
-	}
-
-	public FrozenDictionary<int, int> GetSpeedFrozenDict()
-	{
-		EnsureSpeedCacheIfNeeded();
-		return SpeedCache;
 	}
 }

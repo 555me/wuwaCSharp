@@ -23,7 +23,7 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeMarkItemViewNewAsync_003Ed__40 : IAsyncStateMachine
+	private struct _003CInitializeMarkItemViewNewAsync_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -65,7 +65,7 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeMarkItemViewNewAsync_003Ed__40>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeMarkItemViewNewAsync_003Ed__39>(ref val2, ref this);
 						return;
 					}
 				}
@@ -125,8 +125,6 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 
 	protected LevelSequencePlayer? LevelSequencePlayer;
 
-	protected Nullable AttachParentSocketTransform;
-
 	private bool IsScaleChangedLast;
 
 	protected IMarkItemComponentContext? MarkComponentContext;
@@ -178,18 +176,18 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 	{
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeMarkItemViewNewAsync_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CInitializeMarkItemViewNewAsync_003Ed__39))]
 	public UniTask InitializeMarkItemViewNewAsync(Action createCb)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeMarkItemViewNewAsync_003Ed__40 obj = default;
+		_003CInitializeMarkItemViewNewAsync_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.createCb = createCb;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeMarkItemViewNewAsync_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeMarkItemViewNewAsync_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -201,8 +199,8 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 
 	public void InitializeView()
 	{
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		if (ViewInitialized)
 		{
 			return;
@@ -211,7 +209,6 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 		((UUIItem)GetSprite(2)).SetUIActive(false);
 		((UUIItem)GetSprite(1)).SetUIActive(false);
 		RefreshActorLabel();
-		RefreshParentSocketTransform();
 		ResetScale();
 		InitComponentHandles();
 		ApplyRootAnchorOffset();
@@ -268,8 +265,13 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 		UUIItem? item = GetItem(0);
 		if (item != null)
 		{
+			item.SetUIActive(true);
+		}
+		if (item != null)
+		{
 			item.SetAlpha(1f);
 		}
+		RefreshDisplayStyle();
 		MarkComponentContext.MarkItem = Holder;
 		MarkComponentContext.MarkParentItem = RootItem.GetParentAsUIItem();
 		MarkComponentContext.MarkRootItem = RootItem;
@@ -278,6 +280,19 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 		ResetIcon();
 		OnViewRefresh();
 		DoRegisterEvents();
+	}
+
+	public void RefreshDisplayStyle()
+	{
+		if (Holder != null && !IsDestroyOrDestroying)
+		{
+			bool flag = Holder.MapType == EMapType.WorldMap && WorldMapModel.Instance.MarkDisplayStyle == EWorldMapMarkDisplayStyle.Translucent;
+			UUIItem? rootItem = RootItem;
+			if (rootItem != null)
+			{
+				rootItem.SetAlpha(flag ? 0.5f : 1f);
+			}
+		}
 	}
 
 	public void RecycleView(bool? recycleToPoolImmediately)
@@ -311,7 +326,6 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 
 	public void ClearData()
 	{
-		AttachParentSocketTransform = null;
 		Holder = null;
 	}
 
@@ -376,7 +390,6 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 		LevelSequencePlayer = null;
 		LoadingTaskCompletionSource = null;
 		EventSystem.Instance.Emit(EEventName.OnMarkItemViewDestroy, this);
-		AttachParentSocketTransform = null;
 		Holder = null;
 	}
 
@@ -384,15 +397,28 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 	{
 	}
 
-	protected void RefreshParentSocketTransform()
+	private FVector GetParentWorldScale()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		FName attachSocketName = ((USceneComponent)RootItem).GetAttachSocketName();
-		USceneComponent attachParent = ((USceneComponent)RootItem).GetAttachParent();
-		AttachParentSocketTransform = attachParent.D_GetSocketTransform(attachSocketName, (ERelativeTransformSpace)0);
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		float num = 1f;
+		float num2 = 1f;
+		float num3 = 1f;
+		UUIItem? rootItem = RootItem;
+		USceneComponent val = ((rootItem != null) ? ((USceneComponent)rootItem).GetAttachParent() : null);
+		while (val != null && ((UnrealObject)val).IsValid())
+		{
+			FVector relativeScale3D = val.RelativeScale3D;
+			num *= relativeScale3D.X;
+			num2 *= relativeScale3D.Y;
+			num3 *= relativeScale3D.Z;
+			val = val.GetAttachParent();
+		}
+		return new FVector((Math.Abs(num) > 1E-08f) ? num : 1f, (Math.Abs(num2) > 1E-08f) ? num2 : 1f, (Math.Abs(num3) > 1E-08f) ? num3 : 1f);
 	}
 
 	protected void InitLevelSequencePlayer()
@@ -407,50 +433,34 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 
 	public virtual void SetScale(float scale)
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		if (IsHolderValid())
 		{
 			bool flag = Holder.MapType == EMapType.MiniMap;
 			float num = (flag ? 1f : WorldMapModel.Instance.MapScale);
 			float num2 = 1f / num;
-			FVector val;
-			if (!flag)
-			{
-				val = Vector.OneVector;
-			}
-			else
-			{
-				FTransformDouble value = AttachParentSocketTransform.Value;
-				val = value.GetScale3D();
-			}
-			FVector val2 = val;
-			float num3 = scale * num2 / val2.X;
-			float num4 = scale * num2 / val2.Y;
-			float num5 = scale * num2 / val2.Z;
-			FVector val3 = new FVector(num3, num4, num5);
-			RootItem.SetUIRelativeScale3D(ref val3);
+			FVector val = (flag ? GetParentWorldScale() : Vector.OneVector);
+			float num3 = scale * num2 / val.X;
+			float num4 = scale * num2 / val.Y;
+			float num5 = scale * num2 / val.Z;
+			FVector val2 = new FVector(num3, num4, num5);
+			RootItem.SetUIRelativeScale3D(ref val2);
 		}
 	}
 
 	protected bool IsHolderValid()
 	{
-		if (Holder == null)
+		if (Holder != null)
 		{
-			return false;
+			return ViewInitialized;
 		}
-		if (!AttachParentSocketTransform.HasValue)
-		{
-			return false;
-		}
-		return true;
+		return false;
 	}
 
 	public void OnUpdate(Vector playerLocation, bool bDragging = false, bool bIsScale = false)
@@ -605,15 +615,20 @@ public class MarkItemView(CSharpScript.Game.Module.Map.Marks.MarkItem.MarkItem h
 	protected virtual void OnLevelSequenceStop(string sequenceName)
 	{
 		Holder?.OnLevelSequenceStop(sequenceName);
-		if (sequenceName == "HideView")
+		if (!(sequenceName == "HideView"))
 		{
-			bool showMarkView = Holder.ShowMarkView;
-			SetUiActive(showMarkView);
-			UUIItem? item = GetItem(0);
-			if (item != null)
+			if (sequenceName == "ShowView")
 			{
-				item.SetAlpha(1f);
+				RefreshDisplayStyle();
 			}
+			return;
+		}
+		bool showMarkView = Holder.ShowMarkView;
+		SetUiActive(showMarkView);
+		UUIItem? item = GetItem(0);
+		if (item != null)
+		{
+			item.SetAlpha(1f);
 		}
 	}
 

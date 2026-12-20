@@ -481,7 +481,7 @@ public class ScanTrackedMarks : UiPanelBase, IStaticVariableResetter
 	{
 		if (RootItem == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)32, "[ScanTrackedMarks.ToClose] RootItem is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)32, "[ScanTrackedMarks.ToClose] RootItem is null", default(ReadOnlySpan<(string, object)>));
 			Destroy();
 		}
 		else if (RootItem.bIsUIActive)
@@ -505,7 +505,7 @@ public class ScanTrackedMarks : UiPanelBase, IStaticVariableResetter
 	{
 		if (TrackingActor == null || !((UnrealObject)TrackingActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)32, "[ScanTrackedMarks.OnBeforeShow] TrackingActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)32, "[ScanTrackedMarks.OnBeforeShow] TrackingActor is null", default(ReadOnlySpan<(string, object)>));
 			Destroy();
 		}
 	}

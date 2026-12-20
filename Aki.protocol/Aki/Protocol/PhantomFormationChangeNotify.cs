@@ -13,21 +13,21 @@ public sealed class PhantomFormationChangeNotify : IMessage<PhantomFormationChan
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurrRoleFieldNumber = 4;
+	public const int CurrRoleFieldNumber = 8;
 
 	private int currRole_;
 
-	public const int RoleIdsFieldNumber = 7;
+	public const int RoleIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
-	public const int FormationIdFieldNumber = 11;
+	public const int FormationIdFieldNumber = 14;
 
 	private int formationId_;
 
-	public const int IsExitFieldNumber = 6;
+	public const int IsExitFieldNumber = 5;
 
 	private bool isExit_;
 
@@ -196,20 +196,20 @@ public sealed class PhantomFormationChangeNotify : IMessage<PhantomFormationChan
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurrRole != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(CurrRole);
-		}
 		if (IsExit)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(IsExit);
+		}
+		if (CurrRole != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(CurrRole);
 		}
 		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (FormationId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(FormationId);
 		}
 		if (_unknownFields != null)
@@ -285,17 +285,17 @@ public sealed class PhantomFormationChangeNotify : IMessage<PhantomFormationChan
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				CurrRole = input.ReadInt32();
-				break;
-			case 48u:
+			case 40u:
 				IsExit = input.ReadBool();
 				break;
-			case 56u:
-			case 58u:
+			case 64u:
+				CurrRole = input.ReadInt32();
+				break;
+			case 104u:
+			case 106u:
 				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
 				break;
-			case 88u:
+			case 112u:
 				FormationId = input.ReadInt32();
 				break;
 			}

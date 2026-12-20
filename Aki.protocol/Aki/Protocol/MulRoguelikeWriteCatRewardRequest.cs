@@ -13,13 +13,13 @@ public sealed class MulRoguelikeWriteCatRewardRequest : IMessage<MulRoguelikeWri
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int IndexFieldNumber = 1;
+	public const int IndexFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_index_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_index_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> index_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class MulRoguelikeWriteCatRewardRequest : IMessage<MulRoguelikeWri
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		index_.WriteTo(ref output, _repeated_index_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
+		index_.WriteTo(ref output, _repeated_index_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class MulRoguelikeWriteCatRewardRequest : IMessage<MulRoguelikeWri
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
-				index_.AddEntriesFrom(ref input, _repeated_index_codec);
-				break;
-			case 32u:
+			case 24u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 40u:
+			case 42u:
+				index_.AddEntriesFrom(ref input, _repeated_index_codec);
 				break;
 			}
 		}

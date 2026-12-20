@@ -221,7 +221,7 @@ public class TsTaskPatrol : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 		val2.EntityId = MathUtils.Instance.NumberToLong(aiController.CharActorComp.CreatureData.GetCreatureDataId());
 		val2.Dir = PatrolLogic.StartWithInversePath != true;
 		PatrolStopPending = true;
-		Net.Instance.Call((ERequestMessageId)26715, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22072, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 		}), 0);
 		MoveToPatrolPoint();
@@ -426,7 +426,7 @@ public class TsTaskPatrol : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 			{
 				EntityPatrolStopRequest val = EntityPatrolStopRequest.Create();
 				val.EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId());
-				Net.Instance.Call((ERequestMessageId)24266, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+				Net.Instance.Call((ERequestMessageId)16723, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 				{
 				}), 0);
 			}

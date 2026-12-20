@@ -34,11 +34,6 @@ public struct IBvbCardFilterCheckIsCapableToEvolve : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbCardFilterCheckIsCapableToEvolve GetRootAsIBvbCardFilterCheckIsCapableToEvolve(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbCardFilterCheckIsCapableToEvolve(_bb, default);
@@ -60,60 +55,5 @@ public struct IBvbCardFilterCheckIsCapableToEvolve : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbCardFilterCheckIsCapableToEvolve> CreateIBvbCardFilterCheckIsCapableToEvolve(FlatBufferBuilder builder, EBvbCardFilterType Type = EBvbCardFilterType.CompareCost, int Cost = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCost(builder, Cost);
-		AddType(builder, Type);
-		return EndIBvbCardFilterCheckIsCapableToEvolve(builder);
-	}
-
-	public static void StartIBvbCardFilterCheckIsCapableToEvolve(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbCardFilterType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCost(FlatBufferBuilder builder, int cost)
-	{
-		builder.AddInt(1, cost, 0);
-	}
-
-	public static Offset<IBvbCardFilterCheckIsCapableToEvolve> EndIBvbCardFilterCheckIsCapableToEvolve(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbCardFilterCheckIsCapableToEvolve>(builder.EndTable());
-	}
-
-	public IBvbCardFilterCheckIsCapableToEvolveT UnPack()
-	{
-		IBvbCardFilterCheckIsCapableToEvolveT bvbCardFilterCheckIsCapableToEvolveT = new IBvbCardFilterCheckIsCapableToEvolveT();
-		UnPackTo(bvbCardFilterCheckIsCapableToEvolveT);
-		return bvbCardFilterCheckIsCapableToEvolveT;
-	}
-
-	public void UnPackTo(IBvbCardFilterCheckIsCapableToEvolveT _o)
-	{
-		_o.Type = Type;
-		_o.Cost = Cost;
-	}
-
-	public static Offset<IBvbCardFilterCheckIsCapableToEvolve> Pack(FlatBufferBuilder builder, IBvbCardFilterCheckIsCapableToEvolveT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbCardFilterCheckIsCapableToEvolve(builder, _o.Type, _o.Cost);
 	}
 }

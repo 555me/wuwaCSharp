@@ -11,7 +11,7 @@ public sealed class CalabashMsgNotify : IMessage<CalabashMsgNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CalabashMsgFieldNumber = 14;
+	public const int CalabashMsgFieldNumber = 5;
 
 	private CalabashMsg calabashMsg_;
 
@@ -151,15 +151,15 @@ public sealed class CalabashMsgNotify : IMessage<CalabashMsgNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (calabashMsg_ != null)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)CalabashMsg);
+		}
 		if (calabashCfg_ != null)
 		{
 			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)CalabashCfg);
-		}
-		if (calabashMsg_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)CalabashMsg);
 		}
 		if (_unknownFields != null)
 		{
@@ -233,19 +233,19 @@ public sealed class CalabashMsgNotify : IMessage<CalabashMsgNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 42u:
+				if (calabashMsg_ == null)
+				{
+					CalabashMsg = new CalabashMsg();
+				}
+				input.ReadMessage((IMessage)(object)CalabashMsg);
+				break;
 			case 106u:
 				if (calabashCfg_ == null)
 				{
 					CalabashCfg = new CalabashCfg();
 				}
 				input.ReadMessage((IMessage)(object)CalabashCfg);
-				break;
-			case 114u:
-				if (calabashMsg_ == null)
-				{
-					CalabashMsg = new CalabashMsg();
-				}
-				input.ReadMessage((IMessage)(object)CalabashMsg);
 				break;
 			}
 		}

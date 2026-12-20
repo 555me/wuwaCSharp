@@ -4,6 +4,7 @@ public enum TMoveSceneItem : byte
 {
 	NONE,
 	ICycleMoveToPoints,
+	IMoveLimitedByDirection,
 	IMoveToEntity,
 	IMoveToPoint,
 	IMoveToRelativePosition

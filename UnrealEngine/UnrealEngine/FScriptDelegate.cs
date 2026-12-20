@@ -90,7 +90,7 @@ public abstract class FScriptDelegate : UnrealScriptDelegate
 	{
 	}
 
-	public override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public override void CopyTo(nint DestPtr)
 	{
 		NativeCopy(DestPtr, _NativePtr);
 	}

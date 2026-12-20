@@ -12,6 +12,8 @@ public class IInteractOption_SetValue
 
 	public EInteractIcon? Icon;
 
+	public IInteractIconStyleVisionSetSelect? IconStyleType;
+
 	public string? TidContent;
 
 	public VectorInfo? InteractPointOffset;

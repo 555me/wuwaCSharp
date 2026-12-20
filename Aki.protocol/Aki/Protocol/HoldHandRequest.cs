@@ -11,7 +11,7 @@ public sealed class HoldHandRequest : IMessage<HoldHandRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
@@ -19,19 +19,19 @@ public sealed class HoldHandRequest : IMessage<HoldHandRequest>, IMessage, IEqua
 
 	private long targetEntityId_;
 
-	public const int HostPlayerIdFieldNumber = 14;
+	public const int HostPlayerIdFieldNumber = 8;
 
 	private int hostPlayerId_;
 
-	public const int HandTypeFieldNumber = 11;
+	public const int HandTypeFieldNumber = 3;
 
 	private int handType_;
 
-	public const int IsHoldFieldNumber = 1;
+	public const int IsHoldFieldNumber = 11;
 
 	private bool isHold_;
 
-	public const int ActionTypeFieldNumber = 3;
+	public const int ActionTypeFieldNumber = 2;
 
 	private int actionType_;
 
@@ -259,35 +259,35 @@ public sealed class HoldHandRequest : IMessage<HoldHandRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsHold)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(IsHold);
-		}
 		if (ActionType != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActionType);
+		}
+		if (HandType != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(HandType);
 		}
 		if (TargetEntityId != 0L)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteInt64(TargetEntityId);
 		}
-		if (HandType != 0)
+		if (HostPlayerId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(HostPlayerId);
+		}
+		if (IsHold)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt32(HandType);
+			output.WriteBool(IsHold);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
-		}
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(HostPlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class HoldHandRequest : IMessage<HoldHandRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				IsHold = input.ReadBool();
+			case 16u:
+				ActionType = input.ReadInt32();
 				break;
 			case 24u:
-				ActionType = input.ReadInt32();
+				HandType = input.ReadInt32();
 				break;
 			case 40u:
 				TargetEntityId = input.ReadInt64();
 				break;
-			case 88u:
-				HandType = input.ReadInt32();
-				break;
-			case 96u:
-				EntityId = input.ReadInt64();
-				break;
-			case 112u:
+			case 64u:
 				HostPlayerId = input.ReadInt32();
+				break;
+			case 88u:
+				IsHold = input.ReadBool();
+				break;
+			case 104u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

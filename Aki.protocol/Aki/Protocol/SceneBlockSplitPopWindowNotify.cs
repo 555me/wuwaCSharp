@@ -11,15 +11,15 @@ public sealed class SceneBlockSplitPopWindowNotify : IMessage<SceneBlockSplitPop
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WindowTypeFieldNumber = 8;
+	public const int WindowTypeFieldNumber = 13;
 
 	private ESceneBlockSplitPopWindowType windowType_;
 
-	public const int BlockIdFieldNumber = 4;
+	public const int BlockIdFieldNumber = 11;
 
 	private int blockId_;
 
-	public const int Param1FieldNumber = 14;
+	public const int Param1FieldNumber = 15;
 
 	private int param1_;
 
@@ -180,17 +180,17 @@ public sealed class SceneBlockSplitPopWindowNotify : IMessage<SceneBlockSplitPop
 	{
 		if (BlockId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(BlockId);
 		}
 		if (WindowType != ESceneBlockSplitPopWindowType.Map)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)WindowType);
 		}
 		if (Param1 != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Param1);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class SceneBlockSplitPopWindowNotify : IMessage<SceneBlockSplitPop
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 88u:
 				BlockId = input.ReadInt32();
 				break;
-			case 64u:
+			case 104u:
 				WindowType = (ESceneBlockSplitPopWindowType)input.ReadEnum();
 				break;
-			case 112u:
+			case 120u:
 				Param1 = input.ReadInt32();
 				break;
 			}

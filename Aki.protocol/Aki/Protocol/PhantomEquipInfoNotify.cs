@@ -13,9 +13,9 @@ public sealed class PhantomEquipInfoNotify : IMessage<PhantomEquipInfoNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EquipInfoFieldNumber = 6;
+	public const int EquipInfoFieldNumber = 5;
 
-	private static readonly FieldCodec<RolePhantomEquipInfo> _repeated_equipInfo_codec = FieldCodec.ForMessage<RolePhantomEquipInfo>(50u, RolePhantomEquipInfo.Parser);
+	private static readonly FieldCodec<RolePhantomEquipInfo> _repeated_equipInfo_codec = FieldCodec.ForMessage<RolePhantomEquipInfo>(42u, RolePhantomEquipInfo.Parser);
 
 	private readonly RepeatedField<RolePhantomEquipInfo> equipInfo_ = new RepeatedField<RolePhantomEquipInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomEquipInfoNotify : IMessage<PhantomEquipInfoNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

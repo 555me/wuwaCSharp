@@ -17,12 +17,12 @@ public class LevelEventToggleAirWall : LevelEventBase
 		ToggleAirWall val = (ToggleAirWall)(object)((inParams is ToggleAirWall) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "参数类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!(context is EntityContext entityContext))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Entity val2 = EntitySystem.Instance.Get(entityContext.EntityId.Value);
@@ -36,12 +36,12 @@ public class LevelEventToggleAirWall : LevelEventBase
 				ref(string, object) reference = ref buffer[1];
 				IActorRef val3 = val.ActorRefs[0];
 				reference = ("ActorRef", (val3 != null) ? val3.PathName : null);
-				instance.Error((ELogModule)119, (ELogAuthor)40, "状态控制entity不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)40, "状态控制entity不存在", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else if (val2.GetComponent<SceneItemActorComponent>()?.Owner == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "状态控制actor不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "状态控制actor不存在", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

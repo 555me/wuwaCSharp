@@ -11,11 +11,11 @@ public sealed class FarmGoldPointRequest : IMessage<FarmGoldPointRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 2;
 
 	private int id_;
 
@@ -151,15 +151,15 @@ public sealed class FarmGoldPointRequest : IMessage<FarmGoldPointRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(ActivityId);
-		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Id);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FarmGoldPointRequest : IMessage<FarmGoldPointRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 80u:
+			case 16u:
 				Id = input.ReadInt32();
+				break;
+			case 40u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

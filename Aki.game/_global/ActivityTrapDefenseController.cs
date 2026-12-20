@@ -195,49 +195,49 @@ public class ActivityTrapDefenseController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16595, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23750, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseChallengeUpdateNotify response = (TrapDefenseChallengeUpdateNotify)msg;
 			TrapDefenseModel.Instance?.ProtoChallengeUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)20145, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)21494, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseRewardUpdateNotify response = (TrapDefenseRewardUpdateNotify)msg;
 			TrapDefenseModel.Instance?.ProtoRewardUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)21344, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23739, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseSpecialRewardUpdateNotify response = (TrapDefenseSpecialRewardUpdateNotify)msg;
 			TrapDefenseModel.Instance?.ProtoSpecialRewardUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)29048, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)26554, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseTechUpdateNotify response = (TrapDefenseTechUpdateNotify)msg;
 			TrapDefenseModel.Instance?.ProtoTechUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)15259, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20937, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseBdUpdateNotify response = (TrapDefenseBdUpdateNotify)msg;
 			TrapDefenseModel.Instance?.ProtoBdUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)28407, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)15068, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseBdGroupUnlockNotify response = (TrapDefenseBdGroupUnlockNotify)msg;
 			TrapDefenseModel.Instance?.ProtoBdBuffUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)15898, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)26886, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -248,11 +248,11 @@ public class ActivityTrapDefenseController : ActivityControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16595);
-		Net.Instance.UnRegister((ENotifyMessageId)20145);
-		Net.Instance.UnRegister((ENotifyMessageId)21344);
-		Net.Instance.UnRegister((ENotifyMessageId)29048);
-		Net.Instance.UnRegister((ENotifyMessageId)15259);
+		Net.Instance.UnRegister((ENotifyMessageId)23750);
+		Net.Instance.UnRegister((ENotifyMessageId)21494);
+		Net.Instance.UnRegister((ENotifyMessageId)23739);
+		Net.Instance.UnRegister((ENotifyMessageId)26554);
+		Net.Instance.UnRegister((ENotifyMessageId)20937);
 	}
 
 	public void RefreshActivityRedDot()

@@ -11,15 +11,15 @@ public sealed class FloroRanchPlayWeeklyNotify : IMessage<FloroRanchPlayWeeklyNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 3;
+	public const int SubInsIdFieldNumber = 10;
 
 	private int subInsId_;
 
-	public const int PlayerInfoFieldNumber = 15;
+	public const int PlayerInfoFieldNumber = 13;
 
 	private FloroRanchPlayerInfo playerInfo_;
 
@@ -178,19 +178,19 @@ public sealed class FloroRanchPlayWeeklyNotify : IMessage<FloroRanchPlayWeeklyNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SubInsId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(SubInsId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
+		}
+		if (SubInsId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(SubInsId);
 		}
 		if (playerInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)PlayerInfo);
 		}
 		if (_unknownFields != null)
@@ -269,13 +269,13 @@ public sealed class FloroRanchPlayWeeklyNotify : IMessage<FloroRanchPlayWeeklyNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SubInsId = input.ReadInt32();
-				break;
-			case 32u:
+			case 8u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 122u:
+			case 80u:
+				SubInsId = input.ReadInt32();
+				break;
+			case 106u:
 				if (playerInfo_ == null)
 				{
 					PlayerInfo = new FloroRanchPlayerInfo();

@@ -83,9 +83,9 @@ public class ActivityRewardList<TProxy, TData> : UiPanelBase where TProxy : clas
 		ItemLayout.RefreshByData(dataList, callBack);
 	}
 
-	public TProxy[] GetLayoutItemList()
+	public List<TProxy> GetLayoutItemList()
 	{
-		return ItemLayout.GetLayoutItemList().ToArray();
+		return ItemLayout.GetLayoutItemList();
 	}
 
 	public void SetItemLayoutVisible(bool bVisible)

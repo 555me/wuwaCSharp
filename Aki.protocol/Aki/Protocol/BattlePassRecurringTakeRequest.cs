@@ -11,11 +11,11 @@ public sealed class BattlePassRecurringTakeRequest : IMessage<BattlePassRecurrin
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 10;
+	public const int TypeFieldNumber = 4;
 
 	private BattlePassType type_;
 
-	public const int ItemIdFieldNumber = 6;
+	public const int ItemIdFieldNumber = 10;
 
 	private int itemId_;
 
@@ -151,15 +151,15 @@ public sealed class BattlePassRecurringTakeRequest : IMessage<BattlePassRecurrin
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(ItemId);
-		}
 		if (Type != BattlePassType.Free)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)Type);
+		}
+		if (ItemId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BattlePassRecurringTakeRequest : IMessage<BattlePassRecurrin
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ItemId = input.ReadInt32();
+			case 32u:
+				Type = (BattlePassType)input.ReadEnum();
 				break;
 			case 80u:
-				Type = (BattlePassType)input.ReadEnum();
+				ItemId = input.ReadInt32();
 				break;
 			}
 		}

@@ -47,12 +47,12 @@ public class RoleSkinTrialController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25987, (Action<IMessage, CallbackStatus>)OnRoleSkinTrialSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)17580, (Action<IMessage, CallbackStatus>)OnRoleSkinTrialSettleNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25987);
+		Net.Instance.UnRegister((ENotifyMessageId)17580);
 	}
 
 	protected override void OnAddEvents()
@@ -108,7 +108,7 @@ public class RoleSkinTrialController : ActivityControllerBase
 		RoleSkinTrialSettleNotify val = (RoleSkinTrialSettleNotify)msg;
 		if ((int)val.ErrorCode > 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 25987);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 17580);
 			RewardExploreConfirmButtonData item = new RewardExploreConfirmButtonData
 			{
 				ButtonTextId = "ConfirmBox_250_ButtonText_0",
@@ -130,7 +130,7 @@ public class RoleSkinTrialController : ActivityControllerBase
 	{
 		TrialRoleSkinRewardRequest val = TrialRoleSkinRewardRequest.Create();
 		val.RoleSkinTrialInfoId = id;
-		Net.Instance.Call((ERequestMessageId)27840, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16955, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -141,12 +141,12 @@ public class RoleSkinTrialController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27840);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16955);
 				}
 				if (ActivityModel.Instance.GetActivityById(activityId) is RoleSkinTrialData roleSkinTrialData)
 				{
 					roleSkinTrialData.FinishRewardById(id);
-					Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "[角色皮肤试用活动]试用副本奖励领取成功", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+					Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "[角色皮肤试用活动]试用副本奖励领取成功", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 					EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, activityId);
 				}
 			}
@@ -159,7 +159,7 @@ public class RoleSkinTrialController : ActivityControllerBase
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Expected Obj, but got Unknown
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		if (ActivityModel.Instance.GetActivityById(activityId) is RoleSkinTrialData roleSkinTrialData)
 		{
 			roleSkinTrialData.TrialState = true;
@@ -177,7 +177,7 @@ public class RoleSkinTrialController : ActivityControllerBase
 	public static void RequestRoleSkinTrialUiEndPush()
 	{
 		RoleTrialUiEndPush val = RoleTrialUiEndPush.Create();
-		Net.Instance.Send((EPushMessageId)26571, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)16317, (IMessage)(object)val);
 	}
 
 	public static RoleSkinTrialController GetOrCreateInstance()

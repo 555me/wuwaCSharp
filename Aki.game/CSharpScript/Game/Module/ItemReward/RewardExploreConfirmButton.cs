@@ -18,6 +18,10 @@ public class RewardExploreConfirmButton : UiPanelBase
 		public const int DescriptionText = 2;
 
 		public const int Button = 3;
+
+		public const int TopItem = 5;
+
+		public const int TopText = 6;
 	}
 
 	private IRewardExploreConfirmButton? ButtonData;
@@ -40,7 +44,7 @@ public class RewardExploreConfirmButton : UiPanelBase
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 4;
+		int num = 6;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -52,6 +56,10 @@ public class RewardExploreConfirmButton : UiPanelBase
 		span[num2] = (2, typeof(UUIText));
 		num2++;
 		span[num2] = (3, typeof(UUIButtonComponent));
+		num2++;
+		span[num2] = (5, typeof(UUIItem));
+		num2++;
+		span[num2] = (6, typeof(UUIText));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -72,9 +80,19 @@ public class RewardExploreConfirmButton : UiPanelBase
 	{
 		ButtonData = buttonData;
 		SetButtonText(buttonData.ButtonTextId);
-		bool flag = !StringUtils.IsEmpty(buttonData.DescriptionTextId);
-		SetButtonDescriptionVisible(flag);
+		bool flag = !string.IsNullOrEmpty(buttonData.TopTextId);
+		UUIItem? item = GetItem(5);
+		if (item != null)
+		{
+			item.SetUIActive(flag);
+		}
 		if (flag)
+		{
+			LguiUtil.Instance.SetLocalTextNew(GetText(6), buttonData.TopTextId);
+		}
+		bool flag2 = !StringUtils.IsEmpty(buttonData.DescriptionTextId);
+		SetButtonDescriptionVisible(flag2);
+		if (flag2)
 		{
 			RefreshButtonDescription();
 		}

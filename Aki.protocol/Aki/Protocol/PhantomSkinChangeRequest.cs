@@ -11,11 +11,11 @@ public sealed class PhantomSkinChangeRequest : IMessage<PhantomSkinChangeRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdFieldNumber = 14;
+	public const int IncrIdFieldNumber = 7;
 
 	private int incrId_;
 
-	public const int SkinIdFieldNumber = 1;
+	public const int SkinIdFieldNumber = 11;
 
 	private int skinId_;
 
@@ -178,11 +178,6 @@ public sealed class PhantomSkinChangeRequest : IMessage<PhantomSkinChangeRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkinId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SkinId);
-		}
 		if (ChangeDefault)
 		{
 			output.WriteRawTag((byte)48);
@@ -190,8 +185,13 @@ public sealed class PhantomSkinChangeRequest : IMessage<PhantomSkinChangeRequest
 		}
 		if (IncrId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(IncrId);
+		}
+		if (SkinId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(SkinId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PhantomSkinChangeRequest : IMessage<PhantomSkinChangeRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SkinId = input.ReadInt32();
-				break;
 			case 48u:
 				ChangeDefault = input.ReadBool();
 				break;
-			case 112u:
+			case 56u:
 				IncrId = input.ReadInt32();
+				break;
+			case 88u:
+				SkinId = input.ReadInt32();
 				break;
 			}
 		}

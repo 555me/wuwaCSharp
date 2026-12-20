@@ -15,7 +15,7 @@ public sealed class PhantomBattleCardGroupDeleteRequest : IMessage<PhantomBattle
 
 	private int activityId_;
 
-	public const int IndexFieldNumber = 12;
+	public const int IndexFieldNumber = 7;
 
 	private int index_;
 
@@ -153,7 +153,7 @@ public sealed class PhantomBattleCardGroupDeleteRequest : IMessage<PhantomBattle
 	{
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Index);
 		}
 		if (ActivityId != 0)
@@ -224,7 +224,7 @@ public sealed class PhantomBattleCardGroupDeleteRequest : IMessage<PhantomBattle
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 56u:
 				Index = input.ReadInt32();
 				break;
 			case 104u:

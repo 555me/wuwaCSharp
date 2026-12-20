@@ -13,17 +13,17 @@ public sealed class ChangeSceneRoadNotify : IMessage<ChangeSceneRoadNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneIdFieldNumber = 14;
+	public const int SceneIdFieldNumber = 4;
 
 	private string sceneId_ = "";
 
-	public const int EnabledRoadsFieldNumber = 11;
+	public const int EnabledRoadsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_enabledRoads_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_enabledRoads_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> enabledRoads_ = new RepeatedField<int>();
 
-	public const int IsEnableFieldNumber = 6;
+	public const int IsEnableFieldNumber = 7;
 
 	private bool isEnable_;
 
@@ -169,17 +169,17 @@ public sealed class ChangeSceneRoadNotify : IMessage<ChangeSceneRoadNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (SceneId.Length != 0)
+		{
+			output.WriteRawTag((byte)34);
+			output.WriteString(SceneId);
+		}
 		if (IsEnable)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsEnable);
 		}
 		enabledRoads_.WriteTo(ref output, _repeated_enabledRoads_codec);
-		if (SceneId.Length != 0)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteString(SceneId);
-		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class ChangeSceneRoadNotify : IMessage<ChangeSceneRoadNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 34u:
+				SceneId = input.ReadString();
+				break;
+			case 56u:
 				IsEnable = input.ReadBool();
 				break;
-			case 88u:
-			case 90u:
+			case 64u:
+			case 66u:
 				enabledRoads_.AddEntriesFrom(ref input, _repeated_enabledRoads_codec);
-				break;
-			case 114u:
-				SceneId = input.ReadString();
 				break;
 			}
 		}

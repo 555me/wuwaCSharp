@@ -13,17 +13,17 @@ public sealed class RoleTowerAttributeQueryRequest : IMessage<RoleTowerAttribute
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 8;
+	public const int ChallengeIdFieldNumber = 4;
 
 	private int challengeId_;
 
-	public const int RoleIdsFieldNumber = 9;
+	public const int RoleIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
-	public const int UseInitInstDataFieldNumber = 13;
+	public const int UseInitInstDataFieldNumber = 10;
 
 	private bool useInitInstData_;
 
@@ -171,15 +171,15 @@ public sealed class RoleTowerAttributeQueryRequest : IMessage<RoleTowerAttribute
 	{
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ChallengeId);
 		}
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (UseInitInstData)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(UseInitInstData);
 		}
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class RoleTowerAttributeQueryRequest : IMessage<RoleTowerAttribute
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 32u:
 				ChallengeId = input.ReadInt32();
 				break;
-			case 72u:
-			case 74u:
-				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
-				break;
-			case 104u:
+			case 80u:
 				UseInitInstData = input.ReadBool();
+				break;
+			case 112u:
+			case 114u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
 				break;
 			}
 		}

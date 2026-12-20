@@ -13,9 +13,9 @@ public sealed class TrackMoonBuildingDataResponse : IMessage<TrackMoonBuildingDa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuildingInfosFieldNumber = 14;
+	public const int BuildingInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<BuildingInfo> _repeated_buildingInfos_codec = FieldCodec.ForMessage<BuildingInfo>(114u, BuildingInfo.Parser);
+	private static readonly FieldCodec<BuildingInfo> _repeated_buildingInfos_codec = FieldCodec.ForMessage<BuildingInfo>(42u, BuildingInfo.Parser);
 
 	private readonly RepeatedField<BuildingInfo> buildingInfos_ = new RepeatedField<BuildingInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TrackMoonBuildingDataResponse : IMessage<TrackMoonBuildingDa
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

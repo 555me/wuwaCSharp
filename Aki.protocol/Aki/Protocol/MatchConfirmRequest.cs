@@ -11,7 +11,7 @@ public sealed class MatchConfirmRequest : IMessage<MatchConfirmRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsAcceptFieldNumber = 8;
+	public const int IsAcceptFieldNumber = 14;
 
 	private bool isAccept_;
 
@@ -126,7 +126,7 @@ public sealed class MatchConfirmRequest : IMessage<MatchConfirmRequest>, IMessag
 	{
 		if (IsAccept)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(IsAccept);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MatchConfirmRequest : IMessage<MatchConfirmRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -62,7 +62,7 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadGrandRewardItem_003Ed__28 : IAsyncStateMachine
+	private struct _003CLoadGrandRewardItem_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -74,23 +74,40 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 
 		public string switchAnim;
 
+		private Nullable _003Cconfig_003E5__2;
+
 		private Awaiter<AActor?> _003C_003Eu__1;
+
+		private NewcomerGrandRewardSpineItem _003CspineItem_003E5__3;
+
+		private Awaiter _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ActivitySubViewNewcomerSignIn activitySubViewNewcomerSignIn = _003C_003E4__this;
 			try
@@ -101,35 +118,56 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e3;
+					goto IL_00f3;
 				}
+				Awaiter val2;
+				if (num == 1)
+				{
+					val2 = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_01e8;
+				}
+				ActivitySignGrandReward value;
 				if (!activitySubViewNewcomerSignIn.GrandRewardItemMap.ContainsKey(index) && !activitySubViewNewcomerSignIn.GrandRewardLoadSet.Contains(index))
 				{
 					activitySubViewNewcomerSignIn.GrandRewardLoadSet.Add(index);
-					Nullable val2 = activitySubViewNewcomerSignIn.GrandRewardConfigs[index];
+					_003Cconfig_003E5__2 = activitySubViewNewcomerSignIn.GrandRewardConfigs[index];
 					UUIItem item = activitySubViewNewcomerSignIn.GetItem(0);
 					LguiUtil instance = LguiUtil.Instance;
-					ActivitySignGrandReward value = val2.Value;
+					value = _003Cconfig_003E5__2.Value;
 					val = instance.LoadPrefabByAsync(value.GrandSourcePath, item, null, (EResourceLoadPriority)100).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadGrandRewardItem_003Ed__28>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadGrandRewardItem_003Ed__29>(ref val, ref this);
 						return;
 					}
-					goto IL_00e3;
+					goto IL_00f3;
 				}
 				goto end_IL_000e;
-				IL_00e3:
+				IL_0226:
+				if (activitySubViewNewcomerSignIn.LevelSequencePlayer != null)
+				{
+					activitySubViewNewcomerSignIn.PlaySubViewSequence(switchAnim);
+				}
+				activitySubViewNewcomerSignIn.GrandRewardLoadSet.Remove(index);
+				goto end_IL_000e;
+				IL_01e8:
+				val2.GetResult();
+				activitySubViewNewcomerSignIn.GrandRewardSpineItemMap[index] = _003CspineItem_003E5__3;
+				if (activitySubViewNewcomerSignIn.SelectGrandRewardIndex == index)
+				{
+					_003CspineItem_003E5__3.PlayIdle();
+				}
+				_003CspineItem_003E5__3 = null;
+				goto IL_0226;
+				IL_00f3:
 				AActor result = val.GetResult();
 				if (result != null)
 				{
-					if (activitySubViewNewcomerSignIn.IsDestroyOrDestroying)
-					{
-						ULGUIBPLibrary.DestroyActorWithHierarchy(result, true);
-					}
-					else
+					if (!activitySubViewNewcomerSignIn.IsDestroyOrDestroying)
 					{
 						UActorComponent obj = ((result != null) ? result.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIItem.StaticClass())) : null);
 						UUIItem val3 = (UUIItem)(object)((obj is UUIItem) ? obj : null);
@@ -138,22 +176,36 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 							val3.SetUIActive(activitySubViewNewcomerSignIn.SelectGrandRewardIndex == index);
 							activitySubViewNewcomerSignIn.GrandRewardItemMap[index] = val3;
 						}
-						if (activitySubViewNewcomerSignIn.LevelSequencePlayer != null)
+						value = _003Cconfig_003E5__2.Value;
+						if (value.PreviewType != 2)
 						{
-							activitySubViewNewcomerSignIn.PlaySubViewSequence(switchAnim);
+							_003CspineItem_003E5__3 = new NewcomerGrandRewardSpineItem();
+							UniTask val4 = _003CspineItem_003E5__3.CreateThenShowByActorAsync(result);
+							val2 = val4.GetAwaiter();
+							if (!val2.IsCompleted)
+							{
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__2 = val2;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadGrandRewardItem_003Ed__29>(ref val2, ref this);
+								return;
+							}
+							goto IL_01e8;
 						}
-						activitySubViewNewcomerSignIn.GrandRewardLoadSet.Remove(index);
+						goto IL_0226;
 					}
+					ULGUIBPLibrary.DestroyActorWithHierarchy(result, true);
 				}
 				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003Cconfig_003E5__2 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003Cconfig_003E5__2 = null;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -178,7 +230,7 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__20 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -219,7 +271,7 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__21>(ref val2, ref this);
 						return;
 					}
 				}
@@ -281,6 +333,8 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 	private readonly Dictionary<int, Nullable> GrandRewardConfigMap = new Dictionary<int, Nullable>();
 
 	private readonly Dictionary<int, UUIItem> GrandRewardItemMap = new Dictionary<int, UUIItem>();
+
+	private readonly Dictionary<int, NewcomerGrandRewardSpineItem> GrandRewardSpineItemMap = new Dictionary<int, NewcomerGrandRewardSpineItem>();
 
 	private readonly HashSet<int> GrandRewardLoadSet = new HashSet<int>();
 
@@ -442,17 +496,17 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 		ActivitySignData = ActivityBaseData as ActivitySevenDaySignData;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__20))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__21))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__20 obj = default;
+		_003COnBeforeStartAsync_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -751,24 +805,28 @@ public class ActivitySubViewNewcomerSignIn : ActivitySubViewBase
 		else
 		{
 			GrandRewardItemMap[index].SetUIActive(true);
+			if (GrandRewardSpineItemMap.TryGetValue(index, out NewcomerGrandRewardSpineItem value5))
+			{
+				value5.PlayIdle();
+			}
 			PlaySubViewSequence(text3);
 		}
 		SelectGrandRewardIndex = index;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadGrandRewardItem_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CLoadGrandRewardItem_003Ed__29))]
 	private UniTask LoadGrandRewardItem(int index, string switchAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadGrandRewardItem_003Ed__28 obj = default;
+		_003CLoadGrandRewardItem_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.index = index;
 		obj.switchAnim = switchAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadGrandRewardItem_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadGrandRewardItem_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

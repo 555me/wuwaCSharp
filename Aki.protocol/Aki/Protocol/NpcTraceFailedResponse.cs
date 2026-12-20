@@ -11,7 +11,7 @@ public sealed class NpcTraceFailedResponse : IMessage<NpcTraceFailedResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 14;
+	public const int ErrorIdFieldNumber = 3;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class NpcTraceFailedResponse : IMessage<NpcTraceFailedResponse>, I
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NpcTraceFailedResponse : IMessage<NpcTraceFailedResponse>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

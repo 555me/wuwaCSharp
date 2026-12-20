@@ -11,15 +11,15 @@ public sealed class BuffItemRequest : IMessage<BuffItemRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 5;
+	public const int ItemIdFieldNumber = 4;
 
 	private int itemId_;
 
-	public const int NumFieldNumber = 9;
+	public const int NumFieldNumber = 8;
 
 	private int num_;
 
-	public const int RoleIdFieldNumber = 14;
+	public const int RoleIdFieldNumber = 15;
 
 	private int roleId_;
 
@@ -180,17 +180,17 @@ public sealed class BuffItemRequest : IMessage<BuffItemRequest>, IMessage, IEqua
 	{
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ItemId);
 		}
 		if (Num != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Num);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class BuffItemRequest : IMessage<BuffItemRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 32u:
 				ItemId = input.ReadInt32();
 				break;
-			case 72u:
+			case 64u:
 				Num = input.ReadInt32();
 				break;
-			case 112u:
+			case 120u:
 				RoleId = input.ReadInt32();
 				break;
 			}

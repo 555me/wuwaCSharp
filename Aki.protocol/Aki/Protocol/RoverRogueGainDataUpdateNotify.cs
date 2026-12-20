@@ -13,25 +13,25 @@ public sealed class RoverRogueGainDataUpdateNotify : IMessage<RoverRogueGainData
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 6;
+	public const int TypeFieldNumber = 13;
 
 	private RoverRogueGainDataType type_;
 
-	public const int AddsFieldNumber = 2;
+	public const int AddsFieldNumber = 6;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_adds_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(18u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_adds_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(50u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> adds_ = new RepeatedField<RoverRogueGainEntry>();
 
-	public const int RemoveIncIdsFieldNumber = 5;
+	public const int RemoveIncIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_removeIncIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_removeIncIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> removeIncIds_ = new RepeatedField<int>();
 
-	public const int UpdatesFieldNumber = 13;
+	public const int UpdatesFieldNumber = 4;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_updates_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(106u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_updates_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(34u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> updates_ = new RepeatedField<RoverRogueGainEntry>();
 
@@ -174,14 +174,14 @@ public sealed class RoverRogueGainDataUpdateNotify : IMessage<RoverRogueGainData
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		adds_.WriteTo(ref output, _repeated_adds_codec);
 		removeIncIds_.WriteTo(ref output, _repeated_removeIncIds_codec);
+		updates_.WriteTo(ref output, _repeated_updates_codec);
+		adds_.WriteTo(ref output, _repeated_adds_codec);
 		if (Type != RoverRogueGainDataType.RoverRogueGainUnknown)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Type);
 		}
-		updates_.WriteTo(ref output, _repeated_updates_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -243,18 +243,18 @@ public sealed class RoverRogueGainDataUpdateNotify : IMessage<RoverRogueGainData
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 16u:
 			case 18u:
-				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
-				break;
-			case 40u:
-			case 42u:
 				removeIncIds_.AddEntriesFrom(ref input, _repeated_removeIncIds_codec);
 				break;
-			case 48u:
-				Type = (RoverRogueGainDataType)input.ReadEnum();
-				break;
-			case 106u:
+			case 34u:
 				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
+				break;
+			case 50u:
+				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
+				break;
+			case 104u:
+				Type = (RoverRogueGainDataType)input.ReadEnum();
 				break;
 			}
 		}

@@ -15,11 +15,11 @@ public sealed class PhantomBattleCardGroupNameRequest : IMessage<PhantomBattleCa
 
 	private string name_ = "";
 
-	public const int IndexFieldNumber = 7;
+	public const int IndexFieldNumber = 6;
 
 	private int index_;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
@@ -178,15 +178,15 @@ public sealed class PhantomBattleCardGroupNameRequest : IMessage<PhantomBattleCa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(ActivityId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Index);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ActivityId);
 		}
 		if (Name.Length != 0)
 		{
@@ -264,11 +264,11 @@ public sealed class PhantomBattleCardGroupNameRequest : IMessage<PhantomBattleCa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 56u:
+			case 48u:
 				Index = input.ReadInt32();
+				break;
+			case 80u:
+				ActivityId = input.ReadInt32();
 				break;
 			case 90u:
 				Name = input.ReadString();

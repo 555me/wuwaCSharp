@@ -5,7 +5,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.Texture")]
-[UnrealStructLayout(4112, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4112)]
+[UnrealStructLayout(4128, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4128)]
 public abstract class UTexture : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.Texture";

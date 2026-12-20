@@ -26,7 +26,7 @@ public class PhoneMsgModel : ModelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateShortMessageDisplayData_003Ed__85 : IAsyncStateMachine
+	private struct _003CCreateShortMessageDisplayData_003Ed__84 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -48,22 +48,22 @@ public class PhoneMsgModel : ModelBase
 
 		private void MoveNext()
 		{
-			//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0203: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0226: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0140: Expected Obj, but got Unknown
 			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
 			//IL_018f: Expected Obj, but got Unknown
-			//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PhoneMsgModel phoneMsgModel = _003C_003E4__this;
 			ShortMessageDisplayData result;
@@ -75,7 +75,7 @@ public class PhoneMsgModel : ModelBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0201;
+					goto IL_0212;
 				}
 				_003CshortMsgId_003E5__2 = shortMsgData.ShortMsgId;
 				_003CdisplayData_003E5__3 = new ShortMessageDisplayData(_003CshortMsgId_003E5__2);
@@ -99,7 +99,7 @@ public class PhoneMsgModel : ModelBase
 						{
 							//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0008: Invalid comparison between Unknown and I4
-							return (int)action.Name == 79;
+							return (int)action.Name == 81;
 						});
 						if (val2 != null)
 						{
@@ -110,34 +110,34 @@ public class PhoneMsgModel : ModelBase
 						{
 							//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0008: Invalid comparison between Unknown and I4
-							return (int)action.Name == 85;
+							return (int)action.Name == 87;
 						});
 						if (val3 != null)
 						{
 							_003CshowTalk_003E5__5 = (ShowTalk)val3.Params;
 							_003CdisplayData_003E5__3.InitTalkItemData(_003CshowTalk_003E5__5);
-							UniTask val4 = phoneMsgModel.LoadDurationForShowTalkAsync(_003CshowTalk_003E5__5);
+							UniTask val4 = phoneMsgModel.LoadDurationForShowTalkAsync(_003CshortMsgId_003E5__2, _003CshowTalk_003E5__5, _003CdisplayData_003E5__3.AudioDurationMap);
 							val = val4.GetAwaiter();
 							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateShortMessageDisplayData_003Ed__85>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateShortMessageDisplayData_003Ed__84>(ref val, ref this);
 								return;
 							}
-							goto IL_0201;
+							goto IL_0212;
 						}
-						goto IL_022d;
+						goto IL_023e;
 					}
 					result = _003CdisplayData_003E5__3;
 				}
 				goto end_IL_000e;
-				IL_0201:
+				IL_0212:
 				val.GetResult();
 				phoneMsgModel.ProcessShowTalk(_003CshowTalk_003E5__5, _003CmsgConfig_003E5__4.Value, _003CdisplayData_003E5__3);
 				_003CshowTalk_003E5__5 = null;
-				goto IL_022d;
-				IL_022d:
+				goto IL_023e;
+				IL_023e:
 				if (_003CdisplayData_003E5__3.IsJumpToFirstOption && _003CdisplayData_003E5__3.OptionSelectedMap.Count == 0)
 				{
 					_003CdisplayData_003E5__3.ReadIndex = _003CdisplayData_003E5__3.ChatDataList.Count - 1;
@@ -196,7 +196,7 @@ public class PhoneMsgModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateShortMessageDisplayDataByShortMsgId_003Ed__84 : IAsyncStateMachine
+	private struct _003CCreateShortMessageDisplayDataByShortMsgId_003Ed__83 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -240,7 +240,7 @@ public class PhoneMsgModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ShortMessageDisplayData>, _003CCreateShortMessageDisplayDataByShortMsgId_003Ed__84>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ShortMessageDisplayData>, _003CCreateShortMessageDisplayDataByShortMsgId_003Ed__83>(ref val, ref this);
 						return;
 					}
 					goto IL_007e;
@@ -282,7 +282,7 @@ public class PhoneMsgModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetLastChatTextByShortMsgId_003Ed__86 : IAsyncStateMachine
+	private struct _003CGetLastChatTextByShortMsgId_003Ed__85 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -320,7 +320,7 @@ public class PhoneMsgModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ShortMessageDisplayData>, _003CGetLastChatTextByShortMsgId_003Ed__86>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ShortMessageDisplayData>, _003CGetLastChatTextByShortMsgId_003Ed__85>(ref val, ref this);
 						return;
 					}
 				}
@@ -371,33 +371,37 @@ public class PhoneMsgModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadDurationForShowTalkAsync_003Ed__89 : IAsyncStateMachine
+	private struct _003CLoadDurationForShowTalkAsync_003Ed__88 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-		public PhoneMsgModel _003C_003E4__this;
+		public Dictionary<int, float> audioDurationMap;
 
 		public ShowTalk showTalkAction;
+
+		public PhoneMsgModel _003C_003E4__this;
+
+		public int shortMsgId;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0052: Invalid comparison between Unknown and I4
 			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PhoneMsgModel phoneMsgModel = _003C_003E4__this;
 			try
@@ -408,9 +412,9 @@ public class PhoneMsgModel : ModelBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00fb;
+					goto IL_0107;
 				}
-				phoneMsgModel.AudioDurationMap.Clear();
+				audioDurationMap.Clear();
 				List<ITalkItem> talkItems = showTalkAction.TalkItems;
 				List<UniTask> list = new List<UniTask>();
 				List<ITalkItem>.Enumerator enumerator = talkItems.GetEnumerator();
@@ -424,7 +428,7 @@ public class PhoneMsgModel : ModelBase
 							ITalkItemPhoneMessage val2 = (ITalkItemPhoneMessage)(object)((current is ITalkItemPhoneMessage) ? current : null);
 							if (val2 != null && (int)val2.MessageType.Type == 0)
 							{
-								list.Add(phoneMsgModel.LoadDurationForTalkItemAsync(current));
+								list.Add(phoneMsgModel.LoadDurationForTalkItemAsync(shortMsgId, current, audioDurationMap));
 							}
 						}
 					}
@@ -444,13 +448,13 @@ public class PhoneMsgModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadDurationForShowTalkAsync_003Ed__89>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadDurationForShowTalkAsync_003Ed__88>(ref val, ref this);
 						return;
 					}
-					goto IL_00fb;
+					goto IL_0107;
 				}
 				goto end_IL_000e;
-				IL_00fb:
+				IL_0107:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -485,34 +489,36 @@ public class PhoneMsgModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadDurationForTalkItemAsync_003Ed__90 : IAsyncStateMachine
+	private struct _003CLoadDurationForTalkItemAsync_003Ed__89 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-		public PhoneMsgModel _003C_003E4__this;
+		public Dictionary<int, float> audioDurationMap;
 
 		public ITalkItem talkItem;
+
+		public int shortMsgId;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Expected Obj, but got Unknown
-			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0156: Expected Obj, but got Unknown
+			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -522,38 +528,75 @@ public class PhoneMsgModel : ModelBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_013f;
+					goto IL_0228;
 				}
-				PhoneMsgModel phoneMsgModel = _003C_003E4__this;
+				Dictionary<int, float> audioDurationMap = this.audioDurationMap;
 				ITalkItem talkItem = this.talkItem;
+				int shortMsgId = this.shortMsgId;
 				Nullable val2 = ((talkItem.PlayVoice == true) ? ConfigPlotAudioById.GetConfig(talkItem.TidTalk, true) : ((Nullable)null));
 				if (val2.HasValue)
 				{
-					string externalSourcesMediaName = PlotAudioModel.Instance.GetExternalSourcesMediaName(val2.Value);
+					string mediaName = PlotAudioModel.Instance.GetExternalSourcesMediaName(val2.Value);
 					UniTaskCompletionSource tcs = new UniTaskCompletionSource();
+					bool hasReceivedDuration = false;
 					AActor val3 = null;
 					AudioSystem.Instance.PostEvent("play_external_silence", val3, (Nullable)new PostEventArgs
 					{
 						ExternalSourceName = "external_silence",
-						ExternalSourceMediaName = externalSourcesMediaName,
+						ExternalSourceMediaName = mediaName,
 						CallbackMask = (ECallbackMask)8,
 						CallbackHandler = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
 						{
 							//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0002: Invalid comparison between Unknown and I4
+							//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
 							if ((int)callbackType == 3)
 							{
+								hasReceivedDuration = true;
 								UAkDurationCallbackInfo val4 = (UAkDurationCallbackInfo)(object)((callbackInfo is UAkDurationCallbackInfo) ? callbackInfo : null);
 								if (val4 != null)
 								{
-									phoneMsgModel.AudioDurationMap[talkItem.Id] = (float)Math.Round(val4.Duration, 1, MidpointRounding.AwayFromZero);
-									if (phoneMsgModel.AudioDurationMap[talkItem.Id] == 0f)
+									audioDurationMap[talkItem.Id] = (float)Math.Round(val4.Duration, 1, MidpointRounding.AwayFromZero);
+									if (audioDurationMap[talkItem.Id] == 0f)
 									{
-										Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[短信语音配置ERROR] 获取到的资源时长为0，请检查", new ReadOnlySpan<(string, object)>(("语音Id", (object)talkItem.Id)));
+										Log instance2 = Log.Instance;
+										_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+										buffer2[0] = ("ShortMessageId", shortMsgId);
+										buffer2[1] = ("语音Id", talkItem.Id);
+										instance2.Error((ELogModule)319, (ELogAuthor)44, "[短信语音配置ERROR] 获取到的资源时长为0，请检查", (ReadOnlySpan<(string, object)>)buffer2);
 									}
 								}
+								tcs.TrySetResult();
 							}
-							tcs.TrySetResult();
+							else if ((int)callbackType == 0)
+							{
+								if (!hasReceivedDuration)
+								{
+									Log instance3 = Log.Instance;
+									_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+									buffer3[0] = ("ShortMessageId", shortMsgId);
+									buffer3[1] = ("TalkItemId", talkItem.Id);
+									buffer3[2] = ("MediaName", mediaName);
+									instance3.Warn((ELogModule)319, (ELogAuthor)44, "[短信语音] 探测时长未收到Duration回调即结束", (ReadOnlySpan<(string, object)>)buffer3);
+								}
+								tcs.TrySetResult();
+							}
+						},
+						OnPostResult = (int _, EAudioPostResult result) =>
+						{
+							//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+							//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+							if ((int)result != 0)
+							{
+								Log instance2 = Log.Instance;
+								_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+								buffer2[0] = ("ShortMessageId", shortMsgId);
+								buffer2[1] = ("TalkItemId", talkItem.Id);
+								buffer2[2] = ("MediaName", mediaName);
+								buffer2[3] = ("Result", result);
+								instance2.Warn((ELogModule)319, (ELogAuthor)44, "[短信语音] 探测时长PostEvent提交失败", (ReadOnlySpan<(string, object)>)buffer2);
+								tcs.TrySetResult();
+							}
 						}
 					});
 					UniTask task = tcs.Task;
@@ -562,13 +605,20 @@ public class PhoneMsgModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadDurationForTalkItemAsync_003Ed__90>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadDurationForTalkItemAsync_003Ed__89>(ref val, ref this);
 						return;
 					}
-					goto IL_013f;
+					goto IL_0228;
 				}
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+				buffer[0] = ("ShortMessageId", shortMsgId);
+				buffer[1] = ("TalkItemId", talkItem.Id);
+				buffer[2] = ("PlayVoice", talkItem.PlayVoice);
+				buffer[3] = ("TidTalk", talkItem.TidTalk);
+				instance.Error((ELogModule)319, (ELogAuthor)44, "[短信语音配置ERROR] 语音配置缺失或未开启PlayVoice", (ReadOnlySpan<(string, object)>)buffer);
 				goto end_IL_0007;
-				IL_013f:
+				IL_0228:
 				val.GetResult();
 				end_IL_0007:;
 			}
@@ -634,8 +684,6 @@ public class PhoneMsgModel : ModelBase
 	public int CurrentShowingMsgIdInSmallHead;
 
 	public List<PhoneMsgInputTimeData> MsgInputTimeList = new List<PhoneMsgInputTimeData>();
-
-	private readonly Dictionary<int, float> AudioDurationMap = new Dictionary<int, float>();
 
 	private Dictionary<int, HashSet<int>> AllFilterTypeSetDict = new Dictionary<int, HashSet<int>>();
 
@@ -1310,7 +1358,7 @@ public class PhoneMsgModel : ModelBase
 				switch ((int)value2)
 				{
 				case 0:
-					Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "短信通知原因为Proto_None, 请联系后端", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "短信通知原因为Proto_None, 请联系后端", default(ReadOnlySpan<(string, object)>));
 					flag = false;
 					break;
 				case 1:
@@ -1616,7 +1664,7 @@ public class PhoneMsgModel : ModelBase
 		for (int i = 0; i < count; i++)
 		{
 			ActionInfo val = flowStateActions[i];
-			if ((int)val.Name != 85)
+			if ((int)val.Name != 87)
 			{
 				continue;
 			}
@@ -1809,49 +1857,49 @@ public class PhoneMsgModel : ModelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateShortMessageDisplayDataByShortMsgId_003Ed__84))]
+	[AsyncStateMachine(typeof(_003CCreateShortMessageDisplayDataByShortMsgId_003Ed__83))]
 	public UniTask<ShortMessageDisplayData?> CreateShortMessageDisplayDataByShortMsgId(int shortMsgId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateShortMessageDisplayDataByShortMsgId_003Ed__84 obj = default;
+		_003CCreateShortMessageDisplayDataByShortMsgId_003Ed__83 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ShortMessageDisplayData>.Create();
 		obj._003C_003E4__this = this;
 		obj.shortMsgId = shortMsgId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateShortMessageDisplayDataByShortMsgId_003Ed__84>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateShortMessageDisplayDataByShortMsgId_003Ed__83>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateShortMessageDisplayData_003Ed__85))]
+	[AsyncStateMachine(typeof(_003CCreateShortMessageDisplayData_003Ed__84))]
 	public UniTask<ShortMessageDisplayData> CreateShortMessageDisplayData(PhoneMsgShortMsgData shortMsgData)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateShortMessageDisplayData_003Ed__85 obj = default;
+		_003CCreateShortMessageDisplayData_003Ed__84 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ShortMessageDisplayData>.Create();
 		obj._003C_003E4__this = this;
 		obj.shortMsgData = shortMsgData;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateShortMessageDisplayData_003Ed__85>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateShortMessageDisplayData_003Ed__84>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CGetLastChatTextByShortMsgId_003Ed__86))]
+	[AsyncStateMachine(typeof(_003CGetLastChatTextByShortMsgId_003Ed__85))]
 	public UniTask<string> GetLastChatTextByShortMsgId(int shortMsgId, EGetLastChatTextType type = EGetLastChatTextType.FromReadIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetLastChatTextByShortMsgId_003Ed__86 obj = default;
+		_003CGetLastChatTextByShortMsgId_003Ed__85 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<string>.Create();
 		obj._003C_003E4__this = this;
 		obj.shortMsgId = shortMsgId;
 		obj.type = type;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetLastChatTextByShortMsgId_003Ed__86>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetLastChatTextByShortMsgId_003Ed__85>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1984,33 +2032,36 @@ public class PhoneMsgModel : ModelBase
 		return result;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadDurationForShowTalkAsync_003Ed__89))]
-	private UniTask LoadDurationForShowTalkAsync(ShowTalk showTalkAction)
+	[AsyncStateMachine(typeof(_003CLoadDurationForShowTalkAsync_003Ed__88))]
+	private UniTask LoadDurationForShowTalkAsync(int shortMsgId, ShowTalk showTalkAction, Dictionary<int, float> audioDurationMap)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadDurationForShowTalkAsync_003Ed__89 obj = default;
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadDurationForShowTalkAsync_003Ed__88 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
+		obj.shortMsgId = shortMsgId;
 		obj.showTalkAction = showTalkAction;
+		obj.audioDurationMap = audioDurationMap;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadDurationForShowTalkAsync_003Ed__89>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadDurationForShowTalkAsync_003Ed__88>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadDurationForTalkItemAsync_003Ed__90))]
-	private UniTask LoadDurationForTalkItemAsync(ITalkItem talkItem)
+	[AsyncStateMachine(typeof(_003CLoadDurationForTalkItemAsync_003Ed__89))]
+	private UniTask LoadDurationForTalkItemAsync(int shortMsgId, ITalkItem talkItem, Dictionary<int, float> audioDurationMap)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadDurationForTalkItemAsync_003Ed__90 obj = default;
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadDurationForTalkItemAsync_003Ed__89 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
+		obj.shortMsgId = shortMsgId;
 		obj.talkItem = talkItem;
+		obj.audioDurationMap = audioDurationMap;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadDurationForTalkItemAsync_003Ed__90>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadDurationForTalkItemAsync_003Ed__89>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2041,12 +2092,12 @@ public class PhoneMsgModel : ModelBase
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Expected Obj, but got Unknown
-		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Invalid comparison between Unknown and I4
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Invalid comparison between Unknown and I4
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Invalid comparison between Unknown and I4
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Invalid comparison between Unknown and I4
 		List<ITalkItem> talkItems = showTalkAction.TalkItems;
 		ITalkItem val = talkItems[startTalkItemIndex];
 		PhoneMsgChatData phoneMsgChatData = null;
@@ -2058,7 +2109,7 @@ public class PhoneMsgModel : ModelBase
 		}
 		else if (!IsOption(val))
 		{
-			phoneMsgChatData = ((val.WhoId != 750088 && val.WhoId != 701052) ? CreateOtherPhoneMsgChatData(val) : CreateSelfPhoneMsgChatData(val));
+			phoneMsgChatData = ((val.WhoId != 750088 && val.WhoId != 701052) ? CreateOtherPhoneMsgChatData(val, displayData.AudioDurationMap) : CreateSelfPhoneMsgChatData(val, bOption: false, displayData.AudioDurationMap));
 		}
 		else if (displayData.OptionSelectedMap.ContainsKey(startTalkItemIndex))
 		{
@@ -2071,6 +2122,7 @@ public class PhoneMsgModel : ModelBase
 		}
 		if (phoneMsgChatData != null)
 		{
+			phoneMsgChatData.ShortMessageId = msgConfig.Id;
 			displayData.ChatDataList.Add(phoneMsgChatData);
 			if (phoneMsgChatData.ContentType == EChatMsgType.Voice)
 			{
@@ -2135,7 +2187,7 @@ public class PhoneMsgModel : ModelBase
 		}
 		if (value < 0 || value >= options.Count)
 		{
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[短信剧本配置ERROR] 选项选择索引错误", new ReadOnlySpan<(string, object)>(("短信ID", (object)displayData.ShortMsgId)));
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[短信剧本配置ERROR] 选项选择索引错误", new ReadOnlySpan<(string, object)>(("短信ID", (object)displayData.ShortMsgId)));
 			return -1;
 		}
 		List<ActionInfo> actions = options[value].Actions;
@@ -2162,7 +2214,7 @@ public class PhoneMsgModel : ModelBase
 			ref(string, object) reference = ref buffer[1];
 			ShortMessage value2 = phoneMsgConfig.Value;
 			reference = ("剧本ID", value2.FlowParam()[0]);
-			instance.Error((ELogModule)316, (ELogAuthor)44, "[短信剧本配置ERROR] 选项配置中找不到JumpTalk类型，注意！JumpTalk必须指向玩家选项所对应的完整发言，而非下一句NPC发言，否则将不显示玩家发言", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)319, (ELogAuthor)44, "[短信剧本配置ERROR] 选项配置中找不到JumpTalk类型，注意！JumpTalk必须指向玩家选项所对应的完整发言，而非下一句NPC发言，否则将不显示玩家发言", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return -1;
 	}
@@ -2184,7 +2236,7 @@ public class PhoneMsgModel : ModelBase
 		JumpTalk val = (JumpTalk)action.Params;
 		if (!displayData.IdToIndexMap.TryGetValue(val.TalkId, out var value))
 		{
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[短信剧本配置ERROR] JumpTalk指向的选项Index不存在", new ReadOnlySpan<(string, object)>(("短信ID", (object)displayData.ShortMsgId)));
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[短信剧本配置ERROR] JumpTalk指向的选项Index不存在", new ReadOnlySpan<(string, object)>(("短信ID", (object)displayData.ShortMsgId)));
 			return -1;
 		}
 		return value;
@@ -2268,7 +2320,7 @@ public class PhoneMsgModel : ModelBase
 		return (item, headIconAsset);
 	}
 
-	private void FillChatDataContent(PhoneMsgChatData chatData, ITalkItem talkItem, bool bOption = false)
+	private void FillChatDataContent(PhoneMsgChatData chatData, ITalkItem talkItem, bool bOption = false, Dictionary<int, float>? audioDurationMap = null)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
@@ -2277,8 +2329,8 @@ public class PhoneMsgModel : ModelBase
 		//IL_0032: Expected Obj, but got Unknown
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Invalid comparison between Unknown and I4
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Expected Obj, but got Unknown
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Expected Obj, but got Unknown
 		if (bOption)
 		{
 			FillOptionChatData(chatData, talkItem);
@@ -2289,7 +2341,7 @@ public class PhoneMsgModel : ModelBase
 		{
 			if ((int)value == 6)
 			{
-				FillPhoneMessageChatData(chatData, talkItem);
+				FillPhoneMessageChatData(chatData, talkItem, audioDurationMap);
 				ITalkItemPhoneMessage val = (ITalkItemPhoneMessage)talkItem;
 				chatData.SetScrollWaitTime((int)val.OtherIsTypingDuration.GetValueOrDefault());
 			}
@@ -2309,7 +2361,7 @@ public class PhoneMsgModel : ModelBase
 		List<ITalkOption> options = talkItem.Options;
 		if (options == null || options.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[短信剧本配置ERROR] 选项配置中找不到选项", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[短信剧本配置ERROR] 选项配置中找不到选项", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ITalkOption val = options[0];
@@ -2322,7 +2374,7 @@ public class PhoneMsgModel : ModelBase
 		{
 			if ((int)val.TypeParams.Type != 5)
 			{
-				Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[短信剧本配置ERROR] 选项配置中找不到选项类型", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[短信剧本配置ERROR] 选项配置中找不到选项类型", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			eChatMsgType = EChatMsgType.EmojiOption;
@@ -2342,7 +2394,7 @@ public class PhoneMsgModel : ModelBase
 		SetDialogChatData(chatData, val);
 	}
 
-	private void FillPhoneMessageChatData(PhoneMsgChatData chatData, ITalkItem talkItem)
+	private void FillPhoneMessageChatData(PhoneMsgChatData chatData, ITalkItem talkItem, Dictionary<int, float>? audioDurationMap = null)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
@@ -2364,21 +2416,21 @@ public class PhoneMsgModel : ModelBase
 			SetAttachmentChatData(chatData, val);
 			break;
 		case 0:
-			SetVoiceChatData(chatData, val);
+			SetVoiceChatData(chatData, val, audioDurationMap);
 			break;
 		}
 	}
 
-	public PhoneMsgChatData CreateOtherPhoneMsgChatData(ITalkItem talkItem)
+	public PhoneMsgChatData CreateOtherPhoneMsgChatData(ITalkItem talkItem, Dictionary<int, float>? audioDurationMap = null)
 	{
 		PhoneMsgChatData phoneMsgChatData = new PhoneMsgChatData(EPhoneMsgContentType.Other);
 		phoneMsgChatData.TalkItem = talkItem;
 		(phoneMsgChatData.SpeakerName, phoneMsgChatData.SpeakerHeadIconPath) = GetSpeakerNameAndHead(talkItem.WhoId);
-		FillChatDataContent(phoneMsgChatData, talkItem);
+		FillChatDataContent(phoneMsgChatData, talkItem, bOption: false, audioDurationMap);
 		return phoneMsgChatData;
 	}
 
-	public PhoneMsgChatData? CreateSelfPhoneMsgChatData(ITalkItem talkItem, bool bOption = false)
+	public PhoneMsgChatData? CreateSelfPhoneMsgChatData(ITalkItem talkItem, bool bOption = false, Dictionary<int, float>? audioDurationMap = null)
 	{
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
@@ -2397,7 +2449,7 @@ public class PhoneMsgModel : ModelBase
 			phoneMsgChatData.SpeakerHeadIconPath = value.RoleHeadIconCircle;
 		}
 		phoneMsgChatData.SpeakerName = FunctionModel.Instance.GetPlayerName() ?? "";
-		FillChatDataContent(phoneMsgChatData, talkItem, bOption);
+		FillChatDataContent(phoneMsgChatData, talkItem, bOption, audioDurationMap);
 		return phoneMsgChatData;
 	}
 
@@ -2456,7 +2508,7 @@ public class PhoneMsgModel : ModelBase
 		}
 	}
 
-	public void SetVoiceChatData(PhoneMsgChatData targetChatData, ITalkItemPhoneMessage talkMsgItem)
+	public void SetVoiceChatData(PhoneMsgChatData targetChatData, ITalkItemPhoneMessage talkMsgItem, Dictionary<int, float>? audioDurationMap = null)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
@@ -2466,7 +2518,7 @@ public class PhoneMsgModel : ModelBase
 			ITalkItemPhoneMessageVoice val = (ITalkItemPhoneMessageVoice)talkMsgItem.MessageType;
 			targetChatData.ContentType = EChatMsgType.Voice;
 			targetChatData.TalkItem = (ITalkItem?)(object)talkMsgItem;
-			if (AudioDurationMap.TryGetValue(((ITalkItem)talkMsgItem).Id, out var value))
+			if (audioDurationMap != null && audioDurationMap.TryGetValue(((ITalkItem)talkMsgItem).Id, out var value))
 			{
 				targetChatData.VoiceDuration = value;
 			}
@@ -2478,10 +2530,10 @@ public class PhoneMsgModel : ModelBase
 
 	private PhoneMsgChatData? CreateFinalSystemTips(ShortMessage msgConfig, ShortMessageDisplayData displayData)
 	{
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 		if (msgConfig.FinallPopType == 0)
 		{
 			return null;
@@ -2521,6 +2573,10 @@ public class PhoneMsgModel : ModelBase
 			break;
 		case EChatMsgType.ActivityMainView:
 			phoneMsgChatData.ContentType = EChatMsgType.ActivityMainView;
+			phoneMsgChatData.ActivityId = msgConfig.ActivityId;
+			break;
+		case EChatMsgType.ActivityMainViewByController:
+			phoneMsgChatData.ContentType = EChatMsgType.ActivityMainViewByController;
 			phoneMsgChatData.ActivityId = msgConfig.ActivityId;
 			break;
 		}
@@ -2571,7 +2627,7 @@ public class PhoneMsgModel : ModelBase
 		Nullable expressionConfig = ChatConfig.Instance.GetExpressionConfig(emojiId);
 		if (!expressionConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[短信表情包配置ERROR] 表情包配置中不存在对应Id" + emojiId, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[短信表情包配置ERROR] 表情包配置中不存在对应Id" + emojiId, default(ReadOnlySpan<(string, object)>));
 			return "";
 		}
 		bool flag = PlayerInfoModel.Instance.GetPlayerGender() == EPlayerGender.Male;

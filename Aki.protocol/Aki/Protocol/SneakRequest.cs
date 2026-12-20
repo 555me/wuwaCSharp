@@ -15,15 +15,15 @@ public sealed class SneakRequest : IMessage<SneakRequest>, IMessage, IEquatable<
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 14;
+	public const int TreeIncIdFieldNumber = 8;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 7;
+	public const int NodeIdFieldNumber = 6;
 
 	private int nodeId_;
 
-	public const int IsStartFieldNumber = 11;
+	public const int IsStartFieldNumber = 13;
 
 	private bool isStart_;
 
@@ -212,18 +212,18 @@ public sealed class SneakRequest : IMessage<SneakRequest>, IMessage, IEquatable<
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(NodeId);
-		}
-		if (IsStart)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(IsStart);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(TreeIncId);
+		}
+		if (IsStart)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(IsStart);
 		}
 		if (_unknownFields != null)
 		{
@@ -307,14 +307,14 @@ public sealed class SneakRequest : IMessage<SneakRequest>, IMessage, IEquatable<
 			case 40u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 56u:
+			case 48u:
 				NodeId = input.ReadInt32();
 				break;
-			case 88u:
-				IsStart = input.ReadBool();
-				break;
-			case 112u:
+			case 64u:
 				TreeIncId = input.ReadInt64();
+				break;
+			case 104u:
+				IsStart = input.ReadBool();
 				break;
 			}
 		}

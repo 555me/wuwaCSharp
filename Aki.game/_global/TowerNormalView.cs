@@ -548,7 +548,7 @@ public class TowerNormalView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			GetItem(21).SetUIActive(TowerModel.Instance.CurrentTowerLock);
 			break;
 		default:
-			Log.Instance.Error((ELogModule)171, (ELogAuthor)5, "逆境深塔选择难度时异常", new ReadOnlySpan<(string, object)>(("难度", (object)CurrentDifficulty)));
+			Log.Instance.Error((ELogModule)174, (ELogAuthor)5, "逆境深塔选择难度时异常", new ReadOnlySpan<(string, object)>(("难度", (object)CurrentDifficulty)));
 			break;
 		}
 	}

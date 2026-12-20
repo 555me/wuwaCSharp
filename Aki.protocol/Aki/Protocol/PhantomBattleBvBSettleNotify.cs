@@ -11,35 +11,35 @@ public sealed class PhantomBattleBvBSettleNotify : IMessage<PhantomBattleBvBSett
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsWinFieldNumber = 6;
+	public const int IsWinFieldNumber = 4;
 
 	private bool isWin_;
 
-	public const int PlayerDeductLifeFieldNumber = 11;
+	public const int PlayerDeductLifeFieldNumber = 1;
 
 	private int playerDeductLife_;
 
-	public const int PlayerCurLifeFieldNumber = 15;
+	public const int PlayerCurLifeFieldNumber = 6;
 
 	private int playerCurLife_;
 
-	public const int NpcDeductLifeFieldNumber = 13;
+	public const int NpcDeductLifeFieldNumber = 11;
 
 	private int npcDeductLife_;
 
-	public const int NpcCurLifeFieldNumber = 2;
+	public const int NpcCurLifeFieldNumber = 3;
 
 	private int npcCurLife_;
 
-	public const int IsFinalSettleFieldNumber = 3;
+	public const int IsFinalSettleFieldNumber = 5;
 
 	private bool isFinalSettle_;
 
-	public const int PlayerOriginalDamageFieldNumber = 12;
+	public const int PlayerOriginalDamageFieldNumber = 14;
 
 	private int playerOriginalDamage_;
 
-	public const int NpcOriginalDamageFieldNumber = 1;
+	public const int NpcOriginalDamageFieldNumber = 7;
 
 	private int npcOriginalDamage_;
 
@@ -313,45 +313,45 @@ public sealed class PhantomBattleBvBSettleNotify : IMessage<PhantomBattleBvBSett
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NpcOriginalDamage != 0)
+		if (PlayerDeductLife != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt32(NpcOriginalDamage);
+			output.WriteInt32(PlayerDeductLife);
 		}
 		if (NpcCurLife != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(NpcCurLife);
-		}
-		if (IsFinalSettle)
-		{
 			output.WriteRawTag((byte)24);
-			output.WriteBool(IsFinalSettle);
+			output.WriteInt32(NpcCurLife);
 		}
 		if (IsWin)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsWin);
 		}
-		if (PlayerDeductLife != 0)
+		if (IsFinalSettle)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(PlayerDeductLife);
-		}
-		if (PlayerOriginalDamage != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(PlayerOriginalDamage);
-		}
-		if (NpcDeductLife != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(NpcDeductLife);
+			output.WriteRawTag((byte)40);
+			output.WriteBool(IsFinalSettle);
 		}
 		if (PlayerCurLife != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(PlayerCurLife);
+		}
+		if (NpcOriginalDamage != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(NpcOriginalDamage);
+		}
+		if (NpcDeductLife != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(NpcDeductLife);
+		}
+		if (PlayerOriginalDamage != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(PlayerOriginalDamage);
 		}
 		if (_unknownFields != null)
 		{
@@ -465,28 +465,28 @@ public sealed class PhantomBattleBvBSettleNotify : IMessage<PhantomBattleBvBSett
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				NpcOriginalDamage = input.ReadInt32();
-				break;
-			case 16u:
-				NpcCurLife = input.ReadInt32();
+				PlayerDeductLife = input.ReadInt32();
 				break;
 			case 24u:
+				NpcCurLife = input.ReadInt32();
+				break;
+			case 32u:
+				IsWin = input.ReadBool();
+				break;
+			case 40u:
 				IsFinalSettle = input.ReadBool();
 				break;
 			case 48u:
-				IsWin = input.ReadBool();
+				PlayerCurLife = input.ReadInt32();
+				break;
+			case 56u:
+				NpcOriginalDamage = input.ReadInt32();
 				break;
 			case 88u:
-				PlayerDeductLife = input.ReadInt32();
-				break;
-			case 96u:
-				PlayerOriginalDamage = input.ReadInt32();
-				break;
-			case 104u:
 				NpcDeductLife = input.ReadInt32();
 				break;
-			case 120u:
-				PlayerCurLife = input.ReadInt32();
+			case 112u:
+				PlayerOriginalDamage = input.ReadInt32();
 				break;
 			}
 		}

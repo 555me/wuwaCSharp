@@ -56,6 +56,10 @@ public class UiModelComponentDefine : IStaticVariableResetter
 				HandlerImp<UiModelTagComponent>
 			},
 			{
+				typeof(UiModelExtraBodyComponent),
+				HandlerImp<UiModelExtraBodyComponent>
+			},
+			{
 				typeof(UiModelFadeComponent),
 				HandlerImp<UiModelFadeComponent>
 			},
@@ -106,6 +110,10 @@ public class UiModelComponentDefine : IStaticVariableResetter
 			{
 				typeof(UiRoleStateMachineComponent),
 				HandlerImp<UiRoleStateMachineComponent>
+			},
+			{
+				typeof(UiRoleNatureAudioComponent),
+				HandlerImp<UiRoleNatureAudioComponent>
 			},
 			{
 				typeof(UiRoleWeaponComponent),
@@ -206,6 +214,26 @@ public class UiModelComponentDefine : IStaticVariableResetter
 			{
 				typeof(UiRoleSpecialCaseComponent),
 				HandlerImp<UiRoleSpecialCaseComponent>
+			},
+			{
+				typeof(UiMechaDataComponent),
+				HandlerImp<UiMechaDataComponent>
+			},
+			{
+				typeof(UiMechaLoadComponent),
+				HandlerImp<UiMechaLoadComponent>
+			},
+			{
+				typeof(UiMechaPartComponent),
+				HandlerImp<UiMechaPartComponent>
+			},
+			{
+				typeof(UiMechaAttachmentComponent),
+				HandlerImp<UiMechaAttachmentComponent>
+			},
+			{
+				typeof(UiMechaStateMachineComponent),
+				HandlerImp<UiMechaStateMachineComponent>
 			}
 		};
 	}

@@ -24,6 +24,10 @@ public class SceneCharacterInteraction : IStaticVariableResetter
 
 	protected SceneCharacterWaterEffect? WaterEffect;
 
+	private readonly SceneCharacterWaterScreenEffect WaterScreenEffect = new SceneCharacterWaterScreenEffect();
+
+	private readonly SceneCharacterWaterBubbleEffect WaterBubbleEffect = new SceneCharacterWaterBubbleEffect();
+
 	protected SceneCharacterTriggerEffect? TriggerEffect;
 
 	protected SceneCharacterFoliageEffect? FoliageEffect;
@@ -168,17 +172,21 @@ public class SceneCharacterInteraction : IStaticVariableResetter
 
 	public void Update(float deltaSeconds)
 	{
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0314: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0350: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0355: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0358: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0382: Unknown result type (might be due to invalid IL or missing references)
+		WaterScreenEffect.Update(IsEnable ? OwnerCharacter : null);
+		WaterBubbleEffect.Update(IsEnable ? OwnerCharacter : null, deltaSeconds);
 		if (!IsEnable)
 		{
+			WaterEffect?.ResetFlyWaterPostProcess();
+			WaterEffect?.ResetWaterSplashAudio();
 			return;
 		}
 		UseCppCheck = UKismetSystemLibrary.GetConsoleVariableFloatValue("r.Kuro.InteractionEffect.UseCppWaterEffect") > 0f;
@@ -187,105 +195,113 @@ public class SceneCharacterInteraction : IStaticVariableResetter
 			UKuroEnviInteractionComponent? enviInteractionComponent = EnviInteractionComponent;
 			EnviInteractionData = ((enviInteractionComponent != null) ? enviInteractionComponent.GetEnviInteractionData() : null);
 		}
-		if (OwnerCharacter == null || !((UnrealObject)OwnerCharacter).IsValid())
-		{
-			return;
-		}
-		ActorLocation = ((AActor)OwnerCharacter).D_K2_GetActorLocation();
-		Vector? tsPreviousActorLocation = TsPreviousActorLocation;
-		if (tsPreviousActorLocation != null)
-		{
-			tsPreviousActorLocation.DeepCopy(TsActorLocation);
-		}
-		Vector? tsActorLocation = TsActorLocation;
-		if (tsActorLocation != null)
-		{
-			FVectorDouble value = ActorLocation.Value;
-			tsActorLocation.FromUeVector(ref value);
-		}
-		Vector? tsActorLocation2 = TsActorLocation;
-		if (tsActorLocation2 != null)
-		{
-			tsActorLocation2.Subtraction(TsPreviousActorLocation, TempVector);
-		}
-		Vector? tempVector = TempVector;
-		if (tempVector != null)
-		{
-			tempVector.Division((double)deltaSeconds, ActorSpeed);
-		}
-		bool flag = true;
-		UpdateWaterStateCounter -= deltaSeconds;
-		if (UpdateWaterStateCounter > 0f)
-		{
-			flag = false;
-		}
 		else
 		{
-			UpdateWaterStateCounter = UpdateWaterStateInternal;
+			WaterEffect?.InvalidateFlyWaterPostProcessInput();
 		}
-		if (UseCppCheck)
+		if (OwnerCharacter != null && ((UnrealObject)OwnerCharacter).IsValid())
 		{
-			flag = true;
-		}
-		if (WaterEffect != null)
-		{
-			if (flag)
+			ActorLocation = ((AActor)OwnerCharacter).D_K2_GetActorLocation();
+			Vector? tsPreviousActorLocation = TsPreviousActorLocation;
+			if (tsPreviousActorLocation != null)
 			{
-				CheckInWater(deltaSeconds);
-				double num = TsActorLocation.Z - CapsuleHalfHeight;
-				if ((UnrealScriptStructProxy)(object)EnviInteractionData != (UnrealScriptStructProxy)null)
+				tsPreviousActorLocation.DeepCopy(TsActorLocation);
+			}
+			Vector? tsActorLocation = TsActorLocation;
+			if (tsActorLocation != null)
+			{
+				FVectorDouble value = ActorLocation.Value;
+				tsActorLocation.FromUeVector(ref value);
+			}
+			Vector? tsActorLocation2 = TsActorLocation;
+			if (tsActorLocation2 != null)
+			{
+				tsActorLocation2.Subtraction(TsPreviousActorLocation, TempVector);
+			}
+			Vector? tempVector = TempVector;
+			if (tempVector != null)
+			{
+				tempVector.Division((double)deltaSeconds, ActorSpeed);
+			}
+			bool flag = true;
+			UpdateWaterStateCounter -= deltaSeconds;
+			if (UpdateWaterStateCounter > 0f)
+			{
+				flag = false;
+			}
+			else
+			{
+				UpdateWaterStateCounter = UpdateWaterStateInternal;
+			}
+			if (UseCppCheck)
+			{
+				flag = true;
+			}
+			if (WaterEffect != null)
+			{
+				if (flag)
 				{
-					WaterEffect.SetWaterDataEnviDataCheckFly(EnviInteractionData, TsActorLocation, ActorSpeed);
-				}
-				if (IsInWaterOrOnMaterial)
-				{
-					if (PhysicalMaterial == null)
+					CheckInWater(deltaSeconds);
+					double num = TsActorLocation.Z - CapsuleHalfHeight;
+					if (UseCppCheck)
 					{
-						if (UseCppCheck)
+						WaterEffect.SetWaterDataEnviDataCheckFly(EnviInteractionData, TsActorLocation, ActorSpeed);
+					}
+					if (IsInWaterOrOnMaterial)
+					{
+						if (PhysicalMaterial == null)
 						{
-							WaterEffect.SetStateInWaterEnviData(EnviInteractionData, ActorSpeed, TsActorLocation);
+							if (UseCppCheck)
+							{
+								WaterEffect.SetStateInWaterEnviData(EnviInteractionData, ActorSpeed, TsActorLocation);
+							}
+							else
+							{
+								WaterEffect.SetStateInWater(WaterHeight - num, WaterNormal, ActorSpeed, TsActorLocation, WaterHeight);
+							}
+						}
+						else if (UseCppCheck)
+						{
+							WaterEffect.SetStateOnMaterialEnviData(PhysicalMaterial, ActorSpeed, TsActorLocation, EnviInteractionData);
 						}
 						else
 						{
-							WaterEffect.SetStateInWater(WaterHeight - num, WaterNormal, ActorSpeed, TsActorLocation, WaterHeight);
+							WaterEffect.SetStateOnMaterial(PhysicalMaterial, WaterHeight - num, WaterNormal, ActorSpeed, TsActorLocation, WaterHeight);
 						}
-					}
-					else if (UseCppCheck)
-					{
-						WaterEffect.SetStateOnMaterialEnviData(PhysicalMaterial, ActorSpeed, TsActorLocation, EnviInteractionData);
 					}
 					else
 					{
-						WaterEffect.SetStateOnMaterial(PhysicalMaterial, WaterHeight - num, WaterNormal, ActorSpeed, TsActorLocation, WaterHeight);
+						WaterEffect.SetStateNone(ActorSpeed);
 					}
 				}
-				else
+				WaterEffect.Tick(deltaSeconds);
+			}
+			if (TriggerEffect != null && (UnrealScriptStructProxy)(object)EnviInteractionData != (UnrealScriptStructProxy)null)
+			{
+				TriggerEffect.Data = EnviInteractionData;
+				TriggerEffect.Tick();
+			}
+			if (FoliageEffect != null)
+			{
+				FoliageEffect.Tick(deltaSeconds);
+			}
+			IsInAudioShr = false;
+			AudioShrTag = FNameUtil.NONE;
+			if ((UnrealScriptStructProxy)(object)EnviInteractionData != (UnrealScriptStructProxy)null && EnviInteractionData.bHitAudioShrub && EnviInteractionData.AudioShrubStaticMeshComp != null)
+			{
+				FName collisionProfileName = ((UPrimitiveComponent)EnviInteractionData.AudioShrubStaticMeshComp).GetCollisionProfileName();
+				if (collisionProfileName.Equals(NoCollisionProfileName))
 				{
-					WaterEffect.SetStateNone(ActorSpeed);
+					IsInAudioShr = true;
+					UStaticMesh staticMesh = EnviInteractionData.AudioShrubStaticMeshComp.StaticMesh;
+					AudioShrTag = ((staticMesh != null) ? FindAudioShrubTagFromComp(staticMesh) : FNameUtil.NONE);
 				}
 			}
-			WaterEffect.Tick();
 		}
-		if (TriggerEffect != null && (UnrealScriptStructProxy)(object)EnviInteractionData != (UnrealScriptStructProxy)null)
+		else
 		{
-			TriggerEffect.Data = EnviInteractionData;
-			TriggerEffect.Tick();
-		}
-		if (FoliageEffect != null)
-		{
-			FoliageEffect.Tick(deltaSeconds);
-		}
-		IsInAudioShr = false;
-		AudioShrTag = FNameUtil.NONE;
-		if ((UnrealScriptStructProxy)(object)EnviInteractionData != (UnrealScriptStructProxy)null && EnviInteractionData.bHitAudioShrub && EnviInteractionData.AudioShrubStaticMeshComp != null)
-		{
-			FName collisionProfileName = ((UPrimitiveComponent)EnviInteractionData.AudioShrubStaticMeshComp).GetCollisionProfileName();
-			if (collisionProfileName.Equals(NoCollisionProfileName))
-			{
-				IsInAudioShr = true;
-				UStaticMesh staticMesh = EnviInteractionData.AudioShrubStaticMeshComp.StaticMesh;
-				AudioShrTag = ((staticMesh != null) ? FindAudioShrubTagFromComp(staticMesh) : FNameUtil.NONE);
-			}
+			WaterEffect?.ResetFlyWaterPostProcess();
+			WaterEffect?.ResetWaterSplashAudio();
 		}
 	}
 
@@ -330,23 +346,25 @@ public class SceneCharacterInteraction : IStaticVariableResetter
 
 	public void Enable()
 	{
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)77, (ELogAuthor)26, "交互配置启用", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerCharacter)));
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		Log.Instance.Info((ELogModule)79, (ELogAuthor)26, "交互配置启用", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerCharacter)));
 		InitTraceInfo();
 		IsEnable = true;
-		if (OwnerCharacter != null)
-		{
-			UActorComponent componentByClass = ((AActor)OwnerCharacter).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UKuroEnviInteractionComponent.StaticClass()));
-			EnviInteractionComponent = (UKuroEnviInteractionComponent?)(object)((componentByClass is UKuroEnviInteractionComponent) ? componentByClass : null);
-		}
+		WaterScreenEffect.Reset();
+		WaterScreenEffect.Update(OwnerCharacter);
+		WaterBubbleEffect.Reset();
+		WaterBubbleEffect.Update(OwnerCharacter, 0f);
+		TsBaseCharacter? ownerCharacter = OwnerCharacter;
+		UActorComponent obj = ((ownerCharacter != null) ? ((AActor)ownerCharacter).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UKuroEnviInteractionComponent.StaticClass())) : null);
+		EnviInteractionComponent = (UKuroEnviInteractionComponent?)(object)((obj is UKuroEnviInteractionComponent) ? obj : null);
 		if (EnviInteractionComponent != null)
 		{
 			EnviInteractionComponent.bUpdateWaterEID = true;
 			EnviInteractionComponent.bUpdateRainOcclusion = true;
 		}
-		TsBaseCharacter? ownerCharacter = OwnerCharacter;
-		if (((ownerCharacter != null) ? ((ACharacter)ownerCharacter).CapsuleComponent : null) != null)
+		TsBaseCharacter? ownerCharacter2 = OwnerCharacter;
+		if (((ownerCharacter2 != null) ? ((ACharacter)ownerCharacter2).CapsuleComponent : null) != null)
 		{
 			CheckInWater(0f);
 		}
@@ -354,8 +372,10 @@ public class SceneCharacterInteraction : IStaticVariableResetter
 
 	public void Disable()
 	{
-		Log.Instance.Info((ELogModule)77, (ELogAuthor)26, "交互配置禁用", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerCharacter)));
+		Log.Instance.Info((ELogModule)79, (ELogAuthor)26, "交互配置禁用", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerCharacter)));
 		IsEnable = false;
+		WaterScreenEffect.Reset();
+		WaterBubbleEffect.Reset();
 		ClearInWaterOrOnMaterialState();
 		WaterEffect?.Disable();
 		TriggerEffect?.Disable();

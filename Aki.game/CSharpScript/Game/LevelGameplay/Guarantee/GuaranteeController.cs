@@ -49,7 +49,7 @@ public class GuaranteeController : ControllerBase
 			list.Reverse();
 			List<GuaranteeActionInfo> list2 = list;
 			ExecuteActions(list2, GuaranteeContext.Create());
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)40, "场景保底行为已全部完成", new ReadOnlySpan<(string, object)>(("保底行为列表", (object)list2)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)40, "场景保底行为已全部完成", new ReadOnlySpan<(string, object)>(("保底行为列表", (object)list2)));
 		}
 	}
 
@@ -129,7 +129,7 @@ public class GuaranteeController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("触发行为", instigatorName);
 				buffer[1] = ("ActionInfo", guaranteeActionInfo);
-				instance3.Info((ELogModule)119, (ELogAuthor)40, text, (ReadOnlySpan<(string, object)>)buffer);
+				instance3.Info((ELogModule)122, (ELogAuthor)40, text, (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -140,7 +140,7 @@ public class GuaranteeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("触发行为", instigatorName);
 			buffer2[1] = ("ActionInfo", guaranteeActionInfo);
-			instance4.Info((ELogModule)119, (ELogAuthor)40, text2, (ReadOnlySpan<(string, object)>)buffer2);
+			instance4.Info((ELogModule)122, (ELogAuthor)40, text2, (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -160,7 +160,7 @@ public class GuaranteeController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("actionName", name);
 				buffer[1] = ("ActionInfo", actionInfo);
-				instance.Info((ELogModule)119, (ELogAuthor)40, "执行保底行为：", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)122, (ELogAuthor)40, "执行保底行为：", (ReadOnlySpan<(string, object)>)buffer);
 				guaranteeAction.Execute(actionInfo, context);
 			}
 		}

@@ -221,7 +221,7 @@ public class BattleQuestUpdateTipsView : BattleChildView
 	public void RefreshUi(QuestUpdateTipsShowData data)
 	{
 		ShowData = data;
-		Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "BattleQuestUpdateTipsView:界面刷新", new ReadOnlySpan<(string, object)>(("任务Id", (object)ShowData.QuestId)));
+		Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "BattleQuestUpdateTipsView:界面刷新", new ReadOnlySpan<(string, object)>(("任务Id", (object)ShowData.QuestId)));
 		SetIcon();
 		UpdateQuestName();
 		UpdateNodeDescribe();
@@ -242,7 +242,7 @@ public class BattleQuestUpdateTipsView : BattleChildView
 			Quest quest = QuestNewModel.Instance.GetQuest(ShowData.QuestId);
 			if (quest != null)
 			{
-				Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "BattleQuestUpdateTipsView:UpdateQuestName", new ReadOnlySpan<(string, object)>(("QuestName", (object)quest.Name)));
+				Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "BattleQuestUpdateTipsView:UpdateQuestName", new ReadOnlySpan<(string, object)>(("QuestName", (object)quest.Name)));
 				GetText(0).SetText(quest.Name, true);
 			}
 		}
@@ -261,7 +261,7 @@ public class BattleQuestUpdateTipsView : BattleChildView
 			{
 				text = GeneralLogicTreeController.Instance.GetNodeTrackText(ShowData.MissionViewShowData.Id, ShowData.NodeId);
 			}
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "BattleQuestUpdateTipsView:UpdateNodeDescribe", new ReadOnlySpan<(string, object)>(("describe", (object)text)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "BattleQuestUpdateTipsView:UpdateNodeDescribe", new ReadOnlySpan<(string, object)>(("describe", (object)text)));
 			GetText(1).SetText(text, true);
 		}
 	}

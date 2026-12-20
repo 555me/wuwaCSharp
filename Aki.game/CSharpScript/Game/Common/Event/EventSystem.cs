@@ -5,9 +5,9 @@ namespace CSharpScript.Game.Common.Event;
 
 public class EventSystem : Singleton
 {
-	private readonly Event<EEventName, Delegate> EventInstance = new Event<EEventName, Delegate>();
+	private readonly Event<EEventName> EventInstance = new Event<EEventName>();
 
-	private readonly WeakMap<object, Event<EEventName, Delegate>> TargetEvents = new WeakMap<object, Event<EEventName, Delegate>>();
+	private readonly WeakMap<object, Event<EEventName>> TargetEvents = new WeakMap<object, Event<EEventName>>();
 
 	private readonly WeakMap<object, List<IEventSystemCacheKeyNode>> TargetToEventsKeyCache = new WeakMap<object, List<IEventSystemCacheKeyNode>>();
 
@@ -145,7 +145,7 @@ public class EventSystem : Singleton
 
 	public bool AddWithTargetUseHoldKey(object key, object target, EEventName name, Delegate handle)
 	{
-		Event<EEventName, Delegate> orCreateTargetEvent = GetOrCreateTargetEvent(target);
+		Event<EEventName> orCreateTargetEvent = GetOrCreateTargetEvent(target);
 		if (!orCreateTargetEvent.Add(name, handle))
 		{
 			return false;
@@ -157,7 +157,7 @@ public class EventSystem : Singleton
 			list = new List<IEventSystemCacheKeyNode>();
 			TargetToEventsKeyCache.Set(key, list);
 		}
-		orCreateTargetEvent.AddHoldKeyHandle<EEventName>(name, key, (object)handle);
+		orCreateTargetEvent.AddHoldKeyHandle(name, key, (object)handle);
 		list.Add(new EventSystemCacheKeyNode
 		{
 			Key = key,
@@ -347,7 +347,7 @@ public class EventSystem : Singleton
 			if (eventSystemCacheKeyNode.Handle == handle && eventSystemCacheKeyNode.EventName.Equals(name) && eventSystemCacheKeyNode.Target == target)
 			{
 				list.RemoveAt(i);
-				Event<EEventName, Delegate> targetEvent = GetTargetEvent(target);
+				Event<EEventName> targetEvent = GetTargetEvent(target);
 				if (targetEvent != null)
 				{
 					targetEvent.Remove(name, handle);
@@ -404,7 +404,7 @@ public class EventSystem : Singleton
 		for (int i = 0; i < list.Count; i++)
 		{
 			IEventSystemCacheKeyNode eventSystemCacheKeyNode = list[i];
-			Event<EEventName, Delegate> targetEvent = GetTargetEvent(eventSystemCacheKeyNode.Target);
+			Event<EEventName> targetEvent = GetTargetEvent(eventSystemCacheKeyNode.Target);
 			if (targetEvent != null)
 			{
 				targetEvent.Remove(eventSystemCacheKeyNode.EventName, eventSystemCacheKeyNode.Handle);
@@ -689,24 +689,24 @@ public class EventSystem : Singleton
 		}
 	}
 
-	private Event<EEventName, Delegate>? GetTargetEvent(object? target)
+	private Event<EEventName>? GetTargetEvent(object? target)
 	{
 		if (target == null)
 		{
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)1, "事件系统目标不存在，请检查目标", new ReadOnlySpan<(string, object)>(("target", target)));
 			return null;
 		}
-		Event<EEventName, Delegate> result = default;
+		Event<EEventName> result = default;
 		TargetEvents.TryGetValue(target, ref result);
 		return result;
 	}
 
-	private Event<EEventName, Delegate> GetOrCreateTargetEvent(object target)
+	private Event<EEventName> GetOrCreateTargetEvent(object target)
 	{
-		Event<EEventName, Delegate> val = GetTargetEvent(target);
+		Event<EEventName> val = GetTargetEvent(target);
 		if (val == null)
 		{
-			val = new Event<EEventName, Delegate>();
+			val = new Event<EEventName>();
 			TargetEvents.Set(target, val);
 		}
 		return val;
@@ -839,7 +839,7 @@ public class EventSystem : Singleton
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)19, "添加条件监听事件时，条件参数为空", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 			return false;
 		}
-		return EventInstance.AddWithCondition<T1>(name, (Delegate)handle, conditionParam);
+		return EventInstance.AddWithCondition(name, (Delegate)handle, (object)conditionParam);
 	}
 
 	public bool OnceWithCondition<T1>(EEventName name, Action<T1> handle, T1 conditionParam)
@@ -849,7 +849,7 @@ public class EventSystem : Singleton
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)19, "添加一次性条件监听事件时，条件参数为空", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 			return false;
 		}
-		return EventInstance.OnceWithCondition<T1>(name, (Delegate)handle, conditionParam);
+		return EventInstance.OnceWithCondition(name, (Delegate)handle, (object)conditionParam);
 	}
 
 	public bool RemoveWithCondition<T1>(EEventName name, Action<T1> handle, T1 conditionParam)
@@ -859,7 +859,7 @@ public class EventSystem : Singleton
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)19, "移除条件监听事件时，条件参数为空", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 			return false;
 		}
-		return EventInstance.RemoveWithCondition<T1>(name, (Delegate)handle, conditionParam);
+		return EventInstance.RemoveWithCondition(name, (Delegate)handle, (object)conditionParam);
 	}
 
 	public bool HasWithCondition<T1>(EEventName name, Action<T1> handle, T1 conditionParam)
@@ -869,7 +869,7 @@ public class EventSystem : Singleton
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)19, "检查条件监听事件时，条件参数为空", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 			return false;
 		}
-		return EventInstance.HasWithCondition<T1>(name, (Delegate)handle, conditionParam);
+		return EventInstance.HasWithCondition(name, (Delegate)handle, (object)conditionParam);
 	}
 
 	public static void CreateStaticDefaultValue()

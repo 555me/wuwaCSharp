@@ -21,11 +21,6 @@ public struct ITalkBackgroundClean : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkBackgroundClean GetRootAsITalkBackgroundClean(ByteBuffer _bb)
 	{
 		return GetRootAsITalkBackgroundClean(_bb, default);
@@ -47,53 +42,5 @@ public struct ITalkBackgroundClean : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkBackgroundClean> CreateITalkBackgroundClean(FlatBufferBuilder builder, ETalkBackgroundType Type = ETalkBackgroundType.Clean)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITalkBackgroundClean(builder);
-	}
-
-	public static void StartITalkBackgroundClean(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETalkBackgroundType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITalkBackgroundClean> EndITalkBackgroundClean(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkBackgroundClean>(builder.EndTable());
-	}
-
-	public ITalkBackgroundCleanT UnPack()
-	{
-		ITalkBackgroundCleanT talkBackgroundCleanT = new ITalkBackgroundCleanT();
-		UnPackTo(talkBackgroundCleanT);
-		return talkBackgroundCleanT;
-	}
-
-	public void UnPackTo(ITalkBackgroundCleanT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITalkBackgroundClean> Pack(FlatBufferBuilder builder, ITalkBackgroundCleanT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkBackgroundClean(builder, _o.Type);
 	}
 }

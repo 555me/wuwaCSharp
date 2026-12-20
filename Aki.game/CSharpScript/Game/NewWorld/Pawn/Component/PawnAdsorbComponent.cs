@@ -97,13 +97,13 @@ public class PawnAdsorbComponent : EntityComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<BaseActorComponent>();
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		PawnInteractComponentInternal = ((EntityComponent)this).Entity.GetComponent<PawnInteractBaseComponent>();
 		if (PawnInteractComponentInternal == null)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CreatureDataComponent creatureData = ActorComp.CreatureData;
@@ -114,7 +114,7 @@ public class PawnAdsorbComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureGenID:", creatureData.GetOwnerId());
 			buffer[1] = ("PbDataId:", creatureData.GetPbDataId());
-			instance.Error((ELogModule)130, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ConfigId = creatureData.GetPbDataId();
@@ -123,7 +123,7 @@ public class PawnAdsorbComponent : EntityComponent
 		CommonTagComp = ((EntityComponent)this).Entity.GetComponent<LevelTagComponent>();
 		if (CommonTagComp == null)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", new ReadOnlySpan<(string, object)>(("EntityConfigID:", (object)ConfigId)));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", new ReadOnlySpan<(string, object)>(("EntityConfigID:", (object)ConfigId)));
 			return false;
 		}
 		if (CommonTagComp.HasTag(GameplayTagDefine.EGameplayTagId["关卡.Common.属性.锁定"]))
@@ -185,7 +185,7 @@ public class PawnAdsorbComponent : EntityComponent
 		val2.TimeStamp = (float)Time.Instance.NowSeconds;
 		val.MoveInfos.Add(val2);
 		val.CombatCommon = CombatNet.Instance.CreateCombatCommon(ActorComp.CreatureData.GetCreatureDataId());
-		Net.Instance.Send((EPushMessageId)20741, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)21477, (IMessage)(object)val);
 	}
 
 	protected override bool OnEnd()
@@ -241,7 +241,7 @@ public class PawnAdsorbComponent : EntityComponent
 			CheckOnlineCondition();
 			return IsOnlineCheckPass;
 		default:
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)30, "[PawnAdsorbComponent] 不支持的联机模式配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)30, "[PawnAdsorbComponent] 不支持的联机模式配置", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 	}

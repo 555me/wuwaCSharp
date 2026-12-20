@@ -11,19 +11,19 @@ public sealed class FlowerPollutionRequest : IMessage<FlowerPollutionRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ManagerEntityIdFieldNumber = 10;
+	public const int ManagerEntityIdFieldNumber = 8;
 
 	private long managerEntityId_;
 
-	public const int SourceEntityIdFieldNumber = 3;
+	public const int SourceEntityIdFieldNumber = 15;
 
 	private long sourceEntityId_;
 
-	public const int TargetEntityIdFieldNumber = 4;
+	public const int TargetEntityIdFieldNumber = 5;
 
 	private long targetEntityId_;
 
-	public const int SwitchToTargetStateFieldNumber = 13;
+	public const int SwitchToTargetStateFieldNumber = 4;
 
 	private string switchToTargetState_ = "";
 
@@ -205,25 +205,25 @@ public sealed class FlowerPollutionRequest : IMessage<FlowerPollutionRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SourceEntityId != 0L)
+		if (SwitchToTargetState.Length != 0)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(SourceEntityId);
+			output.WriteRawTag((byte)34);
+			output.WriteString(SwitchToTargetState);
 		}
 		if (TargetEntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TargetEntityId);
 		}
 		if (ManagerEntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(ManagerEntityId);
 		}
-		if (SwitchToTargetState.Length != 0)
+		if (SourceEntityId != 0L)
 		{
-			output.WriteRawTag((byte)106);
-			output.WriteString(SwitchToTargetState);
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(SourceEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FlowerPollutionRequest : IMessage<FlowerPollutionRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SourceEntityId = input.ReadInt64();
+			case 34u:
+				SwitchToTargetState = input.ReadString();
 				break;
-			case 32u:
+			case 40u:
 				TargetEntityId = input.ReadInt64();
 				break;
-			case 80u:
+			case 64u:
 				ManagerEntityId = input.ReadInt64();
 				break;
-			case 106u:
-				SwitchToTargetState = input.ReadString();
+			case 120u:
+				SourceEntityId = input.ReadInt64();
 				break;
 			}
 		}

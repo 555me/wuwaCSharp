@@ -34,11 +34,6 @@ public struct IMonsterBuffContainer : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterBuffContainer GetRootAsIMonsterBuffContainer(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterBuffContainer(_bb, default);
@@ -60,60 +55,5 @@ public struct IMonsterBuffContainer : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterBuffContainer> CreateIMonsterBuffContainer(FlatBufferBuilder builder, ETargetBuffContainer Type = ETargetBuffContainer.Monster, int MonsterEntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMonsterEntityId(builder, MonsterEntityId);
-		AddType(builder, Type);
-		return EndIMonsterBuffContainer(builder);
-	}
-
-	public static void StartIMonsterBuffContainer(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetBuffContainer type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMonsterEntityId(FlatBufferBuilder builder, int monsterEntityId)
-	{
-		builder.AddInt(1, monsterEntityId, 0);
-	}
-
-	public static Offset<IMonsterBuffContainer> EndIMonsterBuffContainer(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterBuffContainer>(builder.EndTable());
-	}
-
-	public IMonsterBuffContainerT UnPack()
-	{
-		IMonsterBuffContainerT monsterBuffContainerT = new IMonsterBuffContainerT();
-		UnPackTo(monsterBuffContainerT);
-		return monsterBuffContainerT;
-	}
-
-	public void UnPackTo(IMonsterBuffContainerT _o)
-	{
-		_o.Type = Type;
-		_o.MonsterEntityId = MonsterEntityId;
-	}
-
-	public static Offset<IMonsterBuffContainer> Pack(FlatBufferBuilder builder, IMonsterBuffContainerT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterBuffContainer(builder, _o.Type, _o.MonsterEntityId);
 	}
 }

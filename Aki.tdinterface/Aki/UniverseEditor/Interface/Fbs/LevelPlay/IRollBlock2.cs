@@ -60,11 +60,6 @@ public struct IRollBlock2 : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRollBlock2 GetRootAsIRollBlock2(ByteBuffer _bb)
 	{
 		return GetRootAsIRollBlock2(_bb, default);
@@ -86,74 +81,5 @@ public struct IRollBlock2 : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRollBlock2> CreateIRollBlock2(FlatBufferBuilder builder, ERollBlockBlockType Type = ERollBlockBlockType.Block1, int BlockId = 0, ERollBlockLayType LayType = ERollBlockLayType.Left, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddBlockId(builder, BlockId);
-		AddNullMask(builder, NullMask);
-		AddLayType(builder, LayType);
-		AddType(builder, Type);
-		return EndIRollBlock2(builder);
-	}
-
-	public static void StartIRollBlock2(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERollBlockBlockType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBlockId(FlatBufferBuilder builder, int blockId)
-	{
-		builder.AddInt(1, blockId, 0);
-	}
-
-	public static void AddLayType(FlatBufferBuilder builder, ERollBlockLayType layType)
-	{
-		builder.AddByte(2, (byte)layType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IRollBlock2> EndIRollBlock2(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRollBlock2>(builder.EndTable());
-	}
-
-	public IRollBlock2T UnPack()
-	{
-		IRollBlock2T rollBlock2T = new IRollBlock2T();
-		UnPackTo(rollBlock2T);
-		return rollBlock2T;
-	}
-
-	public void UnPackTo(IRollBlock2T _o)
-	{
-		_o.Type = Type;
-		_o.BlockId = BlockId;
-		_o.LayType = LayType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IRollBlock2> Pack(FlatBufferBuilder builder, IRollBlock2T _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRollBlock2(builder, _o.Type, _o.BlockId, _o.LayType, _o.NullMask);
 	}
 }

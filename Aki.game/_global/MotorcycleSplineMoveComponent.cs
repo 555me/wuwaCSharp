@@ -62,8 +62,6 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 
 	private readonly Stat OnTick1 = Stat.Create("MotorcycleSplineMoveComponent Tick", "", "");
 
-	protected Quat QuatDelta = Quat.Create(0.0, 0.0, 0.0, 1.0);
-
 	protected Vector MoveDelta = Vector.Create();
 
 	protected bool AutopilotBrakingInternal;
@@ -71,8 +69,6 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 	protected bool AutopilotSprintInternal;
 
 	private DoublyLinkedList<RoadBlockDetectRecord>? DetectedRecordList;
-
-	public bool IsDebug;
 
 	protected bool AutopilotBraking
 	{
@@ -117,6 +113,23 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 		}
 	}
 
+	protected override bool Using3d
+	{
+		get
+		{
+			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			BaseActorComponent? actorComp = ActorComp;
+			if (actorComp == null)
+			{
+				return false;
+			}
+			return actorComp.VehicleMoveComp?.GetMotorSubState() == (Nullable)5;
+		}
+	}
+
 	public override bool NeedInitInternal => true;
 
 	public override bool NeedStartInternal => true;
@@ -131,19 +144,12 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 		return ((EntityComponent)this).OnInit();
 	}
 
-	protected override void PositionAdjust(float timeKey, float deltaSeconds)
+	protected override void MoveToTargetLocationAndRotation(float deltaSeconds)
 	{
-		CalAdjustRotation(timeKey, deltaSeconds);
-		PositionAdjustCommon(timeKey, deltaSeconds);
-	}
-
-	protected override void MoveToTargetLocation(float deltaSeconds)
-	{
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
 		if (IsDebug)
 		{
 			Log instance = Log.Instance;
@@ -151,10 +157,10 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 			buffer[0] = ("TimeKey", SplineTimeKey);
 			buffer[1] = ("Current", VehicleActorComp.ActorLocationProxy);
 			buffer[2] = ("Target", TargetLocation);
-			buffer[3] = ("QuatDelta", QuatDelta);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "SplineMove MoveToTargetLocation", (ReadOnlySpan<(string, object)>)buffer);
+			buffer[3] = ("TargetRotation", TargetRotation);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "SplineMove MoveToTargetLocationAndRotation", (ReadOnlySpan<(string, object)>)buffer);
 		}
-		if (TargetLocation.Equals(VehicleActorComp.ActorLocationProxy, 9.999999747378752E-05) && QuatDelta.Equals(Quat.IdentityProxy, 0.0001f))
+		if (TargetLocation.Equals(VehicleActorComp.ActorLocationProxy, 9.999999747378752E-05) && TargetRotation.Equals(VehicleActorComp.ActorQuatProxy, 0.0001f))
 		{
 			return;
 		}
@@ -172,9 +178,7 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 		UKuroVehicleMovementComponent val = (UKuroVehicleMovementComponent)obj;
 		if (val == null)
 		{
-			base.MoveToTargetLocation(deltaSeconds);
-			ActorComp.AddActorWorldRotation(QuatDelta.Rotator((Rotator)null).ToUeRotator(), "MotorSplineMove");
-			ActorComp.ResetRotationCachedTime();
+			base.MoveToTargetLocationAndRotation(deltaSeconds);
 			return;
 		}
 		TargetLocation.Subtraction(ActorComp.ActorLocationProxy, TmpVector);
@@ -198,9 +202,11 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 			buffer2[1] = ("Offset", TmpVector);
 			buffer2[2] = ("Normal", TmpVector1);
 			buffer2[3] = ("MoveDelta", MoveDelta);
-			instance2.Warn((ELogModule)84, (ELogAuthor)6, "SplineMove MoveToTargetLocation2", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)86, (ELogAuthor)6, "SplineMove MoveToTargetLocationAndRotation2", (ReadOnlySpan<(string, object)>)buffer2);
 		}
-		val.MoveMotorcycle(MoveDelta.ToUeVectorOld(), QuatDelta.ToUeQuat(), true);
+		ActorComp.ActorQuatProxy.Inverse(TmpQuat);
+		TargetRotation.Multiply(TmpQuat, TmpQuat);
+		val.MoveMotorcycle(MoveDelta.ToUeVectorOld(), TmpQuat.ToUeQuat(), true);
 		if (ActorComp?.DebugMovementComp != null)
 		{
 			ActorComp.DebugMovementComp.MarkDebugRecord("SplineMove.SetActorLocation", (EKDMRecordType)1);
@@ -209,7 +215,7 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 		ActorComp.ResetRotationCachedTime();
 	}
 
-	protected void CalAdjustRotation(float timeKey, float deltaSeconds)
+	protected override void LimitRotation()
 	{
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
@@ -284,14 +290,11 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 				buffer[3] = ("NewLocal", TmpVector);
 				buffer[4] = ("Limit", CurrentSplineMoveParams.AdjustFacingLimit);
 				buffer[5] = ("PitchCos", CurrentSplineMoveParams.AdjustFacingLimitPitchSin);
-				instance.Warn((ELogModule)84, (ELogAuthor)6, "Motor SplineMove CalAdjustRotation", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)86, (ELogAuthor)6, "Motor SplineMove LimitRotation", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			SplineQuat.RotateVector(TmpVector, TmpVector1);
-			Quat.FindBetween(actorForwardProxy, TmpVector1, QuatDelta);
-		}
-		else
-		{
-			QuatDelta.Reset();
+			Quat.FindBetween(actorForwardProxy, TmpVector1, TmpQuat);
+			TmpQuat.Multiply(TargetRotation, TargetRotation);
 		}
 	}
 
@@ -381,7 +384,7 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 			buffer[1] = ("location", SplineLocation);
 			buffer[2] = ("dist", distanceAlongSplineAtSplineInputKey);
 			buffer[3] = ("WithOffset", TmpVector);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "Motor auto pilot", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "Motor auto pilot", (ReadOnlySpan<(string, object)>)buffer);
 			UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)ActorComp.Owner, ActorComp.ActorLocation, TmpVector.ToUeVector(false), 5f, greenColor, 0f, 10f);
 		}
 		TmpVector.SubtractionEqual(ActorComp.ActorLocationProxy);
@@ -457,7 +460,7 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 			buffer[1] = ("location", SplineLocation);
 			buffer[2] = ("dist", distanceAlongSplineAtSplineInputKey);
 			buffer[3] = ("WithOffset", TmpVector);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "Motor auto pilot", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "Motor auto pilot", (ReadOnlySpan<(string, object)>)buffer);
 			UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)ActorComp.Owner, ActorComp.ActorLocation, TmpVector.ToUeVector(false), 5f, greenColor, 0f, 10f);
 			SplineDirection.Multiply((double)(IsPositiveMoving ? 500 : (-500)), TmpVector);
 			TmpVector.AdditionEqual(SplineLocation);
@@ -508,15 +511,12 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 
 	protected override void UpdateSplineLocationAndDirection()
 	{
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Invalid comparison between Unknown and I4
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		Using3d = (int)ActorComp.VehicleMoveComp.GetMotorSubState() == 5;
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
 		USplineComponent spline = CurrentSplineMoveParams.Spline;
 		float maxOffsetDist = CurrentSplineMoveParams.MaxOffsetDist;
 		float searchRadius = MathUtils.Instance.Clamp(maxOffsetDist * 2f, 200f, 50000f);
@@ -533,7 +533,7 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("timeKey", num2);
 			buffer[1] = ("UseRangeSearch", flag);
-			instance.Warn((ELogModule)84, (ELogAuthor)104, "MotorSplineMove Update (Partition)", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)104, "MotorSplineMove Update (Partition)", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		SplineTimeKey = num2;
 		Vector splineLocation = SplineLocation;
@@ -950,14 +950,6 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 		{
 			return false;
 		}
-		if (motorcycleSplineMoveComponent.QuatDelta == null)
-		{
-			QuatDelta = null;
-		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)QuatDelta), "QuatDelta"))
-		{
-			return false;
-		}
 		if (motorcycleSplineMoveComponent.MoveDelta == null)
 		{
 			MoveDelta = null;
@@ -976,7 +968,6 @@ public class MotorcycleSplineMoveComponent : VehicleSplineMoveComponent
 		{
 			return false;
 		}
-		IsDebug = motorcycleSplineMoveComponent.IsDebug;
 		return true;
 	}
 

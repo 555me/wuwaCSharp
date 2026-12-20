@@ -250,7 +250,7 @@ public class DangoBrawlCombineEnsureLineItem : UiPanelBase
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		if (RootItem == null || !((UnrealObject)RootItem).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[CombineEnsureLine] SetChildLocalByLgui: RootItem invalid", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[CombineEnsureLine] SetChildLocalByLgui: RootItem invalid", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		FVector lGUISpaceAbsolutePosition = RootItem.GetLGUISpaceAbsolutePosition();
@@ -291,7 +291,7 @@ public class DangoBrawlCombineEnsureLineItem : UiPanelBase
 			Nullable itemLinkLguiPos = GetItemLinkLguiPos(Cluster.MainUid);
 			if (!itemLinkLguiPos.HasValue)
 			{
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[CombineEnsureLine] RefreshButton: mainLgui null", new ReadOnlySpan<(string, object)>(("mainUid", (object)Cluster.MainUid)));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[CombineEnsureLine] RefreshButton: mainLgui null", new ReadOnlySpan<(string, object)>(("mainUid", (object)Cluster.MainUid)));
 				val.SetUIActive(false);
 			}
 			else
@@ -332,7 +332,7 @@ public class DangoBrawlCombineEnsureLineItem : UiPanelBase
 					buffer[1] = ("toUid", array[i].Item2);
 					buffer[2] = ("fromNull", !itemLinkLguiPos.HasValue);
 					buffer[3] = ("toNull", !itemLinkLguiPos2.HasValue);
-					instance.Warn((ELogModule)345, (ELogAuthor)107, "[CombineEnsureLine] RefreshLines: endpoint null", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)348, (ELogAuthor)107, "[CombineEnsureLine] RefreshLines: endpoint null", (ReadOnlySpan<(string, object)>)buffer);
 					val.SetUIActive(false);
 				}
 				else

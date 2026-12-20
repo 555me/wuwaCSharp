@@ -21,11 +21,6 @@ public struct IJumpTalk : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IJumpTalk GetRootAsIJumpTalk(ByteBuffer _bb)
 	{
 		return GetRootAsIJumpTalk(_bb, default);
@@ -47,53 +42,5 @@ public struct IJumpTalk : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IJumpTalk> CreateIJumpTalk(FlatBufferBuilder builder, int TalkId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddTalkId(builder, TalkId);
-		return EndIJumpTalk(builder);
-	}
-
-	public static void StartIJumpTalk(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddTalkId(FlatBufferBuilder builder, int talkId)
-	{
-		builder.AddInt(0, talkId, 0);
-	}
-
-	public static Offset<IJumpTalk> EndIJumpTalk(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IJumpTalk>(builder.EndTable());
-	}
-
-	public IJumpTalkT UnPack()
-	{
-		IJumpTalkT jumpTalkT = new IJumpTalkT();
-		UnPackTo(jumpTalkT);
-		return jumpTalkT;
-	}
-
-	public void UnPackTo(IJumpTalkT _o)
-	{
-		_o.TalkId = TalkId;
-	}
-
-	public static Offset<IJumpTalk> Pack(FlatBufferBuilder builder, IJumpTalkT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIJumpTalk(builder, _o.TalkId);
 	}
 }

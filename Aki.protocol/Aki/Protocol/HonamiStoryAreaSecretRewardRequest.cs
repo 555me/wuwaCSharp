@@ -11,7 +11,7 @@ public sealed class HonamiStoryAreaSecretRewardRequest : IMessage<HonamiStoryAre
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AreaSecretIdFieldNumber = 4;
+	public const int AreaSecretIdFieldNumber = 13;
 
 	private int areaSecretId_;
 
@@ -126,7 +126,7 @@ public sealed class HonamiStoryAreaSecretRewardRequest : IMessage<HonamiStoryAre
 	{
 		if (AreaSecretId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(AreaSecretId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class HonamiStoryAreaSecretRewardRequest : IMessage<HonamiStoryAre
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,15 +13,15 @@ public sealed class PhantomInteractionUnlockNotify : IMessage<PhantomInteraction
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockIllustratedPhantomsFieldNumber = 15;
+	public const int UnlockIllustratedPhantomsFieldNumber = 1;
 
-	private static readonly FieldCodec<UnlockIllustratedPhantom> _repeated_unlockIllustratedPhantoms_codec = FieldCodec.ForMessage<UnlockIllustratedPhantom>(122u, UnlockIllustratedPhantom.Parser);
+	private static readonly FieldCodec<UnlockIllustratedPhantom> _repeated_unlockIllustratedPhantoms_codec = FieldCodec.ForMessage<UnlockIllustratedPhantom>(10u, UnlockIllustratedPhantom.Parser);
 
 	private readonly RepeatedField<UnlockIllustratedPhantom> unlockIllustratedPhantoms_ = new RepeatedField<UnlockIllustratedPhantom>();
 
-	public const int EquipedMonsterIdsFieldNumber = 14;
+	public const int EquipedMonsterIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_equipedMonsterIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_equipedMonsterIds_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> equipedMonsterIds_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class PhantomInteractionUnlockNotify : IMessage<PhantomInteraction
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		equipedMonsterIds_.WriteTo(ref output, _repeated_equipedMonsterIds_codec);
 		unlockIllustratedPhantoms_.WriteTo(ref output, _repeated_unlockIllustratedPhantoms_codec);
+		equipedMonsterIds_.WriteTo(ref output, _repeated_equipedMonsterIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,12 +184,12 @@ public sealed class PhantomInteractionUnlockNotify : IMessage<PhantomInteraction
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
-			case 114u:
-				equipedMonsterIds_.AddEntriesFrom(ref input, _repeated_equipedMonsterIds_codec);
-				break;
-			case 122u:
+			case 10u:
 				unlockIllustratedPhantoms_.AddEntriesFrom(ref input, _repeated_unlockIllustratedPhantoms_codec);
+				break;
+			case 40u:
+			case 42u:
+				equipedMonsterIds_.AddEntriesFrom(ref input, _repeated_equipedMonsterIds_codec);
 				break;
 			}
 		}

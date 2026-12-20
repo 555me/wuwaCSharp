@@ -552,7 +552,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 		JigsawState jigsawState = AllSockets[socketIndex.GetKey()];
 		if (jigsawState.State == EJigsawSocketState.Block || (jigsawState.Occupancy && (int)type != 2))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemJigsawBaseComponent.OnputDownItem] 目标位置不可用", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemJigsawBaseComponent.OnputDownItem] 目标位置不可用", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<JigsawIndex> list = new List<JigsawIndex>();
@@ -699,7 +699,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 		buffer[2] = ("Direction", Convert.ToString(item.Direction, 2));
 		buffer[3] = ("Rotation", item.Rotation);
 		buffer[4] = ("offset", list);
-		instance.Info((ELogModule)74, (ELogAuthor)32, "[SceneItemJigsawBaseComp] OnPickUpItem", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)32, "[SceneItemJigsawBaseComp] OnPickUpItem", (ReadOnlySpan<(string, object)>)buffer);
 		foreach (JigsawIndex item2 in list)
 		{
 			JigsawIndex jigsawIndex = new JigsawIndex(socketIndex.Row + item2.Row, socketIndex.Col + item2.Col);
@@ -945,7 +945,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 		val.ToPlace = (isPutDown ? 1 : 0);
 		val.PosOnBoard = val2;
 		val.PosRot = val3;
-		Net.Instance.Call((ERequestMessageId)23598, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18028, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -959,7 +959,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 			ErrorCode errCode = val6.ErrCode;
 			if ((int)errCode != 0 && (int)errCode != 1500026)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrCode, (EResponseMessageId)22601);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrCode, (EResponseMessageId)29217);
 			}
 		}), 0);
 	}
@@ -968,7 +968,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 	{
 		CommitBoardRequest val = CommitBoardRequest.Create();
 		val.BoardEntityId = CreatureDataComp.GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)22677, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28560, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1205,7 +1205,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 			RequestMoveSourceIndex = sourceIndex;
 			IsRequestingMove = true;
 		}
-		Net.Instance.Call((ERequestMessageId)26801, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26979, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1224,7 +1224,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 			ErrorCode errCode = val6.ErrCode;
 			if ((int)errCode != 0 && (int)errCode != 1500031 && (int)errCode != 1500033)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrCode, (EResponseMessageId)29380);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrCode, (EResponseMessageId)22744);
 			}
 			JigsawFoundation? config2 = Config;
 			if (config2 != null && (int)config2.CompleteCondition.Type == 3)
@@ -1842,7 +1842,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 		}
 		RenjuExitMatchedActionRequest val = RenjuExitMatchedActionRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(CreatureDataComp.GetCreatureDataId());
-		Net.Instance.Call((ERequestMessageId)25656, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18088, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1871,7 +1871,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 		}
 		RenjuResetRequest val = RenjuResetRequest.Create();
 		val.EntityId = num.Value;
-		Net.Instance.Call((ERequestMessageId)16999, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28905, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -2127,7 +2127,7 @@ public class SceneItemJigsawBaseComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("PlayerWin", TicTacToeGame?.PlayerWin ?? false);
 		buffer[1] = ("AiWin", TicTacToeGame?.AiWin ?? false);
-		instance.Info((ELogModule)74, (ELogAuthor)37, "[SceneItemJigsawBaseComponent.OnTicTacToeGameOver]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)37, "[SceneItemJigsawBaseComponent.OnTicTacToeGameOver]", (ReadOnlySpan<(string, object)>)buffer);
 		TicTacToeGameOverEvent?.Invoke(TicTacToeGame?.PlayerWin ?? false);
 	}
 

@@ -273,7 +273,7 @@ public class TsInteractionUtils : IStaticVariableResetter
 			}
 			break;
 		default:
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)19, "未定义的交互选项类型", new ReadOnlySpan<(string, object)>(("optionType", (object)option.OptionType)));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)19, "未定义的交互选项类型", new ReadOnlySpan<(string, object)>(("optionType", (object)option.OptionType)));
 			break;
 		}
 	}
@@ -304,7 +304,7 @@ public class TsInteractionUtils : IStaticVariableResetter
 		{
 			if (reason != "Unknown")
 			{
-				Log.Instance.Info((ELogModule)130, (ELogAuthor)94, "[InteractionDebug]尝试关闭交互界面", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+				Log.Instance.Info((ELogModule)133, (ELogAuthor)94, "[InteractionDebug]尝试关闭交互界面", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 			}
 			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith<bool>(UiManager.Instance.CloseViewAsync(EUiViewName.InteractionHintView), (Action<bool>)((bool _) =>
 			{
@@ -336,7 +336,7 @@ public class TsInteractionUtils : IStaticVariableResetter
 		{
 			if (WaitOpenViewName == waitOpenViewName)
 			{
-				Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "等待界面打开超时", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "等待界面打开超时", default(ReadOnlySpan<(string, object)>));
 				ClearWaitView();
 			}
 		}), 10000f, (Stat)null, (string)null, true, 1f);
@@ -433,43 +433,49 @@ public class TsInteractionUtils : IStaticVariableResetter
 	{
 		WaitEntityTask.Create("TsInteractionUtils.HandleEntityInteractByServerNotify", creatureDataId, (bool? result) =>
 		{
-			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0100: Invalid comparison between Unknown and I4
+			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0193: Invalid comparison between Unknown and I4
 			if (!result.HasValue || !result.Value)
 			{
-				Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[基础交互选项继续执行]等待实体超时", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[基础交互选项继续执行]等待实体超时", default(ReadOnlySpan<(string, object)>));
+				LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "等待实体失败，等待实体结果：" + (result?.ToString() ?? "超时"));
 			}
 			else
 			{
 				EntityHandle entity = CreatureModel.Instance.GetEntity(creatureDataId);
 				if (entity == null)
 				{
-					Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[基础交互选项继续执行]查找不到对应实体", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[基础交互选项继续执行]查找不到对应实体", default(ReadOnlySpan<(string, object)>));
+					LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "实体不存在");
 				}
 				else
 				{
 					PawnInteractNewComponent component = ((Entity)entity.Entity).GetComponent<PawnInteractNewComponent>();
 					if (component == null)
 					{
-						Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[基础交互选项继续执行]实体交互组件为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[基础交互选项继续执行]实体交互组件为空", default(ReadOnlySpan<(string, object)>));
+						LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "交互组件不存在");
 					}
 					else
 					{
 						PawnInteractController interactController = component.GetInteractController();
 						if (interactController == null)
 						{
-							Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[基础交互选项继续执行]实体交互控制器为空", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[基础交互选项继续执行]实体交互控制器为空", default(ReadOnlySpan<(string, object)>));
+							LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "交互控制器不存在");
 						}
 						else
 						{
 							CommonInteractOption optionByIndex = interactController.GetOptionByIndex(optionIndex);
 							if (optionByIndex == null)
 							{
-								Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[基础交互选项继续执行]实体当前交互选项为空", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[基础交互选项继续执行]实体当前交互选项为空", default(ReadOnlySpan<(string, object)>));
+								LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "交互选项不存在");
 							}
 							else if ((int)((IInteractOption)optionByIndex).Type.Type != 1)
 							{
-								Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[基础交互选项继续执行]实体当前交互不是行为", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[基础交互选项继续执行]实体当前交互不是行为", default(ReadOnlySpan<(string, object)>));
+								LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "交互选项不是行为");
 							}
 							else
 							{
@@ -496,24 +502,27 @@ public class TsInteractionUtils : IStaticVariableResetter
 
 	public static void HandleEntityDynamicInteractByServerNotify(ActionNotify notify, string guid)
 	{
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Invalid comparison between Unknown and I4
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Invalid comparison between Unknown and I4
 		GeneralContext generalContext = LevelGeneralContextUtil.CreateByServerContext((notify != null) ? notify.GameCtx : null);
 		if (generalContext == null)
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[动态交互选项继续执行]上下文缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[动态交互选项继续执行]上下文缺失", default(ReadOnlySpan<(string, object)>));
+			LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "动态交互上下文缺失");
 			return;
 		}
 		InteractionModel instance = InteractionModel.Instance;
 		IInteractOption dynamicConfig = instance.GetDynamicConfig(guid);
 		if (dynamicConfig == null)
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[动态交互选项继续执行]动态交互选项为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[动态交互选项继续执行]动态交互选项为空", default(ReadOnlySpan<(string, object)>));
+			LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "动态交互选项不存在 Guid：" + guid);
 			return;
 		}
 		if ((int)dynamicConfig.Type.Type != 1)
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "[动态交互选项继续执行]动态交互选项不是行为", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "[动态交互选项继续执行]动态交互选项不是行为", default(ReadOnlySpan<(string, object)>));
+			LevelGeneralController.Instance.HandleServerActionUnavailable(notify, "动态交互选项不是行为 Guid：" + guid);
 			return;
 		}
 		if (generalContext is EntityContext)
@@ -532,7 +541,7 @@ public class TsInteractionUtils : IStaticVariableResetter
 	{
 		if (option == null)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)94, "[执行交互] 未提供交互选项信息", new ReadOnlySpan<(string, object)>(("EntityId", (object)controller.InteractEntity.EntityId)));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)94, "[执行交互] 未提供交互选项信息", new ReadOnlySpan<(string, object)>(("EntityId", (object)controller.InteractEntity.EntityId)));
 			return 0;
 		}
 		if (((IInteractOption)option).ConfirmBox != null)
@@ -612,6 +621,95 @@ public class TsInteractionUtils : IStaticVariableResetter
 					return true;
 				}
 			}
+		}
+		return false;
+	}
+
+	public static bool CheckOptionUnlockType(int optionInstanceId, PawnInteractController controller, bool isInMech)
+	{
+		CommonInteractOption commonInteractOption = null;
+		commonInteractOption = ((optionInstanceId <= -1) ? controller.GetInteractiveOption() : controller.GetOptionByInstanceId(optionInstanceId));
+		if (commonInteractOption == null)
+		{
+			return false;
+		}
+		if (commonInteractOption.CustomOptionType == ECustomOptionType.BreakWeakness || commonInteractOption.CustomOptionType == ECustomOptionType.Execution)
+		{
+			return true;
+		}
+		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+		if (getCurrentEntity == null)
+		{
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)94, "[CheckOptionUnlockType]无法获取当前角色", default(ReadOnlySpan<(string, object)>));
+			return false;
+		}
+		BaseTagComponent component = ((Entity)getCurrentEntity.Entity).GetComponent<BaseTagComponent>();
+		if (component == null)
+		{
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)94, "[CheckOptionUnlockType]无法获取当前角色Tag组件", default(ReadOnlySpan<(string, object)>));
+			return false;
+		}
+		bool flag = ((IInteractOption)commonInteractOption).OptionUnlockTypeList?.Contains((EOptionUnlockType)0) ?? false;
+		bool flag2 = flag && (((IInteractOption)commonInteractOption).OptionUnlockTypeList?.Contains((EOptionUnlockType)1) ?? false);
+		List<EOptionUnlockType> optionUnlockTypeList = ((IInteractOption)commonInteractOption).OptionUnlockTypeList;
+		bool flag3 = (optionUnlockTypeList != null && optionUnlockTypeList.Contains((EOptionUnlockType)2)) || (((IInteractOption)commonInteractOption).OptionUnlockTypeList?.Contains((EOptionUnlockType)3) ?? false);
+		bool flag4 = component.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]) || component.HasTag(MechaWaterComponent.WaterTagId);
+		bool flag5 = component.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲悬浮"]);
+		bool flag6 = component.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲喷射飞行"]);
+		bool isPlayerTurnAround = controller.IsPlayerTurnAround;
+		bool flag7 = (isPlayerTurnAround & flag4) && !flag3;
+		bool flag8 = isInMech && !flag;
+		bool flag9 = (isInMech & flag & flag6) && !flag2;
+		bool flag10 = !isInMech || (flag && ((!flag6) ? flag5 : flag2));
+		if (!flag7 & flag10)
+		{
+			return true;
+		}
+		List<string> list = new List<string>(2);
+		if (flag7)
+		{
+			list.Add("需要转身的水中状态未配置InWater或OnWaterSurfaceSwimming");
+		}
+		if (flag8)
+		{
+			list.Add("机甲状态未配置OnMecha");
+		}
+		else if (flag9)
+		{
+			list.Add("机甲喷射飞行状态未配置OnMechaJetFlight");
+		}
+		else if ((isInMech & flag) && !flag5 && !flag6)
+		{
+			list.Add("当前机甲状态不是悬浮或喷射飞行");
+		}
+		if (list.Count == 0)
+		{
+			list.Add("未知解锁条件");
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray7<(string, object)> buffer = default;
+		buffer[0] = ("OptionInstanceId", optionInstanceId);
+		buffer[1] = ("BlockReason", string.Join("；", list));
+		buffer[2] = ("IsInMech", isInMech);
+		buffer[3] = ("IsInWater", flag4);
+		buffer[4] = ("RequiresPlayerTurnAround", isPlayerTurnAround);
+		buffer[5] = ("IsHover", flag5);
+		buffer[6] = ("IsJetFlight", flag6);
+		instance.Info((ELogModule)133, (ELogAuthor)94, "[CheckOptionUnlockType]选项解锁条件未满足，拦截交互", (ReadOnlySpan<(string, object)>)buffer);
+		if (flag7)
+		{
+			string localTextNew = ConfigMultiTextLang.GetLocalTextNew("Text_InstanceDungeonShieldViewCantOpen_Text", (string)null);
+			GenericPromptController.Instance.ShowPromptByItsType(EPromptSubViewType.FloatLinePrompt, null, null, new object[1] { localTextNew });
+		}
+		else if (flag8)
+		{
+			string localTextNew2 = ConfigMultiTextLang.GetLocalTextNew("NoMechaInteract", (string)null);
+			GenericPromptController.Instance.ShowPromptByItsType(EPromptSubViewType.FloatLinePrompt, null, null, new object[1] { localTextNew2 });
+		}
+		else if (flag9)
+		{
+			string localTextNew3 = ConfigMultiTextLang.GetLocalTextNew("InteractProhibitTips_Motor", (string)null);
+			GenericPromptController.Instance.ShowPromptByItsType(EPromptSubViewType.FloatLinePrompt, null, null, new object[1] { localTextNew3 });
 		}
 		return false;
 	}

@@ -61,14 +61,14 @@ public class MotorcycleRailMoveUtils : Singleton
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Source", logSource);
 					buffer[1] = ("CheckerIndex", i);
-					instance.Info((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveUtils] ExecCheckList not pass", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveUtils] ExecCheckList not pass", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				return false;
 			}
 		}
 		if (bEnableLog)
 		{
-			Log.Instance.Info((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveUtils] ExecCheckList pass", new ReadOnlySpan<(string, object)>(("Source", (object)logSource)));
+			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveUtils] ExecCheckList pass", new ReadOnlySpan<(string, object)>(("Source", (object)logSource)));
 		}
 		return true;
 	}
@@ -369,7 +369,7 @@ public class MotorcycleRailMoveUtils : Singleton
 		SMotorRailMoveConfig sMotorRailMoveConfig = ueConfigGetter(targetRowName);
 		if ((UnrealScriptStructProxy)(object)sMotorRailMoveConfig == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveUtils] UpdateRailMoveConfig失败，找不到对应行的数据", new ReadOnlySpan<(string, object)>(("targetRowName", (object)targetRowName)));
+			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveUtils] UpdateRailMoveConfig失败，找不到对应行的数据", new ReadOnlySpan<(string, object)>(("targetRowName", (object)targetRowName)));
 		}
 		else
 		{

@@ -21,11 +21,6 @@ public struct ITakePhoto2TargetCameraDistanceCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITakePhoto2TargetCameraDistanceCondition GetRootAsITakePhoto2TargetCameraDistanceCondition(ByteBuffer _bb)
 	{
 		return GetRootAsITakePhoto2TargetCameraDistanceCondition(_bb, default);
@@ -47,53 +42,5 @@ public struct ITakePhoto2TargetCameraDistanceCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITakePhoto2TargetCameraDistanceCondition> CreateITakePhoto2TargetCameraDistanceCondition(FlatBufferBuilder builder, int MaxDistance = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddMaxDistance(builder, MaxDistance);
-		return EndITakePhoto2TargetCameraDistanceCondition(builder);
-	}
-
-	public static void StartITakePhoto2TargetCameraDistanceCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddMaxDistance(FlatBufferBuilder builder, int maxDistance)
-	{
-		builder.AddInt(0, maxDistance, 0);
-	}
-
-	public static Offset<ITakePhoto2TargetCameraDistanceCondition> EndITakePhoto2TargetCameraDistanceCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITakePhoto2TargetCameraDistanceCondition>(builder.EndTable());
-	}
-
-	public ITakePhoto2TargetCameraDistanceConditionT UnPack()
-	{
-		ITakePhoto2TargetCameraDistanceConditionT takePhoto2TargetCameraDistanceConditionT = new ITakePhoto2TargetCameraDistanceConditionT();
-		UnPackTo(takePhoto2TargetCameraDistanceConditionT);
-		return takePhoto2TargetCameraDistanceConditionT;
-	}
-
-	public void UnPackTo(ITakePhoto2TargetCameraDistanceConditionT _o)
-	{
-		_o.MaxDistance = MaxDistance;
-	}
-
-	public static Offset<ITakePhoto2TargetCameraDistanceCondition> Pack(FlatBufferBuilder builder, ITakePhoto2TargetCameraDistanceConditionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITakePhoto2TargetCameraDistanceCondition(builder, _o.MaxDistance);
 	}
 }

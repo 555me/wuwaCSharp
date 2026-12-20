@@ -37,8 +37,7 @@ public class ExpressionTreeModel : ModelBase
 		{
 			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Invalid comparison between Unknown and I4
-			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
 			if (args.Length < 2 || !args[0].TryGetEntity(out Entity value) || value == null)
 			{
 				AddContextError(context, "GetAttr函数执行失败: entity为空或不是有效实体");
@@ -49,8 +48,8 @@ public class ExpressionTreeModel : ModelBase
 				AddContextError(context, $"GetAttr函数执行失败: attrId不合法 {args[1]}");
 				return TFormulaValue.FromDouble(0.0);
 			}
-			EAttributeType val = (EAttributeType)value2;
-			if ((int)val <= 0 || value2 >= 143)
+			EAttributeType attrId = (EAttributeType)value2;
+			if (!CharacterAttributeTypes.IsValidAttributeId(attrId))
 			{
 				AddContextError(context, $"GetAttr函数执行失败: attrId不合法 {value2}");
 				return TFormulaValue.FromDouble(0.0);
@@ -61,7 +60,7 @@ public class ExpressionTreeModel : ModelBase
 				AddContextError(context, $"GetAttr函数执行失败: 获取实体属性组件失败 实体ID{((ObjectBase)value).Id}");
 				return TFormulaValue.FromDouble(0.0);
 			}
-			return TFormulaValue.FromDouble(Math.Floor(component.GetCurrentValue(val)));
+			return TFormulaValue.FromDouble(Math.Floor(component.GetCurrentValue(attrId)));
 		};
 		_builtinFunc["HasAnyTag"] = (IExpressionContext context, TFormulaValue[] args) =>
 		{

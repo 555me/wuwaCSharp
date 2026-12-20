@@ -4,5 +4,6 @@ public enum IAirWallSpawnMode_Union : byte
 {
 	NONE,
 	IAirWallSpawnMode,
-	IAirWallWholeSpawnMode
+	IAirWallWholeSpawnMode,
+	IAirWallChannelSpawnMode
 }

@@ -222,7 +222,7 @@ public class SignalDeviceModel : ModelBase
 			UiGamePlayRequest val = UiGamePlayRequest.Create();
 			val.GamePlayKey = "0";
 			val.Type = (UiGamePlayType)4;
-			Net.Instance.Call((ERequestMessageId)24744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? val2) =>
+			Net.Instance.Call((ERequestMessageId)15059, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? val2) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0006: Unknown result type (might be due to invalid IL or missing references)

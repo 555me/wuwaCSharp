@@ -73,11 +73,6 @@ public struct ITrackTipsActor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITrackTipsActor GetRootAsITrackTipsActor(ByteBuffer _bb)
 	{
 		return GetRootAsITrackTipsActor(_bb, default);
@@ -99,81 +94,5 @@ public struct ITrackTipsActor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITrackTipsActor> CreateITrackTipsActor(FlatBufferBuilder builder, ETipsActorType Type = ETipsActorType.Sphere, ETipsActorColorType ColorType = ETipsActorColorType.Inner, int EntityId = 0, float Width = 0f, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddWidth(builder, Width);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		AddColorType(builder, ColorType);
-		AddType(builder, Type);
-		return EndITrackTipsActor(builder);
-	}
-
-	public static void StartITrackTipsActor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETipsActorType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddColorType(FlatBufferBuilder builder, ETipsActorColorType colorType)
-	{
-		builder.AddByte(1, (byte)colorType, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(2, entityId, 0);
-	}
-
-	public static void AddWidth(FlatBufferBuilder builder, float width)
-	{
-		builder.AddFloat(3, width, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<ITrackTipsActor> EndITrackTipsActor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITrackTipsActor>(builder.EndTable());
-	}
-
-	public ITrackTipsActorT UnPack()
-	{
-		ITrackTipsActorT trackTipsActorT = new ITrackTipsActorT();
-		UnPackTo(trackTipsActorT);
-		return trackTipsActorT;
-	}
-
-	public void UnPackTo(ITrackTipsActorT _o)
-	{
-		_o.Type = Type;
-		_o.ColorType = ColorType;
-		_o.EntityId = EntityId;
-		_o.Width = Width;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ITrackTipsActor> Pack(FlatBufferBuilder builder, ITrackTipsActorT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITrackTipsActor(builder, _o.Type, _o.ColorType, _o.EntityId, _o.Width, _o.NullMask);
 	}
 }

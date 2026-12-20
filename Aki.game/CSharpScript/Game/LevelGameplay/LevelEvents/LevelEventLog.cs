@@ -18,13 +18,13 @@ public class LevelEventLog : LevelEventBase
 			switch (val.Level)
 			{
 			case "Warn":
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)7, val.Content, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)7, val.Content, default(ReadOnlySpan<(string, object)>));
 				break;
 			case "Info":
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)7, val.Content, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)7, val.Content, default(ReadOnlySpan<(string, object)>));
 				break;
 			case "Error":
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)7, val.Content, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)7, val.Content, default(ReadOnlySpan<(string, object)>));
 				break;
 			}
 		}

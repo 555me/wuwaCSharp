@@ -16,14 +16,51 @@ public class AiStateMachineConditionTag(AiStateMachineTransition transition, Com
 	{
 		TagId = condition.CondTag.TagId;
 		TagName = condition.CondTag.TagName;
-		Handle = Node.TagComponent.ListenForTagAddOrRemove(TagId, OnTagChange);
-		ResultSelf = Node.TagComponent.HasTag(TagId);
+		if (Node.IsAnyStateNode)
+		{
+			RegisterTagListener();
+		}
+		UpdateResult();
 		return true;
+	}
+
+	private void RegisterTagListener()
+	{
+		if (Handle == null)
+		{
+			Handle = Node.TagComponent.ListenForTagAddOrRemove(TagId, OnTagChange);
+		}
+	}
+
+	private void UnregisterTagListener()
+	{
+		if (Handle != null)
+		{
+			Handle.EndTask();
+			Handle = null;
+		}
+	}
+
+	private void UpdateResult()
+	{
+		ResultSelf = Node.TagComponent.HasTag(TagId);
 	}
 
 	protected override void OnEnter()
 	{
-		ResultSelf = Node.TagComponent.HasTag(TagId);
+		if (!Node.IsAnyStateNode)
+		{
+			RegisterTagListener();
+		}
+		UpdateResult();
+	}
+
+	protected override void OnExit()
+	{
+		if (!Node.IsAnyStateNode)
+		{
+			UnregisterTagListener();
+		}
 	}
 
 	private void OnTagChange(int tagId, bool tagExists)
@@ -38,8 +75,7 @@ public class AiStateMachineConditionTag(AiStateMachineTransition transition, Com
 
 	protected override void OnClear()
 	{
-		Handle.EndTask();
-		Handle = null;
+		UnregisterTagListener();
 	}
 
 	public override void ToString(StringBuilder outBuilder, int depth = 0)

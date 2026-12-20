@@ -48,7 +48,7 @@ public class LevelListenerCenter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ListenerId", item);
 				buffer[1] = ("Listener", ActiveListenersMap[item]?.GetType().Name);
-				instance.Warn((ELogModule)297, (ELogAuthor)40, "检测到有监听器未取消监听, 保底取消", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)300, (ELogAuthor)40, "检测到有监听器未取消监听, 保底取消", (ReadOnlySpan<(string, object)>)buffer);
 				UnListenTo(item);
 			}
 		}
@@ -63,6 +63,7 @@ public class LevelListenerCenter
 	private static void RegisterListeners()
 	{
 		RegisterListener(ELevelListener.ConditionCheckClientEvent, () => new LevelConditionListenerCheckClientEvent());
+		RegisterListener(ELevelListener.ConditionCheckIsInRideFlyingCarGameplay, () => new LevelConditionListenerCheckIsInRideFlyingCarGameplay());
 		RegisterListener(ELevelListener.ConditionCheckIsInDragActorPlay, () => new LevelConditionListenerCheckIsInDragActorPlay());
 		RegisterListener(ELevelListener.ConditionCheckMusicBeatsEvent, () => new LevelConditionListenerCheckMusicBeatsEvent());
 		RegisterListener(ELevelListener.ConditionCheckSceneItemDirection, () => new LevelConditionListenerCheckSceneItemDirection());
@@ -73,38 +74,45 @@ public class LevelListenerCenter
 		RegisterListener(ELevelListener.ConditionCheckFollowShooterActive, () => new LevelConditionListenerCheckFollowShooterActive());
 		RegisterListener(ELevelListener.ConditionCheckEntityPerformanceType, () => new LevelConditionListenerCheckEntityPerformanceType());
 		RegisterListener(ELevelListener.ConditionCheckIsInDollGrabGamePlay, () => new LevelConditionListenerCheckDollGrabMachineGameplay());
+		RegisterListener(ELevelListener.ConditionCheckIsInDartGameplay, () => new LevelConditionListenerCheckIsInDartGameplay());
+		RegisterListener(ELevelListener.ConditionCheckIsInFrequencyManifest, () => new LevelConditionListenerCheckIsInFrequencyManifest());
 		RegisterListener(ELevelListener.ConditionCheckEntitySelfDirection, () => new LevelConditionListenerCheckEntitySelfDirection());
 		RegisterListener(ELevelListener.ConditionCheckGameplayTag, () => new LevelConditionListenerCheckGameplayTag());
+		RegisterListener(ELevelListener.ConditionCheckPreloadComplete, () => new LevelConditionListenerCheckPreloadComplete());
 		RegisterListener(ELevelListener.ConditionCheckElementalWaterBoxStagnationSeq, () => new LevelConditionListenerCheckElementalWaterBoxStagnationSeq());
 		RegisterListener(ELevelListener.ConditionCheckIsTargetHoldElementalBox, () => new LevelConditionListenerCheckIsTargetHoldElementalBox());
-		AssociateConditionToListener((ECondition)85, ELevelListener.ConditionCheckClientEvent);
-		AssociateConditionToListener((ECondition)134, ELevelListener.ConditionCheckIsInDragActorPlay);
-		AssociateConditionToListener((ECondition)98, ELevelListener.ConditionCheckMusicBeatsEvent);
+		AssociateConditionToListener((ECondition)86, ELevelListener.ConditionCheckClientEvent);
+		AssociateConditionToListener((ECondition)139, ELevelListener.ConditionCheckIsInRideFlyingCarGameplay);
+		AssociateConditionToListener((ECondition)135, ELevelListener.ConditionCheckIsInDragActorPlay);
+		AssociateConditionToListener((ECondition)99, ELevelListener.ConditionCheckMusicBeatsEvent);
 		AssociateConditionToListener((ECondition)53, ELevelListener.ConditionCheckSceneItemDirection);
 		AssociateConditionToListener((ECondition)4, ELevelListener.ConditionCompareEntityState);
 		AssociateConditionToListener((ECondition)9, ELevelListener.ConditionCompareEntityState);
 		AssociateConditionToListener((ECondition)0, ELevelListener.ConditionCompareVar);
 		AssociateConditionToListener((ECondition)49, ELevelListener.ConditionCheckEntitiesExist);
-		AssociateConditionToListener((ECondition)63, ELevelListener.ConditionCheckEntityHasSceneItemAttributeTag);
+		AssociateConditionToListener((ECondition)64, ELevelListener.ConditionCheckEntityHasSceneItemAttributeTag);
 		AssociateConditionToListener((ECondition)30, ELevelListener.ConditionCheckFollowShooterActive);
-		AssociateConditionToListener((ECondition)138, ELevelListener.ConditionCheckEntityPerformanceType);
-		AssociateConditionToListener((ECondition)135, ELevelListener.ConditionCheckIsInDollGrabGamePlay);
-		AssociateConditionToListener((ECondition)124, ELevelListener.ConditionCheckEntitySelfDirection);
+		AssociateConditionToListener((ECondition)141, ELevelListener.ConditionCheckEntityPerformanceType);
+		AssociateConditionToListener((ECondition)136, ELevelListener.ConditionCheckIsInDollGrabGamePlay);
+		AssociateConditionToListener((ECondition)137, ELevelListener.ConditionCheckIsInDartGameplay);
+		AssociateConditionToListener((ECondition)159, ELevelListener.ConditionCheckIsInFrequencyManifest);
+		AssociateConditionToListener((ECondition)125, ELevelListener.ConditionCheckEntitySelfDirection);
 		AssociateConditionToListener((ECondition)42, ELevelListener.ConditionCheckGameplayTag);
-		AssociateConditionToListener((ECondition)148, ELevelListener.ConditionCheckElementalWaterBoxStagnationSeq);
-		AssociateConditionToListener((ECondition)141, ELevelListener.ConditionCheckIsTargetHoldElementalBox);
+		AssociateConditionToListener((ECondition)78, ELevelListener.ConditionCheckPreloadComplete);
+		AssociateConditionToListener((ECondition)151, ELevelListener.ConditionCheckElementalWaterBoxStagnationSeq);
+		AssociateConditionToListener((ECondition)144, ELevelListener.ConditionCheckIsTargetHoldElementalBox);
 	}
 
 	private static void RegisterListener<T>(ELevelListener listenerType, Func<T> listenerCtor) where T : LevelListenerBase
 	{
 		if (ListenersRegistry == null || ListenerTemplatesMap == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "注册监听失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "注册监听失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
 			return;
 		}
 		if (ListenersRegistry.ContainsKey(listenerType))
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "注册监听失败: 监听已注册过", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "注册监听失败: 监听已注册过", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
 			return;
 		}
 		T val = listenerCtor();
@@ -126,7 +134,7 @@ public class LevelListenerCenter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ConditionType", conditionType);
 			buffer[1] = ("ListenerType", listenerType);
-			instance.Warn((ELogModule)297, (ELogAuthor)40, "关联条件与监听失败: 容器未初始化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)300, (ELogAuthor)40, "关联条件与监听失败: 容器未初始化", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!ListenersRegistry.ContainsKey(listenerType))
 		{
@@ -134,7 +142,7 @@ public class LevelListenerCenter
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("ConditionType", conditionType);
 			buffer2[1] = ("ListenerType", listenerType);
-			instance2.Warn((ELogModule)297, (ELogAuthor)40, "关联条件与监听失败: 监听本身尚未注册", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)300, (ELogAuthor)40, "关联条件与监听失败: 监听本身尚未注册", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else if (ConditionListenersRegistry.ContainsKey(conditionType))
 		{
@@ -143,7 +151,7 @@ public class LevelListenerCenter
 			buffer3[0] = ("ConditionType", conditionType);
 			buffer3[1] = ("ListenerType", listenerType);
 			buffer3[2] = ("ExistedListenerType", ConditionListenersRegistry[conditionType]);
-			instance3.Warn((ELogModule)297, (ELogAuthor)40, "关联条件与监听失败: 条件已关联过监听", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)300, (ELogAuthor)40, "关联条件与监听失败: 条件已关联过监听", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 		else
 		{
@@ -155,12 +163,12 @@ public class LevelListenerCenter
 	{
 		if (ListenersRegistry == null || FreeListenersPool == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "获取监听器失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "获取监听器失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
 			return null;
 		}
 		if (!ListenersRegistry.TryGetValue(listenerType, out Func<LevelListenerBase> value))
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "获取监听器失败: 找不到Constructor", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "获取监听器失败: 找不到Constructor", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
 			return null;
 		}
 		LevelListenerBase levelListenerBase = null;
@@ -188,12 +196,12 @@ public class LevelListenerCenter
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 		if (ConditionListenersRegistry == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "获取条件对应的监听器失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "获取条件对应的监听器失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
 			return null;
 		}
 		if (!ConditionListenersRegistry.TryGetValue(conditionType, out var value))
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "获取条件对应的监听器失败: 条件未注册监听器", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "获取条件对应的监听器失败: 条件未注册监听器", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
 			return null;
 		}
 		return GetListener(value) as T;
@@ -203,17 +211,17 @@ public class LevelListenerCenter
 	{
 		if (listener == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "释放监听器失败: 监听器不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "释放监听器失败: 监听器不合法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (listener.IsListening)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "释放监听器时, 发现监听器尚未取消监听", new ReadOnlySpan<(string, object)>(("Listener", (object)listener.GetType().Name)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "释放监听器时, 发现监听器尚未取消监听", new ReadOnlySpan<(string, object)>(("Listener", (object)listener.GetType().Name)));
 			listener.UnListen();
 		}
 		if (!ClearListener(listener))
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "清理监听器失败, 不回池", new ReadOnlySpan<(string, object)>(("Listener", (object)listener.GetType().Name)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "清理监听器失败, 不回池", new ReadOnlySpan<(string, object)>(("Listener", (object)listener.GetType().Name)));
 		}
 		else if (FreeListenersPool != null)
 		{
@@ -231,13 +239,13 @@ public class LevelListenerCenter
 	{
 		if (ListenerTemplatesMap == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "清理监听器失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("Listener", (object)listener.GetType().Name)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "清理监听器失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("Listener", (object)listener.GetType().Name)));
 			return false;
 		}
 		string name = listener.GetType().Name;
 		if (!ListenerTemplatesMap.TryGetValue(name, out LevelListenerBase value) || !(value is T listenerTemplate))
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "清理监听器失败: 找不到对应的监听器模板", new ReadOnlySpan<(string, object)>(("Listener", (object)name)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "清理监听器失败: 找不到对应的监听器模板", new ReadOnlySpan<(string, object)>(("Listener", (object)name)));
 			return false;
 		}
 		return LevelListenerUtils.ClearListener(listener, listenerTemplate);
@@ -247,13 +255,13 @@ public class LevelListenerCenter
 	{
 		if (ActiveListenersMap == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "开始监听失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "开始监听失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
 			return 0;
 		}
 		LevelListenerBase listener = GetListener(listenerType);
 		if (listener == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "开始监听失败: 获取监听器出错", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "开始监听失败: 获取监听器出错", new ReadOnlySpan<(string, object)>(("ListenerType", (object)listenerType)));
 			return 0;
 		}
 		listener.Listen(listeningInfo, callback, context, otherParams);
@@ -269,13 +277,13 @@ public class LevelListenerCenter
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		if (ActiveListenersMap == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "开始监听失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "开始监听失败: 容器未初始化", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
 			return 0;
 		}
 		LevelListenerBase listenerForCondition = GetListenerForCondition<LevelListenerBase>(conditionType);
 		if (listenerForCondition == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "开始监听失败: 获取监听器出错", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "开始监听失败: 获取监听器出错", new ReadOnlySpan<(string, object)>(("ConditionType", (object)conditionType)));
 			return 0;
 		}
 		listenerForCondition.Listen(listeningInfo, callback, context, otherParams);
@@ -293,7 +301,7 @@ public class LevelListenerCenter
 		}
 		if (value == null)
 		{
-			Log.Instance.Warn((ELogModule)297, (ELogAuthor)40, "取消监听失败: 获取监听器出错", new ReadOnlySpan<(string, object)>(("ListenerId", (object)listenerId)));
+			Log.Instance.Warn((ELogModule)300, (ELogAuthor)40, "取消监听失败: 获取监听器出错", new ReadOnlySpan<(string, object)>(("ListenerId", (object)listenerId)));
 			return;
 		}
 		value.UnListen();

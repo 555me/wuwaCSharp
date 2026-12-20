@@ -13,21 +13,21 @@ public sealed class DangoBrawlShopComposeRequest : IMessage<DangoBrawlShopCompos
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemUidsFieldNumber = 13;
+	public const int ItemUidsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_itemUids_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_itemUids_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> itemUids_ = new RepeatedField<int>();
 
-	public const int ToBenchFieldNumber = 3;
+	public const int ToBenchFieldNumber = 8;
 
 	private bool toBench_;
 
-	public const int SlotFieldNumber = 1;
+	public const int SlotFieldNumber = 12;
 
 	private DangoBrawlBagSlotInfo slot_;
 
-	public const int DangoBrawlItemComposeIdFieldNumber = 6;
+	public const int DangoBrawlItemComposeIdFieldNumber = 13;
 
 	private int dangoBrawlItemComposeId_;
 
@@ -196,22 +196,22 @@ public sealed class DangoBrawlShopComposeRequest : IMessage<DangoBrawlShopCompos
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (slot_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)Slot);
-		}
+		itemUids_.WriteTo(ref output, _repeated_itemUids_codec);
 		if (ToBench)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(ToBench);
+		}
+		if (slot_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)Slot);
 		}
 		if (DangoBrawlItemComposeId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(DangoBrawlItemComposeId);
 		}
-		itemUids_.WriteTo(ref output, _repeated_itemUids_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -290,22 +290,22 @@ public sealed class DangoBrawlShopComposeRequest : IMessage<DangoBrawlShopCompos
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 24u:
+			case 26u:
+				itemUids_.AddEntriesFrom(ref input, _repeated_itemUids_codec);
+				break;
+			case 64u:
+				ToBench = input.ReadBool();
+				break;
+			case 98u:
 				if (slot_ == null)
 				{
 					Slot = new DangoBrawlBagSlotInfo();
 				}
 				input.ReadMessage((IMessage)(object)Slot);
 				break;
-			case 24u:
-				ToBench = input.ReadBool();
-				break;
-			case 48u:
-				DangoBrawlItemComposeId = input.ReadInt32();
-				break;
 			case 104u:
-			case 106u:
-				itemUids_.AddEntriesFrom(ref input, _repeated_itemUids_codec);
+				DangoBrawlItemComposeId = input.ReadInt32();
 				break;
 			}
 		}

@@ -482,11 +482,11 @@ public class KscSubControllerBase
 		{
 			if (error != null)
 			{
-				Log.Instance.ErrorWithStack((ELogModule)144, (ELogAuthor)17, "Preload异常", error, new ReadOnlySpan<(string, object)>(("error", (object)error.Message)));
+				Log.Instance.ErrorWithStack((ELogModule)147, (ELogAuthor)17, "Preload异常", error, new ReadOnlySpan<(string, object)>(("error", (object)error.Message)));
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)144, (ELogAuthor)17, "Preload异常", new ReadOnlySpan<(string, object)>(("error", (object)error)));
+				Log.Instance.Error((ELogModule)147, (ELogAuthor)17, "Preload异常", new ReadOnlySpan<(string, object)>(("error", (object)error)));
 			}
 			promise.SetResult(false);
 		}), true);

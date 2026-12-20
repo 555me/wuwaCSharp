@@ -81,7 +81,7 @@ public class FlowActionPlaySequenceData : FlowActionBase
 					_003CfinalPos_003E5__2 = ((num3 >= 0) ? SequenceModel.Instance.CurFinalPos[num3] : null);
 					if (num3 > 0 && _003CfinalPos_003E5__2 == null)
 					{
-						Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "SequenceData内缺失FinalPos", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "SequenceData内缺失FinalPos", default(ReadOnlySpan<(string, object)>));
 					}
 					SequenceController.Instance.ManualFinish();
 					val3 = PlotController.Instance.CheckSwitchSubLevel();

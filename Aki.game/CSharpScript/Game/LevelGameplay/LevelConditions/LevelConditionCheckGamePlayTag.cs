@@ -7,42 +7,64 @@ public class LevelConditionCheckGamePlayTag : LevelConditionBase
 {
 	public override bool CheckNew(ICondition2 inConditionInfo, AActor? inTrigger, params object[] eventArgs)
 	{
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Invalid comparison between Unknown and I4
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Invalid comparison between Unknown and I4
 		ICheckGameplayTagCondition val = (ICheckGameplayTagCondition)(object)((inConditionInfo is ICheckGameplayTagCondition) ? inConditionInfo : null);
 		if (val == null)
 		{
 			return false;
 		}
-		EntityContext entityContext = ((eventArgs.Length != 0) ? (eventArgs[0] as GeneralContext) : null) as EntityContext;
+		GeneralContext generalContext = ((eventArgs.Length != 0) ? (eventArgs[0] as GeneralContext) : null);
+		EntityContext entityContext2;
+		if (generalContext is EntityContext entityContext)
+		{
+			entityContext2 = entityContext;
+		}
+		else
+		{
+			entityContext2 = ((!(generalContext is CombinationContext combinationContext)) ? null : combinationContext.GetContextByType<EntityContext>(EGeneralContextType.Entity));
+		}
+		EntityContext entityContext3 = entityContext2;
 		Entity val2 = null;
-		if (entityContext != null && entityContext.Type == EGeneralContextType.Entity && entityContext.EntityId.GetValueOrDefault() != 0)
+		ITargetEntityType target = val.Target;
+		ITargetEntity val3 = (ITargetEntity)(object)((target is ITargetEntity) ? target : null);
+		if (val3 == null)
 		{
-			val2 = (Entity)(object)SceneTeamModel.Instance.GetTeamItem(entityContext.EntityId.Value, new GetTeamItemOptions
+			if (target is IPlayerEntity)
 			{
-				ParamType = ETeamParamType.EntityId
-			})?.EntityHandle?.Entity;
+				if (entityContext3 != null)
+				{
+					EGeneralContextType? type = entityContext3.Type;
+					if (type.HasValue && type == EGeneralContextType.Entity && entityContext3.EntityId.GetValueOrDefault() != 0)
+					{
+						val2 = (Entity)(object)SceneTeamModel.Instance.GetTeamItem(entityContext3.EntityId.Value, new GetTeamItemOptions
+						{
+							ParamType = ETeamParamType.EntityId
+						})?.EntityHandle?.Entity;
+					}
+				}
+				if (val2 == null)
+				{
+					val2 = (Entity)(object)SceneTeamModel.Instance.GetCurrentEntity?.Entity;
+				}
+			}
 		}
-		if (val2 == null)
+		else
 		{
-			val2 = (Entity)(object)SceneTeamModel.Instance.GetCurrentEntity?.Entity;
+			val2 = (Entity)(object)CreatureModel.Instance.GetEntityByPbDataId(val3.EntityId)?.Entity;
 		}
-		if (val2 == null)
-		{
-			return false;
-		}
-		BaseTagComponent component = val2.GetComponent<BaseTagComponent>();
-		if (component == null)
+		BaseTagComponent baseTagComponent = ((val2 != null) ? val2.GetComponent<BaseTagComponent>() : null);
+		if (baseTagComponent == null)
 		{
 			return false;
 		}
 		int tagIdByName = GameplayTagUtils.GetTagIdByName(val.GameplayTag);
-		if ((int)val.Compare == 0 && component.HasTag(tagIdByName))
+		if ((int)val.Compare == 0 && baseTagComponent.HasTag(tagIdByName))
 		{
 			return true;
 		}
-		if ((int)val.Compare == 1 && !component.HasTag(tagIdByName))
+		if ((int)val.Compare == 1 && !baseTagComponent.HasTag(tagIdByName))
 		{
 			return true;
 		}

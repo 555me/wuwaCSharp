@@ -53,12 +53,12 @@ public class BlackScreenTransitionView : BlackScreenViewBase
 	{
 		if (sequenceName == ShowAnimType)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)10, "开始动画结束", new ReadOnlySpan<(string, object)>(("动画名称", (object)sequenceName)));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)10, "开始动画结束", new ReadOnlySpan<(string, object)>(("动画名称", (object)sequenceName)));
 			FinishShowPromise();
 		}
 		else if (sequenceName == HideAnimType)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)10, "关闭动画结束", new ReadOnlySpan<(string, object)>(("动画名称", (object)sequenceName)));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)10, "关闭动画结束", new ReadOnlySpan<(string, object)>(("动画名称", (object)sequenceName)));
 			FinishHidePromise();
 			((UUIItem)GetTexture(0)).SetAlpha(1f);
 			SetUiActive(visibility: false);
@@ -67,14 +67,14 @@ public class BlackScreenTransitionView : BlackScreenViewBase
 
 	private void ShowWithOutAnimDelegate()
 	{
-		Log.Instance.Info((ELogModule)215, (ELogAuthor)10, "开始显示黑屏", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)10, "开始显示黑屏", default(ReadOnlySpan<(string, object)>));
 		SetUiActive(visibility: true);
 		FinishShowPromise();
 	}
 
 	private void ShowDelegate()
 	{
-		Log.Instance.Info((ELogModule)215, (ELogAuthor)10, "开始显示黑屏", new ReadOnlySpan<(string, object)>(("动画名称", (object)ShowAnimType)));
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)10, "开始显示黑屏", new ReadOnlySpan<(string, object)>(("动画名称", (object)ShowAnimType)));
 		SetUiActive(visibility: true);
 		LevelSequencePlayer?.PlayLevelSequenceByName(ShowAnimType);
 	}
@@ -82,7 +82,7 @@ public class BlackScreenTransitionView : BlackScreenViewBase
 	private void HideWithOutAnimDelegate()
 	{
 		LevelSequencePlayer?.StopCurrentSequence(needEvent: true, toLastFrame: true);
-		Log.Instance.Info((ELogModule)215, (ELogAuthor)10, "开始隐藏黑屏", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)10, "开始隐藏黑屏", default(ReadOnlySpan<(string, object)>));
 		((UUIItem)GetTexture(0)).SetAlpha(1f);
 		SetUiActive(visibility: false);
 		FinishHidePromise();
@@ -91,7 +91,7 @@ public class BlackScreenTransitionView : BlackScreenViewBase
 	private void HideDelegate()
 	{
 		LevelSequencePlayer?.StopCurrentSequence(needEvent: true, toLastFrame: true);
-		Log.Instance.Info((ELogModule)215, (ELogAuthor)10, "开始隐藏黑屏", new ReadOnlySpan<(string, object)>(("动画名称", (object)HideAnimType)));
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)10, "开始隐藏黑屏", new ReadOnlySpan<(string, object)>(("动画名称", (object)HideAnimType)));
 		LevelSequencePlayer?.PlayLevelSequenceByName(HideAnimType);
 	}
 
@@ -137,7 +137,7 @@ public class BlackScreenTransitionView : BlackScreenViewBase
 			CustomPromise? showPromise = ShowPromise;
 			if (showPromise != null && showPromise.IsPending && LevelSequencePlayer != null)
 			{
-				Log.Instance.Info((ELogModule)215, (ELogAuthor)5, "无动画打开请求,立即完成显示动画", new ReadOnlySpan<(string, object)>(("动画名称", (object)ShowAnimType)));
+				Log.Instance.Info((ELogModule)218, (ELogAuthor)5, "无动画打开请求,立即完成显示动画", new ReadOnlySpan<(string, object)>(("动画名称", (object)ShowAnimType)));
 				LevelSequencePlayer.StopCurrentSequence(needEvent: true, toLastFrame: true);
 				((UUIItem)GetTexture(0)).SetAlpha(1f);
 			}

@@ -319,7 +319,7 @@ public class BaseMovementSyncComponent : EntityComponent, IMoveSync
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("control", ActorComp.IsMoveAutonomousProxy);
 				buffer[1] = ("diffDistance", num);
-				instance.Warn((ELogModule)143, (ELogAuthor)14, "ChangeControl", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)146, (ELogAuthor)14, "ChangeControl", (ReadOnlySpan<(string, object)>)buffer);
 				ReportMoveDataDragDistance((float)num, toSelf: false);
 			}
 		}
@@ -495,7 +495,7 @@ public class BaseMovementSyncComponent : EntityComponent, IMoveSync
 				val.MovingEntities.Add(val2);
 				UpdateForcePushFlag(val);
 			}
-			Net.Instance.Send((EPushMessageId)18855, (IMessage)(object)val);
+			Net.Instance.Send((EPushMessageId)26098, (IMessage)(object)val);
 			LastSendTime = Time.Instance.NowSeconds;
 		}
 		else
@@ -521,7 +521,7 @@ public class BaseMovementSyncComponent : EntityComponent, IMoveSync
 			UDPMovePackagePush val = UDPMovePackagePush.Create();
 			val.SceneOwnerId = (GameModeModel.Instance.IsMulti ? OnlineModel.Instance.OwnerId : CreatureModel.Instance.GetPlayerId());
 			val.MovingEntities.Add(CollectPendingMoveInfos());
-			Net.Instance.Send((EPushMessageId)18826, (IMessage)(object)val);
+			Net.Instance.Send((EPushMessageId)16944, (IMessage)(object)val);
 			LastSendTime = Time.Instance.NowSeconds;
 		}
 	}
@@ -545,7 +545,7 @@ public class BaseMovementSyncComponent : EntityComponent, IMoveSync
 			buffer[1] = ("NowSeconds", Time.Instance.NowSeconds);
 			buffer[2] = ("TimeStamp", PendingMoveInfos[0].TimeStamp);
 			buffer[3] = ("length", PendingMoveInfos.Count);
-			instance.Error((ELogModule)143, (ELogAuthor)14, "移动包过多", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)146, (ELogAuthor)14, "移动包过多", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (num > 0)
 		{
@@ -554,7 +554,7 @@ public class BaseMovementSyncComponent : EntityComponent, IMoveSync
 			buffer2[0] = ("diff", Time.Instance.NowSeconds - (double)PendingMoveInfos[0].TimeStamp);
 			buffer2[1] = ("NowSeconds", Time.Instance.NowSeconds);
 			buffer2[2] = ("TimeStamp", PendingMoveInfos[0].TimeStamp);
-			instance2.Warn((ELogModule)143, (ELogAuthor)14, "移动包过期", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)146, (ELogAuthor)14, "移动包过期", (ReadOnlySpan<(string, object)>)buffer2);
 			while (num > 0)
 			{
 				PendingMoveInfos.RemoveAt(0);
@@ -622,7 +622,7 @@ public class BaseMovementSyncComponent : EntityComponent, IMoveSync
 		{
 			if (moveInfo.TimeStamp <= 0f)
 			{
-				Log.Instance.Error((ELogModule)143, (ELogAuthor)14, "[BaseMovementSyncComponent.ReceiveMoveInfos] TimeStamp不能小于等于0", new ReadOnlySpan<(string, object)>(("TimeStamp", (object)moveInfo.TimeStamp)));
+				Log.Instance.Error((ELogModule)146, (ELogAuthor)14, "[BaseMovementSyncComponent.ReceiveMoveInfos] TimeStamp不能小于等于0", new ReadOnlySpan<(string, object)>(("TimeStamp", (object)moveInfo.TimeStamp)));
 			}
 			float num3 = ((moveInfo.TickInterval > 0) ? ((float)moveInfo.TickInterval * 0.001f) : 0f);
 			if (num3 > 0f)

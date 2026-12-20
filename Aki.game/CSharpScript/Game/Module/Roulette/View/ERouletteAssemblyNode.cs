@@ -41,4 +41,6 @@ public class ERouletteAssemblyNode
 	public const int ItemPanel = 18;
 
 	public const int GeneralGridTemplate = 19;
+
+	public const int PnlTopSingle = 20;
 }

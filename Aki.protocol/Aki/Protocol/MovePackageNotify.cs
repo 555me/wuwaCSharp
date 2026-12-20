@@ -13,9 +13,9 @@ public sealed class MovePackageNotify : IMessage<MovePackageNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MovingEntitiesFieldNumber = 12;
+	public const int MovingEntitiesFieldNumber = 10;
 
-	private static readonly FieldCodec<MovingEntityData> _repeated_movingEntities_codec = FieldCodec.ForMessage<MovingEntityData>(98u, MovingEntityData.Parser);
+	private static readonly FieldCodec<MovingEntityData> _repeated_movingEntities_codec = FieldCodec.ForMessage<MovingEntityData>(82u, MovingEntityData.Parser);
 
 	private readonly RepeatedField<MovingEntityData> movingEntities_ = new RepeatedField<MovingEntityData>();
 
@@ -160,7 +160,7 @@ public sealed class MovePackageNotify : IMessage<MovePackageNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

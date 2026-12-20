@@ -219,7 +219,7 @@ public class PlotChildView : UiPanelBase
 				}
 				if (string.IsNullOrEmpty(uiName))
 				{
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", new ReadOnlySpan<(string, object)>(("uiName", (object)uiName)));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", new ReadOnlySpan<(string, object)>(("uiName", (object)uiName)));
 				}
 				else
 				{
@@ -398,7 +398,7 @@ public class PlotChildView : UiPanelBase
 					}
 					goto IL_0135;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", new ReadOnlySpan<(string, object)>(("uiName", (object)uiName)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", new ReadOnlySpan<(string, object)>(("uiName", (object)uiName)));
 				goto end_IL_000e;
 				IL_00c5:
 				val.GetResult();
@@ -580,7 +580,7 @@ public class PlotChildView : UiPanelBase
 					}
 					goto IL_00b3;
 				}
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:预加载Ui预览图，但Ui预制体名称为空", new ReadOnlySpan<(string, object)>(("uiName", (object)uiName)));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:预加载Ui预览图，但Ui预制体名称为空", new ReadOnlySpan<(string, object)>(("uiName", (object)uiName)));
 				goto end_IL_000e;
 				IL_00b3:
 				val.GetResult();
@@ -743,7 +743,7 @@ public class PlotChildView : UiPanelBase
 		buffer[0] = ("spineName", spineName);
 		buffer[1] = ("isLoop", isLoop);
 		buffer[2] = ("freeze", freeze);
-		instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:播放Spine动画", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:播放Spine动画", (ReadOnlySpan<(string, object)>)buffer);
 		bool result = false;
 		TArray<UUIItem> val = new TArray<UUIItem>();
 		UUIItem? rootItem = RootItem;
@@ -829,7 +829,7 @@ public class PlotChildView : UiPanelBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:关闭Spine动画", new ReadOnlySpan<(string, object)>(("spineName", (object)spineName)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:关闭Spine动画", new ReadOnlySpan<(string, object)>(("spineName", (object)spineName)));
 		ClearSpineTrackCache(spineName);
 		TArray<UUIItem> val = new TArray<UUIItem>();
 		UUIItem? rootItem = RootItem;

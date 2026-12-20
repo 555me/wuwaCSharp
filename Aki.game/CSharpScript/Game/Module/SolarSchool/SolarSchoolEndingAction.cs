@@ -79,7 +79,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("endingId", ending.Id);
 					buffer[1] = ("flowId", ending.FlowId);
-					instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局对应的 Flow 配置无效", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局对应的 Flow 配置无效", (ReadOnlySpan<(string, object)>)buffer);
 					solarSchoolEndingAction.MarkFailed();
 					goto end_IL_0011;
 					IL_0165:
@@ -92,7 +92,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 							buffer2[0] = ("endingId", ending.Id);
 							buffer2[1] = ("flowId", ending.FlowId);
-							instance2.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局剧情播放失败", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局剧情播放失败", (ReadOnlySpan<(string, object)>)buffer2);
 							solarSchoolEndingAction.MarkFailed();
 						}
 						else if (solarSchoolEndingAction.EndingType == ESolarSchoolEndingType.True)
@@ -112,7 +112,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 					buffer3[0] = ("endingId", ending.Id);
 					buffer3[1] = ("error", ex.Message);
-					instance3.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局剧情播放异常", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局剧情播放异常", (ReadOnlySpan<(string, object)>)buffer3);
 					solarSchoolEndingAction.MarkFailed();
 				}
 			}
@@ -169,7 +169,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 			OpenChooseEndingView(list);
 			break;
 		default:
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局 Action 的 EndingType 非法", new ReadOnlySpan<(string, object)>(("endingType", (object)EndingType)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局 Action 的 EndingType 非法", new ReadOnlySpan<(string, object)>(("endingType", (object)EndingType)));
 			MarkFailed();
 			break;
 		}
@@ -192,7 +192,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		if (trueEndings.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 真结局 Action 被触发但真结局条件未满足", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 真结局 Action 被触发但真结局条件未满足", default(ReadOnlySpan<(string, object)>));
 			MarkFailed();
 		}
 		else
@@ -207,7 +207,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		if (endings.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 结局 Action 被触发但没有满足条件的结局", new ReadOnlySpan<(string, object)>(("endingType", (object)EndingType)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 结局 Action 被触发但没有满足条件的结局", new ReadOnlySpan<(string, object)>(("endingType", (object)EndingType)));
 			MarkFailed();
 			return;
 		}
@@ -264,7 +264,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("endingId", endingId);
 			buffer[1] = ("endingType", EndingType);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局选择结果不在当前候选中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局选择结果不在当前候选中", (ReadOnlySpan<(string, object)>)buffer);
 			MarkFailed();
 		}
 		else
@@ -278,7 +278,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 		if (IsWaitingForSelection)
 		{
 			IsWaitingForSelection = false;
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 玩家未完成结局选择", new ReadOnlySpan<(string, object)>(("endingType", (object)EndingType)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 玩家未完成结局选择", new ReadOnlySpan<(string, object)>(("endingType", (object)EndingType)));
 			MarkFailed();
 		}
 	}
@@ -308,7 +308,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", 624);
 			buffer[1] = ("endingId", endingId);
-			instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 真结局确认框配置缺失，等待确认，不完成行为", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 真结局确认框配置缺失，等待确认，不完成行为", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.SolarSchoolTrueEndingConfirm)
@@ -330,7 +330,7 @@ public class SolarSchoolEndingAction : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("configId", 624);
 			buffer2[1] = ("endingId", endingId);
-			instance2.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 真结局确认框打开失败，等待确认，不完成行为", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 真结局确认框打开失败，等待确认，不完成行为", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 

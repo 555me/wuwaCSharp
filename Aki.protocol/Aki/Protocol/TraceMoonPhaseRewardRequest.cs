@@ -11,7 +11,7 @@ public sealed class TraceMoonPhaseRewardRequest : IMessage<TraceMoonPhaseRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class TraceMoonPhaseRewardRequest : IMessage<TraceMoonPhaseRewardR
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TraceMoonPhaseRewardRequest : IMessage<TraceMoonPhaseRewardR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

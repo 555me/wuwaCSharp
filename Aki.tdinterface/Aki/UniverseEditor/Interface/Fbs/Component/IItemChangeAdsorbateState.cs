@@ -8,11 +8,6 @@ public struct IItemChangeAdsorbateState : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IItemChangeAdsorbateState GetRootAsIItemChangeAdsorbateState(ByteBuffer _bb)
 	{
 		return GetRootAsIItemChangeAdsorbateState(_bb, default);
@@ -34,40 +29,5 @@ public struct IItemChangeAdsorbateState : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIItemChangeAdsorbateState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IItemChangeAdsorbateState> EndIItemChangeAdsorbateState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IItemChangeAdsorbateState>(builder.EndTable());
-	}
-
-	public IItemChangeAdsorbateStateT UnPack()
-	{
-		IItemChangeAdsorbateStateT itemChangeAdsorbateStateT = new IItemChangeAdsorbateStateT();
-		UnPackTo(itemChangeAdsorbateStateT);
-		return itemChangeAdsorbateStateT;
-	}
-
-	public void UnPackTo(IItemChangeAdsorbateStateT _o)
-	{
-	}
-
-	public static Offset<IItemChangeAdsorbateState> Pack(FlatBufferBuilder builder, IItemChangeAdsorbateStateT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIItemChangeAdsorbateState(builder);
-		return EndIItemChangeAdsorbateState(builder);
 	}
 }

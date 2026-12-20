@@ -1582,6 +1582,12 @@ public class PreDownloadManager : IPreDownload, IStaticVariableResetter
 		string mixUri = Config.MixUri;
 		ResPackageInfo item = new ResPackageInfo(mixUri, new ResourceVersionInfo(packageVersion, packageVersion, value.IndexSha1), IsPreDownload: true);
 		list.Add(item);
+		if (!RemoteInfo.Instance.PreVerConfig.ResVersions.TryGetValue("shader", out VersionItem value2))
+		{
+			throw new Exception("预下载远程版本配置中，没有shader类型的信息");
+		}
+		list.Add(new ResPackageInfo(mixUri, new ShaderVersionInfo(packageVersion, packageVersion, value2.IndexSha1), IsPreDownload: true));
+		LauncherLog.Instance.Info("add shader pre download ver info", ("version", (object)value2.Version));
 		HashSet<string> hashSet = new HashSet<string>();
 		IReadOnlyList<LaunchLangDefine> allLanguageDefines = LauncherLanguageLib.Instance.GetAllLanguageDefines();
 		for (int i = 0; i < allLanguageDefines.Count; i++)
@@ -1589,11 +1595,11 @@ public class PreDownloadManager : IPreDownload, IStaticVariableResetter
 			LaunchLangDefine launchLangDefine = allLanguageDefines[i];
 			if (!hashSet.Contains(launchLangDefine.AudioCode))
 			{
-				if (!RemoteInfo.Instance.PreVerConfig.ResVersions.TryGetValue(launchLangDefine.AudioCode, out VersionItem value2))
+				if (!RemoteInfo.Instance.PreVerConfig.ResVersions.TryGetValue(launchLangDefine.AudioCode, out VersionItem value3))
 				{
 					throw new Exception("预下载远程版本配置中，没有多语言" + launchLangDefine.AudioCode + "的信息");
 				}
-				ResPackageInfo item2 = new ResPackageInfo(mixUri, new LanguageVersionInfo(packageVersion, packageVersion, value2.IndexSha1, launchLangDefine.AudioCode), IsPreDownload: true);
+				ResPackageInfo item2 = new ResPackageInfo(mixUri, new LanguageVersionInfo(packageVersion, packageVersion, value3.IndexSha1, launchLangDefine.AudioCode), IsPreDownload: true);
 				hashSet.Add(launchLangDefine.AudioCode);
 				list.Add(item2);
 			}
@@ -1601,11 +1607,11 @@ public class PreDownloadManager : IPreDownload, IStaticVariableResetter
 		foreach (KeyValuePair<string, VersionItem> resVersion in RemoteInfo.Instance.PreVerConfig.ResVersions)
 		{
 			string key = resVersion.Key;
-			VersionItem value3 = resVersion.Value;
+			VersionItem value4 = resVersion.Value;
 			if (key.StartsWith("Option_"))
 			{
 				string text = key.Replace("Option_", "");
-				ResPackageInfo resPackageInfo = new ResPackageInfo(mixUri, new OptionalDownloadVersionInfo(packageVersion, packageVersion, value3.IndexSha1, text), IsPreDownload: true);
+				ResPackageInfo resPackageInfo = new ResPackageInfo(mixUri, new OptionalDownloadVersionInfo(packageVersion, packageVersion, value4.IndexSha1, text), IsPreDownload: true);
 				bool flag3 = resPackageInfo.ResourceVersionInfo.RecordVersion != "";
 				bool flag4 = !ResPackageInfo.OptionalDownLoadInfo.ContainsKey(text);
 				if (!flag3 && !flag4)
@@ -1625,18 +1631,18 @@ public class PreDownloadManager : IPreDownload, IStaticVariableResetter
 		string text2 = ((PreTierConfig != null) ? ResolvePreDownloadTierLabel() : null);
 		if (!string.IsNullOrEmpty(text2) && PreTierConfig != null)
 		{
-			if (PreTierConfig.ResVersions.TryGetValue("resource", out VersionItem value4))
+			if (PreTierConfig.ResVersions.TryGetValue("resource", out VersionItem value5))
 			{
-				list.Add(new ResPackageInfo(mixUri, new TierResourceVersionInfo(packageVersion, packageVersion, value4.IndexSha1, text2), IsPreDownload: true));
+				list.Add(new ResPackageInfo(mixUri, new TierResourceVersionInfo(packageVersion, packageVersion, value5.IndexSha1, text2), IsPreDownload: true));
 			}
 			HashSet<string> hashSet2 = new HashSet<string>();
 			for (int j = 0; j < allLanguageDefines.Count; j++)
 			{
 				LaunchLangDefine launchLangDefine2 = allLanguageDefines[j];
-				if (!hashSet2.Contains(launchLangDefine2.AudioCode) && PreTierConfig.ResVersions.TryGetValue(launchLangDefine2.AudioCode, out VersionItem value5))
+				if (!hashSet2.Contains(launchLangDefine2.AudioCode) && PreTierConfig.ResVersions.TryGetValue(launchLangDefine2.AudioCode, out VersionItem value6))
 				{
 					hashSet2.Add(launchLangDefine2.AudioCode);
-					list.Add(new ResPackageInfo(mixUri, new TierLanguageVersionInfo(packageVersion, packageVersion, value5.IndexSha1, launchLangDefine2.AudioCode, text2), IsPreDownload: true));
+					list.Add(new ResPackageInfo(mixUri, new TierLanguageVersionInfo(packageVersion, packageVersion, value6.IndexSha1, launchLangDefine2.AudioCode, text2), IsPreDownload: true));
 				}
 			}
 			foreach (KeyValuePair<string, VersionItem> resVersion2 in PreTierConfig.ResVersions)

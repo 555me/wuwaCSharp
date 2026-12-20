@@ -43,6 +43,10 @@ public class OpenSystemBoard : ActionParams
 
 	private bool _DeliverItemProbeCollectiblesConfigInited;
 
+	private INewspaperConfig _NewspaperConfigCache;
+
+	private bool _NewspaperConfigInited;
+
 	public virtual ESystemType SystemType
 	{
 		get
@@ -643,11 +647,37 @@ public class OpenSystemBoard : ActionParams
 		}
 	}
 
+	public virtual INewspaperConfig? NewspaperConfig
+	{
+		get
+		{
+			if (_NewspaperConfigInited)
+			{
+				return _NewspaperConfigCache;
+			}
+			_NewspaperConfigInited = true;
+			if (FbInstance != null)
+			{
+				_NewspaperConfigCache = INewspaperConfig.Create(FbInstance.NewspaperConfig);
+			}
+			else
+			{
+				_NewspaperConfigCache = PocoInterface?.NewspaperConfig;
+			}
+			return _NewspaperConfigCache;
+		}
+		set
+		{
+			GetOrCreatePoco().NewspaperConfig = value;
+			_NewspaperConfigInited = false;
+		}
+	}
+
 	private OpenSystemBoard_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("OpenSystemBoard 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new OpenSystemBoard_SetValue());
 	}
@@ -711,7 +741,8 @@ public class OpenSystemBoard : ActionParams
 			WriteLetterConfig = WriteLetterConfig,
 			DollGrabShowcaseEntityId = DollGrabShowcaseEntityId,
 			MechascoutMindSpaceTextKeys = MechascoutMindSpaceTextKeys,
-			DeliverItemProbeCollectiblesConfig = DeliverItemProbeCollectiblesConfig
+			DeliverItemProbeCollectiblesConfig = DeliverItemProbeCollectiblesConfig,
+			NewspaperConfig = NewspaperConfig
 		};
 	}
 }

@@ -9,6 +9,7 @@ using CSharpScript.Game.GameSettings;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.LevelLoading;
 using CSharpScript.Game.Module.Teleport;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using CSharpScript.Game.Render.Effect.ScreenEffectSystem;
 using CSharpScript.Game.Ui;
 
@@ -37,27 +38,27 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TTimerAction _003C_003E9__37_0;
+		public static TTimerAction _003C_003E9__38_0;
 
-		public static Func<float, PlotInfo, bool> _003C_003E9__38_0;
+		public static Func<float, PlotInfo, bool> _003C_003E9__39_0;
 
-		public static Func<float, PlotInfo, bool> _003C_003E9__38_1;
+		public static Func<float, PlotInfo, bool> _003C_003E9__39_1;
 
-		public static Func<float, PlotInfo, bool> _003C_003E9__38_2;
+		public static Func<float, PlotInfo, bool> _003C_003E9__39_2;
 
-		public static Func<float, PlotInfo, bool> _003C_003E9__38_3;
+		public static Func<float, PlotInfo, bool> _003C_003E9__39_3;
 
-		public static Func<float, PlotInfo, bool> _003C_003E9__38_4;
+		public static Func<float, PlotInfo, bool> _003C_003E9__39_4;
 
-		public static Func<float, PlotInfo, bool> _003C_003E9__38_5;
+		public static Func<float, PlotInfo, bool> _003C_003E9__39_5;
 
-		internal void _003CStartFlowByPlotInfo_003Eb__37_0(float _)
+		internal void _003CStartFlowByPlotInfo_003Eb__38_0(float _)
 		{
 			PlotController.Instance.CloseAllUi();
 			FlowController.Instance.BackgroundFlow("DebugProtectedPlot");
 		}
 
-		internal bool _003C_002Ector_003Eb__38_0(float delta, PlotInfo plotInfo)
+		internal bool _003C_002Ector_003Eb__39_0(float delta, PlotInfo plotInfo)
 		{
 			if (plotInfo.IsTeleportTransition)
 			{
@@ -67,7 +68,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			{
 				if (plotInfo.FadeBegin.HasValue)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "Loading期间准备播剧情，提前打开黑幕", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "Loading期间准备播剧情，提前打开黑幕", default(ReadOnlySpan<(string, object)>));
 					LevelLoadingController.Instance.OpenLoading(ELoadingReason.Common, ELoadingPerform.CameraFade, "Flow_CheckLoading", null, 0, plotInfo.FadeBegin, false, false);
 					plotInfo.FadeBegin = null;
 				}
@@ -76,7 +77,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			return true;
 		}
 
-		internal bool _003C_002Ector_003Eb__38_1(float delta, PlotInfo plotInfo)
+		internal bool _003C_002Ector_003Eb__39_1(float delta, PlotInfo plotInfo)
 		{
 			if (plotInfo.IsTeleportTransition)
 			{
@@ -85,16 +86,16 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			return !TeleportModel.Instance.IsTeleport;
 		}
 
-		internal bool _003C_002Ector_003Eb__38_2(float delta, PlotInfo plotInfo)
+		internal bool _003C_002Ector_003Eb__39_2(float delta, PlotInfo plotInfo)
 		{
 			if (AutoRunModel.Instance.IsInLogicTreeGmMode())
 			{
 				return true;
 			}
-			return !SceneTeamModel.Instance.IsAllDid();
+			return !SceneTeamModel.Instance.IsAllNormalRoleDid();
 		}
 
-		internal bool _003C_002Ector_003Eb__38_3(float delta, PlotInfo plotInfo)
+		internal bool _003C_002Ector_003Eb__39_3(float delta, PlotInfo plotInfo)
 		{
 			if (AutoRunModel.Instance.IsInLogicTreeGmMode())
 			{
@@ -108,20 +109,20 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			return !getCurrentTeamItem.IsDead();
 		}
 
-		internal bool _003C_002Ector_003Eb__38_4(float delta, PlotInfo plotInfo)
+		internal bool _003C_002Ector_003Eb__39_4(float delta, PlotInfo plotInfo)
 		{
 			if (!plotInfo.CheckPreload)
 			{
 				return true;
 			}
-			if ((!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out var value) || value != ELoadResultType.Loading) && !PreloadModelNew.Instance.PlotUiAssetManager.IsLoading(plotInfo.FormatId))
+			if (!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out var value) || value != ELoadResultType.Loading)
 			{
 				return !PreloadModelNew.Instance.PlotUiAssetManager.IsHanging(plotInfo.FormatId);
 			}
 			return false;
 		}
 
-		internal bool _003C_002Ector_003Eb__38_5(float delta, PlotInfo plotInfo)
+		internal bool _003C_002Ector_003Eb__39_5(float delta, PlotInfo plotInfo)
 		{
 			return !PlotCaptionImageController.Instance.IsInPlotCaption;
 		}
@@ -147,7 +148,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 		{
 			if (plotInfo.FadeBegin.HasValue)
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "Loading期间准备播剧情，提前打开黑幕", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "Loading期间准备播剧情，提前打开黑幕", default(ReadOnlySpan<(string, object)>));
 				LevelLoadingController.Instance.OpenLoading(ELoadingReason.Common, ELoadingPerform.CameraFade, "Flow_CheckLoading", null, 0, plotInfo.FadeBegin, false, false);
 				plotInfo.FadeBegin = null;
 			}
@@ -166,7 +167,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 
 	private readonly Func<float, PlotInfo, bool> OnCheckTeleport = (float delta, PlotInfo plotInfo) => plotInfo.IsTeleportTransition || !TeleportModel.Instance.IsTeleport;
 
-	private readonly Func<float, PlotInfo, bool> OnCheckAllPlayerAlive = (float delta, PlotInfo plotInfo) => AutoRunModel.Instance.IsInLogicTreeGmMode() || !SceneTeamModel.Instance.IsAllDid();
+	private readonly Func<float, PlotInfo, bool> OnCheckAllPlayerAlive = (float delta, PlotInfo plotInfo) => AutoRunModel.Instance.IsInLogicTreeGmMode() || !SceneTeamModel.Instance.IsAllNormalRoleDid();
 
 	private readonly Func<float, PlotInfo, bool> OnCheckCurPlayerAlive = (float delta, PlotInfo plotInfo) =>
 	{
@@ -185,7 +186,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			return true;
 		}
 		ELoadResultType value;
-		return (!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out value) || value != ELoadResultType.Loading) && !PreloadModelNew.Instance.PlotUiAssetManager.IsLoading(plotInfo.FormatId) && !PreloadModelNew.Instance.PlotUiAssetManager.IsHanging(plotInfo.FormatId);
+		return (!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out value) || value != ELoadResultType.Loading) && !PreloadModelNew.Instance.PlotUiAssetManager.IsHanging(plotInfo.FormatId);
 	};
 
 	private readonly Func<float, PlotInfo, bool> OnCheckPlotCaption = (float delta, PlotInfo plotInfo) => !PlotCaptionImageController.Instance.IsInPlotCaption;
@@ -262,15 +263,15 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 		{
 			if (CheckList[i].Item1 != (ECheckType)i)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "剧情开始检查队列顺序错误", new ReadOnlySpan<(string, object)>(("index", (object)i)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "剧情开始检查队列顺序错误", new ReadOnlySpan<(string, object)>(("index", (object)i)));
 			}
 		}
 	}
 
 	public long StartFlow(string flowListName, int flowId, int stateId, GeneralContext? context = null, long flowIncId = -1L, bool isServerNotify = false, bool isAsync = false, UiParam? uiParam = null, bool canBeAbandoned = false, bool isSkip = false, Vector? pos = null, Action? callback = null, bool isTeleportTransition = false)
 	{
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
 		List<ActionInfo> flowStateActions = FlowConfig.Instance.GetFlowStateActions(flowListName, flowId, stateId);
 		if (flowStateActions == null)
 		{
@@ -290,10 +291,11 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 		buffer2[1] = ("FlowListName", flowListName);
 		buffer2[2] = ("FlowId", flowId);
 		buffer2[3] = ("StateId", stateId);
-		instance2.Info((ELogModule)112, (ELogAuthor)17, "StartFlow", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)115, (ELogAuthor)17, "StartFlow", (ReadOnlySpan<(string, object)>)buffer2);
 		EventSystem.Instance.Emit(EEventName.OnStartFlow, num);
 		bool? flowStateKeepMusic = FlowConfig.Instance.GetFlowStateKeepMusic(flowListName, flowId, stateId);
 		IStateProgramSpecialProcessChangeTeamOptimization flowProgramSpecialProcess = FlowConfig.Instance.GetFlowProgramSpecialProcess(flowListName, flowId, stateId);
+		bool flowStateUseConditionalText = FlowConfig.Instance.GetFlowStateUseConditionalText(flowListName, flowId, stateId);
 		bool? flowNeedLoad = FlowConfig.Instance.GetFlowNeedLoad(flowListName, flowId, stateId);
 		bool flag = (AutoRunModel.Instance.IsInLogicTreeGmMode() || PlotModel.Instance.IsMuteAllPlot) | isSkip;
 		if (flowNeedLoad == true && !flag)
@@ -302,15 +304,14 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			PreloadControllerNew.Instance.PreloadPlotUi(flowListName, flowId, stateId);
 		}
 		PlotInfo plotInfo = PlotInfo.Create();
-		plotInfo.Init(isServerNotify, num, flowListName, flowId, stateId, flowStateActions, flowStateKeepMusic == true, context2, isAsync, uiParam, canBeAbandoned, isSkip, pos, flowNeedLoad == true, callback, isTeleportTransition, flowProgramSpecialProcess);
+		plotInfo.Init(isServerNotify, num, flowListName, flowId, stateId, flowStateActions, flowStateKeepMusic == true, context2, isAsync, uiParam, canBeAbandoned, isSkip, pos, flowNeedLoad == true, callback, isTeleportTransition, flowProgramSpecialProcess, flowStateUseConditionalText);
 		PlotModel.Instance.IsTeleportTransitionSeq = isTeleportTransition;
 		if (CheckStateCanPlay(plotInfo))
 		{
 			StartFlowByPlotInfo(plotInfo);
 		}
-		else
+		else if (PlotModel.Instance.PendingPlot(plotInfo))
 		{
-			PlotModel.Instance.PendingPlot(plotInfo);
 			NeedPlay = true;
 			FlowController.Instance.CheckDisableInput(plotInfo.PlotLevel, plotInfo.Seamless, FlowLaunchResCheckHardCodingList.TempDisableSequenceInertiaKeeper.Contains(plotInfo.FormatId));
 		}
@@ -336,7 +337,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			buffer[1] = ("FlowListName", plotInfo.FlowListName);
 			buffer[2] = ("FlowId", plotInfo.FlowId);
 			buffer[3] = ("StateID", plotInfo.StateId);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "开始缓存的剧情", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "开始缓存的剧情", (ReadOnlySpan<(string, object)>)buffer);
 			StartFlowByPlotInfo(plotInfo);
 		}
 	}
@@ -359,7 +360,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 				buffer[1] = ("FlowListName", plotInfo.FlowListName);
 				buffer[2] = ("FlowId", plotInfo.FlowId);
 				buffer[3] = ("StateID", plotInfo.StateId);
-				instance.Info((ELogModule)112, (ELogAuthor)27, "开始缓存的剧情", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)115, (ELogAuthor)27, "开始缓存的剧情", (ReadOnlySpan<(string, object)>)buffer);
 				NeedPlay = false;
 				StartFlowByPlotInfo(plotInfo);
 			}
@@ -386,7 +387,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("reason", check.Item2);
 				buffer[1] = ("IncId", plotInfo.FlowIncId);
-				instance.Info((ELogModule)112, (ELogAuthor)27, "剧情开始检查不通过", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)115, (ELogAuthor)27, "剧情开始检查不通过", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 		}
@@ -421,7 +422,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 					buffer[1] = ("flowListName", plotInfo.FlowListName);
 					buffer[2] = ("flowId", plotInfo.FlowId);
 					buffer[3] = ("stateId", plotInfo.StateId);
-					instance.Info((ELogModule)112, (ELogAuthor)27, "剧情检查条件不通过，且允许被舍弃，丢了", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)115, (ELogAuthor)27, "剧情检查条件不通过，且允许被舍弃，丢了", (ReadOnlySpan<(string, object)>)buffer);
 					UiCheckTime = 0f;
 					return true;
 				}
@@ -507,6 +508,24 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 		return true;
 	}
 
+	private bool TryExitClimbBeforeWorldOrigin(PlotInfo plotInfo)
+	{
+		WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
+		BaseUnifiedStateComponent baseUnifiedStateComponent = ((worldEntity != null) ? ((Entity)worldEntity).CheckGetComponent<BaseUnifiedStateComponent>() : null);
+		if (baseUnifiedStateComponent == null || !((EntityComponent)baseUnifiedStateComponent).Valid || baseUnifiedStateComponent.PositionState != ECharPositionState.Climb)
+		{
+			return true;
+		}
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "会改世界原点的剧情开始，主角退出攀爬", new ReadOnlySpan<(string, object)>(("id", (object)plotInfo.FormatId)));
+		((Entity)worldEntity).GetComponent<CharacterClimbComponent>()?.OnExitClimb();
+		if (baseUnifiedStateComponent.PositionState != ECharPositionState.Climb)
+		{
+			return true;
+		}
+		Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "主角未能退出攀爬，本次剧情不设置世界原点", new ReadOnlySpan<(string, object)>(("id", (object)plotInfo.FormatId)));
+		return false;
+	}
+
 	public static void ApplyTemporaryLowQuality()
 	{
 		GameSettingsUtils.ApplyImageQualityOnly(0);
@@ -532,9 +551,9 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 
 	private void StartFlowByPlotInfo(PlotInfo plotInfo)
 	{
-		//IL_02f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fb: Expected Obj, but got Unknown
+		//IL_0322: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032d: Expected Obj, but got Unknown
 		if (PlotModel.Instance.IsInInteraction)
 		{
 			PlotController.Instance.EndInteraction(isPlayFlow: true);
@@ -552,7 +571,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			buffer[0] = ("IsInLogicTreeGmMode", AutoRunModel.Instance.IsInLogicTreeGmMode());
 			buffer[1] = ("IsMuteAllPlot", PlotModel.Instance.IsMuteAllPlot);
 			buffer[2] = ("IsBackground", plotInfo.IsBackground);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "剧情开始时被跳过", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "剧情开始时被跳过", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		FlowContext flowContext = FlowContext.Create();
 		flowContext.Init(plotInfo, flag);
@@ -566,28 +585,34 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("id", flowContext.FormatId);
 			buffer2[1] = ("pos", value);
-			instance2.Info((ELogModule)112, (ELogAuthor)71, "使用独立流源Start", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)115, (ELogAuthor)71, "使用独立流源Start", (ReadOnlySpan<(string, object)>)buffer2);
 			PlotController.Instance.TogglePlotIndependentStreaming(enable: true, value);
 		}
 		bool tempEnableWorldOrigin = !flag && !plotInfo.IsBreakdown && TempEnableWorldOrigin.Contains(flowContext.FormatId) && !WorldController.Instance.EnableWorldOrigin;
+		bool tempDisableWorldOffsetZ = FlowLaunchResCheckHardCodingList.TempDisableWorldOffsetZ.Contains(flowContext.FormatId);
+		if ((tempEnableWorldOrigin | tempDisableWorldOffsetZ) && !TryExitClimbBeforeWorldOrigin(plotInfo))
+		{
+			tempEnableWorldOrigin = false;
+			tempDisableWorldOffsetZ = false;
+		}
 		if (tempEnableWorldOrigin)
 		{
 			WorldController.Instance.SetEnableWorldOriginForPlot(enable: true, flowContext.FormatId);
 		}
-		if (FlowLaunchResCheckHardCodingList.TempDisableWorldOffsetZ.Contains(flowContext.FormatId))
+		if (tempDisableWorldOffsetZ)
 		{
 			WorldController.Instance.SetEnableZAxisOffset(enable: false, "剧情流程开始");
 		}
 		if (Info.Instance.IsLowMemoryDevice && LowQualityPlot.Contains(flowContext.FormatId))
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "LowQualityPlot", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "LowQualityPlot", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
 			ApplyTemporaryLowQuality();
 		}
 		if (DebugProtectedPlot.Contains(flowContext.FormatId))
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "DebugProtectedPlot", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "DebugProtectedPlot", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
 			TimerSystemInstance instance3 = TimerSystem.Instance;
-			TTimerAction val = _003C_003Ec._003C_003E9__37_0;
+			TTimerAction val = _003C_003Ec._003C_003E9__38_0;
 			if (val == null)
 			{
 				TTimerAction val2 = (float _) =>
@@ -595,7 +620,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 					PlotController.Instance.CloseAllUi();
 					FlowController.Instance.BackgroundFlow("DebugProtectedPlot");
 				};
-				_003C_003Ec._003C_003E9__37_0 = val2;
+				_003C_003Ec._003C_003E9__38_0 = val2;
 				val = val2;
 			}
 			DebugProtectedPlotTimer = instance3.Delay(val, 30000f, (Stat)null, (string)null, true, 1f);
@@ -610,9 +635,9 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			if (IndependentStreamingSource.ContainsKey(flowContext.FormatId))
 			{
 				PlotController.Instance.TogglePlotIndependentStreaming(enable: false);
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)71, "使用独立流源End", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)71, "使用独立流源End", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
 			}
-			if (FlowLaunchResCheckHardCodingList.TempDisableWorldOffsetZ.Contains(flowContext.FormatId))
+			if (tempDisableWorldOffsetZ)
 			{
 				WorldController.Instance.SetEnableZAxisOffset(enable: true, "剧情流程结束");
 			}
@@ -622,7 +647,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			}
 			if (Info.Instance.IsLowMemoryDevice && LowQualityPlot.Contains(flowContext.FormatId))
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "LowQualityPlot恢复", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "LowQualityPlot恢复", new ReadOnlySpan<(string, object)>(("id", (object)flowContext.FormatId)));
 				ReApplyTemporaryLowQuality();
 			}
 			TimerHandle? debugProtectedPlotTimer = DebugProtectedPlotTimer;
@@ -642,14 +667,14 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 				buffer3[0] = ("incId", flowContext.FlowIncId);
 				buffer3[1] = ("id", flowContext.FormatId);
 				buffer3[2] = ("IsSkip", flowContext.IsBackground);
-				instance4.Info((ELogModule)112, (ELogAuthor)46, "执行了flowContext的Callback", (ReadOnlySpan<(string, object)>)buffer3);
+				instance4.Info((ELogModule)115, (ELogAuthor)46, "执行了flowContext的Callback", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			Log instance5 = Log.Instance;
 			_003C_003Ey__InlineArray3<(string, object)> buffer4 = default;
 			buffer4[0] = ("incId", flowContext.FlowIncId);
 			buffer4[1] = ("id", flowContext.FormatId);
 			buffer4[2] = ("IsSkip", flowContext.IsBackground);
-			instance5.Info((ELogModule)112, (ELogAuthor)27, "EndFlow", (ReadOnlySpan<(string, object)>)buffer4);
+			instance5.Info((ELogModule)115, (ELogAuthor)27, "EndFlow", (ReadOnlySpan<(string, object)>)buffer4);
 			flowContext.Recycle();
 			StartPlotNetworkPending();
 		});

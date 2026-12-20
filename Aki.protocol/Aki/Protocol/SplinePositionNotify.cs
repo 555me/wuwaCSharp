@@ -11,23 +11,23 @@ public sealed class SplinePositionNotify : IMessage<SplinePositionNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimeScheduleIdFieldNumber = 15;
+	public const int TimeScheduleIdFieldNumber = 4;
 
 	private int timeScheduleId_;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int SplineIdFieldNumber = 14;
+	public const int SplineIdFieldNumber = 1;
 
 	private int splineId_;
 
-	public const int SplineIdxFieldNumber = 2;
+	public const int SplineIdxFieldNumber = 10;
 
 	private int splineIdx_;
 
-	public const int DirFieldNumber = 10;
+	public const int DirFieldNumber = 12;
 
 	private bool dir_;
 
@@ -232,30 +232,30 @@ public sealed class SplinePositionNotify : IMessage<SplinePositionNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SplineIdx != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(SplineIdx);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(EntityId);
-		}
-		if (Dir)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(Dir);
-		}
 		if (SplineId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SplineId);
 		}
 		if (TimeScheduleId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(TimeScheduleId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(EntityId);
+		}
+		if (SplineIdx != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(SplineIdx);
+		}
+		if (Dir)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteBool(Dir);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class SplinePositionNotify : IMessage<SplinePositionNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				SplineIdx = input.ReadInt32();
+			case 8u:
+				SplineId = input.ReadInt32();
 				break;
-			case 24u:
+			case 32u:
+				TimeScheduleId = input.ReadInt32();
+				break;
+			case 64u:
 				EntityId = input.ReadInt64();
 				break;
 			case 80u:
+				SplineIdx = input.ReadInt32();
+				break;
+			case 96u:
 				Dir = input.ReadBool();
-				break;
-			case 112u:
-				SplineId = input.ReadInt32();
-				break;
-			case 120u:
-				TimeScheduleId = input.ReadInt32();
 				break;
 			}
 		}

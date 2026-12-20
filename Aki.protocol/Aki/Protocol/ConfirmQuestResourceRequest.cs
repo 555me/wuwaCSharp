@@ -13,9 +13,9 @@ public sealed class ConfirmQuestResourceRequest : IMessage<ConfirmQuestResourceR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdsFieldNumber = 15;
+	public const int QuestIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> questIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ConfirmQuestResourceRequest : IMessage<ConfirmQuestResourceR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120 && num != 122)
+			if (num != 96 && num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

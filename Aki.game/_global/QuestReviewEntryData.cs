@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
-using CSharpScript.Game.Common;
 
 public class QuestReviewEntryData(QuestReviewEntry config)
 {
@@ -25,11 +24,11 @@ public class QuestReviewEntryData(QuestReviewEntry config)
 	{
 		get
 		{
-			return LocalStorage.GetPlayer<bool?>(ELocalStoragePlayerKey.QuestReviewMainViewEntryAnim) ?? true;
+			return QuestReviewModel.Instance.IsFirstEntry();
 		}
 		set
 		{
-			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewMainViewEntryAnim, value);
+			QuestReviewModel.Instance.SetFirstEntry(value);
 		}
 	}
 

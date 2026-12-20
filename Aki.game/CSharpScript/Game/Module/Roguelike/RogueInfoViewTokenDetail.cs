@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -387,7 +386,7 @@ public class RogueInfoViewTokenDetail : UiPanelBase
 
 	private List<RogueGainEntry> GetSortedBuffEntryList(List<RogueGainEntry> dataList)
 	{
-		List<RogueGainEntry> list = dataList.ToList();
+		List<RogueGainEntry> list = NoLinq.ToList<RogueGainEntry>((IEnumerable<RogueGainEntry>)dataList);
 		list.Sort(SortBuffEntry);
 		return list;
 	}

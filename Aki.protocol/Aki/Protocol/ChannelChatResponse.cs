@@ -11,7 +11,7 @@ public sealed class ChannelChatResponse : IMessage<ChannelChatResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
@@ -153,7 +153,7 @@ public sealed class ChannelChatResponse : IMessage<ChannelChatResponse>, IMessag
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (BanEndTime != 0L)
@@ -224,7 +224,7 @@ public sealed class ChannelChatResponse : IMessage<ChannelChatResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 120u:

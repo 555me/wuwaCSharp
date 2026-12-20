@@ -4,5 +4,6 @@ public enum IProgramSpecialConfigBase_Union : byte
 {
 	NONE,
 	IProgramSpecialConfigBase,
-	IMp4UiReplaceMaterial
+	IMp4UiReplaceMaterial,
+	INoPauseSeq
 }

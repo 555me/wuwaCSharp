@@ -12,9 +12,13 @@ namespace CSharpScript.Game.Module.BattleUi.Views;
 
 public class FormationUnitNodeHandle
 {
+	public delegate bool CheckFuncDelegate();
+
+	public delegate void InitFuncDelegate();
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__2 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__4 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -50,7 +54,7 @@ public class FormationUnitNodeHandle
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__2>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__4>(ref val2, ref this);
 						return;
 					}
 				}
@@ -93,7 +97,7 @@ public class FormationUnitNodeHandle
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewFormationUnitNode_003Ed__7 : IAsyncStateMachine
+	private struct _003CNewFormationUnitNode_003Ed__9 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -128,7 +132,7 @@ public class FormationUnitNodeHandle
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CNewFormationUnitNode_003Ed__7>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CNewFormationUnitNode_003Ed__9>(ref val, ref this);
 						return;
 					}
 				}
@@ -188,18 +192,20 @@ public class FormationUnitNodeHandle
 
 	private BattleTimeDilationButton? BattleTimeDilationButton;
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__2))]
+	private BattleMechaLinkEnergyButton? MechaLinkEnergyButton;
+
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__4))]
 	public UniTask InitializeAsync(UUIItem parentItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__2 obj = default;
+		_003CInitializeAsync_003Ed__4 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.parentItem = parentItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__2>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__4>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -232,18 +238,18 @@ public class FormationUnitNodeHandle
 		RefreshFormationUnitNodeParent(formationPanel, gamepadFormationPanel);
 	}
 
-	[AsyncStateMachine(typeof(_003CNewFormationUnitNode_003Ed__7))]
+	[AsyncStateMachine(typeof(_003CNewFormationUnitNode_003Ed__9))]
 	private UniTask NewFormationUnitNode(UUIItem parentItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewFormationUnitNode_003Ed__7 obj = default;
+		_003CNewFormationUnitNode_003Ed__9 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.parentItem = parentItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewFormationUnitNode_003Ed__7>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewFormationUnitNode_003Ed__9>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -283,18 +289,29 @@ public class FormationUnitNodeHandle
 
 	private void InitializeLinkEnergyButton()
 	{
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		if (LinkEnergyButton == null && (BattleLinkModel.Instance.CheckInNewBattleLink() || BattleLinkModel.Instance.CheckInSpecialBattleLink()))
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		if (LinkEnergyButton != null || (!BattleLinkModel.Instance.CheckInNewBattleLink() && !BattleLinkModel.Instance.CheckInSpecialBattleLink()))
 		{
-			BattleLinkEnergyButton battleLinkEnergyButton = new BattleLinkEnergyButton();
-			string resourceId = battleLinkEnergyButton.GetResourceId();
-			if (!string.IsNullOrEmpty(resourceId))
+			return;
+		}
+		(CheckFuncDelegate, InitFuncDelegate)[] array = new (CheckFuncDelegate, InitFuncDelegate)[1] { (IsInMechaSyncLink, InitializeMechaLinkEnergyButton) };
+		for (int i = 0; i < array.Length; i++)
+		{
+			(CheckFuncDelegate, InitFuncDelegate) tuple = array[i];
+			if (tuple.Item1())
 			{
-				LinkEnergyButton = battleLinkEnergyButton;
-				LinkEnergyButton.InitHandle(this);
-				UniTaskExtensions.Forget(LinkEnergyButton.CreateByResourceIdAsync(resourceId, FormationUnitNode));
-				CurFormationExtraButton = LinkEnergyButton;
+				tuple.Item2();
+				return;
 			}
+		}
+		BattleLinkEnergyButton battleLinkEnergyButton = new BattleLinkEnergyButton();
+		string resourceId = battleLinkEnergyButton.GetResourceId();
+		if (!string.IsNullOrEmpty(resourceId))
+		{
+			LinkEnergyButton = battleLinkEnergyButton;
+			LinkEnergyButton.InitHandle(this);
+			UniTaskExtensions.Forget(LinkEnergyButton.CreateByResourceIdAsync(resourceId, FormationUnitNode));
+			CurFormationExtraButton = LinkEnergyButton;
 		}
 	}
 
@@ -391,5 +408,28 @@ public class FormationUnitNodeHandle
 		{
 			BattleTimeDilationButton?.SetVisible(visibility: false);
 		}
+	}
+
+	public BattleMechaLinkEnergyButton? GetMechaLinkEnergyButton()
+	{
+		return MechaLinkEnergyButton;
+	}
+
+	private void InitializeMechaLinkEnergyButton()
+	{
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		if (MechaLinkEnergyButton == null && BattleLinkModel.Instance.CheckInMechaSyncLink())
+		{
+			BattleMechaLinkEnergyButton mechaLinkEnergyButton = new BattleMechaLinkEnergyButton();
+			MechaLinkEnergyButton = mechaLinkEnergyButton;
+			MechaLinkEnergyButton.InitHandle(this);
+			UniTaskExtensions.Forget(MechaLinkEnergyButton.CreateByResourceIdAsync("UiItem_MechaSyncLink", FormationUnitNode));
+			CurFormationExtraButton = MechaLinkEnergyButton;
+		}
+	}
+
+	private bool IsInMechaSyncLink()
+	{
+		return BattleLinkModel.Instance.CheckInMechaSyncLink();
 	}
 }

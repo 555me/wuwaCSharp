@@ -44,7 +44,7 @@ public class ExecuteAddBulletByTagStackCount : PeriodExecution
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("BuffId", BuffId);
 				buffer[1] = ("参数", extraEffectParameters_);
-				instance.Error((ELogModule)110, (ELogAuthor)21, "ExecuteAddBulletByTagStackCount的参数个数错误", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)113, (ELogAuthor)21, "ExecuteAddBulletByTagStackCount的参数个数错误", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -70,7 +70,7 @@ public class ExecuteAddBulletByTagStackCount : PeriodExecution
 			buffer[0] = ("BuffId", BuffId);
 			buffer[1] = ("持有者", Buff?.GetOwnerDebugName());
 			buffer[2] = ("BulletCreateInfos", BulletCreateInfos);
-			instance.Error((ELogModule)110, (ELogAuthor)21, "ExecuteAddBulletByTagStackCount尝试执行添加子弹的额外效果时找不到对应的buff施加者或接收者", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)113, (ELogAuthor)21, "ExecuteAddBulletByTagStackCount尝试执行添加子弹的额外效果时找不到对应的buff施加者或接收者", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		long? messageId = Buff.MessageId;
@@ -117,7 +117,7 @@ public class ExecuteAddBulletByTagStackCount : PeriodExecution
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("buffId", BuffId);
 			buffer[1] = ("operator", @operator);
-			instance.Error((ELogModule)110, (ELogAuthor)21, "ExecuteAddBulletByTagStackCount的比较运算符错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)113, (ELogAuthor)21, "ExecuteAddBulletByTagStackCount的比较运算符错误", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		}

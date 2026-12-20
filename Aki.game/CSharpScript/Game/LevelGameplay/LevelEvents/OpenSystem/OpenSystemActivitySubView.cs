@@ -60,7 +60,7 @@ public class OpenSystemActivitySubView : OpenSystemBase
 					Nullable config = ConfigActivityViewNameById.GetConfig(inParams.BoardId, true);
 					if (!config.HasValue)
 					{
-						Log.Instance.Error((ELogModule)199, (ELogAuthor)76, "OpenSystemActivitySubView Error", new ReadOnlySpan<(string, object)>(("id", (object)inParams.BoardId)));
+						Log.Instance.Error((ELogModule)202, (ELogAuthor)76, "OpenSystemActivitySubView Error", new ReadOnlySpan<(string, object)>(("id", (object)inParams.BoardId)));
 						result = false;
 					}
 					else

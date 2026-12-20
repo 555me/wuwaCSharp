@@ -22,7 +22,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Interaction;
 
-public class InteractionHint : UiPanelBase, IGridProxy<Entity>
+public class InteractionHint : UiPanelBase, IGridProxy<Entity>, IGridProxy
 {
 	public enum EChildType
 	{
@@ -517,7 +517,7 @@ public class InteractionHint : UiPanelBase, IGridProxy<Entity>
 
 	private double PriorityInternal;
 
-	public IScrollViewDelegate<IGridProxy<Entity>, Entity>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 
@@ -928,7 +928,7 @@ public class InteractionHint : UiPanelBase, IGridProxy<Entity>
 					text = (string)obj;
 					if (text == null)
 					{
-						Log.Instance.Error((ELogModule)130, (ELogAuthor)32, "没有找到对应的交互图标", new ReadOnlySpan<(string, object)>(("name", (object)text2)));
+						Log.Instance.Error((ELogModule)133, (ELogAuthor)32, "没有找到对应的交互图标", new ReadOnlySpan<(string, object)>(("name", (object)text2)));
 						return "";
 					}
 					return text;
@@ -980,13 +980,13 @@ public class InteractionHint : UiPanelBase, IGridProxy<Entity>
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("collectComponent", (component != null) ? "true" : "false");
 					buffer[1] = ("rewardComponent", (component2 != null) ? "true" : "false");
-					instance.Warn((ELogModule)130, (ELogAuthor)37, "[InteractionHint]采集物组件不齐全", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)133, (ELogAuthor)37, "[InteractionHint]采集物组件不齐全", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "InteractionHit.SetIconAndEffect 旧版交互已经废除", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "InteractionHit.SetIconAndEffect 旧版交互已经废除", default(ReadOnlySpan<(string, object)>));
 		}
 		return text ?? "";
 	}

@@ -13,7 +13,7 @@ public sealed class SlashAndTowerRecommendResponse : IMessage<SlashAndTowerRecom
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class SlashAndTowerRecommendResponse : IMessage<SlashAndTowerRecom
 		recommendInfos_.WriteTo(ref output, _repeated_recommendInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -208,7 +208,7 @@ public sealed class SlashAndTowerRecommendResponse : IMessage<SlashAndTowerRecom
 			case 34u:
 				recommendInfos_.AddEntriesFrom(ref input, _repeated_recommendInfos_codec);
 				break;
-			case 80u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

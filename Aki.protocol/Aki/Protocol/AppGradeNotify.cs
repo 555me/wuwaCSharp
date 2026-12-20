@@ -11,15 +11,15 @@ public sealed class AppGradeNotify : IMessage<AppGradeNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 12;
+	public const int IdFieldNumber = 14;
 
 	private int id_;
 
-	public const int DelayFieldNumber = 15;
+	public const int DelayFieldNumber = 12;
 
 	private int delay_;
 
-	public const int TypeFieldNumber = 4;
+	public const int TypeFieldNumber = 11;
 
 	private int type_;
 
@@ -180,18 +180,18 @@ public sealed class AppGradeNotify : IMessage<AppGradeNotify>, IMessage, IEquata
 	{
 		if (Type != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(Type);
-		}
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(Id);
 		}
 		if (Delay != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Delay);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class AppGradeNotify : IMessage<AppGradeNotify>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 88u:
 				Type = input.ReadInt32();
 				break;
 			case 96u:
-				Id = input.ReadInt32();
-				break;
-			case 120u:
 				Delay = input.ReadInt32();
+				break;
+			case 112u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

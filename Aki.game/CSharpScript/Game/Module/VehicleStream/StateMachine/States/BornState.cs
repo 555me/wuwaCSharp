@@ -26,7 +26,7 @@ public class BornState : VehicleStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("selfCreatureDataId", BlackBoard.CreatureDataId);
 			buffer[1] = ("重叠载具", list);
-			instance.Error((ELogModule)306, (ELogAuthor)19, "载具出生时与其他载具重叠", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)309, (ELogAuthor)19, "载具出生时与其他载具重叠", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -42,7 +42,7 @@ public class BornState : VehicleStateBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("selfCreatureDataId", BlackBoard.CreatureDataId);
 				buffer[1] = ("重叠载具", list);
-				instance.Error((ELogModule)306, (ELogAuthor)19, "载具启动时与其他载具重叠", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)309, (ELogAuthor)19, "载具启动时与其他载具重叠", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			BlackBoard.SwitchState(eVehicleStateType);
 		}

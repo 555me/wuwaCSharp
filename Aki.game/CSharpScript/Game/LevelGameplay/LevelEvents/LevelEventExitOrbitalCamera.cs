@@ -19,9 +19,23 @@ public class LevelEventExitOrbitalCamera : LevelEventBase
 		{
 			FinishExecute(value: false);
 		}
-		else if (PlotModel.Instance.PlotProgressSequence.IsPlaying)
+		else
+		{
+			ExitActiveOrbitalCamera();
+		}
+	}
+
+	public static void ExitActiveOrbitalCamera()
+	{
+		if (PlotModel.Instance.PlotProgressSequence.IsPlaying)
 		{
 			PlotModel.Instance.PlotProgressSequence.Stop();
+			return;
+		}
+		FightCameraLogicComponent fightCameraLogicComponent = CameraController.Instance.MainModel.FightCamera?.LogicComponent;
+		if (fightCameraLogicComponent != null && fightCameraLogicComponent.IsInDynamicCamera())
+		{
+			fightCameraLogicComponent.ExitDynamicCamera(0.5f);
 		}
 		else
 		{

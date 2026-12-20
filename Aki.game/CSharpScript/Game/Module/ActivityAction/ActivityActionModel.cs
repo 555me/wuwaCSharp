@@ -129,7 +129,7 @@ public class ActivityActionModel : ModelBase
 		Nullable config = ConfigActivityActionById.GetConfig(actionId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityActionModel 获取 ActivityAction 配置失败", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityActionModel 获取 ActivityAction 配置失败", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
 			return null;
 		}
 		ActivityAction value = config.Value;
@@ -160,7 +160,7 @@ public class ActivityActionModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("actionId", actionId);
 			buffer[1] = ("ActionType", value.ActionType);
-			instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityActionModel 根据配置创建 action 失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityActionModel 根据配置创建 action 失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		activityActionBase.ActionId = actionId;
@@ -182,7 +182,7 @@ public class ActivityActionModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("actionId", actionId);
 			buffer[1] = ("ActionType", actionType);
-			instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityActionModel 找不到 ActionType 的类型配置，无法校验玩法大类", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityActionModel 找不到 ActionType 的类型配置，无法校验玩法大类", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ActivityActionClientType value = config.Value;
@@ -195,7 +195,7 @@ public class ActivityActionModel : ModelBase
 			buffer2[1] = ("ActionType", actionType);
 			buffer2[2] = ("category", category);
 			buffer2[3] = ("expectedCategory", expectedCategory);
-			instance2.Error((ELogModule)199, (ELogAuthor)79, "ActivityActionModel ActionType 不属于当前玩法，已拒绝创建", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)202, (ELogAuthor)79, "ActivityActionModel ActionType 不属于当前玩法，已拒绝创建", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;
@@ -270,7 +270,7 @@ public class ActivityActionModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("HandlerCount", HandlerCount);
 			buffer[1] = ("Threshold", 256);
-			instance.Warn((ELogModule)199, (ELogAuthor)79, "ActivityActionModel 存活 Handler 数超阈值，疑似业务忘记 Dispose", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)202, (ELogAuthor)79, "ActivityActionModel 存活 Handler 数超阈值，疑似业务忘记 Dispose", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

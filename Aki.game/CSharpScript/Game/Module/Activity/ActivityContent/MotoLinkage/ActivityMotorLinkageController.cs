@@ -50,7 +50,7 @@ public class ActivityMotorLinkageController : ActivityControllerBase
 				{
 					MotorLinkTaskRequest val = MotorLinkTaskRequest.Create();
 					val.MotorIp = ipId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23517, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20523, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -70,7 +70,7 @@ public class ActivityMotorLinkageController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22394);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22427);
 					}
 					else
 					{
@@ -149,12 +149,12 @@ public class ActivityMotorLinkageController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20545, (Action<IMessage, CallbackStatus>)HandleActivityDataNotify);
+		Net.Instance.Register((ENotifyMessageId)21933, (Action<IMessage, CallbackStatus>)HandleActivityDataNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20545);
+		Net.Instance.UnRegister((ENotifyMessageId)21933);
 	}
 
 	private void HandleActivityDataNotify(IMessage? msg, CallbackStatus? status)

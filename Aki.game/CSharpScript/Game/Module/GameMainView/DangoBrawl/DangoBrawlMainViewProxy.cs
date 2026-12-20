@@ -244,7 +244,7 @@ public class DangoBrawlMainViewProxy : GameMainViewProxy
 
 	protected override void OnBeforeDestroy()
 	{
-		Log.Instance.Info((ELogModule)345, (ELogAuthor)78, "[DangoBrawlMainViewProxy] OnBeforeDestroy", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)348, (ELogAuthor)78, "[DangoBrawlMainViewProxy] OnBeforeDestroy", default(ReadOnlySpan<(string, object)>));
 		UiAudioSystem.Instance.StopViewBgm(View);
 		DangoBrawlModel.Instance.ResetPlayRate();
 	}

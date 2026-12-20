@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using CSharpScript.Core.Common;
 using CSharpScript.Game.LevelGamePlay;
 using UnrealEngine;
 
@@ -29,13 +30,21 @@ public class GuideConfig : ConfigBase
 
 	public readonly string SlotTag = "slot";
 
+	private IReadOnlySet<string>? GuidePopupIgnoreViews;
+
 	private static GuideConfig? _Instance;
 
 	public static GuideConfig Instance => _Instance;
 
 	protected override bool OnInit()
 	{
+		GuidePopupIgnoreViews = null;
 		return true;
+	}
+
+	public IReadOnlySet<string> GetGuidePopupIgnoreViews()
+	{
+		return GuidePopupIgnoreViews ?? (GuidePopupIgnoreViews = new HashSet<string>(ConfigCommonParamById.GetStringArrayConfig("GuidePopupIgnoreViews") ?? Array.Empty<string>()));
 	}
 
 	public IReadOnlyList<GuideTutorial>? GetAllTutorial()
@@ -47,6 +56,43 @@ public class GuideConfig : ConfigBase
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		return ConfigGuideStepById.GetConfig(stepId, true).Value;
+	}
+
+	public Nullable TryGetStep(int stepId)
+	{
+		return ConfigGuideStepById.GetConfig(stepId, true);
+	}
+
+	public List<int> FilterStepIdsForCurrentController(IReadOnlyList<int> stepIds)
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		return FilterStepIdsByController(stepIds, Info.Instance.InputControllerMainType);
+	}
+
+	public List<int> FilterStepIdsByController(IReadOnlyList<int> stepIds, EInputControllerMainType controllerType)
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		List<int> list = new List<int>();
+		if (stepIds == null || stepIds.Count == 0 || !inputControllerType2IndexInConfig.TryGetValue(controllerType, out var value))
+		{
+			return list;
+		}
+		for (int i = 0; i < stepIds.Count; i++)
+		{
+			Nullable val = TryGetStep(stepIds[i]);
+			if (val.HasValue)
+			{
+				GuideStep value2 = val.Value;
+				string controller = value2.Controller;
+				if (!string.IsNullOrEmpty(controller) && value < controller.Length && controller[value] == 'T')
+				{
+					list.Add(stepIds[i]);
+				}
+			}
+		}
+		return list;
 	}
 
 	public Nullable GetGuideTutorialPage(int pageId)
@@ -113,6 +159,10 @@ public class GuideConfig : ConfigBase
 
 	public Nullable GetGroup(int groupId)
 	{
+		if (groupId <= 0)
+		{
+			return null;
+		}
 		return ConfigGuideGroupById.GetConfig(groupId, true);
 	}
 

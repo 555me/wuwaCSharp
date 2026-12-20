@@ -11,19 +11,19 @@ public sealed class FlagChallengeInstNotify : IMessage<FlagChallengeInstNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeLevelIdFieldNumber = 2;
+	public const int ChallengeLevelIdFieldNumber = 15;
 
 	private int challengeLevelId_;
 
-	public const int FlagChallengePerRoleLevelInfoFieldNumber = 5;
+	public const int FlagChallengePerRoleLevelInfoFieldNumber = 13;
 
 	private FlagChallengeRoleLevelInfo flagChallengePerRoleLevelInfo_;
 
-	public const int FlagChallengeTempRoleLevelInfoFieldNumber = 13;
+	public const int FlagChallengeTempRoleLevelInfoFieldNumber = 11;
 
 	private FlagChallengeRoleLevelInfo flagChallengeTempRoleLevelInfo_;
 
-	public const int BoxExpFieldNumber = 12;
+	public const int BoxExpFieldNumber = 14;
 
 	private int boxExp_;
 
@@ -205,25 +205,25 @@ public sealed class FlagChallengeInstNotify : IMessage<FlagChallengeInstNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChallengeLevelId != 0)
+		if (flagChallengeTempRoleLevelInfo_ != null)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ChallengeLevelId);
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)FlagChallengeTempRoleLevelInfo);
 		}
 		if (flagChallengePerRoleLevelInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)FlagChallengePerRoleLevelInfo);
 		}
 		if (BoxExp != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(BoxExp);
 		}
-		if (flagChallengeTempRoleLevelInfo_ != null)
+		if (ChallengeLevelId != 0)
 		{
-			output.WriteRawTag((byte)106);
-			output.WriteMessage((IMessage)(object)FlagChallengeTempRoleLevelInfo);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ChallengeLevelId);
 		}
 		if (_unknownFields != null)
 		{
@@ -313,25 +313,25 @@ public sealed class FlagChallengeInstNotify : IMessage<FlagChallengeInstNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ChallengeLevelId = input.ReadInt32();
+			case 90u:
+				if (flagChallengeTempRoleLevelInfo_ == null)
+				{
+					FlagChallengeTempRoleLevelInfo = new FlagChallengeRoleLevelInfo();
+				}
+				input.ReadMessage((IMessage)(object)FlagChallengeTempRoleLevelInfo);
 				break;
-			case 42u:
+			case 106u:
 				if (flagChallengePerRoleLevelInfo_ == null)
 				{
 					FlagChallengePerRoleLevelInfo = new FlagChallengeRoleLevelInfo();
 				}
 				input.ReadMessage((IMessage)(object)FlagChallengePerRoleLevelInfo);
 				break;
-			case 96u:
+			case 112u:
 				BoxExp = input.ReadInt32();
 				break;
-			case 106u:
-				if (flagChallengeTempRoleLevelInfo_ == null)
-				{
-					FlagChallengeTempRoleLevelInfo = new FlagChallengeRoleLevelInfo();
-				}
-				input.ReadMessage((IMessage)(object)FlagChallengeTempRoleLevelInfo);
+			case 120u:
+				ChallengeLevelId = input.ReadInt32();
 				break;
 			}
 		}

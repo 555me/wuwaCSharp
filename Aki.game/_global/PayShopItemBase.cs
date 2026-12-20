@@ -5,7 +5,9 @@ using Aki.Config;
 using CSharpScript.Game.Module.Inventory;
 using CSharpScript.Game.Module.PayShop;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.Module.SkipInterface;
 using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
 public class PayShopItemBase : UiPanelBase
@@ -39,6 +41,8 @@ public class PayShopItemBase : UiPanelBase
 		public const int RechargeTexture = 12;
 
 		public const int NormalItemBg = 13;
+
+		public const int SpriteFuncBg = 15;
 	}
 
 	private PayShopItemBaseSt? Data;
@@ -58,6 +62,8 @@ public class PayShopItemBase : UiPanelBase
 	private bool LeftTimeTextShowOnceBuy;
 
 	public bool RefreshRedDotState;
+
+	private EPayShopTipsButtonType TipsButtonType;
 
 	public PayShopItemBase(UUIItem uiItem)
 	{
@@ -79,7 +85,7 @@ public class PayShopItemBase : UiPanelBase
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 14;
+		int num = 15;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -111,6 +117,8 @@ public class PayShopItemBase : UiPanelBase
 		span[num2] = (12, typeof(UUITexture));
 		num2++;
 		span[num2] = (13, typeof(UUIItem));
+		num2++;
+		span[num2] = (15, typeof(UUISpriteTransition));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -123,7 +131,28 @@ public class PayShopItemBase : UiPanelBase
 
 	private void TipsClick()
 	{
-		HelpController.Instance.OpenHelpById(9);
+		switch (TipsButtonType)
+		{
+		case EPayShopTipsButtonType.MonthCard:
+			HelpController.Instance.OpenHelpById(9);
+			break;
+		case EPayShopTipsButtonType.Preview:
+			OnClickPreview();
+			break;
+		}
+	}
+
+	private void OnClickPreview()
+	{
+		int itemId = Data.ItemId;
+		if (IsResonantChainOptionalItem(itemId))
+		{
+			SkipTaskManager.Run(ESkipName.SkipToItemRewardSelectPreview, itemId);
+		}
+		else
+		{
+			PayShopUtil.OpenItemPreview(InventoryConfig.Instance.GetItemDataTypeByConfigId(itemId), itemId);
+		}
 	}
 
 	public void SetDownPriceShowState(bool state)
@@ -193,10 +222,75 @@ public class PayShopItemBase : UiPanelBase
 
 	private void RefreshTipsButton()
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		int monthCardShopId = PayShopConfig.Instance.GetMonthCardShopId();
-		((ULGUIBehaviour)GetButton(3)).RootUIComp.Get().SetUIActive(Data.Id == monthCardShopId);
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		TipsButtonType = CalcTipsButtonType();
+		UUIItem val = ((ULGUIBehaviour)GetButton(3)).RootUIComp.Get();
+		if (TipsButtonType == EPayShopTipsButtonType.None)
+		{
+			val.SetUIActive(false);
+			return;
+		}
+		val.SetUIActive(true);
+		string resourceId = ((TipsButtonType == EPayShopTipsButtonType.MonthCard) ? "SP_ComIconiTips" : "SP_CommonBtnIcon43");
+		string resourcePath = UiResourceConfig.Instance.GetResourcePath(resourceId);
+		UniTaskExtensions.Forget(SetSpriteTransitionByPath(resourcePath, GetUiSpriteTransition(15), (EUISelectableSelectionState)5));
+	}
+
+	private EPayShopTipsButtonType CalcTipsButtonType()
+	{
+		if (Data.Id == PayShopConfig.Instance.GetMonthCardShopId())
+		{
+			return EPayShopTipsButtonType.MonthCard;
+		}
+		if (CanPreviewItem(Data.ItemId))
+		{
+			return EPayShopTipsButtonType.Preview;
+		}
+		return EPayShopTipsButtonType.None;
+	}
+
+	private bool CanPreviewItem(int itemId)
+	{
+		InventoryDefine.EItemDataType itemDataTypeByConfigId = InventoryConfig.Instance.GetItemDataTypeByConfigId(itemId);
+		if (PayShopDefine.PayShopNeedCheckBtnItemTypeSet.Contains(itemDataTypeByConfigId))
+		{
+			return true;
+		}
+		return IsResonantChainOptionalItem(itemId);
+	}
+
+	private bool IsResonantChainOptionalItem(int itemId)
+	{
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		ItemConfig itemConfigData = InventoryConfig.Instance.GetItemConfigData(itemId);
+		if (itemConfigData == null || !itemConfigData.Parameters.TryGetValue(2, out var value))
+		{
+			return false;
+		}
+		GiftPackageConfig instance = GiftPackageConfig.Instance;
+		if (instance == null)
+		{
+			return false;
+		}
+		Nullable giftPackageConfig = instance.GetGiftPackageConfig(value);
+		Nullable val;
+		if (!giftPackageConfig.HasValue)
+		{
+			val = null;
+		}
+		else
+		{
+			GiftPackage valueOrDefault = giftPackageConfig.GetValueOrDefault();
+			val = valueOrDefault.Type;
+		}
+		return val == (Nullable)6;
 	}
 
 	private void RefreshQualityTexture()

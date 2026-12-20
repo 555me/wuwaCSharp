@@ -1,3 +1,4 @@
+using System;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Ui;
@@ -8,6 +9,8 @@ public class UiResourceHandle
 
 	public int ResourceId = -1;
 
+	public Action<int>? CancelLoad;
+
 	public UiResourceHandle(UObject obj)
 	{
 		Object = obj;
@@ -17,7 +20,7 @@ public class UiResourceHandle
 	{
 		if (ResourceId != -1)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(ResourceId);
+			CancelLoad?.Invoke(ResourceId);
 		}
 	}
 }

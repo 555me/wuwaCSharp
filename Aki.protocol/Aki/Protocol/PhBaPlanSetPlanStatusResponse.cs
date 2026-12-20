@@ -11,11 +11,11 @@ public sealed class PhBaPlanSetPlanStatusResponse : IMessage<PhBaPlanSetPlanStat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 2;
+	public const int CodeFieldNumber = 14;
 
 	private ErrorCode code_;
 
-	public const int TowPlanSameFieldNumber = 14;
+	public const int TowPlanSameFieldNumber = 3;
 
 	private bool towPlanSame_;
 
@@ -151,15 +151,15 @@ public sealed class PhBaPlanSetPlanStatusResponse : IMessage<PhBaPlanSetPlanStat
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)Code);
-		}
 		if (TowPlanSame)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(TowPlanSame);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PhBaPlanSetPlanStatusResponse : IMessage<PhBaPlanSetPlanStat
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Code = (ErrorCode)input.ReadEnum();
+			case 24u:
+				TowPlanSame = input.ReadBool();
 				break;
 			case 112u:
-				TowPlanSame = input.ReadBool();
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

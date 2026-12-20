@@ -9,33 +9,19 @@ public class EnterOrbitalCamera : ActionParams
 
 	protected EnterOrbitalCamera_SetValue? PocoInterface;
 
-	private IEnterOrbitalCameraControlByMove _OptionCache;
-
-	private bool _OptionInited;
-
-	public virtual IEnterOrbitalCameraControlByMove Option
+	public virtual IEnterOrbitalCameraType Option
 	{
 		get
 		{
-			if (_OptionInited)
-			{
-				return _OptionCache;
-			}
-			_OptionInited = true;
 			if (FbInstance != null)
 			{
-				_OptionCache = IEnterOrbitalCameraControlByMove.Create(FbInstance.Option);
+				return FbInstance.Option;
 			}
-			else
-			{
-				_OptionCache = PocoInterface?.Option;
-			}
-			return _OptionCache;
+			return PocoInterface?.Option;
 		}
 		set
 		{
 			GetOrCreatePoco().Option = value;
-			_OptionInited = false;
 		}
 	}
 
@@ -59,7 +45,7 @@ public class EnterOrbitalCamera : ActionParams
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("EnterOrbitalCamera 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new EnterOrbitalCamera_SetValue());
 	}

@@ -11,11 +11,11 @@ public sealed class MatchThreeEndResponse : IMessage<MatchThreeEndResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int SuccessFieldNumber = 4;
+	public const int SuccessFieldNumber = 15;
 
 	private bool success_;
 
@@ -153,12 +153,12 @@ public sealed class MatchThreeEndResponse : IMessage<MatchThreeEndResponse>, IMe
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(Success);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MatchThreeEndResponse : IMessage<MatchThreeEndResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 32u:
+			case 120u:
 				Success = input.ReadBool();
 				break;
 			}

@@ -34,11 +34,6 @@ public struct IRtSize : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRtSize GetRootAsIRtSize(ByteBuffer _bb)
 	{
 		return GetRootAsIRtSize(_bb, default);
@@ -60,60 +55,5 @@ public struct IRtSize : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRtSize> CreateIRtSize(FlatBufferBuilder builder, int Length = 0, int Width = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddWidth(builder, Width);
-		AddLength(builder, Length);
-		return EndIRtSize(builder);
-	}
-
-	public static void StartIRtSize(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddLength(FlatBufferBuilder builder, int length)
-	{
-		builder.AddInt(0, length, 0);
-	}
-
-	public static void AddWidth(FlatBufferBuilder builder, int width)
-	{
-		builder.AddInt(1, width, 0);
-	}
-
-	public static Offset<IRtSize> EndIRtSize(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRtSize>(builder.EndTable());
-	}
-
-	public IRtSizeT UnPack()
-	{
-		IRtSizeT rtSizeT = new IRtSizeT();
-		UnPackTo(rtSizeT);
-		return rtSizeT;
-	}
-
-	public void UnPackTo(IRtSizeT _o)
-	{
-		_o.Length = Length;
-		_o.Width = Width;
-	}
-
-	public static Offset<IRtSize> Pack(FlatBufferBuilder builder, IRtSizeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRtSize(builder, _o.Length, _o.Width);
 	}
 }

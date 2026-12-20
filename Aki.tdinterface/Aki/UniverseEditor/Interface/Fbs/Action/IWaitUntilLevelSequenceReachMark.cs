@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -35,11 +34,6 @@ public struct IWaitUntilLevelSequenceReachMark : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWaitUntilLevelSequenceReachMark GetRootAsIWaitUntilLevelSequenceReachMark(ByteBuffer _bb)
 	{
 		return GetRootAsIWaitUntilLevelSequenceReachMark(_bb, default);
@@ -61,78 +55,5 @@ public struct IWaitUntilLevelSequenceReachMark : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetMarkBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetMarkArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IWaitUntilLevelSequenceReachMark> CreateIWaitUntilLevelSequenceReachMark(FlatBufferBuilder builder, int EntityId = 0, StringOffset MarkOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMark(builder, MarkOffset);
-		AddEntityId(builder, EntityId);
-		return EndIWaitUntilLevelSequenceReachMark(builder);
-	}
-
-	public static void StartIWaitUntilLevelSequenceReachMark(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddMark(FlatBufferBuilder builder, StringOffset markOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, markOffset.Value, 0);
-	}
-
-	public static Offset<IWaitUntilLevelSequenceReachMark> EndIWaitUntilLevelSequenceReachMark(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWaitUntilLevelSequenceReachMark>(builder.EndTable());
-	}
-
-	public IWaitUntilLevelSequenceReachMarkT UnPack()
-	{
-		IWaitUntilLevelSequenceReachMarkT waitUntilLevelSequenceReachMarkT = new IWaitUntilLevelSequenceReachMarkT();
-		UnPackTo(waitUntilLevelSequenceReachMarkT);
-		return waitUntilLevelSequenceReachMarkT;
-	}
-
-	public void UnPackTo(IWaitUntilLevelSequenceReachMarkT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.Mark = Mark;
-	}
-
-	public static Offset<IWaitUntilLevelSequenceReachMark> Pack(FlatBufferBuilder builder, IWaitUntilLevelSequenceReachMarkT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset markOffset = ((_o.Mark == null) ? default(StringOffset) : builder.CreateString(_o.Mark));
-		return CreateIWaitUntilLevelSequenceReachMark(builder, _o.EntityId, markOffset);
 	}
 }

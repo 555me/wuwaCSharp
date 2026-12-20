@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using CSharpScript.Game.Module.Activity.ActivityContent.WheelTower;
 using UnrealEngine;
@@ -29,6 +30,8 @@ public class PhotoSaveViewParam
 	public ShipTowerRecordShareData? ShipTowerRecordShareData;
 
 	public UTexture2D? ExternalTexture;
+
+	public Action? OnRetake;
 
 	public string? DateText;
 

@@ -84,7 +84,7 @@ public class LetterPanel : UiPanelBase
 		UUIItem item = GetItem(1);
 		if (scrollViewWithScrollbar == null || item == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)7, "[LetterPanel] 信件文本滚动区组件缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)7, "[LetterPanel] 信件文本滚动区组件缺失", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Func<LetterContentItem> gridProxyCreateFunction = CreateLetterContentItem;
@@ -160,7 +160,7 @@ public class LetterPanel : UiPanelBase
 		ITalkItem val = TalkItems.Find((ITalkItem talkItem) => talkItem.Id == talkId);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[LetterPanel] JumpTalk目标不存在", new ReadOnlySpan<(string, object)>(("TalkId", (object)talkId)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[LetterPanel] JumpTalk目标不存在", new ReadOnlySpan<(string, object)>(("TalkId", (object)talkId)));
 			return false;
 		}
 		AppendTalkItem(val);
@@ -328,7 +328,7 @@ public class LetterPanel : UiPanelBase
 		ShowTalk val = null;
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name == 85)
+			if ((int)item.Name == 87)
 			{
 				ActionParams val2 = item.Params;
 				val = (ShowTalk)(object)((val2 is ShowTalk) ? val2 : null);
@@ -405,14 +405,14 @@ public class LetterPanel : UiPanelBase
 		Log instance = Log.Instance;
 		ITalkItem? currentTalkItem = CurrentTalkItem;
 		(string, object) reference = ("TalkId", (currentTalkItem != null) ? new int?(currentTalkItem.Id) : ((int?)null));
-		instance.Info((ELogModule)112, (ELogAuthor)7, "[WL-Finish] Panel.BindLastFinishedIfNeeded 末句注册", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)115, (ELogAuthor)7, "[WL-Finish] Panel.BindLastFinishedIfNeeded 末句注册", new ReadOnlySpan<(string, object)>(in reference));
 		contentItem.SetOnFinished(() =>
 		{
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("AlreadyFired", LastFinishedFired);
 			buffer[1] = ("ContentItemMatch", CurrentContentItem == contentItem);
-			instance2.Info((ELogModule)112, (ELogAuthor)7, "[WL-Finish] Panel SetOnFinished callback fired", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)115, (ELogAuthor)7, "[WL-Finish] Panel SetOnFinished callback fired", (ReadOnlySpan<(string, object)>)buffer);
 			if (!LastFinishedFired && CurrentContentItem == contentItem)
 			{
 				LastFinishedFired = true;
@@ -428,7 +428,7 @@ public class LetterPanel : UiPanelBase
 			LetterContentItem? currentContentItem = CurrentContentItem;
 			if (currentContentItem != null && currentContentItem.IsFinished())
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[WL-Finish] Panel.TryFireLastFinished 末句兜底触发", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[WL-Finish] Panel.TryFireLastFinished 末句兜底触发", default(ReadOnlySpan<(string, object)>));
 				LastFinishedFired = true;
 				OnLastShowTalkFinishedCallback?.Invoke();
 			}
@@ -647,7 +647,7 @@ public class LetterPanel : UiPanelBase
 			{
 				return val3;
 			}
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[LetterPanel] JumpTalk目标不存在", new ReadOnlySpan<(string, object)>(("TalkId", (object)jumpTalk.TalkId)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[LetterPanel] JumpTalk目标不存在", new ReadOnlySpan<(string, object)>(("TalkId", (object)jumpTalk.TalkId)));
 			return null;
 		}
 		return GetNextTalkItem(currentTalkItem);

@@ -21,11 +21,6 @@ public struct ISetAreaTimeBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetAreaTimeBase GetRootAsISetAreaTimeBase(ByteBuffer _bb)
 	{
 		return GetRootAsISetAreaTimeBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ISetAreaTimeBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetAreaTimeBase> CreateISetAreaTimeBase(FlatBufferBuilder builder, ESetAreaTime Type = ESetAreaTime.Lock)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISetAreaTimeBase(builder);
-	}
-
-	public static void StartISetAreaTimeBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetAreaTime type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISetAreaTimeBase> EndISetAreaTimeBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetAreaTimeBase>(builder.EndTable());
-	}
-
-	public ISetAreaTimeBaseT UnPack()
-	{
-		ISetAreaTimeBaseT setAreaTimeBaseT = new ISetAreaTimeBaseT();
-		UnPackTo(setAreaTimeBaseT);
-		return setAreaTimeBaseT;
-	}
-
-	public void UnPackTo(ISetAreaTimeBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISetAreaTimeBase> Pack(FlatBufferBuilder builder, ISetAreaTimeBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetAreaTimeBase(builder, _o.Type);
 	}
 }

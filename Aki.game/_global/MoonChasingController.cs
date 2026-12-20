@@ -218,7 +218,7 @@ public class MoonChasingController : UiControllerBase
 				if (num != 0)
 				{
 					TrackMoonBuildingDataRequest val = TrackMoonBuildingDataRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26292, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21761, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -298,7 +298,7 @@ public class MoonChasingController : UiControllerBase
 				if (num != 0)
 				{
 					TrackMoonEntrustDataRequest val = TrackMoonEntrustDataRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28535, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17870, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -381,7 +381,7 @@ public class MoonChasingController : UiControllerBase
 				if (num != 0)
 				{
 					TrackMoonSettleRequest val = TrackMoonSettleRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15206, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28432, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -403,7 +403,7 @@ public class MoonChasingController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27600);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24048);
 					result = new List<IMemoryItemData>();
 				}
 				else
@@ -470,7 +470,7 @@ public class MoonChasingController : UiControllerBase
 				if (num != 0)
 				{
 					TrackMoonRoleDataRequest val = TrackMoonRoleDataRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20217, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27096, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -694,11 +694,11 @@ public class MoonChasingController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23338, (Action<IMessage, CallbackStatus>)OnTrackMoonConditionNotify);
-		Net.Instance.Register((ENotifyMessageId)20094, (Action<IMessage, CallbackStatus>)OnTrackMoonTargetUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28408, (Action<IMessage, CallbackStatus>)OnTrackMoonIllustratedNotify);
-		Net.Instance.Register((ENotifyMessageId)27561, (Action<IMessage, CallbackStatus>)OnTrackMoonRolePropChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)19882, (Action<IMessage, CallbackStatus>)OnTrackMoonTokenCoinNotify);
+		Net.Instance.Register((ENotifyMessageId)17113, (Action<IMessage, CallbackStatus>)OnTrackMoonConditionNotify);
+		Net.Instance.Register((ENotifyMessageId)25095, (Action<IMessage, CallbackStatus>)OnTrackMoonTargetUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22695, (Action<IMessage, CallbackStatus>)OnTrackMoonIllustratedNotify);
+		Net.Instance.Register((ENotifyMessageId)15166, (Action<IMessage, CallbackStatus>)OnTrackMoonRolePropChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)25214, (Action<IMessage, CallbackStatus>)OnTrackMoonTokenCoinNotify);
 	}
 
 	private void OnCommonItemCountAnyChange(int configId, int count)
@@ -724,11 +724,11 @@ public class MoonChasingController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23338);
-		Net.Instance.UnRegister((ENotifyMessageId)20094);
-		Net.Instance.UnRegister((ENotifyMessageId)28408);
-		Net.Instance.UnRegister((ENotifyMessageId)27561);
-		Net.Instance.UnRegister((ENotifyMessageId)19882);
+		Net.Instance.UnRegister((ENotifyMessageId)17113);
+		Net.Instance.UnRegister((ENotifyMessageId)25095);
+		Net.Instance.UnRegister((ENotifyMessageId)22695);
+		Net.Instance.UnRegister((ENotifyMessageId)15166);
+		Net.Instance.UnRegister((ENotifyMessageId)25214);
 	}
 
 	private void OnTrackMoonConditionNotify(IMessage? msg, CallbackStatus? status)
@@ -852,7 +852,7 @@ public class MoonChasingController : UiControllerBase
 		BuildingLevelUpRequest val = BuildingLevelUpRequest.Create();
 		val.BuildingId = id;
 		int lastPopularity = MoonChasingModel.Instance.GetPopularityValue();
-		Net.Instance.Call((ERequestMessageId)22480, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26805, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -863,7 +863,7 @@ public class MoonChasingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26925);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23488);
 				}
 				else
 				{
@@ -879,7 +879,7 @@ public class MoonChasingController : UiControllerBase
 		BuildingUnLockRequest val = BuildingUnLockRequest.Create();
 		val.BuildingId = id;
 		int lastPopularity = MoonChasingModel.Instance.GetPopularityValue();
-		Net.Instance.Call((ERequestMessageId)26985, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23728, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -890,7 +890,7 @@ public class MoonChasingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28422);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16841);
 				}
 				else
 				{
@@ -905,7 +905,7 @@ public class MoonChasingController : UiControllerBase
 	{
 		TrackMoonBuildFlowRequest val = TrackMoonBuildFlowRequest.Create();
 		val.BuildingId = id;
-		Net.Instance.Call((ERequestMessageId)21892, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18493, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -917,7 +917,7 @@ public class MoonChasingController : UiControllerBase
 				bool obj = true;
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28422);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16841);
 					obj = false;
 				}
 				callback(obj);
@@ -938,7 +938,7 @@ public class MoonChasingController : UiControllerBase
 			EditTeamData editTeamDataById = MoonChasingBusinessModel.Instance.GetEditTeamDataById(roleId);
 			lastLevelList.Add(editTeamDataById.Level);
 		}
-		Net.Instance.Call((ERequestMessageId)29331, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29950, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -951,7 +951,7 @@ public class MoonChasingController : UiControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21620);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17878);
 				MoonChasingBusinessModel.Instance.SetIsInDelegate(value: false);
 			}
 			else
@@ -991,7 +991,7 @@ public class MoonChasingController : UiControllerBase
 		val.Amount = amount;
 		int coinItemId = BusinessConfig.Instance.GetCoinItemId();
 		int originGold = InventoryModel.Instance.GetItemCountByConfigId(coinItemId);
-		Net.Instance.Call((ERequestMessageId)16522, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21909, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1005,14 +1005,14 @@ public class MoonChasingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode == 1900057)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17799);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27437);
 					MoonChasingBusinessModel.Instance.SetIsInDelegate(value: false);
 					UiManager.Instance.CloseView(EUiViewName.BusinessTipsResultView);
 					UiManager.Instance.NormalResetToView(EUiViewName.MoonChasingMainView);
 				}
 				else if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17799);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27437);
 				}
 				else if (amount == 0)
 				{
@@ -1045,7 +1045,7 @@ public class MoonChasingController : UiControllerBase
 		val.TrainType = trainType;
 		EditTeamData editTeamDataById = MoonChasingBusinessModel.Instance.GetEditTeamDataById(roleId);
 		EditTeamData lastEditTeamData = MoonChasingBusinessModel.Instance.DeepCopyEditTeamData(editTeamDataById);
-		Net.Instance.Call((ERequestMessageId)15533, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16004, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1056,7 +1056,7 @@ public class MoonChasingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22364);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25029);
 				}
 				else
 				{
@@ -1077,7 +1077,7 @@ public class MoonChasingController : UiControllerBase
 	{
 		TrackMoonTargetRewardRequest val = TrackMoonTargetRewardRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)19837, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22723, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1088,7 +1088,7 @@ public class MoonChasingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22364);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25029);
 				}
 				else
 				{
@@ -1121,7 +1121,7 @@ public class MoonChasingController : UiControllerBase
 	{
 		TrackMoonIllustratedRequest val = TrackMoonIllustratedRequest.Create();
 		val.Ids.Add((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)21304, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20680, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.Protocol;
+using CSharpScript.Game.Common.Event;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -28,12 +29,97 @@ public class CommonHeadState : HeadStateViewBase
 		HpWeaknessSprite1,
 		HpWeaknessEffect,
 		AniHpWeaknessFull,
-		AniHpWeaknessBreak
+		AniHpWeaknessBreak,
+		TopItem
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__6 : IAsyncStateMachine
+	private struct _003CInitDefenseItemAsync_003Ed__10 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public CommonHeadState _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			CommonHeadState commonHeadState = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_008c;
+				}
+				if (MonsterDefenseItemUtil.IsEnableCurDungeon())
+				{
+					commonHeadState.DefenseItem = new MonsterDefenseItem();
+					UUIItem item = commonHeadState.GetItem(14);
+					UniTask val2 = commonHeadState.DefenseItem.InitializeAsync(item);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitDefenseItemAsync_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_008c;
+				}
+				goto end_IL_000e;
+				IL_008c:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CInitWeaknessItemAsync_003Ed__9 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -69,7 +155,92 @@ public class CommonHeadState : HeadStateViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitWeaknessItemAsync_003Ed__9>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnBeforeStartAsync_003Ed__8 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public CommonHeadState _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			CommonHeadState commonHeadState = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UniTask val = UniTask.WhenAll(new UniTask[2]
+					{
+						commonHeadState.InitWeaknessItemAsync(),
+						commonHeadState.InitDefenseItemAsync()
+					});
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val2, ref this);
 						return;
 					}
 				}
@@ -118,11 +289,15 @@ public class CommonHeadState : HeadStateViewBase
 
 	private HeadStateWeaknessItem? WeaknessItem;
 
+	private MonsterDefenseItem? DefenseItem;
+
+	private bool BarBufferSpriteAcitve;
+
 	private readonly Dictionary<int, List<ULGUIPlayTweenComponent>> TweenAnimMap = new Dictionary<int, List<ULGUIPlayTweenComponent>>();
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 14;
+		int num = 15;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -154,20 +329,50 @@ public class CommonHeadState : HeadStateViewBase
 		span[num2] = (12, typeof(UUIItem));
 		num2++;
 		span[num2] = (13, typeof(UUIItem));
+		num2++;
+		span[num2] = (14, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__6))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__8))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__6 obj = default;
+		_003COnBeforeStartAsync_003Ed__8 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__6>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__8>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CInitWeaknessItemAsync_003Ed__9))]
+	private UniTask InitWeaknessItemAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitWeaknessItemAsync_003Ed__9 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitWeaknessItemAsync_003Ed__9>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CInitDefenseItemAsync_003Ed__10))]
+	private UniTask InitDefenseItemAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitDefenseItemAsync_003Ed__10 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitDefenseItemAsync_003Ed__10>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -182,10 +387,12 @@ public class CommonHeadState : HeadStateViewBase
 		RefreshBuff();
 		RefreshHpColor();
 		RefreshWeaknessItem(isStart: true);
+		RefreshDefenseItem(isStart: true);
 	}
 
 	protected override void OnStart()
 	{
+		UseRenderableOnStart();
 		InitAllTweenAnim();
 		HpParentWidth = ((UUIItem)GetSprite(2)).GetParentAsUIItem().GetWidth();
 		BuffItemContainer.Init(GetItem(5), 6, isSmallContainer: true);
@@ -197,6 +404,11 @@ public class CommonHeadState : HeadStateViewBase
 		{
 			WeaknessItem.Destroy();
 			WeaknessItem = null;
+		}
+		if (DefenseItem != null)
+		{
+			DefenseItem.Destroy();
+			DefenseItem = null;
 		}
 	}
 
@@ -222,6 +434,7 @@ public class CommonHeadState : HeadStateViewBase
 	{
 		BuffItemContainer.ClearAll();
 		WeaknessItem?.Refresh(null);
+		DefenseItem?.Refresh(null);
 		base.ResetBattleHeadState();
 	}
 
@@ -273,6 +486,38 @@ public class CommonHeadState : HeadStateViewBase
 	{
 		RefreshHpWeaknessPercent();
 		RefreshHpWeaknessState();
+	}
+
+	private void RefreshDefenseItem(bool isStart = false)
+	{
+		if (HeadStateData != null && DefenseItem != null && HeadStateData.MarkMonsterDefense)
+		{
+			HeadStateData.MarkMonsterDefense = false;
+			Entity entity = HeadStateData.GetEntity();
+			DefenseItem.Refresh(entity);
+			if (entity != null)
+			{
+				EventSystem.Instance.Emit<Entity>(EEventName.CommonHeadStateDefenseRefresh, entity);
+			}
+		}
+	}
+
+	protected override void OnFightTagChanged(bool bTagExists)
+	{
+		base.OnFightTagChanged(bTagExists);
+		if (bTagExists)
+		{
+			RefreshDefenseItem();
+		}
+	}
+
+	protected override void OnScanTagChanged(bool bTagExists)
+	{
+		base.OnScanTagChanged(bTagExists);
+		if (bTagExists)
+		{
+			RefreshDefenseItem();
+		}
 	}
 
 	protected override string GetResourceId()
@@ -389,7 +634,12 @@ public class CommonHeadState : HeadStateViewBase
 	protected override void StopBarLerpAnimation()
 	{
 		base.StopBarLerpAnimation();
-		((UUIItem)GetSprite(1)).SetUIActive(false);
+		UUISprite sprite = GetSprite(1);
+		if (BarBufferSpriteAcitve)
+		{
+			BarBufferSpriteAcitve = false;
+			((UUIItem)sprite).SetAlpha(0f);
+		}
 	}
 
 	protected override void OnLerpBarBufferPercent(float percent)
@@ -406,9 +656,10 @@ public class CommonHeadState : HeadStateViewBase
 	{
 		UUISprite sprite = GetSprite(1);
 		sprite.SetFillAmount(percent);
-		if (!((UUIItem)sprite).IsUIActiveSelf())
+		if (!BarBufferSpriteAcitve)
 		{
-			((UUIItem)sprite).SetUIActive(true);
+			BarBufferSpriteAcitve = true;
+			((UUIItem)sprite).SetAlpha(0.9f);
 		}
 		UUISprite? sprite2 = GetSprite(2);
 		((UUIItem)sprite2).SetStretchLeft(HpParentWidth * CurrentBarPercent - 2f);

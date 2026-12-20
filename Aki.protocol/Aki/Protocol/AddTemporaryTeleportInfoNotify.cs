@@ -11,7 +11,7 @@ public sealed class AddTemporaryTeleportInfoNotify : IMessage<AddTemporaryTelepo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TemporaryTeleportInfoFieldNumber = 5;
+	public const int TemporaryTeleportInfoFieldNumber = 3;
 
 	private TemporaryTeleportInfo temporaryTeleportInfo_;
 
@@ -126,7 +126,7 @@ public sealed class AddTemporaryTeleportInfoNotify : IMessage<AddTemporaryTelepo
 	{
 		if (temporaryTeleportInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)TemporaryTeleportInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class AddTemporaryTeleportInfoNotify : IMessage<AddTemporaryTelepo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

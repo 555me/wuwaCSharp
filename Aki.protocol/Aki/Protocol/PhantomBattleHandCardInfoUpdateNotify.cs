@@ -13,9 +13,9 @@ public sealed class PhantomBattleHandCardInfoUpdateNotify : IMessage<PhantomBatt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleHandCardInfoFieldNumber = 3;
+	public const int PhantomBattleHandCardInfoFieldNumber = 5;
 
-	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfo_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(26u, Aki.Protocol.PhantomBattleHandCardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfo_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(42u, Aki.Protocol.PhantomBattleHandCardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfo_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleHandCardInfoUpdateNotify : IMessage<PhantomBatt
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

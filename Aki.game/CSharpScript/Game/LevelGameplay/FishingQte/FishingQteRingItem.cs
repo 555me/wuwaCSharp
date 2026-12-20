@@ -297,7 +297,7 @@ public class FishingQteRingItem : UiPanelBase
 		float ringSpeed = GameInfo.RingSpeed;
 		if (cursorSpeed > 0f && ringSpeed > 0f)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)38, "[FishingQte] 速度配置错误,同时存在指针速度和转盘速度", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)38, "[FishingQte] 速度配置错误,同时存在指针速度和转盘速度", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

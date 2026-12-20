@@ -1366,7 +1366,7 @@ public class HotFixUiView : LaunchComponentsAction
 
 	public void ShowAppInfoText(UObject worldContext)
 	{
-		GetText(1).SetText(UCSharpBlueprintFunctionLibrary.HasCSharpEnvironmentInitialized() ? (BaseConfigController.Instance.GetVersionString() + " *") : (BaseConfigController.Instance.GetVersionString() ?? ""), true);
+		GetText(1).SetText(BaseConfigController.Instance.GetVersionString(), true);
 	}
 
 	[AsyncStateMachine(typeof(_003CHide_003Ed__63))]

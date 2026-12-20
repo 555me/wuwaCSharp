@@ -34,11 +34,6 @@ public struct IClientEventUiPlayPiano : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientEventUiPlayPiano GetRootAsIClientEventUiPlayPiano(ByteBuffer _bb)
 	{
 		return GetRootAsIClientEventUiPlayPiano(_bb, default);
@@ -80,78 +75,5 @@ public struct IClientEventUiPlayPiano : IFlatbufferObject
 	public IClientEventPianoUpdateSubtitle EventTypeAsIClientEventPianoUpdateSubtitle()
 	{
 		return this.EventType<IClientEventPianoUpdateSubtitle>().Value;
-	}
-
-	public static Offset<IClientEventUiPlayPiano> CreateIClientEventUiPlayPiano(FlatBufferBuilder builder, EClientEventUiType Type = EClientEventUiType.PlayPiano, TClientEventPianoEvent EventType_type = TClientEventPianoEvent.NONE, int EventTypeOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddEventType(builder, EventTypeOffset);
-		AddEventTypeType(builder, EventType_type);
-		AddType(builder, Type);
-		return EndIClientEventUiPlayPiano(builder);
-	}
-
-	public static void StartIClientEventUiPlayPiano(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EClientEventUiType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEventTypeType(FlatBufferBuilder builder, TClientEventPianoEvent eventTypeType)
-	{
-		builder.AddByte(1, (byte)eventTypeType, (byte)0);
-	}
-
-	public static void AddEventType(FlatBufferBuilder builder, int eventTypeOffset)
-	{
-		builder.AddOffset(2, eventTypeOffset, 0);
-	}
-
-	public static Offset<IClientEventUiPlayPiano> EndIClientEventUiPlayPiano(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientEventUiPlayPiano>(builder.EndTable());
-	}
-
-	public IClientEventUiPlayPianoT UnPack()
-	{
-		IClientEventUiPlayPianoT clientEventUiPlayPianoT = new IClientEventUiPlayPianoT();
-		UnPackTo(clientEventUiPlayPianoT);
-		return clientEventUiPlayPianoT;
-	}
-
-	public void UnPackTo(IClientEventUiPlayPianoT _o)
-	{
-		_o.Type = Type;
-		_o.EventType = new TClientEventPianoEventUnion();
-		_o.EventType.Type = EventTypeType;
-		switch (EventTypeType)
-		{
-		case TClientEventPianoEvent.IClientEventPianoSwitchPhase:
-			_o.EventType.Value = (this.EventType<IClientEventPianoSwitchPhase>().HasValue ? this.EventType<IClientEventPianoSwitchPhase>().Value.UnPack() : null);
-			break;
-		case TClientEventPianoEvent.IClientEventPianoUpdateSubtitle:
-			_o.EventType.Value = (this.EventType<IClientEventPianoUpdateSubtitle>().HasValue ? this.EventType<IClientEventPianoUpdateSubtitle>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IClientEventUiPlayPiano> Pack(FlatBufferBuilder builder, IClientEventUiPlayPianoT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TClientEventPianoEvent eventType_type = ((_o.EventType != null) ? _o.EventType.Type : TClientEventPianoEvent.NONE);
-		int eventTypeOffset = ((_o.EventType != null) ? TClientEventPianoEventUnion.Pack(builder, _o.EventType) : 0);
-		return CreateIClientEventUiPlayPiano(builder, _o.Type, eventType_type, eventTypeOffset);
 	}
 }

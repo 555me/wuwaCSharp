@@ -15,7 +15,7 @@ public sealed class PhantomCollectUpdateNotify : IMessage<PhantomCollectUpdateNo
 
 	private int activityId_;
 
-	public const int PhantomCollectRewardFieldNumber = 9;
+	public const int PhantomCollectRewardFieldNumber = 8;
 
 	private PhantomCollectReward phantomCollectReward_;
 
@@ -153,7 +153,7 @@ public sealed class PhantomCollectUpdateNotify : IMessage<PhantomCollectUpdateNo
 	{
 		if (phantomCollectReward_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)PhantomCollectReward);
 		}
 		if (ActivityId != 0)
@@ -229,7 +229,7 @@ public sealed class PhantomCollectUpdateNotify : IMessage<PhantomCollectUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 66u:
 				if (phantomCollectReward_ == null)
 				{
 					PhantomCollectReward = new PhantomCollectReward();

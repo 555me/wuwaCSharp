@@ -5,7 +5,6 @@ using CSharpScript.Game.Render;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class ProjectionPhotoSlider : UiPanelBase
 {
@@ -135,7 +134,7 @@ public class ProjectionPhotoSlider : UiPanelBase
 		string text = (isHorizontal ? "BlurIntensity" : "ColorSplitIntensity");
 		if (sceneCaptureParameterCollection != null)
 		{
-			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), sceneCaptureParameterCollection, FNameUtil.GetDynamicFName(text).Value, 0f);
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), sceneCaptureParameterCollection, FNameUtil.GetDynamicFName(text).Value, 0f);
 		}
 		EventSystem.Instance.Add(EEventName.OnProjectionPhotoFinishDrag, (Action)OnProjectionPhotoFinishDrag);
 		if (!isHorizontal)
@@ -216,7 +215,7 @@ public class ProjectionPhotoSlider : UiPanelBase
 		string text = (isHorizontal ? "BlurIntensity" : "ColorSplitIntensity");
 		if (sceneCaptureParameterCollection != null)
 		{
-			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), sceneCaptureParameterCollection, FNameUtil.GetDynamicFName(text).Value, normalizedDistance);
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), sceneCaptureParameterCollection, FNameUtil.GetDynamicFName(text).Value, normalizedDistance);
 		}
 	}
 
@@ -237,7 +236,7 @@ public class ProjectionPhotoSlider : UiPanelBase
 			float normalizedDistance = GetNormalizedDistance(originValue, targetValue);
 			if (sceneCaptureParameterCollection != null)
 			{
-				UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), sceneCaptureParameterCollection, FNameUtil.GetDynamicFName(text).Value, normalizedDistance);
+				UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), sceneCaptureParameterCollection, FNameUtil.GetDynamicFName(text).Value, normalizedDistance);
 			}
 		}
 	}

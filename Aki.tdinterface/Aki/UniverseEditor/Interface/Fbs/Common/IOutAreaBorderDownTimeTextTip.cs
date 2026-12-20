@@ -21,11 +21,6 @@ public struct IOutAreaBorderDownTimeTextTip : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOutAreaBorderDownTimeTextTip GetRootAsIOutAreaBorderDownTimeTextTip(ByteBuffer _bb)
 	{
 		return GetRootAsIOutAreaBorderDownTimeTextTip(_bb, default);
@@ -47,53 +42,5 @@ public struct IOutAreaBorderDownTimeTextTip : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOutAreaBorderDownTimeTextTip> CreateIOutAreaBorderDownTimeTextTip(FlatBufferBuilder builder, EOutAreaBorderTipType Type = EOutAreaBorderTipType.DownTimeTextTip)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIOutAreaBorderDownTimeTextTip(builder);
-	}
-
-	public static void StartIOutAreaBorderDownTimeTextTip(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EOutAreaBorderTipType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IOutAreaBorderDownTimeTextTip> EndIOutAreaBorderDownTimeTextTip(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOutAreaBorderDownTimeTextTip>(builder.EndTable());
-	}
-
-	public IOutAreaBorderDownTimeTextTipT UnPack()
-	{
-		IOutAreaBorderDownTimeTextTipT outAreaBorderDownTimeTextTipT = new IOutAreaBorderDownTimeTextTipT();
-		UnPackTo(outAreaBorderDownTimeTextTipT);
-		return outAreaBorderDownTimeTextTipT;
-	}
-
-	public void UnPackTo(IOutAreaBorderDownTimeTextTipT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IOutAreaBorderDownTimeTextTip> Pack(FlatBufferBuilder builder, IOutAreaBorderDownTimeTextTipT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOutAreaBorderDownTimeTextTip(builder, _o.Type);
 	}
 }

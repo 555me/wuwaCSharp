@@ -24,6 +24,8 @@ public class CommonQteContinuousClickContext : CommonQteContextBase
 
 	private float CurrentComboInterval;
 
+	public int ResponseTimes;
+
 	public CommonQteContinuousClickContext()
 	{
 		Type = ECommonQteContextType.SingleButtonContinuousClick;
@@ -42,12 +44,13 @@ public class CommonQteContinuousClickContext : CommonQteContextBase
 		ProgressOnBegin = continuousClickConfig.ProgressOnBegin;
 		IsComboTiming = false;
 		CurrentComboInterval = 0f;
+		ResponseTimes = 0;
 	}
 
 	protected override void OnResponse()
 	{
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 		if ((UnrealScriptStructProxy)(object)Config == (UnrealScriptStructProxy)null || (!IsPending() && !IsPendingSuccess()))
 		{
 			return;
@@ -58,6 +61,7 @@ public class CommonQteContinuousClickContext : CommonQteContextBase
 			{
 				CurrentComboInterval = 0f;
 			}
+			ResponseTimes++;
 			TargetEnergyPercentCurrent += DeltaEnergyPercentPerResponse;
 			CommonQteController.Instance.PlayExtraEffect(HandleId);
 			CommonQteController.Instance.PlayQteAudio(Config.AudioConfig.AudioEventResponse, UiActor);
@@ -76,6 +80,11 @@ public class CommonQteContinuousClickContext : CommonQteContextBase
 
 	public override bool CheckQteConditionMatch()
 	{
+		SCommonQte? config = Config;
+		if (config != null && config.BaseConfig.ContinuousClickConfig.EnableForceFailMode)
+		{
+			return false;
+		}
 		bool num = DeltaEnergyPercentPerResponse > 0f && CurrentEnergyPercent >= TargetEnergyPercent;
 		bool flag = DeltaEnergyPercentPerResponse < 0f && CurrentEnergyPercent <= TargetEnergyPercent;
 		return num | flag;
@@ -83,11 +92,11 @@ public class CommonQteContinuousClickContext : CommonQteContextBase
 
 	protected override void OnUpdateTime(float delta)
 	{
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
 		if ((UnrealScriptStructProxy)(object)Config == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "Context中获取不到Config", new ReadOnlySpan<(string, object)>(("QteId", (object)QteId)));
+			Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "Context中获取不到Config", new ReadOnlySpan<(string, object)>(("QteId", (object)QteId)));
 			CommonQteController.Instance.StopCurrentQte();
 			return;
 		}
@@ -104,7 +113,13 @@ public class CommonQteContinuousClickContext : CommonQteContextBase
 		float currentEnergyPercent = CurrentEnergyPercent;
 		if (IsPending())
 		{
-			TargetEnergyPercentCurrent = MathUtils.Instance.Clamp(TargetEnergyPercentCurrent + DeltaEnergyPercentPerMs * delta, 0f, 100f);
+			TargetEnergyPercentCurrent = MathUtils.Instance.Clamp(TargetEnergyPercentCurrent, 0f, 100f);
+			bool num = DeltaEnergyPercentPerResponse > 0f && TargetEnergyPercentCurrent >= TargetEnergyPercent;
+			bool flag = DeltaEnergyPercentPerResponse < 0f && TargetEnergyPercentCurrent <= TargetEnergyPercent;
+			if (!num && !flag)
+			{
+				TargetEnergyPercentCurrent = MathUtils.Instance.Clamp(TargetEnergyPercentCurrent + DeltaEnergyPercentPerMs * delta, 0f, 100f);
+			}
 		}
 		if (EnergyInterpSpeedPerMs > 0f)
 		{
@@ -114,14 +129,14 @@ public class CommonQteContinuousClickContext : CommonQteContextBase
 		{
 			CurrentEnergyPercent = TargetEnergyPercentCurrent;
 		}
-		bool flag = currentEnergyPercent != CurrentEnergyPercent;
+		bool flag2 = currentEnergyPercent != CurrentEnergyPercent;
 		if (!CheckQteConditionAndDoSuccess())
 		{
 			if (!IsPermanent && PassTime > Duration)
 			{
 				QteFail();
 			}
-			if (IsPending() & flag)
+			if (IsPending() & flag2)
 			{
 				AudioSystem.Instance.SetRtpcValue("perform_qte_progress_default", GetProgress(), (Nullable)new SetRtpcValueArgs
 				{

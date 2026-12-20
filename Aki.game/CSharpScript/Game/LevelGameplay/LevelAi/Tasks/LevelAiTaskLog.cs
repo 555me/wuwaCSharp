@@ -16,13 +16,13 @@ public class LevelAiTaskLog : LevelAiTask
 		switch (val2.Level)
 		{
 		case "Warn":
-			Log.Instance.Warn((ELogModule)96, (ELogAuthor)30, val2.Content, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)98, (ELogAuthor)30, val2.Content, default(ReadOnlySpan<(string, object)>));
 			break;
 		case "Info":
-			Log.Instance.Info((ELogModule)96, (ELogAuthor)30, val2.Content, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)98, (ELogAuthor)30, val2.Content, default(ReadOnlySpan<(string, object)>));
 			break;
 		case "Error":
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, val2.Content, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, val2.Content, default(ReadOnlySpan<(string, object)>));
 			break;
 		}
 		return ELevelAiNodeResult.Succeeded;

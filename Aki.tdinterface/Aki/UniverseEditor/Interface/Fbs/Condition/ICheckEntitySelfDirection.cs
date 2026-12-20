@@ -48,11 +48,6 @@ public struct ICheckEntitySelfDirection : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckEntitySelfDirection GetRootAsICheckEntitySelfDirection(ByteBuffer _bb)
 	{
 		return GetRootAsICheckEntitySelfDirection(_bb, default);
@@ -74,75 +69,5 @@ public struct ICheckEntitySelfDirection : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckEntitySelfDirection> CreateICheckEntitySelfDirection(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, Offset<IVectorInfo> DirectionOffset = default(Offset<IVectorInfo>), float Tolerance = 0f)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTolerance(builder, Tolerance);
-		AddDirection(builder, DirectionOffset);
-		AddType(builder, Type);
-		return EndICheckEntitySelfDirection(builder);
-	}
-
-	public static void StartICheckEntitySelfDirection(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDirection(FlatBufferBuilder builder, Offset<IVectorInfo> directionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, directionOffset.Value, 0);
-	}
-
-	public static void AddTolerance(FlatBufferBuilder builder, float tolerance)
-	{
-		builder.AddFloat(2, tolerance, 0.0);
-	}
-
-	public static Offset<ICheckEntitySelfDirection> EndICheckEntitySelfDirection(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckEntitySelfDirection>(builder.EndTable());
-	}
-
-	public ICheckEntitySelfDirectionT UnPack()
-	{
-		ICheckEntitySelfDirectionT checkEntitySelfDirectionT = new ICheckEntitySelfDirectionT();
-		UnPackTo(checkEntitySelfDirectionT);
-		return checkEntitySelfDirectionT;
-	}
-
-	public void UnPackTo(ICheckEntitySelfDirectionT _o)
-	{
-		_o.Type = Type;
-		_o.Direction = (Direction.HasValue ? Direction.Value.UnPack() : null);
-		_o.Tolerance = Tolerance;
-	}
-
-	public static Offset<ICheckEntitySelfDirection> Pack(FlatBufferBuilder builder, ICheckEntitySelfDirectionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> directionOffset = ((_o.Direction == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Direction));
-		return CreateICheckEntitySelfDirection(builder, _o.Type, directionOffset, _o.Tolerance);
 	}
 }

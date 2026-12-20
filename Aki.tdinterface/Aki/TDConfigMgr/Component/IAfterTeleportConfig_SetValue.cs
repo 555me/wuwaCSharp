@@ -11,6 +11,8 @@ public class IAfterTeleportConfig_SetValue
 
 	public VectorInfo? TeleportToSelfPos;
 
+	public bool? IsResetCameraRotation;
+
 	public int? RailEntityId;
 
 	public string? SlidePerformDaPath;

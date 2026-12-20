@@ -36,6 +36,10 @@ public class ITakePhoto2Condition : IQuestCondition
 
 	private bool _PhotoModeInited;
 
+	private ITakePhoto2CustomFovRange? _CustomFovRangeCache;
+
+	private bool _CustomFovRangeInited;
+
 	public override EChildQuest Type => (EChildQuest)Instance.Type;
 
 	public override IConditionGroup? PreConditions
@@ -153,6 +157,20 @@ public class ITakePhoto2Condition : IQuestCondition
 				return null;
 			}
 			return Instance.CanDetectWhenNotTracking;
+		}
+	}
+
+	public virtual ITakePhoto2CustomFovRange? CustomFovRange
+	{
+		get
+		{
+			if (_CustomFovRangeInited)
+			{
+				return _CustomFovRangeCache;
+			}
+			_CustomFovRangeInited = true;
+			_CustomFovRangeCache = ITakePhoto2CustomFovRange.Create(Instance.CustomFovRange);
+			return _CustomFovRangeCache;
 		}
 	}
 

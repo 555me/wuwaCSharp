@@ -7,6 +7,10 @@ public class AnimalComponent : IComponentBase
 {
 	private IAnimalComponent Instance;
 
+	private List<string>? _InitGameplayTagsCache;
+
+	private bool _InitGameplayTagsInited;
+
 	private ICollectAnimalConfig? _SpecialAnimalConfigCache;
 
 	private bool _SpecialAnimalConfigInited;
@@ -35,11 +39,34 @@ public class AnimalComponent : IComponentBase
 
 	public virtual bool IsStare => Instance.IsStare;
 
+	public virtual List<string>? InitGameplayTags
+	{
+		get
+		{
+			if (_InitGameplayTagsInited)
+			{
+				return _InitGameplayTagsCache;
+			}
+			_InitGameplayTagsInited = true;
+			if ((Instance.NullMask & 2) == 0)
+			{
+				return null;
+			}
+			int initGameplayTagsLength = Instance.InitGameplayTagsLength;
+			_InitGameplayTagsCache = new List<string>(initGameplayTagsLength);
+			for (int i = 0; i < initGameplayTagsLength; i++)
+			{
+				_InitGameplayTagsCache.Add(Instance.InitGameplayTags(i));
+			}
+			return _InitGameplayTagsCache;
+		}
+	}
+
 	public virtual int? AnimalAttackRange
 	{
 		get
 		{
-			if ((Instance.NullMask & 2) == 0)
+			if ((Instance.NullMask & 4) == 0)
 			{
 				return null;
 			}
@@ -51,7 +78,7 @@ public class AnimalComponent : IComponentBase
 	{
 		get
 		{
-			if ((Instance.NullMask & 4) == 0)
+			if ((Instance.NullMask & 8) == 0)
 			{
 				return null;
 			}
@@ -63,7 +90,7 @@ public class AnimalComponent : IComponentBase
 	{
 		get
 		{
-			if ((Instance.NullMask & 8) == 0)
+			if ((Instance.NullMask & 0x10) == 0)
 			{
 				return null;
 			}
@@ -75,7 +102,7 @@ public class AnimalComponent : IComponentBase
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x10) == 0)
+			if ((Instance.NullMask & 0x20) == 0)
 			{
 				return null;
 			}
@@ -87,7 +114,7 @@ public class AnimalComponent : IComponentBase
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x20) == 0)
+			if ((Instance.NullMask & 0x40) == 0)
 			{
 				return null;
 			}
@@ -118,7 +145,7 @@ public class AnimalComponent : IComponentBase
 				return _EmotionBubbleMapCache;
 			}
 			_EmotionBubbleMapInited = true;
-			if ((Instance.NullMask & 0x40) == 0)
+			if ((Instance.NullMask & 0x80) == 0)
 			{
 				return null;
 			}
@@ -141,7 +168,7 @@ public class AnimalComponent : IComponentBase
 				return _ExtraMovementAbilitiesCache;
 			}
 			_ExtraMovementAbilitiesInited = true;
-			if ((Instance.NullMask & 0x80) == 0)
+			if ((Instance.NullMask & 0x100) == 0)
 			{
 				return null;
 			}

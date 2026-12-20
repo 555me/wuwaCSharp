@@ -11,11 +11,11 @@ public sealed class RhythmMainLineInfoResponse : IMessage<RhythmMainLineInfoResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int RhythmMainLinePbFieldNumber = 1;
+	public const int RhythmMainLinePbFieldNumber = 13;
 
 	private RhythmActivityPb rhythmMainLinePb_;
 
@@ -151,15 +151,15 @@ public sealed class RhythmMainLineInfoResponse : IMessage<RhythmMainLineInfoResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (rhythmMainLinePb_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)RhythmMainLinePb);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (rhythmMainLinePb_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)RhythmMainLinePb);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RhythmMainLineInfoResponse : IMessage<RhythmMainLineInfoResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (rhythmMainLinePb_ == null)
 				{
 					RhythmMainLinePb = new RhythmActivityPb();
 				}
 				input.ReadMessage((IMessage)(object)RhythmMainLinePb);
-				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

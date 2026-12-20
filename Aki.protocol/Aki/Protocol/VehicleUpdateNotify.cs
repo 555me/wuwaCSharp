@@ -11,23 +11,23 @@ public sealed class VehicleUpdateNotify : IMessage<VehicleUpdateNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 10;
+	public const int PlayerIdFieldNumber = 9;
 
 	private int playerId_;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int SeatIdFieldNumber = 12;
+	public const int SeatIdFieldNumber = 7;
 
 	private int seatId_;
 
-	public const int ExitTypeFieldNumber = 3;
+	public const int ExitTypeFieldNumber = 12;
 
 	private ExitVehicleType exitType_;
 
-	public const int ClientPredictedFieldNumber = 15;
+	public const int ClientPredictedFieldNumber = 11;
 
 	private bool clientPredicted_;
 
@@ -232,30 +232,30 @@ public sealed class VehicleUpdateNotify : IMessage<VehicleUpdateNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ExitType != ExitVehicleType.Launch)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ExitType);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(PlayerId);
 		}
 		if (SeatId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SeatId);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(PlayerId);
 		}
 		if (ClientPredicted)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(ClientPredicted);
+		}
+		if (ExitType != ExitVehicleType.Launch)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ExitType);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class VehicleUpdateNotify : IMessage<VehicleUpdateNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ExitType = (ExitVehicleType)input.ReadEnum();
-				break;
-			case 48u:
+			case 32u:
 				EntityId = input.ReadInt64();
 				break;
-			case 80u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 96u:
+			case 56u:
 				SeatId = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
+				PlayerId = input.ReadInt32();
+				break;
+			case 88u:
 				ClientPredicted = input.ReadBool();
+				break;
+			case 96u:
+				ExitType = (ExitVehicleType)input.ReadEnum();
 				break;
 			}
 		}

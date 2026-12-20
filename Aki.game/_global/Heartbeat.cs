@@ -76,7 +76,7 @@ public class Heartbeat : Singleton
 		buffer[1] = ("ConnectTimeOut", ConnectTimeOut);
 		buffer[2] = ("HeartbeatInterval", HeartbeatInterval);
 		buffer[3] = ("Reason", reason.ToString());
-		instance.Info((ELogModule)190, (ELogAuthor)8, "开启心跳", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)193, (ELogAuthor)8, "开启心跳", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void SetHeartBeatMode(HeartbeatDefine.EHeartBeatType type)
@@ -116,7 +116,7 @@ public class Heartbeat : Singleton
 		ref(string, object) reference = ref buffer[4];
 		HeartbeatDefine.EStopHeartbeat eStopHeartbeat = reason;
 		reference = ("Reason", eStopHeartbeat.ToString());
-		instance.Info((ELogModule)190, (ELogAuthor)8, "结束心跳", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)193, (ELogAuthor)8, "结束心跳", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void AddTimeOutCount()
@@ -128,7 +128,7 @@ public class Heartbeat : Singleton
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)190, (ELogAuthor)8, "心跳超时", new ReadOnlySpan<(string, object)>(("次数", (object)CurTimeOutCount)));
+		Log.Instance.Info((ELogModule)193, (ELogAuthor)8, "心跳超时", new ReadOnlySpan<(string, object)>(("次数", (object)CurTimeOutCount)));
 		if (CurTimeOutCount < TimeOutMaxCount)
 		{
 			SendHeartbeatImmediately();

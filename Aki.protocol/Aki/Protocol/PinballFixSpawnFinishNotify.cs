@@ -11,11 +11,11 @@ public sealed class PinballFixSpawnFinishNotify : IMessage<PinballFixSpawnFinish
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WaveIdFieldNumber = 14;
+	public const int WaveIdFieldNumber = 12;
 
 	private int waveId_;
 
-	public const int SpawnIdFieldNumber = 12;
+	public const int SpawnIdFieldNumber = 2;
 
 	private int spawnId_;
 
@@ -153,12 +153,12 @@ public sealed class PinballFixSpawnFinishNotify : IMessage<PinballFixSpawnFinish
 	{
 		if (SpawnId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SpawnId);
 		}
 		if (WaveId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(WaveId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PinballFixSpawnFinishNotify : IMessage<PinballFixSpawnFinish
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 16u:
 				SpawnId = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
 				WaveId = input.ReadInt32();
 				break;
 			}

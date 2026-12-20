@@ -16,11 +16,14 @@ public class VisionEquipmentDropDownItem : DropDownItemBase<int>
 
 	private int CurrentRoleId;
 
+	private readonly IReadOnlyDictionary<int, int> CountMap;
+
 	private VisionFetterSuitItem? VisionFetterSuitItem;
 
-	public VisionEquipmentDropDownItem(UUIItem uiItem)
+	public VisionEquipmentDropDownItem(UUIItem uiItem, IReadOnlyDictionary<int, int> countMap)
 		: base(uiItem)
 	{
+		CountMap = countMap;
 	}
 
 	protected override void OnRegisterComponent()
@@ -49,9 +52,9 @@ public class VisionEquipmentDropDownItem : DropDownItemBase<int>
 	protected override void OnShowDropDownItemBase(int data)
 	{
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
 		List<VisionFetterRecommendInfo> roleFetterRecommendInfo = VisionRecommendModel.Instance.GetRoleFetterRecommendInfo(CurrentRoleId);
 		bool uIActive = false;
 		if (roleFetterRecommendInfo != null && roleFetterRecommendInfo.Count > 0)
@@ -62,20 +65,17 @@ public class VisionEquipmentDropDownItem : DropDownItemBase<int>
 		VisionFetterSuitItem = new VisionFetterSuitItem(GetItem(2));
 		VisionFetterSuitItem.Init();
 		int num = data;
-		List<IPhantomItemData> list;
 		string text;
 		if (data > 0)
 		{
-			list = new List<IPhantomItemData>(PhantomBattleModel.Instance.GetVisionSortUseDataList(data));
 			PhantomFetterGroup fetterGroupById = PhantomBattleConfig.Instance.GetFetterGroupById(data);
 			text = ConfigMultiTextLang.GetLocalTextNew(fetterGroupById.FetterGroupName, (string)null) ?? "";
 		}
 		else
 		{
-			list = new List<IPhantomItemData>(PhantomBattleModel.Instance.GetVisionSortUseDataList());
 			text = ConfigMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text", (string)null) ?? "";
 		}
-		GetText(3).SetText(list.Count.ToString(), true);
+		GetText(3).SetText(CountMap.GetValueOrDefault(data, 0).ToString(), true);
 		GetText(1).SetText(text, true);
 		bool flag = true;
 		if (flag)

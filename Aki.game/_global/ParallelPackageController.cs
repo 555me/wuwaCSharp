@@ -45,7 +45,7 @@ public class ParallelPackageController : ControllerBase
 	private void InitParallelPackageConfig()
 	{
 		string appParallel = UKuroLauncherLibrary.GetAppParallel();
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "InitParallelPackageConfig", new ReadOnlySpan<(string, object)>(("parallelName", (object)appParallel)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "InitParallelPackageConfig", new ReadOnlySpan<(string, object)>(("parallelName", (object)appParallel)));
 		GetParallelPackageConfig(switchUrl: false, OnInitParallelPackageConfig);
 	}
 
@@ -60,7 +60,7 @@ public class ParallelPackageController : ControllerBase
 
 	private void HttpGetInfo(string url, Action<bool, int, string> callBack, int currentTryCount = 0)
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "InitParallelPackageConfig", new ReadOnlySpan<(string, object)>(("url", (object)url)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "InitParallelPackageConfig", new ReadOnlySpan<(string, object)>(("url", (object)url)));
 		Http.Get(url, (Dictionary<string, string>)null, (Action<bool, int, string>)((bool success, int code, string data) =>
 		{
 			if (!success || code != 200)
@@ -80,7 +80,7 @@ public class ParallelPackageController : ControllerBase
 		EntryJson cdnReturnConfigInfo = BaseConfigController.Instance.GetCdnReturnConfigInfo();
 		if (cdnReturnConfigInfo == null)
 		{
-			Log.Instance.Error((ELogModule)113, (ELogAuthor)64, "CDN return config info is null!!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)116, (ELogAuthor)64, "CDN return config info is null!!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (cdnReturnConfigInfo.ParallelPackageDescUrl == null)
@@ -97,7 +97,7 @@ public class ParallelPackageController : ControllerBase
 			{
 				if (switchUrl)
 				{
-					Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "InitParallelPackageConfig", new ReadOnlySpan<(string, object)>(("Failed to get parallel package config", (object)url)));
+					Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "InitParallelPackageConfig", new ReadOnlySpan<(string, object)>(("Failed to get parallel package config", (object)url)));
 					onGetConfig(state, data);
 				}
 				else
@@ -116,7 +116,7 @@ public class ParallelPackageController : ControllerBase
 	{
 		if (!state)
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "InitParallelPackageConfig fail", new ReadOnlySpan<(string, object)>((data, (object)BaseConfigController.Instance.GetCdnReturnConfigInfo().ParallelPackageDescUrl)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "InitParallelPackageConfig fail", new ReadOnlySpan<(string, object)>((data, (object)BaseConfigController.Instance.GetCdnReturnConfigInfo().ParallelPackageDescUrl)));
 		}
 		else
 		{

@@ -48,6 +48,7 @@ public class GenericPromptDefine
 		[37] = EUiViewName.VisionSettlementFloatTips,
 		[38] = EUiViewName.FlagChallengePrompt,
 		[39] = EUiViewName.ChallengeWantedAchieveFloatTips,
-		[40] = EUiViewName.TowerDefenseStrengthenTipsView
+		[40] = EUiViewName.TowerDefenseStrengthenTipsView,
+		[41] = EUiViewName.PsTipView
 	};
 }

@@ -9,7 +9,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Common.MediumItemGrid;
 
-public abstract class LoopScrollMediumItemGrid<TData> : MediumItemGrid, IGridProxy<TData>
+public abstract class LoopScrollMediumItemGrid<TData> : MediumItemGrid, IGridProxy<TData>, IGridProxy
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
@@ -169,7 +169,7 @@ public abstract class LoopScrollMediumItemGrid<TData> : MediumItemGrid, IGridPro
 		}
 	}
 
-	public IScrollViewDelegate<IGridProxy<TData>, TData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

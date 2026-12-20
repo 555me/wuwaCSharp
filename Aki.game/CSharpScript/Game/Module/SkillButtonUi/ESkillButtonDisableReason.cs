@@ -13,5 +13,6 @@ public enum ESkillButtonDisableReason
 	SkillCd,
 	VisionInAir,
 	CustomHandleForceEnable,
-	Vehicle
+	Vehicle,
+	VehicleIntegration
 }

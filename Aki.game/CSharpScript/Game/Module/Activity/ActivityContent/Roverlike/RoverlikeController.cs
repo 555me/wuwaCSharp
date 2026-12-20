@@ -343,7 +343,7 @@ public class RoverlikeController : UiControllerBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("unloads", _003C_003E8__1.unloads);
 								buffer[1] = ("newLoads", _003C_003E8__1.newLoads);
-								instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 								_003C_003E8__1.promise.SetResult(true);
 							}
 							else
@@ -472,7 +472,7 @@ public class RoverlikeController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", unloads);
 				buffer[1] = ("newLoads", newLoads);
-				instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 				promise.SetResult(true);
 			}
 			else
@@ -662,7 +662,7 @@ public class RoverlikeController : UiControllerBase
 				{
 					RoverRogueLootInfoRequest val = RoverRogueLootInfoRequest.Create();
 					val.ActivityId = RoverlikeActivityController.Instance.GetCurrentActivityData().Id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19483, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19516, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -684,7 +684,7 @@ public class RoverlikeController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)17028);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)18495);
 					cachedLootInfoList = roverlikeController.CachedLootInfoList;
 				}
 				else
@@ -755,7 +755,7 @@ public class RoverlikeController : UiControllerBase
 				{
 					RoverRogueGotoNextRoomCommitRequest val = RoverRogueGotoNextRoomCommitRequest.Create();
 					val.ActivityId = RoverlikeActivityController.Instance.GetCurrentActivityData().Id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21542, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23715, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -773,7 +773,7 @@ public class RoverlikeController : UiControllerBase
 				RoverRogueGotoNextRoomCommitResponse val3 = (RoverRogueGotoNextRoomCommitResponse)val2.GetResult();
 				if (val3 == null || (int)val3.ErrorCode != 0)
 				{
-					Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 进入下个房间失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 进入下个房间失败", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			catch (Exception exception)
@@ -836,42 +836,42 @@ public class RoverlikeController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16398, (Action<IMessage, CallbackStatus>)OnRoverRogueInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)25772, (Action<IMessage, CallbackStatus>)OnRoverRogueRoomInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)17268, (Action<IMessage, CallbackStatus>)OnRoverRogueChooseDataNotify);
-		Net.Instance.Register((ENotifyMessageId)15783, (Action<IMessage, CallbackStatus>)OnRoverRogueSubLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)19486, (Action<IMessage, CallbackStatus>)OnRoverRogueResultNotify);
-		Net.Instance.Register((ENotifyMessageId)23276, (Action<IMessage, CallbackStatus>)OnRoverRogueCurrencyNotify);
-		Net.Instance.Register((ENotifyMessageId)18551, (Action<IMessage, CallbackStatus>)OnRoverRogueGainDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18904, (Action<IMessage, CallbackStatus>)OnRoverRogueShopUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23170, (Action<IMessage, CallbackStatus>)OnRoverRogueShopInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26853, (Action<IMessage, CallbackStatus>)OnRoverRogueGainGetOrLoseNotify);
-		Net.Instance.Register((ENotifyMessageId)23210, (Action<IMessage, CallbackStatus>)OnRoverRogueBlessGroupSelectNotify);
-		Net.Instance.Register((ENotifyMessageId)16943, (Action<IMessage, CallbackStatus>)OnRoverRogueEventNotify);
-		Net.Instance.Register((ENotifyMessageId)22228, (Action<IMessage, CallbackStatus>)OnRoverRogueLootChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)15569, (Action<IMessage, CallbackStatus>)OnRoverRogueUpdateReviveTimesNotify);
-		Net.Instance.Register((ENotifyMessageId)24427, (Action<IMessage, CallbackStatus>)OnRoverRogueTalentUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)27960, (Action<IMessage, CallbackStatus>)OnRoverRogueResourcesUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28861, (Action<IMessage, CallbackStatus>)OnRoverRogueInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)25003, (Action<IMessage, CallbackStatus>)OnRoverRogueRoomInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)27253, (Action<IMessage, CallbackStatus>)OnRoverRogueChooseDataNotify);
+		Net.Instance.Register((ENotifyMessageId)24237, (Action<IMessage, CallbackStatus>)OnRoverRogueSubLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)16094, (Action<IMessage, CallbackStatus>)OnRoverRogueResultNotify);
+		Net.Instance.Register((ENotifyMessageId)20947, (Action<IMessage, CallbackStatus>)OnRoverRogueCurrencyNotify);
+		Net.Instance.Register((ENotifyMessageId)15012, (Action<IMessage, CallbackStatus>)OnRoverRogueGainDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16892, (Action<IMessage, CallbackStatus>)OnRoverRogueShopUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19754, (Action<IMessage, CallbackStatus>)OnRoverRogueShopInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28812, (Action<IMessage, CallbackStatus>)OnRoverRogueGainGetOrLoseNotify);
+		Net.Instance.Register((ENotifyMessageId)16945, (Action<IMessage, CallbackStatus>)OnRoverRogueBlessGroupSelectNotify);
+		Net.Instance.Register((ENotifyMessageId)16579, (Action<IMessage, CallbackStatus>)OnRoverRogueEventNotify);
+		Net.Instance.Register((ENotifyMessageId)22547, (Action<IMessage, CallbackStatus>)OnRoverRogueLootChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)15586, (Action<IMessage, CallbackStatus>)OnRoverRogueUpdateReviveTimesNotify);
+		Net.Instance.Register((ENotifyMessageId)16394, (Action<IMessage, CallbackStatus>)OnRoverRogueTalentUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)24529, (Action<IMessage, CallbackStatus>)OnRoverRogueResourcesUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16398);
-		Net.Instance.UnRegister((ENotifyMessageId)25772);
-		Net.Instance.UnRegister((ENotifyMessageId)17268);
-		Net.Instance.UnRegister((ENotifyMessageId)15783);
-		Net.Instance.UnRegister((ENotifyMessageId)19486);
-		Net.Instance.UnRegister((ENotifyMessageId)23276);
-		Net.Instance.UnRegister((ENotifyMessageId)18551);
-		Net.Instance.UnRegister((ENotifyMessageId)18904);
-		Net.Instance.UnRegister((ENotifyMessageId)23170);
-		Net.Instance.UnRegister((ENotifyMessageId)26853);
-		Net.Instance.UnRegister((ENotifyMessageId)23210);
-		Net.Instance.UnRegister((ENotifyMessageId)16943);
-		Net.Instance.UnRegister((ENotifyMessageId)22228);
-		Net.Instance.UnRegister((ENotifyMessageId)15569);
-		Net.Instance.UnRegister((ENotifyMessageId)24427);
-		Net.Instance.UnRegister((ENotifyMessageId)27960);
+		Net.Instance.UnRegister((ENotifyMessageId)28861);
+		Net.Instance.UnRegister((ENotifyMessageId)25003);
+		Net.Instance.UnRegister((ENotifyMessageId)27253);
+		Net.Instance.UnRegister((ENotifyMessageId)24237);
+		Net.Instance.UnRegister((ENotifyMessageId)16094);
+		Net.Instance.UnRegister((ENotifyMessageId)20947);
+		Net.Instance.UnRegister((ENotifyMessageId)15012);
+		Net.Instance.UnRegister((ENotifyMessageId)16892);
+		Net.Instance.UnRegister((ENotifyMessageId)19754);
+		Net.Instance.UnRegister((ENotifyMessageId)28812);
+		Net.Instance.UnRegister((ENotifyMessageId)16945);
+		Net.Instance.UnRegister((ENotifyMessageId)16579);
+		Net.Instance.UnRegister((ENotifyMessageId)22547);
+		Net.Instance.UnRegister((ENotifyMessageId)15586);
+		Net.Instance.UnRegister((ENotifyMessageId)16394);
+		Net.Instance.UnRegister((ENotifyMessageId)24529);
 	}
 
 	protected override void OnAddEvents()
@@ -1455,7 +1455,7 @@ public class RoverlikeController : UiControllerBase
 		int id = activityData.Id;
 		RoverRogueInsListRequest val = RoverRogueInsListRequest.Create();
 		val.ActivityId = id;
-		Net.Instance.Call((ERequestMessageId)29791, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19590, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1466,7 +1466,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)27005);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)17587);
 				}
 				else
 				{
@@ -1482,7 +1482,7 @@ public class RoverlikeController : UiControllerBase
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)response.ErrorCode != 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)27005);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)17587);
 			return;
 		}
 		activityData.LevelSelectData.UpdateEntries((IReadOnlyList<RoverRogueInsEntry>)response.List);
@@ -1511,7 +1511,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueTalentUnlockRequest val = RoverRogueTalentUnlockRequest.Create();
 		val.ActivityId = id;
 		val.TalentId = nextLevelId;
-		Net.Instance.Call((ERequestMessageId)16548, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21318, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1522,7 +1522,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)15025);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)17409);
 				}
 				else
 				{
@@ -1538,7 +1538,7 @@ public class RoverlikeController : UiControllerBase
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)response.ErrorCode != 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)15025);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)17409);
 		}
 		else if (activityData.TalentTreeData.LocalUnlockNextTalentLevel(talentHeadId))
 		{
@@ -1550,8 +1550,8 @@ public class RoverlikeController : UiControllerBase
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Expected Obj, but got Unknown
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 		RoverRogueInsCtx val = new RoverRogueInsCtx();
 		val.RoverId = roleId;
 		val.ContinueLastProgress = continueLastProgress;
@@ -1575,7 +1575,7 @@ public class RoverlikeController : UiControllerBase
 	{
 		RoverRogueQuitRequest val = RoverRogueQuitRequest.Create();
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)27391, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16495, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1586,7 +1586,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16168);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)26558);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1603,7 +1603,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueResultRequest val = RoverRogueResultRequest.Create();
 		val.ActivityId = activityId;
 		val.InstId = instId;
-		Net.Instance.Call((ERequestMessageId)28320, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29665, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1614,7 +1614,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20710);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16046);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1748,7 +1748,7 @@ public class RoverlikeController : UiControllerBase
 		}
 		if (param.Entries.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 打开通用获得界面失败，Entries为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 打开通用获得界面失败，Entries为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		IRoverlikeGeneralObtainParam param2 = new RoverlikeGeneralObtainParam
@@ -1843,7 +1843,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueChooseDataResultRequest val = RoverRogueChooseDataResultRequest.Create();
 		val.BindId = bindId;
 		val.IncId = incId;
-		Net.Instance.Call((ERequestMessageId)29940, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18627, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1854,7 +1854,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20137);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23445);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1876,7 +1876,7 @@ public class RoverlikeController : UiControllerBase
 		}
 		RoverRogueRefreshGainRequest val = RoverRogueRefreshGainRequest.Create();
 		val.BindId = bindId;
-		Net.Instance.Call((ERequestMessageId)29906, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23432, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1887,7 +1887,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)21110);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)27262);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1913,7 +1913,7 @@ public class RoverlikeController : UiControllerBase
 		}
 		RoverRogueGiveUpGainRequest val = RoverRogueGiveUpGainRequest.Create();
 		val.BindId = bindId;
-		Net.Instance.Call((ERequestMessageId)28315, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29295, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1924,7 +1924,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)19016);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)25163);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1941,7 +1941,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueShopBuyRequest val = RoverRogueShopBuyRequest.Create();
 		val.ActivityId = activityId;
 		val.GoodIncId = goodIncId;
-		Net.Instance.Call((ERequestMessageId)15194, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20029, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1952,7 +1952,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29518);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24178);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1967,7 +1967,7 @@ public class RoverlikeController : UiControllerBase
 	{
 		RoverRogueShopRefreshRequest val = RoverRogueShopRefreshRequest.Create();
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)21321, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26575, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1978,7 +1978,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)21963);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29727);
 					callback?.Invoke(null);
 				}
 				else
@@ -1995,7 +1995,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueBlessGroupSelectRequest val = RoverRogueBlessGroupSelectRequest.Create();
 		val.ActivityId = activityId;
 		val.BlessGroupId = blessGroupId;
-		Net.Instance.Call((ERequestMessageId)25277, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27385, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2006,7 +2006,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16971);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)25072);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -2022,7 +2022,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueEventSelectRequest val = RoverRogueEventSelectRequest.Create();
 		val.EventIncId = eventIncId;
 		val.ChoiceId = choiceId;
-		Net.Instance.Call((ERequestMessageId)25790, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27877, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2033,7 +2033,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)18651);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)17200);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -2148,7 +2148,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueLootChangeRequest val = RoverRogueLootChangeRequest.Create();
 		val.ActivityId = RoverlikeActivityController.Instance.GetCurrentActivityData().Id;
 		val.LootId = lootId;
-		Net.Instance.Call((ERequestMessageId)22152, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24682, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2159,7 +2159,7 @@ public class RoverlikeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)28188);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)26857);
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -2192,13 +2192,13 @@ public class RoverlikeController : UiControllerBase
 		RoverlikeActionSubViewManager actionSubViewManager = RoverlikeModel.Instance.ActionSubViewManager;
 		if (actionSubViewManager == null)
 		{
-			Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] ActionSubViewManager不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] ActionSubViewManager不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RoverlikeActionSubViewBase subViewByIncId = actionSubViewManager.GetSubViewByIncId(incId);
 		if (subViewByIncId == null)
 		{
-			Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] ActionSubView不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] ActionSubView不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		}
 		else
 		{
@@ -2211,7 +2211,7 @@ public class RoverlikeController : UiControllerBase
 		RoverlikeActionSubViewManager actionSubViewManager = RoverlikeModel.Instance.ActionSubViewManager;
 		if (actionSubViewManager == null || actionSubViewManager.IsDisposed)
 		{
-			Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] ActionSubViewManager不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] ActionSubViewManager不存在", default(ReadOnlySpan<(string, object)>));
 			return -1;
 		}
 		if (!actionSubViewManager.HostReady)
@@ -2267,7 +2267,7 @@ public class RoverlikeController : UiControllerBase
 		RoverRogueTaskRewardTakeRequest val = RoverRogueTaskRewardTakeRequest.Create();
 		val.ActivityId = activityData.Id;
 		val.RewardIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)29942, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29016, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2280,7 +2280,7 @@ public class RoverlikeController : UiControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)15438);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)27073);
 				callback?.Invoke(obj: false);
 			}
 			else

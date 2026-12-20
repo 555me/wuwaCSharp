@@ -47,7 +47,7 @@ public class ElementalFieldWoodProliferationReaction : IElementalFieldReaction
 			buffer[0] = ("EntityId", target.Id);
 			buffer[1] = ("ReferenceActorKey", config.ReferenceActorKey);
 			buffer[2] = ("class", WoodenBoxProliferateHelper.GetActorClassName(refActor));
-			instance.Warn((ELogModule)107, (ELogAuthor)101, "[ElementalFieldWoodProliferationReaction] 未取到增生效果 BP Actor", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)109, (ELogAuthor)101, "[ElementalFieldWoodProliferationReaction] 未取到增生效果 BP Actor", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		WoodenBoxProliferateHelper.Launch(bP_PlantLauncher_C, (IWoodenBoxProliferateParams)config.Params);

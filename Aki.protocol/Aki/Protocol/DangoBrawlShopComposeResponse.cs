@@ -11,11 +11,11 @@ public sealed class DangoBrawlShopComposeResponse : IMessage<DangoBrawlShopCompo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int NewItemUidFieldNumber = 4;
+	public const int NewItemUidFieldNumber = 10;
 
 	private int newItemUid_;
 
@@ -151,15 +151,15 @@ public sealed class DangoBrawlShopComposeResponse : IMessage<DangoBrawlShopCompo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (NewItemUid != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(NewItemUid);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DangoBrawlShopComposeResponse : IMessage<DangoBrawlShopCompo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 32u:
+			case 80u:
 				NewItemUid = input.ReadInt32();
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

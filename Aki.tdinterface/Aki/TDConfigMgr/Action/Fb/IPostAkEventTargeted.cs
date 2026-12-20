@@ -12,6 +12,18 @@ public class IPostAkEventTargeted : IPostAkEventType
 
 	public virtual string AkEvent => Instance.AkEvent;
 
+	public virtual bool? PersistWhenEntityDestroyed
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.PersistWhenEntityDestroyed;
+		}
+	}
+
 	public static IPostAkEventTargeted Create(Aki.UniverseEditor.Interface.Fbs.Action.IPostAkEventTargeted? instance)
 	{
 		if (!instance.HasValue)

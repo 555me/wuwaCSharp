@@ -21,11 +21,6 @@ public struct ISkillReadyType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISkillReadyType GetRootAsISkillReadyType(ByteBuffer _bb)
 	{
 		return GetRootAsISkillReadyType(_bb, default);
@@ -47,53 +42,5 @@ public struct ISkillReadyType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISkillReadyType> CreateISkillReadyType(FlatBufferBuilder builder, ESkillReadyType Type = ESkillReadyType.UltimateSkill)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISkillReadyType(builder);
-	}
-
-	public static void StartISkillReadyType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESkillReadyType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISkillReadyType> EndISkillReadyType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISkillReadyType>(builder.EndTable());
-	}
-
-	public ISkillReadyTypeT UnPack()
-	{
-		ISkillReadyTypeT skillReadyTypeT = new ISkillReadyTypeT();
-		UnPackTo(skillReadyTypeT);
-		return skillReadyTypeT;
-	}
-
-	public void UnPackTo(ISkillReadyTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISkillReadyType> Pack(FlatBufferBuilder builder, ISkillReadyTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISkillReadyType(builder, _o.Type);
 	}
 }

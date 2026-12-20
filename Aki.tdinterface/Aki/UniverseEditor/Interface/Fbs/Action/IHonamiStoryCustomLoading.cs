@@ -34,11 +34,6 @@ public struct IHonamiStoryCustomLoading : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHonamiStoryCustomLoading GetRootAsIHonamiStoryCustomLoading(ByteBuffer _bb)
 	{
 		return GetRootAsIHonamiStoryCustomLoading(_bb, default);
@@ -60,60 +55,5 @@ public struct IHonamiStoryCustomLoading : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHonamiStoryCustomLoading> CreateIHonamiStoryCustomLoading(FlatBufferBuilder builder, ESpecialCustomLoadingType Type = ESpecialCustomLoadingType.HonamiStory, int LoadingId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLoadingId(builder, LoadingId);
-		AddType(builder, Type);
-		return EndIHonamiStoryCustomLoading(builder);
-	}
-
-	public static void StartIHonamiStoryCustomLoading(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpecialCustomLoadingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLoadingId(FlatBufferBuilder builder, int loadingId)
-	{
-		builder.AddInt(1, loadingId, 0);
-	}
-
-	public static Offset<IHonamiStoryCustomLoading> EndIHonamiStoryCustomLoading(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHonamiStoryCustomLoading>(builder.EndTable());
-	}
-
-	public IHonamiStoryCustomLoadingT UnPack()
-	{
-		IHonamiStoryCustomLoadingT honamiStoryCustomLoadingT = new IHonamiStoryCustomLoadingT();
-		UnPackTo(honamiStoryCustomLoadingT);
-		return honamiStoryCustomLoadingT;
-	}
-
-	public void UnPackTo(IHonamiStoryCustomLoadingT _o)
-	{
-		_o.Type = Type;
-		_o.LoadingId = LoadingId;
-	}
-
-	public static Offset<IHonamiStoryCustomLoading> Pack(FlatBufferBuilder builder, IHonamiStoryCustomLoadingT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHonamiStoryCustomLoading(builder, _o.Type, _o.LoadingId);
 	}
 }

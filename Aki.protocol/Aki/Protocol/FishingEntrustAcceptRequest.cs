@@ -11,11 +11,11 @@ public sealed class FishingEntrustAcceptRequest : IMessage<FishingEntrustAcceptR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntrustIdFieldNumber = 12;
+	public const int EntrustIdFieldNumber = 10;
 
 	private int entrustId_;
 
-	public const int AcceptFieldNumber = 10;
+	public const int AcceptFieldNumber = 12;
 
 	private bool accept_;
 
@@ -151,15 +151,15 @@ public sealed class FishingEntrustAcceptRequest : IMessage<FishingEntrustAcceptR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Accept)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(Accept);
-		}
 		if (EntrustId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(EntrustId);
+		}
+		if (Accept)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteBool(Accept);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class FishingEntrustAcceptRequest : IMessage<FishingEntrustAcceptR
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 80u:
-				Accept = input.ReadBool();
+				EntrustId = input.ReadInt32();
 				break;
 			case 96u:
-				EntrustId = input.ReadInt32();
+				Accept = input.ReadBool();
 				break;
 			}
 		}

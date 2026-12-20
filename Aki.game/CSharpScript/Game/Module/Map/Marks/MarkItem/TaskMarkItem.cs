@@ -585,7 +585,7 @@ public class TaskMarkItem : ServerMarkItem
 			Quest quest = QuestNewModel.Instance.GetQuest(TreeConfigId);
 			if (quest == null)
 			{
-				Log.Instance.Error((ELogModule)137, (ELogAuthor)19, "发送任务日志时,找不到任务对象", new ReadOnlySpan<(string, object)>(("questId", (object)TreeConfigId)));
+				Log.Instance.Error((ELogModule)140, (ELogAuthor)19, "发送任务日志时,找不到任务对象", new ReadOnlySpan<(string, object)>(("questId", (object)TreeConfigId)));
 				return;
 			}
 			QuestDiscoverLogData questDiscoverLogData = new QuestDiscoverLogData

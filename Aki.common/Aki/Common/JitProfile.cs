@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -16,8 +17,20 @@ namespace Aki.Common;
 [ConsoleVariableInt(/*Could not decode attribute arguments.*/)]
 public class JitProfile
 {
+	public enum EState
+	{
+		Waiting,
+		Disabled,
+		Working,
+		Done
+	}
+
 	private sealed class JitJobs
 	{
+		private StreamWriter? DropWriter;
+
+		private int NumWriteToDrop;
+
 		private int NumTotal;
 
 		private int NumJit;
@@ -30,6 +43,8 @@ public class JitProfile
 
 		private readonly bool IsFrameSplit;
 
+		public readonly bool UsesGameBudget;
+
 		private TArray<byte>? Buffer;
 
 		private readonly int FrameSplitBatch = Math.Max(10, Get_cs_JitProfile_FrameSplitBatch());
@@ -38,18 +53,33 @@ public class JitProfile
 
 		private Type? LastType;
 
-		public JitJobs(bool frameSplit, bool async = false, bool drop = false)
+		public int RemainingEntries => Math.Max(NumTotal - Index, 0);
+
+		public JitJobs(bool frameSplit, bool async = false, bool drop = false, bool useGameBudget = false)
 		{
 			if (async | frameSplit)
 			{
 				Cts = new CancellationTokenSource();
 			}
 			IsFrameSplit = frameSplit;
+			UsesGameBudget = frameSplit & useGameBudget;
+			if (drop)
+			{
+				FileStream stream = new FileStream(Path.Join(UKismetSystemLibrary.GetProjectSavedDirectory(), "jit_profile.drop.txt"), FileMode.Create);
+				DropWriter = new StreamWriter(stream, Encoding.UTF8);
+			}
 		}
 
 		public void Stop()
 		{
 			Cts?.Cancel();
+			if (DropWriter != null)
+			{
+				DropWriter.Flush();
+				DropWriter.Close();
+				DropWriter = null;
+				UnrealLogger.Info($"JitProfile: Finish Drop: {NumWriteToDrop}/{NumTotal}");
+			}
 			if (NumTotal > 0)
 			{
 				UnrealLogger.Info($"JitProfile: Finish: {NumJit}/{NumTotal}");
@@ -75,7 +105,10 @@ public class JitProfile
 				if (IsFrameSplit)
 				{
 					Buffer = binProfile;
-					Internal_RequestFrameSplit();
+					if (!UsesGameBudget)
+					{
+						Internal_RequestFrameSplit();
+					}
 				}
 				else
 				{
@@ -92,9 +125,20 @@ public class JitProfile
 
 		public bool FrameSplitWork()
 		{
+			return ConsumeFrameSplit(FrameSplitBatch);
+		}
+
+		public bool PumpFor(double budgetMs)
+		{
+			double deadline = (double)Stopwatch.GetTimestamp() + budgetMs * (double)Stopwatch.Frequency / 1000.0;
+			return ConsumeFrameSplit(int.MaxValue, deadline);
+		}
+
+		private bool ConsumeFrameSplit(int maxNumToRead, double deadline = 0.0)
+		{
 			try
 			{
-				if (Cts.IsCancellationRequested || ReadBinBufferAndJitJob(TArrayExtensions.AsSpan<byte>(Buffer), ref Index, ref Offset, FrameSplitBatch))
+				if (Cts.IsCancellationRequested || ReadBinBufferAndJitJob(TArrayExtensions.AsSpan<byte>(Buffer), ref Index, ref Offset, maxNumToRead, deadline))
 				{
 					StopProfileAsync();
 					return true;
@@ -109,10 +153,10 @@ public class JitProfile
 			return false;
 		}
 
-		private bool ReadBinBufferAndJitJob(ReadOnlySpan<byte> buffer, ref int index, ref int offset, int maxNumToRead = int.MaxValue)
+		private bool ReadBinBufferAndJitJob(ReadOnlySpan<byte> buffer, ref int index, ref int offset, int maxNumToRead = int.MaxValue, double deadline = 0.0)
 		{
 			int num = 0;
-			while (index < NumTotal && num < maxNumToRead)
+			while (index < NumTotal && num < maxNumToRead && (!(deadline > 0.0) || (!Cts.IsCancellationRequested && (num <= 0 || !((double)Stopwatch.GetTimestamp() >= deadline)))))
 			{
 				int num2 = MemoryMarshal.Read<int>(buffer.Slice(offset, 4));
 				offset += 4;
@@ -149,7 +193,13 @@ public class JitProfile
 				if (type != null)
 				{
 					RuntimeHelpers.RunClassConstructor(type.TypeHandle);
-					return JitJob(type, method);
+					bool flag = JitJob(type, method);
+					if ((DropWriter != null) & flag)
+					{
+						DropWriter.Write(className + "#" + method + "\n");
+						NumWriteToDrop++;
+					}
+					return flag;
 				}
 			}
 			catch (Exception value)
@@ -194,27 +244,94 @@ public class JitProfile
 		}
 	}
 
-	private static bool HasInvoked;
+	public static EState State;
 
 	private static JitJobs? Job;
 
-	public static void LoadProfile(string BinProfilePath)
+	private static long BudgetPumpFrame = -1L;
+
+	private static int BudgetPumpFrameEntries;
+
+	public static int RemainingEntries
 	{
-		if (HasInvoked)
+		get
+		{
+			if (State != EState.Working)
+			{
+				return 0;
+			}
+			return Job?.RemainingEntries ?? 0;
+		}
+	}
+
+	public static int CurrentFrameBudgetPumpEntries
+	{
+		get
+		{
+			if (BudgetPumpFrame != UKismetSystemLibrary.GetFrameCount())
+			{
+				return 0;
+			}
+			return BudgetPumpFrameEntries;
+		}
+	}
+
+	public static bool IsWaitingExternalPump
+	{
+		get
+		{
+			if (State == EState.Working)
+			{
+				return Job?.UsesGameBudget ?? false;
+			}
+			return false;
+		}
+	}
+
+	public static bool PumpFor(double budgetMs)
+	{
+		JitJobs job = Job;
+		if (job == null || !job.UsesGameBudget)
+		{
+			return true;
+		}
+		long frameCount = UKismetSystemLibrary.GetFrameCount();
+		if (BudgetPumpFrame != frameCount)
+		{
+			BudgetPumpFrame = frameCount;
+			BudgetPumpFrameEntries = 0;
+		}
+		int remainingEntries = job.RemainingEntries;
+		try
+		{
+			return job.PumpFor(budgetMs);
+		}
+		finally
+		{
+			BudgetPumpFrameEntries += Math.Max(remainingEntries - job.RemainingEntries, 0);
+		}
+	}
+
+	public static void LoadProfile(string BinProfilePath, bool useGameBudget = false)
+	{
+		if (State != EState.Waiting)
 		{
 			return;
 		}
-		HasInvoked = true;
 		if (Get_cs_JitProfile_Disable())
 		{
+			State = EState.Disabled;
 			UnrealLogger.Info("JitProfile: Disable by variable");
 			return;
 		}
-		if (UKismetSystemLibrary.GetCommandLine().Contains("-DisableJitProfile", StringComparison.OrdinalIgnoreCase))
+		string commandLine = UKismetSystemLibrary.GetCommandLine();
+		if (commandLine.Contains("-DisableJitProfile", StringComparison.OrdinalIgnoreCase))
 		{
+			State = EState.Disabled;
 			UnrealLogger.Info("JitProfile: Disable by commandLine");
 			return;
 		}
+		State = EState.Working;
 		UnrealLogger.Info("JitProfile: Start");
 		Stopwatch stopwatch = Stopwatch.StartNew();
 		TArray<byte> val = LoadBinProfile(BinProfilePath);
@@ -222,17 +339,19 @@ public class JitProfile
 		{
 			bool cs_JitProfile_FrameSplit = Get_cs_JitProfile_FrameSplit();
 			bool flag = false;
-			bool drop = false;
-			Job = new JitJobs(cs_JitProfile_FrameSplit, flag, drop);
-			Job.Run(val);
+			bool drop = commandLine.Contains("-JitProfileDrop", StringComparison.OrdinalIgnoreCase);
+			ScriptEvent.OnTeardown = (Action)Delegate.Combine(ScriptEvent.OnTeardown, new Action(StopProfileAsync));
+			JitJobs jitJobs = (Job = new JitJobs(cs_JitProfile_FrameSplit, flag, drop, useGameBudget));
+			jitJobs.Run(val);
 			stopwatch.Stop();
-			UnrealLogger.Info($"JitProfile: Use Time: {stopwatch.ElapsedMilliseconds}ms Async:{flag} FrameSplit:{cs_JitProfile_FrameSplit}");
+			UnrealLogger.Info($"JitProfile: Use Time: {stopwatch.ElapsedMilliseconds}ms Async:{flag} FrameSplit:{cs_JitProfile_FrameSplit} Driver:{(jitJobs.UsesGameBudget ? "GameBudget" : (cs_JitProfile_FrameSplit ? "OnEndFrame" : (flag ? "Async" : "Sync")))}");
 		}
 	}
 
 	public static void StopProfileAsync()
 	{
 		Interlocked.Exchange(ref Job, null)?.Stop();
+		State = EState.Done;
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -263,6 +382,9 @@ public class JitProfile
 	{
 		Finish = Job == null || Job.FrameSplitWork();
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetAutoTraceEnabled(bool bAutoTraceJit, int DeltaTime = 0, in FCSharpStringView GroupName = default(FCSharpStringView));
 
 	public static bool Get_cs_JitProfile_Disable()
 	{

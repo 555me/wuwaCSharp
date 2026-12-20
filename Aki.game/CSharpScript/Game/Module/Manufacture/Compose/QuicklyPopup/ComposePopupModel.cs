@@ -240,7 +240,7 @@ public class ComposePopupModel : ModelBase
 					int itemId2 = value3.ItemId;
 					if (hashSet.Contains(itemId2))
 					{
-						Log.Instance.Error((ELogModule)176, (ELogAuthor)91, $"[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: {itemId2}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)179, (ELogAuthor)91, $"[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: {itemId2}", default(ReadOnlySpan<(string, object)>));
 						break;
 					}
 					hashSet.Add(itemId2);
@@ -312,7 +312,7 @@ public class ComposePopupModel : ModelBase
 				OneItemConfig value3 = val3.Value;
 				if (dictionary.ContainsKey(value3.ItemId))
 				{
-					Log.Instance.Error((ELogModule)176, (ELogAuthor)91, $"[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: {value3.ItemId}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)179, (ELogAuthor)91, $"[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: {value3.ItemId}", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{

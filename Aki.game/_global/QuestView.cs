@@ -84,11 +84,15 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		public const int BtnQuestReview = 29;
 
 		public const int BtnQuestTree = 30;
+
+		public const int BloodLockModeItem = 31;
+
+		public const int HardBattleTipsItem = 32;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateTabs_003Ed__45 : IAsyncStateMachine
+	private struct _003CCreateTabs_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -100,17 +104,17 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		private void MoveNext()
 		{
-			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuestView questView = _003C_003E4__this;
 			try
@@ -120,6 +124,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					CommonTabComponentData<CommonTabItem> data = new CommonTabComponentData<CommonTabItem>(questView.ProxyCreateTabItem, questView.OnTabSelected, questView.GetCommonData);
 					questView.TabComponent = new TabComponentWithCaptionItem<CommonTabItem>(questView.GetItem(7), data, questView.OnClickBack);
+					questView.TabComponent.SetHelpButtonCallBack(questView.OnClickHardBattleHelp);
 					List<CommonTabItemData> list = questView.TabComponent.CreateTabItemDataByLength(questView.QuestConfigList.Count);
 					for (int i = 0; i < list.Count; i++)
 					{
@@ -134,7 +139,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateTabs_003Ed__45>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateTabs_003Ed__52>(ref val3, ref this);
 						return;
 					}
 				}
@@ -178,7 +183,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__24 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -190,42 +195,51 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		private void MoveNext()
 		{
-			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0209: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0328: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0330: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0268: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0271: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0286: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0230: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0354: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0401: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0200: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0298: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0316: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0334: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0336: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuestView questView = _003C_003E4__this;
 			try
@@ -235,12 +249,23 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				switch (num)
 				{
 				default:
+				{
 					questView.GetItem(3).SetUIActive(false);
 					questView.GetItem(10).SetUIActive(false);
 					questView.GetItem(5).SetUIActive(false);
 					((UUIItem)questView.GetText(13)).SetUIActive(true);
 					questView.GetItem(0).SetUIActive(false);
 					questView.GetItem(16).SetUIActive(false);
+					UUIItem? item = questView.GetItem(31);
+					if (item != null)
+					{
+						item.SetUIActive(false);
+					}
+					UUIItem? item2 = questView.GetItem(32);
+					if (item2 != null)
+					{
+						item2.SetUIActive(false);
+					}
 					((ULGUIBehaviour)questView.GetButton(30)).GetRootComponent().SetUIActive(!RecallQuestModel.Instance.IsInRecallInstance());
 					SubPackageDownLoadModel.Instance.UpdaterDownLoadSize();
 					SubPackageDownLoadModel.Instance.UpdaterFinishState();
@@ -258,33 +283,39 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
-					goto IL_019f;
+					goto IL_01cb;
+				}
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_019f;
+					goto IL_01cb;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0220;
+					goto IL_024c;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02bd;
+					goto IL_02e9;
 				case 3:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_036b;
+				case 4:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_02bd:
+					IL_02e9:
 					val.GetResult();
 					questView.PanelRightButton.Hide();
 					val2 = questView.FocusModeToggle.CreateByActorAsync(((UActorComponent)questView.GetItem(28)).GetOwner());
@@ -293,23 +324,11 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
-					break;
-					IL_019f:
-					val.GetResult();
-					val2 = questView.PanelLeftButton.CreateByActorAsync(((UActorComponent)questView.GetItem(27)).GetOwner(), new Action(questView.OnLeftButtonClick));
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 1);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__24>(ref val, ref this);
-						return;
-					}
-					goto IL_0220;
-					IL_0220:
+					goto IL_036b;
+					IL_024c:
 					val.GetResult();
 					questView.PanelLeftButton.SetButtonText("InstanceDungeonEntranceCancelTrack", bCommonTextTable: true);
 					questView.PanelLeftButton.Hide();
@@ -319,14 +338,39 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
-					goto IL_02bd;
+					goto IL_02e9;
+					IL_01cb:
+					val.GetResult();
+					val2 = questView.PanelLeftButton.CreateByActorAsync(((UActorComponent)questView.GetItem(27)).GetOwner(), new Action(questView.OnLeftButtonClick));
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
+						return;
+					}
+					goto IL_024c;
+					IL_036b:
+					val.GetResult();
+					questView.FocusModeToggle.BindToggleCallback(questView.OnFocusModeToggleStateChange, questView.OnPointUpFocusModeToggle);
+					questView.FocusModeToggle.Hide();
+					val2 = questView.BloodLockToggle.CreateByActorAsync(((UActorComponent)questView.GetItem(31)).GetOwner());
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 4);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
+						return;
+					}
+					break;
 				}
 				val.GetResult();
-				questView.FocusModeToggle.BindToggleCallback(questView.OnFocusModeToggleStateChange, questView.OnPointUpFocusModeToggle);
-				questView.FocusModeToggle.Hide();
+				questView.BloodLockToggle.SetClickToggleCallback(questView.OnBloodLockToggleStateChange);
 				UUISprite sprite = questView.GetSprite(24);
 				questView.OriginalTagSizeHeight = ((sprite != null) ? ((UUIItem)sprite).GetHeight() : 0f);
 				QuestViewEnterLogEvent logData = new QuestViewEnterLogEvent();
@@ -363,7 +407,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdateQuestSteps_003Ed__65 : IAsyncStateMachine
+	private struct _003CUpdateQuestSteps_003Ed__80 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -431,7 +475,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateQuestSteps_003Ed__65>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateQuestSteps_003Ed__80>(ref val, ref this);
 							return;
 						}
 						goto IL_00e6;
@@ -448,7 +492,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateQuestSteps_003Ed__65>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateQuestSteps_003Ed__80>(ref val, ref this);
 					return;
 				}
 				goto IL_0170;
@@ -496,6 +540,14 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private const int LEVEL_HELP = 49;
 
+	private const int HARD_BATTLE_HELP_GROUP_ID = 772;
+
+	private const int HARD_BATTLE_OPEN_CONFIRM_ID = 700;
+
+	private const int HARD_BATTLE_OPEN_IN_BATTLE_CONFIRM_ID = 701;
+
+	private const int HARD_BATTLE_CLOSE_IN_BATTLE_CONFIRM_ID = 702;
+
 	private const int TEMP_CYBERPUNK_TAG_ID = 12;
 
 	private const int TEMP_CYBERPUNK_TAG_STRETCH_LEFT = 43;
@@ -507,6 +559,10 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private readonly QuestViewButton PanelRightButton = new QuestViewButton();
 
 	private readonly FocusModeToggle FocusModeToggle = new FocusModeToggle();
+
+	private readonly PopupCaptionToggleItem BloodLockToggle = new PopupCaptionToggleItem();
+
+	private bool IsHardBattleModeConfirmOpen;
 
 	private float OriginalTagSizeHeight;
 
@@ -536,7 +592,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 31;
+		int num = 33;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -602,6 +658,10 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		span[num2] = (29, typeof(UUIButtonComponent));
 		num2++;
 		span[num2] = (30, typeof(UUIButtonComponent));
+		num2++;
+		span[num2] = (31, typeof(UUIItem));
+		num2++;
+		span[num2] = (32, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		num2 = 3;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -616,18 +676,23 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__24))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__30))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__24 obj = default;
+		_003COnBeforeStartAsync_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnBeforeShow()
+	{
+		SyncHardBattleModeState();
 	}
 
 	protected override void OnAfterShow()
@@ -637,6 +702,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnBeforeDestroy()
 	{
+		BloodLockToggle.Destroy();
 		if (TabComponent != null)
 		{
 			foreach (KeyValuePair<int, CommonTabItem> item in TabComponent.GetTabItemMap())
@@ -875,6 +941,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	protected override void OnAddEventListener()
 	{
 		EventSystem.Instance.Add<int, bool>(EEventName.UpdateQuestDetails, UpdateQuestDetails);
+		EventSystem.Instance.Add(EEventName.HardBattleSwitchChange, (Action)SyncHardBattleModeState);
 		EventSystem.Instance.Add<BtType, long?>(EEventName.OnLogicTreeTrackUpdate, OnQuestTrackUpdate);
 		EventSystem.Instance.Add<long, int, EBehaviorTreeSuspendType>(EEventName.GeneralLogicTreeSuspend, OnGeneralLogicTreeSuspend);
 		EventSystem.Instance.Add<long>(EEventName.GeneralLogicTreeCancelSuspend, UpdateQuestListAndDetails);
@@ -888,6 +955,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	protected override void OnRemoveEventListener()
 	{
 		EventSystem.Instance.Remove<int, bool>(EEventName.UpdateQuestDetails, UpdateQuestDetails);
+		EventSystem.Instance.Remove(EEventName.HardBattleSwitchChange, (Action)SyncHardBattleModeState);
 		EventSystem.Instance.Remove(EEventName.OnLogicTreeTrackUpdate, (Delegate)new Action<BtType, long?>(OnQuestTrackUpdate));
 		EventSystem.Instance.Remove(EEventName.GeneralLogicTreeSuspend, (Delegate)new Action<long, int, EBehaviorTreeSuspendType>(OnGeneralLogicTreeSuspend));
 		EventSystem.Instance.Remove(EEventName.GeneralLogicTreeCancelSuspend, (Delegate)new Action<long>(UpdateQuestListAndDetails));
@@ -1072,17 +1140,17 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		SequenceEnd = true;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateTabs_003Ed__45))]
+	[AsyncStateMachine(typeof(_003CCreateTabs_003Ed__52))]
 	private UniTask CreateTabs()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateTabs_003Ed__45 obj = default;
+		_003CCreateTabs_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateTabs_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateTabs_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1142,7 +1210,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			item3.SetAnchorOffset(FVector2D.ZeroVector);
 		}
-		Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "任务界面是否为空", new ReadOnlySpan<(string, object)>(("是否为空", (object)flag)));
+		Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "任务界面是否为空", new ReadOnlySpan<(string, object)>(("是否为空", (object)flag)));
 		ShowQuestDetail = !flag;
 		if (!ShowQuestDetail)
 		{
@@ -1184,6 +1252,148 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			obj = "";
 		}
 		return new CommonTabData(questTabIcon, new CommonTabTitleData((string)obj));
+	}
+
+	private void OnBloodLockToggleStateChange(EToggleState state)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Invalid comparison between Unknown and I4
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Invalid comparison between Unknown and I4
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)state != 1 && (int)state != 0)
+		{
+			return;
+		}
+		bool flag = (int)state == 0;
+		if (IsHardBattleModeConfirmOpen || flag == QuestNewModel.Instance.IsHardBattleModeEnabled)
+		{
+			return;
+		}
+		bool globalIsInFight = FormationDataController.Instance.GlobalIsInFight;
+		if (flag)
+		{
+			if (globalIsInFight)
+			{
+				OpenHardBattleModeInBattle();
+			}
+			else
+			{
+				OpenHardBattleModeOutsideBattle();
+			}
+		}
+		else if (globalIsInFight)
+		{
+			CloseHardBattleModeInBattle();
+		}
+		else
+		{
+			RequestHardBattleMode(enabled: false);
+		}
+	}
+
+	private void OpenHardBattleModeOutsideBattle()
+	{
+		ShowHardBattleModeConfirm(700, SyncHardBattleModeState, () =>
+		{
+			RequestHardBattleMode(enabled: true);
+		});
+	}
+
+	private void OpenHardBattleModeInBattle()
+	{
+		ShowHardBattleModeConfirm(701, SyncHardBattleModeState, () =>
+		{
+			RequestHardBattleMode(enabled: true);
+		});
+	}
+
+	private void CloseHardBattleModeInBattle()
+	{
+		ShowHardBattleModeConfirm(702, SyncHardBattleModeState, () =>
+		{
+			RequestHardBattleMode(enabled: false);
+		});
+	}
+
+	private void ShowHardBattleModeConfirm(int configId, Action onCancel, Action onConfirm)
+	{
+		IsHardBattleModeConfirmOpen = true;
+		bool resolved = false;
+		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew((EConfirmBoxConfigId)configId);
+		confirmBoxDataNew.FunctionMap[1] = () =>
+		{
+			Resolve(onCancel);
+		};
+		confirmBoxDataNew.FunctionMap[2] = () =>
+		{
+			Resolve(onConfirm);
+		};
+		confirmBoxDataNew.FinishOpenFunction = (bool success, int _) =>
+		{
+			if (!success)
+			{
+				Resolve(onCancel);
+			}
+		};
+		if (!ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew))
+		{
+			Resolve(onCancel);
+		}
+		void Resolve(Action callback)
+		{
+			if (!resolved)
+			{
+				resolved = true;
+				IsHardBattleModeConfirmOpen = false;
+				if (!IsDestroyOrDestroying)
+				{
+					callback();
+				}
+			}
+		}
+	}
+
+	private void RequestHardBattleMode(bool enabled)
+	{
+		QuestNewModel.Instance.RequestHardBattleSwitch(enabled, (HardBattleChangeReason)0, CurrentSelectQuestId);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("enabled", enabled);
+		buffer[1] = ("任务Id", CurrentSelectQuestId);
+		buffer[2] = ("是否战斗中", FormationDataController.Instance.GlobalIsInFight);
+		instance.Info((ELogModule)106, (ELogAuthor)120, "请求切换历战模式", (ReadOnlySpan<(string, object)>)buffer);
+	}
+
+	private void SyncHardBattleModeState()
+	{
+		QuestNewModel instance = QuestNewModel.Instance;
+		bool isHardBattleModeEnabled = instance.IsHardBattleModeEnabled;
+		BloodLockToggle.InitToggleState((EToggleState)(!isHardBattleModeEnabled));
+		int num;
+		if (instance.GetQuest(CurrentSelectQuestId) != null)
+		{
+			IQuest? questConfig = instance.GetQuestConfig(CurrentSelectQuestId);
+			if (questConfig == null)
+			{
+				num = 0;
+			}
+			else
+			{
+				IHardBattleModeSetting hardBattleModeSetting = questConfig.HardBattleModeSetting;
+				num = ((((hardBattleModeSetting != null) ? hardBattleModeSetting.CanOpenHardBattleMode : ((bool?)null)) == true) ? 1 : 0);
+			}
+		}
+		else
+		{
+			num = 0;
+		}
+		bool flag = (byte)num != 0;
+		UUIItem? item = GetItem(32);
+		if (item != null)
+		{
+			item.SetUIActive(flag & isHardBattleModeEnabled);
+		}
 	}
 
 	private void OnFocusModeToggleStateChange(EToggleState state)
@@ -1232,11 +1442,11 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		if (!IsQuestTracked)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestView.OnLeftButtonClick:当前处于未追踪状态，不可取消追踪", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestView.OnLeftButtonClick:当前处于未追踪状态，不可取消追踪", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 			return;
 		}
 		QuestNewController.Instance.RequestTrackQuest(CurrentSelectQuestId, bTrack: false, ERequestTrackOperate.Manual);
-		Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "取消任务追踪", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+		Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "取消任务追踪", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 		UpdateDetailBottom(CurrentSelectQuestId);
 		UpdateQuestTrackList();
 	}
@@ -1249,11 +1459,11 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		Quest quest = instance.GetQuest(CurrentSelectQuestId);
 		if (quest == null)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "点击追踪按钮时:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "点击追踪按钮时:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 			return;
 		}
 		EQuestSpecialState questSpecialState = instance.GetQuestSpecialState(quest);
-		Log.Instance.Info((ELogModule)104, (ELogAuthor)50, "QuestView.OnClickTrack,specialState", new ReadOnlySpan<(string, object)>(("specialState", (object)questSpecialState)));
+		Log.Instance.Info((ELogModule)106, (ELogAuthor)50, "QuestView.OnClickTrack,specialState", new ReadOnlySpan<(string, object)>(("specialState", (object)questSpecialState)));
 		switch (questSpecialState)
 		{
 		case EQuestSpecialState.LockByLackResource:
@@ -1356,15 +1566,15 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("任务Id", CurrentSelectQuestId);
 		buffer[1] = ("追踪结果", eSetTrackResult);
-		instance.Info((ELogModule)104, (ELogAuthor)50, "QuestView.点击追踪按钮时:发送追踪请求至后端", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)106, (ELogAuthor)50, "QuestView.点击追踪按钮时:发送追踪请求至后端", (ReadOnlySpan<(string, object)>)buffer);
 		switch (eSetTrackResult)
 		{
 		case ESetTrackResult.QuestNotExist:
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestView.点击追踪按钮时:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestView.点击追踪按钮时:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 			return;
 		case ESetTrackResult.QuestIsSuspend:
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "QuestView.不允许强制切出", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "QuestView.不允许强制切出", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 			string localTextNew = ConfigMultiTextLang.GetLocalTextNew("Task_NoSwitch_Tips", (string)null);
 			ScrollingTipsController.Instance.ShowTipsByText(localTextNew);
 			return;
@@ -1373,7 +1583,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			ScrollingTipsController.Instance.ShowTipsById("FollowQuestStepGuide");
 			return;
 		case ESetTrackResult.FocusModeCanNotTrackOtherQuest:
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestView.专注模式下不允许切换任务追踪", new ReadOnlySpan<(string, object)>(("newQuestId", (object)CurrentSelectQuestId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestView.专注模式下不允许切换任务追踪", new ReadOnlySpan<(string, object)>(("newQuestId", (object)CurrentSelectQuestId)));
 			return;
 		}
 		if (!bExecuteGo || !ExecuteGo())
@@ -1390,7 +1600,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		if (!flag)
 		{
 			ScrollingTipsController.Instance.ShowTipsById("FollowQuestStepGuide");
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)50, "QuestView.点击追踪按钮时:找不到默认的地图标记", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)50, "QuestView.点击追踪按钮时:找不到默认的地图标记", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 		}
 		return flag;
 	}
@@ -1402,7 +1612,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		Quest quest = QuestNewModel.Instance.GetQuest(CurrentSelectQuestId);
 		if (quest == null)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestView.点击Go按钮时:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestView.点击Go按钮时:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 			return false;
 		}
 		ITrackCustomBoard currentTrackCustomBoard = quest.GetCurrentTrackCustomBoard();
@@ -1419,7 +1629,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		List<BehaviorNodeBase> currentActiveChildQuestNodes = quest.GetCurrentActiveChildQuestNodes();
 		if (currentActiveChildQuestNodes == null || currentActiveChildQuestNodes.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestView.点击Go按钮时:找不到任务节点", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestView.点击Go按钮时:找不到任务节点", new ReadOnlySpan<(string, object)>(("任务Id", (object)CurrentSelectQuestId)));
 			return false;
 		}
 		foreach (BehaviorNodeBase item in currentActiveChildQuestNodes)
@@ -1525,6 +1735,11 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
+	private void OnClickHardBattleHelp()
+	{
+		HelpController.Instance.OpenHelpById(772);
+	}
+
 	private void OnClickQuestReview()
 	{
 		QuestReviewEntryData questEntryDataByQuestId = QuestReviewModel.Instance.GetQuestEntryDataByQuestId(CurrentSelectQuestId);
@@ -1588,22 +1803,47 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void UpdateDetailBottom(int questId)
 	{
-		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0539: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0345: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Invalid comparison between Unknown and I4
+		//IL_04a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0627: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c8: Unknown result type (might be due to invalid IL or missing references)
 		QuestNewModel instance = QuestNewModel.Instance;
 		Quest quest = instance.GetQuest(questId);
 		if (quest == null)
 		{
 			return;
 		}
+		IQuest? questConfig = instance.GetQuestConfig(questId);
+		int num;
+		if (questConfig == null)
+		{
+			num = 0;
+		}
+		else
+		{
+			IHardBattleModeSetting hardBattleModeSetting = questConfig.HardBattleModeSetting;
+			num = ((((hardBattleModeSetting != null) ? hardBattleModeSetting.CanOpenHardBattleMode : ((bool?)null)) == true) ? 1 : 0);
+		}
+		bool flag = (byte)num != 0;
+		UUIItem? item = GetItem(31);
+		if (item != null)
+		{
+			item.SetUIActive(flag);
+		}
+		TabComponent?.SetHelpButtonShowState(flag);
+		UUIItem? item2 = GetItem(32);
+		if (item2 != null)
+		{
+			item2.SetUIActive(flag && (int)BloodLockToggle.GetToggleState() == 0);
+		}
 		UUIText text = GetText(13);
-		UUIItem item = GetItem(20);
+		UUIItem item3 = GetItem(20);
 		UUISprite sprite = GetSprite(19);
 		UUIButtonComponent button = GetButton(15);
 		UUISprite sprite2 = GetSprite(21);
@@ -1626,19 +1866,19 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			text.SetText(quest.GetSuspendText() ?? "", true);
 			text2 = instance.GetQuestLockIconPath(questId);
-			bool flag = quest.GetSuspendType() == EBehaviorTreeSuspendType.Occupation;
+			bool flag2 = quest.GetSuspendType() == EBehaviorTreeSuspendType.Occupation;
 			UUIItem rootComponent3 = ((ULGUIBehaviour)button).GetRootComponent();
 			if (rootComponent3 != null)
 			{
-				rootComponent3.SetUIActive(flag);
+				rootComponent3.SetUIActive(flag2);
 			}
 			string resourcePath2 = UiResourceConfig.Instance.GetResourcePath("SP_ComIconQuestion");
 			ReplaceTipsNodeIcon(resourcePath2);
 			string text6 = ConfigCommonParamById.GetStringConfig("TaskUnableStripColor") ?? "";
 			((UUIItem)sprite2).SetColor(FColor.FromHex(text6));
-			PanelRightButton.SetActive(flag);
+			PanelRightButton.SetActive(flag2);
 			FocusModeToggle.SetActive(active);
-			item.SetUIActive(true);
+			item3.SetUIActive(true);
 			break;
 		}
 		case EQuestSpecialState.LockQuestSuspendByOnline:
@@ -1656,7 +1896,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			((UUIItem)sprite2).SetColor(FColor.FromHex(text9));
 			PanelRightButton.SetActive(visibility: false);
 			FocusModeToggle.SetActive(active);
-			item.SetUIActive(true);
+			item3.SetUIActive(true);
 			break;
 		}
 		case EQuestSpecialState.RefOccupiedEntity:
@@ -1674,7 +1914,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			((UUIItem)sprite2).SetColor(FColor.FromHex(text10));
 			PanelRightButton.SetActive(visibility: false);
 			FocusModeToggle.SetActive(visibility: false);
-			item.SetUIActive(true);
+			item3.SetUIActive(true);
 			break;
 		}
 		case EQuestSpecialState.PreShow:
@@ -1685,11 +1925,11 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			IBaseAccessQuestCondition val = null;
 			if (unlockConditions != null)
 			{
-				foreach (IBaseAccessQuestCondition item3 in unlockConditions)
+				foreach (IBaseAccessQuestCondition item5 in unlockConditions)
 				{
-					if ((int)item3.Type == 0)
+					if ((int)item5.Type == 0)
 					{
-						val = item3;
+						val = item5;
 						break;
 					}
 				}
@@ -1706,7 +1946,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			((UUIItem)sprite2).SetColor(FColor.FromHex(text5));
 			PanelRightButton.SetActive(visibility: false);
 			FocusModeToggle.SetActive(visibility: false);
-			item.SetUIActive(true);
+			item3.SetUIActive(true);
 			break;
 		}
 		case EQuestSpecialState.LockByLackResource:
@@ -1723,24 +1963,24 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				rootComponent4.SetUIActive(false);
 			}
 			FocusModeToggle.SetActive(visibility: false);
-			item.SetUIActive(true);
+			item3.SetUIActive(true);
 			break;
 		}
 		case EQuestSpecialState.ResourceReadyButLock:
 			PanelRightButton.SetActive(visibility: true);
 			PanelRightButton.SetButtonText("GoOnTask", bCommonTextTable: false);
-			item.SetUIActive(false);
+			item3.SetUIActive(false);
 			FocusModeToggle.SetActive(visibility: false);
 			break;
 		case EQuestSpecialState.HasRecommendQuest:
 		{
 			List<int> recommendPreQuest = quest.GetRecommendPreQuest();
-			string item2 = "";
+			string item4 = "";
 			if (recommendPreQuest != null && recommendPreQuest.Count > 0)
 			{
-				item2 = instance.GetQuest(recommendPreQuest[0])?.Name ?? "";
+				item4 = instance.GetQuest(recommendPreQuest[0])?.Name ?? "";
 			}
-			LguiUtil.Instance.SetLocalText(text, "QuestRecommendTip", new _003C_003Ez__ReadOnlySingleElementList<object>(item2));
+			LguiUtil.Instance.SetLocalText(text, "QuestRecommendTip", new _003C_003Ez__ReadOnlySingleElementList<object>(item4));
 			text2 = instance.GetQuestLockIconPath(questId);
 			string resourcePath5 = UiResourceConfig.Instance.GetResourcePath("SP_IconArrive");
 			ReplaceTipsNodeIcon(resourcePath5);
@@ -1748,7 +1988,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			((UUIItem)sprite2).SetColor(FColor.FromHex(text11));
 			PanelRightButton.SetActive(visibility: true);
 			FocusModeToggle.SetActive(active);
-			item.SetUIActive(true);
+			item3.SetUIActive(true);
 			break;
 		}
 		case EQuestSpecialState.LockByFocusMode:
@@ -1764,17 +2004,17 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				rootComponent.SetUIActive(false);
 			}
 			FocusModeToggle.SetActive(visibility: false);
-			item.SetUIActive(true);
+			item3.SetUIActive(true);
 			break;
 		}
 		case EQuestSpecialState.NotInFocusModeButLock:
 			PanelRightButton.SetActive(visibility: true);
 			PanelRightButton.SetButtonText("Task_Focus_Tips02", bCommonTextTable: false);
 			FocusModeToggle.SetActive(visibility: false);
-			item.SetUIActive(false);
+			item3.SetUIActive(false);
 			break;
 		default:
-			item.SetUIActive(false);
+			item3.SetUIActive(false);
 			PanelRightButton.SetActive(visibility: true);
 			FocusModeToggle.SetActive(active);
 			break;
@@ -1787,40 +2027,30 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void ReplaceTipsNodeIcon(string spritePath)
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		UUISprite sprite = GetSprite(22);
-		if (sprite == null)
+		if (sprite != null)
 		{
-			return;
+			UActorComponent componentByClass = ((UActorComponent)sprite).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUISpriteTransition.StaticClass()));
+			UUISpriteTransition uiSpriteTransition = (UUISpriteTransition)(object)((componentByClass is UUISpriteTransition) ? componentByClass : null);
+			SetSpriteTransitionByPath(spritePath, uiSpriteTransition, (EUISelectableSelectionState)5);
 		}
-		UActorComponent componentByClass = ((UActorComponent)sprite).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUISpriteTransition.StaticClass()));
-		UUISpriteTransition transitionComp = (UUISpriteTransition)(object)((componentByClass is UUISpriteTransition) ? componentByClass : null);
-		ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(spritePath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? image, string path) =>
-		{
-			if (image == null || !((UnrealObject)image).IsValid())
-			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "设置Sprite失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
-			}
-			else
-			{
-				transitionComp.SetAllTransitionSprite(image);
-			}
-		}), 102, "js_undefined");
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdateQuestSteps_003Ed__65))]
+	[AsyncStateMachine(typeof(_003CUpdateQuestSteps_003Ed__80))]
 	private UniTask UpdateQuestSteps(int questId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdateQuestSteps_003Ed__65 obj = default;
+		_003CUpdateQuestSteps_003Ed__80 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.questId = questId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdateQuestSteps_003Ed__65>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdateQuestSteps_003Ed__80>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1913,7 +2143,7 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("questId", quest.Id);
 			buffer[1] = ("TagId", quest.TagId);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到任务标签配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到任务标签配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (sprite != null)
@@ -1959,13 +2189,13 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_00a2: Invalid comparison between I4 and Unknown
 		if (configParams.Length > 1 || !int.TryParse(configParams[0], out var result))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		Quest quest = QuestNewModel.Instance.GetQuest(result);
 		if (quest == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		QuestTypeItem questTypeItem = null;
@@ -1982,13 +2212,13 @@ public class QuestView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		if (questTypeItem == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		QuestItem questItem = questTypeItem.GetQuestItem(result);
 		if (questItem == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导configParams项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		if (CurrentSelectQuestId == 0 || CurrentSelectQuestId == 0)

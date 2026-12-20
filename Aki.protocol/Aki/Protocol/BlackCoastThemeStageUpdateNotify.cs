@@ -13,9 +13,9 @@ public sealed class BlackCoastThemeStageUpdateNotify : IMessage<BlackCoastThemeS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StagesFieldNumber = 10;
+	public const int StagesFieldNumber = 2;
 
-	private static readonly FieldCodec<BlackCoastThemeStageInfo> _repeated_stages_codec = FieldCodec.ForMessage<BlackCoastThemeStageInfo>(82u, BlackCoastThemeStageInfo.Parser);
+	private static readonly FieldCodec<BlackCoastThemeStageInfo> _repeated_stages_codec = FieldCodec.ForMessage<BlackCoastThemeStageInfo>(18u, BlackCoastThemeStageInfo.Parser);
 
 	private readonly RepeatedField<BlackCoastThemeStageInfo> stages_ = new RepeatedField<BlackCoastThemeStageInfo>();
 
@@ -160,7 +160,7 @@ public sealed class BlackCoastThemeStageUpdateNotify : IMessage<BlackCoastThemeS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

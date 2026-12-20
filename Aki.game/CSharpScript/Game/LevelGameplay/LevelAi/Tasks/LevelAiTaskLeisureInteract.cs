@@ -49,7 +49,7 @@ public class LevelAiTaskLeisureInteract : LevelAiTask
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)96, (ELogAuthor)51, "[LevelAiTaskLeisureInteract] 未配置正确的行为类型", new ReadOnlySpan<(string, object)>(("PbDataId", (object)CreatureDataComponent.GetPbDataId())));
+			Log.Instance.Warn((ELogModule)98, (ELogAuthor)51, "[LevelAiTaskLeisureInteract] 未配置正确的行为类型", new ReadOnlySpan<(string, object)>(("PbDataId", (object)CreatureDataComponent.GetPbDataId())));
 		}
 		if (levelAiTask != null)
 		{

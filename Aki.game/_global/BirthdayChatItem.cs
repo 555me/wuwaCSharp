@@ -83,7 +83,7 @@ public class BirthdayChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 						birthdayChatItem2.TextureLoadResourceIds.Remove(path);
 						if (image == null || !((UnrealObject)image).IsValid())
 						{
-							Log.Instance.Error((ELogModule)206, (ELogAuthor)79, "加载Texture失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)loadedPath)));
+							Log.Instance.Error((ELogModule)209, (ELogAuthor)79, "加载Texture失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)loadedPath)));
 							tcs.TrySetResult((UTexture)null);
 						}
 						else

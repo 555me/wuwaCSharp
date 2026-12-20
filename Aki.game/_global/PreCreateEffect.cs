@@ -231,7 +231,7 @@ public class PreCreateEffect : IGameBudgetManagedObject, IStaticVariableResetter
 
 	public void AddPreCreateEffect(int entityId, string? effectPath)
 	{
-		if (!string.IsNullOrEmpty(effectPath) && !effectPath.Contains("/Niagara") && !effectPath.Contains("/MaterialController/") && !effectPath.Contains("/UIResources/") && !effectPath.Contains("/Aki/Character"))
+		if (!EffectSystem.Instance.IsEffectSpawnBlocked(entityId, effectPath) && !string.IsNullOrEmpty(effectPath) && !effectPath.Contains("/Niagara") && !effectPath.Contains("/MaterialController/") && !effectPath.Contains("/UIResources/") && !effectPath.Contains("/Aki/Character"))
 		{
 			PreCreateEffectData data = new PreCreateEffectData(entityId, effectPath);
 			if (PreCreateEffectCountMap.GetValueOrDefault(effectPath, 0) == 0)
@@ -247,7 +247,7 @@ public class PreCreateEffect : IGameBudgetManagedObject, IStaticVariableResetter
 
 	public void AddPreCreateHitEffect(int entityId, string hitEffectPath)
 	{
-		if (!string.IsNullOrEmpty(hitEffectPath))
+		if (!EffectSystem.Instance.IsEffectSpawnBlocked(entityId, hitEffectPath) && !string.IsNullOrEmpty(hitEffectPath))
 		{
 			PreCreateEffectData data = new PreCreateEffectData(entityId, hitEffectPath);
 			int num = (UKuroStaticLibrary.IsLowMemoryDevice() ? 2 : 3) - EffectSystem.Instance.GetEffectLruCount(hitEffectPath) - PreCreateEffectCountMap.GetValueOrDefault(hitEffectPath, 0);
@@ -264,7 +264,7 @@ public class PreCreateEffect : IGameBudgetManagedObject, IStaticVariableResetter
 
 	private void PreCreateEffectInternal()
 	{
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 		PreCreateEffectData preCreateEffectData = CurPreCreateEffect.Pop();
 		int valueOrDefault = PreCreateEffectCountMap.GetValueOrDefault(preCreateEffectData.Path, 0);
 		if (valueOrDefault - 1 <= 0)
@@ -275,9 +275,12 @@ public class PreCreateEffect : IGameBudgetManagedObject, IStaticVariableResetter
 		{
 			PreCreateEffectCountMap[preCreateEffectData.Path] = valueOrDefault - 1;
 		}
-		int handle = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.GameInstance, new Nullable(DefaultTransform), preCreateEffectData.Path, "PreCreateEffect", new EffectContext(preCreateEffectData.EntityId), EEffectType.Scene, null, null, null, prepare: true);
-		EffectSystem.Instance.StopEffectById(handle, "PreCreateEffect", immediately: true);
-		_ = IsDebug;
+		if (!EffectSystem.Instance.IsEffectSpawnBlocked(preCreateEffectData.EntityId, preCreateEffectData.Path))
+		{
+			int handle = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.GameInstance, new Nullable(DefaultTransform), preCreateEffectData.Path, "PreCreateEffect", new EffectContext(preCreateEffectData.EntityId), EEffectType.Scene, null, null, null, prepare: true);
+			EffectSystem.Instance.StopEffectById(handle, "PreCreateEffect", immediately: true);
+			_ = IsDebug;
+		}
 	}
 
 	public void RegisterTick()

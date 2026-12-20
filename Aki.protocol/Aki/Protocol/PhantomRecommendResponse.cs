@@ -13,7 +13,7 @@ public sealed class PhantomRecommendResponse : IMessage<PhantomRecommendResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
@@ -21,17 +21,17 @@ public sealed class PhantomRecommendResponse : IMessage<PhantomRecommendResponse
 
 	private int roleId_;
 
-	public const int MonsterIdListFieldNumber = 9;
+	public const int MonsterIdListFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_monsterIdList_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_monsterIdList_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> monsterIdList_ = new RepeatedField<int>();
 
-	public const int MainPropIdFieldNumber = 15;
+	public const int MainPropIdFieldNumber = 11;
 
 	private int mainPropId_;
 
-	public const int FetterGroupIdFieldNumber = 6;
+	public const int FetterGroupIdFieldNumber = 9;
 
 	private int fetterGroupId_;
 
@@ -223,27 +223,27 @@ public sealed class PhantomRecommendResponse : IMessage<PhantomRecommendResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
-		if (FetterGroupId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(FetterGroupId);
-		}
 		if (RoleId != 0)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt32(RoleId);
 		}
-		monsterIdList_.WriteTo(ref output, _repeated_monsterIdList_codec);
+		if (FetterGroupId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(FetterGroupId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (MainPropId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(MainPropId);
 		}
+		monsterIdList_.WriteTo(ref output, _repeated_monsterIdList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -325,21 +325,21 @@ public sealed class PhantomRecommendResponse : IMessage<PhantomRecommendResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 48u:
-				FetterGroupId = input.ReadInt32();
-				break;
 			case 64u:
 				RoleId = input.ReadInt32();
 				break;
 			case 72u:
-			case 74u:
-				monsterIdList_.AddEntriesFrom(ref input, _repeated_monsterIdList_codec);
+				FetterGroupId = input.ReadInt32();
 				break;
-			case 120u:
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 88u:
 				MainPropId = input.ReadInt32();
+				break;
+			case 104u:
+			case 106u:
+				monsterIdList_.AddEntriesFrom(ref input, _repeated_monsterIdList_codec);
 				break;
 			}
 		}

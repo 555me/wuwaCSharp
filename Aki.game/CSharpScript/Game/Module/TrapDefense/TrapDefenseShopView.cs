@@ -534,7 +534,7 @@ public class TrapDefenseShopView : UiViewBase
 	{
 		if (goods == null)
 		{
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)75, "刷新塔防商店时，商品信息不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)75, "刷新塔防商店时，商品信息不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LguiUtil.Instance.SetLocalTextNew(GetText(6), goods.Name);

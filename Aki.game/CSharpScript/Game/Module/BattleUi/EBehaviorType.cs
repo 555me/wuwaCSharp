@@ -6,5 +6,6 @@ public enum EBehaviorType
 	LockTarget,
 	ChangePhantom,
 	Interact,
-	TraceTask
+	TraceTask,
+	MechaStunt
 }

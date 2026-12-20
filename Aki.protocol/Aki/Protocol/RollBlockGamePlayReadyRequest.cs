@@ -11,7 +11,7 @@ public sealed class RollBlockGamePlayReadyRequest : IMessage<RollBlockGamePlayRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 4;
+	public const int IncIdFieldNumber = 5;
 
 	private int incId_;
 
@@ -126,7 +126,7 @@ public sealed class RollBlockGamePlayReadyRequest : IMessage<RollBlockGamePlayRe
 	{
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RollBlockGamePlayReadyRequest : IMessage<RollBlockGamePlayRe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

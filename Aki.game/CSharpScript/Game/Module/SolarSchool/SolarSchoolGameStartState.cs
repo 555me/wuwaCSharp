@@ -173,7 +173,7 @@ public class SolarSchoolGameStartState : ActivityGameplayTurnStateBase<ESolarSch
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("dayIndex", _003Cmodel_003E5__2.TimeData.DayIndex);
 						buffer[1] = ("totalDay", _003Cmodel_003E5__2.TotalDay);
-						instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 读到结局档，直接进入结局流程", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 读到结局档，直接进入结局流程", (ReadOnlySpan<(string, object)>)buffer);
 						_003Cmodel_003E5__2.ChangeState(ESolarSchoolStageStateType.Ending);
 					}
 					else
@@ -220,7 +220,7 @@ public class SolarSchoolGameStartState : ActivityGameplayTurnStateBase<ESolarSch
 	public override void Enter(ESolarSchoolStageStateType? prev)
 	{
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] GameStart 进入，开始第一天", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] GameStart 进入，开始第一天", default(ReadOnlySpan<(string, object)>));
 		SolarSchoolGamePlayModel instance = SolarSchoolGamePlayModel.Instance;
 		instance.InitGameplayAudioState();
 		instance.AddGameplayAudioEvents();

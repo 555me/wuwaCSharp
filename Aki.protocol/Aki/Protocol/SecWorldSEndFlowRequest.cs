@@ -11,79 +11,79 @@ public sealed class SecWorldSEndFlowRequest : IMessage<SecWorldSEndFlowRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 121;
+	public const int LogIdFieldNumber = 92;
 
 	private long logId_;
 
-	public const int ClientEndTimeFieldNumber = 58;
+	public const int ClientEndTimeFieldNumber = 42;
 
 	private string clientEndTime_ = "";
 
-	public const int RoundTimeUseFieldNumber = 23;
+	public const int RoundTimeUseFieldNumber = 250;
 
 	private int roundTimeUse_;
 
-	public const int SpeedMaxFieldNumber = 163;
+	public const int SpeedMaxFieldNumber = 34;
 
 	private int speedMax_;
 
-	public const int SpeedMinFieldNumber = 110;
+	public const int SpeedMinFieldNumber = 55;
 
 	private int speedMin_;
 
-	public const int SprintMaxFieldNumber = 1;
+	public const int SprintMaxFieldNumber = 199;
 
 	private int sprintMax_;
 
-	public const int SprintMinFieldNumber = 207;
+	public const int SprintMinFieldNumber = 60;
 
 	private int sprintMin_;
 
-	public const int SpeedAvgFieldNumber = 148;
+	public const int SpeedAvgFieldNumber = 198;
 
 	private int speedAvg_;
 
-	public const int PSReplyTotalFieldNumber = 135;
+	public const int PSReplyTotalFieldNumber = 1;
 
 	private long pSReplyTotal_;
 
-	public const int PSCostTotalFieldNumber = 147;
+	public const int PSCostTotalFieldNumber = 50;
 
 	private long pSCostTotal_;
 
-	public const int PSReplySpeedMaxFieldNumber = 180;
+	public const int PSReplySpeedMaxFieldNumber = 33;
 
 	private int pSReplySpeedMax_;
 
-	public const int PSReplySpeedMinFieldNumber = 173;
+	public const int PSReplySpeedMinFieldNumber = 62;
 
 	private int pSReplySpeedMin_;
 
-	public const int PSUseCountFieldNumber = 124;
+	public const int PSUseCountFieldNumber = 242;
 
 	private int pSUseCount_;
 
-	public const int PSUseNumMaxFieldNumber = 93;
+	public const int PSUseNumMaxFieldNumber = 169;
 
 	private int pSUseNumMax_;
 
-	public const int PSUseNumMinFieldNumber = 5;
+	public const int PSUseNumMinFieldNumber = 160;
 
 	private int pSUseNumMin_;
 
-	public const int ItemGetCountFieldNumber = 130;
+	public const int ItemGetCountFieldNumber = 10;
 
 	private int itemGetCount_;
 
-	public const int ItemGetDistanceMaxFieldNumber = 167;
+	public const int ItemGetDistanceMaxFieldNumber = 124;
 
 	private int itemGetDistanceMax_;
 
-	public const int ItemGetDistanceMinFieldNumber = 104;
+	public const int ItemGetDistanceMinFieldNumber = 213;
 
 	private int itemGetDistanceMin_;
 
-	public const int ComboMaxFieldNumber = 7;
+	public const int ComboMaxFieldNumber = 80;
 
 	private int comboMax_;
 
@@ -610,100 +610,100 @@ public sealed class SecWorldSEndFlowRequest : IMessage<SecWorldSEndFlowRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SprintMax != 0)
+		if (PSReplyTotal != 0L)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt32(SprintMax);
-		}
-		if (PSUseNumMin != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(PSUseNumMin);
-		}
-		if (ComboMax != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(ComboMax);
-		}
-		if (RoundTimeUse != 0)
-		{
-			output.WriteRawTag((byte)184, (byte)1);
-			output.WriteInt32(RoundTimeUse);
-		}
-		if (ClientEndTime.Length != 0)
-		{
-			output.WriteRawTag((byte)210, (byte)3);
-			output.WriteString(ClientEndTime);
-		}
-		if (PSUseNumMax != 0)
-		{
-			output.WriteRawTag((byte)232, (byte)5);
-			output.WriteInt32(PSUseNumMax);
-		}
-		if (ItemGetDistanceMin != 0)
-		{
-			output.WriteRawTag((byte)192, (byte)6);
-			output.WriteInt32(ItemGetDistanceMin);
-		}
-		if (SpeedMin != 0)
-		{
-			output.WriteRawTag((byte)240, (byte)6);
-			output.WriteInt32(SpeedMin);
-		}
-		if (LogId != 0L)
-		{
-			output.WriteRawTag((byte)200, (byte)7);
-			output.WriteInt64(LogId);
-		}
-		if (PSUseCount != 0)
-		{
-			output.WriteRawTag((byte)224, (byte)7);
-			output.WriteInt32(PSUseCount);
+			output.WriteInt64(PSReplyTotal);
 		}
 		if (ItemGetCount != 0)
 		{
-			output.WriteRawTag((byte)144, (byte)8);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ItemGetCount);
-		}
-		if (PSReplyTotal != 0L)
-		{
-			output.WriteRawTag((byte)184, (byte)8);
-			output.WriteInt64(PSReplyTotal);
-		}
-		if (PSCostTotal != 0L)
-		{
-			output.WriteRawTag((byte)152, (byte)9);
-			output.WriteInt64(PSCostTotal);
-		}
-		if (SpeedAvg != 0)
-		{
-			output.WriteRawTag((byte)160, (byte)9);
-			output.WriteInt32(SpeedAvg);
-		}
-		if (SpeedMax != 0)
-		{
-			output.WriteRawTag((byte)152, (byte)10);
-			output.WriteInt32(SpeedMax);
-		}
-		if (ItemGetDistanceMax != 0)
-		{
-			output.WriteRawTag((byte)184, (byte)10);
-			output.WriteInt32(ItemGetDistanceMax);
-		}
-		if (PSReplySpeedMin != 0)
-		{
-			output.WriteRawTag((byte)232, (byte)10);
-			output.WriteInt32(PSReplySpeedMin);
 		}
 		if (PSReplySpeedMax != 0)
 		{
-			output.WriteRawTag((byte)160, (byte)11);
+			output.WriteRawTag((byte)136, (byte)2);
 			output.WriteInt32(PSReplySpeedMax);
+		}
+		if (SpeedMax != 0)
+		{
+			output.WriteRawTag((byte)144, (byte)2);
+			output.WriteInt32(SpeedMax);
+		}
+		if (ClientEndTime.Length != 0)
+		{
+			output.WriteRawTag((byte)210, (byte)2);
+			output.WriteString(ClientEndTime);
+		}
+		if (PSCostTotal != 0L)
+		{
+			output.WriteRawTag((byte)144, (byte)3);
+			output.WriteInt64(PSCostTotal);
+		}
+		if (SpeedMin != 0)
+		{
+			output.WriteRawTag((byte)184, (byte)3);
+			output.WriteInt32(SpeedMin);
 		}
 		if (SprintMin != 0)
 		{
-			output.WriteRawTag((byte)248, (byte)12);
+			output.WriteRawTag((byte)224, (byte)3);
 			output.WriteInt32(SprintMin);
+		}
+		if (PSReplySpeedMin != 0)
+		{
+			output.WriteRawTag((byte)240, (byte)3);
+			output.WriteInt32(PSReplySpeedMin);
+		}
+		if (ComboMax != 0)
+		{
+			output.WriteRawTag((byte)128, (byte)5);
+			output.WriteInt32(ComboMax);
+		}
+		if (LogId != 0L)
+		{
+			output.WriteRawTag((byte)224, (byte)5);
+			output.WriteInt64(LogId);
+		}
+		if (ItemGetDistanceMax != 0)
+		{
+			output.WriteRawTag((byte)224, (byte)7);
+			output.WriteInt32(ItemGetDistanceMax);
+		}
+		if (PSUseNumMin != 0)
+		{
+			output.WriteRawTag((byte)128, (byte)10);
+			output.WriteInt32(PSUseNumMin);
+		}
+		if (PSUseNumMax != 0)
+		{
+			output.WriteRawTag((byte)200, (byte)10);
+			output.WriteInt32(PSUseNumMax);
+		}
+		if (SpeedAvg != 0)
+		{
+			output.WriteRawTag((byte)176, (byte)12);
+			output.WriteInt32(SpeedAvg);
+		}
+		if (SprintMax != 0)
+		{
+			output.WriteRawTag((byte)184, (byte)12);
+			output.WriteInt32(SprintMax);
+		}
+		if (ItemGetDistanceMin != 0)
+		{
+			output.WriteRawTag((byte)168, (byte)13);
+			output.WriteInt32(ItemGetDistanceMin);
+		}
+		if (PSUseCount != 0)
+		{
+			output.WriteRawTag((byte)144, (byte)15);
+			output.WriteInt32(PSUseCount);
+		}
+		if (RoundTimeUse != 0)
+		{
+			output.WriteRawTag((byte)208, (byte)15);
+			output.WriteInt32(RoundTimeUse);
 		}
 		if (_unknownFields != null)
 		{
@@ -738,7 +738,7 @@ public sealed class SecWorldSEndFlowRequest : IMessage<SecWorldSEndFlowRequest>,
 		}
 		if (SprintMax != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(SprintMax);
+			num += 2 + CodedOutputStream.ComputeInt32Size(SprintMax);
 		}
 		if (SprintMin != 0)
 		{
@@ -750,7 +750,7 @@ public sealed class SecWorldSEndFlowRequest : IMessage<SecWorldSEndFlowRequest>,
 		}
 		if (PSReplyTotal != 0L)
 		{
-			num += 2 + CodedOutputStream.ComputeInt64Size(PSReplyTotal);
+			num += 1 + CodedOutputStream.ComputeInt64Size(PSReplyTotal);
 		}
 		if (PSCostTotal != 0L)
 		{
@@ -774,11 +774,11 @@ public sealed class SecWorldSEndFlowRequest : IMessage<SecWorldSEndFlowRequest>,
 		}
 		if (PSUseNumMin != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(PSUseNumMin);
+			num += 2 + CodedOutputStream.ComputeInt32Size(PSUseNumMin);
 		}
 		if (ItemGetCount != 0)
 		{
-			num += 2 + CodedOutputStream.ComputeInt32Size(ItemGetCount);
+			num += 1 + CodedOutputStream.ComputeInt32Size(ItemGetCount);
 		}
 		if (ItemGetDistanceMax != 0)
 		{
@@ -790,7 +790,7 @@ public sealed class SecWorldSEndFlowRequest : IMessage<SecWorldSEndFlowRequest>,
 		}
 		if (ComboMax != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(ComboMax);
+			num += 2 + CodedOutputStream.ComputeInt32Size(ComboMax);
 		}
 		if (_unknownFields != null)
 		{
@@ -905,61 +905,61 @@ public sealed class SecWorldSEndFlowRequest : IMessage<SecWorldSEndFlowRequest>,
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				SprintMax = input.ReadInt32();
+				PSReplyTotal = input.ReadInt64();
 				break;
-			case 40u:
-				PSUseNumMin = input.ReadInt32();
+			case 80u:
+				ItemGetCount = input.ReadInt32();
 				break;
-			case 56u:
-				ComboMax = input.ReadInt32();
+			case 264u:
+				PSReplySpeedMax = input.ReadInt32();
 				break;
-			case 184u:
-				RoundTimeUse = input.ReadInt32();
+			case 272u:
+				SpeedMax = input.ReadInt32();
 				break;
-			case 466u:
+			case 338u:
 				ClientEndTime = input.ReadString();
 				break;
-			case 744u:
-				PSUseNumMax = input.ReadInt32();
+			case 400u:
+				PSCostTotal = input.ReadInt64();
 				break;
-			case 832u:
-				ItemGetDistanceMin = input.ReadInt32();
-				break;
-			case 880u:
+			case 440u:
 				SpeedMin = input.ReadInt32();
 				break;
-			case 968u:
+			case 480u:
+				SprintMin = input.ReadInt32();
+				break;
+			case 496u:
+				PSReplySpeedMin = input.ReadInt32();
+				break;
+			case 640u:
+				ComboMax = input.ReadInt32();
+				break;
+			case 736u:
 				LogId = input.ReadInt64();
 				break;
 			case 992u:
-				PSUseCount = input.ReadInt32();
-				break;
-			case 1040u:
-				ItemGetCount = input.ReadInt32();
-				break;
-			case 1080u:
-				PSReplyTotal = input.ReadInt64();
-				break;
-			case 1176u:
-				PSCostTotal = input.ReadInt64();
-				break;
-			case 1184u:
-				SpeedAvg = input.ReadInt32();
-				break;
-			case 1304u:
-				SpeedMax = input.ReadInt32();
-				break;
-			case 1336u:
 				ItemGetDistanceMax = input.ReadInt32();
 				break;
-			case 1384u:
-				PSReplySpeedMin = input.ReadInt32();
+			case 1280u:
+				PSUseNumMin = input.ReadInt32();
 				break;
-			case 1440u:
-				PSReplySpeedMax = input.ReadInt32();
+			case 1352u:
+				PSUseNumMax = input.ReadInt32();
 				break;
-			case 1656u:
-				SprintMin = input.ReadInt32();
+			case 1584u:
+				SpeedAvg = input.ReadInt32();
+				break;
+			case 1592u:
+				SprintMax = input.ReadInt32();
+				break;
+			case 1704u:
+				ItemGetDistanceMin = input.ReadInt32();
+				break;
+			case 1936u:
+				PSUseCount = input.ReadInt32();
+				break;
+			case 2000u:
+				RoundTimeUse = input.ReadInt32();
 				break;
 			}
 		}

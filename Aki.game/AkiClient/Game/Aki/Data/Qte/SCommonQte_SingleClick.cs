@@ -39,6 +39,8 @@ public class SCommonQte_SingleClick : UnrealUserDefinedStructProxy, IUnrealScrip
 
 	internal static int __PropertyOffset_ProgressResponseEnd;
 
+	internal static int __PropertyOffset_FailRange;
+
 	public unsafe TEnumAsByte<ECommonQteViewType_SingleButton> ViewType
 	{
 		get
@@ -183,6 +185,18 @@ public class SCommonQte_SingleClick : UnrealUserDefinedStructProxy, IUnrealScrip
 		set
 		{
 			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_ProgressResponseEnd) = value;
+		}
+	}
+
+	public unsafe float FailRange
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_FailRange);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_FailRange) = value;
 		}
 	}
 

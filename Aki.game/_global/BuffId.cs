@@ -71,4 +71,6 @@ public static class BuffId
 	public const int HardLockCompensateBuff = 1001006001;
 
 	public const int Morph1 = 1001007001;
+
+	public const int EavesdropIgnoreHateBuff = 0;
 }

@@ -68,12 +68,12 @@ public class RollBlockController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[RollBlockController] 初始化", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[RollBlockController] 初始化", default(ReadOnlySpan<(string, object)>));
 		ResourceSystem.Instance.LoadAsync<BP_RollBlockGameplaySetting_C>("/Game/Aki/Data/Gameplay/RollBlock/DA_RollBlockSetting.DA_RollBlockSetting", (Action<BP_RollBlockGameplaySetting_C, string>)((BP_RollBlockGameplaySetting_C? result, string _) =>
 		{
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[RollBlockController] 配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/RollBlock/DA_RollBlockSetting.DA_RollBlockSetting")));
+				Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[RollBlockController] 配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/RollBlock/DA_RollBlockSetting.DA_RollBlockSetting")));
 			}
 			else
 			{
@@ -84,7 +84,7 @@ public class RollBlockController : ControllerBase
 		{
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[RollBlockController] 通用震动配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Character/Role/Common/Data/GamePadShake/CommonShake/FF_Common_Lv1.FF_Common_Lv1")));
+				Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[RollBlockController] 通用震动配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Character/Role/Common/Data/GamePadShake/CommonShake/FF_Common_Lv1.FF_Common_Lv1")));
 			}
 			else
 			{
@@ -98,24 +98,24 @@ public class RollBlockController : ControllerBase
 	{
 		if (GameplaySetting == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[EnterRollBlockGameplay] GameplaySetting未加载完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[EnterRollBlockGameplay] GameplaySetting未加载完成", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RollBlockGamePlayPbInfo info = notify.Info;
 		int? num = ((info != null) ? new int?(info.IncId) : ((int?)null));
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[EnterRollBlockGameplay] IncId未定义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[EnterRollBlockGameplay] IncId未定义", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (OpenedGameplayInfo.ContainsKey(num.Value))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[EnterRollBlockGameplay] IncId重复", new ReadOnlySpan<(string, object)>(("IncId", (object)num)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[EnterRollBlockGameplay] IncId重复", new ReadOnlySpan<(string, object)>(("IncId", (object)num)));
 			return;
 		}
 		if (notify.Info == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[EnterRollBlockGameplay] Info未定义", new ReadOnlySpan<(string, object)>(("IncId", (object)num)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[EnterRollBlockGameplay] Info未定义", new ReadOnlySpan<(string, object)>(("IncId", (object)num)));
 			return;
 		}
 		RollBlockGameplayInfo rollBlockGameplayInfo = new RollBlockGameplayInfo(notify.Info);
@@ -126,7 +126,7 @@ public class RollBlockController : ControllerBase
 			buffer[0] = ("IncId", num);
 			buffer[1] = ("GroupId", rollBlockGameplayInfo.GroupId);
 			buffer[2] = ("Difficulty", rollBlockGameplayInfo.Difficulty);
-			instance.Error((ELogModule)304, (ELogAuthor)32, "[EnterRollBlockGameplay] IsMainController重复", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)307, (ELogAuthor)32, "[EnterRollBlockGameplay] IsMainController重复", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (rollBlockGameplayInfo.Forward == null || rollBlockGameplayInfo.Right == null)
@@ -136,7 +136,7 @@ public class RollBlockController : ControllerBase
 			buffer2[0] = ("IncId", num);
 			buffer2[1] = ("Forward", rollBlockGameplayInfo.Forward);
 			buffer2[2] = ("Right", rollBlockGameplayInfo.Right);
-			instance2.Error((ELogModule)304, (ELogAuthor)32, "[EnterRollBlockGameplay] Forward或Right未定义", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)307, (ELogAuthor)32, "[EnterRollBlockGameplay] Forward或Right未定义", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		IsMainController = rollBlockGameplayInfo.IsMainController;
@@ -173,7 +173,7 @@ public class RollBlockController : ControllerBase
 		buffer3[3] = ("IsMainController", rollBlockGameplayInfo.IsMainController);
 		buffer3[4] = ("EntityIds", rollBlockGameplayInfo.EntityIds);
 		buffer3[5] = ("InitVisibleEntityIds", rollBlockGameplayInfo.InitVisibleEntityIds);
-		instance3.Info((ELogModule)304, (ELogAuthor)32, "[EnterRollBlockGameplay] EnterRollBlockGameplay成功", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)307, (ELogAuthor)32, "[EnterRollBlockGameplay] EnterRollBlockGameplay成功", (ReadOnlySpan<(string, object)>)buffer3);
 		int playerId = CreatureModel.Instance.GetPlayerId();
 		WorldEntity? playerEntity = FormationDataController.Instance.GetPlayerEntity(playerId);
 		BaseTagComponent baseTagComponent = ((playerEntity != null) ? ((Entity)playerEntity).GetComponent<BaseTagComponent>() : null);
@@ -196,7 +196,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[ExitRollBlockGameplay] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[ExitRollBlockGameplay] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return;
 		}
 		OpenedGameplayInfo.Remove(incId);
@@ -254,7 +254,7 @@ public class RollBlockController : ControllerBase
 		int incId = newInfo.IncId;
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return;
 		}
 		RollBlockGameplayInfo rollBlockGameplayInfo = new RollBlockGameplayInfo(newInfo);
@@ -269,7 +269,7 @@ public class RollBlockController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("IncId", incId);
 		buffer[1] = ("Info", newInfo);
-		instance.Info((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] 更新玩法信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] 更新玩法信息", (ReadOnlySpan<(string, object)>)buffer);
 		foreach (long entityId in rollBlockGameplayInfo.EntityIds)
 		{
 			WorldEntity worldEntity = CreatureModel.Instance.GetEntity(entityId)?.Entity;
@@ -279,7 +279,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("IncId", incId);
 				buffer2[1] = ("EntityId", entityId);
-				instance2.Error((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", (ReadOnlySpan<(string, object)>)buffer2);
 				continue;
 			}
 			if (((Entity)worldEntity).GetComponent<BaseTagComponent>() == null)
@@ -288,7 +288,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("IncId", incId);
 				buffer3[1] = ("EntityId", entityId);
-				instance3.Error((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer3);
 				continue;
 			}
 			RbBaseComponent component = ((Entity)worldEntity).GetComponent<RbBaseComponent>();
@@ -298,7 +298,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("IncId", incId);
 				buffer4[1] = ("EntityId", entityId);
-				instance4.Error((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Error((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer4);
 			}
 			else
 			{
@@ -314,7 +314,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 				buffer5[0] = ("IncId", incId);
 				buffer5[1] = ("EntityId", initVisibleEntityId);
-				instance5.Error((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", (ReadOnlySpan<(string, object)>)buffer5);
+				instance5.Error((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] Entity不存在", (ReadOnlySpan<(string, object)>)buffer5);
 				continue;
 			}
 			if (((Entity)worldEntity2).GetComponent<BaseTagComponent>() == null)
@@ -323,7 +323,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer6 = default;
 				buffer6[0] = ("IncId", incId);
 				buffer6[1] = ("EntityId", initVisibleEntityId);
-				instance6.Error((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer6);
+				instance6.Error((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer6);
 				continue;
 			}
 			RbBaseComponent component2 = ((Entity)worldEntity2).GetComponent<RbBaseComponent>();
@@ -333,7 +333,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer7 = default;
 				buffer7[0] = ("IncId", incId);
 				buffer7[1] = ("EntityId", initVisibleEntityId);
-				instance7.Error((ELogModule)304, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer7);
+				instance7.Error((ELogModule)307, (ELogAuthor)32, "[UpdateCurRollBlockGameplayInfo] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer7);
 			}
 			else
 			{
@@ -351,7 +351,7 @@ public class RollBlockController : ControllerBase
 		}
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickMoveInput] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickMoveInput] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		bool flag = false;
@@ -364,7 +364,7 @@ public class RollBlockController : ControllerBase
 		}
 		if (!flag)
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)94, "[OnClickMoveInput] 没有主控制方块，拦截输入", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)94, "[OnClickMoveInput] 没有主控制方块，拦截输入", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		ProcessMoveInput(name, actionType);
@@ -416,7 +416,7 @@ public class RollBlockController : ControllerBase
 		buffer[2] = ("CurrentKey", CurrentKey);
 		buffer[3] = ("InputDir", InputDir);
 		buffer[4] = ("PressedKey", PressedKey);
-		instance.Info((ELogModule)304, (ELogAuthor)32, "[Input] InputDir", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)307, (ELogAuthor)32, "[Input] InputDir", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void OnClickTip()
@@ -427,19 +427,19 @@ public class RollBlockController : ControllerBase
 		}
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[OnClickTip] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[OnClickTip] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		if (value.HasTipActorNum > 0)
 		{
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickTip] 已经有虚影方块", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickTip] 已经有虚影方块", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickTip]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickTip]", default(ReadOnlySpan<(string, object)>));
 		RollBlockToggleHintRequest val = RollBlockToggleHintRequest.Create();
 		val.IncId = CurrentIncId.Value;
 		val.IsOpen = true;
-		Net.Instance.Call((ERequestMessageId)15560, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16550, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -456,9 +456,9 @@ public class RollBlockController : ControllerBase
 				ErrorCode code = val2.Code;
 				if ((int)code != 0 && (int)code != 2200235)
 				{
-					Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickTip] RollBlockToggleHintRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
+					Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickTip] RollBlockToggleHintRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
 				}
-				Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickTip] RollBlockToggleHintRequest成功", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickTip] RollBlockToggleHintRequest成功", default(ReadOnlySpan<(string, object)>));
 			}
 		}), 0);
 		IsRequesting = true;
@@ -474,7 +474,7 @@ public class RollBlockController : ControllerBase
 		}
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickMoveInput] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickMoveInput] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		bool flag = false;
@@ -487,7 +487,7 @@ public class RollBlockController : ControllerBase
 		}
 		if (!flag)
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)94, "[OnClickReset] 没有主控制方块，拦截重置", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)94, "[OnClickReset] 没有主控制方块，拦截重置", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		IsReseting = true;
@@ -504,10 +504,10 @@ public class RollBlockController : ControllerBase
 
 	private void ExecuteResetInternal(float _)
 	{
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickReset] 重置操作开始", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickReset] 重置操作开始", default(ReadOnlySpan<(string, object)>));
 		RollBlockResetGamePlayRequest val = RollBlockResetGamePlayRequest.Create();
 		val.IncId = CurrentIncId.Value;
-		Net.Instance.Call((ERequestMessageId)22610, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? val3) =>
+		Net.Instance.Call((ERequestMessageId)22878, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? val3) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -518,14 +518,14 @@ public class RollBlockController : ControllerBase
 			{
 				if ((int)val2.Code != 0)
 				{
-					Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[OnClickReset] RollBlockResetGamePlayRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
+					Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[OnClickReset] RollBlockResetGamePlayRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
 					IsReseting = false;
 					EventSystem.Instance.Emit(EEventName.OnRollBlockReseting, ERollBlockResetPhase.Failure);
 				}
 				else
 				{
 					EventSystem.Instance.Emit(EEventName.OnRollBlockReseting, ERollBlockResetPhase.Succeed);
-					Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickReset] RollBlockResetGamePlayRequest成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickReset] RollBlockResetGamePlayRequest成功", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 		}), 0);
@@ -539,7 +539,7 @@ public class RollBlockController : ControllerBase
 		}
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickMoveInput] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickMoveInput] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		bool flag = false;
@@ -552,13 +552,13 @@ public class RollBlockController : ControllerBase
 		}
 		if (!flag)
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)94, "[OnClickEsc] 没有主控制方块，拦截退出", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)94, "[OnClickEsc] 没有主控制方块，拦截退出", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickEsc]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickEsc]", default(ReadOnlySpan<(string, object)>));
 		RollBlockExitGamePlayRequest val = RollBlockExitGamePlayRequest.Create();
 		val.IncId = CurrentIncId.Value;
-		Net.Instance.Call((ERequestMessageId)28361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17275, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -570,11 +570,11 @@ public class RollBlockController : ControllerBase
 			{
 				if ((int)val2.Code != 0)
 				{
-					Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickEsc] RollBlockExitGamePlayRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
+					Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickEsc] RollBlockExitGamePlayRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickEsc] RollBlockExitGamePlayRequest成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickEsc] RollBlockExitGamePlayRequest成功", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 		}), 0);
@@ -587,16 +587,16 @@ public class RollBlockController : ControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickSwitch]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickSwitch]", default(ReadOnlySpan<(string, object)>));
 		bool flag = OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value) && value.MultiBlock;
 		if (!flag)
 		{
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickSwitch] 单方块玩法不支持切换控制方块", new ReadOnlySpan<(string, object)>(("MultiBlock", (object)flag)));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickSwitch] 单方块玩法不支持切换控制方块", new ReadOnlySpan<(string, object)>(("MultiBlock", (object)flag)));
 			return;
 		}
 		RollBlockSwitchControlBlockRequest val = RollBlockSwitchControlBlockRequest.Create();
 		val.IncId = CurrentIncId.Value;
-		Net.Instance.Call((ERequestMessageId)17791, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22667, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -608,11 +608,11 @@ public class RollBlockController : ControllerBase
 			{
 				if ((int)val2.Code != 0)
 				{
-					Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickSwitch] RollBlockSwitchControlBlockRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
+					Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickSwitch] RollBlockSwitchControlBlockRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickSwitch] RollBlockSwitchControlBlockRequest成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickSwitch] RollBlockSwitchControlBlockRequest成功", default(ReadOnlySpan<(string, object)>));
 					long preMainControlBlockEntityId = val2.PreMainControlBlockEntityId;
 					EntityHandle? entity = CreatureModel.Instance.GetEntity(preMainControlBlockEntityId);
 					object obj;
@@ -664,7 +664,7 @@ public class RollBlockController : ControllerBase
 		val.Info = notify.Info;
 		EnterRollBlockGameplay(val, isReset: true);
 		IsReseting = false;
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickReset] 重置操作完成", new ReadOnlySpan<(string, object)>(("IncId", (object)notify.Info.IncId)));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickReset] 重置操作完成", new ReadOnlySpan<(string, object)>(("IncId", (object)notify.Info.IncId)));
 	}
 
 	public void OnNotifyAvailableInputsChange(RollBlockUpdateAvailableInputsNotify notify)
@@ -674,7 +674,7 @@ public class RollBlockController : ControllerBase
 		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 		if (!OpenedGameplayInfo.TryGetValue(notify.IncId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[OnNotifyAvailableInputsChange] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)notify.IncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[OnNotifyAvailableInputsChange] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)notify.IncId)));
 			return;
 		}
 		value.AvailableInputs = new List<RbGridDirection>();
@@ -687,7 +687,7 @@ public class RollBlockController : ControllerBase
 				if (true)
 				{
 					value.AvailableInputs.Add(availableInput.Roll.Direction);
-					Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnNotifyAvailableInputsChange] 可用输入", new ReadOnlySpan<(string, object)>(("Direction", (object)availableInput.Roll.Direction)));
+					Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnNotifyAvailableInputsChange] 可用输入", new ReadOnlySpan<(string, object)>(("Direction", (object)availableInput.Roll.Direction)));
 				}
 			}
 		}
@@ -703,17 +703,17 @@ public class RollBlockController : ControllerBase
 		}
 		if (!InputDir.HasValue)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickMove] InputDir未定义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickMove] InputDir未定义", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (IsBlockMoving())
 		{
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickMove] 方块正在移动，忽略此次输入", new ReadOnlySpan<(string, object)>(("InputDir", (object)InputDir)));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickMove] 方块正在移动，忽略此次输入", new ReadOnlySpan<(string, object)>(("InputDir", (object)InputDir)));
 			return;
 		}
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value) || !value.AvailableInputs.Contains(InputDir.Value))
 		{
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickMove] 当前方向不可用，忽略此次输入", new ReadOnlySpan<(string, object)>(("InputDir", (object)InputDir)));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickMove] 当前方向不可用，忽略此次输入", new ReadOnlySpan<(string, object)>(("InputDir", (object)InputDir)));
 			MistakeInputCount++;
 			if (CommonForceFeedback != null && Info.Instance.IsInGamepad())
 			{
@@ -741,7 +741,7 @@ public class RollBlockController : ControllerBase
 			}
 			return;
 		}
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickMove] OnClickMove", new ReadOnlySpan<(string, object)>(("InputDir", (object)InputDir)));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickMove] OnClickMove", new ReadOnlySpan<(string, object)>(("InputDir", (object)InputDir)));
 		RollBlockInputRequest val = RollBlockInputRequest.Create();
 		val.IncId = CurrentIncId.Value;
 		RbRollInput input = RbRollInput.Create();
@@ -749,7 +749,7 @@ public class RollBlockController : ControllerBase
 		RbInput val2 = RbInput.Create();
 		val2.Roll = input;
 		val.Input = val2;
-		Net.Instance.Call((ERequestMessageId)19364, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17470, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -762,13 +762,13 @@ public class RollBlockController : ControllerBase
 			{
 				if ((int)val3.Code != 0)
 				{
-					Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnClickMove] RollBlockInputRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.Code)));
+					Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnClickMove] RollBlockInputRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.Code)));
 					if (RollBlockDefind.RbGridDirection2Input.TryGetValue(input.Direction, out string value3) && value3 == CurrentKey)
 					{
 						ProcessMoveInput(value3, InputDistributeDefine.EActionType.Release);
 					}
 				}
-				Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnClickMove] RollBlockInputRequest成功", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnClickMove] RollBlockInputRequest成功", default(ReadOnlySpan<(string, object)>));
 				MistakeInputCount = 0;
 				TotalInputCount++;
 				if (OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value4) && TotalInputCount > value4.ShowTipsInputCount && !value4.ShowedTips)
@@ -785,7 +785,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[IsBlockMoving] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[IsBlockMoving] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return false;
 		}
 		foreach (RbBaseComponent rollBlockEntity in value.RollBlockEntities)
@@ -806,23 +806,23 @@ public class RollBlockController : ControllerBase
 		WorldEntity worldEntity = CreatureModel.Instance.GetEntity(entityId)?.Entity;
 		if (worldEntity == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[StartRollBlockMovement] Entity不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[StartRollBlockMovement] Entity不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		RbBlockComponent component = ((Entity)worldEntity).GetComponent<RbBlockComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[StartRollBlockMovement] RollBlockItemComponent不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[StartRollBlockMovement] RollBlockItemComponent不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		if (!(((Entity)worldEntity).GetComponent<CreatureDataComponent>()?.GetCreatureDataId()).HasValue)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[StartRollBlockMovement] CreatureDataId不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[StartRollBlockMovement] CreatureDataId不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value) || (!value.EntityIds.Contains(entityId) && !value.InitVisibleEntityIds.Contains(entityId)))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[StartRollBlockMovement] Entity不在EntityIds或者InitInvisibleEntityIds中", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[StartRollBlockMovement] Entity不在EntityIds或者InitInvisibleEntityIds中", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		RbBlockPbState state = notify.State;
@@ -837,17 +837,17 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[HandleGroupEntitiesCreate] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[HandleGroupEntitiesCreate] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return;
 		}
 		List<long> entityIds = value.EntityIds;
 		if (entityIds.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[HandleGroupEntitiesCreate] EntityIds为空", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[HandleGroupEntitiesCreate] EntityIds为空", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		}
 		if (WaitEntityTask.ContainsKey(incId))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[HandleGroupEntitiesCreate] WaitEntityTask已存在，将强行停止", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[HandleGroupEntitiesCreate] WaitEntityTask已存在，将强行停止", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			if (WaitEntityTask.TryGetValue(incId, out WaitEntityTask value2))
 			{
 				value2?.Cancel();
@@ -866,10 +866,10 @@ public class RollBlockController : ControllerBase
 		WaitEntityTask.Remove(incId);
 		if (result != true)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] 生成实体失败或者等待超时", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] 生成实体失败或者等待超时", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return;
 		}
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] 生成实体成功", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] 生成实体成功", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
 			return;
@@ -878,7 +878,7 @@ public class RollBlockController : ControllerBase
 		value.InitState = ERollBlockInitState.WaitSceneItemLoadCompleted;
 		if (entityIds.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] EntityIds为空", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] EntityIds为空", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return;
 		}
 		foreach (long entityId in entityIds)
@@ -890,7 +890,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("IncId", incId);
 				buffer[1] = ("EntityId", entityId);
-				instance.Error((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] Entity不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] Entity不存在", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			SceneItemActorComponent component = ((Entity)entity).GetComponent<SceneItemActorComponent>();
@@ -900,7 +900,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("IncId", incId);
 				buffer2[1] = ("EntityId", entityId);
-				instance2.Error((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] SceneItemActorComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] SceneItemActorComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
 				continue;
 			}
 			BaseTagComponent component2 = ((Entity)entity).GetComponent<BaseTagComponent>();
@@ -910,7 +910,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("IncId", incId);
 				buffer3[1] = ("EntityId", entityId);
-				instance3.Error((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer3);
 				continue;
 			}
 			component2.AddTag(GameplayTagDefine.EGameplayTagId["关卡.Common.表现.隐藏"]);
@@ -925,7 +925,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("IncId", incId);
 				buffer4[1] = ("EntityId", entityId);
-				instance4.Info((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] 实体IsSceneInteractionLoadCompleted is false", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Info((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] 实体IsSceneInteractionLoadCompleted is false", (ReadOnlySpan<(string, object)>)buffer4);
 				Action handle = null;
 				handle = () =>
 				{
@@ -936,7 +936,7 @@ public class RollBlockController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 					buffer5[0] = ("IncId", incId);
 					buffer5[1] = ("EntityId", entityId);
-					instance5.Info((ELogModule)304, (ELogAuthor)32, "[OnAllEntityCreated] 实体IsSceneInteractionLoadCompleted is true", (ReadOnlySpan<(string, object)>)buffer5);
+					instance5.Info((ELogModule)307, (ELogAuthor)32, "[OnAllEntityCreated] 实体IsSceneInteractionLoadCompleted is true", (ReadOnlySpan<(string, object)>)buffer5);
 					if (entityHandleMap.Count == 0)
 					{
 						OnAllSceneItemLoadCompleted(incId);
@@ -978,10 +978,10 @@ public class RollBlockController : ControllerBase
 		//IL_02ee: Expected Obj, but got Unknown
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return;
 		}
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] 场景物件加载完成", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] 场景物件加载完成", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		int num = 0;
 		foreach (long entityId in value.EntityIds)
 		{
@@ -992,7 +992,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("IncId", incId);
 				buffer[1] = ("EntityId", entityId);
-				instance.Error((ELogModule)304, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] Entity不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)307, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] Entity不存在", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			if (((Entity)worldEntity).GetComponent<BaseTagComponent>() == null)
@@ -1001,7 +1001,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("IncId", incId);
 				buffer2[1] = ("EntityId", entityId);
-				instance2.Error((ELogModule)304, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)307, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
 				continue;
 			}
 			RbBaseComponent component = ((Entity)worldEntity).GetComponent<RbBaseComponent>();
@@ -1011,7 +1011,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("IncId", incId);
 				buffer3[1] = ("EntityId", entityId);
-				instance3.Error((ELogModule)304, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)307, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer3);
 				continue;
 			}
 			component.RegisterToGameplay(incId);
@@ -1043,7 +1043,7 @@ public class RollBlockController : ControllerBase
 		//IL_032b: Expected Obj, but got Unknown
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[StartRollBlockBirthEffect] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[StartRollBlockBirthEffect] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return;
 		}
 		if (value.Width % 2 == 0)
@@ -1066,7 +1066,7 @@ public class RollBlockController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Width", CurBirthEffectAreaWidth);
 		buffer[1] = ("Height", CurBirthEffectAreaHeight);
-		instance.Info((ELogModule)304, (ELogAuthor)32, "[StartRollBlockBirthEffect] 出生表现开始", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)307, (ELogAuthor)32, "[StartRollBlockBirthEffect] 出生表现开始", (ReadOnlySpan<(string, object)>)buffer);
 		value.InitState = ERollBlockInitState.HandleBirthEffect;
 		NeedShowEntities.Clear();
 		for (int i = (int)CurBirthEffectAreaWidth.X; (double)i <= CurBirthEffectAreaWidth.Y; i++)
@@ -1094,7 +1094,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("IncId", incId);
 				buffer2[1] = ("EntityId", ((ObjectBase)entity).Id);
-				instance2.Error((ELogModule)304, (ELogAuthor)32, "[StartRollBlockBirthEffect] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)307, (ELogAuthor)32, "[StartRollBlockBirthEffect] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -1105,14 +1105,14 @@ public class RollBlockController : ControllerBase
 		SliceBirthEffectTimerHandle = TimerSystem.Instance.Forever((TTimerAction)SliceBirthEffect, (float)GameplaySetting.ShowBlockInterval, 1f, (Stat)null, (string)null, true);
 		Log instance3 = Log.Instance;
 		(string, object) reference = ("HandleId", SliceBirthEffectTimerHandle?.Id);
-		instance3.Info((ELogModule)304, (ELogAuthor)32, "[StartRollBlockBirthEffect] 出生表现开始", new ReadOnlySpan<(string, object)>(in reference));
+		instance3.Info((ELogModule)307, (ELogAuthor)32, "[StartRollBlockBirthEffect] 出生表现开始", new ReadOnlySpan<(string, object)>(in reference));
 	}
 
 	private void SliceBirthEffect(float _)
 	{
 		if (!OpenedGameplayInfo.TryGetValue(SliceBirthEffectIncId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[SliceBirthEffect] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)SliceBirthEffectIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[SliceBirthEffect] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)SliceBirthEffectIncId)));
 			TimerSystem.Instance.Remove(SliceBirthEffectTimerHandle);
 			return;
 		}
@@ -1128,7 +1128,7 @@ public class RollBlockController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("IncId", CurrentIncId);
 					buffer[1] = ("EntityId", entityId);
-					instance.Error((ELogModule)304, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] Entity不存在", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)307, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] Entity不存在", (ReadOnlySpan<(string, object)>)buffer);
 					continue;
 				}
 				RbBaseComponent component = ((Entity)worldEntity).GetComponent<RbBaseComponent>();
@@ -1138,14 +1138,14 @@ public class RollBlockController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("IncId", CurrentIncId);
 					buffer2[1] = ("EntityId", entityId);
-					instance2.Error((ELogModule)304, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)307, (ELogAuthor)32, "[OnAllSceneItemLoadCompleted] rbBaseComponent不存在", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else
 				{
 					component.OnActualShow();
 				}
 			}
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[SliceBirthEffect] 出生表现完成, 进行玩法准备通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[SliceBirthEffect] 出生表现完成, 进行玩法准备通知", default(ReadOnlySpan<(string, object)>));
 			HandleGameplayReady();
 			return;
 		}
@@ -1158,7 +1158,7 @@ public class RollBlockController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("Width", CurBirthEffectAreaWidth);
 		buffer3[1] = ("Height", CurBirthEffectAreaHeight);
-		instance3.Info((ELogModule)304, (ELogAuthor)32, "[SliceBirthEffect] 出生表现分帧", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)307, (ELogAuthor)32, "[SliceBirthEffect] 出生表现分帧", (ReadOnlySpan<(string, object)>)buffer3);
 		for (int i = (int)CurBirthEffectAreaWidth.X; (double)i <= CurBirthEffectAreaWidth.Y; i++)
 		{
 			JigsawIndex jigsawIndex = new JigsawIndex(i, (int)CurBirthEffectAreaHeight.X);
@@ -1169,7 +1169,7 @@ public class RollBlockController : ControllerBase
 			foreach (RbBaseComponent item in value2)
 			{
 				NeedShowEntities.Add(item);
-				Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[SliceBirthEffect] 上边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex.GetKey())));
+				Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[SliceBirthEffect] 上边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex.GetKey())));
 			}
 		}
 		for (int j = (int)CurBirthEffectAreaWidth.X; (double)j <= CurBirthEffectAreaWidth.Y; j++)
@@ -1182,7 +1182,7 @@ public class RollBlockController : ControllerBase
 			foreach (RbBaseComponent item2 in value3)
 			{
 				NeedShowEntities.Add(item2);
-				Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[SliceBirthEffect] 下边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex2.GetKey())));
+				Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[SliceBirthEffect] 下边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex2.GetKey())));
 			}
 		}
 		for (int k = (int)CurBirthEffectAreaHeight.X + 1; (double)k <= CurBirthEffectAreaHeight.Y - 1.0; k++)
@@ -1195,7 +1195,7 @@ public class RollBlockController : ControllerBase
 			foreach (RbBaseComponent item3 in value4)
 			{
 				NeedShowEntities.Add(item3);
-				Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[SliceBirthEffect] 左边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex3.GetKey())));
+				Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[SliceBirthEffect] 左边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex3.GetKey())));
 			}
 		}
 		for (int l = (int)CurBirthEffectAreaHeight.X + 1; (double)l <= CurBirthEffectAreaHeight.Y - 1.0; l++)
@@ -1208,7 +1208,7 @@ public class RollBlockController : ControllerBase
 			foreach (RbBaseComponent item4 in value5)
 			{
 				NeedShowEntities.Add(item4);
-				Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[SliceBirthEffect] 右边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex4.GetKey())));
+				Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[SliceBirthEffect] 右边界", new ReadOnlySpan<(string, object)>(("Index", (object)jigsawIndex4.GetKey())));
 			}
 		}
 		foreach (RbBaseComponent needShowEntity in NeedShowEntities)
@@ -1221,7 +1221,7 @@ public class RollBlockController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("IncId", CurrentIncId);
 				buffer4[1] = ("EntityId", ((ObjectBase)entity).Id);
-				instance4.Error((ELogModule)304, (ELogAuthor)32, "[StartRollBlockBirthEffect] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Error((ELogModule)307, (ELogAuthor)32, "[StartRollBlockBirthEffect] BaseTagComponent不存在", (ReadOnlySpan<(string, object)>)buffer4);
 			}
 			else
 			{
@@ -1235,7 +1235,7 @@ public class RollBlockController : ControllerBase
 		long creatureDataId = handle.CreatureDataId;
 		if (creatureDataId == 0L)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnEntityCreated] CreatureDataId不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)handle.Id)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnEntityCreated] CreatureDataId不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)handle.Id)));
 			return;
 		}
 		foreach (KeyValuePair<int, RollBlockGameplayInfo> item in OpenedGameplayInfo)
@@ -1257,14 +1257,14 @@ public class RollBlockController : ControllerBase
 				RbBaseComponent rbBaseComponent = (RbBaseComponent)obj;
 				if (rbBaseComponent == null)
 				{
-					Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[OnEntityCreated] rbBaseComponent不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)(handle?.Entity?)).Id)));
+					Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[OnEntityCreated] rbBaseComponent不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)(handle?.Entity?)).Id)));
 					break;
 				}
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", handle?.CreatureDataId);
 				buffer[1] = ("IncId", key);
-				instance.Info((ELogModule)304, (ELogAuthor)32, "[OnEntityCreated] 实体创建, 注册到IncId", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)307, (ELogAuthor)32, "[OnEntityCreated] 实体创建, 注册到IncId", (ReadOnlySpan<(string, object)>)buffer);
 				rbBaseComponent.RegisterToGameplay(key);
 				if (rbBaseComponent is RbBlockComponent { IsVisionBlock: false })
 				{
@@ -1292,7 +1292,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[RegisterRollBlockToGameplay] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[RegisterRollBlockToGameplay] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		}
 		else
 		{
@@ -1304,7 +1304,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[RegisterTipActorCreated] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[RegisterTipActorCreated] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		}
 		else
 		{
@@ -1316,7 +1316,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[UnRegisterVisionRollBlockToGameplay] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[UnRegisterVisionRollBlockToGameplay] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		}
 		else
 		{
@@ -1328,7 +1328,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[GetFowardVector] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[GetFowardVector] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return null;
 		}
 		return value.Forward;
@@ -1338,7 +1338,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(incId, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[GetRightVector] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[GetRightVector] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 			return null;
 		}
 		return value.Right;
@@ -1348,7 +1348,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[GetIsMultiBlock] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[GetIsMultiBlock] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return false;
 		}
 		return value.MultiBlock;
@@ -1398,7 +1398,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[GetCurrentDifficulty] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[GetCurrentDifficulty] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return -1;
 		}
 		return value.Difficulty;
@@ -1408,7 +1408,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[GetTotalDifficulty] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[GetTotalDifficulty] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return -1;
 		}
 		return value.TotalDifficulty;
@@ -1418,13 +1418,13 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo info))
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[GetTotalDifficulty] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[GetTotalDifficulty] IncId不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		RollBlockGamePlayReadyRequest val = RollBlockGamePlayReadyRequest.Create();
 		val.IncId = CurrentIncId.Value;
 		info.InitState = ERollBlockInitState.WaitGameplayReadyResponse;
-		Net.Instance.Call((ERequestMessageId)26018, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23959, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1435,11 +1435,11 @@ public class RollBlockController : ControllerBase
 			{
 				if ((int)val2.Code != 0)
 				{
-					Log.Instance.Error((ELogModule)304, (ELogAuthor)94, "[GamePlayReadyRequest] RollBlockGamePlayReadyRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
+					Log.Instance.Error((ELogModule)307, (ELogAuthor)94, "[GamePlayReadyRequest] RollBlockGamePlayReadyRequest失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.Code)));
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)304, (ELogAuthor)94, "[GamePlayReadyRequest] RollBlockGamePlayReadyRequest成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)307, (ELogAuthor)94, "[GamePlayReadyRequest] RollBlockGamePlayReadyRequest成功", default(ReadOnlySpan<(string, object)>));
 					if (IsOpeningGuide)
 					{
 						info.InitState = ERollBlockInitState.WaitGuideGroupFinished;
@@ -1458,7 +1458,7 @@ public class RollBlockController : ControllerBase
 	{
 		if (!OpenedGameplayInfo.TryGetValue(CurrentIncId.Value, out RollBlockGameplayInfo value) || value.RollBlockEntities == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[NotifyServerShowAllBlock] RollBlockEntities不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[NotifyServerShowAllBlock] RollBlockEntities不存在", new ReadOnlySpan<(string, object)>(("IncId", (object)CurrentIncId)));
 			return;
 		}
 		foreach (RbBaseComponent rollBlockEntity in value.RollBlockEntities)
@@ -1477,7 +1477,7 @@ public class RollBlockController : ControllerBase
 		}
 		if (notify.Component == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)94, "[UpdateRollBlockItem] 下发的组件信息不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)94, "[UpdateRollBlockItem] 下发的组件信息不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		WorldEntity? entity2 = entity.Entity;
@@ -1486,7 +1486,7 @@ public class RollBlockController : ControllerBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("EntityId", ((ObjectBase)(entity?.Entity?)).Id);
-			instance.Error((ELogModule)304, (ELogAuthor)94, "[UpdateRollBlockItem] rbItemComponent", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)307, (ELogAuthor)94, "[UpdateRollBlockItem] rbItemComponent", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{

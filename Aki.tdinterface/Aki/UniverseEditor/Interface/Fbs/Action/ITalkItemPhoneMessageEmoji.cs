@@ -34,11 +34,6 @@ public struct ITalkItemPhoneMessageEmoji : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkItemPhoneMessageEmoji GetRootAsITalkItemPhoneMessageEmoji(ByteBuffer _bb)
 	{
 		return GetRootAsITalkItemPhoneMessageEmoji(_bb, default);
@@ -60,60 +55,5 @@ public struct ITalkItemPhoneMessageEmoji : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkItemPhoneMessageEmoji> CreateITalkItemPhoneMessageEmoji(FlatBufferBuilder builder, EPhoneMessageType Type = EPhoneMessageType.Voice, int EmojiId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEmojiId(builder, EmojiId);
-		AddType(builder, Type);
-		return EndITalkItemPhoneMessageEmoji(builder);
-	}
-
-	public static void StartITalkItemPhoneMessageEmoji(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhoneMessageType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEmojiId(FlatBufferBuilder builder, int emojiId)
-	{
-		builder.AddInt(1, emojiId, 0);
-	}
-
-	public static Offset<ITalkItemPhoneMessageEmoji> EndITalkItemPhoneMessageEmoji(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkItemPhoneMessageEmoji>(builder.EndTable());
-	}
-
-	public ITalkItemPhoneMessageEmojiT UnPack()
-	{
-		ITalkItemPhoneMessageEmojiT talkItemPhoneMessageEmojiT = new ITalkItemPhoneMessageEmojiT();
-		UnPackTo(talkItemPhoneMessageEmojiT);
-		return talkItemPhoneMessageEmojiT;
-	}
-
-	public void UnPackTo(ITalkItemPhoneMessageEmojiT _o)
-	{
-		_o.Type = Type;
-		_o.EmojiId = EmojiId;
-	}
-
-	public static Offset<ITalkItemPhoneMessageEmoji> Pack(FlatBufferBuilder builder, ITalkItemPhoneMessageEmojiT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkItemPhoneMessageEmoji(builder, _o.Type, _o.EmojiId);
 	}
 }

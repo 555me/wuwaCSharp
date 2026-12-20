@@ -11,11 +11,11 @@ public sealed class RogueWeeklyArtifactSelectRequest : IMessage<RogueWeeklyArtif
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 10;
+	public const int IndexFieldNumber = 7;
 
 	private int index_;
 
-	public const int CycleIdFieldNumber = 2;
+	public const int CycleIdFieldNumber = 14;
 
 	private int cycleId_;
 
@@ -151,15 +151,15 @@ public sealed class RogueWeeklyArtifactSelectRequest : IMessage<RogueWeeklyArtif
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CycleId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(CycleId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Index);
+		}
+		if (CycleId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(CycleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueWeeklyArtifactSelectRequest : IMessage<RogueWeeklyArtif
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				CycleId = input.ReadInt32();
-				break;
-			case 80u:
+			case 56u:
 				Index = input.ReadInt32();
+				break;
+			case 112u:
+				CycleId = input.ReadInt32();
 				break;
 			}
 		}

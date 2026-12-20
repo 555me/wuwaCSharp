@@ -7,4 +7,6 @@ public class TurntableConnectorComponent_SetValue
 	public bool? EdIsLocked;
 
 	public ICircuitConnect Gameplay;
+
+	public ITurntableConnectorNormalDiskSockets DiskSockets;
 }

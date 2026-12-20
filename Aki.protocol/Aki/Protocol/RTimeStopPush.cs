@@ -11,15 +11,15 @@ public sealed class RTimeStopPush : IMessage<RTimeStopPush>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsStopCharacterFieldNumber = 5;
+	public const int IsStopCharacterFieldNumber = 4;
 
 	private bool isStopCharacter_;
 
-	public const int DurationFieldNumber = 1;
+	public const int DurationFieldNumber = 11;
 
 	private int duration_;
 
-	public const int DilationFieldNumber = 12;
+	public const int DilationFieldNumber = 5;
 
 	private int dilation_;
 
@@ -178,20 +178,20 @@ public sealed class RTimeStopPush : IMessage<RTimeStopPush>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Duration != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Duration);
-		}
 		if (IsStopCharacter)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsStopCharacter);
 		}
 		if (Dilation != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Dilation);
+		}
+		if (Duration != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(Duration);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RTimeStopPush : IMessage<RTimeStopPush>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Duration = input.ReadInt32();
-				break;
-			case 40u:
+			case 32u:
 				IsStopCharacter = input.ReadBool();
 				break;
-			case 96u:
+			case 40u:
 				Dilation = input.ReadInt32();
+				break;
+			case 88u:
+				Duration = input.ReadInt32();
 				break;
 			}
 		}

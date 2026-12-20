@@ -11,7 +11,7 @@ public sealed class SingleInstRechallengeRequest : IMessage<SingleInstRechalleng
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RechallengeInInstFieldNumber = 15;
+	public const int RechallengeInInstFieldNumber = 2;
 
 	private bool rechallengeInInst_;
 
@@ -126,7 +126,7 @@ public sealed class SingleInstRechallengeRequest : IMessage<SingleInstRechalleng
 	{
 		if (RechallengeInInst)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(RechallengeInInst);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SingleInstRechallengeRequest : IMessage<SingleInstRechalleng
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

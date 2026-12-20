@@ -21,11 +21,6 @@ public struct ISetJigsawItem : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetJigsawItem GetRootAsISetJigsawItem(ByteBuffer _bb)
 	{
 		return GetRootAsISetJigsawItem(_bb, default);
@@ -47,61 +42,5 @@ public struct ISetJigsawItem : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetJigsawItem> CreateISetJigsawItem(FlatBufferBuilder builder, Offset<IMoveJigsawItem> ConfigOffset = default(Offset<IMoveJigsawItem>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddConfig(builder, ConfigOffset);
-		return EndISetJigsawItem(builder);
-	}
-
-	public static void StartISetJigsawItem(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddConfig(FlatBufferBuilder builder, Offset<IMoveJigsawItem> configOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, configOffset.Value, 0);
-	}
-
-	public static Offset<ISetJigsawItem> EndISetJigsawItem(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetJigsawItem>(builder.EndTable());
-	}
-
-	public ISetJigsawItemT UnPack()
-	{
-		ISetJigsawItemT setJigsawItemT = new ISetJigsawItemT();
-		UnPackTo(setJigsawItemT);
-		return setJigsawItemT;
-	}
-
-	public void UnPackTo(ISetJigsawItemT _o)
-	{
-		_o.Config = (Config.HasValue ? Config.Value.UnPack() : null);
-	}
-
-	public static Offset<ISetJigsawItem> Pack(FlatBufferBuilder builder, ISetJigsawItemT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IMoveJigsawItem> configOffset = ((_o.Config == null) ? default(Offset<IMoveJigsawItem>) : IMoveJigsawItem.Pack(builder, _o.Config));
-		return CreateISetJigsawItem(builder, configOffset);
 	}
 }

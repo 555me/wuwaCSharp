@@ -13,17 +13,17 @@ public sealed class TowerRewardRequest : IMessage<TowerRewardRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DifficultyFieldNumber = 8;
+	public const int DifficultyFieldNumber = 15;
 
 	private int difficulty_;
 
-	public const int RewardIndexFieldNumber = 6;
+	public const int RewardIndexFieldNumber = 3;
 
 	private int rewardIndex_;
 
-	public const int RewardIndexListFieldNumber = 2;
+	public const int RewardIndexListFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_rewardIndexList_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_rewardIndexList_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> rewardIndexList_ = new RepeatedField<int>();
 
@@ -169,15 +169,15 @@ public sealed class TowerRewardRequest : IMessage<TowerRewardRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rewardIndexList_.WriteTo(ref output, _repeated_rewardIndexList_codec);
 		if (RewardIndex != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RewardIndex);
 		}
+		rewardIndexList_.WriteTo(ref output, _repeated_rewardIndexList_codec);
 		if (Difficulty != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Difficulty);
 		}
 		if (_unknownFields != null)
@@ -245,14 +245,14 @@ public sealed class TowerRewardRequest : IMessage<TowerRewardRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
-				rewardIndexList_.AddEntriesFrom(ref input, _repeated_rewardIndexList_codec);
-				break;
-			case 48u:
+			case 24u:
 				RewardIndex = input.ReadInt32();
 				break;
-			case 64u:
+			case 96u:
+			case 98u:
+				rewardIndexList_.AddEntriesFrom(ref input, _repeated_rewardIndexList_codec);
+				break;
+			case 120u:
 				Difficulty = input.ReadInt32();
 				break;
 			}

@@ -47,11 +47,6 @@ public struct ISetResetPosition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetResetPosition GetRootAsISetResetPosition(ByteBuffer _bb)
 	{
 		return GetRootAsISetResetPosition(_bb, default);
@@ -73,67 +68,5 @@ public struct ISetResetPosition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetResetPosition> CreateISetResetPosition(FlatBufferBuilder builder, ESetTeleControlType Type = ESetTeleControlType.OpenGravity, int EntityId = 0, int PositionEntityId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddPositionEntityId(builder, PositionEntityId);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndISetResetPosition(builder);
-	}
-
-	public static void StartISetResetPosition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetTeleControlType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddPositionEntityId(FlatBufferBuilder builder, int positionEntityId)
-	{
-		builder.AddInt(2, positionEntityId, 0);
-	}
-
-	public static Offset<ISetResetPosition> EndISetResetPosition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetResetPosition>(builder.EndTable());
-	}
-
-	public ISetResetPositionT UnPack()
-	{
-		ISetResetPositionT setResetPositionT = new ISetResetPositionT();
-		UnPackTo(setResetPositionT);
-		return setResetPositionT;
-	}
-
-	public void UnPackTo(ISetResetPositionT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.PositionEntityId = PositionEntityId;
-	}
-
-	public static Offset<ISetResetPosition> Pack(FlatBufferBuilder builder, ISetResetPositionT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetResetPosition(builder, _o.Type, _o.EntityId, _o.PositionEntityId);
 	}
 }

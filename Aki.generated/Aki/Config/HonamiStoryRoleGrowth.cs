@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct HonamiStoryRoleGrowth : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? AddProCache;
+	private Dictionary<int, int>? AddProCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -135,13 +134,7 @@ public struct HonamiStoryRoleGrowth : IFlatbufferObject
 	{
 		if (AddProCache == null)
 		{
-			AddProCache = AddProIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AddProCache = AddProIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetAddProFrozenDict()
-	{
-		EnsureAddProCacheIfNeeded();
-		return AddProCache;
 	}
 }

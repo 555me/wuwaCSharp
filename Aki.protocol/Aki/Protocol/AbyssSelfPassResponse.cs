@@ -13,9 +13,9 @@ public sealed class AbyssSelfPassResponse : IMessage<AbyssSelfPassResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SelfPassDataFieldNumber = 2;
+	public const int SelfPassDataFieldNumber = 8;
 
-	private static readonly FieldCodec<AbyssChallengeInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<AbyssChallengeInfo>(18u, AbyssChallengeInfo.Parser);
+	private static readonly FieldCodec<AbyssChallengeInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<AbyssChallengeInfo>(66u, AbyssChallengeInfo.Parser);
 
 	private readonly RepeatedField<AbyssChallengeInfo> selfPassData_ = new RepeatedField<AbyssChallengeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class AbyssSelfPassResponse : IMessage<AbyssSelfPassResponse>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

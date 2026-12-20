@@ -34,11 +34,6 @@ public struct IDestroy : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDestroy GetRootAsIDestroy(ByteBuffer _bb)
 	{
 		return GetRootAsIDestroy(_bb, default);
@@ -60,60 +55,5 @@ public struct IDestroy : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDestroy> CreateIDestroy(FlatBufferBuilder builder, bool DelayDestroy = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddDelayDestroy(builder, DelayDestroy);
-		return EndIDestroy(builder);
-	}
-
-	public static void StartIDestroy(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddDelayDestroy(FlatBufferBuilder builder, bool delayDestroy)
-	{
-		builder.AddBool(0, delayDestroy, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IDestroy> EndIDestroy(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDestroy>(builder.EndTable());
-	}
-
-	public IDestroyT UnPack()
-	{
-		IDestroyT destroyT = new IDestroyT();
-		UnPackTo(destroyT);
-		return destroyT;
-	}
-
-	public void UnPackTo(IDestroyT _o)
-	{
-		_o.DelayDestroy = DelayDestroy;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IDestroy> Pack(FlatBufferBuilder builder, IDestroyT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDestroy(builder, _o.DelayDestroy, _o.NullMask);
 	}
 }

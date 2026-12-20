@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SpringFestivalArea : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? DefaultFurnituresCache;
+	private Dictionary<int, IntArray>? DefaultFurnituresCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -545,13 +544,7 @@ public struct SpringFestivalArea : IFlatbufferObject
 	{
 		if (DefaultFurnituresCache == null)
 		{
-			DefaultFurnituresCache = DefaultFurnituresIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			DefaultFurnituresCache = DefaultFurnituresIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetDefaultFurnituresFrozenDict()
-	{
-		EnsureDefaultFurnituresCacheIfNeeded();
-		return DefaultFurnituresCache;
 	}
 }

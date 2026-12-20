@@ -13,13 +13,13 @@ public sealed class ResonantChainOptionalLimitResponse : IMessage<ResonantChainO
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LimitFieldNumber = 8;
+	public const int LimitFieldNumber = 9;
 
 	private int limit_;
 
-	public const int InfosFieldNumber = 14;
+	public const int InfosFieldNumber = 5;
 
-	private static readonly FieldCodec<ResonantChainOptionalLimitInfo> _repeated_infos_codec = FieldCodec.ForMessage<ResonantChainOptionalLimitInfo>(114u, ResonantChainOptionalLimitInfo.Parser);
+	private static readonly FieldCodec<ResonantChainOptionalLimitInfo> _repeated_infos_codec = FieldCodec.ForMessage<ResonantChainOptionalLimitInfo>(42u, ResonantChainOptionalLimitInfo.Parser);
 
 	private readonly RepeatedField<ResonantChainOptionalLimitInfo> infos_ = new RepeatedField<ResonantChainOptionalLimitInfo>();
 
@@ -142,12 +142,12 @@ public sealed class ResonantChainOptionalLimitResponse : IMessage<ResonantChainO
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (Limit != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Limit);
 		}
-		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ResonantChainOptionalLimitResponse : IMessage<ResonantChainO
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				Limit = input.ReadInt32();
-				break;
-			case 114u:
+			case 42u:
 				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
+				break;
+			case 72u:
+				Limit = input.ReadInt32();
 				break;
 			}
 		}

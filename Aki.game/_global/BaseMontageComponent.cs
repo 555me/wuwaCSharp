@@ -50,6 +50,7 @@ public class BaseMontageComponent : EntityComponent, IStaticVariableResetter
 			val.Add("TsAnimNotifyPanelQte_C");
 			val.Add("TsAnimNotifyJoinTeamQte_C");
 			val.Add("TsAnimNotifyDetach_C");
+			val.Add("TsAnimNotifyAddHookBuff_C");
 			val.Add("TsAnimNotifyStateAddBuff_C");
 			val.Add("TsAnimNotifyStateAddTag_C");
 			val.Add("TsAnimNotifyStateCounterAttack_C");
@@ -136,7 +137,7 @@ public class BaseMontageComponent : EntityComponent, IStaticVariableResetter
 				val.SpeedRatio = 1f;
 				val.StartSection = "";
 				val.StartTimeSeconds = startPos;
-				MontageTaskMessageId = CombatNet.Instance.Send((EPushMessageId)24591, ((EntityComponent)this).Entity, (IMessage)(object)val, contextId.Value);
+				MontageTaskMessageId = CombatNet.Instance.Send((EPushMessageId)16935, ((EntityComponent)this).Entity, (IMessage)(object)val, contextId.Value);
 			}
 		}
 		valueOrDefault.Play(startPos, remainedTrigger);

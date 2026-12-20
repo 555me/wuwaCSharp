@@ -5,5 +5,6 @@ public enum IShowTalkCameraMotion_Union : byte
 	NONE,
 	IShowTalkCameraMotion,
 	IShowTalkCameraMotionPreset,
-	IShowTalkCameraMotionTween
+	IShowTalkCameraMotionTween,
+	IShowTalkCameraMotionTweenFromCurrent
 }

@@ -13,9 +13,9 @@ public sealed class SubmitItemInfoNotify : IMessage<SubmitItemInfoNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GatherTaskSubmitInfosFieldNumber = 10;
+	public const int GatherTaskSubmitInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<GatherTaskSubmitInfo> _repeated_gatherTaskSubmitInfos_codec = FieldCodec.ForMessage<GatherTaskSubmitInfo>(82u, GatherTaskSubmitInfo.Parser);
+	private static readonly FieldCodec<GatherTaskSubmitInfo> _repeated_gatherTaskSubmitInfos_codec = FieldCodec.ForMessage<GatherTaskSubmitInfo>(74u, GatherTaskSubmitInfo.Parser);
 
 	private readonly RepeatedField<GatherTaskSubmitInfo> gatherTaskSubmitInfos_ = new RepeatedField<GatherTaskSubmitInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SubmitItemInfoNotify : IMessage<SubmitItemInfoNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

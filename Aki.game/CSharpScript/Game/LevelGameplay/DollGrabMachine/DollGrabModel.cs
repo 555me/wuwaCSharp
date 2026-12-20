@@ -23,6 +23,28 @@ public class DollGrabModel : ModelBase
 
 	public ULevelSequence? DollGrabShowSequence;
 
+	private bool AreDollGrabSequencesRequested;
+
+	private bool IsLoadingGlobalConfig;
+
+	private bool HasGlobalConfigLoadFailedInternal;
+
+	private bool IsLoadingClawSequence;
+
+	private bool HasClawSequenceLoadFailedInternal;
+
+	private int ClawSequenceLoadVersion;
+
+	private Action? PendingClawSequenceCallbacks;
+
+	private bool IsLoadingShowSequence;
+
+	private bool HasShowSequenceLoadFailed;
+
+	private readonly HashSet<EDollGrabMachineLightGroupState> LoadingLightGroupSequences = new HashSet<EDollGrabMachineLightGroupState>();
+
+	private readonly HashSet<EDollGrabMachineLightGroupState> FailedLightGroupSequences = new HashSet<EDollGrabMachineLightGroupState>();
+
 	private float DangerousCountdownInternal;
 
 	public readonly Dictionary<EDollGrabMachineLightGroupState, ULevelSequence> LightGroupSequenceMap = new Dictionary<EDollGrabMachineLightGroupState, ULevelSequence>();
@@ -107,24 +129,33 @@ public class DollGrabModel : ModelBase
 
 	public void LoadDollGrabMachineGlobalConfig()
 	{
-		if (DollGrabMachineGlobalConfig != null)
+		BP_DollGrabMachineGlobalConfig_C? dollGrabMachineGlobalConfig = DollGrabMachineGlobalConfig;
+		if ((dollGrabMachineGlobalConfig != null && ((UnrealObject)dollGrabMachineGlobalConfig).IsValid()) || IsLoadingGlobalConfig || HasGlobalConfigLoadFailedInternal)
 		{
 			return;
 		}
+		IsLoadingGlobalConfig = true;
 		ResourceSystem.Instance.CheckAssetLoaded<BP_DollGrabMachineGlobalConfig_C>("/Game/Aki/GamePlay/DollGrab/DA_DollGrabMachineGlobalConfig.DA_DollGrabMachineGlobalConfig");
-		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)24), (Action)(() =>
+		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)27), (Action)(() =>
 		{
 			ResourceSystem.Instance.LoadAsync<BP_DollGrabMachineGlobalConfig_C>("/Game/Aki/GamePlay/DollGrab/DA_DollGrabMachineGlobalConfig.DA_DollGrabMachineGlobalConfig", (Action<BP_DollGrabMachineGlobalConfig_C, string>)((BP_DollGrabMachineGlobalConfig_C? globalConfig, string _) =>
 			{
+				IsLoadingGlobalConfig = false;
 				if (globalConfig == null || !((UnrealObject)globalConfig).IsValid())
 				{
-					Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineController] 配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/GamePlay/DollGrab/DA_DollGrabMachineGlobalConfig.DA_DollGrabMachineGlobalConfig")));
+					HasGlobalConfigLoadFailedInternal = true;
+					PendingClawSequenceCallbacks = null;
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] 配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/GamePlay/DollGrab/DA_DollGrabMachineGlobalConfig.DA_DollGrabMachineGlobalConfig")));
 				}
 				else
 				{
 					DollGrabMachineGlobalConfig = globalConfig;
 					DangerousCountdownInternal = globalConfig.危险倒计时 * 1000f;
 					ClawReleaseStateCanMoveTimeInternal = globalConfig.钩爪松开时恢复移动时间 * 1000f;
+					if (AreDollGrabSequencesRequested)
+					{
+						EnsureDollGrabSequencesLoaded();
+					}
 				}
 			}), 100, "js_undefined");
 		}), "js_undefined");
@@ -174,40 +205,131 @@ public class DollGrabModel : ModelBase
 
 	public void LoadDollGrabClawSequence(Action? finishCallback)
 	{
-		if (DollGrabMachineGlobalConfig == null || DollGrabClawSequence != null)
+		if (finishCallback != null)
+		{
+			ULevelSequence? dollGrabClawSequence = DollGrabClawSequence;
+			if ((dollGrabClawSequence == null || !((UnrealObject)dollGrabClawSequence).IsValid()) && !HasGlobalConfigLoadFailedInternal && !HasClawSequenceLoadFailedInternal)
+			{
+				PendingClawSequenceCallbacks = (Action)Delegate.Remove(PendingClawSequenceCallbacks, finishCallback);
+				PendingClawSequenceCallbacks = (Action)Delegate.Combine(PendingClawSequenceCallbacks, finishCallback);
+			}
+		}
+		EnsureDollGrabSequencesLoaded();
+	}
+
+	public void EnsureDollGrabSequencesLoaded()
+	{
+		AreDollGrabSequencesRequested = true;
+		LoadDollGrabMachineGlobalConfig();
+		BP_DollGrabMachineGlobalConfig_C? dollGrabMachineGlobalConfig = DollGrabMachineGlobalConfig;
+		if (dollGrabMachineGlobalConfig != null && ((UnrealObject)dollGrabMachineGlobalConfig).IsValid())
+		{
+			EnsureDollGrabClawSequenceLoaded();
+			EnsureDollGrabShowSequenceLoaded();
+			if (NeedsLightGroupSequenceLoad(EDollGrabMachineLightGroupState.Normal))
+			{
+				LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.常态灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.Normal);
+			}
+			if (NeedsLightGroupSequenceLoad(EDollGrabMachineLightGroupState.Complete))
+			{
+				LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.完成态灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.Complete);
+			}
+			if (NeedsLightGroupSequenceLoad(EDollGrabMachineLightGroupState.Playing))
+			{
+				LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.玩法进行中灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.Playing);
+			}
+			if (NeedsLightGroupSequenceLoad(EDollGrabMachineLightGroupState.BeforePlay))
+			{
+				LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.开启玩法灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.BeforePlay);
+			}
+		}
+	}
+
+	public bool HasClawSequenceLoadFailed()
+	{
+		if (!HasGlobalConfigLoadFailedInternal)
+		{
+			return HasClawSequenceLoadFailedInternal;
+		}
+		return true;
+	}
+
+	public bool HasLightSequenceLoadFailed(EDollGrabMachineLightGroupState state)
+	{
+		if (!HasGlobalConfigLoadFailedInternal)
+		{
+			return FailedLightGroupSequences.Contains(state);
+		}
+		return true;
+	}
+
+	public void ResetDollGrabClawSequence()
+	{
+		AreDollGrabSequencesRequested = false;
+		ClawSequenceLoadVersion++;
+		DollGrabClawSequence = null;
+		IsLoadingClawSequence = false;
+		HasClawSequenceLoadFailedInternal = false;
+		PendingClawSequenceCallbacks = null;
+		HasGlobalConfigLoadFailedInternal = false;
+		HasShowSequenceLoadFailed = false;
+		FailedLightGroupSequences.Clear();
+	}
+
+	private void EnsureDollGrabClawSequenceLoaded()
+	{
+		ULevelSequence? dollGrabClawSequence = DollGrabClawSequence;
+		if ((dollGrabClawSequence != null && ((UnrealObject)dollGrabClawSequence).IsValid()) || IsLoadingClawSequence || HasClawSequenceLoadFailedInternal)
 		{
 			return;
 		}
-		ResourceSystem.Instance.LoadAsync<ULevelSequence>(((FSoftObjectPtr)DollGrabMachineGlobalConfig.钩爪Seq).ToAssetPathName(), (Action<ULevelSequence, string>)((ULevelSequence? sequence, string _) =>
+		IsLoadingClawSequence = true;
+		int loadVersion = ++ClawSequenceLoadVersion;
+		string assetPath = ((FSoftObjectPtr)DollGrabMachineGlobalConfig.钩爪Seq).ToAssetPathName();
+		ResourceSystem.Instance.LoadAsync<ULevelSequence>(assetPath, (Action<ULevelSequence, string>)((ULevelSequence? sequence, string _) =>
 		{
-			if (sequence == null || !((UnrealObject)sequence).IsValid())
+			if (loadVersion == ClawSequenceLoadVersion)
 			{
-				Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabModel] 钩爪Seq序列加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)((FSoftObjectPtr)DollGrabMachineGlobalConfig.钩爪Seq).ToAssetPathName())));
-			}
-			else
-			{
-				DollGrabClawSequence = sequence;
-				if (finishCallback != null)
+				IsLoadingClawSequence = false;
+				if (sequence == null || !((UnrealObject)sequence).IsValid())
 				{
-					finishCallback();
+					HasClawSequenceLoadFailedInternal = true;
+					PendingClawSequenceCallbacks = null;
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabModel] 钩爪Seq序列加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)assetPath)));
+				}
+				else
+				{
+					DollGrabClawSequence = sequence;
+					Action? pendingClawSequenceCallbacks = PendingClawSequenceCallbacks;
+					PendingClawSequenceCallbacks = null;
+					pendingClawSequenceCallbacks?.Invoke();
 				}
 			}
 		}), 100, "js_undefined");
-		ResourceSystem.Instance.LoadAsync<ULevelSequence>(((FSoftObjectPtr)DollGrabMachineGlobalConfig.阿布展示Seq).ToAssetPathName(), (Action<ULevelSequence, string>)((ULevelSequence? sequence, string _) =>
+	}
+
+	private void EnsureDollGrabShowSequenceLoaded()
+	{
+		ULevelSequence? dollGrabShowSequence = DollGrabShowSequence;
+		if ((dollGrabShowSequence != null && ((UnrealObject)dollGrabShowSequence).IsValid()) || IsLoadingShowSequence || HasShowSequenceLoadFailed)
 		{
+			return;
+		}
+		IsLoadingShowSequence = true;
+		string assetPath = ((FSoftObjectPtr)DollGrabMachineGlobalConfig.阿布展示Seq).ToAssetPathName();
+		ResourceSystem.Instance.LoadAsync<ULevelSequence>(assetPath, (Action<ULevelSequence, string>)((ULevelSequence? sequence, string _) =>
+		{
+			IsLoadingShowSequence = false;
 			if (sequence == null || !((UnrealObject)sequence).IsValid())
 			{
-				Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabModel] 阿布展示Seq序列加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)((FSoftObjectPtr)DollGrabMachineGlobalConfig.阿布展示Seq).ToAssetPathName())));
+				HasShowSequenceLoadFailed = true;
+				Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabModel] 阿布展示Seq序列加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)assetPath)));
 			}
 			else
 			{
 				DollGrabShowSequence = sequence;
 			}
 		}), 100, "js_undefined");
-		LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.常态灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.Normal);
-		LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.完成态灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.Complete);
-		LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.玩法进行中灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.Playing);
-		LoadLightGroupSequence(((FSoftObjectPtr)DollGrabMachineGlobalConfig.开启玩法灯光).ToAssetPathName(), EDollGrabMachineLightGroupState.BeforePlay);
 	}
 
 	public void SetDollMapInfo(IReadOnlyList<SceneDollDeliveryInfo> deliveryInfos, IReadOnlyList<SceneUnlimitedScoreInfo> scoreInfos)
@@ -459,13 +581,37 @@ public class DollGrabModel : ModelBase
 		}
 	}
 
+	private bool NeedsLightGroupSequenceLoad(EDollGrabMachineLightGroupState state)
+	{
+		if (LoadingLightGroupSequences.Contains(state) || FailedLightGroupSequences.Contains(state))
+		{
+			return false;
+		}
+		if (LightGroupSequenceMap.TryGetValue(state, out ULevelSequence value))
+		{
+			if (value == null)
+			{
+				return true;
+			}
+			return !((UnrealObject)value).IsValid();
+		}
+		return true;
+	}
+
 	private void LoadLightGroupSequence(string path, EDollGrabMachineLightGroupState state)
 	{
+		LoadingLightGroupSequences.Add(state);
 		ResourceSystem.Instance.LoadAsync<ULevelSequence>(path, (Action<ULevelSequence, string>)((ULevelSequence? sequence, string _) =>
 		{
+			LoadingLightGroupSequences.Remove(state);
 			if (sequence == null || !((UnrealObject)sequence).IsValid())
 			{
-				Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabModel] 钩爪Seq序列加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+				FailedLightGroupSequences.Add(state);
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("Path", path);
+				buffer[1] = ("State", state);
+				instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabModel] 灯光Seq序列加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

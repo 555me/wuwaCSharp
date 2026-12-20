@@ -13,25 +13,25 @@ public sealed class PhantomBattleCardRoleTargetInfoResponse : IMessage<PhantomBa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int EffectTypeFieldNumber = 7;
+	public const int EffectTypeFieldNumber = 13;
 
 	private int effectType_;
 
-	public const int FighterUIdFieldNumber = 5;
+	public const int FighterUIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> fighterUId_ = new RepeatedField<int>();
 
-	public const int NumFieldNumber = 9;
+	public const int NumFieldNumber = 7;
 
 	private int num_;
 
-	public const int SkillIdFieldNumber = 11;
+	public const int SkillIdFieldNumber = 3;
 
 	private int skillId_;
 
@@ -223,26 +223,26 @@ public sealed class PhantomBattleCardRoleTargetInfoResponse : IMessage<PhantomBa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		fighterUId_.WriteTo(ref output, _repeated_fighterUId_codec);
-		if (EffectType != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(EffectType);
-		}
-		if (Num != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(Num);
-		}
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(SkillId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (Num != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(Num);
+		}
+		fighterUId_.WriteTo(ref output, _repeated_fighterUId_codec);
+		if (EffectType != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(EffectType);
 		}
 		if (_unknownFields != null)
 		{
@@ -325,21 +325,21 @@ public sealed class PhantomBattleCardRoleTargetInfoResponse : IMessage<PhantomBa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				fighterUId_.AddEntriesFrom(ref input, _repeated_fighterUId_codec);
-				break;
-			case 56u:
-				EffectType = input.ReadInt32();
-				break;
-			case 72u:
-				Num = input.ReadInt32();
-				break;
-			case 88u:
+			case 24u:
 				SkillId = input.ReadInt32();
 				break;
-			case 96u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 56u:
+				Num = input.ReadInt32();
+				break;
+			case 80u:
+			case 82u:
+				fighterUId_.AddEntriesFrom(ref input, _repeated_fighterUId_codec);
+				break;
+			case 104u:
+				EffectType = input.ReadInt32();
 				break;
 			}
 		}

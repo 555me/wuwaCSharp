@@ -58,16 +58,16 @@ public class CharMaterialControlDataCacheMgr : Singleton
 		{
 			return null;
 		}
-		string name = ((UnrealUObject)data).GetName();
-		if (!DataCacheMap.TryGetValue(name, out CharMaterialControlDataCache value))
+		string pathName = UKismetSystemLibrary.GetPathName((UObject)(object)data);
+		if (!DataCacheMap.TryGetValue(pathName, out CharMaterialControlDataCache value))
 		{
-			value = new CharMaterialControlDataCache(name, data);
-			DataCacheMap[name] = value;
+			value = new CharMaterialControlDataCache(pathName, data);
+			DataCacheMap[pathName] = value;
 		}
 		value.RefCount++;
-		if (DataCacheGcCountDownTime.ContainsKey(name))
+		if (DataCacheGcCountDownTime.ContainsKey(pathName))
 		{
-			DataCacheGcCountDownTime.Remove(name);
+			DataCacheGcCountDownTime.Remove(pathName);
 		}
 		return value;
 	}
@@ -76,7 +76,7 @@ public class CharMaterialControlDataCacheMgr : Singleton
 	{
 		if (!DataCacheMap.TryGetValue(dataName, out CharMaterialControlDataCache value))
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)41, "RecycleDataCache: dataCache不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "RecycleDataCache: dataCache不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		value.RefCount--;
@@ -86,7 +86,7 @@ public class CharMaterialControlDataCacheMgr : Singleton
 			DataCacheGcCountDownTime[dataName] = value2;
 			if (value.RefCount < 0)
 			{
-				Log.Instance.Error((ELogModule)75, (ELogAuthor)41, "RecycleDataCache: dataCache引用计数出错", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "RecycleDataCache: dataCache引用计数出错", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}

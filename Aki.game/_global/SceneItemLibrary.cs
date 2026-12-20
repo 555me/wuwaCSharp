@@ -80,12 +80,10 @@ public class SceneItemLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnre
 
 	protected unsafe static void __CPPCALL_FindInteractItemByTypeId_Implementation(__FindInteractItemByTypeId_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<TsSimpleInteractBase> val = FindInteractItemByTypeId(__Params->typeId);
 		if (val != null)
 		{
-			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 }

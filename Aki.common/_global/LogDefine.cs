@@ -1,7 +1,7 @@
 public static class LogDefine
 {
 	[StaticVariableRuleIgnore]
-	public static readonly (string Name, bool Show)[] logAuthorInfo = new (string, bool)[122]
+	public static readonly (string Name, bool Show)[] logAuthorInfo = new (string, bool)[128]
 	{
 		("C++", true),
 		("LCC", true),
@@ -122,8 +122,14 @@ public static class LogDefine
 		("YY", true),
 		("ZHZ", true),
 		("HMQ", true),
+		("WJW", true),
+		("LYT", true),
+		("WUJW", true),
 		("LJK", true),
+		("ZX", true),
+		("LZF", true),
+		("CZY", true),
 		("TZD", true),
-		("LYT", true)
+		("MYH", true)
 	};
 }

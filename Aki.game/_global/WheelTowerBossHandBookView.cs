@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -407,7 +406,7 @@ public class WheelTowerBossHandBookView(UiViewInfo viewInfo) : UiViewBase(viewIn
 			AttrName = waveConfig.Name,
 			AttrLevel = waveConfig.MonsterLevel,
 			ElementId = waveConfig.ElementId,
-			TagIdList = waveConfig.TagIdListIter().ToList()
+			TagIdList = NoLinq.ToList<int>(waveConfig.TagIdListIter())
 		};
 		AttrItem.Refresh(attrData);
 		WheelTowerModel instance = WheelTowerModel.Instance;
@@ -423,7 +422,7 @@ public class WheelTowerBossHandBookView(UiViewInfo viewInfo) : UiViewBase(viewIn
 				Round = current.Key
 			};
 			IntArray value = current.Value.Value;
-			wheelTowerBossHandBookBuffData.BuffIdList = value.ArrayIntIter().ToList();
+			wheelTowerBossHandBookBuffData.BuffIdList = NoLinq.ToList<int>(value.ArrayIntIter());
 			wheelTowerBossHandBookBuffData.IsActivate = bossInfoByRound.Round >= current.Key;
 			list.Add(wheelTowerBossHandBookBuffData);
 		}

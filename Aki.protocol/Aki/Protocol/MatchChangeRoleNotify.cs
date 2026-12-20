@@ -13,13 +13,13 @@ public sealed class MatchChangeRoleNotify : IMessage<MatchChangeRoleNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 15;
+	public const int PlayerIdFieldNumber = 9;
 
 	private int playerId_;
 
-	public const int RoleInfoFieldNumber = 3;
+	public const int RoleInfoFieldNumber = 14;
 
-	private static readonly FieldCodec<MatchRoleInfo> _repeated_roleInfo_codec = FieldCodec.ForMessage<MatchRoleInfo>(26u, MatchRoleInfo.Parser);
+	private static readonly FieldCodec<MatchRoleInfo> _repeated_roleInfo_codec = FieldCodec.ForMessage<MatchRoleInfo>(114u, MatchRoleInfo.Parser);
 
 	private readonly RepeatedField<MatchRoleInfo> roleInfo_ = new RepeatedField<MatchRoleInfo>();
 
@@ -142,12 +142,12 @@ public sealed class MatchChangeRoleNotify : IMessage<MatchChangeRoleNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roleInfo_.WriteTo(ref output, _repeated_roleInfo_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(PlayerId);
 		}
+		roleInfo_.WriteTo(ref output, _repeated_roleInfo_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class MatchChangeRoleNotify : IMessage<MatchChangeRoleNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				roleInfo_.AddEntriesFrom(ref input, _repeated_roleInfo_codec);
-				break;
-			case 120u:
+			case 72u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 114u:
+				roleInfo_.AddEntriesFrom(ref input, _repeated_roleInfo_codec);
 				break;
 			}
 		}

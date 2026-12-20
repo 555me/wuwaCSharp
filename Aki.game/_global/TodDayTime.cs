@@ -57,7 +57,7 @@ public class TodDayTime : IStaticVariableResetter
 	{
 		if (Rate == 0.0)
 		{
-			Log.Instance.Error((ELogModule)92, (ELogAuthor)16, "获取时间流速比错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)94, (ELogAuthor)16, "获取时间流速比错误", default(ReadOnlySpan<(string, object)>));
 			return 0.0;
 		}
 		return realTimeSecond * Rate / 10000.0;

@@ -374,14 +374,14 @@ public class ItemInspectController : ControllerBase
 		ItemInspectPointManager itemInspectPointManager = ItemInspectPointManagerCreator.createPointManager(config.InteractPointsConfig);
 		if (itemInspectRangeChecker == null || itemInspectPointManager == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "物品检视配置不合法，开启失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "物品检视配置不合法，开启失败", default(ReadOnlySpan<(string, object)>));
 			onFinish?.Invoke(obj: false);
 			return;
 		}
 		AActor? originItemActor = ItemInspectModel.Instance.OriginItemActor;
 		if (originItemActor == null || !((UnrealObject)originItemActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "物品检视未绑定原物品，开启失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "物品检视未绑定原物品，开启失败", default(ReadOnlySpan<(string, object)>));
 			onFinish?.Invoke(obj: false);
 			return;
 		}
@@ -394,7 +394,7 @@ public class ItemInspectController : ControllerBase
 		EUiViewName? viewName = ItemInspectModel.Instance.GetViewName();
 		if (!viewName.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "物品检视界面类型未实现，开启失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "物品检视界面类型未实现，开启失败", default(ReadOnlySpan<(string, object)>));
 			onFinish?.Invoke(obj: false);
 			ItemInspectModel.Instance.ClearData();
 			return;
@@ -949,7 +949,7 @@ public class ItemInspectController : ControllerBase
 
 	private void CancelDragInteraction()
 	{
-		Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，拖拽对象已失效，取消本次拖拽", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，拖拽对象已失效，取消本次拖拽", default(ReadOnlySpan<(string, object)>));
 		ItemInspectModel.Instance.ResetDragRuntime();
 	}
 
@@ -981,31 +981,31 @@ public class ItemInspectController : ControllerBase
 		IDragInteractPointInteraction val = (IDragInteractPointInteraction)(object)((obj is IDragInteractPointInteraction) ? obj : null);
 		if (itemInspectPoint == null || val == null || (int)((IInteractPointInteraction)val).Type > 0)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，当前阶段没有可用的拖拽交互点配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，当前阶段没有可用的拖拽交互点配置", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		int curItemId = instance.CurItemId;
 		Nullable gameplayTagById = GameplayTagUtils.GetGameplayTagById(val.DragItemTag);
 		if (!gameplayTagById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，拖拽物Tag无效", new ReadOnlySpan<(string, object)>(("TagId", (object)val.DragItemTag)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，拖拽物Tag无效", new ReadOnlySpan<(string, object)>(("TagId", (object)val.DragItemTag)));
 			return false;
 		}
 		TArray<AActor> refSceneInteractionActorsByTag = SceneInteractionManager.Get().GetRefSceneInteractionActorsByTag(curItemId, gameplayTagById.Value);
 		int num = refSceneInteractionActorsByTag?.Num() ?? 0;
 		if (refSceneInteractionActorsByTag == null || num <= 0)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，按Tag找不到拖拽物Actor，请检查关卡配置", new ReadOnlySpan<(string, object)>(("TagId", (object)val.DragItemTag)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，按Tag找不到拖拽物Actor，请检查关卡配置", new ReadOnlySpan<(string, object)>(("TagId", (object)val.DragItemTag)));
 			return false;
 		}
 		if (num > 1)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，按Tag找到多个拖拽物Actor，取第一个", new ReadOnlySpan<(string, object)>(("TagId", (object)val.DragItemTag)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，按Tag找到多个拖拽物Actor，取第一个", new ReadOnlySpan<(string, object)>(("TagId", (object)val.DragItemTag)));
 		}
 		AActor val2 = refSceneInteractionActorsByTag.Get(0);
 		if (val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，拖拽物Actor无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，拖拽物Actor无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		AActor val3 = null;
@@ -1025,7 +1025,7 @@ public class ItemInspectController : ControllerBase
 		}
 		if (val3 == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "物品检视，找不到拖拽目标交互点Actor", new ReadOnlySpan<(string, object)>(("TagId", (object)itemInspectPoint.TagId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "物品检视，找不到拖拽目标交互点Actor", new ReadOnlySpan<(string, object)>(("TagId", (object)itemInspectPoint.TagId)));
 			return false;
 		}
 		instance.DragItemActor = val2;
@@ -1424,7 +1424,7 @@ public class ItemInspectController : ControllerBase
 	{
 		if (targetRotation == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)7, "物品检视，聚焦旋转配置无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)7, "物品检视，聚焦旋转配置无效", default(ReadOnlySpan<(string, object)>));
 			onFinish();
 			return;
 		}
@@ -1445,7 +1445,7 @@ public class ItemInspectController : ControllerBase
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)7, "物品检视，速度曲线加载失败，使用默认速度", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)7, "物品检视，速度曲线加载失败，使用默认速度", default(ReadOnlySpan<(string, object)>));
 				}
 				ItemInspectModel.Instance.FocusRotating = true;
 			}), 100, "js_undefined");
@@ -1465,7 +1465,7 @@ public class ItemInspectController : ControllerBase
 		AActor sceneInteractionMainActor = SceneInteractionManager.Get().GetSceneInteractionMainActor(itemHandleId);
 		if (sceneInteractionMainActor == null || !((UnrealObject)sceneInteractionMainActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)7, "物品检视，聚焦旋转失败：主Actor无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)7, "物品检视，聚焦旋转失败：主Actor无效", default(ReadOnlySpan<(string, object)>));
 			ItemInspectModel.Instance.FocusRotating = false;
 			ItemInspectModel.Instance.OnFocusRotationFinish?.Invoke();
 			ItemInspectModel.Instance.OnFocusRotationFinish = null;

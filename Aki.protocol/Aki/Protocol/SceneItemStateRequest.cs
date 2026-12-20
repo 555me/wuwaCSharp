@@ -11,11 +11,11 @@ public sealed class SceneItemStateRequest : IMessage<SceneItemStateRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int OperateTypeFieldNumber = 10;
+	public const int OperateTypeFieldNumber = 5;
 
 	private int operateType_;
 
@@ -151,15 +151,15 @@ public sealed class SceneItemStateRequest : IMessage<SceneItemStateRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EntityId);
-		}
 		if (OperateType != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(OperateType);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class SceneItemStateRequest : IMessage<SceneItemStateRequest>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 40u:
-				EntityId = input.ReadInt64();
-				break;
-			case 80u:
 				OperateType = input.ReadInt32();
+				break;
+			case 104u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

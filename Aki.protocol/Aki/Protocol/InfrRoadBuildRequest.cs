@@ -11,7 +11,7 @@ public sealed class InfrRoadBuildRequest : IMessage<InfrRoadBuildRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoadIdFieldNumber = 9;
+	public const int RoadIdFieldNumber = 3;
 
 	private int roadId_;
 
@@ -126,7 +126,7 @@ public sealed class InfrRoadBuildRequest : IMessage<InfrRoadBuildRequest>, IMess
 	{
 		if (RoadId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoadId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InfrRoadBuildRequest : IMessage<InfrRoadBuildRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

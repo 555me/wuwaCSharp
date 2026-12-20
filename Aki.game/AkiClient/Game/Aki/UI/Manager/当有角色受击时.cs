@@ -12,7 +12,7 @@ namespace AkiClient.Game.Aki.UI.Manager;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public sealed class 当有角色受击时 : FMulticastScriptDelegate, IUnrealDelegateProxy, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 2280)]
+	[StructLayout(LayoutKind.Explicit, Size = 2288)]
 	private ref struct __当有角色受击时_DelegateParams
 	{
 		[FieldOffset(0)]
@@ -96,7 +96,7 @@ public sealed class 当有角色受击时 : FMulticastScriptDelegate, IUnrealDel
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		__当有角色受击时_DelegateParams* ptr = (__当有角色受击时_DelegateParams*)(((long)stackalloc byte[2295] + 15L) & -16);
+		__当有角色受击时_DelegateParams* ptr = (__当有角色受击时_DelegateParams*)(((long)stackalloc byte[2303] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(StaticFunctionPtr()), (void*)ptr, 1);
 		ptr->角色 = ((角色 != null) ? ((UnrealObject)角色).NativePtr : IntPtr.Zero);
 		if ((UnrealScriptStructProxy)(object)受击数据 != (UnrealScriptStructProxy)null)

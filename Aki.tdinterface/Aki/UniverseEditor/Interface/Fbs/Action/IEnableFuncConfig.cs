@@ -60,11 +60,6 @@ public struct IEnableFuncConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableFuncConfig GetRootAsIEnableFuncConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableFuncConfig(_bb, default);
@@ -86,74 +81,5 @@ public struct IEnableFuncConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnableFuncConfig> CreateIEnableFuncConfig(FlatBufferBuilder builder, float DelayDuration = 0f, bool IsEnableEsc = false, bool IsEnablePhoto = false, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddDelayDuration(builder, DelayDuration);
-		AddNullMask(builder, NullMask);
-		AddIsEnablePhoto(builder, IsEnablePhoto);
-		AddIsEnableEsc(builder, IsEnableEsc);
-		return EndIEnableFuncConfig(builder);
-	}
-
-	public static void StartIEnableFuncConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDelayDuration(FlatBufferBuilder builder, float delayDuration)
-	{
-		builder.AddFloat(0, delayDuration, 0.0);
-	}
-
-	public static void AddIsEnableEsc(FlatBufferBuilder builder, bool isEnableEsc)
-	{
-		builder.AddBool(1, isEnableEsc, false);
-	}
-
-	public static void AddIsEnablePhoto(FlatBufferBuilder builder, bool isEnablePhoto)
-	{
-		builder.AddBool(2, isEnablePhoto, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IEnableFuncConfig> EndIEnableFuncConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableFuncConfig>(builder.EndTable());
-	}
-
-	public IEnableFuncConfigT UnPack()
-	{
-		IEnableFuncConfigT enableFuncConfigT = new IEnableFuncConfigT();
-		UnPackTo(enableFuncConfigT);
-		return enableFuncConfigT;
-	}
-
-	public void UnPackTo(IEnableFuncConfigT _o)
-	{
-		_o.DelayDuration = DelayDuration;
-		_o.IsEnableEsc = IsEnableEsc;
-		_o.IsEnablePhoto = IsEnablePhoto;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IEnableFuncConfig> Pack(FlatBufferBuilder builder, IEnableFuncConfigT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnableFuncConfig(builder, _o.DelayDuration, _o.IsEnableEsc, _o.IsEnablePhoto, _o.NullMask);
 	}
 }

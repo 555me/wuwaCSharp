@@ -11,7 +11,7 @@ public sealed class FunPlayChallengeAwardRequest : IMessage<FunPlayChallengeAwar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 2;
+	public const int ChallengeIdFieldNumber = 8;
 
 	private int challengeId_;
 
@@ -126,7 +126,7 @@ public sealed class FunPlayChallengeAwardRequest : IMessage<FunPlayChallengeAwar
 	{
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ChallengeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FunPlayChallengeAwardRequest : IMessage<FunPlayChallengeAwar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

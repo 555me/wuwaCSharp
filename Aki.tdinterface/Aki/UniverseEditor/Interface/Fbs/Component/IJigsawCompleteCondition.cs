@@ -21,11 +21,6 @@ public struct IJigsawCompleteCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IJigsawCompleteCondition GetRootAsIJigsawCompleteCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIJigsawCompleteCondition(_bb, default);
@@ -47,53 +42,5 @@ public struct IJigsawCompleteCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IJigsawCompleteCondition> CreateIJigsawCompleteCondition(FlatBufferBuilder builder, EJigsawCompleteCondition Type = EJigsawCompleteCondition.ActivateAllCorrectPiece)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIJigsawCompleteCondition(builder);
-	}
-
-	public static void StartIJigsawCompleteCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EJigsawCompleteCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IJigsawCompleteCondition> EndIJigsawCompleteCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IJigsawCompleteCondition>(builder.EndTable());
-	}
-
-	public IJigsawCompleteConditionT UnPack()
-	{
-		IJigsawCompleteConditionT jigsawCompleteConditionT = new IJigsawCompleteConditionT();
-		UnPackTo(jigsawCompleteConditionT);
-		return jigsawCompleteConditionT;
-	}
-
-	public void UnPackTo(IJigsawCompleteConditionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IJigsawCompleteCondition> Pack(FlatBufferBuilder builder, IJigsawCompleteConditionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIJigsawCompleteCondition(builder, _o.Type);
 	}
 }

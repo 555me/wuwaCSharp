@@ -145,6 +145,7 @@ public class GameSplineComponent
 		patrolPoint.Point = Vector.Create((IVector)(object)GetWorldLocationAtSplinePoint(index));
 		patrolPoint.MoveState = (int)pInfo.MoveState;
 		patrolPoint.MoveSpeed = pInfo.MoveSpeed;
+		patrolPoint.TurnSpeed = pInfo.TurnSpeed;
 		patrolPoint.CharPositionState = pInfo.CharPositionState;
 		patrolPoint.IsIgnorePoint = pInfo.IgnorePoint == true;
 		patrolPoint.StayTime = pInfo.StayTime.GetValueOrDefault();

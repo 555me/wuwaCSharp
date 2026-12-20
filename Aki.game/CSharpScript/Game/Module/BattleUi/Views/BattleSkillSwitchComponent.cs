@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -51,10 +52,12 @@ public class BattleSkillSwitchComponent : UiPanelBase
 		{
 			value();
 		}
+		EventSystem.Instance.Add(EEventName.OnChangeSelectedExploreId, (Action)RefreshSwitch);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
+		EventSystem.Instance.Remove(EEventName.OnChangeSelectedExploreId, (Action)RefreshSwitch);
 		OperationMap.Clear();
 	}
 

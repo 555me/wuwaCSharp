@@ -13,25 +13,25 @@ public sealed class DangoMonopolyDiceResponse : IMessage<DangoMonopolyDiceRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int DiceNumFieldNumber = 1;
+	public const int DiceNumFieldNumber = 13;
 
 	private int diceNum_;
 
-	public const int PropertyDataFieldNumber = 7;
+	public const int PropertyDataFieldNumber = 2;
 
 	private DangoMonopolyPropertyData propertyData_;
 
-	public const int PropertyIdsFieldNumber = 13;
+	public const int PropertyIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_propertyIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_propertyIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> propertyIds_ = new RepeatedField<int>();
 
-	public const int MoveGridNumFieldNumber = 8;
+	public const int MoveGridNumFieldNumber = 15;
 
 	private int moveGridNum_;
 
@@ -223,27 +223,27 @@ public sealed class DangoMonopolyDiceResponse : IMessage<DangoMonopolyDiceRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DiceNum != 0)
+		propertyIds_.WriteTo(ref output, _repeated_propertyIds_codec);
+		if (propertyData_ != null)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(DiceNum);
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)PropertyData);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (propertyData_ != null)
+		if (DiceNum != 0)
 		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)PropertyData);
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(DiceNum);
 		}
 		if (MoveGridNum != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(MoveGridNum);
 		}
-		propertyIds_.WriteTo(ref output, _repeated_propertyIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -331,24 +331,24 @@ public sealed class DangoMonopolyDiceResponse : IMessage<DangoMonopolyDiceRespon
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				DiceNum = input.ReadInt32();
+			case 10u:
+				propertyIds_.AddEntriesFrom(ref input, _repeated_propertyIds_codec);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 58u:
+			case 18u:
 				if (propertyData_ == null)
 				{
 					PropertyData = new DangoMonopolyPropertyData();
 				}
 				input.ReadMessage((IMessage)(object)PropertyData);
 				break;
-			case 64u:
-				MoveGridNum = input.ReadInt32();
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 104u:
-			case 106u:
-				propertyIds_.AddEntriesFrom(ref input, _repeated_propertyIds_codec);
+				DiceNum = input.ReadInt32();
+				break;
+			case 120u:
+				MoveGridNum = input.ReadInt32();
 				break;
 			}
 		}

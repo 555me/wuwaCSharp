@@ -34,11 +34,6 @@ public struct ICheckInfrastructureStage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckInfrastructureStage GetRootAsICheckInfrastructureStage(ByteBuffer _bb)
 	{
 		return GetRootAsICheckInfrastructureStage(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckInfrastructureStage : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckInfrastructureStage> CreateICheckInfrastructureStage(FlatBufferBuilder builder, ECheckSystemStateType Type = ECheckSystemStateType.TrackMoonBuilding, EInfrastructureStage InfrastructureStage = EInfrastructureStage.None)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddInfrastructureStage(builder, InfrastructureStage);
-		AddType(builder, Type);
-		return EndICheckInfrastructureStage(builder);
-	}
-
-	public static void StartICheckInfrastructureStage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckSystemStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddInfrastructureStage(FlatBufferBuilder builder, EInfrastructureStage infrastructureStage)
-	{
-		builder.AddByte(1, (byte)infrastructureStage, (byte)0);
-	}
-
-	public static Offset<ICheckInfrastructureStage> EndICheckInfrastructureStage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckInfrastructureStage>(builder.EndTable());
-	}
-
-	public ICheckInfrastructureStageT UnPack()
-	{
-		ICheckInfrastructureStageT checkInfrastructureStageT = new ICheckInfrastructureStageT();
-		UnPackTo(checkInfrastructureStageT);
-		return checkInfrastructureStageT;
-	}
-
-	public void UnPackTo(ICheckInfrastructureStageT _o)
-	{
-		_o.Type = Type;
-		_o.InfrastructureStage = InfrastructureStage;
-	}
-
-	public static Offset<ICheckInfrastructureStage> Pack(FlatBufferBuilder builder, ICheckInfrastructureStageT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckInfrastructureStage(builder, _o.Type, _o.InfrastructureStage);
 	}
 }

@@ -11,15 +11,15 @@ public sealed class DangoBrawlEventRefreshResponse : IMessage<DangoBrawlEventRef
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int SlotIndexFieldNumber = 5;
+	public const int SlotIndexFieldNumber = 7;
 
 	private int slotIndex_;
 
-	public const int SlotFieldNumber = 2;
+	public const int SlotFieldNumber = 9;
 
 	private DangoBrawlEventSlotInfo slot_;
 
@@ -178,19 +178,19 @@ public sealed class DangoBrawlEventRefreshResponse : IMessage<DangoBrawlEventRef
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (slot_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)Slot);
-		}
 		if (SlotIndex != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SlotIndex);
+		}
+		if (slot_ != null)
+		{
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)Slot);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -269,17 +269,17 @@ public sealed class DangoBrawlEventRefreshResponse : IMessage<DangoBrawlEventRef
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 56u:
+				SlotIndex = input.ReadInt32();
+				break;
+			case 74u:
 				if (slot_ == null)
 				{
 					Slot = new DangoBrawlEventSlotInfo();
 				}
 				input.ReadMessage((IMessage)(object)Slot);
 				break;
-			case 40u:
-				SlotIndex = input.ReadInt32();
-				break;
-			case 120u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

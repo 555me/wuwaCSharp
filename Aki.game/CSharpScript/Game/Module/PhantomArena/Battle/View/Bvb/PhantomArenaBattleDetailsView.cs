@@ -1733,7 +1733,7 @@ public class PhantomArenaBattleDetailsView(UiViewInfo viewInfo) : UiTickViewBase
 	private void InitBattleEntityList()
 	{
 		List<long> allEntityIdList = PhantomArenaBattleModel.Instance.BattleData.GetAllEntityIdList();
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "场上的实体列表", new ReadOnlySpan<(string, object)>(("entityIdList", (object)allEntityIdList)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "场上的实体列表", new ReadOnlySpan<(string, object)>(("entityIdList", (object)allEntityIdList)));
 	}
 
 	private void RefreshOwnLife()
@@ -1832,7 +1832,7 @@ public class PhantomArenaBattleDetailsView(UiViewInfo viewInfo) : UiTickViewBase
 		buffer[0] = ("isWin", IsWin);
 		buffer[1] = ("MeDamaged", MeDamaged);
 		buffer[2] = ("NpcDamaged", NpcDamaged);
-		instance.Info((ELogModule)269, (ELogAuthor)78, "声骸竞技场BvB结算表现开始", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)78, "声骸竞技场BvB结算表现开始", (ReadOnlySpan<(string, object)>)buffer);
 		NpcBeforeDamaged = OwnArea.GetBeforeDamage();
 		MeBeforeDamaged = OpponentArea.GetBeforeDamage();
 		if (NpcBeforeDamaged == 0 && MeBeforeDamaged == 0)
@@ -2079,7 +2079,7 @@ public class PhantomArenaBattleDetailsView(UiViewInfo viewInfo) : UiTickViewBase
 			if (!seqConfig.HasValue)
 			{
 				PhantomArenaBattleModel.Instance.TryPhantomBattleDealCardNotify();
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)78, "声骸竞技场3D BvB缺少胜利Seq配置", new ReadOnlySpan<(string, object)>(("instId", (object)instId)));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)78, "声骸竞技场3D BvB缺少胜利Seq配置", new ReadOnlySpan<(string, object)>(("instId", (object)instId)));
 				return;
 			}
 			PhantomBattleWinSeq value = seqConfig.Value;

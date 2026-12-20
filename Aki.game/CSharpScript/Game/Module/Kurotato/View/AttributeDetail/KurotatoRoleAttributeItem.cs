@@ -18,8 +18,6 @@ public class KurotatoRoleAttributeItem : GridProxyAbstract<IKurotatoRoleSkillInf
 		AttrValue
 	}
 
-	public new IScrollViewDelegate<IGridProxy<IKurotatoRoleSkillInfo>, IKurotatoRoleSkillInfo>? ScrollViewDelegate { get; set; }
-
 	public override void Refresh(IKurotatoRoleSkillInfo data, bool isSelected, int gridIndex)
 	{
 		Update(data);

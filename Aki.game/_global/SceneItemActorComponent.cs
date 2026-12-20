@@ -12,6 +12,7 @@ using AkiClient.Game.Aki.Render.RuntimeBP.Effect.Enum;
 using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Effect;
+using CSharpScript.Game.NewWorld.Common.Component;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.NewWorld.SceneItem;
 using CSharpScript.Game.NewWorld.SceneItem.Common.Component;
@@ -29,6 +30,8 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 	}
 
 	private const string PROFILE_KEY = "SceneItemActorFixBornLocation";
+
+	private const string DETECT_SPHERE_COLLISION_PROFILE_NAME = "DetectSphere";
 
 	private const float FIX_SPAWN_TRACE_UP = 20f;
 
@@ -54,6 +57,8 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 	private bool IsSceneInteractionLoadCompleted;
 
 	private bool NeedOverrideStaticMesh;
+
+	private string? PrefabDecalActorKey;
 
 	private TimerHandle? DelayFixBornTimer;
 
@@ -224,7 +229,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	static SceneItemActorComponent()
 	{
-		SceneInteractionLoadPriorityOverrides = new Dictionary<string, int> { [EEntityExtensions.ToEnumString((EEntity)296)] = -1 };
+		SceneInteractionLoadPriorityOverrides = new Dictionary<string, int> { [EEntityExtensions.ToEnumString((EEntity)298)] = -1 };
 		ActorSubSystem = null;
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
@@ -370,16 +375,15 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0390: Unknown result type (might be due to invalid IL or missing references)
-		//IL_044b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0435: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0490: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
 		((EntityComponent)this).OnInit();
 		int num = 0;
 		IBlueprintItem pbModelConfig = CreatureDataInternal.GetPbModelConfig();
@@ -416,7 +420,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 				{
 					Nullable dynamicFName = FNameUtil.GetDynamicFName("DetectSphere");
 					AActor? owner = Owner;
-					UActorComponent obj = ((owner != null) ? owner.D_AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(USphereComponent.StaticClass()), false, ref MathUtils.Instance.DefaultTransformDouble, false, dynamicFName ?? FName.NAME_None) : null);
+					UActorComponent obj = ((owner != null) ? owner.D_AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(USphereComponent.StaticClass()), false, ref MathUtils.Instance.DefaultTransformDouble, false, FName.NAME_None) : null);
 					UActorComponent obj2 = ((obj is USphereComponent) ? obj : null);
 					((USphereComponent)obj2).SetSphereRadius(50f, false);
 					((UPrimitiveComponent)obj2).SetGenerateOverlapEvents(false);
@@ -473,7 +477,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 			buffer2[3] = ("PbDataId", CreatureDataInternal.GetPbDataId());
 			buffer2[4] = ("ModelId", CreatureDataInternal.GetModelId());
 			buffer2[5] = ("PlayerId", CreatureDataInternal.GetPlayerId());
-			instance2.Error((ELogModule)74, (ELogAuthor)7, "[CharacterActorComponent.OnInit] 该物体蓝图类型不是BaseItem", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)7, "[CharacterActorComponent.OnInit] 该物体蓝图类型不是BaseItem", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		Log instance3 = Log.Instance;
@@ -566,6 +570,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	protected override bool OnEnd()
 	{
+		UnregisterPrefabDecalEvents();
 		if (DelayFixBornTimer != null)
 		{
 			TimerSystem.Instance.Remove(DelayFixBornTimer);
@@ -603,6 +608,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	protected override bool OnClear()
 	{
+		UnregisterPrefabDecalEvents();
 		if (ActorInternal != null)
 		{
 			ActorInternal.OnDestroyed.Remove((Action<AActor>)OnActorDestroy);
@@ -637,12 +643,8 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	private void DestroySceneInteraction()
 	{
+		UnregisterPrefabDecalEvents();
 		AActor sceneInteractionMainActor = SceneInteractionManager.Get().GetSceneInteractionMainActor(SceneInteractionLevelHandleId);
-		if (sceneInteractionMainActor is SceneInteractionActor sceneInteractionActor && ((UnrealObject)sceneInteractionMainActor).IsValid())
-		{
-			sceneInteractionActor.OverrideEffectParmaFunc = null;
-			sceneInteractionActor.OverrideEffectActor = null;
-		}
 		if (sceneInteractionMainActor != null && ((UnrealObject)sceneInteractionMainActor).IsValid() && sceneInteractionMainActor.GetAttachParentActor() != null)
 		{
 			AttachToActorController.Instance.DetachActor(sceneInteractionMainActor, destroy: false, "SceneInteractionLevel.AttachToActor", (EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
@@ -815,6 +817,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	private void OnSceneInteractionLoadCompleted()
 	{
+		((EntityComponent)this).Entity.GetComponent<SubActorPerformanceComponent>()?.PrepareInitialFishParameters();
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionLoadCompletedNew);
 	}
 
@@ -942,9 +945,9 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 		{
 			RefreshShowActor();
 		}), 250f, (Stat)null, (string)null, true, 1f);
-		OverridePrefabParams();
 		float akFinalTimeScale = ((EntityComponent)this).Entity.TimeDilation * CharacterModel.Instance.SelfCenteredTimeDilation * (((EntityComponent)this).Entity.GetComponent<SceneItemTimeScaleComponent>()?.CurrentTimeScale ?? 1f);
 		UpdateAkFinalTimeScale(akFinalTimeScale, forceUpdate: true);
+		BindPrefabParameters();
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionLoadCompleted);
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted);
 		SceneInteractionManager.Get().EnableInteractionLevel(SceneInteractionLevelHandleId);
@@ -960,6 +963,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	private void ResetSceneInteractionWhenUnloadCompleted()
 	{
+		UnregisterPrefabDecalEvents();
 		IsSceneInteractionLoadCompleted = false;
 		IsReadyForOverlapInternal = false;
 		Entity entity = ((EntityComponent)this).Entity;
@@ -1043,11 +1047,23 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 		}
 	}
 
-	private void OverridePrefabParams()
+	private void BindPrefabParameters()
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Invalid comparison between Unknown and I4
-		if ((int)CreatureData.GetEntityConfigType() != 1)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Invalid comparison between Unknown and I4
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Invalid comparison between Unknown and I4
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Expected Obj, but got Unknown
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Invalid comparison between Unknown and I4
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Expected Obj, but got Unknown
+		if (!(GetInteractionMainActor() is SceneInteractionActor sceneInteractionActor) || !((UnrealObject)sceneInteractionActor).IsValid() || (int)CreatureData.GetEntityConfigType() != 1)
 		{
 			return;
 		}
@@ -1056,130 +1072,106 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 		{
 			return;
 		}
-		LevelPrefabPerformComponent component = TdUtils.GetComponent<LevelPrefabPerformComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)146);
-		if (component == null)
+		LevelPrefabPerformComponent? component = TdUtils.GetComponent<LevelPrefabPerformComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)146);
+		ILevelPrefabParamsConfig val = ((component != null) ? component.PrefabParams : null);
+		if (val == null || !(sceneInteractionActor.GetActorByKey(val.ReferenceActorKey) is BP_EffectActor_C bP_EffectActor_C) || !((UnrealObject)bP_EffectActor_C).IsValid())
 		{
 			return;
 		}
-		ILevelPrefabParamsConfig @params = component.PrefabParams;
-		if (@params == null)
+		if ((int)val.Params.Type != 0)
 		{
-			return;
+			UnregisterPrefabDecalEvents();
 		}
-		AActor interactionMainActor = GetInteractionMainActor();
-		if (!(interactionMainActor is SceneInteractionActor sceneInteractionActor) || !((UnrealObject)interactionMainActor).IsValid())
+		EParamsPreset type = val.Params.Type;
+		if ((int)type != 0)
 		{
-			return;
-		}
-		AActor actorByKey = sceneInteractionActor.GetActorByKey(@params.ReferenceActorKey);
-		if (actorByKey == null || !((UnrealObject)actorByKey).IsValid())
-		{
-			return;
-		}
-		BP_EffectActor_C effectActor = actorByKey as BP_EffectActor_C;
-		if (effectActor == null)
-		{
-			return;
-		}
-		sceneInteractionActor.OverrideEffectActor = (AActor?)(object)effectActor;
-		sceneInteractionActor.OverrideEffectParmaFunc = () =>
-		{
-			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Invalid comparison between Unknown and I4
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0032: Invalid comparison between Unknown and I4
-			if (EffectSystem.Instance.IsValid(effectActor.EffectComponent))
+			if ((int)type != 1)
 			{
-				EParamsPreset type = @params.Params.Type;
-				if ((int)type != 0)
+				if ((int)type == 5)
 				{
-					if ((int)type != 1)
-					{
-						if ((int)type == 5)
-						{
-							ApplyFireBoxLampParams(effectActor.EffectComponent);
-						}
-					}
-					else
-					{
-						EffectSystem.Instance.DynamicRegisterSpawnCallback(effectActor.EffectComponent, DynamicOverrideRushWarningEffectParams);
-					}
-				}
-				else
-				{
-					EffectSystem.Instance.DynamicRegisterSpawnCallback(effectActor.EffectComponent, DynamicOverrideDecalParams);
+					IFireBoxLampParams val2 = (IFireBoxLampParams)val.Params;
+					sceneInteractionActor.BindEffectFloatParameter(val.ReferenceActorKey, "Size", val2.RangeRadius / 100f);
 				}
 			}
-		};
+			else
+			{
+				IRushWarningEffectParams val3 = (IRushWarningEffectParams)val.Params;
+				sceneInteractionActor.BindEffectFloatParameter(val.ReferenceActorKey, "length", val3.Length);
+				sceneInteractionActor.BindEffectFloatParameter(val.ReferenceActorKey, "width", val3.Width);
+				sceneInteractionActor.BindEffectFloatParameter(val.ReferenceActorKey, "time", val3.Time);
+			}
+		}
+		else
+		{
+			RegisterPrefabDecalEvents(val.ReferenceActorKey);
+			if (EffectSystem.Instance.IsPlaying(bP_EffectActor_C.EffectComponent))
+			{
+				OnPrefabDecalPlaybackReady(bP_EffectActor_C.EffectComponent);
+			}
+		}
 	}
 
-	private void DynamicOverrideDecalParams(ELoadEffectResult result, int handle)
+	private void RegisterPrefabDecalEvents(string actorKey)
 	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Expected Obj, but got Unknown
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		AActor interactionMainActor = GetInteractionMainActor();
+		PrefabDecalActorKey = actorKey;
+		if (!EventSystem.Instance.HasWithTarget<int>(interactionMainActor, EEventName.OnSceneInteractionEffectPlaybackReady, OnPrefabDecalPlaybackReady))
+		{
+			EventSystem.Instance.AddWithTarget<int>(interactionMainActor, EEventName.OnSceneInteractionEffectPlaybackReady, OnPrefabDecalPlaybackReady);
+		}
+	}
+
+	private void UnregisterPrefabDecalEvents()
+	{
+		AActor interactionMainActor = GetInteractionMainActor();
+		PrefabDecalActorKey = null;
+		if (interactionMainActor != null)
+		{
+			EventSystem.Instance.RemoveWithTarget<int>(interactionMainActor, EEventName.OnSceneInteractionEffectPlaybackReady, OnPrefabDecalPlaybackReady);
+		}
+	}
+
+	private void OnPrefabDecalPlaybackReady(int effectHandle)
+	{
+		if (GetInteractionMainActor() is SceneInteractionActor sceneInteractionActor && ((UnrealObject)sceneInteractionActor).IsValid() && sceneInteractionActor.GetActorByKey(PrefabDecalActorKey) is BP_EffectActor_C bP_EffectActor_C && ((UnrealObject)bP_EffectActor_C).IsValid() && bP_EffectActor_C.EffectComponent == effectHandle)
+		{
+			ApplyDecalParams(effectHandle);
+		}
+	}
+
+	private void ApplyDecalParams(int handle)
+	{
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Expected Obj, but got Unknown
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
 		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		if (result == ELoadEffectResult.Success)
-		{
-			ILevelPrefabParamsConfig prefabParams = TdUtils.GetComponent<LevelPrefabPerformComponent>(((IEntityBase)CreatureModel.Instance.GetCompleteEntityData(CreatureData.GetPbDataId())).ComponentsData, (EConfigComponent)146).PrefabParams;
-			FKuroCurveLinearColor val = new FKuroCurveLinearColor();
-			val.bUseCurve = false;
-			val.Constant = new FLinearColor((float)ActorLocation.X, (float)ActorLocation.Y, (float)ActorLocation.Z, 0f);
-			EffectSystem.Instance.CollectMaterialLinearColorCurve(handle, FNameUtil.GetDynamicFName("DissolveSphereCenterPosition").Value, val);
-			UEffectModelBase effectModel = EffectSystem.Instance.GetEffectModel(handle);
-			float num = effectModel.StartTime + effectModel.LoopTime;
-			float num2 = effectModel.StartTime + effectModel.LoopTime + effectModel.EndTime;
-			IParamsPreset val2 = prefabParams.Params;
-			IDecalParams val3 = (IDecalParams)(object)((val2 is IDecalParams) ? val2 : null);
-			TArray<FVector2D> val4 = new TArray<FVector2D>();
-			val4.Add(new FVector2D(0f, 0f));
-			val4.Add(new FVector2D(val3.SpreadTime, val3.SpreadRadius));
-			val4.Add(new FVector2D(num, val3.SpreadRadius));
-			val4.Add(new FVector2D(num2, 0f));
-			FKuroCurveFloat value = UKuroCurveLibrary.CreateCurveFloat(true, 0f, val4);
-			EffectSystem.Instance.CollectMaterialFloatCurve(handle, FNameUtil.GetDynamicFName("DissolveSphereRadius").Value, value);
-		}
-	}
-
-	private void DynamicOverrideRushWarningEffectParams(ELoadEffectResult result, int handle)
-	{
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		if (result == ELoadEffectResult.Success)
-		{
-			IParamsPreset val = TdUtils.GetComponent<LevelPrefabPerformComponent>(((IEntityBase)CreatureModel.Instance.GetCompleteEntityData(CreatureData.GetPbDataId())).ComponentsData, (EConfigComponent)146).PrefabParams.Params;
-			IRushWarningEffectParams val2 = (IRushWarningEffectParams)(object)((val is IRushWarningEffectParams) ? val : null);
-			EffectParameterNiagara effectParameterNiagara = new EffectParameterNiagara();
-			effectParameterNiagara.UserParameterFloat = new List<(FName, float)>();
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("length").Value, val2.Length));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("width").Value, val2.Width));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("time").Value, val2.Time));
-			EffectSystem.Instance.SetEffectParameterNiagara(handle, effectParameterNiagara);
-		}
-	}
-
-	private void ApplyFireBoxLampParams(int handleId)
-	{
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		IParamsPreset val = TdUtils.GetComponent<LevelPrefabPerformComponent>(((IEntityBase)(CreatureModel.Instance?.GetCompleteEntityData(CreatureData.GetPbDataId()))).ComponentsData, (EConfigComponent)146).PrefabParams.Params;
-		float item = ((IFireBoxLampParams)((val is IFireBoxLampParams) ? val : null)).RangeRadius / 100f;
-		EffectParameterNiagara effectParameterNiagara = new EffectParameterNiagara();
-		effectParameterNiagara.UserParameterFloat = new List<(FName, float)> { (FNameUtil.GetDynamicFName("Size").Value, item) };
-		EffectSystem.Instance.SetEffectParameterNiagara(handleId, effectParameterNiagara);
+		ILevelPrefabParamsConfig prefabParams = TdUtils.GetComponent<LevelPrefabPerformComponent>(((IEntityBase)CreatureModel.Instance.GetCompleteEntityData(CreatureData.GetPbDataId())).ComponentsData, (EConfigComponent)146).PrefabParams;
+		FKuroCurveLinearColor val = new FKuroCurveLinearColor();
+		val.bUseCurve = false;
+		val.Constant = new FLinearColor((float)ActorLocation.X, (float)ActorLocation.Y, (float)ActorLocation.Z, 0f);
+		EffectSystem.Instance.CollectMaterialLinearColorCurve(handle, FNameUtil.GetDynamicFName("DissolveSphereCenterPosition").Value, val);
+		UEffectModelBase effectModel = EffectSystem.Instance.GetEffectModel(handle);
+		float num = effectModel.StartTime + effectModel.LoopTime;
+		float num2 = effectModel.StartTime + effectModel.LoopTime + effectModel.EndTime;
+		IParamsPreset val2 = prefabParams.Params;
+		IDecalParams val3 = (IDecalParams)(object)((val2 is IDecalParams) ? val2 : null);
+		TArray<FVector2D> val4 = new TArray<FVector2D>();
+		val4.Add(new FVector2D(0f, 0f));
+		val4.Add(new FVector2D(val3.SpreadTime, val3.SpreadRadius));
+		val4.Add(new FVector2D(num, val3.SpreadRadius));
+		val4.Add(new FVector2D(num2, 0f));
+		FKuroCurveFloat value = UKuroCurveLibrary.CreateCurveFloat(true, 0f, val4);
+		EffectSystem.Instance.CollectMaterialFloatCurve(handle, FNameUtil.GetDynamicFName("DissolveSphereRadius").Value, value);
 	}
 
 	private void OnShowActorRemoveHandle(int handle)
@@ -1189,6 +1181,10 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	public void ToggleSceneInteractionVisible(bool visible, Action? onLevelStreamingShowOrHideCallback = null, string reason = "")
 	{
+		if (onLevelStreamingShowOrHideCallback == null)
+		{
+			onLevelStreamingShowOrHideCallback = (visible ? new Action(SetupSceneInteractionWhenLoadCompleted) : new Action(ResetSceneInteractionWhenUnloadCompleted));
+		}
 		if (!IsSceneInteractionLoadCompleted)
 		{
 			IsShowInternal = visible;
@@ -1825,12 +1821,12 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
 		if (!base.ClearComponent(componentTemplate))
 		{
 			return false;
@@ -1857,6 +1853,7 @@ public class SceneItemActorComponent : BaseActorComponent, IStaticVariableResett
 		SceneInteractionState = sceneItemActorComponent.SceneInteractionState;
 		IsSceneInteractionLoadCompleted = sceneItemActorComponent.IsSceneInteractionLoadCompleted;
 		NeedOverrideStaticMesh = sceneItemActorComponent.NeedOverrideStaticMesh;
+		PrefabDecalActorKey = sceneItemActorComponent.PrefabDecalActorKey;
 		if (sceneItemActorComponent.DelayFixBornTimer == null)
 		{
 			DelayFixBornTimer = null;

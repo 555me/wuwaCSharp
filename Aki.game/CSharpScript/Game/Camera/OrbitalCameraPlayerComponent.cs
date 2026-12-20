@@ -134,7 +134,7 @@ public class OrbitalCameraPlayerComponent : EntityComponent
 
 	public void PlayCameraOrbitalPath(string levelSequencePath, Vector startLocation, Vector endLocation, float blendInTime, float blendOutTime)
 	{
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)6, "Orbital Play", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)6, "Orbital Play", default(ReadOnlySpan<(string, object)>));
 		ResourcePath = levelSequencePath;
 		StartLocation.FromUeVector(startLocation);
 		EndLocation.FromUeVector(endLocation);
@@ -148,7 +148,7 @@ public class OrbitalCameraPlayerComponent : EntityComponent
 
 	public void PlayCameraOrbital(ULevelSequence levelSequence, FVector startLocation, FVector endLocation, float blendInTime, float blendOutTime)
 	{
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)6, "Orbital Play", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)6, "Orbital Play", default(ReadOnlySpan<(string, object)>));
 		CameraSequence = levelSequence;
 		StartLocation.FromUeVector(ref startLocation);
 		EndLocation.FromUeVector(ref endLocation);
@@ -328,7 +328,7 @@ public class OrbitalCameraPlayerComponent : EntityComponent
 		BlendInTime = orbitalCameraPlayerComponent.BlendInTime;
 		BlendOutTime = orbitalCameraPlayerComponent.BlendOutTime;
 		FrameLength = orbitalCameraPlayerComponent.FrameLength;
-		if (orbitalCameraPlayerComponent.BindingActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<AActor>(BindingActors), "BindingActors"))
+		if (orbitalCameraPlayerComponent.BindingActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BindingActors), "BindingActors"))
 		{
 			return false;
 		}

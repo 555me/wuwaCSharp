@@ -2,5 +2,7 @@ public enum ERouletteGridType
 {
 	Explore,
 	Function,
-	EquipItem
+	EquipItem,
+	DarkTide,
+	Stunt
 }

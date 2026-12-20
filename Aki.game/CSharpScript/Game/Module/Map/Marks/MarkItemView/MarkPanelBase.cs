@@ -400,6 +400,11 @@ public class MarkPanelBase : UiPanelBase
 		MarkSpritePool.UnRef(ComponentId);
 	}
 
+	protected override void OnAfterDestroyImplement()
+	{
+		MarkSpritePool.UnRef(ComponentId);
+	}
+
 	protected override void SetSpriteByPath(string path, UUISprite uiSprite, bool setSize, EUiViewName? syncLoadViewName = null, Action<bool>? callback = null)
 	{
 		if (string.IsNullOrEmpty(path))

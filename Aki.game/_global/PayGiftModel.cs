@@ -120,7 +120,7 @@ public class PayGiftModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)155, (ELogAuthor)28, "找不到对应的商品，检查配置或者协议顺序", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)158, (ELogAuthor)28, "找不到对应的商品，检查配置或者协议顺序", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -151,6 +151,20 @@ public class PayGiftModel : ModelBase
 	public List<PayPackageData> GetDataList()
 	{
 		return PayGiftDataList;
+	}
+
+	public int GetGroupBoughtCount(int buyLimitGroup)
+	{
+		int num = 0;
+		foreach (PayPackageData payGiftData in PayGiftDataList)
+		{
+			PayShopGoodsData payShopGoodsData = payGiftData.GetPayShopGoods()?.GetGoodsData();
+			if (payShopGoodsData != null && payShopGoodsData.BuyLimitGroup == buyLimitGroup)
+			{
+				num += payShopGoodsData.BoughtCount;
+			}
+		}
+		return num;
 	}
 
 	public static PayGiftModel GetOrCreateInstance()

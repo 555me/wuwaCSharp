@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using AkiClient.Game.Aki.Data.Fight.UI;
 using CSharpScript.Game;
 using UnrealEngine;
@@ -107,7 +106,7 @@ public class PanelQteResultHandler
 			entity.GetComponent<CharacterBuffComponent>()?.RemoveBuffByEffectType(EExtraEffectId.Frozen, "界面QTE解除冰冻buff");
 			break;
 		case EPanelQteCustomAction.ChangeRole:
-			TryChangeRole();
+			BattleQteCustomAction.battleQteChangeRole();
 			break;
 		case EPanelQteCustomAction.FreeRunningRush:
 		{
@@ -151,51 +150,6 @@ public class PanelQteResultHandler
 			}
 			break;
 		}
-		}
-	}
-
-	private void TryChangeRole()
-	{
-		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
-		object obj;
-		if (getCurrentTeamItem == null)
-		{
-			obj = null;
-		}
-		else
-		{
-			EntityHandle? entityHandle = getCurrentTeamItem.EntityHandle;
-			if (entityHandle == null)
-			{
-				obj = null;
-			}
-			else
-			{
-				WorldEntity? entity = entityHandle.Entity;
-				obj = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
-			}
-		}
-		BaseTagComponent baseTagComponent = (BaseTagComponent)obj;
-		if (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.BUFF通用标识.不能切人"]))
-		{
-			return;
-		}
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		int count = teamItems.Count;
-		int num = teamItems.IndexOf(getCurrentTeamItem);
-		for (int i = 1; i < count; i++)
-		{
-			int num2 = num + i;
-			if (num2 >= count)
-			{
-				num2 -= count;
-			}
-			SceneTeamItem sceneTeamItem = teamItems[num2];
-			if (sceneTeamItem != null && sceneTeamItem.CanGoBattle() == EGoBattleResultType.Success)
-			{
-				CooperationController.Instance.TryCooperate(sceneTeamItem.GetCreatureDataId());
-				break;
-			}
 		}
 	}
 

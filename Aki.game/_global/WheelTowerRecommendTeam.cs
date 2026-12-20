@@ -100,7 +100,7 @@ public class WheelTowerRecommendTeam : GridProxyAbstract<NewTowerRecommendTeam>
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 7;
+		int num = 8;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -118,6 +118,8 @@ public class WheelTowerRecommendTeam : GridProxyAbstract<NewTowerRecommendTeam>
 		span[num2] = (5, typeof(UUIButtonComponent));
 		num2++;
 		span[num2] = (6, typeof(UUIInteractionGroup));
+		num2++;
+		span[num2] = (7, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -166,7 +168,22 @@ public class WheelTowerRecommendTeam : GridProxyAbstract<NewTowerRecommendTeam>
 		RoleLayout?.RefreshByData(list);
 		if (data.BuffIds.Count > 0)
 		{
-			BuffItem?.Refresh(data.BuffIds[0], isSelected: false, 0);
+			int num = data.BuffIds[0];
+			BuffItem?.Refresh(num, isSelected: false, 0);
+			bool uIActive = WheelTowerModel.Instance.IsSpecialBuff(num);
+			UUISprite? sprite = GetSprite(7);
+			if (sprite != null)
+			{
+				((UUIItem)sprite).SetUIActive(uIActive);
+			}
+		}
+		else
+		{
+			UUISprite? sprite2 = GetSprite(7);
+			if (sprite2 != null)
+			{
+				((UUIItem)sprite2).SetUIActive(false);
+			}
 		}
 		double value = Math.Floor((double)data.UsageRate) / 100.0;
 		UUIText? text2 = GetText(1);

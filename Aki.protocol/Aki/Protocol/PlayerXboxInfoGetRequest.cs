@@ -11,7 +11,7 @@ public sealed class PlayerXboxInfoGetRequest : IMessage<PlayerXboxInfoGetRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int XboxOnlineIdFieldNumber = 8;
+	public const int XboxOnlineIdFieldNumber = 14;
 
 	private string xboxOnlineId_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PlayerXboxInfoGetRequest : IMessage<PlayerXboxInfoGetRequest
 	{
 		if (XboxOnlineId.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)114);
 			output.WriteString(XboxOnlineId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerXboxInfoGetRequest : IMessage<PlayerXboxInfoGetRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

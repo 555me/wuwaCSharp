@@ -5,5 +5,6 @@ public enum ECommonTouchUiEditGroup
 	TrapDefenseMain = 1,
 	Motorcycle,
 	MotorcycleRoundStick,
-	RhythmShip
+	RhythmShip,
+	Mecha
 }

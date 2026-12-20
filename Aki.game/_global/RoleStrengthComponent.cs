@@ -18,9 +18,59 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 
 	private CreatureDataComponent? CreatureDataComponent;
 
-	private int StrengthDecreaseGe;
+	private int StrengthDecreaseHandle = -1;
 
-	private int StrengthForbiddenGe;
+	private int StrengthForbiddenHandle = -1;
+
+	private long? StrengthDecreaseBuffId
+	{
+		get
+		{
+			return BuffComp?.GetBuffByHandle(StrengthDecreaseHandle)?.Id;
+		}
+		set
+		{
+			int strengthDecreaseHandle = StrengthDecreaseHandle;
+			StrengthDecreaseHandle = -1;
+			if (strengthDecreaseHandle != -1)
+			{
+				BuffComp.RemoveBuffByHandle(strengthDecreaseHandle);
+			}
+			if (value.HasValue)
+			{
+				StrengthDecreaseHandle = BuffComp.AddBuffLocal(value.Value, new AddBuffParam
+				{
+					InstigatorId = BuffComp.CreatureDataId,
+					Reason = "RoleStrengthComponent.StrengthDecreaseBuffId"
+				});
+			}
+		}
+	}
+
+	private long? StrengthForbiddenBuffId
+	{
+		get
+		{
+			return BuffComp?.GetBuffByHandle(StrengthForbiddenHandle)?.Id;
+		}
+		set
+		{
+			int strengthForbiddenHandle = StrengthForbiddenHandle;
+			StrengthForbiddenHandle = -1;
+			if (strengthForbiddenHandle != -1)
+			{
+				BuffComp.RemoveBuffByHandle(strengthForbiddenHandle);
+			}
+			if (value.HasValue)
+			{
+				StrengthForbiddenHandle = BuffComp.AddBuffLocal(value.Value, new AddBuffParam
+				{
+					InstigatorId = BuffComp.CreatureDataId,
+					Reason = "RoleStrengthComponent.StrengthForbiddenBuffId"
+				});
+			}
+		}
+	}
 
 	public override bool NeedStartInternal => true;
 
@@ -38,7 +88,6 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 		TagComponent = ((EntityComponent)this).Entity.CheckGetComponent<BaseTagComponent>();
 		UnifiedStateComponent = ((EntityComponent)this).Entity.CheckGetComponent<CharacterUnifiedStateComponent>();
 		CreatureDataComponent = ((EntityComponent)this).Entity.CheckGetComponent<CreatureDataComponent>();
-		StrengthForbiddenGe = -1;
 		InitStartingGameplayEffect();
 		EventSystem.Instance.AddWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, MoveStateChangeHandler);
 		EventSystem.Instance.AddWithTarget<ECharPositionState, ECharPositionState>(((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, PositionStateChangeHandler);
@@ -99,6 +148,9 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 		case ECharPositionState.Water:
 			CheckDrowning();
 			break;
+		case ECharPositionState.MechAllTerrain:
+			EmptyStrengthPunish();
+			break;
 		case ECharPositionState.Ski:
 		case ECharPositionState.Ride:
 		case ECharPositionState.RailSlide:
@@ -108,7 +160,7 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 
 	private void CheckDrowning()
 	{
-		if (UnifiedStateComponent.PositionState == ECharPositionState.Water)
+		if (UnifiedStateComponent.PositionState == ECharPositionState.Water && !IsDivingMode())
 		{
 			BaseTagComponent? tagComponent = TagComponent;
 			if ((tagComponent == null || !tagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.钩锁"])) && SceneTeamModel.Instance?.GetCurrentEntity?.Id == ((ObjectBase)((EntityComponent)this).Entity).Id && FormationAttributeController.Instance.GetValue(EFormationAttributeId.Strength) < 0.01f)
@@ -137,7 +189,24 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 
 	private void MoveStateChangeHandler(ECharMoveState oldState, ECharMoveState newState)
 	{
-		if (UnifiedStateComponent.PositionState != ECharPositionState.Water && ActorComp.IsMoveAutonomousProxy)
+		if (!ActorComp.IsMoveAutonomousProxy)
+		{
+			return;
+		}
+		if (UnifiedStateComponent.PositionState == ECharPositionState.Water)
+		{
+			bool flag = oldState == ECharMoveState.Diving;
+			bool flag2 = newState == ECharMoveState.Diving;
+			if (flag != flag2)
+			{
+				StrengthForbiddenBuffId = (flag2 ? ((long?)null) : new long?(3011L));
+				if (flag)
+				{
+					CheckDrowning();
+				}
+			}
+		}
+		else
 		{
 			NewMoveStateStrengthDecrease(newState);
 		}
@@ -145,25 +214,19 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 
 	private void SwimStrengthChangeHandler(long newBuff)
 	{
-		BuffComp.RemoveBuffByHandle(StrengthDecreaseGe);
-		if (newBuff != 0L)
-		{
-			UpdateStrengthDecrease(newBuff);
-		}
+		StrengthDecreaseBuffId = ((newBuff == 0L) ? ((long?)null) : new long?(newBuff));
 	}
 
 	private void PositionStateChangeHandler(ECharPositionState oldState, ECharPositionState newState)
 	{
-		float value = FormationAttributeController.Instance.GetValue(EFormationAttributeId.Strength);
 		if (oldState == ECharPositionState.Water)
 		{
-			BuffComp.RemoveBuffByHandle(StrengthDecreaseGe);
+			StrengthDecreaseBuffId = null;
 		}
-		if (newState == ECharPositionState.Water && value < 0.01f)
+		if (newState == ECharPositionState.Water && FormationAttributeController.Instance.GetValue(EFormationAttributeId.Strength) < 0.01f)
 		{
 			CheckDrowning();
 		}
-		ClearStrengthForbiddenGe();
 		switch (newState)
 		{
 		case ECharPositionState.Air:
@@ -177,19 +240,37 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 					Reason = "进入空中状态"
 				});
 			}
-			AddStrengthForbiddenGe(3010L);
+			StrengthForbiddenBuffId = 3010L;
 			break;
 		}
 		case ECharPositionState.Water:
-			AddStrengthForbiddenGe(3011L);
+			StrengthForbiddenBuffId = (IsDivingMode() ? ((long?)null) : new long?(3011L));
 			break;
 		case ECharPositionState.Climb:
-			AddStrengthForbiddenGe(3011L);
+			StrengthForbiddenBuffId = 3011L;
 			break;
-		case ECharPositionState.Ground:
-			ClearStrengthForbiddenGe();
+		default:
+			StrengthForbiddenBuffId = null;
 			break;
 		}
+	}
+
+	private bool IsDivingMode()
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		CharacterActorComponent? actorComp = ActorComp;
+		UCharacterMovementComponent val = ((actorComp != null) ? ((ACharacter)actorComp.Actor).CharacterMovement : null);
+		Nullable val2 = ((val != null) ? new Nullable(val.MovementMode) : ((Nullable)null));
+		TEnumAsByte<EMovementMode> val3 = TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6);
+		if (val2.HasValue && val2.GetValueOrDefault() == val3)
+		{
+			return val.CustomMovementMode == 18;
+		}
+		return false;
 	}
 
 	private void StateInheritHandle(Entity oldEntity, bool notInheritMoveAndAnim)
@@ -211,37 +292,18 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 
 	public void UpdateStrengthDecrease(long decreaseBuffId)
 	{
-		StrengthDecreaseGe = BuffComp.AddBuffLocal(decreaseBuffId, new AddBuffParam
-		{
-			InstigatorId = BuffComp.CreatureDataId,
-			Reason = "RoleStrengthComponent.UpdateStrengthDecrease"
-		});
-	}
-
-	private void AddStrengthForbiddenGe(long buffId)
-	{
-		StrengthForbiddenGe = BuffComp.AddBuffLocal(buffId, new AddBuffParam
-		{
-			InstigatorId = BuffComp.CreatureDataId,
-			Reason = "RoleStrengthComponent.ToggleStrengthForbiddenGe"
-		});
-	}
-
-	private void ClearStrengthForbiddenGe()
-	{
-		BuffComp.RemoveBuffByHandle(StrengthForbiddenGe);
+		StrengthDecreaseBuffId = decreaseBuffId;
 	}
 
 	public void NewMoveStateStrengthDecrease(ECharMoveState newState)
 	{
-		BuffComp.RemoveBuffByHandle(StrengthDecreaseGe);
 		switch (newState)
 		{
 		case ECharMoveState.Sprint:
-			UpdateStrengthDecrease(1201L);
+			StrengthDecreaseBuffId = 1201L;
 			break;
 		case ECharMoveState.FastClimb:
-			UpdateStrengthDecrease(1205L);
+			StrengthDecreaseBuffId = 1205L;
 			break;
 		case ECharMoveState.Glide:
 			BuffComp.AddBuff(1212L, new AddBuffParam
@@ -249,7 +311,10 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 				InstigatorId = BuffComp.CreatureDataId,
 				Reason = "进入滑翔状态"
 			});
-			UpdateStrengthDecrease(1206L);
+			StrengthDecreaseBuffId = 1206L;
+			break;
+		default:
+			StrengthDecreaseBuffId = null;
 			break;
 		}
 	}
@@ -311,8 +376,8 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 		{
 			return false;
 		}
-		StrengthDecreaseGe = roleStrengthComponent.StrengthDecreaseGe;
-		StrengthForbiddenGe = roleStrengthComponent.StrengthForbiddenGe;
+		StrengthDecreaseHandle = roleStrengthComponent.StrengthDecreaseHandle;
+		StrengthForbiddenHandle = roleStrengthComponent.StrengthForbiddenHandle;
 		return true;
 	}
 }

@@ -11,15 +11,15 @@ public sealed class VisionExploreSkillSetRequest : IMessage<VisionExploreSkillSe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 12;
+	public const int SkillIdFieldNumber = 7;
 
 	private int skillId_;
 
-	public const int IsAutoChangeFieldNumber = 4;
+	public const int IsAutoChangeFieldNumber = 11;
 
 	private bool isAutoChange_;
 
-	public const int RouletteTypeFieldNumber = 9;
+	public const int RouletteTypeFieldNumber = 4;
 
 	private RouletteType rouletteType_;
 
@@ -178,20 +178,20 @@ public sealed class VisionExploreSkillSetRequest : IMessage<VisionExploreSkillSe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsAutoChange)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(IsAutoChange);
-		}
 		if (RouletteType != RouletteType.Explore)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)RouletteType);
 		}
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SkillId);
+		}
+		if (IsAutoChange)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(IsAutoChange);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class VisionExploreSkillSetRequest : IMessage<VisionExploreSkillSe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				IsAutoChange = input.ReadBool();
-				break;
-			case 72u:
 				RouletteType = (RouletteType)input.ReadEnum();
 				break;
-			case 96u:
+			case 56u:
 				SkillId = input.ReadInt32();
+				break;
+			case 88u:
+				IsAutoChange = input.ReadBool();
 				break;
 			}
 		}

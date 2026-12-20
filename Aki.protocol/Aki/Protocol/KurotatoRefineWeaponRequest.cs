@@ -11,7 +11,7 @@ public sealed class KurotatoRefineWeaponRequest : IMessage<KurotatoRefineWeaponR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponIncIdFieldNumber = 9;
+	public const int WeaponIncIdFieldNumber = 2;
 
 	private int weaponIncId_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoRefineWeaponRequest : IMessage<KurotatoRefineWeaponR
 	{
 		if (WeaponIncId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(WeaponIncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoRefineWeaponRequest : IMessage<KurotatoRefineWeaponR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

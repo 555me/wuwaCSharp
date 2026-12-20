@@ -14,5 +14,6 @@ public enum ESplineType : byte
 	Range,
 	Way,
 	MotorSlide,
-	SwordRiderRail
+	SwordRiderRail,
+	DynamicCamera
 }

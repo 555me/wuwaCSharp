@@ -147,7 +147,7 @@ public class GeneralLogicTreeModel : ModelBase
 			Quest quest = QuestNewModel.Instance.GetQuest(treeInfo.BlackboardId);
 			if (quest == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "创建任务行为树时：任务不存在", new ReadOnlySpan<(string, object)>(("任务Id", (object)treeInfo.BlackboardId)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "创建任务行为树时：任务不存在", new ReadOnlySpan<(string, object)>(("任务Id", (object)treeInfo.BlackboardId)));
 				break;
 			}
 			bool value2 = quest.IsHideInTaskList || (int)quest.Type == 11;
@@ -160,7 +160,7 @@ public class GeneralLogicTreeModel : ModelBase
 			LevelPlayInfo processingLevelPlayInfo = LevelPlayModel.Instance.GetProcessingLevelPlayInfo(treeInfo.BlackboardId);
 			if (processingLevelPlayInfo == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "创建玩法行为树时：玩法不存在", new ReadOnlySpan<(string, object)>(("玩法Id", (object)treeInfo.BlackboardId)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "创建玩法行为树时：玩法不存在", new ReadOnlySpan<(string, object)>(("玩法Id", (object)treeInfo.BlackboardId)));
 				break;
 			}
 			int? num5 = null;
@@ -189,7 +189,7 @@ public class GeneralLogicTreeModel : ModelBase
 			InstanceDungeonInfo instanceDungeonInfo = InstanceDungeonModel.Instance.GetInstanceDungeonInfo();
 			if (instanceDungeonInfo == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "创建副本行为树时：副本不存在", new ReadOnlySpan<(string, object)>(("副本Id", (object)treeInfo.BlackboardId)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "创建副本行为树时：副本不存在", new ReadOnlySpan<(string, object)>(("副本Id", (object)treeInfo.BlackboardId)));
 				break;
 			}
 			int num = 8;
@@ -235,7 +235,7 @@ public class GeneralLogicTreeModel : ModelBase
 			break;
 		}
 		default:
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "创建行为树时找不到对应的行为树类型", new ReadOnlySpan<(string, object)>(("行为树类型Id", (object)treeInfo.BtType)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "创建行为树时找不到对应的行为树类型", new ReadOnlySpan<(string, object)>(("行为树类型Id", (object)treeInfo.BtType)));
 			break;
 		}
 		if (value == null)
@@ -244,7 +244,7 @@ public class GeneralLogicTreeModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("行为树类型Id", treeInfo.BtType);
 			buffer[1] = ("行为树Id", treeInfo.BlackboardId);
-			instance.Error((ELogModule)154, (ELogAuthor)19, "创建行为树失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)19, "创建行为树失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		Trees[treeIncId] = value;
@@ -506,12 +506,17 @@ public class GeneralLogicTreeModel : ModelBase
 
 	public GuaranteeActionInfo? PopGuaranteeActionsWhenLogicTreeRemove(long incId, GuaranteeActionInfo guaranteeActionInfo)
 	{
+		EActionFilterMode actionFilterMode = GuaranteeActionCenter.Instance.GetActionFilterMode(guaranteeActionInfo.Name);
+		if (actionFilterMode == EActionFilterMode.Never)
+		{
+			return null;
+		}
 		if (GuaranteeActionsWhenLogicTreeRemove.TryGetValue(incId, out List<GuaranteeActionInfo> value))
 		{
 			for (int num = value.Count - 1; num >= 0; num--)
 			{
 				GuaranteeActionInfo guaranteeActionInfo2 = value[num];
-				if (guaranteeActionInfo2.Name == guaranteeActionInfo.Name)
+				if (guaranteeActionInfo2.Name == guaranteeActionInfo.Name && (actionFilterMode == EActionFilterMode.SameName || GuaranteeActionCenter.Instance.IsSameAction(guaranteeActionInfo2, guaranteeActionInfo)))
 				{
 					value.RemoveAt(num);
 					if (value.Count == 0)

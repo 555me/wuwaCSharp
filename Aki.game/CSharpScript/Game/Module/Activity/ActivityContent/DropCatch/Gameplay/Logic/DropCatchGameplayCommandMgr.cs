@@ -138,7 +138,7 @@ public class DropCatchGameplayCommandMgr(IGameplayLogicContext context) : DropCa
 	{
 		if (!DropCatchDefine.Instance.CommandClass.TryGetValue(commandName.ToEnumString(), out IDropCatchCommand value))
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "ExecuteCommand failed", new ReadOnlySpan<(string, object)>(("CommandName", (object)commandName)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "ExecuteCommand failed", new ReadOnlySpan<(string, object)>(("CommandName", (object)commandName)));
 			return;
 		}
 		@params = DeserializeParams(commandName, @params);
@@ -147,7 +147,7 @@ public class DropCatchGameplayCommandMgr(IGameplayLogicContext context) : DropCa
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("CommandName", commandName);
 		buffer[1] = ("Params", @params);
-		instance.Info((ELogModule)324, (ELogAuthor)88, "ExecuteCommand success", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)327, (ELogAuthor)88, "ExecuteCommand success", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void ExecuteDropItemEffectCommand(int itemId)

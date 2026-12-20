@@ -151,7 +151,7 @@ public class LanguageSystem : Singleton, ILanguageSystemProxy
 
 	public void SetPackageAudio(string audioCode, UObject worldContext)
 	{
-		Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "开始设置音频语种，对应【SetCurrentAudioCultureAsync】", ("Code", (object)audioCode));
+		Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "开始设置音频语种，对应【SetCurrentAudioCultureAsync】", ("Code", (object)audioCode));
 		PackageAudioInternal = audioCode;
 		Action<bool> callback = null;
 		callback = (bool success) =>

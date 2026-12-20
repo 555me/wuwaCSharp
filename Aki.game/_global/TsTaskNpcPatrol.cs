@@ -301,7 +301,7 @@ public class TsTaskNpcPatrol : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnre
 			buffer[0] = ("Id", EntityConfigId);
 			buffer[1] = ("IsLogicAutonomousProxy", ActorComp.IsAutonomousProxy);
 			buffer[2] = ("IsMoveAutonomousProxy", ActorComp.IsMoveAutonomousProxy);
-			instance2.Info((ELogModule)95, (ELogAuthor)43, "NPC开始巡逻", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)97, (ELogAuthor)43, "NPC开始巡逻", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (HandleMoveEnd == null)
 		{
@@ -668,7 +668,7 @@ public class TsTaskNpcPatrol : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnre
 			buffer[4] = ("HasModelBuffer", AnimComp.HasModelBuffer());
 			buffer[5] = ("WasRecentlyRenderedOnScreen", ActorComp.Owner.WasRecentlyRenderedOnScreen(0.2f));
 			buffer[6] = ("CustomTimeDilation", ActorComp.Owner.CustomTimeDilation);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "NPC巡逻，触发异常停止", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "NPC巡逻，触发异常停止", (ReadOnlySpan<(string, object)>)buffer);
 			Vector point = PatrolLogic.PatrolPoint.Point;
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray5<(string, object)> buffer2 = default;
@@ -677,7 +677,7 @@ public class TsTaskNpcPatrol : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnre
 			buffer2[2] = ("PatrolIndex", PatrolLogic.PatrolIndex);
 			buffer2[3] = ("NowLocation", actorLocationProxy);
 			buffer2[4] = ("ToLocation", point);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "NPC巡逻，巡逻信息", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "NPC巡逻，巡逻信息", (ReadOnlySpan<(string, object)>)buffer2);
 			Log instance3 = Log.Instance;
 			_003C_003Ey__InlineArray10<(string, object)> buffer3 = default;
 			buffer3[0] = ("SimpleMove", TsUseSimpleMove);
@@ -690,10 +690,10 @@ public class TsTaskNpcPatrol : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnre
 			buffer3[7] = ("InputFacing", ActorComp.InputFacingProxy);
 			buffer3[8] = ("ActorForward", ActorComp.ActorForwardProxy);
 			buffer3[9] = ("Velocity", ActorComp.Owner.D_GetVelocity());
-			instance3.Warn((ELogModule)95, (ELogAuthor)43, "NPC巡逻，角色输入信息", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)97, (ELogAuthor)43, "NPC巡逻，角色输入信息", (ReadOnlySpan<(string, object)>)buffer3);
 			UAnimInstance? mainAnimInstance = AnimComp.MainAnimInstance;
 			UKuroAnimInstance val = (UKuroAnimInstance)(object)((mainAnimInstance is UKuroAnimInstance) ? mainAnimInstance : null);
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)43, "NPC巡逻，角色ABP动画详细信息", new ReadOnlySpan<(string, object)>(("Anims", (object)val.GetDebugAnimNodeString())));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)43, "NPC巡逻，角色ABP动画详细信息", new ReadOnlySpan<(string, object)>(("Anims", (object)val.GetDebugAnimNodeString())));
 		}
 		ActorComp.CreatureData.RequestPosAbnormal();
 		ActorComp.ClearInput();
@@ -716,7 +716,7 @@ public class TsTaskNpcPatrol : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnre
 		}
 		if (AiPatrolController.OpenNpcPatrolDebugMode)
 		{
-			Log.Instance.Info((ELogModule)95, (ELogAuthor)43, "NPC退出巡逻", new ReadOnlySpan<(string, object)>(("Id", (object)EntityConfigId)));
+			Log.Instance.Info((ELogModule)97, (ELogAuthor)43, "NPC退出巡逻", new ReadOnlySpan<(string, object)>(("Id", (object)EntityConfigId)));
 		}
 		if (MoveComp != null)
 		{

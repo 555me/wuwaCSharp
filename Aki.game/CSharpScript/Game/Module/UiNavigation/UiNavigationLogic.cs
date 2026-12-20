@@ -128,28 +128,22 @@ public class UiNavigationLogic : IStaticVariableResetter
 		UUIScrollViewWithScrollbarComponent val = originalListener.ScrollProxy?.ScrollView;
 		NavigationGroup navigationGroup = originalListener.GetNavigationGroup();
 		bool flag = (int)direction == 2 || (int)direction == 4;
-		if (!CheckNavigationConfig(flag, navigationGroup) || !CheckIsUsefulDirection(val, direction))
+		if (CheckNavigationConfig(flag, navigationGroup) && CheckIsUsefulDirection(val, direction))
 		{
-			return;
-		}
-		if (targetListener == null)
-		{
-			bool flag2 = !flag;
-			if (val != null)
+			float num = ((!((UUIScrollViewComponent)val).Horizontal) ? 1 : 0);
+			float num2 = 1f - num;
+			if (targetListener == null)
 			{
-				((UUIScrollViewComponent)val).SetScrollProgress((float)((!flag2) ? 1 : 0));
+				((UUIScrollViewComponent)val).SetScrollProgress(flag ? num : num2);
+				UiNavigationModel.Instance?.RepeatMove();
+				UiNavigationViewManager.Instance.RefreshCurrentHotKey();
 			}
-			UiNavigationModel.Instance?.RepeatMove();
-			UiNavigationViewManager.Instance.RefreshCurrentHotKey();
-		}
-		else if (!UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive)
-		{
-			if (val != null)
+			else if (!UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive)
 			{
-				((UUIScrollViewComponent)val).SetScrollProgress((float)((!flag) ? 1 : 0));
+				((UUIScrollViewComponent)val).SetScrollProgress(flag ? num2 : num);
+				UiNavigationModel.Instance?.RepeatMove();
+				UiNavigationViewManager.Instance.RefreshCurrentHotKey();
 			}
-			UiNavigationModel.Instance?.RepeatMove();
-			UiNavigationViewManager.Instance.RefreshCurrentHotKey();
 		}
 	}
 
@@ -430,7 +424,7 @@ public class UiNavigationLogic : IStaticVariableResetter
 			NavigationGroup navigationGroup = listener.GetNavigationGroup();
 			if (navigationGroup == null)
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[MemoryGroupConfigLastSelect]查找不到当前导航的导航组,逻辑上有问题", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[MemoryGroupConfigLastSelect]查找不到当前导航的导航组,逻辑上有问题", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (navigationGroup.SelectableMemory)
 			{

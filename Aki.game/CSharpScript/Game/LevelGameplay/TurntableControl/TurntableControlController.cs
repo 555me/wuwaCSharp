@@ -133,7 +133,7 @@ public class TurntableControlController : UiControllerBase
 
 	private void OnActivateUiCameraAnimationHandleFail(UiCameraHandleData _)
 	{
-		Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[TurntableControlView] 激活UI相机Seq失败，关闭UI", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "[TurntableControlView] 激活UI相机Seq失败，关闭UI", default(ReadOnlySpan<(string, object)>));
 		if (UiManager.Instance.IsViewOpen(EUiViewName.TurntableControlView))
 		{
 			UiManager.Instance.CloseView(EUiViewName.TurntableControlView);

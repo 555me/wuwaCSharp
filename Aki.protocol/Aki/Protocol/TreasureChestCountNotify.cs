@@ -13,9 +13,9 @@ public sealed class TreasureChestCountNotify : IMessage<TreasureChestCountNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataFieldNumber = 1;
+	public const int DataFieldNumber = 6;
 
-	private static readonly FieldCodec<TreasureChestCountData> _repeated_data_codec = FieldCodec.ForMessage<TreasureChestCountData>(10u, TreasureChestCountData.Parser);
+	private static readonly FieldCodec<TreasureChestCountData> _repeated_data_codec = FieldCodec.ForMessage<TreasureChestCountData>(50u, TreasureChestCountData.Parser);
 
 	private readonly RepeatedField<TreasureChestCountData> data_ = new RepeatedField<TreasureChestCountData>();
 
@@ -160,7 +160,7 @@ public sealed class TreasureChestCountNotify : IMessage<TreasureChestCountNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

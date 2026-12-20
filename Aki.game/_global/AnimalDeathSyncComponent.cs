@@ -10,6 +10,8 @@ public class AnimalDeathSyncComponent : BaseDeathComponent
 
 	private bool HadPlayDeathAnim;
 
+	internal bool IsDeathPresentationInProgress => HadPlayDeathAnim;
+
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;

@@ -214,7 +214,7 @@ public class RoleFavorTabView : UiTabViewBase
 		RoleViewAgent = ExtraParams as RoleViewAgent;
 		if (RoleViewAgent == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleFavorTabView")));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleFavorTabView")));
 		}
 	}
 
@@ -418,7 +418,7 @@ public class RoleFavorTabView : UiTabViewBase
 		int curSelectRoleId = RoleViewAgent.GetCurSelectRoleId();
 		if (!RoleFavorConfig.Instance.GetFavorRoleInfoConfig(curSelectRoleId).HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "该角色的好感度配置FavorRoleInfo找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "该角色的好感度配置FavorRoleInfo找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
 			return;
 		}
 		UiManager.Instance.OpenView(EUiViewName.RoleFavorInfoView, new RoleFavorInfoViewParams
@@ -435,7 +435,7 @@ public class RoleFavorTabView : UiTabViewBase
 		IReadOnlyList<FavorWord> favorWordConfig = RoleFavorConfig.Instance.GetFavorWordConfig(curSelectRoleId, (int)type);
 		if (favorWordConfig == null || favorWordConfig.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "该角色的好感度配置FavorWord找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "该角色的好感度配置FavorWord找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
 			return;
 		}
 		UiManager.Instance.OpenView(EUiViewName.RoleFavorInfoView, new RoleFavorInfoViewParams
@@ -452,7 +452,7 @@ public class RoleFavorTabView : UiTabViewBase
 		IReadOnlyList<Motion> roleMotionByType = MotionConfig.Instance.GetRoleMotionByType(curSelectRoleId, (int)type);
 		if (roleMotionByType == null || roleMotionByType.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "该角色的好感度配置Motion找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "该角色的好感度配置Motion找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
 			return;
 		}
 		UiManager.Instance.OpenView(EUiViewName.RoleFavorInfoView, new RoleFavorInfoViewParams
@@ -468,7 +468,7 @@ public class RoleFavorTabView : UiTabViewBase
 		IReadOnlyList<FavorGoods> favorGoodsConfig = RoleFavorConfig.Instance.GetFavorGoodsConfig(curSelectRoleId);
 		if (favorGoodsConfig == null || favorGoodsConfig.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "该角色的好感度配置FavorGoods找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "该角色的好感度配置FavorGoods找不到!!!", new ReadOnlySpan<(string, object)>(("角色Id", (object)curSelectRoleId)));
 			return;
 		}
 		UiManager.Instance.OpenView(EUiViewName.RoleFavorInfoView, new RoleFavorInfoViewParams

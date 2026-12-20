@@ -42,7 +42,7 @@ public class SolarSchoolExamResult
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("examId", ExamId);
 			buffer[1] = ("rankGroupId", scoreRankGroupId);
-			instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 名次组缺行，无名次图标", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 名次组缺行，无名次图标", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		foreach (SolarSchoolExamScoreRank item in examScoreRankListByGroupId)
@@ -58,7 +58,7 @@ public class SolarSchoolExamResult
 		buffer2[0] = ("examId", ExamId);
 		buffer2[1] = ("rankGroupId", scoreRankGroupId);
 		buffer2[2] = ("score", Score);
-		instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 分数不落在任何名次区间，无名次图标", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 分数不落在任何名次区间，无名次图标", (ReadOnlySpan<(string, object)>)buffer2);
 		return null;
 	}
 }

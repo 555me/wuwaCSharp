@@ -11,15 +11,15 @@ public sealed class HonamiStoryLockItemRequest : IMessage<HonamiStoryLockItemReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BackPackIdFieldNumber = 4;
+	public const int BackPackIdFieldNumber = 1;
 
 	private int backPackId_;
 
-	public const int ItemUidFieldNumber = 7;
+	public const int ItemUidFieldNumber = 14;
 
 	private int itemUid_;
 
-	public const int IsLockFieldNumber = 8;
+	public const int IsLockFieldNumber = 6;
 
 	private bool isLock_;
 
@@ -180,18 +180,18 @@ public sealed class HonamiStoryLockItemRequest : IMessage<HonamiStoryLockItemReq
 	{
 		if (BackPackId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(BackPackId);
-		}
-		if (ItemUid != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(ItemUid);
 		}
 		if (IsLock)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(IsLock);
+		}
+		if (ItemUid != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ItemUid);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class HonamiStoryLockItemRequest : IMessage<HonamiStoryLockItemReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				BackPackId = input.ReadInt32();
 				break;
-			case 56u:
-				ItemUid = input.ReadInt32();
-				break;
-			case 64u:
+			case 48u:
 				IsLock = input.ReadBool();
+				break;
+			case 112u:
+				ItemUid = input.ReadInt32();
 				break;
 			}
 		}

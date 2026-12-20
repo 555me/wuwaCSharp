@@ -135,7 +135,7 @@ public class RedDotBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Name", Name);
 			buffer[1] = ("uId", uId);
-			instance.Error((ELogModule)116, (ELogAuthor)16, "Check失败，红点数据未绑定到事件上！", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)119, (ELogAuthor)16, "Check失败，红点数据未绑定到事件上！", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (data.TryChangeState(flag))
 		{
@@ -409,7 +409,7 @@ public class RedDotBase
 
 	public void PrintStateDebugString()
 	{
-		Log.Instance.Info((ELogModule)116, (ELogAuthor)70, "=======子红点状态打印开始=======：", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
+		Log.Instance.Info((ELogModule)119, (ELogAuthor)70, "=======子红点状态打印开始=======：", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
 		foreach (KeyValuePair<int, RedDotData> item in DataMap)
 		{
 			int key = item.Key;
@@ -421,13 +421,13 @@ public class RedDotBase
 			buffer[1] = ("State", value.State);
 			buffer[2] = ("StateCount", value.StateCount);
 			buffer[3] = ("UiItemSize", uiItemSet.Count);
-			instance.Info((ELogModule)116, (ELogAuthor)70, "红点状态数据：", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)119, (ELogAuthor)70, "红点状态数据：", (ReadOnlySpan<(string, object)>)buffer);
 			foreach (UUIItem item2 in uiItemSet)
 			{
-				Log.Instance.Info((ELogModule)116, (ELogAuthor)70, "受控制的UI对象", new ReadOnlySpan<(string, object)>(("UiItem", (object)item2.GetDisplayName())));
+				Log.Instance.Info((ELogModule)119, (ELogAuthor)70, "受控制的UI对象", new ReadOnlySpan<(string, object)>(("UiItem", (object)item2.GetDisplayName())));
 			}
 		}
-		Log.Instance.Info((ELogModule)116, (ELogAuthor)70, "=======子红点状态打印结束=======：", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
+		Log.Instance.Info((ELogModule)119, (ELogAuthor)70, "=======子红点状态打印结束=======：", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
 	}
 
 	public void UpdateAllRedDotData()

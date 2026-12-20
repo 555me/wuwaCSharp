@@ -40,7 +40,7 @@ public class CharMaterialController : CharRenderBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("当前存在的角色特效DA", text);
 		buffer[1] = ("Actor", OwnerActorName);
-		instance.Info((ELogModule)75, (ELogAuthor)41, empty, (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)77, (ELogAuthor)41, empty, (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public override void Start()
@@ -55,7 +55,7 @@ public class CharMaterialController : CharRenderBase
 		CharRenderBase component = RenderComponent.GetComponent(1);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "材质控制器初始化失败，不存在CharMaterialContainer", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "材质控制器初始化失败，不存在CharMaterialContainer", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
 			return;
 		}
 		MaterialContainer = (CharMaterialContainer)component;
@@ -109,7 +109,7 @@ public class CharMaterialController : CharRenderBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Actor", OwnerActorName);
 				buffer[1] = ("handle", tempRemove);
-				instance.Error((ELogModule)75, (ELogAuthor)26, "材质控制器句柄重复移除", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)26, "材质控制器句柄重复移除", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -151,7 +151,7 @@ public class CharMaterialController : CharRenderBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("SkelName", skelName);
 			buffer[1] = ("handleId", value.Id);
-			instance.Info((ELogModule)75, (ELogAuthor)26, "移除材质控制器部件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)77, (ELogAuthor)26, "移除材质控制器部件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -159,7 +159,7 @@ public class CharMaterialController : CharRenderBase
 	{
 		if (AllMaterialControlRuntimeDataMap.Count > 0)
 		{
-			Log.Instance.Info((ELogModule)75, (ELogAuthor)41, "移除全部材质控制器", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)GetRenderingComponent()).GetOwner())));
+			Log.Instance.Info((ELogModule)77, (ELogAuthor)41, "移除全部材质控制器", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)GetRenderingComponent()).GetOwner())));
 		}
 		foreach (CharMaterialControlRuntimeData value in AllMaterialControlRuntimeDataMap.Values)
 		{
@@ -200,7 +200,7 @@ public class CharMaterialController : CharRenderBase
 	{
 		if (data == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "添加的材质控制器数据为空", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)GetRenderingComponent()).GetOwner())));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "添加的材质控制器数据为空", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)GetRenderingComponent()).GetOwner())));
 			return -1;
 		}
 		if (AllMaterialControlRuntimeDataMap.Keys.Count > 20)
@@ -209,7 +209,7 @@ public class CharMaterialController : CharRenderBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", ((UActorComponent)GetRenderingComponent()).GetOwner());
 			buffer[1] = ("添加的材质控制器名称", data);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "材质控制器添加失败，超过单个角色的材质控制器队列数量，检查是否进行了材质控制器移除和材质控制器特效的持续时间", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "材质控制器添加失败，超过单个角色的材质控制器队列数量，检查是否进行了材质控制器移除和材质控制器特效的持续时间", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		RuntimeDataIdGenerator++;
 		int runtimeDataIdGenerator = RuntimeDataIdGenerator;
@@ -285,7 +285,7 @@ public class CharMaterialController : CharRenderBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", ((UActorComponent)GetRenderingComponent()).GetOwner());
 			buffer[1] = ("添加的材质控制器名称", data);
-			instance.Error((ELogModule)75, (ELogAuthor)26, "材质控制器添加失败，ExtraMesh不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)26, "材质控制器添加失败，ExtraMesh不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (data.MaterialModifyType != TEnumAsByte<ECharacterControllerApplyType>.op_Implicit(ECharacterControllerApplyType.ReplaceMaterial))
@@ -294,7 +294,7 @@ public class CharMaterialController : CharRenderBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Actor", ((UActorComponent)GetRenderingComponent()).GetOwner());
 			buffer2[1] = ("添加的材质控制器名称", data);
-			instance2.Error((ELogModule)75, (ELogAuthor)26, "材质控制器添加失败，ExtraMesh只支持材质替换", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)26, "材质控制器添加失败，ExtraMesh只支持材质替换", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (TEnumAsByte<ECharacterBodySpecifiedType>.op_Implicit(data.SpecifiedBodyType) == ECharacterBodySpecifiedType.ExtraBody)

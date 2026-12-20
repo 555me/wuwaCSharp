@@ -14,6 +14,21 @@ public class RouletteComponentMain : RouletteComponentBase
 		ViewProxy = viewProxy;
 	}
 
+	public void ResetSelection()
+	{
+		foreach (RouletteGridBase rouletteGrid in RouletteGridList)
+		{
+			rouletteGrid.SetGridToggleState(bSelect: false, bFireEvent: false);
+			rouletteGrid.SetGridEquipped(bSelect: false);
+		}
+		AreaIndexToGridIndex?.Clear();
+		CurrentGridIndex = -1;
+		CurrentEquipGridIndex = -1;
+		IsEmptyChoose = true;
+		SetRingVisible(bVisible: false);
+		Reset();
+	}
+
 	protected override void OnStart()
 	{
 		base.OnStart();

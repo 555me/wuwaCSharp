@@ -52,7 +52,7 @@ public class FightCameraDitherSuppressor
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("DelayMs", num);
 			buffer[1] = ("EngineFrame", UKismetSystemLibrary.GetFrameCount());
-			instance.Info((ELogModule)112, (ELogAuthor)75, "[DitherSuppress] 混出屏蔽战斗相机角色Dither", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)75, "[DitherSuppress] 混出屏蔽战斗相机角色Dither", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -66,7 +66,7 @@ public class FightCameraDitherSuppressor
 		if (LogicComp != null)
 		{
 			LogicComp.RemoveDitherDisableReason("PlotSequenceBlendOut");
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)75, "[DitherSuppress] 恢复战斗相机角色Dither", new ReadOnlySpan<(string, object)>(("EngineFrame", (object)UKismetSystemLibrary.GetFrameCount())));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "[DitherSuppress] 恢复战斗相机角色Dither", new ReadOnlySpan<(string, object)>(("EngineFrame", (object)UKismetSystemLibrary.GetFrameCount())));
 			LogicComp = null;
 		}
 	}

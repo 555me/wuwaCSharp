@@ -11,11 +11,11 @@ public sealed class PhantomBattleCardGroupNameResponse : IMessage<PhantomBattleC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomBattleCardGroupInfoFieldNumber = 8;
+	public const int PhantomBattleCardGroupInfoFieldNumber = 4;
 
 	private PhantomBattleCardGroupInfo phantomBattleCardGroupInfo_;
 
@@ -153,12 +153,12 @@ public sealed class PhantomBattleCardGroupNameResponse : IMessage<PhantomBattleC
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (phantomBattleCardGroupInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)PhantomBattleCardGroupInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class PhantomBattleCardGroupNameResponse : IMessage<PhantomBattleC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 66u:
+			case 34u:
 				if (phantomBattleCardGroupInfo_ == null)
 				{
 					PhantomBattleCardGroupInfo = new PhantomBattleCardGroupInfo();

@@ -63,6 +63,8 @@ public class SequenceModel : ModelBase
 
 	public EntityHandle? HidePlayerEntityHandle;
 
+	public List<EntityHandle> ExtraHidePlayerEntityHandles = new List<EntityHandle>();
+
 	public Action<bool>? FinishCallback;
 
 	public EPlotSequenceType? Type;
@@ -225,7 +227,7 @@ public class SequenceModel : ModelBase
 
 	public void Reset()
 	{
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
 		IsPaused = null;
 		Config = null;
 		SequenceData = null;
@@ -246,6 +248,7 @@ public class SequenceModel : ModelBase
 		LastIndex = -2;
 		NextIndex = -2;
 		HidePlayerEntityHandle = null;
+		ExtraHidePlayerEntityHandles.Clear();
 		CurSubtitleStartFrames.Clear();
 		CurSubtitleEndFrames.Clear();
 		CurShotStartFrames.Clear();
@@ -488,7 +491,7 @@ public class SequenceModel : ModelBase
 
 	public SequenceModel()
 	{
-		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

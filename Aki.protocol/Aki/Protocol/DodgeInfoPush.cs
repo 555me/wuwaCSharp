@@ -15,7 +15,7 @@ public sealed class DodgeInfoPush : IMessage<DodgeInfoPush>, IMessage, IEquatabl
 
 	private long bulletOwnerId_;
 
-	public const int BulletIdFieldNumber = 12;
+	public const int BulletIdFieldNumber = 7;
 
 	private long bulletId_;
 
@@ -158,7 +158,7 @@ public sealed class DodgeInfoPush : IMessage<DodgeInfoPush>, IMessage, IEquatabl
 		}
 		if (BulletId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(BulletId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class DodgeInfoPush : IMessage<DodgeInfoPush>, IMessage, IEquatabl
 			case 32u:
 				BulletOwnerId = input.ReadInt64();
 				break;
-			case 96u:
+			case 56u:
 				BulletId = input.ReadInt64();
 				break;
 			}

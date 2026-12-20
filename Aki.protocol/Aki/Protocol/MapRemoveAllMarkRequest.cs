@@ -11,7 +11,7 @@ public sealed class MapRemoveAllMarkRequest : IMessage<MapRemoveAllMarkRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkTypeFieldNumber = 7;
+	public const int MarkTypeFieldNumber = 13;
 
 	private int markType_;
 
@@ -126,7 +126,7 @@ public sealed class MapRemoveAllMarkRequest : IMessage<MapRemoveAllMarkRequest>,
 	{
 		if (MarkType != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(MarkType);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MapRemoveAllMarkRequest : IMessage<MapRemoveAllMarkRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

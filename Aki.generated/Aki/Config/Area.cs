@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,13 +9,13 @@ public struct Area : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? EnterAreaTagsCache;
+	private Dictionary<int, int>? EnterAreaTagsCache;
 
-	private FrozenDictionary<int, int>? FunctionIDsCache;
+	private Dictionary<int, int>? FunctionIDsCache;
 
-	private FrozenDictionary<int, int>? LeaveAreaTagsCache;
+	private Dictionary<int, int>? LeaveAreaTagsCache;
 
-	private FrozenDictionary<int, int>? WorldMonsterLevelMaxCache;
+	private Dictionary<int, int>? WorldMonsterLevelMaxCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -189,11 +188,24 @@ public struct Area : IFlatbufferObject
 		}
 	}
 
-	public int WorldMonsterLevelMaxLength
+	public int CurveId
 	{
 		get
 		{
 			int num = __p.__offset(30);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int WorldMonsterLevelMaxLength
+	{
+		get
+		{
+			int num = __p.__offset(32);
 			if (num == 0)
 			{
 				return 0;
@@ -206,7 +218,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(32);
+			int num = __p.__offset(34);
 			if (num == 0)
 			{
 				return 1;
@@ -219,7 +231,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(34);
+			int num = __p.__offset(36);
 			if (num == 0)
 			{
 				return 0;
@@ -232,7 +244,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(36);
+			int num = __p.__offset(38);
 			if (num == 0)
 			{
 				return 0;
@@ -245,7 +257,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(38);
+			int num = __p.__offset(40);
 			if (num == 0)
 			{
 				return 0;
@@ -258,7 +270,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(40);
+			int num = __p.__offset(42);
 			if (num == 0)
 			{
 				return null;
@@ -271,7 +283,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(42);
+			int num = __p.__offset(44);
 			if (num == 0)
 			{
 				return 0;
@@ -284,7 +296,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(44);
+			int num = __p.__offset(46);
 			if (num == 0)
 			{
 				return 0;
@@ -297,7 +309,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(46);
+			int num = __p.__offset(48);
 			if (num == 0)
 			{
 				return 0;
@@ -310,7 +322,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(48);
+			int num = __p.__offset(50);
 			if (num == 0)
 			{
 				return 0;
@@ -323,7 +335,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(50);
+			int num = __p.__offset(52);
 			if (num == 0)
 			{
 				return 0;
@@ -336,7 +348,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(52);
+			int num = __p.__offset(54);
 			if (num == 0)
 			{
 				return false;
@@ -349,7 +361,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(54);
+			int num = __p.__offset(56);
 			if (num == 0)
 			{
 				return 0;
@@ -362,7 +374,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(56);
+			int num = __p.__offset(58);
 			if (num == 0)
 			{
 				return false;
@@ -375,7 +387,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(58);
+			int num = __p.__offset(60);
 			if (num == 0)
 			{
 				return false;
@@ -388,7 +400,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(60);
+			int num = __p.__offset(62);
 			if (num == 0)
 			{
 				return 0;
@@ -401,7 +413,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(62);
+			int num = __p.__offset(64);
 			if (num == 0)
 			{
 				return 0;
@@ -414,7 +426,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(64);
+			int num = __p.__offset(66);
 			if (num == 0)
 			{
 				return 0;
@@ -427,7 +439,7 @@ public struct Area : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(66);
+			int num = __p.__offset(68);
 			if (num == 0)
 			{
 				return 0;
@@ -506,7 +518,7 @@ public struct Area : IFlatbufferObject
 
 	public DicIntInt? WorldMonsterLevelMax(int j)
 	{
-		int num = __p.__offset(30);
+		int num = __p.__offset(32);
 		if (num == 0)
 		{
 			return null;
@@ -516,25 +528,15 @@ public struct Area : IFlatbufferObject
 
 	public Span<byte> GetEdgeWallNameBytes()
 	{
-		return __p.__vector_as_span<byte>(40, 1);
+		return __p.__vector_as_span<byte>(42, 1);
 	}
 
 	public byte[] GetEdgeWallNameArray()
 	{
-		return __p.__vector_as_array<byte>(40) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(42) ?? Array.Empty<byte>();
 	}
 
 	public DicIntInt? EnterAreaTags(int j)
-	{
-		int num = __p.__offset(46);
-		if (num == 0)
-		{
-			return null;
-		}
-		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public DicIntInt? LeaveAreaTags(int j)
 	{
 		int num = __p.__offset(48);
 		if (num == 0)
@@ -544,9 +546,19 @@ public struct Area : IFlatbufferObject
 		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 
+	public DicIntInt? LeaveAreaTags(int j)
+	{
+		int num = __p.__offset(50);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
 	public DicIntInt? FunctionIDs(int j)
 	{
-		int num = __p.__offset(62);
+		int num = __p.__offset(64);
 		if (num == 0)
 		{
 			return null;
@@ -556,7 +568,7 @@ public struct Area : IFlatbufferObject
 
 	public int TreasureChestStatTypes(int j)
 	{
-		int num = __p.__offset(66);
+		int num = __p.__offset(68);
 		if (num == 0)
 		{
 			return 0;
@@ -566,12 +578,12 @@ public struct Area : IFlatbufferObject
 
 	public Span<int> GetTreasureChestStatTypesBytes()
 	{
-		return __p.__vector_as_span<int>(66, 4);
+		return __p.__vector_as_span<int>(68, 4);
 	}
 
 	public int[] GetTreasureChestStatTypesArray()
 	{
-		return __p.__vector_as_array<int>(66) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(68) ?? Array.Empty<int>();
 	}
 
 	public Dictionary<int, int> EnterAreaTags()
@@ -718,7 +730,7 @@ public struct Area : IFlatbufferObject
 	{
 		if (EnterAreaTagsCache == null)
 		{
-			EnterAreaTagsCache = EnterAreaTagsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			EnterAreaTagsCache = EnterAreaTagsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -726,7 +738,7 @@ public struct Area : IFlatbufferObject
 	{
 		if (FunctionIDsCache == null)
 		{
-			FunctionIDsCache = FunctionIDsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FunctionIDsCache = FunctionIDsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -734,7 +746,7 @@ public struct Area : IFlatbufferObject
 	{
 		if (LeaveAreaTagsCache == null)
 		{
-			LeaveAreaTagsCache = LeaveAreaTagsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			LeaveAreaTagsCache = LeaveAreaTagsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -742,31 +754,7 @@ public struct Area : IFlatbufferObject
 	{
 		if (WorldMonsterLevelMaxCache == null)
 		{
-			WorldMonsterLevelMaxCache = WorldMonsterLevelMaxIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WorldMonsterLevelMaxCache = WorldMonsterLevelMaxIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetEnterAreaTagsFrozenDict()
-	{
-		EnsureEnterAreaTagsCacheIfNeeded();
-		return EnterAreaTagsCache;
-	}
-
-	public FrozenDictionary<int, int> GetFunctionIDsFrozenDict()
-	{
-		EnsureFunctionIDsCacheIfNeeded();
-		return FunctionIDsCache;
-	}
-
-	public FrozenDictionary<int, int> GetLeaveAreaTagsFrozenDict()
-	{
-		EnsureLeaveAreaTagsCacheIfNeeded();
-		return LeaveAreaTagsCache;
-	}
-
-	public FrozenDictionary<int, int> GetWorldMonsterLevelMaxFrozenDict()
-	{
-		EnsureWorldMonsterLevelMaxCacheIfNeeded();
-		return WorldMonsterLevelMaxCache;
 	}
 }

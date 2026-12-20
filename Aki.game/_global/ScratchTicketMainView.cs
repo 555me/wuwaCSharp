@@ -294,7 +294,7 @@ public class ScratchTicketMainView(UiViewInfo info) : UiTickViewBase(info)
 						}
 						goto IL_017b;
 					}
-					Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "ScratchTicketMainView无效输入", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "ScratchTicketMainView无效输入", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;

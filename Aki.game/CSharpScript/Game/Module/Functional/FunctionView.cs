@@ -101,11 +101,13 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		public const int PlayerTitleItem = 38;
 
 		public const int DownLoadPanel = 39;
+
+		public const int IntroductionBtn = 42;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__19 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -159,7 +161,7 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val, ref this);
 						return;
 					}
 				}
@@ -178,7 +180,7 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__19>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val, ref this);
 					return;
 				}
 				goto IL_0134;
@@ -234,6 +236,8 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private FunctionBottomButtonItem? BottomSettingBtn;
 
+	private FunctionBottomButtonItem? BottomIntroductionBtn;
+
 	private PlayerTitleItem? TitleItem;
 
 	private PreDownloadButtonItemB? BottomPreDownloadBtn;
@@ -248,7 +252,7 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 40;
+		int num = 41;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -332,8 +336,10 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		span[num2] = (38, typeof(UUIItem));
 		num2++;
 		span[num2] = (39, typeof(UUIItem));
+		num2++;
+		span[num2] = (42, typeof(UUIButtonComponent));
 		ComponentRegisterInfos = list;
-		num2 = 17;
+		num2 = 18;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
 		CollectionsMarshal.SetCount(list2, num2);
 		Span<(int, Delegate)> span2 = CollectionsMarshal.AsSpan(list2);
@@ -371,20 +377,22 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		span2[num] = (32, new Action(OnClickOnlineButton));
 		num++;
 		span2[num] = (37, new Action(OnClickPreDownload));
+		num++;
+		span2[num] = (42, new Action(IntroductionClick));
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__19))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__20))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__19 obj = default;
+		_003COnBeforeStartAsync_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -450,6 +458,12 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		ReportBottomButtonClick(EFunctionBottomButtonType.Photograph);
 		FunctionController.Instance.OpenFunctionRelateView(EFunctionType.Photograph);
+	}
+
+	private void IntroductionClick()
+	{
+		ReportBottomButtonClick(EFunctionBottomButtonType.GameIntroduction);
+		FunctionController.Instance.OpenFunctionRelateView(EFunctionType.GameIntroduction);
 	}
 
 	private void HeadIconButtonClick()
@@ -533,8 +547,10 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
 		RedTipsLeftBtn = TWeakObjectPtr<UUIItem>.op_Implicit(((ULGUIBehaviour)GetButton(17)).RootUIComp);
 		RedTipsRightBtn = TWeakObjectPtr<UUIItem>.op_Implicit(((ULGUIBehaviour)GetButton(16)).RootUIComp);
 		RedTipsLeft = GetItem(19);
@@ -552,6 +568,7 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BottomNoticeBtn = new FunctionBottomButtonItem(((ULGUIBehaviour)GetButton(15)).RootUIComp.Get(), ERedDotName.FunctionNotice);
 		BottomPhotoBtn = new FunctionBottomButtonItem(((ULGUIBehaviour)GetButton(20)).RootUIComp.Get(), ERedDotName.FunctionPhotograph);
 		BottomSettingBtn = new FunctionBottomButtonItem(((ULGUIBehaviour)GetButton(13)).RootUIComp.Get(), ERedDotName.FunctionSetting);
+		BottomIntroductionBtn = new FunctionBottomButtonItem(((ULGUIBehaviour)GetButton(42)).RootUIComp.Get(), ERedDotName.Introduction);
 		BottomPreDownloadBtn = new PreDownloadButtonItemB(((ULGUIBehaviour)GetButton(37)).RootUIComp.Get());
 		bool raycastTarget = FunctionModel.Instance.IsOpen(10060);
 		UUIButtonComponent? button = GetButton(21);
@@ -784,6 +801,7 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BottomNoticeBtn.Destroy();
 		BottomPhotoBtn.Destroy();
 		BottomSettingBtn.Destroy();
+		BottomIntroductionBtn.Destroy();
 		TitleItem.Destroy();
 		BottomPreDownloadBtn.Destroy();
 		BottomDownloadPanel.EndShow();
@@ -796,6 +814,7 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BottomNoticeBtn.BindRedDot();
 		BottomPhotoBtn.BindRedDot();
 		BottomSettingBtn.BindRedDot();
+		BottomIntroductionBtn.BindRedDot();
 		BottomPreDownloadBtn.BindRedDot();
 		RedDotController.Instance.BindRedDot(ERedDotName.PersonalizedInfo, GetItem(34));
 	}
@@ -806,6 +825,7 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BottomNoticeBtn.UnBindRedDot();
 		BottomPhotoBtn.UnBindRedDot();
 		BottomSettingBtn.UnBindRedDot();
+		BottomIntroductionBtn.UnBindRedDot();
 		BottomPreDownloadBtn.UnBindRedDot();
 		RedDotController.Instance.UnBindGivenUi(ERedDotName.PersonalizedInfo, GetItem(34));
 	}
@@ -995,6 +1015,20 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		return result;
 	}
 
+	public bool IsFunctionItemInCurrentPage(int functionId)
+	{
+		if (functionId <= 0 || NoCircleExhibitionView == null)
+		{
+			return false;
+		}
+		int targetIndex = GetTargetIndex(functionId);
+		if (targetIndex >= 0)
+		{
+			return targetIndex == NoCircleExhibitionView.GetCurrentSelectIndex();
+		}
+		return false;
+	}
+
 	private void RefreshOnlineButton()
 	{
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
@@ -1068,20 +1102,20 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (configParams.Length > 1 || !int.TryParse(configParams[0], out var _))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "功能菜单聚焦引导的ExtraParam配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "功能菜单聚焦引导的ExtraParam配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		int num = int.Parse(configParams[0]);
 		int targetIndex = GetTargetIndex(num);
 		if (targetIndex == -1)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", new ReadOnlySpan<(string, object)>(("functionId", (object)num)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", new ReadOnlySpan<(string, object)>(("functionId", (object)num)));
 			return null;
 		}
 		NoCircleExhibitionView.AttachToIndex(targetIndex, force: true);
 		if (!FunctionGridMap.TryGetValue(targetIndex, out FunctionAttachItemGrid value))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", new ReadOnlySpan<(string, object)>(("functionId", (object)num)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", new ReadOnlySpan<(string, object)>(("functionId", (object)num)));
 			return null;
 		}
 		FunctionItem functionItem = value.GetFunctionItem(num);
@@ -1099,8 +1133,10 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void RefreshOtherButton()
 	{
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
 		((UUISelectableComponent)GetButton(8)).SetSelfInteractive(FunctionModel.Instance.IsOpen(10020));
 		((UUISelectableComponent)GetButton(12)).SetSelfInteractive(FunctionModel.Instance.IsOpen(10018));
 		((UUISelectableComponent)GetButton(13)).SetSelfInteractive(FunctionModel.Instance.IsOpen(10019));
@@ -1116,6 +1152,16 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				val.SetUIActive(uIActive);
 			}
 		}
+		UUIButtonComponent? button2 = GetButton(42);
+		bool uIActive2 = FunctionModel.Instance.IsOpen(10086) && FunctionModel.Instance.CheckExCondition(EFunctionType.GameIntroduction);
+		if (button2 != null)
+		{
+			UUIItem val2 = ((ULGUIBehaviour)button2).RootUIComp.Get();
+			if (val2 != null)
+			{
+				val2.SetUIActive(uIActive2);
+			}
+		}
 	}
 
 	private void TryShowParallelPackageUpdateBoxView()
@@ -1129,13 +1175,13 @@ public class FunctionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("剩余宽度", CalculateData.OffsetWidth);
 		buffer[1] = ("显示数量", CalculateData.TotalGridNumber);
-		instance.Info((ELogModule)48, (ELogAuthor)10, "功能开启界面Start阶段计算数据输出", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)50, (ELogAuthor)10, "功能开启界面Start阶段计算数据输出", (ReadOnlySpan<(string, object)>)buffer);
 		ICalculateData calculateData = CalculateGridNum();
 		Log instance2 = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("剩余宽度", calculateData.OffsetWidth);
 		buffer2[1] = ("显示数量", calculateData.TotalGridNumber);
-		instance2.Info((ELogModule)48, (ELogAuthor)10, "功能开启界面AfterShow阶段计算数据输出", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)50, (ELogAuthor)10, "功能开启界面AfterShow阶段计算数据输出", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private ICalculateData CalculateGridNum()

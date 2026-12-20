@@ -9,11 +9,11 @@ public class MotorRouletteMainViewProxy : RouletteMainViewProxyBase
 
 	private RouletteComponentMainFunction? RouletteComponentFunction;
 
-	private readonly List<ERouletteType> RouletteTypeList = new List<ERouletteType>
+	public override IReadOnlyList<ERouletteType> RouletteTypeList { get; } = new _003C_003Ez__ReadOnlyArray<ERouletteType>(new ERouletteType[2]
 	{
 		ERouletteType.Motor,
 		ERouletteType.Function
-	};
+	});
 
 	protected override RouletteComponentMain OnGetRouletteComponent()
 	{
@@ -49,12 +49,8 @@ public class MotorRouletteMainViewProxy : RouletteMainViewProxyBase
 			}
 			return false;
 		}
-		ERouletteType eRouletteType = RouletteModel.Instance.GetRouletteActionOpenConfig(ActionType);
-		if (eRouletteType == ERouletteType.Explore)
-		{
-			eRouletteType = ERouletteType.Motor;
-		}
-		if (RouletteModel.Instance.RouletteListDataMap.TryGetValue(eRouletteType, out RouletteListDataBase value2))
+		ERouletteType defaultRouletteType = GetDefaultRouletteType();
+		if (RouletteModel.Instance.RouletteListDataMap.TryGetValue(defaultRouletteType, out RouletteListDataBase value2))
 		{
 			return value2.IsMainRouletteCanOpenView(checkTips: true);
 		}
@@ -63,26 +59,22 @@ public class MotorRouletteMainViewProxy : RouletteMainViewProxyBase
 
 	protected override ERouletteType OnGetRouletteType()
 	{
-		ERouletteType eRouletteType = RouletteModel.Instance.GetRouletteActionOpenConfig(ActionType);
-		if (eRouletteType == ERouletteType.Explore)
-		{
-			eRouletteType = ERouletteType.Motor;
-		}
+		ERouletteType defaultRouletteType = GetDefaultRouletteType();
 		bool flag = false;
 		if (RouletteModel.Instance.RouletteListDataMap.TryGetValue(ERouletteType.Motor, out RouletteListDataBase value))
 		{
 			flag = value.IsMainRouletteCanOpenView(checkTips: false);
 		}
 		bool flag2 = RouletteModel.Instance.IsFunctionRouletteOpen();
-		if (eRouletteType == ERouletteType.Function && !flag2)
+		if (defaultRouletteType == ERouletteType.Function && !flag2)
 		{
 			return ERouletteType.Motor;
 		}
-		if (eRouletteType == ERouletteType.Motor && !flag)
+		if (defaultRouletteType == ERouletteType.Motor && !flag)
 		{
 			return ERouletteType.Function;
 		}
-		return eRouletteType;
+		return defaultRouletteType;
 	}
 
 	protected override bool OnGetCanSwitchType()
@@ -129,9 +121,8 @@ public class MotorRouletteMainViewProxy : RouletteMainViewProxyBase
 
 	protected override void OnRouletteTypeSwitch()
 	{
-		bool flag = RouletteType == ERouletteType.Motor;
-		RouletteType = (flag ? ERouletteType.Function : ERouletteType.Motor);
-		ERouletteType type = (flag ? ERouletteType.Function : ERouletteType.Explore);
+		base.OnRouletteTypeSwitch();
+		ERouletteType type = ((RouletteType != ERouletteType.Motor) ? RouletteType : ERouletteType.Explore);
 		RouletteModel.Instance.SaveRouletteActionOpenConfig(ActionType, type);
 	}
 
@@ -150,7 +141,7 @@ public class MotorRouletteMainViewProxy : RouletteMainViewProxyBase
 		return (EToggleState)2;
 	}
 
-	public override Nullable GetToggle2State()
+	public override Nullable GetToggle3State()
 	{
 		return (EToggleState)(RouletteType == ERouletteType.Function);
 	}

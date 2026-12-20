@@ -41,16 +41,45 @@ public class RewardExploreOnlineChallengePlayerItem : UiPanelBase
 
 	public void Refresh(int data)
 	{
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
 		List<SceneTeamItem> teamItemsByPlayer = SceneTeamModel.Instance.GetTeamItemsByPlayer(data);
 		int num = 0;
+		int num2 = 0;
 		foreach (SceneTeamItem item in teamItemsByPlayer)
 		{
-			if (item.IsControl())
+			if (item.IsNormalRole() && num2 == 0)
+			{
+				num2 = item.GetConfigId;
+			}
+			if (!item.IsControl())
+			{
+				continue;
+			}
+			if (item.IsMecha())
+			{
+				EntityHandle? entityHandle = item.EntityHandle;
+				int? num3;
+				if (entityHandle == null)
+				{
+					num3 = null;
+				}
+				else
+				{
+					WorldEntity? entity = entityHandle.Entity;
+					num3 = ((entity == null) ? ((int?)null) : ((Entity)entity).GetComponent<MechaPerformComponent>()?.GetDriverRoleId());
+				}
+				int? num4 = num3;
+				num = num4.GetValueOrDefault();
+			}
+			else
 			{
 				num = item.GetConfigId;
 			}
+		}
+		if (num == 0)
+		{
+			num = num2;
 		}
 		if (num == 0)
 		{

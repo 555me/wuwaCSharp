@@ -11,11 +11,11 @@ public sealed class RoguelikeRoleRoomSelectRequest : IMessage<RoguelikeRoleRoomS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 9;
+	public const int IndexFieldNumber = 2;
 
 	private int index_;
 
-	public const int RoleRoomIdFieldNumber = 1;
+	public const int RoleRoomIdFieldNumber = 7;
 
 	private int roleRoomId_;
 
@@ -151,15 +151,15 @@ public sealed class RoguelikeRoleRoomSelectRequest : IMessage<RoguelikeRoleRoomS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleRoomId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(RoleRoomId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Index);
+		}
+		if (RoleRoomId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(RoleRoomId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoguelikeRoleRoomSelectRequest : IMessage<RoguelikeRoleRoomS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				RoleRoomId = input.ReadInt32();
-				break;
-			case 72u:
+			case 16u:
 				Index = input.ReadInt32();
+				break;
+			case 56u:
+				RoleRoomId = input.ReadInt32();
 				break;
 			}
 		}

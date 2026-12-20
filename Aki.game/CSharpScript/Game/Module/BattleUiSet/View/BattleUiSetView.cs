@@ -433,7 +433,20 @@ public class BattleUiSetView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		ResultLocation = ((USceneComponent)GetItem(11)).RelativeLocation;
+		InitializeSettingSliders();
 		EditMobileBattleView = new EditMobileBattleView(GetItem(0));
+	}
+
+	private void InitializeSettingSliders()
+	{
+		foreach (BattleUiSetPanelItemData value in BattleUiSetModel.Instance.GetPanelItemDataMap().Values)
+		{
+			if (value.IsDefaultSelected)
+			{
+				RefreshSetting(value);
+				break;
+			}
+		}
 	}
 
 	private void OnClickedResetButton()

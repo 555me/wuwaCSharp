@@ -11,7 +11,7 @@ public sealed class MotorUseSceneRequest : IMessage<MotorUseSceneRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneIdFieldNumber = 14;
+	public const int SceneIdFieldNumber = 1;
 
 	private int sceneId_;
 
@@ -126,7 +126,7 @@ public sealed class MotorUseSceneRequest : IMessage<MotorUseSceneRequest>, IMess
 	{
 		if (SceneId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SceneId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorUseSceneRequest : IMessage<MotorUseSceneRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

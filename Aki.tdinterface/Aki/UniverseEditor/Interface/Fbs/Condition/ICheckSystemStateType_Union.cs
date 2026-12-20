@@ -20,6 +20,7 @@ public enum ICheckSystemStateType_Union : byte
 	ICheckDropCatchGameplayCompleteLevel,
 	ICheckDangoBrawlChallengeComplete,
 	ICheckHandBookPageComplete,
+	ICheckPoolPartyMemoryLevel,
 	ICheckRogueState,
 	ICheckVillageInfrTreeBuildState
 }

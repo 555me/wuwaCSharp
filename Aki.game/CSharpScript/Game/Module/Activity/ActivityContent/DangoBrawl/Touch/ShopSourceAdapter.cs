@@ -308,7 +308,7 @@ public class ShopSourceAdapter : IDragSourceAdapter
 
 	public OpSnapshot? ApplyLocal(IDragVisual visual, DragTarget target, ItemSucAnchor? anchor)
 	{
-		Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[ShopSourceAdapter] ApplyLocal 不支持：商店源应走 ImmediateCommitStrategy", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[ShopSourceAdapter] ApplyLocal 不支持：商店源应走 ImmediateCommitStrategy", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 

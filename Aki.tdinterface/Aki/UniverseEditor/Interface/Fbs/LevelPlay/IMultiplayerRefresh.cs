@@ -60,11 +60,6 @@ public struct IMultiplayerRefresh : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMultiplayerRefresh GetRootAsIMultiplayerRefresh(ByteBuffer _bb)
 	{
 		return GetRootAsIMultiplayerRefresh(_bb, default);
@@ -86,74 +81,5 @@ public struct IMultiplayerRefresh : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMultiplayerRefresh> CreateIMultiplayerRefresh(FlatBufferBuilder builder, int CompletedRefreshTime = 0, int AllPlayerAwardedRefreshTime = 0, int AnyPlayerAwardedRefreshTime = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddAnyPlayerAwardedRefreshTime(builder, AnyPlayerAwardedRefreshTime);
-		AddAllPlayerAwardedRefreshTime(builder, AllPlayerAwardedRefreshTime);
-		AddCompletedRefreshTime(builder, CompletedRefreshTime);
-		AddNullMask(builder, NullMask);
-		return EndIMultiplayerRefresh(builder);
-	}
-
-	public static void StartIMultiplayerRefresh(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddCompletedRefreshTime(FlatBufferBuilder builder, int completedRefreshTime)
-	{
-		builder.AddInt(0, completedRefreshTime, 0);
-	}
-
-	public static void AddAllPlayerAwardedRefreshTime(FlatBufferBuilder builder, int allPlayerAwardedRefreshTime)
-	{
-		builder.AddInt(1, allPlayerAwardedRefreshTime, 0);
-	}
-
-	public static void AddAnyPlayerAwardedRefreshTime(FlatBufferBuilder builder, int anyPlayerAwardedRefreshTime)
-	{
-		builder.AddInt(2, anyPlayerAwardedRefreshTime, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IMultiplayerRefresh> EndIMultiplayerRefresh(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMultiplayerRefresh>(builder.EndTable());
-	}
-
-	public IMultiplayerRefreshT UnPack()
-	{
-		IMultiplayerRefreshT multiplayerRefreshT = new IMultiplayerRefreshT();
-		UnPackTo(multiplayerRefreshT);
-		return multiplayerRefreshT;
-	}
-
-	public void UnPackTo(IMultiplayerRefreshT _o)
-	{
-		_o.CompletedRefreshTime = CompletedRefreshTime;
-		_o.AllPlayerAwardedRefreshTime = AllPlayerAwardedRefreshTime;
-		_o.AnyPlayerAwardedRefreshTime = AnyPlayerAwardedRefreshTime;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IMultiplayerRefresh> Pack(FlatBufferBuilder builder, IMultiplayerRefreshT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMultiplayerRefresh(builder, _o.CompletedRefreshTime, _o.AllPlayerAwardedRefreshTime, _o.AnyPlayerAwardedRefreshTime, _o.NullMask);
 	}
 }

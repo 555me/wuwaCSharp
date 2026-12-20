@@ -73,6 +73,8 @@ public class SCharacterPart : UnrealUserDefinedStructProxy, IUnrealScriptStructP
 
 	internal static int __PropertyOffset_合体骨骼名;
 
+	internal static int __PropertyOffset_本体伤害不超过部位总血量;
+
 	public unsafe string 部位名
 	{
 		get
@@ -388,6 +390,18 @@ public class SCharacterPart : UnrealUserDefinedStructProxy, IUnrealScriptStructP
 			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_合体骨骼名), value);
+		}
+	}
+
+	public unsafe bool 本体伤害不超过部位总血量
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_本体伤害不超过部位总血量);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_本体伤害不超过部位总血量) = value;
 		}
 	}
 

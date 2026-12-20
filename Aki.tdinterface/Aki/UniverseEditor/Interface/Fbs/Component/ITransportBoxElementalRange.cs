@@ -21,11 +21,6 @@ public struct ITransportBoxElementalRange : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITransportBoxElementalRange GetRootAsITransportBoxElementalRange(ByteBuffer _bb)
 	{
 		return GetRootAsITransportBoxElementalRange(_bb, default);
@@ -47,53 +42,5 @@ public struct ITransportBoxElementalRange : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITransportBoxElementalRange> CreateITransportBoxElementalRange(FlatBufferBuilder builder, EElementalRangeType Type = EElementalRangeType.BaseShape)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITransportBoxElementalRange(builder);
-	}
-
-	public static void StartITransportBoxElementalRange(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EElementalRangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITransportBoxElementalRange> EndITransportBoxElementalRange(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITransportBoxElementalRange>(builder.EndTable());
-	}
-
-	public ITransportBoxElementalRangeT UnPack()
-	{
-		ITransportBoxElementalRangeT transportBoxElementalRangeT = new ITransportBoxElementalRangeT();
-		UnPackTo(transportBoxElementalRangeT);
-		return transportBoxElementalRangeT;
-	}
-
-	public void UnPackTo(ITransportBoxElementalRangeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITransportBoxElementalRange> Pack(FlatBufferBuilder builder, ITransportBoxElementalRangeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITransportBoxElementalRange(builder, _o.Type);
 	}
 }

@@ -1,4 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Threading;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.Define;
 using CSharpScript.Launcher.HotPatchKuroSdk;
@@ -9,12 +14,266 @@ using CSharpScript.Launcher.Ui.HotFix;
 using CSharpScript.Launcher.Update;
 using CSharpScript.Launcher.Util;
 using CSharpScript.Typing;
+using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
+using Sharphereal.UniTaskExtensions.Threading.Tasks;
 using UnrealEngine;
 
 namespace CSharpScript.Launcher;
 
 public class HotPatchLogReport : Singleton
 {
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CReportEarlyShaderCompileStart_003Ed__34 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public HotPatchLogReport _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Invalid comparison between Unknown and I4
+			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			HotPatchLogReport hotPatchLogReport = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00e4;
+				}
+				if (num == 1)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0168;
+				}
+				int consoleVariableIntValue;
+				if (!IsWatchingEarlyShaderCompileStart && !string.IsNullOrEmpty(hotPatchLogReport.StartupTraceId) && UKuroLauncherLibrary.IsFirstIntoLauncher())
+				{
+					IsWatchingEarlyShaderCompileStart = true;
+					consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue("Kuro.PSO.EarlyPrecompileAcceptedSeconds");
+					goto IL_00f6;
+				}
+				goto end_IL_000e;
+				IL_00f6:
+				UniTask val2;
+				if (consoleVariableIntValue != 0)
+				{
+					int num2 = consoleVariableIntValue - 1;
+					hotPatchLogReport.ReportStartupTiming(EStartupTimingStep.EarlyShaderCompileStart, null, num2);
+					val2 = hotPatchLogReport.WatchEarlyShaderCompileEnd(num2);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReportEarlyShaderCompileStart_003Ed__34>(ref val, ref this);
+						return;
+					}
+					goto IL_0168;
+				}
+				EKuroShaderReadinessState state = UKuroShaderReadinessLibrary.GetState();
+				if (((int)state != 0 && (int)state != 8) || 1 == 0)
+				{
+					val2 = UniTaskEx.Delay(250, (DelayType)2, (PlayerLoopTiming)0, default(CancellationToken), false);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReportEarlyShaderCompileStart_003Ed__34>(ref val, ref this);
+						return;
+					}
+					goto IL_00e4;
+				}
+				IsWatchingEarlyShaderCompileStart = false;
+				goto end_IL_000e;
+				IL_00e4:
+				val.GetResult();
+				consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue("Kuro.PSO.EarlyPrecompileAcceptedSeconds");
+				goto IL_00f6;
+				IL_0168:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWatchEarlyShaderCompileEnd_003Ed__35 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public int acceptedElapsedSeconds;
+
+		public HotPatchLogReport _003C_003E4__this;
+
+		private bool _003CsawZeroRemainAfterCompileStarted_003E5__2;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Invalid comparison between Unknown and I4
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Invalid comparison between Unknown and I4
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			HotPatchLogReport hotPatchLogReport = _003C_003E4__this;
+			try
+			{
+				if (num != 0)
+				{
+					_003CsawZeroRemainAfterCompileStarted_003E5__2 = false;
+					goto IL_001b;
+				}
+				Awaiter val = _003C_003Eu__1;
+				_003C_003Eu__1 = default;
+				num = (_003C_003E1__state = -1);
+				goto IL_0122;
+				IL_00b9:
+				UniTask val2 = UniTaskEx.Delay(250, (DelayType)2, (PlayerLoopTiming)0, default(CancellationToken), false);
+				val = val2.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 0);
+					_003C_003Eu__1 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWatchEarlyShaderCompileEnd_003Ed__35>(ref val, ref this);
+					return;
+				}
+				goto IL_0122;
+				IL_0122:
+				val.GetResult();
+				goto IL_001b;
+				IL_001b:
+				int consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue("Kuro.PSO.EarlyPrecompileCompletedSeconds");
+				if (consoleVariableIntValue > 0)
+				{
+					int value = Math.Max(acceptedElapsedSeconds, consoleVariableIntValue - 1);
+					hotPatchLogReport.ReportStartupTiming(EStartupTimingStep.EarlyShaderCompileEnd, null, value);
+				}
+				else
+				{
+					EKuroShaderReadinessState state = UKuroShaderReadinessLibrary.GetState();
+					if (((int)state != 0 && (int)state != 8) || 1 == 0)
+					{
+						if ((int)state != 6 || UKuroLauncherLibrary.GetRemainPrecompileShaders() > 0)
+						{
+							_003CsawZeroRemainAfterCompileStarted_003E5__2 = false;
+							goto IL_00b9;
+						}
+						if (!_003CsawZeroRemainAfterCompileStarted_003E5__2)
+						{
+							_003CsawZeroRemainAfterCompileStarted_003E5__2 = true;
+							goto IL_00b9;
+						}
+						int value2 = Math.Max(acceptedElapsedSeconds, (int)UKuroStaticLibrary.GetTimeSinceGameStartInSeconds());
+						hotPatchLogReport.ReportStartupTiming(EStartupTimingStep.EarlyShaderCompileEnd, null, value2);
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
 	private readonly string? UniqueId;
 
 	private string? DeviceIdInternal;
@@ -36,6 +295,9 @@ public class HotPatchLogReport : Singleton
 	private string? StartupDeviceInfo;
 
 	private string StartupDeviceId = "";
+
+	[StaticVariableRuleIgnore]
+	private static bool IsWatchingEarlyShaderCompileStart;
 
 	private static HotPatchLogReport? _instance;
 
@@ -92,6 +354,17 @@ public class HotPatchLogReport : Singleton
 	public void Init(string traceId)
 	{
 		StartupTraceId = traceId;
+	}
+
+	public static Dictionary<string, string> GetCustomerServiceDeviceInfo()
+	{
+		string text = (CSharpScript.Launcher.Platform.Platform.Instance.IsGamepadPlatform() ? UKuroStaticLibrary.GetConsoleModelName() : UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIDeviceName());
+		return new Dictionary<string, string>
+		{
+			["device_os"] = KuroApplication.IniPlatformName() ?? "",
+			["device_info"] = text ?? "",
+			["cpu_info"] = UKuroStaticLibrary.GetDeviceCPU() ?? ""
+		};
 	}
 
 	private string GetReportNetStatus()
@@ -284,67 +557,112 @@ public class HotPatchLogReport : Singleton
 		}
 	}
 
+	[AsyncStateMachine(typeof(_003CReportEarlyShaderCompileStart_003Ed__34))]
+	public UniTask ReportEarlyShaderCompileStart()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CReportEarlyShaderCompileStart_003Ed__34 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CReportEarlyShaderCompileStart_003Ed__34>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CWatchEarlyShaderCompileEnd_003Ed__35))]
+	private UniTask WatchEarlyShaderCompileEnd(int acceptedElapsedSeconds)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CWatchEarlyShaderCompileEnd_003Ed__35 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.acceptedElapsedSeconds = acceptedElapsedSeconds;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CWatchEarlyShaderCompileEnd_003Ed__35>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
 	public void ReportStartupTiming(EStartupTimingStep step, string? stepResult = null)
 	{
-		if (string.IsNullOrEmpty(StartupTraceId))
-		{
-			return;
-		}
-		try
-		{
-			int i_cost_time = (int)UKuroStaticLibrary.GetTimeSinceGameStartInSeconds();
-			string text = StartupDeviceId;
-			if (string.IsNullOrEmpty(text))
-			{
-				text = DeviceId;
-				if (PlatformSdkManagerNew.Instance.IsSdkOn)
-				{
-					string deviceId = PlatformSdkManagerNew.Instance.GetPlatformSdk().GetDeviceId();
-					if (!string.IsNullOrEmpty(deviceId))
-					{
-						text = deviceId;
-					}
-				}
-				else if (LauncherSdk.canUseSdk())
-				{
-					FBasicInfo basicInfo = UKuroSDKManager.GetBasicInfo();
-					string text2 = ((basicInfo != null) ? basicInfo.DeviceId : null);
-					if (!string.IsNullOrEmpty(text2))
-					{
-						text = text2;
-					}
-				}
-				StartupDeviceId = text;
-			}
-			string appVersion = UKuroLauncherLibrary.GetAppVersion();
-			string text3 = LauncherJson.Stringify(new StartupTimingLog
-			{
-				s_step_id = step.ToString(),
-				s_step_result = stepResult,
-				i_cost_time = i_cost_time,
-				os = KuroApplication.IniPlatformName(),
-				s_device_info = (StartupDeviceInfo ?? (StartupDeviceInfo = UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIDeviceName())),
-				s_cpu_info = (StartupCpuInfo ?? (StartupCpuInfo = UKuroStaticLibrary.GetDeviceCPU())),
-				s_trace_id = StartupTraceId,
-				s_user_id = StartupUserId,
-				s_device_id = text,
-				i_vulkan = ((CSharpScript.Launcher.Platform.Platform.Instance.IsAndroidPlatform() && UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIName().Contains("Vulkan")) ? 1 : 0),
-				s_appversion = appVersion,
-				s_launcher_version = (LauncherStorageLib.Instance.GetDeviceSaved(ELauncherStorageDeviceKey.LauncherPatchVersion, appVersion) ?? appVersion),
-				s_resource_version = (LauncherStorageLib.Instance.GetDeviceSaved(ELauncherStorageDeviceKey.PatchVersion, appVersion) ?? appVersion)
-			});
-			if (text3 != null)
-			{
-				ThinkDataLaunchReporter.Instance.Report("c17", text3);
-			}
-		}
-		catch (Exception item)
+		ReportStartupTiming(step, stepResult, null);
+	}
+
+	private void ReportStartupTiming(EStartupTimingStep step, string? stepResult, int? elapsedSecondsAtEvent)
+	{
+		if (step != EStartupTimingStep.EarlyShaderCompileStart && step != EStartupTimingStep.EarlyShaderCompileEnd && !UKuroLauncherLibrary.IsFirstIntoLauncher())
 		{
 			LauncherLog instance = LauncherLog.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("step", step);
-			buffer[1] = ("exception", item);
-			instance.Warn("启动耗时埋点上报失败", buffer);
+			buffer[0] = ("Step", step);
+			buffer[1] = ("stepResult", stepResult);
+			instance.Info("二次启动不上报LOG", buffer);
+		}
+		else
+		{
+			if (string.IsNullOrEmpty(StartupTraceId))
+			{
+				return;
+			}
+			try
+			{
+				int i_cost_time = elapsedSecondsAtEvent ?? ((int)UKuroStaticLibrary.GetTimeSinceGameStartInSeconds());
+				string text = StartupDeviceId;
+				if (string.IsNullOrEmpty(text))
+				{
+					text = DeviceId;
+					if (PlatformSdkManagerNew.Instance.IsSdkOn)
+					{
+						string deviceId = PlatformSdkManagerNew.Instance.GetPlatformSdk().GetDeviceId();
+						if (!string.IsNullOrEmpty(deviceId))
+						{
+							text = deviceId;
+						}
+					}
+					else if (LauncherSdk.canUseSdk())
+					{
+						FBasicInfo basicInfo = UKuroSDKManager.GetBasicInfo();
+						string text2 = ((basicInfo != null) ? basicInfo.DeviceId : null);
+						if (!string.IsNullOrEmpty(text2))
+						{
+							text = text2;
+						}
+					}
+					StartupDeviceId = text;
+				}
+				string appVersion = UKuroLauncherLibrary.GetAppVersion();
+				string text3 = LauncherJson.Stringify(new StartupTimingLog
+				{
+					s_step_id = step.ToString(),
+					s_step_result = stepResult,
+					i_cost_time = i_cost_time,
+					os = KuroApplication.IniPlatformName(),
+					s_device_info = (StartupDeviceInfo ?? (StartupDeviceInfo = UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIDeviceName())),
+					s_cpu_info = (StartupCpuInfo ?? (StartupCpuInfo = UKuroStaticLibrary.GetDeviceCPU())),
+					s_trace_id = StartupTraceId,
+					s_user_id = StartupUserId,
+					s_device_id = text,
+					i_vulkan = ((CSharpScript.Launcher.Platform.Platform.Instance.IsAndroidPlatform() && UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIName().Contains("Vulkan")) ? 1 : 0),
+					s_appversion = appVersion,
+					s_launcher_version = (LauncherStorageLib.Instance.GetDeviceSaved(ELauncherStorageDeviceKey.LauncherPatchVersion, appVersion) ?? appVersion),
+					s_resource_version = (LauncherStorageLib.Instance.GetDeviceSaved(ELauncherStorageDeviceKey.PatchVersion, appVersion) ?? appVersion)
+				});
+				if (text3 != null)
+				{
+					ThinkDataLaunchReporter.Instance.Report("c17", text3);
+				}
+			}
+			catch (Exception item)
+			{
+				LauncherLog instance2 = LauncherLog.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				buffer2[0] = ("step", step);
+				buffer2[1] = ("exception", item);
+				instance2.Warn("启动耗时埋点上报失败", buffer2);
+			}
 		}
 	}
 

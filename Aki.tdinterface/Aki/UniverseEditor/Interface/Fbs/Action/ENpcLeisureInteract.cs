@@ -5,5 +5,6 @@ public enum ENpcLeisureInteract : byte
 	SitDown,
 	Swing,
 	SwingGetUp,
-	ExitCurrentInteract
+	ExitCurrentInteract,
+	BezierMove
 }

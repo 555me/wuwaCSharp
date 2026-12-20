@@ -34,11 +34,6 @@ public struct ISetReviveRegion : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetReviveRegion GetRootAsISetReviveRegion(ByteBuffer _bb)
 	{
 		return GetRootAsISetReviveRegion(_bb, default);
@@ -60,60 +55,5 @@ public struct ISetReviveRegion : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetReviveRegion> CreateISetReviveRegion(FlatBufferBuilder builder, ESetReviveType SetReviveType = ESetReviveType.Add, int ReviveId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddReviveId(builder, ReviveId);
-		AddSetReviveType(builder, SetReviveType);
-		return EndISetReviveRegion(builder);
-	}
-
-	public static void StartISetReviveRegion(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddSetReviveType(FlatBufferBuilder builder, ESetReviveType setReviveType)
-	{
-		builder.AddByte(0, (byte)setReviveType, (byte)0);
-	}
-
-	public static void AddReviveId(FlatBufferBuilder builder, int reviveId)
-	{
-		builder.AddInt(1, reviveId, 0);
-	}
-
-	public static Offset<ISetReviveRegion> EndISetReviveRegion(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetReviveRegion>(builder.EndTable());
-	}
-
-	public ISetReviveRegionT UnPack()
-	{
-		ISetReviveRegionT setReviveRegionT = new ISetReviveRegionT();
-		UnPackTo(setReviveRegionT);
-		return setReviveRegionT;
-	}
-
-	public void UnPackTo(ISetReviveRegionT _o)
-	{
-		_o.SetReviveType = SetReviveType;
-		_o.ReviveId = ReviveId;
-	}
-
-	public static Offset<ISetReviveRegion> Pack(FlatBufferBuilder builder, ISetReviveRegionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetReviveRegion(builder, _o.SetReviveType, _o.ReviveId);
 	}
 }

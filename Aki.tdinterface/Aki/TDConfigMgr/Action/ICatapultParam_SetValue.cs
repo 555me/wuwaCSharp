@@ -13,4 +13,6 @@ public class ICatapultParam_SetValue
 	public float? Time;
 
 	public string? MotionCurve;
+
+	public bool? InheritVelocityOnRedirect;
 }

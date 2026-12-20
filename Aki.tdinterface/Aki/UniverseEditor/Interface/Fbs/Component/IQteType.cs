@@ -34,11 +34,6 @@ public struct IQteType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQteType GetRootAsIQteType(ByteBuffer _bb)
 	{
 		return GetRootAsIQteType(_bb, default);
@@ -60,60 +55,5 @@ public struct IQteType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQteType> CreateIQteType(FlatBufferBuilder builder, EQteType Type = EQteType.SingleBtn, int QteId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddQteId(builder, QteId);
-		AddType(builder, Type);
-		return EndIQteType(builder);
-	}
-
-	public static void StartIQteType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EQteType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddQteId(FlatBufferBuilder builder, int qteId)
-	{
-		builder.AddInt(1, qteId, 0);
-	}
-
-	public static Offset<IQteType> EndIQteType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQteType>(builder.EndTable());
-	}
-
-	public IQteTypeT UnPack()
-	{
-		IQteTypeT qteTypeT = new IQteTypeT();
-		UnPackTo(qteTypeT);
-		return qteTypeT;
-	}
-
-	public void UnPackTo(IQteTypeT _o)
-	{
-		_o.Type = Type;
-		_o.QteId = QteId;
-	}
-
-	public static Offset<IQteType> Pack(FlatBufferBuilder builder, IQteTypeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQteType(builder, _o.Type, _o.QteId);
 	}
 }

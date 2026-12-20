@@ -13,13 +13,13 @@ public sealed class FishingSkillBombResponse : IMessage<FishingSkillBombResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemsFieldNumber = 11;
+	public const int ItemsFieldNumber = 10;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_items_codec = FieldCodec.ForMessage<FishingItemInfo>(90u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_items_codec = FieldCodec.ForMessage<FishingItemInfo>(82u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> items_ = new RepeatedField<FishingItemInfo>();
 
@@ -144,7 +144,7 @@ public sealed class FishingSkillBombResponse : IMessage<FishingSkillBombResponse
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		items_.WriteTo(ref output, _repeated_items_codec);
@@ -205,10 +205,10 @@ public sealed class FishingSkillBombResponse : IMessage<FishingSkillBombResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 82u:
 				items_.AddEntriesFrom(ref input, _repeated_items_codec);
 				break;
 			}

@@ -22,7 +22,7 @@ using UnrealEngine;
 public class MapExploreToolController : UiControllerBase
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass24_0
+	private sealed class _003C_003Ec__DisplayClass25_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CRemoveTreasureBoxSlotRequest_003Eb__1_003Ed : IAsyncStateMachine
@@ -31,7 +31,7 @@ public class MapExploreToolController : UiControllerBase
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass24_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass25_0 _003C_003E4__this;
 
 			private TreasureBoxSlotInfo _003CslotInfo_003E5__2;
 
@@ -55,7 +55,7 @@ public class MapExploreToolController : UiControllerBase
 				//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 				//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass24_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass25_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<IMessage> val2;
@@ -64,7 +64,7 @@ public class MapExploreToolController : UiControllerBase
 						_003CslotInfo_003E5__2 = MapModel.Instance.GetBoxSlotInfoByMarkId(obj.markId);
 						RemoveTreasureBoxSlotRequest val = new RemoveTreasureBoxSlotRequest();
 						val.DetectionSlotId = _003CslotInfo_003E5__2.DetectionSlotId;
-						val2 = Net.Instance.CallAsync((ERequestMessageId)21336, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)29459, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -82,7 +82,7 @@ public class MapExploreToolController : UiControllerBase
 					RemoveTreasureBoxSlotResponse val3 = (RemoveTreasureBoxSlotResponse)val2.GetResult();
 					if ((int)val3.Code != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 24211);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 23318);
 					}
 					else
 					{
@@ -148,7 +148,7 @@ public class MapExploreToolController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckUseSoundBoxSkillRequestAsync_003Ed__27 : IAsyncStateMachine
+	private struct _003CCheckUseSoundBoxSkillRequestAsync_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -180,12 +180,12 @@ public class MapExploreToolController : UiControllerBase
 				if (num != 0)
 				{
 					CheckUseSoundBoxSkillRequest val = new CheckUseSoundBoxSkillRequest();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16116, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26947, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CCheckUseSoundBoxSkillRequestAsync_003Ed__27>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CCheckUseSoundBoxSkillRequestAsync_003Ed__28>(ref val2, ref this);
 						return;
 					}
 				}
@@ -469,7 +469,7 @@ public class MapExploreToolController : UiControllerBase
 			mapExploreToolUsingInfo.PhantomSkillId = (int)phantomSkillIdBySkillId.Value;
 			if (!LocalPreCheck(mapExploreToolUsingInfo))
 			{
-				Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 客户端检测未通过", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)mapExploreToolUsingInfo)));
+				Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 客户端检测未通过", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)mapExploreToolUsingInfo)));
 				OnFinishedUsingMapExploreTool(mapExploreToolUsingInfo, succeed: false);
 			}
 			else
@@ -497,7 +497,7 @@ public class MapExploreToolController : UiControllerBase
 
 	private void NoCheckUseMapExploreTool(MapExploreToolUsingInfo usingInfo)
 	{
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 请求正式使用探索工具", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 请求正式使用探索工具", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 		RequestUsingDetectionSkill(usingInfo, (IExploreToolResponse response) =>
 		{
 			if (response != null && MapExploreToolModel.Instance.IsRespMeanSuccess(usingInfo, (ExploreToolResponse)response))
@@ -511,7 +511,7 @@ public class MapExploreToolController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("UsingInfo", usingInfo);
 				buffer[1] = ("Response", response);
-				instance.Error((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 探索工具使用失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 探索工具使用失败", (ReadOnlySpan<(string, object)>)buffer);
 				OnFinishedUsingMapExploreTool(usingInfo, succeed: false);
 			}
 		});
@@ -541,13 +541,13 @@ public class MapExploreToolController : UiControllerBase
 	{
 		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0146: Invalid comparison between Unknown and I4
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0295: Unknown result type (might be due to invalid IL or missing references)
 		if (MapExploreToolModel.Instance.GetCharExploreSkillBusy())
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 使用过快，当前仍在请求使用探索工具中", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 使用过快，当前仍在请求使用探索工具中", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
 		if (UiManager.Instance.GetViewByName(EUiViewName.WorldMapView) != null)
@@ -584,13 +584,13 @@ public class MapExploreToolController : UiControllerBase
 		CharacterUnifiedStateComponent characterUnifiedStateComponent = (CharacterUnifiedStateComponent)obj2;
 		if (entityById == null || characterActorComponent == null || characterUnifiedStateComponent == null)
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 使用者异常", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 使用者异常", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
 		if (!characterActorComponent.IsAutonomousProxy)
 		{
 			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.NotHost);
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 非主控使用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 非主控使用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
 		object obj3;
@@ -605,26 +605,35 @@ public class MapExploreToolController : UiControllerBase
 		}
 		CharacterDriveVehicleComponent characterDriveVehicleComponent = (CharacterDriveVehicleComponent)obj3;
 		bool flag = characterDriveVehicleComponent != null && characterDriveVehicleComponent.IsOnVehicle && characterDriveVehicleComponent != null && (int)characterDriveVehicleComponent.VehicleType.GetValueOrDefault() == 5;
-		if (characterUnifiedStateComponent.PositionState != ECharPositionState.Ground)
+		ECharPositionState positionState = characterUnifiedStateComponent.PositionState;
+		BaseTagComponent baseTagComponent;
+		if (positionState != ECharPositionState.Ground)
 		{
-			object obj4;
-			if (entityById == null)
+			WorldEntity? entity4 = entityById.Entity;
+			baseTagComponent = ((entity4 != null) ? ((Entity)entity4).GetComponent<BaseTagComponent>() : null);
+			if (usingInfo.PhantomSkillId != 1012)
 			{
-				obj4 = null;
+				goto IL_01e1;
 			}
-			else
+			if (positionState != ECharPositionState.Water)
 			{
-				WorldEntity? entity4 = entityById.Entity;
-				obj4 = ((entity4 != null) ? ((Entity)entity4).GetComponent<BaseTagComponent>() : null);
-			}
-			BaseTagComponent baseTagComponent = (BaseTagComponent)obj4;
-			if (!flag || baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.地面状态"]))
-			{
-				PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.NotOnGround);
-				Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 非贴地使用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
-				return false;
+				WorldEntity? entity5 = entityById.Entity;
+				if (entity5 == null || ((Entity)entity5).GetComponent<CreatureDataComponent>()?.IsMecha() != true || baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲悬浮"]))
+				{
+					goto IL_01e1;
+				}
 			}
 		}
+		goto IL_023b;
+		IL_01e1:
+		if (!flag || baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.地面状态"]))
+		{
+			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.NotOnGround);
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 非贴地使用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			return false;
+		}
+		goto IL_023b;
+		IL_023b:
 		int instanceId = CreatureModel.Instance.GetInstanceId();
 		Nullable config = InstanceDungeonConfig.Instance.GetConfig(instanceId);
 		if (config.HasValue)
@@ -654,7 +663,7 @@ public class MapExploreToolController : UiControllerBase
 			}
 		}
 		PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.IllegalExploreToolUsingPos);
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 非大世界使用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 非大世界使用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 		return false;
 	}
 
@@ -667,13 +676,13 @@ public class MapExploreToolController : UiControllerBase
 		if (!LevelFuncFlagModel.Instance.GetFuncFlagEnable(ELevelFuncFlagId.TempTeleporterPlacement))
 		{
 			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.TempTeleporterPlacementBanned);
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 放置临时传送点功能被禁用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 放置临时传送点功能被禁用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
 		if (!MapModel.Instance.IsInMapPolygon(usingInfo.Pos))
 		{
 			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.IllegalExploreToolUsingPos);
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 不在世界开放区域内", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 不在世界开放区域内", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
 		if (!MapModel.Instance.IsPlayerInStandardGravity)
@@ -684,13 +693,13 @@ public class MapExploreToolController : UiControllerBase
 		if (!CheckUpperSpaceEnoughForRole((IVector)(object)usingInfo.Pos))
 		{
 			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.IllegalExploreToolUsingPos);
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 目标位置空余高度不足", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 目标位置空余高度不足", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
 		if (!CheckOnEntity((IVector)(object)usingInfo.Pos))
 		{
 			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.IllegalExploreToolUsingPos);
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)19, "[MapExploreTool] 临时传送点放置在实体上", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)19, "[MapExploreTool] 临时传送点放置在实体上", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
 		return true;
@@ -782,7 +791,7 @@ public class MapExploreToolController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("UsingInfo", usingInfo);
 				buffer[1] = ("Response", response);
-				instance.Warn((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 服务端检测结果未提示或处理，可能发生了意料之外的错误", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 服务端检测结果未提示或处理，可能发生了意料之外的错误", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -791,7 +800,7 @@ public class MapExploreToolController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("UsingInfo", usingInfo);
 			buffer2[1] = ("Response", response);
-			instance2.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 服务端检测未通过", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 服务端检测未通过", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		OnFinishedUsingMapExploreTool(usingInfo, succeed: false);
 	}
@@ -810,7 +819,7 @@ public class MapExploreToolController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("UsingInfo", usingInfo);
 			buffer[1] = ("Response", response);
-			instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 不请求正式使用探索工具，直接认为执行成功", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 不请求正式使用探索工具，直接认为执行成功", (ReadOnlySpan<(string, object)>)buffer);
 			OnUseExploreToolSuccess(usingInfo, useAgain: true);
 			return true;
 		}
@@ -823,7 +832,7 @@ public class MapExploreToolController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("UsingInfo", usingInfo);
 		buffer[1] = ("useAgain", useAgain);
-		instance.Info((ELogModule)59, (ELogAuthor)64, "[MapExploreTool] 探索工具使用成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)61, (ELogAuthor)64, "[MapExploreTool] 探索工具使用成功", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem.Instance.Emit(EEventName.OnUseMapExploreToolSuccess, usingInfo, useAgain);
 		OnFinishedUsingMapExploreTool(usingInfo, succeed: true);
 	}
@@ -885,7 +894,7 @@ public class MapExploreToolController : UiControllerBase
 			}
 			if (costByPhantomSkillId == null)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)64, $"[MapExploreTool] 查询不到确认框{confirmBoxId}对应的道具", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)64, $"[MapExploreTool] 查询不到确认框{confirmBoxId}对应的道具", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -893,7 +902,7 @@ public class MapExploreToolController : UiControllerBase
 			}
 			if (text == null || !num2.HasValue)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)64, $"[MapExploreTool] 查询不到确认框{confirmBoxId}对应的文本参数", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)64, $"[MapExploreTool] 查询不到确认框{confirmBoxId}对应的文本参数", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -995,7 +1004,7 @@ public class MapExploreToolController : UiControllerBase
 			string nameByPhantomSkillId = RouletteConfig.Instance.GetNameByPhantomSkillId(usingInfo.PhantomSkillId);
 			if (nameByPhantomSkillId == null || nameByPhantomSkillId.Length <= 0)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 查询不到通用提示" + promptId.ToEnumString() + "对应的技能名参数", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 查询不到通用提示" + promptId.ToEnumString() + "对应的技能名参数", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			list.Add(nameByPhantomSkillId);
@@ -1020,7 +1029,7 @@ public class MapExploreToolController : UiControllerBase
 			string itemName = ItemConfig.Instance.GetItemName(itemId);
 			if (itemName == null || itemName.Length <= 0)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 查询不到通用提示" + promptId.ToEnumString() + "对应的道具名参数", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 查询不到通用提示" + promptId.ToEnumString() + "对应的道具名参数", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			list.Add(itemName);
@@ -1038,7 +1047,7 @@ public class MapExploreToolController : UiControllerBase
 			string nameByPhantomSkillId = RouletteConfig.Instance.GetNameByPhantomSkillId(usingInfo.PhantomSkillId);
 			if (nameByPhantomSkillId == null || nameByPhantomSkillId.Length <= 0)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)40, $"[MapExploreTool] 查询不到通用提示{promptId}对应的技能名参数", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)40, $"[MapExploreTool] 查询不到通用提示{promptId}对应的技能名参数", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			list.Add(nameByPhantomSkillId);
@@ -1062,12 +1071,37 @@ public class MapExploreToolController : UiControllerBase
 		}
 	}
 
+	public void CollectiblesDetectionRequest(int id, Action<bool> onResponseCallback)
+	{
+		CollectiblesDetectionRequest val = CollectiblesDetectionRequest.Create();
+		val.Id = id;
+		Net.Instance.Call((ERequestMessageId)18540, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		{
+			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+			CollectiblesDetectionResponse val2 = (CollectiblesDetectionResponse)(object)((msg is CollectiblesDetectionResponse) ? msg : null);
+			if (val2 == null)
+			{
+				onResponseCallback(obj: false);
+			}
+			else if ((int)val2.ErrorCode != 0)
+			{
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)22489);
+				onResponseCallback(obj: false);
+			}
+			else
+			{
+				onResponseCallback(obj: true);
+			}
+		}), 0);
+	}
+
 	private void UseSoundBoxSkillRequest(TExploreToolResponseCallBack callback)
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0013: Expected Obj, but got Unknown
 		UseSoundBoxSkillRequest val = new UseSoundBoxSkillRequest();
-		Net.Instance.Call((ERequestMessageId)15919, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20421, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1079,7 +1113,7 @@ public class MapExploreToolController : UiControllerBase
 			UseSoundBoxSkillResponse val2 = (UseSoundBoxSkillResponse)msg;
 			if ((int)val2.Code != 0 && (int)val2.Code != 1900010)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 22512);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 29857);
 			}
 			else
 			{
@@ -1098,7 +1132,7 @@ public class MapExploreToolController : UiControllerBase
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0013: Expected Obj, but got Unknown
 		AddTreasureBoxSlotRequest val = new AddTreasureBoxSlotRequest();
-		Net.Instance.Call((ERequestMessageId)23884, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22510, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1110,7 +1144,7 @@ public class MapExploreToolController : UiControllerBase
 			AddTreasureBoxSlotResponse val2 = (AddTreasureBoxSlotResponse)msg;
 			if ((int)val2.Code != 0 && (int)val2.Code != 1900015)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 16859);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 19055);
 			}
 			else
 			{
@@ -1127,19 +1161,19 @@ public class MapExploreToolController : UiControllerBase
 
 	public void RemoveTreasureBoxSlotRequest(int markId)
 	{
-		_003C_003Ec__DisplayClass24_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass24_0();
+		_003C_003Ec__DisplayClass25_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass25_0();
 		CS_0024_003C_003E8__locals4.markId = markId;
 		Func<bool> isValidate = () => MapModel.Instance.GetBoxSlotInfoByMarkId(CS_0024_003C_003E8__locals4.markId) != null;
-		Func<UniTask> execute = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass24_0._003C_003CRemoveTreasureBoxSlotRequest_003Eb__1_003Ed))] () =>
+		Func<UniTask> execute = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass25_0._003C_003CRemoveTreasureBoxSlotRequest_003Eb__1_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass24_0._003C_003CRemoveTreasureBoxSlotRequest_003Eb__1_003Ed obj = default;
+			_003C_003Ec__DisplayClass25_0._003C_003CRemoveTreasureBoxSlotRequest_003Eb__1_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals4;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass24_0._003C_003CRemoveTreasureBoxSlotRequest_003Eb__1_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass25_0._003C_003CRemoveTreasureBoxSlotRequest_003Eb__1_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		};
 		MapOperationQueue.RunMapMark(new MapMarkOperation
@@ -1164,7 +1198,7 @@ public class MapExploreToolController : UiControllerBase
 		val.Pos = usingInfo.Pos.ToProtocolVector();
 		val.Rot = usingInfo.Rot.ToProtocolRotator();
 		val.Area = AreaModel.Instance.GetCurrentAreaId();
-		Net.Instance.Call((ERequestMessageId)25491, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16085, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1174,7 +1208,7 @@ public class MapExploreToolController : UiControllerBase
 			AddTemporaryTeleportResponse val2 = (AddTemporaryTeleportResponse)msg;
 			if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 20601);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 15513);
 			}
 			else
 			{
@@ -1194,7 +1228,7 @@ public class MapExploreToolController : UiControllerBase
 		//IL_0013: Expected Obj, but got Unknown
 		RemoveTemporaryTeleportRequest val = new RemoveTemporaryTeleportRequest();
 		val.TemporaryTeleportId = temporaryTeleportId;
-		Net.Instance.Call((ERequestMessageId)22106, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21399, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1203,7 +1237,7 @@ public class MapExploreToolController : UiControllerBase
 			RemoveTemporaryTeleportResponse val2 = (RemoveTemporaryTeleportResponse)msg;
 			if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 28735);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 27087);
 			}
 			else
 			{
@@ -1212,16 +1246,16 @@ public class MapExploreToolController : UiControllerBase
 		}), 0);
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckUseSoundBoxSkillRequestAsync_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CCheckUseSoundBoxSkillRequestAsync_003Ed__28))]
 	public UniTask<IExploreToolResponse> CheckUseSoundBoxSkillRequestAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckUseSoundBoxSkillRequestAsync_003Ed__27 obj = default;
+		_003CCheckUseSoundBoxSkillRequestAsync_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IExploreToolResponse>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckUseSoundBoxSkillRequestAsync_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckUseSoundBoxSkillRequestAsync_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

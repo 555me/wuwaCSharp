@@ -15,25 +15,41 @@ public class SkipTaskAdventureGuideNew : global::SkipTask
 		string childViewName = value.ChildViewName;
 		string s = (string)data[1];
 		string s2 = (string)data[2];
-		EUiTabViewName eUiTabViewName = new EUiTabViewName(childViewName);
-		if (UiManager.Instance.IsViewShow(EUiViewName.AdventureGuideView) && AdventureGuideModel.Instance.CurrentGuideTabName == eUiTabViewName)
-		{
-			GenericPromptController.Instance.ShowPromptByCode("IsInView");
-			Finish();
-			return;
-		}
 		int num = int.Parse(s);
-		int result = 0;
-		int.TryParse(s2, out result);
+		int.TryParse(s2, out var result);
+		EUiTabViewName eUiTabViewName = new EUiTabViewName(childViewName);
+		AdventureGuideViewOpenData adventureGuideViewOpenData = new AdventureGuideViewOpenData
+		{
+			OpenTabViewName = eUiTabViewName
+		};
+		if (eUiTabViewName == EUiTabViewName.RoleTeachingView)
+		{
+			if (num == 62)
+			{
+				adventureGuideViewOpenData.RoleTeachingTab = ERoleTeachingTab.BasicTraining;
+			}
+		}
+		else
+		{
+			adventureGuideViewOpenData.OpenParam = num;
+			adventureGuideViewOpenData.JumpToGridId = result;
+		}
+		if (UiManager.Instance.IsViewShow(EUiViewName.AdventureGuideView))
+		{
+			EUiTabViewName? currentGuideTabName = AdventureGuideModel.Instance.CurrentGuideTabName;
+			EUiTabViewName eUiTabViewName2 = eUiTabViewName;
+			if (currentGuideTabName.HasValue && currentGuideTabName.GetValueOrDefault() == eUiTabViewName2 && eUiTabViewName != EUiTabViewName.RoleTeachingView)
+			{
+				GenericPromptController.Instance.ShowPromptByCode("IsInView");
+				Finish();
+				return;
+			}
+		}
 		if (eUiTabViewName == EUiTabViewName.NewSoundAreaView && !AdventureGuideModel.Instance.CheckTargetDungeonTypeCanShow((EDungeonType)num))
 		{
 			GenericPromptController.Instance.ShowPromptByCode("NotOpen");
 			return;
 		}
-		AdventureGuideViewOpenData adventureGuideViewOpenData = new AdventureGuideViewOpenData();
-		adventureGuideViewOpenData.OpenTabViewName = eUiTabViewName;
-		adventureGuideViewOpenData.OpenParam = num;
-		adventureGuideViewOpenData.JumpToGridId = result;
 		AdventureGuideController.Instance.OpenGuideViewWithOpenData(adventureGuideViewOpenData, (bool success, int viewId) =>
 		{
 			Finish();

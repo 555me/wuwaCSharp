@@ -13,13 +13,13 @@ public sealed class DangoBrawlFighterAttrChangeNotify : IMessage<DangoBrawlFight
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FighterUIdFieldNumber = 10;
+	public const int FighterUIdFieldNumber = 3;
 
 	private int fighterUId_;
 
-	public const int FinalAttrsFieldNumber = 14;
+	public const int FinalAttrsFieldNumber = 12;
 
-	private static readonly Codec<int, int> _map_finalAttrs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 114u);
+	private static readonly Codec<int, int> _map_finalAttrs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
 
 	private readonly MapField<int, int> finalAttrs_ = new MapField<int, int>();
 
@@ -144,7 +144,7 @@ public sealed class DangoBrawlFighterAttrChangeNotify : IMessage<DangoBrawlFight
 	{
 		if (FighterUId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(FighterUId);
 		}
 		finalAttrs_.WriteTo(ref output, _map_finalAttrs_codec);
@@ -205,10 +205,10 @@ public sealed class DangoBrawlFighterAttrChangeNotify : IMessage<DangoBrawlFight
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 24u:
 				FighterUId = input.ReadInt32();
 				break;
-			case 114u:
+			case 98u:
 				finalAttrs_.AddEntriesFrom(ref input, _map_finalAttrs_codec);
 				break;
 			}

@@ -15,4 +15,8 @@ public class PerfExceedTopAssetInfo
 	public int i_active;
 
 	public int i_scalability;
+
+	public int? i_max_instance_particles;
+
+	public int? i_max_instance_emitters;
 }

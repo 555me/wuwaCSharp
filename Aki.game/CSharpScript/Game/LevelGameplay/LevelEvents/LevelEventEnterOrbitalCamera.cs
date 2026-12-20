@@ -17,18 +17,50 @@ public class LevelEventEnterOrbitalCamera(int id) : LevelEventBase(id)
 
 	public override void ExecuteNew(ActionParams inParams, GeneralContext context, int? actionId = null)
 	{
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f7: Expected Obj, but got Unknown
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
 			FinishExecute(value: false);
 			return;
 		}
 		EnterOrbitalCamera val = (EnterOrbitalCamera)(object)((inParams is EnterOrbitalCamera) ? inParams : null);
-		IEnterOrbitalCameraControlByMove option = val.Option;
-		IEntityData? entityData = CreatureModel.Instance.GetEntityData(option.BegEntity);
+		IEnterOrbitalCameraType option = val.Option;
+		IEnterOrbitalCameraControlBySpline val2 = (IEnterOrbitalCameraControlBySpline)(object)((option is IEnterOrbitalCameraControlBySpline) ? option : null);
+		if (val2 == null)
+		{
+			IEnterOrbitalCameraControlByMove val3 = (IEnterOrbitalCameraControlByMove)(object)((option is IEnterOrbitalCameraControlByMove) ? option : null);
+			if (val3 != null)
+			{
+				EnterControlByMove(val3, val.IsDisableControlCamera == true);
+				return;
+			}
+			Log instance = Log.Instance;
+			IEnterOrbitalCameraType option2 = val.Option;
+			(string, object) reference = ("Type", (option2 != null) ? new Nullable(option2.Type) : ((Nullable)null));
+			instance.Error((ELogModule)122, (ELogAuthor)104, "EnterOrbitalCamera 不支持的控制方式", new ReadOnlySpan<(string, object)>(in reference));
+		}
+		else
+		{
+			EnterControlBySpline(val2);
+		}
+	}
+
+	private static void EnterControlBySpline(IEnterOrbitalCameraControlBySpline option)
+	{
+		FightCameraLogicComponent? fightCameraLogicComponent = CameraController.Instance.MainModel.FightCamera?.LogicComponent;
+		if (fightCameraLogicComponent == null || !fightCameraLogicComponent.EnterDynamicCamera(option.StartSpline, 0.5f))
+		{
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)104, "EnterOrbitalCamera 进入动态相机失败", new ReadOnlySpan<(string, object)>(("StartSpline", (object)option.StartSpline)));
+		}
+	}
+
+	private void EnterControlByMove(IEnterOrbitalCameraControlByMove enterOrbitalCameraControlByMove, bool isDisableControlCamera)
+	{
+		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ca: Expected Obj, but got Unknown
+		IEntityData? entityData = CreatureModel.Instance.GetEntityData(enterOrbitalCameraControlByMove.BegEntity);
 		object obj;
 		if (entityData == null)
 		{
@@ -39,14 +71,14 @@ public class LevelEventEnterOrbitalCamera(int id) : LevelEventBase(id)
 			ITransform transform = entityData.Transform;
 			obj = ((transform != null) ? transform.Pos : null);
 		}
-		VectorInfo val2 = (VectorInfo)obj;
-		if (val2 == null)
+		VectorInfo val = (VectorInfo)obj;
+		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)6, "EnterOrbitalCamera 缺少起点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)6, "EnterOrbitalCamera 缺少起点", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		BeginPoint.Set(((double?)val2.X) ?? 0.0, ((double?)val2.Y) ?? 0.0, ((double?)val2.Z) ?? 0.0);
-		IEntityData? entityData2 = CreatureModel.Instance.GetEntityData(option.EndEntity);
+		BeginPoint.Set(((double?)val.X) ?? 0.0, ((double?)val.Y) ?? 0.0, ((double?)val.Z) ?? 0.0);
+		IEntityData? entityData2 = CreatureModel.Instance.GetEntityData(enterOrbitalCameraControlByMove.EndEntity);
 		object obj2;
 		if (entityData2 == null)
 		{
@@ -57,23 +89,23 @@ public class LevelEventEnterOrbitalCamera(int id) : LevelEventBase(id)
 			ITransform transform2 = entityData2.Transform;
 			obj2 = ((transform2 != null) ? transform2.Pos : null);
 		}
-		VectorInfo val3 = (VectorInfo)obj2;
-		if (val3 == null)
+		VectorInfo val2 = (VectorInfo)obj2;
+		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)6, "EnterOrbitalCamera 缺少终点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)6, "EnterOrbitalCamera 缺少终点", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		EndPoint.Set(((double?)val3.X) ?? 0.0, ((double?)val3.Y) ?? 0.0, ((double?)val3.Z) ?? 0.0);
-		if (val.IsDisableControlCamera == true)
+		EndPoint.Set(((double?)val2.X) ?? 0.0, ((double?)val2.Y) ?? 0.0, ((double?)val2.Z) ?? 0.0);
+		if (isDisableControlCamera)
 		{
-			PlotModel.Instance.PlotProgressSequence.Play(option.LevelSequence, BeginPoint, EndPoint, IFloatingSubtitleLanguageDiff.CreateFromSetValue(new IFloatingSubtitleLanguageDiff_SetValue
+			PlotModel.Instance.PlotProgressSequence.Play(enterOrbitalCameraControlByMove.LevelSequence, BeginPoint, EndPoint, IFloatingSubtitleLanguageDiff.CreateFromSetValue(new IFloatingSubtitleLanguageDiff_SetValue
 			{
 				Type = (EPreprocessOperation)0
 			}));
 		}
 		else
 		{
-			CameraController.Instance.MainModel.OrbitalCamera.PlayerComponent.PlayCameraOrbitalPath(option.LevelSequence, BeginPoint, EndPoint, option.BlendInTime, option.BlendOutTime);
+			CameraController.Instance.MainModel.OrbitalCamera.PlayerComponent.PlayCameraOrbitalPath(enterOrbitalCameraControlByMove.LevelSequence, BeginPoint, EndPoint, enterOrbitalCameraControlByMove.BlendInTime, enterOrbitalCameraControlByMove.BlendOutTime);
 		}
 	}
 

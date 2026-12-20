@@ -8,6 +8,12 @@ namespace Aki.Protocol;
 
 public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEquatable<MoveSplineConfig>, IDeepCloneable<MoveSplineConfig>, IBufferMessage
 {
+	public enum MoveOneofCase
+	{
+		None = 0,
+		FrontAxleTracking = 6
+	}
+
 	private UnknownFieldSet _unknownFields;
 
 	private int _hasBits0;
@@ -41,6 +47,12 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 	private static readonly bool IsCircleDefaultValue;
 
 	private bool isCircle_;
+
+	public const int FrontAxleTrackingFieldNumber = 6;
+
+	private object move_;
+
+	private MoveOneofCase moveCase_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -165,6 +177,29 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	public bool HasIsCircle => (_hasBits0 & 0x10) != 0;
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public FrontAxleTrackingSplineMovePb FrontAxleTracking
+	{
+		get
+		{
+			if (moveCase_ != MoveOneofCase.FrontAxleTracking)
+			{
+				return null;
+			}
+			return (FrontAxleTrackingSplineMovePb)move_;
+		}
+		set
+		{
+			move_ = value;
+			moveCase_ = ((value != null) ? MoveOneofCase.FrontAxleTracking : MoveOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public MoveOneofCase MoveCase => moveCase_;
+
 	public static MoveSplineConfig Create()
 	{
 		return new MoveSplineConfig();
@@ -187,6 +222,10 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 		isLookDir_ = other.isLookDir_;
 		cycleCount_ = other.cycleCount_;
 		isCircle_ = other.isCircle_;
+		if (other.MoveCase == MoveOneofCase.FrontAxleTracking)
+		{
+			FrontAxleTracking = other.FrontAxleTracking.Clone();
+		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -234,6 +273,14 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public void ClearMove()
+	{
+		moveCase_ = MoveOneofCase.None;
+		move_ = null;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public override bool Equals(object other)
 	{
 		return Equals(other as MoveSplineConfig);
@@ -271,6 +318,14 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 		{
 			return false;
 		}
+		if (!object.Equals(FrontAxleTracking, other.FrontAxleTracking))
+		{
+			return false;
+		}
+		if (MoveCase != other.MoveCase)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -299,6 +354,11 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 		{
 			num ^= IsCircle.GetHashCode();
 		}
+		if (moveCase_ == MoveOneofCase.FrontAxleTracking)
+		{
+			num ^= FrontAxleTracking.GetHashCode();
+		}
+		num ^= (int)moveCase_;
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -349,6 +409,11 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 			output.WriteRawTag((byte)40);
 			output.WriteBool(IsCircle);
 		}
+		if (moveCase_ == MoveOneofCase.FrontAxleTracking)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)FrontAxleTracking);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -380,6 +445,10 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 		{
 			num += 2;
 		}
+		if (moveCase_ == MoveOneofCase.FrontAxleTracking)
+		{
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)FrontAxleTracking);
+		}
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -391,30 +460,39 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	public void MergeFrom(MoveSplineConfig other)
 	{
-		if (other != null)
+		if (other == null)
 		{
-			if (other.HasStartPointIndex)
-			{
-				StartPointIndex = other.StartPointIndex;
-			}
-			if (other.HasEndPointIndex)
-			{
-				EndPointIndex = other.EndPointIndex;
-			}
-			if (other.HasIsLookDir)
-			{
-				IsLookDir = other.IsLookDir;
-			}
-			if (other.HasCycleCount)
-			{
-				CycleCount = other.CycleCount;
-			}
-			if (other.HasIsCircle)
-			{
-				IsCircle = other.IsCircle;
-			}
-			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+			return;
 		}
+		if (other.HasStartPointIndex)
+		{
+			StartPointIndex = other.StartPointIndex;
+		}
+		if (other.HasEndPointIndex)
+		{
+			EndPointIndex = other.EndPointIndex;
+		}
+		if (other.HasIsLookDir)
+		{
+			IsLookDir = other.IsLookDir;
+		}
+		if (other.HasCycleCount)
+		{
+			CycleCount = other.CycleCount;
+		}
+		if (other.HasIsCircle)
+		{
+			IsCircle = other.IsCircle;
+		}
+		if (other.MoveCase == MoveOneofCase.FrontAxleTracking)
+		{
+			if (FrontAxleTracking == null)
+			{
+				FrontAxleTracking = new FrontAxleTrackingSplineMovePb();
+			}
+			FrontAxleTracking.MergeFrom(other.FrontAxleTracking);
+		}
+		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
 	[DebuggerNonUserCode]
@@ -451,6 +529,17 @@ public sealed class MoveSplineConfig : IMessage<MoveSplineConfig>, IMessage, IEq
 			case 40u:
 				IsCircle = input.ReadBool();
 				break;
+			case 50u:
+			{
+				FrontAxleTrackingSplineMovePb frontAxleTrackingSplineMovePb = new FrontAxleTrackingSplineMovePb();
+				if (moveCase_ == MoveOneofCase.FrontAxleTracking)
+				{
+					frontAxleTrackingSplineMovePb.MergeFrom(FrontAxleTracking);
+				}
+				input.ReadMessage((IMessage)(object)frontAxleTrackingSplineMovePb);
+				FrontAxleTracking = frontAxleTrackingSplineMovePb;
+				break;
+			}
 			}
 		}
 	}

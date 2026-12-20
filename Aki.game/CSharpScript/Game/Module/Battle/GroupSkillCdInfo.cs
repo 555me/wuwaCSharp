@@ -123,6 +123,51 @@ public class GroupSkillCdInfo
 		return true;
 	}
 
+	public bool StartTargetCd(int skillId, float targetCd, float cdProportion, EntityHandle? handle, CharacterSkillCdComponent cdComp, IReadOnlyList<ESkillGenre> skillGenres)
+	{
+		EntityHandle = handle;
+		if (!SkillCdInfoMap.TryGetValue(skillId, out SkillCdInfo _))
+		{
+			return false;
+		}
+		float num = cdComp.CalcExtraEffectCd(targetCd, skillId, skillGenres) * cdProportion;
+		if (num <= 0f)
+		{
+			Log.Instance.Info((ELogModule)35, (ELogAuthor)17, "新技能CD为0，不作修改", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
+			return true;
+		}
+		if (IsInCd())
+		{
+			if (CurRemainingCd >= num)
+			{
+				Log.Instance.Info((ELogModule)35, (ELogAuthor)17, "新技能CD小于当前剩余CD，不作修改", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
+				return true;
+			}
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("skillId", skillId);
+			buffer[1] = ("newCd", num);
+			instance.Info((ELogModule)35, (ELogAuthor)17, "当前处于技能CD中，修改为新的技能CD", (ReadOnlySpan<(string, object)>)buffer);
+			ChangeSkillCd(num);
+			EventSystem.Instance.Emit(EEventName.CharSkillRemainCdChanged, this);
+			return true;
+		}
+		if (RemainingCount <= 0)
+		{
+			Log.Instance.Info((ELogModule)35, (ELogAuthor)17, "该技能没有使用次数，不能修改CD", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
+			return false;
+		}
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+		buffer2[0] = ("skillId", skillId);
+		buffer2[1] = ("newCd", num);
+		instance2.Info((ELogModule)35, (ELogAuthor)17, "当前不在技能CD中，进入指定技能CD", (ReadOnlySpan<(string, object)>)buffer2);
+		StartSkillCdTimer(skillId, num);
+		RemainingCount--;
+		OnCountChanged();
+		return true;
+	}
+
 	private void OnDelayFinish(float delta)
 	{
 		SkillDelayTimer = null;

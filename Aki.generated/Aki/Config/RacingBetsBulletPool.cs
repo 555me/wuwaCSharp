@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RacingBetsBulletPool : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BulletPoolCache;
+	private Dictionary<int, int>? BulletPoolCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -135,13 +134,7 @@ public struct RacingBetsBulletPool : IFlatbufferObject
 	{
 		if (BulletPoolCache == null)
 		{
-			BulletPoolCache = BulletPoolIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BulletPoolCache = BulletPoolIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBulletPoolFrozenDict()
-	{
-		EnsureBulletPoolCacheIfNeeded();
-		return BulletPoolCache;
 	}
 }

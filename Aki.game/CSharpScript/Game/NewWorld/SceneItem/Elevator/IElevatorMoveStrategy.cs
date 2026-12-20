@@ -15,6 +15,8 @@ public interface IElevatorMoveStrategy
 
 	void OnEnterMovePhase();
 
+	void OnMovePaused();
+
 	void TickMove(float deltaSeconds);
 
 	void CheckAndFinishMove(Action onMoveArrived);

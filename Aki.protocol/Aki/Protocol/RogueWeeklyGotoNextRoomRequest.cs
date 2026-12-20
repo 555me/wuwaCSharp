@@ -11,7 +11,7 @@ public sealed class RogueWeeklyGotoNextRoomRequest : IMessage<RogueWeeklyGotoNex
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfirmFieldNumber = 14;
+	public const int ConfirmFieldNumber = 10;
 
 	private bool confirm_;
 
@@ -126,7 +126,7 @@ public sealed class RogueWeeklyGotoNextRoomRequest : IMessage<RogueWeeklyGotoNex
 	{
 		if (Confirm)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(Confirm);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueWeeklyGotoNextRoomRequest : IMessage<RogueWeeklyGotoNex
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

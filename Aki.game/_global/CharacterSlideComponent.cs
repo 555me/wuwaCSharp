@@ -126,6 +126,9 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 	private readonly Vector SkiDirection = Vector.Create();
 
 	[StaticVariableRuleIgnore]
+	private static readonly HashSet<ECharMoveState> SkipSlideMoveStates;
+
+	[StaticVariableRuleIgnore]
 	private static readonly int[] DisableTags;
 
 	private bool SkiNeedSetBase;
@@ -174,6 +177,16 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 
 	static CharacterSlideComponent()
 	{
+		SkipSlideMoveStates = new HashSet<ECharMoveState>
+		{
+			ECharMoveState.Glide,
+			ECharMoveState.Soar,
+			ECharMoveState.Diving,
+			ECharMoveState.MechHover,
+			ECharMoveState.MechHoverMoving,
+			ECharMoveState.MechHoverMoveStop,
+			ECharMoveState.MechJetFlight
+		};
 		DisableTags = new int[3]
 		{
 			GameplayTagDefine.EGameplayTagId["行为状态.动作状态.受击"],
@@ -350,7 +363,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 				});
 			}
 			ExitSlideThisFrame = true;
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)51, "滑雪中断", new ReadOnlySpan<(string, object)>(("Type", (object)num)));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)51, "滑雪中断", new ReadOnlySpan<(string, object)>(("Type", (object)num)));
 		}
 		if (!CheckSkiException(delta))
 		{
@@ -361,7 +374,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Angle", Math.Acos(Vector.DotProduct(GroundNormal, ActorComp.MoveComp.GravityUp)));
 				buffer[1] = ("MoveDelta", Vector.Dist(ActorComp.LastActorLocation, TmpVector));
-				instance.Warn((ELogModule)83, (ELogAuthor)51, "检测到异常，退出滑雪模式", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)85, (ELogAuthor)51, "检测到异常，退出滑雪模式", (ReadOnlySpan<(string, object)>)buffer);
 				ExitSkiMode();
 			}
 		}
@@ -424,7 +437,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 		}
 		if (tmpVector2.ContainsNaN())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)51, "滑雪输入中有NaN", new ReadOnlySpan<(string, object)>(("Input", (object)tmpVector2)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)51, "滑雪输入中有NaN", new ReadOnlySpan<(string, object)>(("Input", (object)tmpVector2)));
 		}
 		tmpVector4.DeepCopy(ActorComp.ActorVelocityProxy);
 		if (!tmpVector4.Normalize(9.99999993922529E-09))
@@ -555,7 +568,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 		}
 		if (TmpVector.ContainsNaN())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "Slide speed has NaN", new ReadOnlySpan<(string, object)>(("velocity", (object)TmpVector)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "Slide speed has NaN", new ReadOnlySpan<(string, object)>(("velocity", (object)TmpVector)));
 		}
 		float num7;
 		float num8;
@@ -684,9 +697,9 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 
 	protected override void OnTick(float delta)
 	{
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		CharacterActorComponent? actorComp = ActorComp;
-		if (actorComp == null || !actorComp.IsMoveAutonomousProxy || UnifiedStateComp.MoveState == ECharMoveState.Glide || UnifiedStateComp.MoveState == ECharMoveState.Soar || MoveComp.IsJump || UnifiedStateComp.PositionState == ECharPositionState.Ride)
+		if (actorComp == null || !actorComp.IsMoveAutonomousProxy || SkipSlideMoveStates.Contains(UnifiedStateComp.MoveState) || MoveComp.IsJump || UnifiedStateComp.PositionState == ECharPositionState.Ride)
 		{
 			return;
 		}
@@ -1287,7 +1300,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 		LevelPlaySwitchSportModeRequest val = LevelPlaySwitchSportModeRequest.Create();
 		val.OldSportMode = (ELevelPlaySportMode)0;
 		val.NewSportMode = (ELevelPlaySportMode)1;
-		Net.Instance.Call((ERequestMessageId)23163, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26408, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1295,7 +1308,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 			LevelPlaySwitchSportModeResponse val2 = (LevelPlaySwitchSportModeResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				Log.Instance.Warn((ELogModule)83, (ELogAuthor)51, "请求切换滑雪模式失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)85, (ELogAuthor)51, "请求切换滑雪模式失败", default(ReadOnlySpan<(string, object)>));
 				ExitSkiMode(sync: false);
 			}
 		}), 0);
@@ -1306,7 +1319,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 		LevelPlaySwitchSportModeRequest val = LevelPlaySwitchSportModeRequest.Create();
 		val.OldSportMode = (ELevelPlaySportMode)1;
 		val.NewSportMode = (ELevelPlaySportMode)0;
-		Net.Instance.Call((ERequestMessageId)23163, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)26408, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private void ApplySkiSpecialSettings()
@@ -1367,7 +1380,7 @@ public class CharacterSlideComponent : EntityComponent, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("DaPath", skiConfig);
 			buffer[1] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)83, (ELogAuthor)51, "获取滑雪参数DA失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)51, "获取滑雪参数DA失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		SkiConfig = new SkiParams(bP_SkiConfig_C);

@@ -34,11 +34,6 @@ public struct ISetForceLock : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetForceLock GetRootAsISetForceLock(ByteBuffer _bb)
 	{
 		return GetRootAsISetForceLock(_bb, default);
@@ -60,60 +55,5 @@ public struct ISetForceLock : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetForceLock> CreateISetForceLock(FlatBufferBuilder builder, int EntityId = 0, bool IsLocked = false)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddIsLocked(builder, IsLocked);
-		return EndISetForceLock(builder);
-	}
-
-	public static void StartISetForceLock(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddIsLocked(FlatBufferBuilder builder, bool isLocked)
-	{
-		builder.AddBool(1, isLocked, false);
-	}
-
-	public static Offset<ISetForceLock> EndISetForceLock(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetForceLock>(builder.EndTable());
-	}
-
-	public ISetForceLockT UnPack()
-	{
-		ISetForceLockT setForceLockT = new ISetForceLockT();
-		UnPackTo(setForceLockT);
-		return setForceLockT;
-	}
-
-	public void UnPackTo(ISetForceLockT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.IsLocked = IsLocked;
-	}
-
-	public static Offset<ISetForceLock> Pack(FlatBufferBuilder builder, ISetForceLockT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetForceLock(builder, _o.EntityId, _o.IsLocked);
 	}
 }

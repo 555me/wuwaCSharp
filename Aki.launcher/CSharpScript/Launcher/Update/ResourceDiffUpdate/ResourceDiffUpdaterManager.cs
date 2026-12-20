@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.DiffPatch.Update;
 using CSharpScript.Launcher.Platform;
 using CSharpScript.Launcher.Ui.HotFix;
@@ -20,7 +19,7 @@ public class ResourceDiffUpdaterManager : Singleton
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CApplyDecision_003Ed__24 : IAsyncStateMachine
+	private struct _003CApplyDecision_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -99,7 +98,7 @@ public class ResourceDiffUpdaterManager : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CApplyDecision_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CApplyDecision_003Ed__23>(ref val, ref this);
 						return;
 					}
 				}
@@ -143,7 +142,7 @@ public class ResourceDiffUpdaterManager : Singleton
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CApplyDecision_003Ed__24>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CApplyDecision_003Ed__23>(ref val, ref this);
 							return;
 						}
 						goto IL_0360;
@@ -197,7 +196,7 @@ public class ResourceDiffUpdaterManager : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckOptionalPacks_003Ed__23 : IAsyncStateMachine
+	private struct _003CCheckOptionalPacks_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -268,7 +267,7 @@ public class ResourceDiffUpdaterManager : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckOptionalPacks_003Ed__23>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckOptionalPacks_003Ed__22>(ref val, ref this);
 						return;
 					}
 					goto IL_033a;
@@ -326,7 +325,7 @@ public class ResourceDiffUpdaterManager : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInit_003Ed__22 : IAsyncStateMachine
+	private struct _003CInit_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -378,7 +377,7 @@ public class ResourceDiffUpdaterManager : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInit_003Ed__22>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInit_003Ed__21>(ref val, ref this);
 						return;
 					}
 					goto IL_00a4;
@@ -413,8 +412,6 @@ public class ResourceDiffUpdaterManager : Singleton
 			this.SetStateMachine(stateMachine);
 		}
 	}
-
-	private const string OPTIONAL_RESOURCE_DOWNLOAD_GRAY_BOX = "OptionalResourceDownloadGrayBox";
 
 	private const long MB_SIZE = 1048576L;
 
@@ -588,49 +585,49 @@ public class ResourceDiffUpdaterManager : Singleton
 		Context.Positions = new List<ResourcePackagePositionData> { resourcePackagePositionData };
 	}
 
-	[AsyncStateMachine(typeof(_003CInit_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CInit_003Ed__21))]
 	public UniTask Init()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInit_003Ed__22 obj = default;
+		_003CInit_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInit_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInit_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckOptionalPacks_003Ed__23))]
+	[AsyncStateMachine(typeof(_003CCheckOptionalPacks_003Ed__22))]
 	public UniTask CheckOptionalPacks(DiffUpdate diffUpdate, HotFixManager viewMgr)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckOptionalPacks_003Ed__23 obj = default;
+		_003CCheckOptionalPacks_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.diffUpdate = diffUpdate;
 		obj.viewMgr = viewMgr;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckOptionalPacks_003Ed__23>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckOptionalPacks_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CApplyDecision_003Ed__24))]
+	[AsyncStateMachine(typeof(_003CApplyDecision_003Ed__23))]
 	private UniTask ApplyDecision(DiffUpdate diffUpdate, HotFixManager viewMgr)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CApplyDecision_003Ed__24 obj = default;
+		_003CApplyDecision_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.diffUpdate = diffUpdate;
 		obj.viewMgr = viewMgr;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CApplyDecision_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003CApplyDecision_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -754,11 +751,7 @@ public class ResourceDiffUpdaterManager : Singleton
 		LauncherLog.Instance.Info($"PlatformType : {CSharpScript.Launcher.Platform.Platform.Instance.Type}, EnableOptionalPackage: {flag}", default(ReadOnlySpan<(string, object)>));
 		if (flag)
 		{
-			if (UKuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController.Instance.GetPublicValue("UseSDK") == "1")
-			{
-				return BaseConfigController.Instance.CheckGrayBoxHitByDeviceId("OptionalResourceDownloadGrayBox", UKuroSDKManager.GetBasicInfo().DeviceId);
-			}
-			LauncherLog.Instance.Info("Optional package 灰度检查: SDK未启用, 灰度命中", default(ReadOnlySpan<(string, object)>));
+			LauncherLog.Instance.Info("Optional package 分包默认开启", default(ReadOnlySpan<(string, object)>));
 			return true;
 		}
 		LauncherLog.Instance.Info("Optional package not enabled, skipping gray box check", default(ReadOnlySpan<(string, object)>));

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,17 +9,17 @@ public struct RogueResBond : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? BattleEffectCache;
+	private Dictionary<int, IntArray>? BattleEffectCache;
 
-	private FrozenDictionary<int, int>? ExploreEffectCache;
+	private Dictionary<int, int>? ExploreEffectCache;
 
-	private FrozenDictionary<int, int>? LinkEffectCache;
+	private Dictionary<int, int>? LinkEffectCache;
 
-	private FrozenDictionary<int, string>? LinkEffectDescCache;
+	private Dictionary<int, string>? LinkEffectDescCache;
 
-	private FrozenDictionary<int, string>? LinkEffectDescParamCache;
+	private Dictionary<int, string>? LinkEffectDescParamCache;
 
-	private FrozenDictionary<int, int>? StarMapCache;
+	private Dictionary<int, int>? StarMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -684,7 +683,7 @@ public struct RogueResBond : IFlatbufferObject
 	{
 		if (BattleEffectCache == null)
 		{
-			BattleEffectCache = BattleEffectIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			BattleEffectCache = BattleEffectIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -692,7 +691,7 @@ public struct RogueResBond : IFlatbufferObject
 	{
 		if (ExploreEffectCache == null)
 		{
-			ExploreEffectCache = ExploreEffectIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ExploreEffectCache = ExploreEffectIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -700,7 +699,7 @@ public struct RogueResBond : IFlatbufferObject
 	{
 		if (LinkEffectCache == null)
 		{
-			LinkEffectCache = LinkEffectIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			LinkEffectCache = LinkEffectIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -708,7 +707,7 @@ public struct RogueResBond : IFlatbufferObject
 	{
 		if (LinkEffectDescCache == null)
 		{
-			LinkEffectDescCache = LinkEffectDescIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			LinkEffectDescCache = LinkEffectDescIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -716,7 +715,7 @@ public struct RogueResBond : IFlatbufferObject
 	{
 		if (LinkEffectDescParamCache == null)
 		{
-			LinkEffectDescParamCache = LinkEffectDescParamIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			LinkEffectDescParamCache = LinkEffectDescParamIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -724,43 +723,7 @@ public struct RogueResBond : IFlatbufferObject
 	{
 		if (StarMapCache == null)
 		{
-			StarMapCache = StarMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			StarMapCache = StarMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetBattleEffectFrozenDict()
-	{
-		EnsureBattleEffectCacheIfNeeded();
-		return BattleEffectCache;
-	}
-
-	public FrozenDictionary<int, int> GetExploreEffectFrozenDict()
-	{
-		EnsureExploreEffectCacheIfNeeded();
-		return ExploreEffectCache;
-	}
-
-	public FrozenDictionary<int, int> GetLinkEffectFrozenDict()
-	{
-		EnsureLinkEffectCacheIfNeeded();
-		return LinkEffectCache;
-	}
-
-	public FrozenDictionary<int, string> GetLinkEffectDescFrozenDict()
-	{
-		EnsureLinkEffectDescCacheIfNeeded();
-		return LinkEffectDescCache;
-	}
-
-	public FrozenDictionary<int, string> GetLinkEffectDescParamFrozenDict()
-	{
-		EnsureLinkEffectDescParamCacheIfNeeded();
-		return LinkEffectDescParamCache;
-	}
-
-	public FrozenDictionary<int, int> GetStarMapFrozenDict()
-	{
-		EnsureStarMapCacheIfNeeded();
-		return StarMapCache;
 	}
 }

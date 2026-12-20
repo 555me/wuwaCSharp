@@ -21,11 +21,6 @@ public struct ISetPlayerOperationRestriction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetPlayerOperationRestriction GetRootAsISetPlayerOperationRestriction(ByteBuffer _bb)
 	{
 		return GetRootAsISetPlayerOperationRestriction(_bb, default);
@@ -47,53 +42,5 @@ public struct ISetPlayerOperationRestriction : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetPlayerOperationRestriction> CreateISetPlayerOperationRestriction(FlatBufferBuilder builder, EPlayerOperationType Type = EPlayerOperationType.EnableAll)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISetPlayerOperationRestriction(builder);
-	}
-
-	public static void StartISetPlayerOperationRestriction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPlayerOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISetPlayerOperationRestriction> EndISetPlayerOperationRestriction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetPlayerOperationRestriction>(builder.EndTable());
-	}
-
-	public ISetPlayerOperationRestrictionT UnPack()
-	{
-		ISetPlayerOperationRestrictionT setPlayerOperationRestrictionT = new ISetPlayerOperationRestrictionT();
-		UnPackTo(setPlayerOperationRestrictionT);
-		return setPlayerOperationRestrictionT;
-	}
-
-	public void UnPackTo(ISetPlayerOperationRestrictionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISetPlayerOperationRestriction> Pack(FlatBufferBuilder builder, ISetPlayerOperationRestrictionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetPlayerOperationRestriction(builder, _o.Type);
 	}
 }

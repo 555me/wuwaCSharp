@@ -17,7 +17,7 @@ public class PianoGameplayModel : ModelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadSplitScreenMaterial_003Ed__47 : IAsyncStateMachine
+	private struct _003CLoadSplitScreenMaterial_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -80,7 +80,7 @@ public class PianoGameplayModel : ModelBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenMaterial_003Ed__47>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenMaterial_003Ed__44>(ref val, ref this);
 							return;
 						}
 						goto IL_00a7;
@@ -110,7 +110,7 @@ public class PianoGameplayModel : ModelBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenMaterial_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenMaterial_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_017b;
@@ -154,7 +154,7 @@ public class PianoGameplayModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadSplitScreenSource_003Ed__46 : IAsyncStateMachine
+	private struct _003CLoadSplitScreenSource_003Ed__43 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -217,7 +217,7 @@ public class PianoGameplayModel : ModelBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenSource_003Ed__46>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenSource_003Ed__43>(ref val, ref this);
 							return;
 						}
 						goto IL_00a7;
@@ -247,7 +247,7 @@ public class PianoGameplayModel : ModelBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenSource_003Ed__46>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenSource_003Ed__43>(ref val, ref this);
 						return;
 					}
 					goto IL_017b;
@@ -321,8 +321,6 @@ public class PianoGameplayModel : ModelBase
 
 	private int? GameplayEntityIdInternal;
 
-	private bool IsInPianoGameplayInternal;
-
 	public readonly List<PianoQteBtnItem> BtnPianoItemList = new List<PianoQteBtnItem>();
 
 	private EPianoGameplayStage GameplayStageInternal;
@@ -366,8 +364,6 @@ public class PianoGameplayModel : ModelBase
 		}
 	}
 
-	public bool IsInPianoGameplay => IsInPianoGameplayInternal;
-
 	public static PianoGameplayModel Instance => _Instance;
 
 	public void LoadPianoGameplaySetting()
@@ -378,7 +374,7 @@ public class PianoGameplayModel : ModelBase
 		}
 		IsPianoGameplaySettingLoading = true;
 		int generation = PianoGameplaySettingLoadGeneration;
-		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)29), (Action)(() =>
+		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)33), (Action)(() =>
 		{
 			if (generation == PianoGameplaySettingLoadGeneration)
 			{
@@ -402,31 +398,31 @@ public class PianoGameplayModel : ModelBase
 		}), "js_undefined");
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSplitScreenSource_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CLoadSplitScreenSource_003Ed__43))]
 	private UniTask LoadSplitScreenSource()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSplitScreenSource_003Ed__46 obj = default;
+		_003CLoadSplitScreenSource_003Ed__43 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSplitScreenSource_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadSplitScreenSource_003Ed__43>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSplitScreenMaterial_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CLoadSplitScreenMaterial_003Ed__44))]
 	private UniTask LoadSplitScreenMaterial()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSplitScreenMaterial_003Ed__47 obj = default;
+		_003CLoadSplitScreenMaterial_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSplitScreenMaterial_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadSplitScreenMaterial_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -436,13 +432,11 @@ public class PianoGameplayModel : ModelBase
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		UniTask[] result = new UniTask[2]
+		return new UniTask[2]
 		{
 			LoadSplitScreenSource(),
 			LoadSplitScreenMaterial()
 		};
-		IsInPianoGameplayInternal = true;
-		return result;
 	}
 
 	public void ExitGameplay()
@@ -480,7 +474,6 @@ public class PianoGameplayModel : ModelBase
 		GameplayEntityIdInternal = null;
 		SplineComponentInternal = null;
 		SplineLengthInternal = 0f;
-		IsInPianoGameplayInternal = false;
 	}
 
 	public void AddPianoQteBtnItem(PianoQteBtnItem item)

@@ -133,10 +133,22 @@ public class PeriodicityChallengeTypeItem : GridProxyAbstract<EDungeonType>
 
 	public void RefreshSubText()
 	{
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = TypeId == EDungeonType.LordGym;
+		GetItem(5).SetUIActive(!flag);
+		GetItem(7).SetUIActive(false);
+		GetItem(2).SetUIActive(false);
+		GetItem(12).SetUIActive(false);
+		GetText(8).SetText("", true);
+		if (flag)
+		{
+			AdventureGuideModel instance = AdventureGuideModel.Instance;
+			GetItem(2).SetUIActive(instance.CheckRedDotSecondary(TypeId) || instance.CheckExtraRedDotSecondary(TypeId));
+			return;
+		}
 		IPeriodicityChallengeTypeData periodicityChallengeTypeData = null;
 		if (TypeId == EDungeonType.Tower)
 		{

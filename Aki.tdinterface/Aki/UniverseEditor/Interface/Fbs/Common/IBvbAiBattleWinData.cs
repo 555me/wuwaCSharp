@@ -21,11 +21,6 @@ public struct IBvbAiBattleWinData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbAiBattleWinData GetRootAsIBvbAiBattleWinData(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbAiBattleWinData(_bb, default);
@@ -47,53 +42,5 @@ public struct IBvbAiBattleWinData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbAiBattleWinData> CreateIBvbAiBattleWinData(FlatBufferBuilder builder, EBvbEventName Type = EBvbEventName.AIEvolution)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBvbAiBattleWinData(builder);
-	}
-
-	public static void StartIBvbAiBattleWinData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbEventName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBvbAiBattleWinData> EndIBvbAiBattleWinData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbAiBattleWinData>(builder.EndTable());
-	}
-
-	public IBvbAiBattleWinDataT UnPack()
-	{
-		IBvbAiBattleWinDataT bvbAiBattleWinDataT = new IBvbAiBattleWinDataT();
-		UnPackTo(bvbAiBattleWinDataT);
-		return bvbAiBattleWinDataT;
-	}
-
-	public void UnPackTo(IBvbAiBattleWinDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBvbAiBattleWinData> Pack(FlatBufferBuilder builder, IBvbAiBattleWinDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbAiBattleWinData(builder, _o.Type);
 	}
 }

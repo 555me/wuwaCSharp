@@ -34,11 +34,6 @@ public struct IBlockFinishRouteResult : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBlockFinishRouteResult GetRootAsIBlockFinishRouteResult(ByteBuffer _bb)
 	{
 		return GetRootAsIBlockFinishRouteResult(_bb, default);
@@ -60,60 +55,5 @@ public struct IBlockFinishRouteResult : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBlockFinishRouteResult> CreateIBlockFinishRouteResult(FlatBufferBuilder builder, EDartSkillResultType Type = EDartSkillResultType.NoBust, int ZoneCount = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddZoneCount(builder, ZoneCount);
-		AddType(builder, Type);
-		return EndIBlockFinishRouteResult(builder);
-	}
-
-	public static void StartIBlockFinishRouteResult(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartSkillResultType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddZoneCount(FlatBufferBuilder builder, int zoneCount)
-	{
-		builder.AddInt(1, zoneCount, 0);
-	}
-
-	public static Offset<IBlockFinishRouteResult> EndIBlockFinishRouteResult(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBlockFinishRouteResult>(builder.EndTable());
-	}
-
-	public IBlockFinishRouteResultT UnPack()
-	{
-		IBlockFinishRouteResultT blockFinishRouteResultT = new IBlockFinishRouteResultT();
-		UnPackTo(blockFinishRouteResultT);
-		return blockFinishRouteResultT;
-	}
-
-	public void UnPackTo(IBlockFinishRouteResultT _o)
-	{
-		_o.Type = Type;
-		_o.ZoneCount = ZoneCount;
-	}
-
-	public static Offset<IBlockFinishRouteResult> Pack(FlatBufferBuilder builder, IBlockFinishRouteResultT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBlockFinishRouteResult(builder, _o.Type, _o.ZoneCount);
 	}
 }

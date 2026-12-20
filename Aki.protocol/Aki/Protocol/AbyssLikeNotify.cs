@@ -13,11 +13,11 @@ public sealed class AbyssLikeNotify : IMessage<AbyssLikeNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 12;
+	public const int PlayerIdFieldNumber = 10;
 
 	private int playerId_;
 
-	public const int LikeCountFieldNumber = 9;
+	public const int LikeCountFieldNumber = 1;
 
 	private int likeCount_;
 
@@ -169,15 +169,15 @@ public sealed class AbyssLikeNotify : IMessage<AbyssLikeNotify>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		likeRecord_.WriteTo(ref output, _repeated_likeRecord_codec);
 		if (LikeCount != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(LikeCount);
 		}
+		likeRecord_.WriteTo(ref output, _repeated_likeRecord_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class AbyssLikeNotify : IMessage<AbyssLikeNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				LikeCount = input.ReadInt32();
+				break;
 			case 34u:
 				likeRecord_.AddEntriesFrom(ref input, _repeated_likeRecord_codec);
 				break;
-			case 72u:
-				LikeCount = input.ReadInt32();
-				break;
-			case 96u:
+			case 80u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

@@ -46,7 +46,7 @@ public class FeedbackRewardController : UiControllerBase
 				if (num != 0)
 				{
 					GivebackInfoRequest val = GivebackInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15189, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19514, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -135,7 +135,7 @@ public class FeedbackRewardController : UiControllerBase
 				{
 					GivebackRewardRequest val2 = GivebackRewardRequest.Create();
 					val2.RwdId.AddRange((IEnumerable<int>)canClaimRewardIds);
-					val = Net.Instance.CallAsync((ERequestMessageId)23197, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)20294, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -188,12 +188,12 @@ public class FeedbackRewardController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27995, (Action<IMessage, CallbackStatus>)GivebackInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22937, (Action<IMessage, CallbackStatus>)GivebackInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27995);
+		Net.Instance.UnRegister((ENotifyMessageId)22937);
 	}
 
 	protected override void OnAddEvents()

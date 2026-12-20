@@ -13,21 +13,21 @@ public sealed class SubmitPhotoNodeRequest : IMessage<SubmitPhotoNodeRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 7;
+	public const int TreeOwnerIdFieldNumber = 13;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 1;
+	public const int TreeIncIdFieldNumber = 8;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 4;
+	public const int NodeIdFieldNumber = 14;
 
 	private int nodeId_;
 
-	public const int EntityIdsFieldNumber = 12;
+	public const int EntityIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> entityIds_ = new RepeatedField<int>();
 
@@ -198,20 +198,20 @@ public sealed class SubmitPhotoNodeRequest : IMessage<SubmitPhotoNodeRequest>, I
 	{
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(TreeIncId);
+		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(NodeId);
 		}
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(TreeOwnerId);
-		}
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,18 +285,18 @@ public sealed class SubmitPhotoNodeRequest : IMessage<SubmitPhotoNodeRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 64u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 32u:
-				NodeId = input.ReadInt32();
+			case 88u:
+			case 90u:
+				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
-			case 56u:
+			case 104u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 96u:
-			case 98u:
-				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
+			case 112u:
+				NodeId = input.ReadInt32();
 				break;
 			}
 		}

@@ -42,7 +42,7 @@ public class LevelEventPlayDynamicSettlement(int id) : LevelEventBase(id)
 		PlayDynamicSettlement val = (PlayDynamicSettlement)(object)((inParams is PlayDynamicSettlement) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)17, "战斗结算镜头效果参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)17, "战斗结算镜头效果参数不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}

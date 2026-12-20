@@ -216,7 +216,7 @@ public class Log : Singleton, ILog
 		UnsafeStringBuilder logBuilder = LogBuilder;
 		logBuilder.Clear();
 		logBuilder.Append("[C#][");
-		logBuilder.Append<int>(Increment);
+		logBuilder.Append(Increment);
 		logBuilder.Append("][");
 		logBuilder.Append(level.ToEnumString());
 		logBuilder.Append("][");
@@ -224,7 +224,7 @@ public class Log : Singleton, ILog
 		logBuilder.Append("][");
 		logBuilder.Append(text);
 		logBuilder.Append("][");
-		logBuilder.Append<int>(Time.Instance.Frame);
+		logBuilder.Append(Time.Instance.Frame);
 		logBuilder.Append("] ");
 		logBuilder.Append(message);
 		UnsafeStringBuilder val = null;
@@ -253,7 +253,7 @@ public class Log : Singleton, ILog
 						val.Append(',');
 					}
 					val.Append('"');
-					val.Append<int>(num);
+					val.Append(num);
 					val.Append("\":{\"Key\":\"");
 					val.Append(LogRecordJsonWriter.EscapeJsString(text2));
 					val.Append("\",\"Value\":\"");

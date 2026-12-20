@@ -70,7 +70,7 @@ public class ActivityDirectTrainHelper : IStaticVariableResetter
 				if (num != 0)
 				{
 					DirectTrainInfoRequest val = DirectTrainInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29272, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16345, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -160,7 +160,7 @@ public class ActivityDirectTrainHelper : IStaticVariableResetter
 					}
 					ThroughTrainFinishViewRequest val2 = ThroughTrainFinishViewRequest.Create();
 					val2.ActivityId = actId;
-					val = Net.Instance.CallAsync((ERequestMessageId)16804, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)27383, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -467,7 +467,7 @@ public class ActivityDirectTrainHelper : IStaticVariableResetter
 	{
 		ThroughTrainRequest request = ThroughTrainRequest.Create();
 		request.ActivityId = actId;
-		Net.Instance.Call((ERequestMessageId)26589, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23876, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -478,7 +478,7 @@ public class ActivityDirectTrainHelper : IStaticVariableResetter
 			{
 				if ((int)val.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)29273);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)17137);
 				}
 				else
 				{

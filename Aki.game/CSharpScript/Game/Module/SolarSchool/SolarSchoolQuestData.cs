@@ -245,7 +245,7 @@ public class SolarSchoolQuestData : SolarSchoolRecordBase
 		int itemRewardGroupId = questData.ItemRewardGroupId;
 		if (itemRewardGroupId <= 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务进度已满但没配总奖励，检查 SolarSchoolQuest.RewardItem", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务进度已满但没配总奖励，检查 SolarSchoolQuest.RewardItem", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
 			return false;
 		}
 		if (!SolarSchoolRewardCenter.Instance.TryGiveReward(itemRewardGroupId))
@@ -378,7 +378,7 @@ public class SolarSchoolQuestData : SolarSchoolRecordBase
 			SolarSchoolSingleQuestData questData = GetQuestData(quest2.QuestId);
 			if (questData == null)
 			{
-				Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 任务存档找不到对应任务，跳过奖励还原", new ReadOnlySpan<(string, object)>(("questId", (object)quest2.QuestId)));
+				Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 任务存档找不到对应任务，跳过奖励还原", new ReadOnlySpan<(string, object)>(("questId", (object)quest2.QuestId)));
 				continue;
 			}
 			SetQuestActive(quest2.QuestId, notify: false);

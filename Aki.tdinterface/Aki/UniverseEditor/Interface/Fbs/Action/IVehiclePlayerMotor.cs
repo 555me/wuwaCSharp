@@ -47,11 +47,6 @@ public struct IVehiclePlayerMotor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehiclePlayerMotor GetRootAsIVehiclePlayerMotor(ByteBuffer _bb)
 	{
 		return GetRootAsIVehiclePlayerMotor(_bb, default);
@@ -73,67 +68,5 @@ public struct IVehiclePlayerMotor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehiclePlayerMotor> CreateIVehiclePlayerMotor(FlatBufferBuilder builder, ETargetVehicle Type = ETargetVehicle.Current, int SummonPositionEntityId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddSummonPositionEntityId(builder, SummonPositionEntityId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIVehiclePlayerMotor(builder);
-	}
-
-	public static void StartIVehiclePlayerMotor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetVehicle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSummonPositionEntityId(FlatBufferBuilder builder, int summonPositionEntityId)
-	{
-		builder.AddInt(1, summonPositionEntityId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IVehiclePlayerMotor> EndIVehiclePlayerMotor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehiclePlayerMotor>(builder.EndTable());
-	}
-
-	public IVehiclePlayerMotorT UnPack()
-	{
-		IVehiclePlayerMotorT vehiclePlayerMotorT = new IVehiclePlayerMotorT();
-		UnPackTo(vehiclePlayerMotorT);
-		return vehiclePlayerMotorT;
-	}
-
-	public void UnPackTo(IVehiclePlayerMotorT _o)
-	{
-		_o.Type = Type;
-		_o.SummonPositionEntityId = SummonPositionEntityId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVehiclePlayerMotor> Pack(FlatBufferBuilder builder, IVehiclePlayerMotorT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehiclePlayerMotor(builder, _o.Type, _o.SummonPositionEntityId, _o.NullMask);
 	}
 }

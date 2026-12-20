@@ -89,11 +89,27 @@ public class ISceneTextGuideUi : ISceneTextTypeBase
 		}
 	}
 
+	public virtual int? EdGuideId
+	{
+		get
+		{
+			if (PocoInterface != null)
+			{
+				return PocoInterface.EdGuideId;
+			}
+			return null;
+		}
+		set
+		{
+			GetOrCreatePoco().EdGuideId = value;
+		}
+	}
+
 	private ISceneTextGuideUi_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ISceneTextGuideUi 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ISceneTextGuideUi_SetValue());
 	}
@@ -128,7 +144,8 @@ public class ISceneTextGuideUi : ISceneTextTypeBase
 		{
 			Type = Type,
 			ScaleConfig = ScaleConfig,
-			Content = Content
+			Content = Content,
+			EdGuideId = EdGuideId
 		};
 	}
 }

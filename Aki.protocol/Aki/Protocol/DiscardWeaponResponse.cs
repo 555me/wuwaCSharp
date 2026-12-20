@@ -11,7 +11,7 @@ public sealed class DiscardWeaponResponse : IMessage<DiscardWeaponResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DiscardSuccFieldNumber = 10;
+	public const int DiscardSuccFieldNumber = 2;
 
 	private bool discardSucc_;
 
@@ -126,7 +126,7 @@ public sealed class DiscardWeaponResponse : IMessage<DiscardWeaponResponse>, IMe
 	{
 		if (DiscardSucc)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(DiscardSucc);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DiscardWeaponResponse : IMessage<DiscardWeaponResponse>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -57,6 +57,8 @@ public class SCommonQte_Drag : UnrealUserDefinedStructProxy, IUnrealScriptStruct
 
 	internal static int __PropertyOffset_DragCenterPivot;
 
+	internal static int __PropertyOffset_FailRange;
+
 	public unsafe TEnumAsByte<ECommonQteViewType_Drag> ViewType
 	{
 		get
@@ -305,6 +307,18 @@ public class SCommonQte_Drag : UnrealUserDefinedStructProxy, IUnrealScriptStruct
 			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_DragCenterPivot), value);
+		}
+	}
+
+	public unsafe float FailRange
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_FailRange);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_FailRange) = value;
 		}
 	}
 

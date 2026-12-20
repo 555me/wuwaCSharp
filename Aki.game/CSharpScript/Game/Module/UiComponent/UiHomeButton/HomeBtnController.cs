@@ -80,7 +80,7 @@ public class HomeBtnController : ControllerBase
 					goto IL_00a6;
 					IL_00a6:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)287, (ELogAuthor)88, "执行页面直接返回主界面的额外逻辑", new ReadOnlySpan<(string, object)>(("viewName", (object)_003CviewName_003E5__3)));
+					Log.Instance.Info((ELogModule)290, (ELogAuthor)88, "执行页面直接返回主界面的额外逻辑", new ReadOnlySpan<(string, object)>(("viewName", (object)_003CviewName_003E5__3)));
 					_003CviewName_003E5__3 = default;
 					goto IL_00ec;
 					IL_00ec:
@@ -323,14 +323,14 @@ public class HomeBtnController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("viewName", viewName);
 			buffer[1] = ("tag", tag);
-			instance.Info((ELogModule)287, (ELogAuthor)88, "传入的viewName不支持配置Home键或Home键功能被关闭", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)290, (ELogAuthor)88, "传入的viewName不支持配置Home键或Home键功能被关闭", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
 			AActor owner = ((UActorComponent)parent).GetOwner();
 			if (!(((owner != null) ? owner.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiHomeHelper.StaticClass())) : null) is TsUiHomeHelper tsUiHomeHelper))
 			{
-				Log.Instance.Error((ELogModule)287, (ELogAuthor)88, "父节点没有TsUiHomeHelper", new ReadOnlySpan<(string, object)>(("displayName", (object)parent.GetDisplayName())));
+				Log.Instance.Error((ELogModule)290, (ELogAuthor)88, "父节点没有TsUiHomeHelper", new ReadOnlySpan<(string, object)>(("displayName", (object)parent.GetDisplayName())));
 				return;
 			}
 			int homeBtnStyle = GetHomeBtnStyle(viewName);

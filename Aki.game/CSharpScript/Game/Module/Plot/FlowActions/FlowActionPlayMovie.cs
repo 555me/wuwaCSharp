@@ -12,7 +12,7 @@ public class FlowActionPlayMovie : FlowActionBase
 		ActionParams val = ActionInfo.Params;
 		PlayMovie val2 = (PlayMovie)(object)((val is PlayMovie) ? val : null);
 		ActionInfo? nextAction = FlowController.Instance.GetNextAction();
-		bool value = nextAction != null && (int)nextAction.Name == 56;
+		bool value = nextAction != null && (int)nextAction.Name == 57;
 		VideoLauncher.ShowVideoCg((val2 != null) ? val2.VideoName : null, () =>
 		{
 			VideoLauncher.SetupFrameEvent(null);
@@ -23,8 +23,10 @@ public class FlowActionPlayMovie : FlowActionBase
 			BackgroundFade = val2.BackgroundFade,
 			RemainViewWhenEnd = value,
 			InPlot = true,
-			ProgramSpecialConfig = (IProgramSpecialConfigBase?)(object)val2.ProgramSpecialConfig,
+			ProgramSpecialConfig = val2.ProgramSpecialConfig,
+			ProgramSpecialConfigs = val2.ProgramSpecialConfigs,
 			Mp4FadeOutTime = val2.Mp4FadeOutTime,
+			Mp4FadeInTime = val2.Mp4FadeInTime,
 			BlackBorderFadeOutTime = val2.BlackBorderFadeOutTime,
 			Mp4BlendAnim = val2.Mp4BlendAnim,
 			SeamlessEndOnTick = (Context?.SeamlessPlot ?? false)

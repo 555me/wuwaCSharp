@@ -11,11 +11,11 @@ public sealed class RogueTowerTrialResultResponse : IMessage<RogueTowerTrialResu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int RogueTowerTrialResultInfoFieldNumber = 5;
+	public const int RogueTowerTrialResultInfoFieldNumber = 14;
 
 	private RogueTowerTrialResultInfo rogueTowerTrialResultInfo_;
 
@@ -151,15 +151,15 @@ public sealed class RogueTowerTrialResultResponse : IMessage<RogueTowerTrialResu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (rogueTowerTrialResultInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)RogueTowerTrialResultInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RogueTowerTrialResultResponse : IMessage<RogueTowerTrialResu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 42u:
+			case 114u:
 				if (rogueTowerTrialResultInfo_ == null)
 				{
 					RogueTowerTrialResultInfo = new RogueTowerTrialResultInfo();
 				}
 				input.ReadMessage((IMessage)(object)RogueTowerTrialResultInfo);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

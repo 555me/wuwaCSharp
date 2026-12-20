@@ -32,7 +32,7 @@ public class SolarSchoolSaveReminderAction : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("actionId", ActionId);
 			buffer[1] = ("confirmId", ConfirmId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] SaveReminderAction 确认框配置缺失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] SaveReminderAction 确认框配置缺失", (ReadOnlySpan<(string, object)>)buffer);
 			MarkFailed();
 		}
 		else

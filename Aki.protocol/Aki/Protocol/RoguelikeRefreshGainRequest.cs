@@ -11,11 +11,11 @@ public sealed class RoguelikeRefreshGainRequest : IMessage<RoguelikeRefreshGainR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BindIdFieldNumber = 9;
+	public const int BindIdFieldNumber = 13;
 
 	private int bindId_;
 
-	public const int LayerFieldNumber = 3;
+	public const int LayerFieldNumber = 6;
 
 	private int layer_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikeRefreshGainRequest : IMessage<RoguelikeRefreshGainR
 	{
 		if (Layer != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Layer);
 		}
 		if (BindId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(BindId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoguelikeRefreshGainRequest : IMessage<RoguelikeRefreshGainR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 48u:
 				Layer = input.ReadInt32();
 				break;
-			case 72u:
+			case 104u:
 				BindId = input.ReadInt32();
 				break;
 			}

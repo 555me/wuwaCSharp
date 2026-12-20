@@ -11,15 +11,15 @@ public sealed class AddMarkInfoNotify : IMessage<AddMarkInfoNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 2;
+	public const int InfoFieldNumber = 9;
 
 	private MarkPointInfo info_;
 
-	public const int TreasureBoxMarkInfoFieldNumber = 3;
+	public const int TreasureBoxMarkInfoFieldNumber = 10;
 
 	private MarkTreasureBoxInfo treasureBoxMarkInfo_;
 
-	public const int AttachMarkFieldNumber = 14;
+	public const int AttachMarkFieldNumber = 15;
 
 	private AttachMarkInfo attachMark_;
 
@@ -180,17 +180,17 @@ public sealed class AddMarkInfoNotify : IMessage<AddMarkInfoNotify>, IMessage, I
 	{
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (treasureBoxMarkInfo_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)TreasureBoxMarkInfo);
 		}
 		if (attachMark_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)AttachMark);
 		}
 		if (_unknownFields != null)
@@ -277,21 +277,21 @@ public sealed class AddMarkInfoNotify : IMessage<AddMarkInfoNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 74u:
 				if (info_ == null)
 				{
 					Info = new MarkPointInfo();
 				}
 				input.ReadMessage((IMessage)(object)Info);
 				break;
-			case 26u:
+			case 82u:
 				if (treasureBoxMarkInfo_ == null)
 				{
 					TreasureBoxMarkInfo = new MarkTreasureBoxInfo();
 				}
 				input.ReadMessage((IMessage)(object)TreasureBoxMarkInfo);
 				break;
-			case 114u:
+			case 122u:
 				if (attachMark_ == null)
 				{
 					AttachMark = new AttachMarkInfo();

@@ -11,11 +11,11 @@ public sealed class RogueResInstResultResponse : IMessage<RogueResInstResultResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int InstResultViewFieldNumber = 13;
+	public const int InstResultViewFieldNumber = 2;
 
 	private InstResultView instResultView_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResInstResultResponse : IMessage<RogueResInstResultResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (instResultView_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)InstResultView);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RogueResInstResultResponse : IMessage<RogueResInstResultResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 106u:
+			case 18u:
 				if (instResultView_ == null)
 				{
 					InstResultView = new InstResultView();
 				}
 				input.ReadMessage((IMessage)(object)InstResultView);
+				break;
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -16,7 +16,7 @@ public class RogueBattleConfig : ConfigBase
 		Nullable config = ConfigRogueResBuffPoolById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)78, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", new ReadOnlySpan<(string, object)>(("ConfigId", (object)id)));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)78, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", new ReadOnlySpan<(string, object)>(("ConfigId", (object)id)));
 		}
 		return config;
 	}

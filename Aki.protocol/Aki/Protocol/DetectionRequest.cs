@@ -13,17 +13,17 @@ public sealed class DetectionRequest : IMessage<DetectionRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DetectionTypeFieldNumber = 14;
+	public const int DetectionTypeFieldNumber = 10;
 
 	private DetectionType detectionType_;
 
-	public const int DetectionIdFieldNumber = 13;
+	public const int DetectionIdFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_detectionId_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_detectionId_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> detectionId_ = new RepeatedField<int>();
 
-	public const int DetectionConfIdFieldNumber = 10;
+	public const int DetectionConfIdFieldNumber = 6;
 
 	private int detectionConfId_;
 
@@ -171,15 +171,15 @@ public sealed class DetectionRequest : IMessage<DetectionRequest>, IMessage, IEq
 	{
 		if (DetectionConfId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(DetectionConfId);
 		}
-		detectionId_.WriteTo(ref output, _repeated_detectionId_codec);
 		if (DetectionType != DetectionType.NormalMonster)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)DetectionType);
 		}
+		detectionId_.WriteTo(ref output, _repeated_detectionId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class DetectionRequest : IMessage<DetectionRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 48u:
 				DetectionConfId = input.ReadInt32();
 				break;
-			case 104u:
-			case 106u:
-				detectionId_.AddEntriesFrom(ref input, _repeated_detectionId_codec);
-				break;
-			case 112u:
+			case 80u:
 				DetectionType = (DetectionType)input.ReadEnum();
+				break;
+			case 96u:
+			case 98u:
+				detectionId_.AddEntriesFrom(ref input, _repeated_detectionId_codec);
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class H5ViewActivityDataNotify : IMessage<H5ViewActivityDataNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityDataFieldNumber = 1;
+	public const int ActivityDataFieldNumber = 5;
 
 	private H5ViewActivityData activityData_;
 
@@ -126,7 +126,7 @@ public sealed class H5ViewActivityDataNotify : IMessage<H5ViewActivityDataNotify
 	{
 		if (activityData_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)ActivityData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class H5ViewActivityDataNotify : IMessage<H5ViewActivityDataNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -48,11 +48,6 @@ public struct IItemTypeVariable : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IItemTypeVariable GetRootAsIItemTypeVariable(ByteBuffer _bb)
 	{
 		return GetRootAsIItemTypeVariable(_bb, default);
@@ -109,94 +104,5 @@ public struct IItemTypeVariable : IFlatbufferObject
 	public ISystemVarRef VarAsISystemVarRef()
 	{
 		return this.Var<ISystemVarRef>().Value;
-	}
-
-	public static Offset<IItemTypeVariable> CreateIItemTypeVariable(FlatBufferBuilder builder, EHandInItemType Type = EHandInItemType.ItemIds, TVarRef Var_type = TVarRef.NONE, int VarOffset = 0, int ItemType = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddItemType(builder, ItemType);
-		AddVar(builder, VarOffset);
-		AddVarType(builder, Var_type);
-		AddType(builder, Type);
-		return EndIItemTypeVariable(builder);
-	}
-
-	public static void StartIItemTypeVariable(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHandInItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddVarType(FlatBufferBuilder builder, TVarRef varType)
-	{
-		builder.AddByte(1, (byte)varType, (byte)0);
-	}
-
-	public static void AddVar(FlatBufferBuilder builder, int varOffset)
-	{
-		builder.AddOffset(2, varOffset, 0);
-	}
-
-	public static void AddItemType(FlatBufferBuilder builder, int itemType)
-	{
-		builder.AddInt(3, itemType, 0);
-	}
-
-	public static Offset<IItemTypeVariable> EndIItemTypeVariable(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IItemTypeVariable>(builder.EndTable());
-	}
-
-	public IItemTypeVariableT UnPack()
-	{
-		IItemTypeVariableT itemTypeVariableT = new IItemTypeVariableT();
-		UnPackTo(itemTypeVariableT);
-		return itemTypeVariableT;
-	}
-
-	public void UnPackTo(IItemTypeVariableT _o)
-	{
-		_o.Type = Type;
-		_o.Var = new TVarRefUnion();
-		_o.Var.Type = VarType;
-		switch (VarType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.Var.Value = (this.Var<IConstVarRef>().HasValue ? this.Var<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.Var.Value = (this.Var<IGlobalVarRef>().HasValue ? this.Var<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.Var.Value = (this.Var<IOtherVarRef>().HasValue ? this.Var<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.Var.Value = (this.Var<ISelfVarRef>().HasValue ? this.Var<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.Var.Value = (this.Var<ISystemVarRef>().HasValue ? this.Var<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-		_o.ItemType = ItemType;
-	}
-
-	public static Offset<IItemTypeVariable> Pack(FlatBufferBuilder builder, IItemTypeVariableT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef var_type = ((_o.Var != null) ? _o.Var.Type : TVarRef.NONE);
-		int varOffset = ((_o.Var != null) ? TVarRefUnion.Pack(builder, _o.Var) : 0);
-		return CreateIItemTypeVariable(builder, _o.Type, var_type, varOffset, _o.ItemType);
 	}
 }

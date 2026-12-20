@@ -753,7 +753,7 @@ public class PinballController : ActivityControllerBase
 					PinballRoleLevelUpRequest val = new PinballRoleLevelUpRequest();
 					val.RoleId = roleId;
 					val.AddLv = addLevel;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20427, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25519, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -789,7 +789,7 @@ public class PinballController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29568);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26140);
 					result = false;
 				}
 			}
@@ -865,7 +865,7 @@ public class PinballController : ActivityControllerBase
 					PinballWeaponWearRequest val = new PinballWeaponWearRequest();
 					val.RoleId = roleId;
 					val.WeaponInc = weaponIncId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22578, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15280, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -887,7 +887,7 @@ public class PinballController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17279);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23816);
 					result = false;
 				}
 				else
@@ -1082,7 +1082,7 @@ public class PinballController : ActivityControllerBase
 				if (activityData != null)
 				{
 					PinballFriendRankRequest val2 = PinballFriendRankRequest.Create();
-					val = Net.Instance.CallAsync((ERequestMessageId)27697, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)15291, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1308,7 +1308,7 @@ public class PinballController : ActivityControllerBase
 					{
 						PinballTaskRewardRequest val2 = PinballTaskRewardRequest.Create();
 						val2.TaskIds.AddRange((IEnumerable<int>)_003CvalidIds_003E5__2);
-						val = Net.Instance.CallAsync((ERequestMessageId)17084, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)15449, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -1326,7 +1326,7 @@ public class PinballController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16536);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29562);
 					}
 					else
 					{
@@ -1485,7 +1485,7 @@ public class PinballController : ActivityControllerBase
 							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					val = Net.Instance.CallAsync((ERequestMessageId)15550, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)18682, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1507,7 +1507,7 @@ public class PinballController : ActivityControllerBase
 				}
 				else if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24456);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23618);
 					result = null;
 				}
 				else
@@ -1644,12 +1644,12 @@ public class PinballController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19395, (Action<IMessage, CallbackStatus>)OnPinballUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18634, (Action<IMessage, CallbackStatus>)OnPinballUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19395);
+		Net.Instance.UnRegister((ENotifyMessageId)18634);
 	}
 
 	protected override void OnAddEvents()
@@ -1907,7 +1907,7 @@ public class PinballController : ActivityControllerBase
 		ItemLockRequest val = ItemLockRequest.Create();
 		val.IncrId = incId;
 		val.Oper = (bLock ? 1 : 2);
-		Net.Instance.Call((ERequestMessageId)26312, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15008, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1918,7 +1918,7 @@ public class PinballController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 22732);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 21764);
 				}
 				else
 				{

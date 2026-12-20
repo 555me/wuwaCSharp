@@ -19,5 +19,7 @@ public enum EOpenViewBlockReason
 	PhantomTransformedInAir,
 	InElevator,
 	WalkingOnWater,
-	NotBattleGroup
+	NotBattleGroup,
+	OnMecha,
+	InBattleBubble
 }

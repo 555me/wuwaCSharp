@@ -11,7 +11,7 @@ public sealed class PayShopBuyRequest : IMessage<PayShopBuyRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 7;
+	public const int IdFieldNumber = 4;
 
 	private int id_;
 
@@ -19,7 +19,7 @@ public sealed class PayShopBuyRequest : IMessage<PayShopBuyRequest>, IMessage, I
 
 	private int count_;
 
-	public const int VersionFieldNumber = 3;
+	public const int VersionFieldNumber = 10;
 
 	private string version_ = "";
 
@@ -183,15 +183,15 @@ public sealed class PayShopBuyRequest : IMessage<PayShopBuyRequest>, IMessage, I
 			output.WriteRawTag((byte)8);
 			output.WriteInt32(Count);
 		}
-		if (Version.Length != 0)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteString(Version);
-		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Id);
+		}
+		if (Version.Length != 0)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteString(Version);
 		}
 		if (_unknownFields != null)
 		{
@@ -267,11 +267,11 @@ public sealed class PayShopBuyRequest : IMessage<PayShopBuyRequest>, IMessage, I
 			case 8u:
 				Count = input.ReadInt32();
 				break;
-			case 26u:
-				Version = input.ReadString();
-				break;
-			case 56u:
+			case 32u:
 				Id = input.ReadInt32();
+				break;
+			case 82u:
+				Version = input.ReadString();
 				break;
 			}
 		}

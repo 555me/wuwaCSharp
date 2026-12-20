@@ -74,14 +74,14 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			{
 				if (SimulatePullingTarget != null && !((EntityComponent)SimulatePullingTarget).Valid)
 				{
-					Log.Instance.Warn((ELogModule)243, (ELogAuthor)80, LogKey + "获取SimulatePullingTarget时钩锁点实体已失效, 重置为undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+					Log.Instance.Warn((ELogModule)246, (ELogAuthor)80, LogKey + "获取SimulatePullingTarget时钩锁点实体已失效, 重置为undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 					SimulatePullingTarget = null;
 				}
 				return SimulatePullingTarget;
 			}
 			if (PullingTargetInternal != null && !((EntityComponent)PullingTargetInternal).Valid)
 			{
-				Log.Instance.Warn((ELogModule)243, (ELogAuthor)80, LogKey + "获取PullingTarget时钩锁点实体已失效, 重置为undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+				Log.Instance.Warn((ELogModule)246, (ELogAuthor)80, LogKey + "获取PullingTarget时钩锁点实体已失效, 重置为undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 				PullingTargetInternal = null;
 			}
 			return PullingTargetInternal;
@@ -270,18 +270,18 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 
 	public int GetSkillIdByCurrentTarget()
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Invalid comparison between Unknown and I4
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Expected I4, but got Unknown
-		int num = HighlightLogic?.GetHighlightSkillId() ?? 0;
-		if (num != 0)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Invalid comparison between Unknown and I4
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Expected I4, but got Unknown
+		int highlightSkillId = GetHighlightSkillId();
+		if (highlightSkillId != 0)
 		{
-			return num;
+			return highlightSkillId;
 		}
 		if (!FocusTargetLegal || FocusTarget == null)
 		{
@@ -337,12 +337,12 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			float num = ConfigCommonParamById.GetFloatConfig("MotorcycleBatchPullCollectionRadius") ?? 5000f;
 			if (num > 5000f)
 			{
-				Log.Instance.Error((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件批量拉取采集物范围超过最大限制, 检查配置", new ReadOnlySpan<(string, object)>(("Radius", (object)num)));
+				Log.Instance.Error((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件批量拉取采集物范围超过最大限制, 检查配置", new ReadOnlySpan<(string, object)>(("Radius", (object)num)));
 			}
 			int num2 = ConfigCommonParamById.GetIntConfig("MotorcycleBatchPullCollectionCount") ?? 15;
 			if (num2 > 15)
 			{
-				Log.Instance.Error((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件批量拉取采集物数量超过最大限制, 检查配置", new ReadOnlySpan<(string, object)>(("MaxCount", (object)num2)));
+				Log.Instance.Error((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件批量拉取采集物数量超过最大限制, 检查配置", new ReadOnlySpan<(string, object)>(("MaxCount", (object)num2)));
 			}
 			CreatureModel.Instance.GetEntitiesInRangeWithLocation(mainHook.HookLocation, num, (EEntityTypeQuery)15, TmpHandles);
 			foreach (EntityHandle tmpHandle in TmpHandles)
@@ -352,7 +352,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 				{
 					if (list.Count >= num2)
 					{
-						Log.Instance.Error((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件拉取采集物失败, 数量超过限制", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件拉取采集物失败, 数量超过限制", default(ReadOnlySpan<(string, object)>));
 						break;
 					}
 					list.Add(component.ServerEntityId);
@@ -372,7 +372,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityConfigId", mainHook.EntityConfigId);
 				buffer[1] = ("ServerEntityId", mainHook.ServerEntityId);
-				instance.Error((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件拉取采集物失败, 回退采集客户端预表现的隐藏实体操作", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件拉取采集物失败, 回退采集客户端预表现的隐藏实体操作", (ReadOnlySpan<(string, object)>)buffer);
 				mainHook.StopPullMove();
 				LevelGeneralCommons.RollbackDestroyState(mainHook.EntityConfigId, _defaultStateTagId);
 			};
@@ -403,7 +403,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			val.BatchIds.AddRange((IEnumerable<long>)batchTargetEntityIds);
 		}
 		GrapplingHookPointComponent currentPullingTarget = PullingTarget;
-		Net.Instance.Call((ERequestMessageId)26268, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22476, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -412,7 +412,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			HookLockBatchCollectResponse val2 = (HookLockBatchCollectResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				Log.Instance.Error((ELogModule)243, (ELogAuthor)80, "RequestBatchCollect失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.ErrorCode)));
+				Log.Instance.Error((ELogModule)246, (ELogAuthor)80, "RequestBatchCollect失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.ErrorCode)));
 				if (currentPullingTarget == PullingTarget)
 				{
 					PullingTarget = null;
@@ -474,7 +474,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			SetFocusTarget(detectedTarget, flag);
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", (detectedTarget == null) ? ((int?)null) : ((EntityComponent)detectedTarget).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件锁定钩锁点", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件锁定钩锁点", new ReadOnlySpan<(string, object)>(in reference));
 		}
 	}
 
@@ -487,7 +487,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			SetFocusTarget(null);
 			CurrentIconTagId = null;
 			CurrentIconHighlightTagId = null;
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件清理已探测钩锁目标", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件清理已探测钩锁目标", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 		}
 	}
 
@@ -608,7 +608,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 		GrapplingHookPointComponent? focusTarget = FocusTarget;
 		if (focusTarget == null || !((EntityComponent)focusTarget).Valid)
 		{
-			Log.Instance.Warn((ELogModule)243, (ELogAuthor)80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+			Log.Instance.Warn((ELogModule)246, (ELogAuthor)80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 			return;
 		}
 		IsHookEndByInterrupt = false;
@@ -629,7 +629,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 		CompositeExploreSkillSession.CompositeExploreSkillConfigs.TryGetValue(skillId, out ICompositeExploreSkillConfig value);
 		if (value != null)
 		{
-			CharacterExploreModel.Instance.CompositeExploreSkillSession.TryCleanStaleCompositeSession(skillId, (ELogModule)243, "(摩托车)入口技能重新触发时检测到残留会话");
+			CharacterExploreModel.Instance.CompositeExploreSkillSession.TryCleanStaleCompositeSession(skillId, (ELogModule)246, "(摩托车)入口技能重新触发时检测到残留会话");
 			CharacterExploreModel.Instance.CompositeExploreSkillSession.ActiveCompositeSession = new CompositeSkillSession
 			{
 				Config = value,
@@ -640,11 +640,11 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("SkillId", skillId);
 			buffer[1] = ("CompositeName", value.Name);
-			instance.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)复合探索技能会话已创建", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)复合探索技能会话已创建", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
-			CharacterExploreModel.Instance.CompositeExploreSkillSession.TryCleanStaleCompositeSession(skillId, (ELogModule)243, "(摩托车)非入口技能触发时检测到残留会话");
+			CharacterExploreModel.Instance.CompositeExploreSkillSession.TryCleanStaleCompositeSession(skillId, (ELogModule)246, "(摩托车)非入口技能触发时检测到残留会话");
 		}
 		SendHookTargetRequest(focusTarget2, () =>
 		{
@@ -653,7 +653,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			{
 				SkillComponent?.EndSkill(motorcycleHookSkillId, "(摩托车)探索组件请求服务器返回错误码");
 			}
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件请求服务器返回错误码", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)focusTarget2.EntityConfigId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件请求服务器返回错误码", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)focusTarget2.EntityConfigId)));
 		}, value?.Name);
 		CurrentActiveSkillId.Add(skillId);
 		EnsureRemoveEntityListener(skillId);
@@ -663,7 +663,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 	{
 		if (!EventSystem.Instance.Has<ERemoveEntityType, EntityHandle>(EEventName.RemoveEntity, OnEntityRemove))
 		{
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件添加RemoveEntity事件监听", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件添加RemoveEntity事件监听", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 			EventSystem.Instance.Add<ERemoveEntityType, EntityHandle>(EEventName.RemoveEntity, OnEntityRemove);
 		}
 	}
@@ -672,7 +672,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 	{
 		if (CurrentActiveSkillId.Count <= 0 && EventSystem.Instance.Has<ERemoveEntityType, EntityHandle>(EEventName.RemoveEntity, OnEntityRemove))
 		{
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件移除RemoveEntity事件监听", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件移除RemoveEntity事件监听", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 			EventSystem.Instance.Remove<ERemoveEntityType, EntityHandle>(EEventName.RemoveEntity, OnEntityRemove);
 		}
 	}
@@ -691,7 +691,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 				ref(string, object) reference = ref buffer[2];
 				GrapplingHookPointComponent? interactingTarget2 = InteractingTarget;
 				reference = ("interactingTargetValid", interactingTarget2 != null && ((EntityComponent)interactingTarget2).Valid);
-				instance.Error((ELogModule)243, (ELogAuthor)101, "摩托弹射钩锁进入平台 idle 时,关联的钩锁目标失效或未缓存", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)101, "摩托弹射钩锁进入平台 idle 时,关联的钩锁目标失效或未缓存", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -722,20 +722,20 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 		case 10001006:
 			if (PullingTarget == null)
 			{
-				Log.Instance.Warn((ELogModule)243, (ELogAuthor)80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+				Log.Instance.Warn((ELogModule)246, (ELogAuthor)80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 				return;
 			}
 			break;
 		case 10002002:
 			if (InteractingTarget == null)
 			{
-				Log.Instance.Warn((ELogModule)243, (ELogAuthor)101, "摩托脱离弹射钩锁平台时，关联探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+				Log.Instance.Warn((ELogModule)246, (ELogAuthor)101, "摩托脱离弹射钩锁平台时，关联探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 			}
 			break;
 		default:
 			if (InteractingTarget == null)
 			{
-				Log.Instance.Warn((ELogModule)243, (ELogAuthor)80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+				Log.Instance.Warn((ELogModule)246, (ELogAuthor)80, "使用探索技能时(摩托车)探索组件当前目标为空, 请检查技能Id配置", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 				return;
 			}
 			break;
@@ -751,14 +751,14 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("SkillId", skillId);
 			buffer[1] = ("Reason", reason);
-			instance.Error((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件技能重复触发结束处理函数", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件技能重复触发结束处理函数", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		Log instance2 = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("SkillId", skillId);
 		buffer2[1] = ("Reason", reason);
-		instance2.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件技能结束", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件技能结束", (ReadOnlySpan<(string, object)>)buffer2);
 		CurrentActiveSkillId.Remove(skillId);
 		GrapplingHookPointComponent grapplingHookPointComponent = null;
 		switch (skillId)
@@ -813,7 +813,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 					_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 					buffer3[0] = ("SkillId", skillId);
 					buffer3[1] = ("CompositeName", activeCompositeSession.Config.Name);
-					instance3.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)复合探索技能被打断, 入口技能保底发送Exit并清除会话", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)复合探索技能被打断, 入口技能保底发送Exit并清除会话", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 				else
 				{
@@ -821,7 +821,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 					_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 					buffer4[0] = ("SkillId", skillId);
 					buffer4[1] = ("CompositeName", activeCompositeSession.Config.Name);
-					instance4.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)复合探索技能: 入口技能正常结束, 跳过SendHookEndRequest", (ReadOnlySpan<(string, object)>)buffer4);
+					instance4.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)复合探索技能: 入口技能正常结束, 跳过SendHookEndRequest", (ReadOnlySpan<(string, object)>)buffer4);
 				}
 			}
 			else
@@ -847,7 +847,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件当前交互目标实体被移除", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件当前交互目标实体被移除", default(ReadOnlySpan<(string, object)>));
 		InteractingTarget = null;
 		PlatformRotationDriver.End();
 		IsHookEndByInterrupt = true;
@@ -860,7 +860,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityConfigId", ((Entity)handle.Entity).GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer[1] = ("SkillId", item);
-				instance.Error((ELogModule)243, (ELogAuthor)80, "(摩托车)探索组件当前交互目标点在技能释放过程中被删除，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)80, "(摩托车)探索组件当前交互目标点在技能释放过程中被删除，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		TryRemoveEntityListener(0);
@@ -871,7 +871,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 		if (info.IsDriver && info.PassengerEntity != null && info.IsRolePassenger(control: true))
 		{
 			DriverEntityId = ((ObjectBase)info.PassengerEntity).Id;
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)80, "主控角色进入摩托车激活(摩托车)探索组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)80, "主控角色进入摩托车激活(摩托车)探索组件", default(ReadOnlySpan<(string, object)>));
 			OnExploreComponentEnable("OnVehicleBeenEntered");
 		}
 	}
@@ -880,7 +880,7 @@ public class MotorcycleExploreComponent : BaseExploreComponent, IStaticVariableR
 	{
 		if (info.IsDriver && DriverEntityId == ((ObjectBase)(info.PassengerEntity?)).Id)
 		{
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)80, "主控角色离开摩托车关闭(摩托车)探索组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)80, "主控角色离开摩托车关闭(摩托车)探索组件", default(ReadOnlySpan<(string, object)>));
 			OnExploreComponentDisable("OnVehicleBeenLeaved");
 		}
 	}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using CSharpScript.Game.Utils.CombatDebug;
 using UnrealEngine;
 
 public class CombatDebugDrawController : ControllerBase
@@ -32,6 +33,8 @@ public class CombatDebugDrawController : ControllerBase
 	private readonly Vector LocationCache1 = Vector.Create();
 
 	private readonly Vector LocationCache2 = Vector.Create();
+
+	private readonly Dictionary<int, string> ActiveEntityIdCache = new Dictionary<int, string>();
 
 	private readonly Dictionary<int, Entity> PlayerIdToEntity = new Dictionary<int, Entity>();
 
@@ -71,6 +74,10 @@ public class CombatDebugDrawController : ControllerBase
 	protected override void OnTick(float delta)
 	{
 		_ = DebugMonsterControl;
+		foreach (KeyValuePair<int, string> activeEntityId in DebugEntitySelection.Instance.GetActiveEntityIds(ActiveEntityIdCache))
+		{
+			activeEntityId.Deconstruct(out var _, out var _);
+		}
 	}
 
 	[Conditional("DEBUG")]
@@ -79,7 +86,7 @@ public class CombatDebugDrawController : ControllerBase
 	}
 
 	[Conditional("DEBUG")]
-	private void DrawEntityBox(int entityId)
+	private void DrawEntityBox(int entityId, string channelNames)
 	{
 	}
 

@@ -11,7 +11,7 @@ public sealed class RoverRogueShopInfoUpdateNotify : IMessage<RoverRogueShopInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SnapshotFieldNumber = 11;
+	public const int SnapshotFieldNumber = 3;
 
 	private RoverRogueShopSnapshot snapshot_;
 
@@ -126,7 +126,7 @@ public sealed class RoverRogueShopInfoUpdateNotify : IMessage<RoverRogueShopInfo
 	{
 		if (snapshot_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Snapshot);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoverRogueShopInfoUpdateNotify : IMessage<RoverRogueShopInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

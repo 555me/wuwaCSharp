@@ -128,7 +128,7 @@ public class NpcIconConfig : ConfigBase
 		Nullable config = ConfigNpcHeadInfoById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)10, "查找不到对应的NPC头顶信息数据，检查一下NPC头顶信息表格", new ReadOnlySpan<(string, object)>(("ID", (object)id)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)10, "查找不到对应的NPC头顶信息数据，检查一下NPC头顶信息表格", new ReadOnlySpan<(string, object)>(("ID", (object)id)));
 		}
 		return config.Value;
 	}

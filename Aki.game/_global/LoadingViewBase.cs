@@ -4,6 +4,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Ui;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.Ui.HotFix;
+using UnrealEngine;
 
 public abstract class LoadingViewBase : UiTickViewBase
 {
@@ -172,16 +173,21 @@ public abstract class LoadingViewBase : UiTickViewBase
 			}
 			instance.ReachHandleQueue.Pop();
 			front.Item2();
-			Log.Instance.Info((ELogModule)124, (ELogAuthor)16, "TickProgress", new ReadOnlySpan<(string, object)>(("progress", (object)num2)));
+			Log.Instance.Info((ELogModule)127, (ELogAuthor)16, "TickProgress", new ReadOnlySpan<(string, object)>(("progress", (object)num2)));
 		}
 		int duringTime = ShowData.GetDuringTime();
-		if (!Closing && num2 >= (float)num && LoadingTimeElapsed >= (double)duringTime)
+		if (!Closing && num2 >= (float)num && LoadingTimeElapsed >= (double)duringTime && CanCloseOnFinish())
 		{
 			Closing = true;
 			UiManager.Instance.CloseView(ViewInfo.Name);
 			BackToGameLoadingViewData?.Close();
 			BackToGameLoadingViewData = null;
 		}
+	}
+
+	protected virtual bool CanCloseOnFinish()
+	{
+		return true;
 	}
 
 	private void InitProgress()
@@ -219,7 +225,7 @@ public abstract class LoadingViewBase : UiTickViewBase
 		while (instance.ReachHandleQueue.Size > 0)
 		{
 			instance.ReachHandleQueue.Pop().Item2();
-			Log.Instance.Info((ELogModule)124, (ELogAuthor)16, "OnBeforeDestroyImplement", new ReadOnlySpan<(string, object)>(("loadingModel.ReachHandleQueue.Size", (object)instance.ReachHandleQueue.Size)));
+			Log.Instance.Info((ELogModule)127, (ELogAuthor)16, "OnBeforeDestroyImplement", new ReadOnlySpan<(string, object)>(("loadingModel.ReachHandleQueue.Size", (object)instance.ReachHandleQueue.Size)));
 		}
 	}
 
@@ -231,11 +237,19 @@ public abstract class LoadingViewBase : UiTickViewBase
 	protected virtual void SetTextProgressValue(int textKey, float value, string suffix = "")
 	{
 		double value2 = Math.Round(value);
-		GetText(textKey).SetText($"{value2}{suffix}", true);
+		UUIText text = GetText(textKey);
+		if (text != null && ((UnrealObject)text).IsValid())
+		{
+			text.SetText($"{value2}{suffix}", true);
+		}
 	}
 
 	protected void SetTextureProgressRate(int textureKey, float rate)
 	{
-		GetTexture(textureKey).SetFillAmount(rate);
+		UUITexture texture = GetTexture(textureKey);
+		if (texture != null && ((UnrealObject)texture).IsValid())
+		{
+			texture.SetFillAmount(rate);
+		}
 	}
 }

@@ -34,9 +34,17 @@ public struct ITakePhoto2BeforeYourEyesMode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
+	public ITakePhoto2SuccessCameraRestriction? SuccessCameraRestriction
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(10);
+			if (num == 0)
+			{
+				return null;
+			}
+			return default(ITakePhoto2SuccessCameraRestriction).__assign(__p.__indirect(num + __p.bb_pos), __p.bb);
+		}
 	}
 
 	public static ITakePhoto2BeforeYourEyesMode GetRootAsITakePhoto2BeforeYourEyesMode(ByteBuffer _bb)
@@ -77,81 +85,13 @@ public struct ITakePhoto2BeforeYourEyesMode : IFlatbufferObject
 		return this.SuccessCameraBehavior<ITakePhoto2CloseCameraAfterFinishActions>().Value;
 	}
 
+	public ITakePhoto2CloseCameraAfterRestriction SuccessCameraBehaviorAsITakePhoto2CloseCameraAfterRestriction()
+	{
+		return this.SuccessCameraBehavior<ITakePhoto2CloseCameraAfterRestriction>().Value;
+	}
+
 	public ITakePhoto2KeepCameraOpen SuccessCameraBehaviorAsITakePhoto2KeepCameraOpen()
 	{
 		return this.SuccessCameraBehavior<ITakePhoto2KeepCameraOpen>().Value;
-	}
-
-	public static Offset<ITakePhoto2BeforeYourEyesMode> CreateITakePhoto2BeforeYourEyesMode(FlatBufferBuilder builder, ETakePhoto2Mode Type = ETakePhoto2Mode.BeforeYourEyes, TTakePhoto2SuccessCameraBehavior SuccessCameraBehavior_type = TTakePhoto2SuccessCameraBehavior.NONE, int SuccessCameraBehaviorOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddSuccessCameraBehavior(builder, SuccessCameraBehaviorOffset);
-		AddSuccessCameraBehaviorType(builder, SuccessCameraBehavior_type);
-		AddType(builder, Type);
-		return EndITakePhoto2BeforeYourEyesMode(builder);
-	}
-
-	public static void StartITakePhoto2BeforeYourEyesMode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETakePhoto2Mode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSuccessCameraBehaviorType(FlatBufferBuilder builder, TTakePhoto2SuccessCameraBehavior successCameraBehaviorType)
-	{
-		builder.AddByte(1, (byte)successCameraBehaviorType, (byte)0);
-	}
-
-	public static void AddSuccessCameraBehavior(FlatBufferBuilder builder, int successCameraBehaviorOffset)
-	{
-		builder.AddOffset(2, successCameraBehaviorOffset, 0);
-	}
-
-	public static Offset<ITakePhoto2BeforeYourEyesMode> EndITakePhoto2BeforeYourEyesMode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITakePhoto2BeforeYourEyesMode>(builder.EndTable());
-	}
-
-	public ITakePhoto2BeforeYourEyesModeT UnPack()
-	{
-		ITakePhoto2BeforeYourEyesModeT takePhoto2BeforeYourEyesModeT = new ITakePhoto2BeforeYourEyesModeT();
-		UnPackTo(takePhoto2BeforeYourEyesModeT);
-		return takePhoto2BeforeYourEyesModeT;
-	}
-
-	public void UnPackTo(ITakePhoto2BeforeYourEyesModeT _o)
-	{
-		_o.Type = Type;
-		_o.SuccessCameraBehavior = new TTakePhoto2SuccessCameraBehaviorUnion();
-		_o.SuccessCameraBehavior.Type = SuccessCameraBehaviorType;
-		switch (SuccessCameraBehaviorType)
-		{
-		case TTakePhoto2SuccessCameraBehavior.ITakePhoto2CloseCameraAfterFinishActions:
-			_o.SuccessCameraBehavior.Value = (this.SuccessCameraBehavior<ITakePhoto2CloseCameraAfterFinishActions>().HasValue ? this.SuccessCameraBehavior<ITakePhoto2CloseCameraAfterFinishActions>().Value.UnPack() : null);
-			break;
-		case TTakePhoto2SuccessCameraBehavior.ITakePhoto2KeepCameraOpen:
-			_o.SuccessCameraBehavior.Value = (this.SuccessCameraBehavior<ITakePhoto2KeepCameraOpen>().HasValue ? this.SuccessCameraBehavior<ITakePhoto2KeepCameraOpen>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ITakePhoto2BeforeYourEyesMode> Pack(FlatBufferBuilder builder, ITakePhoto2BeforeYourEyesModeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TTakePhoto2SuccessCameraBehavior successCameraBehavior_type = ((_o.SuccessCameraBehavior != null) ? _o.SuccessCameraBehavior.Type : TTakePhoto2SuccessCameraBehavior.NONE);
-		int successCameraBehaviorOffset = ((_o.SuccessCameraBehavior != null) ? TTakePhoto2SuccessCameraBehaviorUnion.Pack(builder, _o.SuccessCameraBehavior) : 0);
-		return CreateITakePhoto2BeforeYourEyesMode(builder, _o.Type, successCameraBehavior_type, successCameraBehaviorOffset);
 	}
 }

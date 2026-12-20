@@ -13,7 +13,7 @@ public sealed class PlayerDeadNotify : IMessage<PlayerDeadNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 5;
+	public const int PlayerIdFieldNumber = 13;
 
 	private int playerId_;
 
@@ -21,25 +21,25 @@ public sealed class PlayerDeadNotify : IMessage<PlayerDeadNotify>, IMessage, IEq
 
 	private int delaySeconds_;
 
-	public const int IsAutoReviveFieldNumber = 15;
+	public const int IsAutoReviveFieldNumber = 7;
 
 	private bool isAutoRevive_;
 
-	public const int ReviveIdFieldNumber = 10;
+	public const int ReviveIdFieldNumber = 1;
 
 	private int reviveId_;
 
-	public const int IsLoginFieldNumber = 11;
+	public const int IsLoginFieldNumber = 9;
 
 	private bool isLogin_;
 
-	public const int IsShowReviveFieldNumber = 2;
+	public const int IsShowReviveFieldNumber = 11;
 
 	private bool isShowRevive_;
 
-	public const int ExtraDeadInfosFieldNumber = 6;
+	public const int ExtraDeadInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<ExtraDeadInfo> _repeated_extraDeadInfos_codec = FieldCodec.ForMessage<ExtraDeadInfo>(50u, ExtraDeadInfo.Parser);
+	private static readonly FieldCodec<ExtraDeadInfo> _repeated_extraDeadInfos_codec = FieldCodec.ForMessage<ExtraDeadInfo>(42u, ExtraDeadInfo.Parser);
 
 	private readonly RepeatedField<ExtraDeadInfo> extraDeadInfos_ = new RepeatedField<ExtraDeadInfo>();
 
@@ -277,36 +277,36 @@ public sealed class PlayerDeadNotify : IMessage<PlayerDeadNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsShowRevive)
+		if (ReviveId != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(IsShowRevive);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(PlayerId);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(ReviveId);
 		}
 		extraDeadInfos_.WriteTo(ref output, _repeated_extraDeadInfos_codec);
+		if (IsAutoRevive)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteBool(IsAutoRevive);
+		}
 		if (DelaySeconds != 0)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt32(DelaySeconds);
 		}
-		if (ReviveId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(ReviveId);
-		}
 		if (IsLogin)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(IsLogin);
 		}
-		if (IsAutoRevive)
+		if (IsShowRevive)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteBool(IsAutoRevive);
+			output.WriteRawTag((byte)88);
+			output.WriteBool(IsShowRevive);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -405,26 +405,26 @@ public sealed class PlayerDeadNotify : IMessage<PlayerDeadNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				IsShowRevive = input.ReadBool();
+			case 8u:
+				ReviveId = input.ReadInt32();
 				break;
-			case 40u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 50u:
+			case 42u:
 				extraDeadInfos_.AddEntriesFrom(ref input, _repeated_extraDeadInfos_codec);
+				break;
+			case 56u:
+				IsAutoRevive = input.ReadBool();
 				break;
 			case 64u:
 				DelaySeconds = input.ReadInt32();
 				break;
-			case 80u:
-				ReviveId = input.ReadInt32();
-				break;
-			case 88u:
+			case 72u:
 				IsLogin = input.ReadBool();
 				break;
-			case 120u:
-				IsAutoRevive = input.ReadBool();
+			case 88u:
+				IsShowRevive = input.ReadBool();
+				break;
+			case 104u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

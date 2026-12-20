@@ -158,7 +158,7 @@ public class DollGrabShowcaseController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("ConfigFov", cameraInfo.Fov);
 						buffer[1] = ("RealFov", num2);
-						instance.Info((ELogModule)338, (ELogAuthor)10, "[OpenFocusViewCamera] FOV适配屏幕分辨率", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)341, (ELogAuthor)10, "[OpenFocusViewCamera] FOV适配屏幕分辨率", (ReadOnlySpan<(string, object)>)buffer);
 						DollGrabCameraConfig dollGrabCameraConfig = new DollGrabCameraConfig(MathUtils.Instance.CommonTempVector, MathUtils.Instance.CommonTempRotator, 0.5f, 0.5f, isDisableCollision: true, isDisableDither: true, num2);
 						CustomPromise<bool> waitFinishPromise = new CustomPromise<bool>();
 						DollGrabModel.Instance.ExecuteAdjustPlayerCamera(sceneItemActorComponent, dollGrabCameraConfig, "DollGrabMachineFixCamera", (ELevelEventState _) =>
@@ -175,7 +175,7 @@ public class DollGrabShowcaseController : ControllerBase
 						}
 						goto IL_0243;
 					}
-					Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemActorComponent组件", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemActorComponent组件", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_0243:
@@ -244,7 +244,7 @@ public class DollGrabShowcaseController : ControllerBase
 				if (num != 0)
 				{
 					DollSmallMapInfoRequest val = DollSmallMapInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20965, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23398, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -272,7 +272,7 @@ public class DollGrabShowcaseController : ControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19076);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24326);
 					}
 					result = true;
 				}
@@ -448,7 +448,7 @@ public class DollGrabShowcaseController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineController] 初始化", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] 初始化", default(ReadOnlySpan<(string, object)>));
 		DollGrabModel.Instance.LoadDollGrabMachineGlobalConfig();
 		return true;
 	}
@@ -489,13 +489,13 @@ public class DollGrabShowcaseController : ControllerBase
 		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(config.ShowcaseEntityId);
 		if (!entityByPbDataId || !(Entity)(object)entityByPbDataId.Entity)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)config.ShowcaseEntityId)));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)config.ShowcaseEntityId)));
 			return;
 		}
 		DollGrabShowcaseComponent = ((Entity)entityByPbDataId.Entity).GetComponent<SceneItemDollGrabShowcaseComponent>();
 		if (DollGrabShowcaseComponent == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemDollGrabShowcaseComponent组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemDollGrabShowcaseComponent组件", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -524,7 +524,7 @@ public class DollGrabShowcaseController : ControllerBase
 		SceneItemActorComponent component = ((EntityComponent)DollGrabShowcaseComponent).Entity.GetComponent<SceneItemActorComponent>();
 		if (!(EntityComponent)(object)component)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemActorComponent组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemActorComponent组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IShowcaseFullViewCameraConfig allViewCameraInfo = DollGrabShowcaseComponent.AllViewCameraInfo;
@@ -609,7 +609,7 @@ public class DollGrabShowcaseController : ControllerBase
 			Nullable config = ConfigDollGrabItemsCsvById.GetConfig(itemId, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[OnNotifyDollDelivery] 交付娃娃信息配置缺失", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
+				Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[OnNotifyDollDelivery] 交付娃娃信息配置缺失", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
 				continue;
 			}
 			DollGrabItemsCsv value = config.Value;
@@ -641,7 +641,7 @@ public class DollGrabShowcaseController : ControllerBase
 			Dictionary<int, int> dropPackagePreview = RewardConfig.Instance.GetDropPackagePreview(dropId);
 			if (dropPackagePreview == null)
 			{
-				Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[OnNotifyDollDelivery] 交付掉落信息配置缺失", new ReadOnlySpan<(string, object)>(("DropId", (object)dropId)));
+				Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[OnNotifyDollDelivery] 交付掉落信息配置缺失", new ReadOnlySpan<(string, object)>(("DropId", (object)dropId)));
 				continue;
 			}
 			foreach (var (configId, count) in dropPackagePreview)
@@ -660,7 +660,7 @@ public class DollGrabShowcaseController : ControllerBase
 		}
 		DollDeliveryRequest val = DollDeliveryRequest.Create();
 		val.EntityCfgId = DollGrabShowcaseComponent.PdDataId;
-		Net.Instance.Call((ERequestMessageId)17654, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24140, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -669,7 +669,7 @@ public class DollGrabShowcaseController : ControllerBase
 			DollDeliveryResponse val2 = (DollDeliveryResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[OnClickDelivery] 交付请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
+				Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[OnClickDelivery] 交付请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
 				EventSystem.Instance.Emit(EEventName.OnDollGrabMachineDeliveryFinish, p1: false);
 			}
 		}), 0);

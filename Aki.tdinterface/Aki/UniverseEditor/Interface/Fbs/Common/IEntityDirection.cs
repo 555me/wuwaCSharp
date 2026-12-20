@@ -35,11 +35,6 @@ public struct IEntityDirection : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityDirection GetRootAsIEntityDirection(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityDirection(_bb, default);
@@ -61,68 +56,5 @@ public struct IEntityDirection : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityDirection> CreateIEntityDirection(FlatBufferBuilder builder, int EntityId = 0, Offset<IVectorInfo> GravityDirectionOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddGravityDirection(builder, GravityDirectionOffset);
-		AddEntityId(builder, EntityId);
-		return EndIEntityDirection(builder);
-	}
-
-	public static void StartIEntityDirection(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddGravityDirection(FlatBufferBuilder builder, Offset<IVectorInfo> gravityDirectionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, gravityDirectionOffset.Value, 0);
-	}
-
-	public static Offset<IEntityDirection> EndIEntityDirection(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityDirection>(builder.EndTable());
-	}
-
-	public IEntityDirectionT UnPack()
-	{
-		IEntityDirectionT entityDirectionT = new IEntityDirectionT();
-		UnPackTo(entityDirectionT);
-		return entityDirectionT;
-	}
-
-	public void UnPackTo(IEntityDirectionT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.GravityDirection = (GravityDirection.HasValue ? GravityDirection.Value.UnPack() : null);
-	}
-
-	public static Offset<IEntityDirection> Pack(FlatBufferBuilder builder, IEntityDirectionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> gravityDirectionOffset = ((_o.GravityDirection == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.GravityDirection));
-		return CreateIEntityDirection(builder, _o.EntityId, gravityDirectionOffset);
 	}
 }

@@ -11,7 +11,7 @@ public sealed class RoleDevelopConfigUpdateNotify : IMessage<RoleDevelopConfigUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigsFieldNumber = 1;
+	public const int ConfigsFieldNumber = 10;
 
 	private RoleDevelopConfigs configs_;
 
@@ -126,7 +126,7 @@ public sealed class RoleDevelopConfigUpdateNotify : IMessage<RoleDevelopConfigUp
 	{
 		if (configs_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Configs);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoleDevelopConfigUpdateNotify : IMessage<RoleDevelopConfigUp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

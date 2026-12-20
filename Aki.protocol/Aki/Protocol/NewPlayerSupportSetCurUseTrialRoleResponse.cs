@@ -11,19 +11,19 @@ public sealed class NewPlayerSupportSetCurUseTrialRoleResponse : IMessage<NewPla
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 8;
+	public const int CodeFieldNumber = 2;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 1;
+	public const int RoleIdFieldNumber = 4;
 
 	private int roleId_;
 
-	public const int ReplacedCurRoleFieldNumber = 6;
+	public const int ReplacedCurRoleFieldNumber = 8;
 
 	private bool replacedCurRole_;
 
-	public const int ReplacedRoleIdFieldNumber = 12;
+	public const int ReplacedRoleIdFieldNumber = 5;
 
 	private int replacedRoleId_;
 
@@ -232,30 +232,30 @@ public sealed class NewPlayerSupportSetCurUseTrialRoleResponse : IMessage<NewPla
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteEnum((int)Code);
+		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(RoleId);
+		}
+		if (ReplacedRoleId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(ReplacedRoleId);
 		}
 		if (ReplacedCurRole)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(ReplacedCurRole);
-		}
-		if (Code != ErrorCode.Success)
-		{
 			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)Code);
+			output.WriteBool(ReplacedCurRole);
 		}
 		if (curUseRoleInfo_ != null)
 		{
 			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
-		}
-		if (ReplacedRoleId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ReplacedRoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,14 +349,17 @@ public sealed class NewPlayerSupportSetCurUseTrialRoleResponse : IMessage<NewPla
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 32u:
 				RoleId = input.ReadInt32();
 				break;
-			case 48u:
-				ReplacedCurRole = input.ReadBool();
+			case 40u:
+				ReplacedRoleId = input.ReadInt32();
 				break;
 			case 64u:
-				Code = (ErrorCode)input.ReadEnum();
+				ReplacedCurRole = input.ReadBool();
 				break;
 			case 82u:
 				if (curUseRoleInfo_ == null)
@@ -364,9 +367,6 @@ public sealed class NewPlayerSupportSetCurUseTrialRoleResponse : IMessage<NewPla
 					CurUseRoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)CurUseRoleInfo);
-				break;
-			case 96u:
-				ReplacedRoleId = input.ReadInt32();
 				break;
 			}
 		}

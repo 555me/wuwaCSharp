@@ -11,15 +11,15 @@ public sealed class EntityVarUpdateNotify : IMessage<EntityVarUpdateNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int VarNameFieldNumber = 6;
+	public const int VarNameFieldNumber = 9;
 
 	private string varName_ = "";
 
-	public const int VarDefineFieldNumber = 7;
+	public const int VarDefineFieldNumber = 8;
 
 	private VarDefinePb varDefine_;
 
@@ -178,20 +178,20 @@ public sealed class EntityVarUpdateNotify : IMessage<EntityVarUpdateNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
+		if (varDefine_ != null)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(EntityId);
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)VarDefine);
 		}
 		if (VarName.Length != 0)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)74);
 			output.WriteString(VarName);
 		}
-		if (varDefine_ != null)
+		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)VarDefine);
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class EntityVarUpdateNotify : IMessage<EntityVarUpdateNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				EntityId = input.ReadInt64();
-				break;
-			case 50u:
-				VarName = input.ReadString();
-				break;
-			case 58u:
+			case 66u:
 				if (varDefine_ == null)
 				{
 					VarDefine = new VarDefinePb();
 				}
 				input.ReadMessage((IMessage)(object)VarDefine);
+				break;
+			case 74u:
+				VarName = input.ReadString();
+				break;
+			case 88u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

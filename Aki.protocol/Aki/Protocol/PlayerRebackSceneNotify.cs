@@ -11,7 +11,7 @@ public sealed class PlayerRebackSceneNotify : IMessage<PlayerRebackSceneNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurControlEntityIdFieldNumber = 3;
+	public const int CurControlEntityIdFieldNumber = 4;
 
 	private long curControlEntityId_;
 
@@ -126,7 +126,7 @@ public sealed class PlayerRebackSceneNotify : IMessage<PlayerRebackSceneNotify>,
 	{
 		if (CurControlEntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(CurControlEntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerRebackSceneNotify : IMessage<PlayerRebackSceneNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

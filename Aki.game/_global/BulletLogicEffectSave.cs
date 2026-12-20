@@ -17,7 +17,7 @@ public class BulletLogicEffectSave : BulletLogicController<LogicDataEffectSave, 
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "配置路径错了", new ReadOnlySpan<(string, object)>(("子弹ID", (object)Bullet.GetBulletInfo().BulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "配置路径错了", new ReadOnlySpan<(string, object)>(("子弹ID", (object)Bullet.GetBulletInfo().BulletRowName)));
 		}
 	}
 }

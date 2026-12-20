@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,64 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(1120, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1120)]
 public class ARopeEffectSplineActor : AActor, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __SetRopeNiagaraAsset_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint NiagaraAsset;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetTotalRopeCount_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetSplineComponentByIndex_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int Index;
-
-		[FieldOffset(8)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetRopeNiagaraComponentByIndex_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int Index;
-
-		[FieldOffset(8)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetAllSplineComponents_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte OutSplines;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetAllRopeNiagaraComponents_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte OutNiagaras;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __BindNiagaraToRopeSplines_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint NiagaraComp;
-
-		[FieldOffset(8)]
-		public int __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroRopeEffect.RopeEffectSplineActor";
 
 	private static nint _ClassPtr;
@@ -89,20 +30,6 @@ public class ARopeEffectSplineActor : AActor, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_TargetSkeletalMeshComponent;
 
 	internal static int __PropertyOffset_ConfigDataAsset;
-
-	private static nint __SetRopeNiagaraAsset_NativeFunctionPtr;
-
-	private static nint __GetTotalRopeCount_NativeFunctionPtr;
-
-	private static nint __GetSplineComponentByIndex_NativeFunctionPtr;
-
-	private static nint __GetRopeNiagaraComponentByIndex_NativeFunctionPtr;
-
-	private static nint __GetAllSplineComponents_NativeFunctionPtr;
-
-	private static nint __GetAllRopeNiagaraComponents_NativeFunctionPtr;
-
-	private static nint __BindNiagaraToRopeSplines_NativeFunctionPtr;
 
 	public unsafe USplineComponent? RopeRootComponent
 	{
@@ -181,83 +108,61 @@ public class ARopeEffectSplineActor : AActor, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetRopeNiagaraAsset(UNiagaraSystem? NiagaraAsset)
+	public void SetRopeNiagaraAsset(UNiagaraSystem? NiagaraAsset)
 	{
-		__SetRopeNiagaraAsset_FunctionParams* ptr = (__SetRopeNiagaraAsset_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetRopeNiagaraAsset_NativeFunctionPtr, ptr);
-		ptr->NiagaraAsset = NiagaraAsset?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetRopeNiagaraAsset_NativeFunctionPtr, ptr);
+		__SetRopeNiagaraAsset_Internal(NativePtr, NiagaraAsset?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetTotalRopeCount()
+	public int GetTotalRopeCount()
 	{
-		__GetTotalRopeCount_FunctionParams* ptr = (__GetTotalRopeCount_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetTotalRopeCount_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetTotalRopeCount_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetTotalRopeCount_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe USplineComponent? GetSplineComponentByIndex(int Index)
+	public USplineComponent? GetSplineComponentByIndex(int Index)
 	{
-		__GetSplineComponentByIndex_FunctionParams* ptr = (__GetSplineComponentByIndex_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetSplineComponentByIndex_NativeFunctionPtr, ptr);
-		ptr->Index = Index;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetSplineComponentByIndex_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<USplineComponent>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<USplineComponent>(__GetSplineComponentByIndex_Internal(NativePtr, Index));
 	}
 
-	[SkipLocalsInit]
-	public unsafe UNiagaraComponent? GetRopeNiagaraComponentByIndex(int Index)
+	public UNiagaraComponent? GetRopeNiagaraComponentByIndex(int Index)
 	{
-		__GetRopeNiagaraComponentByIndex_FunctionParams* ptr = (__GetRopeNiagaraComponentByIndex_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetRopeNiagaraComponentByIndex_NativeFunctionPtr, ptr);
-		ptr->Index = Index;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetRopeNiagaraComponentByIndex_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UNiagaraComponent>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UNiagaraComponent>(__GetRopeNiagaraComponentByIndex_Internal(NativePtr, Index));
 	}
 
-	[SkipLocalsInit]
-	public unsafe void GetAllSplineComponents(ref TArray<USplineComponent>? OutSplines)
+	public void GetAllSplineComponents(ref TArray<USplineComponent>? OutSplines)
 	{
-		__GetAllSplineComponents_FunctionParams* ptr = (__GetAllSplineComponents_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetAllSplineComponents_NativeFunctionPtr, ptr);
-		TArray<USplineComponent>? obj = OutSplines;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->OutSplines));
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetAllSplineComponents_NativeFunctionPtr, ptr);
-		OutSplines?.MoveAssign((nint)(&ptr->OutSplines));
-		UnrealReflectionUtils.DestroyStruct(__GetAllSplineComponents_NativeFunctionPtr, ptr);
+		__GetAllSplineComponents_Internal(NativePtr, (OutSplines ?? new TArray<USplineComponent>()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void GetAllRopeNiagaraComponents(ref TArray<UNiagaraComponent>? OutNiagaras)
+	public void GetAllRopeNiagaraComponents(ref TArray<UNiagaraComponent>? OutNiagaras)
 	{
-		__GetAllRopeNiagaraComponents_FunctionParams* ptr = (__GetAllRopeNiagaraComponents_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetAllRopeNiagaraComponents_NativeFunctionPtr, ptr);
-		TArray<UNiagaraComponent>? obj = OutNiagaras;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->OutNiagaras));
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetAllRopeNiagaraComponents_NativeFunctionPtr, ptr);
-		OutNiagaras?.MoveAssign((nint)(&ptr->OutNiagaras));
-		UnrealReflectionUtils.DestroyStruct(__GetAllRopeNiagaraComponents_NativeFunctionPtr, ptr);
+		__GetAllRopeNiagaraComponents_Internal(NativePtr, (OutNiagaras ?? new TArray<UNiagaraComponent>()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int BindNiagaraToRopeSplines(UNiagaraComponent? NiagaraComp)
+	public int BindNiagaraToRopeSplines(UNiagaraComponent? NiagaraComp)
 	{
-		__BindNiagaraToRopeSplines_FunctionParams* ptr = (__BindNiagaraToRopeSplines_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__BindNiagaraToRopeSplines_NativeFunctionPtr, ptr);
-		ptr->NiagaraComp = NiagaraComp?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __BindNiagaraToRopeSplines_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __BindNiagaraToRopeSplines_Internal(NativePtr, NiagaraComp?.NativePtr ?? IntPtr.Zero);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetRopeNiagaraAsset_Internal(nint @this, nint NiagaraAsset);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetTotalRopeCount_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetSplineComponentByIndex_Internal(nint @this, int Index);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetRopeNiagaraComponentByIndex_Internal(nint @this, int Index);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetAllSplineComponents_Internal(nint @this, nint OutSplines);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetAllRopeNiagaraComponents_Internal(nint @this, nint OutNiagaras);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __BindNiagaraToRopeSplines_Internal(nint @this, nint NiagaraComp);
 
 	static ARopeEffectSplineActor()
 	{

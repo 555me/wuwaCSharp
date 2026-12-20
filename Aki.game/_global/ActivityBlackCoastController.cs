@@ -14,12 +14,12 @@ public class ActivityBlackCoastController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25531, (Action<IMessage, CallbackStatus>)StageUpdate);
+		Net.Instance.Register((ENotifyMessageId)24214, (Action<IMessage, CallbackStatus>)StageUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25531);
+		Net.Instance.UnRegister((ENotifyMessageId)24214);
 	}
 
 	protected override void OnAddEvents()
@@ -110,7 +110,7 @@ public class ActivityBlackCoastController : ActivityControllerBase
 		BlackCoastThemeActiveRewardRequest val = BlackCoastThemeActiveRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.ActiveRewardIds.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)26746, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17762, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -127,7 +127,7 @@ public class ActivityBlackCoastController : ActivityControllerBase
 					}
 					return;
 				}
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 28050);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 15194);
 			}
 		}), 0);
 	}
@@ -136,7 +136,7 @@ public class ActivityBlackCoastController : ActivityControllerBase
 	{
 		BlackCoastThemeTaskRewardRequest val = BlackCoastThemeTaskRewardRequest.Create();
 		val.TaskId = taskId;
-		Net.Instance.Call((ERequestMessageId)23757, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24224, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -153,7 +153,7 @@ public class ActivityBlackCoastController : ActivityControllerBase
 					}
 					return;
 				}
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 20483);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 15065);
 			}
 		}), 0);
 	}

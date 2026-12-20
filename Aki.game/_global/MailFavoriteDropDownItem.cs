@@ -15,7 +15,7 @@ public class MailFavoriteDropDownItem : MailDropDownItem
 		List<MailData> favoriteMails = MailModel.Instance.GetFavoriteMails();
 		Log instance = Log.Instance;
 		(string, object) reference = ("length", favoriteMails?.Count);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：获取收藏邮件", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：获取收藏邮件", new ReadOnlySpan<(string, object)>(in reference));
 		return favoriteMails.ToArray();
 	}
 

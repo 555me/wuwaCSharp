@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.SkeletalMesh")]
-[UnrealStructLayout(5048, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 5048)]
+[UnrealStructLayout(5056, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 5056)]
 public class USkeletalMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.SkeletalMesh";

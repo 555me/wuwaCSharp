@@ -47,11 +47,6 @@ public struct IClientTpRelativeEntityPos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientTpRelativeEntityPos GetRootAsIClientTpRelativeEntityPos(ByteBuffer _bb)
 	{
 		return GetRootAsIClientTpRelativeEntityPos(_bb, default);
@@ -73,67 +68,5 @@ public struct IClientTpRelativeEntityPos : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IClientTpRelativeEntityPos> CreateIClientTpRelativeEntityPos(FlatBufferBuilder builder, EClientTeleportType Type = EClientTeleportType.RelativeEntityPos, int SourcePosEntityId = 0, int TargetPosEntityId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTargetPosEntityId(builder, TargetPosEntityId);
-		AddSourcePosEntityId(builder, SourcePosEntityId);
-		AddType(builder, Type);
-		return EndIClientTpRelativeEntityPos(builder);
-	}
-
-	public static void StartIClientTpRelativeEntityPos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EClientTeleportType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSourcePosEntityId(FlatBufferBuilder builder, int sourcePosEntityId)
-	{
-		builder.AddInt(1, sourcePosEntityId, 0);
-	}
-
-	public static void AddTargetPosEntityId(FlatBufferBuilder builder, int targetPosEntityId)
-	{
-		builder.AddInt(2, targetPosEntityId, 0);
-	}
-
-	public static Offset<IClientTpRelativeEntityPos> EndIClientTpRelativeEntityPos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientTpRelativeEntityPos>(builder.EndTable());
-	}
-
-	public IClientTpRelativeEntityPosT UnPack()
-	{
-		IClientTpRelativeEntityPosT clientTpRelativeEntityPosT = new IClientTpRelativeEntityPosT();
-		UnPackTo(clientTpRelativeEntityPosT);
-		return clientTpRelativeEntityPosT;
-	}
-
-	public void UnPackTo(IClientTpRelativeEntityPosT _o)
-	{
-		_o.Type = Type;
-		_o.SourcePosEntityId = SourcePosEntityId;
-		_o.TargetPosEntityId = TargetPosEntityId;
-	}
-
-	public static Offset<IClientTpRelativeEntityPos> Pack(FlatBufferBuilder builder, IClientTpRelativeEntityPosT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIClientTpRelativeEntityPos(builder, _o.Type, _o.SourcePosEntityId, _o.TargetPosEntityId);
 	}
 }

@@ -11,11 +11,11 @@ public sealed class RoleFavorNewQuestUpdateNotify : IMessage<RoleFavorNewQuestUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 14;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
-	public const int FavorQuestFieldNumber = 8;
+	public const int FavorQuestFieldNumber = 3;
 
 	private FavorQuest favorQuest_;
 
@@ -151,15 +151,15 @@ public sealed class RoleFavorNewQuestUpdateNotify : IMessage<RoleFavorNewQuestUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (favorQuest_ != null)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)FavorQuest);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoleId);
+		}
+		if (favorQuest_ != null)
+		{
+			output.WriteRawTag((byte)26);
+			output.WriteMessage((IMessage)(object)FavorQuest);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RoleFavorNewQuestUpdateNotify : IMessage<RoleFavorNewQuestUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 16u:
+				RoleId = input.ReadInt32();
+				break;
+			case 26u:
 				if (favorQuest_ == null)
 				{
 					FavorQuest = new FavorQuest();
 				}
 				input.ReadMessage((IMessage)(object)FavorQuest);
-				break;
-			case 112u:
-				RoleId = input.ReadInt32();
 				break;
 			}
 		}

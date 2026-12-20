@@ -11,7 +11,7 @@ public sealed class PressResponse : IMessage<PressResponse>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PayloadFieldNumber = 6;
+	public const int PayloadFieldNumber = 12;
 
 	private ByteString payload_ = ByteString.Empty;
 
@@ -126,7 +126,7 @@ public sealed class PressResponse : IMessage<PressResponse>, IMessage, IEquatabl
 	{
 		if (Payload.Length != 0)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)98);
 			output.WriteBytes(Payload);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PressResponse : IMessage<PressResponse>, IMessage, IEquatabl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

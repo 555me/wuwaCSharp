@@ -144,6 +144,6 @@ public class HandBookEntranceItem : GridProxyAbstract<HandBookEntrance>
 		Log instance = Log.Instance;
 		value = HandBookEntrance.Value;
 		(string, object) reference = ("this.HandBookEntrance.Id", value.Id);
-		instance.Error((ELogModule)183, (ELogAuthor)5, "没有找到图鉴入口类型，请检查", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Error((ELogModule)186, (ELogAuthor)5, "没有找到图鉴入口类型，请检查", new ReadOnlySpan<(string, object)>(in reference));
 	}
 }

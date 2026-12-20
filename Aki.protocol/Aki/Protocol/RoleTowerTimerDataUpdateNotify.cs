@@ -11,7 +11,7 @@ public sealed class RoleTowerTimerDataUpdateNotify : IMessage<RoleTowerTimerData
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimeDataFieldNumber = 1;
+	public const int TimeDataFieldNumber = 4;
 
 	private RoleTowerTimerData timeData_;
 
@@ -126,7 +126,7 @@ public sealed class RoleTowerTimerDataUpdateNotify : IMessage<RoleTowerTimerData
 	{
 		if (timeData_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)TimeData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoleTowerTimerDataUpdateNotify : IMessage<RoleTowerTimerData
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

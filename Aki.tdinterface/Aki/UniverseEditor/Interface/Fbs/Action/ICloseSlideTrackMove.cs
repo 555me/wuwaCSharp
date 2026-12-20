@@ -47,11 +47,6 @@ public struct ICloseSlideTrackMove : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICloseSlideTrackMove GetRootAsICloseSlideTrackMove(ByteBuffer _bb)
 	{
 		return GetRootAsICloseSlideTrackMove(_bb, default);
@@ -73,67 +68,5 @@ public struct ICloseSlideTrackMove : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICloseSlideTrackMove> CreateICloseSlideTrackMove(FlatBufferBuilder builder, ESplineMovePattern Type = ESplineMovePattern.PathLine, float GravitySwitchAngularVelocity = 0f, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddGravitySwitchAngularVelocity(builder, GravitySwitchAngularVelocity);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndICloseSlideTrackMove(builder);
-	}
-
-	public static void StartICloseSlideTrackMove(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESplineMovePattern type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGravitySwitchAngularVelocity(FlatBufferBuilder builder, float gravitySwitchAngularVelocity)
-	{
-		builder.AddFloat(1, gravitySwitchAngularVelocity, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ICloseSlideTrackMove> EndICloseSlideTrackMove(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICloseSlideTrackMove>(builder.EndTable());
-	}
-
-	public ICloseSlideTrackMoveT UnPack()
-	{
-		ICloseSlideTrackMoveT closeSlideTrackMoveT = new ICloseSlideTrackMoveT();
-		UnPackTo(closeSlideTrackMoveT);
-		return closeSlideTrackMoveT;
-	}
-
-	public void UnPackTo(ICloseSlideTrackMoveT _o)
-	{
-		_o.Type = Type;
-		_o.GravitySwitchAngularVelocity = GravitySwitchAngularVelocity;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICloseSlideTrackMove> Pack(FlatBufferBuilder builder, ICloseSlideTrackMoveT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICloseSlideTrackMove(builder, _o.Type, _o.GravitySwitchAngularVelocity, _o.NullMask);
 	}
 }

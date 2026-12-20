@@ -11,11 +11,11 @@ public sealed class RTimeStopRequest : IMessage<RTimeStopRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsStopCharacterFieldNumber = 3;
+	public const int IsStopCharacterFieldNumber = 1;
 
 	private bool isStopCharacter_;
 
-	public const int DurationFieldNumber = 12;
+	public const int DurationFieldNumber = 6;
 
 	private int duration_;
 
@@ -153,12 +153,12 @@ public sealed class RTimeStopRequest : IMessage<RTimeStopRequest>, IMessage, IEq
 	{
 		if (IsStopCharacter)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsStopCharacter);
 		}
 		if (Duration != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Duration);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RTimeStopRequest : IMessage<RTimeStopRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				IsStopCharacter = input.ReadBool();
 				break;
-			case 96u:
+			case 48u:
 				Duration = input.ReadInt32();
 				break;
 			}

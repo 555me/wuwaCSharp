@@ -170,10 +170,12 @@ public class UiModelRenderingMaterialComponent : UiModelComponentBase
 		}
 		void CallBack(UObject? materialData, string _)
 		{
-			materialHandle.RenderingId = charRenderingComp.AddMaterialControllerData(materialData);
 			if (materialData != null)
 			{
-				Owner.OnRenderingMaterialAdd(materialId, materialData, isGroup: false, withAnimObject: false);
+				bool flag = materialData is PD_CharacterControllerDataGroup_C;
+				materialHandle.IsGroup = flag;
+				materialHandle.RenderingId = (flag ? charRenderingComp.AddMaterialControllerDataGroup(materialData) : charRenderingComp.AddMaterialControllerData(materialData));
+				Owner.OnRenderingMaterialAdd(materialId, materialData, flag, withAnimObject: false);
 			}
 		}
 	}

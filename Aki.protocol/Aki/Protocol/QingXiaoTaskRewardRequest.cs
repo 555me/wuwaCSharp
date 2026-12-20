@@ -13,13 +13,13 @@ public sealed class QingXiaoTaskRewardRequest : IMessage<QingXiaoTaskRewardReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int TaskIdsFieldNumber = 3;
+	public const int TaskIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class QingXiaoTaskRewardRequest : IMessage<QingXiaoTaskRewardReque
 		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class QingXiaoTaskRewardRequest : IMessage<QingXiaoTaskRewardReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
+			case 72u:
+			case 74u:
 				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
-			case 104u:
+			case 88u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

@@ -192,7 +192,7 @@ public class UiDecorationLoadComponent : UiModelComponentBase
 				};
 				MeshStreamTaskId = MeshStreamController.Instance.AddMeshStreamTask(context);
 			}
-		});
+		}, (EResourceLoadPriority)100);
 	}
 
 	private void TrySetExtraFollowOwner(USkeletalMeshComponent ownerMesh)

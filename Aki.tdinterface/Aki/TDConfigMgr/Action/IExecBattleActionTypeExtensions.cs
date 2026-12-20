@@ -7,18 +7,18 @@ public static class IExecBattleActionTypeExtensions
 {
 	public static IReadOnlyList<object> GetConfigs(this IExecBattleActionType p)
 	{
-		if (!(p is ISetBattleTags setBattleTags))
+		if (!(p is ISendBattleEvents sendBattleEvents))
 		{
-			if (!(p is ISendBattleEvents sendBattleEvents))
+			if (!(p is ISendBattleEventsForMonsterSummon sendBattleEventsForMonsterSummon))
 			{
-				if (p is ISendBattleEventsForMonsterSummon sendBattleEventsForMonsterSummon)
+				if (p is ISetBattleTags setBattleTags)
 				{
-					return sendBattleEventsForMonsterSummon.Configs;
+					return setBattleTags.Configs;
 				}
 				throw new NotImplementedException("获取类型:" + p.GetType().Name + "的Configs的字段失败");
 			}
-			return sendBattleEvents.Configs;
+			return sendBattleEventsForMonsterSummon.Configs;
 		}
-		return setBattleTags.Configs;
+		return sendBattleEvents.Configs;
 	}
 }

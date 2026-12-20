@@ -13,15 +13,15 @@ public sealed class PhantomSettingResponse : IMessage<PhantomSettingResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AutoLockSettingsFieldNumber = 13;
+	public const int AutoLockSettingsFieldNumber = 8;
 
-	private static readonly FieldCodec<OnePhantomSetting> _repeated_autoLockSettings_codec = FieldCodec.ForMessage<OnePhantomSetting>(106u, OnePhantomSetting.Parser);
+	private static readonly FieldCodec<OnePhantomSetting> _repeated_autoLockSettings_codec = FieldCodec.ForMessage<OnePhantomSetting>(66u, OnePhantomSetting.Parser);
 
 	private readonly RepeatedField<OnePhantomSetting> autoLockSettings_ = new RepeatedField<OnePhantomSetting>();
 
-	public const int AutoDisuseSettingsFieldNumber = 1;
+	public const int AutoDisuseSettingsFieldNumber = 9;
 
-	private static readonly FieldCodec<OnePhantomSetting> _repeated_autoDisuseSettings_codec = FieldCodec.ForMessage<OnePhantomSetting>(10u, OnePhantomSetting.Parser);
+	private static readonly FieldCodec<OnePhantomSetting> _repeated_autoDisuseSettings_codec = FieldCodec.ForMessage<OnePhantomSetting>(74u, OnePhantomSetting.Parser);
 
 	private readonly RepeatedField<OnePhantomSetting> autoDisuseSettings_ = new RepeatedField<OnePhantomSetting>();
 
@@ -131,8 +131,8 @@ public sealed class PhantomSettingResponse : IMessage<PhantomSettingResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		autoDisuseSettings_.WriteTo(ref output, _repeated_autoDisuseSettings_codec);
 		autoLockSettings_.WriteTo(ref output, _repeated_autoLockSettings_codec);
+		autoDisuseSettings_.WriteTo(ref output, _repeated_autoDisuseSettings_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class PhantomSettingResponse : IMessage<PhantomSettingResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				autoDisuseSettings_.AddEntriesFrom(ref input, _repeated_autoDisuseSettings_codec);
-				break;
-			case 106u:
+			case 66u:
 				autoLockSettings_.AddEntriesFrom(ref input, _repeated_autoLockSettings_codec);
+				break;
+			case 74u:
+				autoDisuseSettings_.AddEntriesFrom(ref input, _repeated_autoDisuseSettings_codec);
 				break;
 			}
 		}

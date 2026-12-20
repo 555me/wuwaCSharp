@@ -369,7 +369,7 @@ public class DigitalScreenaView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		ULGUIPlayTween_Int val = (ULGUIPlayTween_Int)(object)((obj is ULGUIPlayTween_Int) ? obj : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)191, (ELogAuthor)75, "[DigitalScreenaView] SetTweenAndPlay 获取 ULGUIPlayTween_Int 失败", new ReadOnlySpan<(string, object)>(("hasComp", (object)(TextPlayTweenComp != null))));
+			Log.Instance.Error((ELogModule)194, (ELogAuthor)75, "[DigitalScreenaView] SetTweenAndPlay 获取 ULGUIPlayTween_Int 失败", new ReadOnlySpan<(string, object)>(("hasComp", (object)(TextPlayTweenComp != null))));
 			return;
 		}
 		val.from = from;

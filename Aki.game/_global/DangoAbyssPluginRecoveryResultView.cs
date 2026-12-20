@@ -90,7 +90,7 @@ public class DangoAbyssPluginRecoveryResultView : UiViewBase
 					}
 					goto IL_0179;
 				}
-				Log.Instance.Error((ELogModule)158, (ELogAuthor)76, "Proto_AbyssPluginSynthesisResponse.Proto_OutputItems为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)161, (ELogAuthor)76, "Proto_AbyssPluginSynthesisResponse.Proto_OutputItems为空", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0179:
 				val.GetResult();

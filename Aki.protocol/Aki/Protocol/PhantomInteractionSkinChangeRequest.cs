@@ -13,9 +13,9 @@ public sealed class PhantomInteractionSkinChangeRequest : IMessage<PhantomIntera
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinChangeInfosFieldNumber = 4;
+	public const int SkinChangeInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<SkinChangeInfo> _repeated_skinChangeInfos_codec = FieldCodec.ForMessage<SkinChangeInfo>(34u, SkinChangeInfo.Parser);
+	private static readonly FieldCodec<SkinChangeInfo> _repeated_skinChangeInfos_codec = FieldCodec.ForMessage<SkinChangeInfo>(18u, SkinChangeInfo.Parser);
 
 	private readonly RepeatedField<SkinChangeInfo> skinChangeInfos_ = new RepeatedField<SkinChangeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomInteractionSkinChangeRequest : IMessage<PhantomIntera
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

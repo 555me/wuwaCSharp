@@ -42,8 +42,8 @@ public class ActivityRoleGiveController : ActivityControllerBase
 	{
 		TraceMoonPhaseRewardRequest val = TraceMoonPhaseRewardRequest.Create();
 		val.ActivityId = CurrentActivityId;
-		Log.Instance.Info((ELogModule)233, (ELogAuthor)35, "TrackMoonActivityRewardRequest", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)CurrentActivityId)));
-		Net.Instance.Call((ERequestMessageId)23777, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)236, (ELogAuthor)35, "TrackMoonActivityRewardRequest", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)CurrentActivityId)));
+		Net.Instance.Call((ERequestMessageId)27689, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -52,7 +52,7 @@ public class ActivityRoleGiveController : ActivityControllerBase
 			TraceMoonPhaseRewardResponse val2 = (TraceMoonPhaseRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17223);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21185);
 			}
 			else
 			{
@@ -61,7 +61,7 @@ public class ActivityRoleGiveController : ActivityControllerBase
 				{
 					currentActivityData.IsGetReward = true;
 					EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, CurrentActivityId);
-					Log.Instance.Info((ELogModule)233, (ELogAuthor)35, "TrackMoonActivityRewardResponse", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)CurrentActivityId)));
+					Log.Instance.Info((ELogModule)236, (ELogAuthor)35, "TrackMoonActivityRewardResponse", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)CurrentActivityId)));
 				}
 			}
 		}), 0);

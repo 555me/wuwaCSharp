@@ -128,11 +128,27 @@ public class IInteractPoint
 		}
 	}
 
+	public virtual bool? IsResetObjectAfterInteract
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.IsResetObjectAfterInteract;
+			}
+			return PocoInterface?.IsResetObjectAfterInteract;
+		}
+		set
+		{
+			GetOrCreatePoco().IsResetObjectAfterInteract = value;
+		}
+	}
+
 	private IInteractPoint_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IInteractPoint 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IInteractPoint_SetValue());
 	}
@@ -170,7 +186,8 @@ public class IInteractPoint
 			IsValidPoint = IsValidPoint,
 			ProtectTime = ProtectTime,
 			CancelRaycast = CancelRaycast,
-			InteractionConfig = InteractionConfig
+			InteractionConfig = InteractionConfig,
+			IsResetObjectAfterInteract = IsResetObjectAfterInteract
 		};
 	}
 }

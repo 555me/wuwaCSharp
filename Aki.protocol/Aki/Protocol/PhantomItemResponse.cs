@@ -13,35 +13,35 @@ public sealed class PhantomItemResponse : IMessage<PhantomItemResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomItemListFieldNumber = 9;
+	public const int PhantomItemListFieldNumber = 6;
 
-	private static readonly FieldCodec<PhantomItem> _repeated_phantomItemList_codec = FieldCodec.ForMessage<PhantomItem>(74u, PhantomItem.Parser);
+	private static readonly FieldCodec<PhantomItem> _repeated_phantomItemList_codec = FieldCodec.ForMessage<PhantomItem>(50u, PhantomItem.Parser);
 
 	private readonly RepeatedField<PhantomItem> phantomItemList_ = new RepeatedField<PhantomItem>();
 
-	public const int EquipInfoFieldNumber = 15;
+	public const int EquipInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<RolePhantomEquipInfo> _repeated_equipInfo_codec = FieldCodec.ForMessage<RolePhantomEquipInfo>(122u, RolePhantomEquipInfo.Parser);
+	private static readonly FieldCodec<RolePhantomEquipInfo> _repeated_equipInfo_codec = FieldCodec.ForMessage<RolePhantomEquipInfo>(26u, RolePhantomEquipInfo.Parser);
 
 	private readonly RepeatedField<RolePhantomEquipInfo> equipInfo_ = new RepeatedField<RolePhantomEquipInfo>();
 
-	public const int PropInfoFieldNumber = 4;
+	public const int PropInfoFieldNumber = 12;
 
-	private static readonly FieldCodec<RolePhantomPropInfo> _repeated_propInfo_codec = FieldCodec.ForMessage<RolePhantomPropInfo>(34u, RolePhantomPropInfo.Parser);
+	private static readonly FieldCodec<RolePhantomPropInfo> _repeated_propInfo_codec = FieldCodec.ForMessage<RolePhantomPropInfo>(98u, RolePhantomPropInfo.Parser);
 
 	private readonly RepeatedField<RolePhantomPropInfo> propInfo_ = new RepeatedField<RolePhantomPropInfo>();
 
-	public const int TotalCostFieldNumber = 2;
+	public const int TotalCostFieldNumber = 1;
 
 	private int totalCost_;
 
-	public const int UnlockSkinsFieldNumber = 6;
+	public const int UnlockSkinsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_unlockSkins_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_unlockSkins_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> unlockSkins_ = new RepeatedField<int>();
 
-	public const int DirectRefineWeekTimesFieldNumber = 5;
+	public const int DirectRefineWeekTimesFieldNumber = 15;
 
 	private int directRefineWeekTimes_;
 
@@ -219,18 +219,18 @@ public sealed class PhantomItemResponse : IMessage<PhantomItemResponse>, IMessag
 	{
 		if (TotalCost != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TotalCost);
 		}
+		equipInfo_.WriteTo(ref output, _repeated_equipInfo_codec);
+		unlockSkins_.WriteTo(ref output, _repeated_unlockSkins_codec);
+		phantomItemList_.WriteTo(ref output, _repeated_phantomItemList_codec);
 		propInfo_.WriteTo(ref output, _repeated_propInfo_codec);
 		if (DirectRefineWeekTimes != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(DirectRefineWeekTimes);
 		}
-		unlockSkins_.WriteTo(ref output, _repeated_unlockSkins_codec);
-		phantomItemList_.WriteTo(ref output, _repeated_phantomItemList_codec);
-		equipInfo_.WriteTo(ref output, _repeated_equipInfo_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -302,24 +302,24 @@ public sealed class PhantomItemResponse : IMessage<PhantomItemResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				TotalCost = input.ReadInt32();
 				break;
-			case 34u:
-				propInfo_.AddEntriesFrom(ref input, _repeated_propInfo_codec);
+			case 26u:
+				equipInfo_.AddEntriesFrom(ref input, _repeated_equipInfo_codec);
 				break;
 			case 40u:
-				DirectRefineWeekTimes = input.ReadInt32();
-				break;
-			case 48u:
-			case 50u:
+			case 42u:
 				unlockSkins_.AddEntriesFrom(ref input, _repeated_unlockSkins_codec);
 				break;
-			case 74u:
+			case 50u:
 				phantomItemList_.AddEntriesFrom(ref input, _repeated_phantomItemList_codec);
 				break;
-			case 122u:
-				equipInfo_.AddEntriesFrom(ref input, _repeated_equipInfo_codec);
+			case 98u:
+				propInfo_.AddEntriesFrom(ref input, _repeated_propInfo_codec);
+				break;
+			case 120u:
+				DirectRefineWeekTimes = input.ReadInt32();
 				break;
 			}
 		}

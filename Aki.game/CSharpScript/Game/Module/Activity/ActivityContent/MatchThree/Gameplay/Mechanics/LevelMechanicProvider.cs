@@ -22,7 +22,7 @@ public static class LevelMechanicProvider
 		Nullable gameplayConfig = MatchThreeConfig.Instance.GetGameplayConfig(level);
 		if (!gameplayConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "关卡机制缺失: MatchThreeGameplay", new ReadOnlySpan<(string, object)>(("Id", (object)level)));
+			Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "关卡机制缺失: MatchThreeGameplay", new ReadOnlySpan<(string, object)>(("Id", (object)level)));
 			return list;
 		}
 		MatchThreeGameplay value = gameplayConfig.Value;
@@ -40,7 +40,7 @@ public static class LevelMechanicProvider
 			Nullable enviromentConfig = MatchThreeConfig.Instance.GetEnviromentConfig(value3);
 			if (!enviromentConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "关卡机制缺失: MatchThreeEnviroment", new ReadOnlySpan<(string, object)>(("Id", (object)value3)));
+				Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "关卡机制缺失: MatchThreeEnviroment", new ReadOnlySpan<(string, object)>(("Id", (object)value3)));
 				continue;
 			}
 			MatchThreeEnviroment value4 = enviromentConfig.Value;
@@ -57,7 +57,7 @@ public static class LevelMechanicProvider
 					buffer2[0] = ("Id", value3);
 					buffer2[1] = ("EnvType", value4.Type);
 					buffer2[2] = ("参数数", paramsArray?.Length ?? 0);
-					instance2.Error((ELogModule)346, (ELogAuthor)88, "关卡机制参数不足: 需 2 项", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)349, (ELogAuthor)88, "关卡机制参数不足: 需 2 项", (ReadOnlySpan<(string, object)>)buffer2);
 					break;
 				}
 				EPieceType targetType;
@@ -106,7 +106,7 @@ public static class LevelMechanicProvider
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Id", value3);
 				buffer[1] = ("EnvType", value4.Type);
-				instance.Error((ELogModule)346, (ELogAuthor)88, "未知关卡机制类型 EnvType", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)88, "未知关卡机制类型 EnvType", (ReadOnlySpan<(string, object)>)buffer);
 				break;
 			}
 			}
@@ -143,7 +143,7 @@ public static class LevelMechanicProvider
 		buffer[3] = ("KeptMountRound", recycleSpecialPieceMechanic.MountRound);
 		buffer[4] = ("IgnoredEnvId", recycleSpecialPieceMechanic2.EnvId);
 		buffer[5] = ("IgnoredMountRound", recycleSpecialPieceMechanic2.MountRound);
-		instance.Error((ELogModule)346, (ELogAuthor)118, "[SelectEarliestRecycleMechanic] 同类型持续天气重复配置，忽略非最早挂载项", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)349, (ELogAuthor)118, "[SelectEarliestRecycleMechanic] 同类型持续天气重复配置，忽略非最早挂载项", (ReadOnlySpan<(string, object)>)buffer);
 		return recycleSpecialPieceMechanic;
 	}
 

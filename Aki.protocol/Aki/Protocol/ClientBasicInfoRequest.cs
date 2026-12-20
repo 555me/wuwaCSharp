@@ -11,7 +11,7 @@ public sealed class ClientBasicInfoRequest : IMessage<ClientBasicInfoRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ClientBasicInfoFieldNumber = 4;
+	public const int ClientBasicInfoFieldNumber = 15;
 
 	private ClientBasicInfo clientBasicInfo_;
 
@@ -126,7 +126,7 @@ public sealed class ClientBasicInfoRequest : IMessage<ClientBasicInfoRequest>, I
 	{
 		if (clientBasicInfo_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)ClientBasicInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class ClientBasicInfoRequest : IMessage<ClientBasicInfoRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

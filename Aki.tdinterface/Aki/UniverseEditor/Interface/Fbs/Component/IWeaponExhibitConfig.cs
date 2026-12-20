@@ -48,11 +48,6 @@ public struct IWeaponExhibitConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWeaponExhibitConfig GetRootAsIWeaponExhibitConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIWeaponExhibitConfig(_bb, default);
@@ -74,83 +69,5 @@ public struct IWeaponExhibitConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWeaponExhibitConfig> CreateIWeaponExhibitConfig(FlatBufferBuilder builder, EExhibitItemType Type = EExhibitItemType.Phantom, Offset<IVectorInfo> OffsetOffset = default(Offset<IVectorInfo>), Offset<IExhibitEffect> ActiveEffectOffset = default(Offset<IExhibitEffect>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddActiveEffect(builder, ActiveEffectOffset);
-		AddOffset(builder, OffsetOffset);
-		AddType(builder, Type);
-		return EndIWeaponExhibitConfig(builder);
-	}
-
-	public static void StartIWeaponExhibitConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExhibitItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddOffset(FlatBufferBuilder builder, Offset<IVectorInfo> offsetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, offsetOffset.Value, 0);
-	}
-
-	public static void AddActiveEffect(FlatBufferBuilder builder, Offset<IExhibitEffect> activeEffectOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, activeEffectOffset.Value, 0);
-	}
-
-	public static Offset<IWeaponExhibitConfig> EndIWeaponExhibitConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWeaponExhibitConfig>(builder.EndTable());
-	}
-
-	public IWeaponExhibitConfigT UnPack()
-	{
-		IWeaponExhibitConfigT weaponExhibitConfigT = new IWeaponExhibitConfigT();
-		UnPackTo(weaponExhibitConfigT);
-		return weaponExhibitConfigT;
-	}
-
-	public void UnPackTo(IWeaponExhibitConfigT _o)
-	{
-		_o.Type = Type;
-		_o.Offset = (Offset.HasValue ? Offset.Value.UnPack() : null);
-		_o.ActiveEffect = (ActiveEffect.HasValue ? ActiveEffect.Value.UnPack() : null);
-	}
-
-	public static Offset<IWeaponExhibitConfig> Pack(FlatBufferBuilder builder, IWeaponExhibitConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> offsetOffset = ((_o.Offset == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Offset));
-		Offset<IExhibitEffect> activeEffectOffset = ((_o.ActiveEffect == null) ? default(Offset<IExhibitEffect>) : IExhibitEffect.Pack(builder, _o.ActiveEffect));
-		return CreateIWeaponExhibitConfig(builder, _o.Type, offsetOffset, activeEffectOffset);
 	}
 }

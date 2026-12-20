@@ -11,11 +11,11 @@ public sealed class PassPortalRequest : IMessage<PassPortalRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 4;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int LocationFieldNumber = 9;
+	public const int LocationFieldNumber = 15;
 
 	private Vector location_;
 
@@ -153,12 +153,12 @@ public sealed class PassPortalRequest : IMessage<PassPortalRequest>, IMessage, I
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
 		}
 		if (location_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class PassPortalRequest : IMessage<PassPortalRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 96u:
 				EntityId = input.ReadInt64();
 				break;
-			case 74u:
+			case 122u:
 				if (location_ == null)
 				{
 					Location = new Vector();

@@ -324,7 +324,7 @@ public class Board
 			buffer[0] = ("BoardId", boardId);
 			buffer[1] = ("行数", boardConfigList?.Count ?? 0);
 			buffer[2] = ("棋盘", 7);
-			instance.Error((ELogModule)346, (ELogAuthor)88, "初始棋盘配置缺失或行数不符", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)349, (ELogAuthor)88, "初始棋盘配置缺失或行数不符", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		for (int i = 0; i < 7; i++)

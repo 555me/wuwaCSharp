@@ -21,11 +21,6 @@ public struct IPlotAudioConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlotAudioConfig GetRootAsIPlotAudioConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPlotAudioConfig(_bb, default);
@@ -47,61 +42,5 @@ public struct IPlotAudioConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlotAudioConfig> CreateIPlotAudioConfig(FlatBufferBuilder builder, Offset<IPlotVoiceFadeOutOnInterrupt> VoiceFadeOutOnInterruptOffset = default(Offset<IPlotVoiceFadeOutOnInterrupt>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddVoiceFadeOutOnInterrupt(builder, VoiceFadeOutOnInterruptOffset);
-		return EndIPlotAudioConfig(builder);
-	}
-
-	public static void StartIPlotAudioConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddVoiceFadeOutOnInterrupt(FlatBufferBuilder builder, Offset<IPlotVoiceFadeOutOnInterrupt> voiceFadeOutOnInterruptOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, voiceFadeOutOnInterruptOffset.Value, 0);
-	}
-
-	public static Offset<IPlotAudioConfig> EndIPlotAudioConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlotAudioConfig>(builder.EndTable());
-	}
-
-	public IPlotAudioConfigT UnPack()
-	{
-		IPlotAudioConfigT plotAudioConfigT = new IPlotAudioConfigT();
-		UnPackTo(plotAudioConfigT);
-		return plotAudioConfigT;
-	}
-
-	public void UnPackTo(IPlotAudioConfigT _o)
-	{
-		_o.VoiceFadeOutOnInterrupt = (VoiceFadeOutOnInterrupt.HasValue ? VoiceFadeOutOnInterrupt.Value.UnPack() : null);
-	}
-
-	public static Offset<IPlotAudioConfig> Pack(FlatBufferBuilder builder, IPlotAudioConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IPlotVoiceFadeOutOnInterrupt> voiceFadeOutOnInterruptOffset = ((_o.VoiceFadeOutOnInterrupt == null) ? default(Offset<IPlotVoiceFadeOutOnInterrupt>) : IPlotVoiceFadeOutOnInterrupt.Pack(builder, _o.VoiceFadeOutOnInterrupt));
-		return CreateIPlotAudioConfig(builder, voiceFadeOutOnInterruptOffset);
 	}
 }

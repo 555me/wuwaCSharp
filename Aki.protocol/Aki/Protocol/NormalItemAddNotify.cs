@@ -13,13 +13,13 @@ public sealed class NormalItemAddNotify : IMessage<NormalItemAddNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NormalItemListFieldNumber = 1;
+	public const int NormalItemListFieldNumber = 5;
 
-	private static readonly FieldCodec<NormalItem> _repeated_normalItemList_codec = FieldCodec.ForMessage<NormalItem>(10u, NormalItem.Parser);
+	private static readonly FieldCodec<NormalItem> _repeated_normalItemList_codec = FieldCodec.ForMessage<NormalItem>(42u, NormalItem.Parser);
 
 	private readonly RepeatedField<NormalItem> normalItemList_ = new RepeatedField<NormalItem>();
 
-	public const int NoTipsFieldNumber = 15;
+	public const int NoTipsFieldNumber = 9;
 
 	private bool noTips_;
 
@@ -170,15 +170,15 @@ public sealed class NormalItemAddNotify : IMessage<NormalItemAddNotify>, IMessag
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		normalItemList_.WriteTo(ref output, _repeated_normalItemList_codec);
+		if (NoTips)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(NoTips);
+		}
 		if (Reason != 0)
 		{
 			output.WriteRawTag((byte)96);
 			output.WriteInt32(Reason);
-		}
-		if (NoTips)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteBool(NoTips);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class NormalItemAddNotify : IMessage<NormalItemAddNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 42u:
 				normalItemList_.AddEntriesFrom(ref input, _repeated_normalItemList_codec);
+				break;
+			case 72u:
+				NoTips = input.ReadBool();
 				break;
 			case 96u:
 				Reason = input.ReadInt32();
-				break;
-			case 120u:
-				NoTips = input.ReadBool();
 				break;
 			}
 		}

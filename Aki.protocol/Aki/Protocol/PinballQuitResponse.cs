@@ -11,7 +11,7 @@ public sealed class PinballQuitResponse : IMessage<PinballQuitResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 9;
+	public const int ErrCodeFieldNumber = 1;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class PinballQuitResponse : IMessage<PinballQuitResponse>, IMessag
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PinballQuitResponse : IMessage<PinballQuitResponse>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

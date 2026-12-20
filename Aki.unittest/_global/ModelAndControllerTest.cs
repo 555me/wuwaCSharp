@@ -82,7 +82,7 @@ public class ModelAndControllerTest : UnitTestBase
 
 		public void TestFunc()
 		{
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "调用TestFunc", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)3, "调用TestFunc", default(ReadOnlySpan<(string, object)>));
 		}
 
 		public static ControllerTest GetOrCreateInstance()
@@ -152,7 +152,7 @@ public class ModelAndControllerTest : UnitTestBase
 		{
 			return UniTask.FromResult<bool>(false);
 		}
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)3, ModelTest.Instance.Content, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)3, ModelTest.Instance.Content, default(ReadOnlySpan<(string, object)>));
 		ControllerTest.Instance.TestFunc();
 		if (!((ModelManagerBase)ModelManager.Instance).Clear())
 		{

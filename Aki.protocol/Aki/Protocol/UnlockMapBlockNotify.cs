@@ -13,9 +13,9 @@ public sealed class UnlockMapBlockNotify : IMessage<UnlockMapBlockNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockBlockIdFieldNumber = 3;
+	public const int UnlockBlockIdFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_unlockBlockId_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_unlockBlockId_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> unlockBlockId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class UnlockMapBlockNotify : IMessage<UnlockMapBlockNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24 && num != 26)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

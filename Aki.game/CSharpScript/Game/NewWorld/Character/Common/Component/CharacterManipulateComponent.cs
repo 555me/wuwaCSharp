@@ -110,6 +110,8 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 
 	private Entity? SelectedEntity;
 
+	private SceneItemOutletComponent? AimingOutlet;
+
 	private SceneItemManipulatableComponent? SelectedManipulatable;
 
 	private Entity? HoldingEntity;
@@ -565,7 +567,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 		request.EntityId = num.Value;
 		request.IsControl = true;
 		IsRequestingManipulate = true;
-		Net.Instance.Call((ERequestMessageId)16785, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16396, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -590,7 +592,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)24551);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)29276);
 						IsRequestingManipulate = false;
 						StopManipulate();
 					}
@@ -603,7 +605,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 						BeControlledRequest val2 = BeControlledRequest.Create();
 						val2.EntityId = request.EntityId;
 						val2.IsControl = false;
-						Net.Instance.Call((ERequestMessageId)16785, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? val3) =>
+						Net.Instance.Call((ERequestMessageId)16396, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? val3) =>
 						{
 						}), 0);
 						IsRequestingManipulate = false;
@@ -1034,6 +1036,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 		{
 			return false;
 		}
+		SetAimingOutlet(null);
 		EventSystem.Instance.Emit(EEventName.HideJigsawBaseHint);
 		EventSystem.Instance.Emit<bool, Entity, bool>(EEventName.OnManipulateSwitchToNewTarget, p1: false, SelectedEntity, p3: false);
 		ManipulaterModel.Instance.ExitHoldingStateCameraLocation = Vector.Create((IVector)(object)CameraController.Instance.MainModel.CameraLocation);
@@ -1081,6 +1084,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 			HoldingManipulatable?.TryRemoveTagById(LocingItemTagId.Value);
 			LocingItemTagId = null;
 		}
+		SetAimingOutlet(null);
 		ManipulaterModel.Instance.SetTargetPartLocation(Vector.ZeroVectorProxy);
 		SelectPart = null;
 		Entity val = HoldingEntity ?? SelectedEntity;
@@ -1119,6 +1123,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 				SelectedEntity = null;
 				EventSystem.Instance.Emit<bool, Entity, bool>(EEventName.OnManipulateSwitchToNewTarget, SelectedEntity != null, SelectedEntity, isCastTarget);
 			}
+			SetAimingOutlet(null);
 			TryRemoveTagById(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.控物可用"]);
 			ResetFindTargetData();
 			return;
@@ -1244,7 +1249,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 		{
 			if (component5 == null)
 			{
-				goto IL_00b4;
+				goto IL_00b5;
 			}
 			valid = ((EntityComponent)component5).Valid;
 		}
@@ -1254,17 +1259,17 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 		}
 		if (!valid)
 		{
-			goto IL_00b4;
+			goto IL_00b5;
 		}
-		goto IL_00cd;
-		IL_00b4:
+		goto IL_00ce;
+		IL_00b5:
 		SceneItemActorComponent component6 = entity.GetComponent<SceneItemActorComponent>();
 		if (component6 == null || !component6.GetIsSceneInteractionLoadCompleted())
 		{
 			return false;
 		}
-		goto IL_00cd;
-		IL_00cd:
+		goto IL_00ce;
+		IL_00ce:
 		return true;
 	}
 
@@ -1563,6 +1568,43 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 		{
 			EventSystem.Instance.Emit<Entity, CharacterPart>(EEventName.ManipulateStartLockCastTarget, SelectedEntity, SelectPart);
 			LastSelectPart = SelectPart;
+		}
+		SetAimingOutlet(isCastTarget ? SelectedEntity : null);
+	}
+
+	private void SetAimingOutlet(Entity? entity)
+	{
+		object obj;
+		if (State == EState.Holding)
+		{
+			Entity? holdingEntity = HoldingEntity;
+			if (holdingEntity != null && ((ObjectBase)holdingEntity).Valid)
+			{
+				SceneItemManipulatableComponent? holdingManipulatable = HoldingManipulatable;
+				if (holdingManipulatable != null && !holdingManipulatable.IsProjectileAimMode && entity != null && ((ObjectBase)entity).Valid)
+				{
+					obj = entity.GetComponent<SceneItemOutletComponent>();
+					goto IL_0048;
+				}
+			}
+		}
+		obj = null;
+		goto IL_0048;
+		IL_0048:
+		SceneItemOutletComponent sceneItemOutletComponent = (SceneItemOutletComponent)obj;
+		if (sceneItemOutletComponent == null || !((EntityComponent)sceneItemOutletComponent).Valid)
+		{
+			sceneItemOutletComponent = null;
+		}
+		if (AimingOutlet != sceneItemOutletComponent)
+		{
+			SceneItemOutletComponent aimingOutlet = AimingOutlet;
+			AimingOutlet = sceneItemOutletComponent;
+			if (aimingOutlet != null && ((EntityComponent)aimingOutlet).Valid)
+			{
+				aimingOutlet.SetAiming(aiming: false);
+			}
+			AimingOutlet?.SetAiming(aiming: true);
 		}
 	}
 
@@ -2665,6 +2707,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 			Reset();
 		}
 		SelectedEntity = null;
+		SetAimingOutlet(null);
 	}
 
 	public AActor GetHoldingActor()
@@ -2828,7 +2871,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 			BeControlledRequest val2 = BeControlledRequest.Create();
 			val2.EntityId = num.Value;
 			val2.IsControl = false;
-			Net.Instance.Call((ERequestMessageId)16785, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)null, 0);
+			Net.Instance.Call((ERequestMessageId)16396, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)null, 0);
 		}
 	}
 
@@ -3015,6 +3058,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 		}
 		EnterProjectileAimDirection();
 		HoldingManipulatable.IsProjectileAimMode = true;
+		SetAimingOutlet(null);
 		EventSystem.Instance.Emit(EEventName.ManipulateEndLockCastTarget);
 		EventSystem.Instance.Emit<bool, Entity, bool>(EEventName.OnManipulateSwitchToNewTarget, p1: false, null, p3: true);
 		return true;
@@ -3028,6 +3072,7 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 		}
 		RestoreProjectileAimDirection();
 		HoldingManipulatable.IsProjectileAimMode = false;
+		SetAimingOutlet(SelectedEntity);
 		Entity? selectedEntity = SelectedEntity;
 		if (selectedEntity != null && ((ObjectBase)selectedEntity).Valid)
 		{
@@ -3181,8 +3226,8 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
-		//IL_04e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0511: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0516: Unknown result type (might be due to invalid IL or missing references)
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
 		{
 			return false;
@@ -3202,6 +3247,14 @@ public class CharacterManipulateComponent : EntityComponent, IStaticVariableRese
 			SelectedEntity = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)SelectedEntity), "SelectedEntity"))
+		{
+			return false;
+		}
+		if (characterManipulateComponent.AimingOutlet == null)
+		{
+			AimingOutlet = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AimingOutlet), "AimingOutlet"))
 		{
 			return false;
 		}

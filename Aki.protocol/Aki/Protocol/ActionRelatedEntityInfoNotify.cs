@@ -19,9 +19,9 @@ public sealed class ActionRelatedEntityInfoNotify : IMessage<ActionRelatedEntity
 
 	private readonly RepeatedField<EntityStateChangeResult> entityStateChangeResult_ = new RepeatedField<EntityStateChangeResult>();
 
-	public const int EntityDestroyResultFieldNumber = 8;
+	public const int EntityDestroyResultFieldNumber = 3;
 
-	private static readonly FieldCodec<EntityDestroyResult> _repeated_entityDestroyResult_codec = FieldCodec.ForMessage<EntityDestroyResult>(66u, Aki.Protocol.EntityDestroyResult.Parser);
+	private static readonly FieldCodec<EntityDestroyResult> _repeated_entityDestroyResult_codec = FieldCodec.ForMessage<EntityDestroyResult>(26u, Aki.Protocol.EntityDestroyResult.Parser);
 
 	private readonly RepeatedField<EntityDestroyResult> entityDestroyResult_ = new RepeatedField<EntityDestroyResult>();
 
@@ -187,7 +187,7 @@ public sealed class ActionRelatedEntityInfoNotify : IMessage<ActionRelatedEntity
 			case 10u:
 				entityStateChangeResult_.AddEntriesFrom(ref input, _repeated_entityStateChangeResult_codec);
 				break;
-			case 66u:
+			case 26u:
 				entityDestroyResult_.AddEntriesFrom(ref input, _repeated_entityDestroyResult_codec);
 				break;
 			}

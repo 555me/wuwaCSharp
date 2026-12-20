@@ -232,7 +232,7 @@ public class DangoAbyssRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ViewModel.Bind(OnDataUpdate);
 		if (GetActivityData().GetAllDangoList().Length == 0)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)28, "没有团子数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)28, "没有团子数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int dangoId = ViewModel.GetDangoId();

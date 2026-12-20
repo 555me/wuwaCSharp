@@ -85,7 +85,7 @@ public class TurntableControlView : UiViewBase
 				switch (num)
 				{
 				default:
-					Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[TurntableControlView] 重置开始，隐藏UI", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[TurntableControlView] 重置开始，隐藏UI", default(ReadOnlySpan<(string, object)>));
 					val = turntableControlView.HideAsync().GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -145,7 +145,7 @@ public class TurntableControlView : UiViewBase
 					goto IL_010b;
 					IL_0197:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[TurntableControlView] 重置结束，显示UI", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[TurntableControlView] 重置结束，显示UI", default(ReadOnlySpan<(string, object)>));
 					val = turntableControlView.ShowAsync().GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -281,7 +281,7 @@ public class TurntableControlView : UiViewBase
 		}
 		if (!OpenViewSeqEventTriggered)
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[TurntableControlView] Seq事件未触发过，初始隐藏UI", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[TurntableControlView] Seq事件未触发过，初始隐藏UI", default(ReadOnlySpan<(string, object)>));
 			GetRootItem().SetUIActive(false);
 		}
 	}
@@ -312,7 +312,7 @@ public class TurntableControlView : UiViewBase
 		{
 			OpenViewSeqEventTriggered = true;
 			TurntableControlController.Instance.SelectRingByIndex(0, exclusive: true);
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[TurntableControlView] Seq触发黑幕进入事件，显示UI", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[TurntableControlView] Seq触发黑幕进入事件，显示UI", default(ReadOnlySpan<(string, object)>));
 			GetRootItem().SetUIActive(true);
 		}
 	}

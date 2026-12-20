@@ -12,15 +12,15 @@ public sealed class FlowSeqSetPlayerPosRequest : IMessage<FlowSeqSetPlayerPosReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowIncIdFieldNumber = 7;
+	public const int FlowIncIdFieldNumber = 15;
 
 	private long flowIncId_;
 
-	public const int TalkActionIdFieldNumber = 6;
+	public const int TalkActionIdFieldNumber = 14;
 
 	private int talkActionId_;
 
-	public const int TalkIdFieldNumber = 1;
+	public const int TalkIdFieldNumber = 2;
 
 	private int talkId_;
 
@@ -28,15 +28,15 @@ public sealed class FlowSeqSetPlayerPosRequest : IMessage<FlowSeqSetPlayerPosReq
 
 	private float x_;
 
-	public const int YFieldNumber = 13;
+	public const int YFieldNumber = 7;
 
 	private float y_;
 
-	public const int ZFieldNumber = 3;
+	public const int ZFieldNumber = 4;
 
 	private float z_;
 
-	public const int AFieldNumber = 15;
+	public const int AFieldNumber = 5;
 
 	private float a_;
 
@@ -289,38 +289,38 @@ public sealed class FlowSeqSetPlayerPosRequest : IMessage<FlowSeqSetPlayerPosReq
 	{
 		if (TalkId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TalkId);
 		}
 		if (Z != 0f)
 		{
-			output.WriteRawTag((byte)29);
+			output.WriteRawTag((byte)37);
 			output.WriteFloat(Z);
 		}
-		if (TalkActionId != 0)
+		if (A != 0f)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(TalkActionId);
+			output.WriteRawTag((byte)45);
+			output.WriteFloat(A);
 		}
-		if (FlowIncId != 0L)
+		if (Y != 0f)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt64(FlowIncId);
+			output.WriteRawTag((byte)61);
+			output.WriteFloat(Y);
 		}
 		if (X != 0f)
 		{
 			output.WriteRawTag((byte)101);
 			output.WriteFloat(X);
 		}
-		if (Y != 0f)
+		if (TalkActionId != 0)
 		{
-			output.WriteRawTag((byte)109);
-			output.WriteFloat(Y);
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(TalkActionId);
 		}
-		if (A != 0f)
+		if (FlowIncId != 0L)
 		{
-			output.WriteRawTag((byte)125);
-			output.WriteFloat(A);
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(FlowIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -425,26 +425,26 @@ public sealed class FlowSeqSetPlayerPosRequest : IMessage<FlowSeqSetPlayerPosReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				TalkId = input.ReadInt32();
 				break;
-			case 29u:
+			case 37u:
 				Z = input.ReadFloat();
 				break;
-			case 48u:
-				TalkActionId = input.ReadInt32();
+			case 45u:
+				A = input.ReadFloat();
 				break;
-			case 56u:
-				FlowIncId = input.ReadInt64();
+			case 61u:
+				Y = input.ReadFloat();
 				break;
 			case 101u:
 				X = input.ReadFloat();
 				break;
-			case 109u:
-				Y = input.ReadFloat();
+			case 112u:
+				TalkActionId = input.ReadInt32();
 				break;
-			case 125u:
-				A = input.ReadFloat();
+			case 120u:
+				FlowIncId = input.ReadInt64();
 				break;
 			}
 		}

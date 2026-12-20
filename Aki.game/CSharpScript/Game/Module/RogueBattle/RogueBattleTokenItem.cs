@@ -196,7 +196,7 @@ public class RogueBattleTokenItem : GridProxyAbstract<RogueResGainData>
 		CS_0024_003C_003E8__locals6._003C_003E4__this = this;
 		if (CS_0024_003C_003E8__locals6.data.RogueResToken == null)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "RogueBattleTokenItem.Refresh data.RogueResToken is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "RogueBattleTokenItem.Refresh data.RogueResToken is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GainData = CS_0024_003C_003E8__locals6.data;
@@ -205,7 +205,7 @@ public class RogueBattleTokenItem : GridProxyAbstract<RogueResGainData>
 		Nullable rogueResBuffPoolById = RogueBattleConfig.Instance.GetRogueResBuffPoolById(rogueResToken.ConfigId);
 		if (!rogueResBuffPoolById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "RogueBattleTokenItem.Refresh tokenConfig is null", new ReadOnlySpan<(string, object)>(("ConfigId", (object)rogueResToken.ConfigId)));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "RogueBattleTokenItem.Refresh tokenConfig is null", new ReadOnlySpan<(string, object)>(("ConfigId", (object)rogueResToken.ConfigId)));
 			return;
 		}
 		UUIText? text = GetText(2);
@@ -261,7 +261,7 @@ public class RogueBattleTokenItem : GridProxyAbstract<RogueResGainData>
 			RogueResBuffPool value;
 			if (!rogueResBuffPoolById.HasValue)
 			{
-				Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", new ReadOnlySpan<(string, object)>(("ConfigId", (object)rogueResToken.ConfigId)));
+				Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", new ReadOnlySpan<(string, object)>(("ConfigId", (object)rogueResToken.ConfigId)));
 			}
 			else if (RogueBattleModel.Instance.DescMode == EDescModel.SIMPLE)
 			{

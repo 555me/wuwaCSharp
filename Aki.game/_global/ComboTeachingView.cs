@@ -5,22 +5,28 @@ using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Input;
 using CSharpScript.Game.Module.GenericPrompt;
+using CSharpScript.Game.Module.InstanceDungeon;
+using CSharpScript.Game.Module.InstanceDungeon.Define;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
+public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewInfo), IPanelTickInterface
 {
 	private enum EComboTeachingViewDefine
 	{
-		DragPanel,
-		TextMain,
-		TextSub,
-		NodeItem,
-		MaskItem,
-		DragContent
+		DragPanel = 0,
+		TextMain = 1,
+		TextSub = 2,
+		NodeItem = 3,
+		MaskItem = 4,
+		DragContent = 5,
+		NamePanel = 6,
+		NameText = 7,
+		InfoScrollView = 8,
+		PnlFull = 12
 	}
 
-	private const int DRAGITEM_INTERVAL = -280;
+	private const int DRAGITEM_INTERVAL = 20;
 
 	private const string SHOW_TIP_ID = "12900001";
 
@@ -32,6 +38,8 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private NoCircleAttachView<IComboTeachingInfo, ComboTeachingNode>? NoCircleAttachView;
 
+	private int DefaultShowItemNum;
+
 	private bool IsSuccess;
 
 	public List<IComboTeachingInfo> NodeList = new List<IComboTeachingInfo>();
@@ -39,6 +47,12 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private bool TeachingEventAdded;
 
 	private int CurComboId = -1;
+
+	private bool TeachingStopped;
+
+	private bool TeachingGroupFinished;
+
+	private TimerHandle? TransitionTimer;
 
 	protected override void OnRegisterComponent()
 	{
@@ -49,15 +63,20 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			(2, typeof(UUIText)),
 			(3, typeof(UUIItem)),
 			(4, typeof(UUIItem)),
-			(5, typeof(UUIItem))
+			(5, typeof(UUIItem)),
+			(6, typeof(UUIItem)),
+			(7, typeof(UUIText)),
+			(8, typeof(UUIItem)),
+			(12, typeof(UUIItem))
 		};
+		RegisterDetailsButton();
 	}
 
 	protected override void OnStart()
 	{
 		ComboTeachingModel.Instance.IsClose = false;
-		string startSequenceName = (ComboTeachingModel.Instance.InitStart ? "Start" : "Start01");
-		UiViewSequence.StartSequenceName = startSequenceName;
+		bool initStart = ComboTeachingModel.Instance.InitStart;
+		UiViewSequence.StartSequenceName = (initStart ? "Start_Teach" : "UI_In");
 		InitDraggablePanel();
 		RefreshComboList((int)OpenParam);
 		InitComboInputHandler();
@@ -65,19 +84,30 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnBeforeShow()
 	{
-		OnSelectedUpdate();
+		base.OnBeforeShow();
+		TryFinishTeaching();
+		if (!TeachingStopped)
+		{
+			UiManager.Instance.AddTickView(this);
+			OnSelectedUpdate();
+		}
 	}
 
 	protected override void OnAddEventListener()
 	{
-		AddTeachingEventListener();
-		EventSystem.Instance.Add(EEventName.OnStartLoadingState, (Action)OnOpenLoading);
+		base.OnAddEventListener();
+		EventSystem.Instance.Add(EEventName.OnDungeonFinish, (Action)TryFinishTeaching);
+		if (!TeachingStopped)
+		{
+			AddTeachingEventListener();
+		}
 	}
 
 	protected override void OnRemoveEventListener()
 	{
+		EventSystem.Instance.Remove(EEventName.OnDungeonFinish, (Action)TryFinishTeaching);
 		RemoveTeachingEventListener();
-		EventSystem.Instance.Remove(EEventName.OnStartLoadingState, (Action)OnOpenLoading);
+		base.OnRemoveEventListener();
 	}
 
 	protected void AddTeachingEventListener()
@@ -111,31 +141,105 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
+	protected override void OnBeforeHide()
+	{
+		if (LastHide)
+		{
+			StopTeaching();
+		}
+		UiManager.Instance.RemoveTickView(this);
+		base.OnBeforeHide();
+	}
+
 	protected override void OnBeforeDestroy()
 	{
+		StopTeaching();
+	}
+
+	private void FinishTeachingGroup()
+	{
+		TeachingGroupFinished = true;
+		StopTeaching();
+		GetItem(12).SetUIActive(false);
+		GetItem(0).SetUIActive(false);
+		GetItem(8).SetUIActive(false);
+		GetItem(4).SetUIActive(false);
+		TryFinishTeaching();
+	}
+
+	private void TryFinishTeaching()
+	{
+		if (TeachingGroupFinished && !TeachingFinished && InstanceDungeonModel.Instance.InstanceFinishSuccess == EInstanceFinishState.Success)
+		{
+			base.FinishTeaching();
+		}
+	}
+
+	private void StopTeaching()
+	{
+		if (TeachingStopped)
+		{
+			return;
+		}
+		TeachingStopped = true;
+		GetItem(6).SetUIActive(false);
+		UiManager.Instance.RemoveTickView(this);
+		RemoveTeachingEventListener();
+		if (InputHandler != null)
+		{
+			InputController.Instance.RemoveInputHandler(InputHandler);
+			InputHandler = null;
+		}
+		TimerHandle? transitionTimer = TransitionTimer;
+		if (transitionTimer != null)
+		{
+			transitionTimer.Remove();
+		}
+		TransitionTimer = null;
+		foreach (IComboTeachingInfo node in NodeList)
+		{
+			TimerHandle? successHandle = node.SuccessHandle;
+			if (successHandle != null)
+			{
+				successHandle.Remove();
+			}
+			node.SuccessHandle = null;
+			TimerHandle? failHandle = node.FailHandle;
+			if (failHandle != null)
+			{
+				failHandle.Remove();
+			}
+			node.FailHandle = null;
+		}
+		NoCircleAttachView?.Clear();
 		NoCircleAttachView = null;
-		InputController.Instance.RemoveInputHandler(InputHandler);
+		NodeList.Clear();
 		ComboTeachingModel.Instance.OnComboListEnd();
 	}
 
 	private void InitDraggablePanel()
 	{
 		UUIItem item = GetItem(0);
+		item.SetUIActive(true);
+		GetItem(6).SetUIActive(false);
+		GetItem(8).SetUIActive(false);
 		UUIItem item2 = GetItem(5);
 		AActor owner = ((UActorComponent)item).GetOwner();
 		NoCircleAttachView = new NoCircleAttachView<IComboTeachingInfo, ComboTeachingNode>((owner is AUIBaseActor) ? owner : null);
 		NoCircleAttachView.SetControllerItem(item2);
 		NoCircleAttachView<IComboTeachingInfo, ComboTeachingNode>? noCircleAttachView = NoCircleAttachView;
 		AActor owner2 = ((UActorComponent)GetItem(3)).GetOwner();
-		noCircleAttachView.CreateItems((owner2 is AUIBaseActor) ? owner2 : null, -280f, CreateNoCircleAttachItem);
+		noCircleAttachView.CreateItems((owner2 is AUIBaseActor) ? owner2 : null, 20f, CreateNoCircleAttachItem);
+		DefaultShowItemNum = NoCircleAttachView.GetShowItemNum();
 		GetItem(3).SetUIActive(false);
 	}
 
 	protected void RefreshComboList(int comboId)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
 		ComboTeaching value = ComboTeachingConfig.Instance.GetComboTeachingConfig(comboId).Value;
 		NextGuideId = value.NextRoleGuideID;
 		foreach (int item2 in value.GuideIDIter())
@@ -196,6 +300,14 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				}
 			}
 		}
+		int num = ComboTeachingModel.Instance.PrepareNodeGroups(value, NodeList);
+		int num2 = DefaultShowItemNum + 2 * (num - 1);
+		List<ComboTeachingNode> items = NoCircleAttachView.GetItems();
+		for (int j = num2 + 1; j < items.Count; j++)
+		{
+			items[j].SetUiActive(visibility: false);
+		}
+		NoCircleAttachView.SetShowItemNum(num2);
 		NoCircleAttachView.ReloadView(NodeList.Count, NodeList.ToArray());
 		ComboTeachingModel.Instance.RefreshComboList(comboId);
 		LguiUtil.Instance.SetLocalTextNew(GetText(1), value.DescriptionTitle);
@@ -225,14 +337,14 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected void OnNodeEnd(ComboTeachingNode node, bool isSuccess)
 	{
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0137: Expected Obj, but got Unknown
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Expected Obj, but got Unknown
 		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Expected Obj, but got Unknown
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Expected Obj, but got Unknown
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Expected Obj, but got Unknown
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Expected Obj, but got Unknown
 		ComboTeachingModel.Instance.IsEmit = true;
 		if (isSuccess)
 		{
@@ -247,7 +359,7 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				ComboTeaching value = ComboTeachingConfig.Instance.GetComboTeachingConfig(NextGuideId).Value;
 				if (value.KeyIDLength == 0)
 				{
-					TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+					TransitionTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 					{
 						OpenNextGuideView();
 					}), 200f, (Stat)null, (string)null, true, 1f);
@@ -265,22 +377,23 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				}
 				IsSuccess = true;
 				ComboTeachingModel.Instance.ResetComboConfig();
-				TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+				TransitionTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 				{
-					//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+					//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+					//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+					GetItem(6).SetUIActive(false);
 					NoCircleAttachView.Clear();
 					GenericPrompt value2 = GenericPromptConfig.Instance.GetPromptInfoByRawId("12900001").Value;
 					TableTextArgNew promptMainTextObjByRawId = GenericPromptConfig.Instance.GetPromptMainTextObjByRawId("12900001");
 					GenericPromptController.Instance.ShowPromptByItsType<object>((EPromptSubViewType)value2.TypeId, promptMainTextObjByRawId, null, null, null, int.Parse("12900001"), () =>
 					{
-						EventSystem.Instance.Emit(EEventName.ComboTeachingFinish);
-						if (UiManager.Instance.IsViewOpen(EUiViewName.ComboTeachingView) || UiManager.Instance.IsViewHide(EUiViewName.ComboTeachingView))
+						if (!TeachingStopped)
 						{
-							CloseMe();
+							FinishTeachingGroup();
+							EventSystem.Instance.Emit(EEventName.ComboTeachingFinish);
+							ComboTeachingModel.Instance.IsClose = true;
+							EventSystem.Instance.Emit(EEventName.ComboTeachingCloseGuide);
 						}
-						ComboTeachingModel.Instance.IsClose = true;
-						EventSystem.Instance.Emit(EEventName.ComboTeachingCloseGuide);
 					});
 				}), 1000f, (Stat)null, (string)null, true, 1f);
 			}
@@ -290,7 +403,7 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			GetItem(4).SetUIActive(true);
 			node.PlayFailAnimation();
 			RemoveTeachingEventListener();
-			TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+			TransitionTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 			{
 				ComboTeachingModel.Instance.ResetComboConfig();
 				ComboTeachingModel.Instance.IsClose = true;
@@ -306,6 +419,8 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected void OnSelectedUpdate()
 	{
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		if (NoCircleAttachView == null)
 		{
 			return;
@@ -317,7 +432,14 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		int currentNodeIndex = ComboTeachingModel.Instance.CurrentNodeIndex;
 		if (currentNodeIndex < NodeList.Count)
 		{
-			ComboTeachingModel.Instance.OnCurIndexChanged(NodeList[currentNodeIndex]);
+			IComboTeachingInfo comboTeachingInfo = NodeList[currentNodeIndex];
+			ComboTeaching config = comboTeachingInfo.Config;
+			string text = ((currentNodeIndex < config.KeyIDLength && !string.IsNullOrEmpty(config.KeyID(currentNodeIndex)) && currentNodeIndex < config.IconTextLength) ? config.IconText(currentNodeIndex) : null);
+			GetItem(6).SetUIActive(!string.IsNullOrEmpty(text));
+			UUIText text2 = GetText(7);
+			LguiUtil.Instance.TrySetLocalTextNew(text2, text);
+			LguiUtil.Instance.ReplaceWildCard(text2);
+			ComboTeachingModel.Instance.OnCurIndexChanged(comboTeachingInfo);
 		}
 	}
 
@@ -383,7 +505,19 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		ComboTeachingModel.Instance.NextAttrSkillId = skillId;
 	}
 
-	protected override void OnTick(float delta)
+	public void Tick(float delta)
+	{
+		if (!TeachingStopped)
+		{
+			OnTick(delta);
+		}
+	}
+
+	public void AfterTick(float delta)
+	{
+	}
+
+	private void OnTick(float delta)
 	{
 		if (ComboTeachingModel.Instance.UseSkillId != 0L)
 		{
@@ -414,11 +548,6 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	public void OnOpenLoading()
-	{
-		CloseMe();
-	}
-
 	private ComboTeachingNode CreateNoCircleAttachItem(AActor actor, int index, int showNum)
 	{
 		return new ComboTeachingNode(actor);
@@ -428,16 +557,6 @@ public class ComboTeachingView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		ComboTeachingModel.Instance.IsClose = true;
 		EventSystem.Instance.Emit(EEventName.ComboTeachingCloseGuide);
-		if (!UiManager.Instance.IsViewOpen(EUiViewName.ComboTeachingView) && !UiManager.Instance.IsViewHide(EUiViewName.ComboTeachingView))
-		{
-			return;
-		}
-		CloseMe((bool success) =>
-		{
-			if (success)
-			{
-				UiManager.Instance.OpenView(EUiViewName.ComboTeachingView, NextGuideId);
-			}
-		});
+		ComboTeachingController.Instance.OpenTeachingView(NextGuideId);
 	}
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 public interface IActivityConditionData
 {
@@ -15,4 +16,8 @@ public interface IActivityConditionData
 	object[]? TextParam { get; set; }
 
 	Action? OnJump { get; set; }
+
+	List<IActivityConditionData> ChildDataList { get; set; }
+
+	bool IsChild { get; set; }
 }

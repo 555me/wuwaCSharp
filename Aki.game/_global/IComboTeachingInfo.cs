@@ -31,5 +31,9 @@ public interface IComboTeachingInfo
 
 	string ActionInfo { get; set; }
 
+	int? DisplaySkillId { get; set; }
+
+	int BackgroundNodeCount { get; set; }
+
 	bool NeedTickSummon { get; set; }
 }

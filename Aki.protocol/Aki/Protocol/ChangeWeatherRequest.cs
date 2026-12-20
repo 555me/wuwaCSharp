@@ -11,11 +11,11 @@ public sealed class ChangeWeatherRequest : IMessage<ChangeWeatherRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeatherIdFieldNumber = 10;
+	public const int WeatherIdFieldNumber = 1;
 
 	private int weatherId_;
 
-	public const int ReasonFieldNumber = 1;
+	public const int ReasonFieldNumber = 10;
 
 	private ChangeWeatherReason reason_;
 
@@ -151,15 +151,15 @@ public sealed class ChangeWeatherRequest : IMessage<ChangeWeatherRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != ChangeWeatherReason.ClientDefault)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Reason);
-		}
 		if (WeatherId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(WeatherId);
+		}
+		if (Reason != ChangeWeatherReason.ClientDefault)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class ChangeWeatherRequest : IMessage<ChangeWeatherRequest>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				Reason = (ChangeWeatherReason)input.ReadEnum();
+				WeatherId = input.ReadInt32();
 				break;
 			case 80u:
-				WeatherId = input.ReadInt32();
+				Reason = (ChangeWeatherReason)input.ReadEnum();
 				break;
 			}
 		}

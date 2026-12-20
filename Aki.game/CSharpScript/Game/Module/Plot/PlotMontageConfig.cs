@@ -14,7 +14,7 @@ public class PlotMontageConfig : ConfigBase
 		Nullable config = ConfigMontageDataById.GetConfig(id, false);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)43, "找不到剧情蒙太奇配置", new ReadOnlySpan<(string, object)>(("Montage ID", (object)id)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)43, "找不到剧情蒙太奇配置", new ReadOnlySpan<(string, object)>(("Montage ID", (object)id)));
 			return null;
 		}
 		return config;
@@ -25,7 +25,7 @@ public class PlotMontageConfig : ConfigBase
 		Nullable config = ConfigAbpMontageDataById.GetConfig(id, false);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)39, "找不到剧情ABP蒙太奇配置", new ReadOnlySpan<(string, object)>(("Montage ID", (object)id)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)39, "找不到剧情ABP蒙太奇配置", new ReadOnlySpan<(string, object)>(("Montage ID", (object)id)));
 			return null;
 		}
 		return config;
@@ -36,7 +36,7 @@ public class PlotMontageConfig : ConfigBase
 		Nullable config = ConfigOverlayAbpMontageDataById.GetConfig(id, false);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)43, "找不到剧情叠加ABP蒙太奇配置", new ReadOnlySpan<(string, object)>(("Montage ID", (object)id)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)43, "找不到剧情叠加ABP蒙太奇配置", new ReadOnlySpan<(string, object)>(("Montage ID", (object)id)));
 			return null;
 		}
 		return config;
@@ -47,7 +47,7 @@ public class PlotMontageConfig : ConfigBase
 		Nullable config = ConfigAbpStateByAbp.GetConfig(path, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)51, "多状态ABP找不到状态定义", new ReadOnlySpan<(string, object)>(("ABP Path", (object)path)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)51, "多状态ABP找不到状态定义", new ReadOnlySpan<(string, object)>(("ABP Path", (object)path)));
 			return null;
 		}
 		return config;

@@ -573,8 +573,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 1);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 1);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 10002);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 10002);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -586,8 +586,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 4, ifPercentage: true);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 4, ifPercentage: true);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 10002, ifPercentage: true);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 10002, ifPercentage: true);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -599,8 +599,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 2);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 2);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 10007);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 10007);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -612,8 +612,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 5, ifPercentage: true);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 5, ifPercentage: true);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 10007, ifPercentage: true);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 10007, ifPercentage: true);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -625,8 +625,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 3);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 3);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 10010);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 10010);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -638,8 +638,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 6, ifPercentage: true);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 6, ifPercentage: true);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 10010, ifPercentage: true);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 10010, ifPercentage: true);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -651,8 +651,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 14);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 14);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 8);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 8);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -664,8 +664,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 15);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 15);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 9);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 9);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -682,8 +682,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 11);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 11);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 25);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 25);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -695,8 +695,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 12);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 12);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 26);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 26);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -708,8 +708,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 13);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 13);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 27);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 27);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -721,8 +721,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 13);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 13);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 11);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 11);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -946,8 +946,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 7);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 7);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 14);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 14);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -959,8 +959,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 8);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 8);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 17);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 17);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -972,8 +972,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 9);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 9);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 18);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 18);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));
@@ -985,8 +985,8 @@ public class PhantomSort : CommonSort<EPhantomSortWayType>
 	{
 		IPhantomItemData phantomItemData = a as IPhantomItemData;
 		IPhantomItemData phantomItemData2 = b as IPhantomItemData;
-		int propValue = GetPropValue(phantomItemData.SubPropMap, 10);
-		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 10);
+		int propValue = GetPropValue(phantomItemData.SubPropMap, 19);
+		int propValue2 = GetPropValue(phantomItemData2.SubPropMap, 19);
 		if (propValue != propValue2)
 		{
 			return (propValue2 - propValue) * ((!isAscending) ? 1 : (-1));

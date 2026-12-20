@@ -467,7 +467,7 @@ public class PhantomHandBookView : HandBookBaseView
 			{
 				Log instance3 = Log.Instance;
 				value = val.Value;
-				instance3.Error((ELogModule)63, (ELogAuthor)59, "怪物id为:" + value.MonsterId + "对应声骸图鉴数据找不到！", default(ReadOnlySpan<(string, object)>));
+				instance3.Error((ELogModule)65, (ELogAuthor)59, "怪物id为:" + value.MonsterId + "对应声骸图鉴数据找不到！", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (!handBookCommonItemData.IsLock)
 			{

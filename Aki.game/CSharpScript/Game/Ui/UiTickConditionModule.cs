@@ -34,7 +34,7 @@ public class UiTickConditionModule
 	{
 		if (StopCallback != null)
 		{
-			Log.Instance.Info((ELogModule)212, (ELogAuthor)10, "手动停止Tick,执行停止回调", new ReadOnlySpan<(string, object)>(("标识", (object)Tag)));
+			Log.Instance.Info((ELogModule)215, (ELogAuthor)10, "手动停止Tick,执行停止回调", new ReadOnlySpan<(string, object)>(("标识", (object)Tag)));
 			StopCallback?.Invoke(CurrentTickTime);
 			StopTick();
 		}

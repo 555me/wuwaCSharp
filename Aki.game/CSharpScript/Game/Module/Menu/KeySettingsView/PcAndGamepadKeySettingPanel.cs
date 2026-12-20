@@ -10,6 +10,7 @@ using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Module.BattleUi;
 using CSharpScript.Game.Module.GenericPrompt;
 using CSharpScript.Game.Module.KeySetting;
+using CSharpScript.Game.NewWorld.Character.Role.Mecha.Utils;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -56,6 +57,8 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		public const int PsAndBackBoneGamepadOperationButton = 16;
 
 		public const int ExclusiveTypeToggleGroup = 17;
+
+		public const int MechaTitleItem = 18;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -269,11 +272,11 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 
 	private readonly Dictionary<int, KeySettingRowData> HiddenKeySettingRowDataMap = new Dictionary<int, KeySettingRowData>();
 
+	private readonly HashSet<int> SubKeySettingIds = new HashSet<int>();
+
 	private EInputControllerType InputControllerType;
 
 	private KeySettingRowData? WaitKeySettingRowData;
-
-	private KeySettingRowKeyItem? WaitKeySettingRowKeyItem;
 
 	private TimerHandle? EditKeyTimerHandle;
 
@@ -321,8 +324,10 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		ResetBtnTextMap[2] = new Dictionary<int, string>();
 		ResetBtnTextMap[1][0] = "KeyPositionReset_PC_Walk";
 		ResetBtnTextMap[1][2] = "KeyPositionReset_PC_Drive";
+		ResetBtnTextMap[1][4] = "KeyPositionReset_PC_Mecha";
 		ResetBtnTextMap[2][0] = "KeyPositionReset_Handle_Walk";
 		ResetBtnTextMap[2][2] = "KeyPositionReset_Handle_Drive";
+		ResetBtnTextMap[2][4] = "KeyPositionReset_Handle_Mecha";
 	}
 
 	protected override void OnRegisterComponent()
@@ -346,7 +351,8 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 			(14, typeof(UUIButtonComponent)),
 			(15, typeof(UUIButtonComponent)),
 			(16, typeof(UUIButtonComponent)),
-			(17, typeof(UUIItem))
+			(17, typeof(UUIItem)),
+			(18, typeof(UUIItem))
 		};
 		BtnBindInfo = new List<(int, Delegate)>
 		{
@@ -393,16 +399,28 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		}
 		confirmBoxDataNew.FunctionMap.Add(2, () =>
 		{
-			foreach (EKeySettingRowDataHiddenType keySettingRowDataHiddenType in KeySettingRowDataHiddenTypeList)
+			HashSet<EKeySettingExclusiveType> hashSet = new HashSet<EKeySettingExclusiveType> { CurrentExclusiveType };
+			foreach (KeySettingRowData keySettingRowData in GetKeySettingRowDataList(EInputControllerType.Gamepad, CurrentExclusiveType, 0))
 			{
-				foreach (EInputControllerType keySettingRowDataControllerType in KeySettingRowDataControllerTypeList)
+				if (keySettingRowData.SubRowData != null)
 				{
-					foreach (KeySettingRowData keySettingRowData in GetKeySettingRowDataList(keySettingRowDataControllerType, CurrentExclusiveType, (int)keySettingRowDataHiddenType))
+					hashSet.Add(keySettingRowData.SubRowData.ExclusiveType);
+				}
+			}
+			foreach (EKeySettingExclusiveType item in hashSet)
+			{
+				foreach (EKeySettingRowDataHiddenType keySettingRowDataHiddenType in KeySettingRowDataHiddenTypeList)
+				{
+					foreach (EInputControllerType keySettingRowDataControllerType in KeySettingRowDataControllerTypeList)
 					{
-						keySettingRowData.ResetKey(keySettingRowDataControllerType);
+						foreach (KeySettingRowData keySettingRowData2 in GetKeySettingRowDataList(keySettingRowDataControllerType, item, (int)keySettingRowDataHiddenType))
+						{
+							keySettingRowData2.ResetKey(keySettingRowDataControllerType);
+						}
 					}
 				}
 			}
+			InputSettingsManager.Instance.RebuildCurrentCombinationRuntimeMappings();
 			InputSettingsController.Instance.InputSettingUpdateRequest();
 			Refresh(InputControllerType);
 		});
@@ -447,6 +465,8 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		EKeySettingExclusiveType eKeySettingExclusiveType = KeySettingDefine.menuKeySettingExclusiveTypeList[index];
 		if (eKeySettingExclusiveType != CurrentExclusiveType)
 		{
+			HoverKeySettingRowData = null;
+			GamepadItem?.SetAllKeyDisable();
 			CurrentExclusiveType = eKeySettingExclusiveType;
 			CurrentExclusiveTypeTabIndex = index;
 			Refresh(InputControllerType);
@@ -510,17 +530,25 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 
 	private int GetInitialExclusiveTypeTabIndex()
 	{
-		EKeySettingExclusiveType? eKeySettingExclusiveType = null;
-		if (BattleUiModel.Instance?.MotorcycleData?.IsDriving == true)
+		EKeySettingExclusiveType eKeySettingExclusiveType = EKeySettingExclusiveType.None;
+		if (MechaFunctionUtils.CurrentIsOnMecha())
 		{
-			eKeySettingExclusiveType = EKeySettingExclusiveType.Motor;
+			eKeySettingExclusiveType = EKeySettingExclusiveType.MeleeMecha;
 		}
-		return ListExtensions.IndexOf<EKeySettingExclusiveType>((IReadOnlyList<EKeySettingExclusiveType>)KeySettingDefine.menuKeySettingExclusiveTypeList, eKeySettingExclusiveType.GetValueOrDefault());
+		else
+		{
+			BattleUiModel instance = BattleUiModel.Instance;
+			if (instance != null && instance.MotorcycleData?.IsDriving == true)
+			{
+				eKeySettingExclusiveType = EKeySettingExclusiveType.Motor;
+			}
+		}
+		return ListExtensions.IndexOf<EKeySettingExclusiveType>((IReadOnlyList<EKeySettingExclusiveType>)KeySettingDefine.menuKeySettingExclusiveTypeList, eKeySettingExclusiveType);
 	}
 
 	private void OnWaitPcKeyInput(KeySettingRowData keySettingRowData, KeySettingRowKeyItem keySettingRowKeyItem, KeySettingRowContainerItem keySettingRowContainerItem)
 	{
-		PcKeySettingPanel?.SelectKeySettingRow(keySettingRowContainerItem);
+		PcKeySettingPanel?.SelectKeySettingRow(keySettingRowContainerItem, keySettingRowData);
 		EKeySettingOpenViewType openViewType = keySettingRowData.OpenViewType;
 		if (openViewType != EKeySettingOpenViewType.None)
 		{
@@ -543,7 +571,6 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 			return;
 		}
 		WaitKeySettingRowData = keySettingRowData;
-		WaitKeySettingRowKeyItem = keySettingRowKeyItem;
 		if (keySettingRowData.BothActionName != null && keySettingRowData.BothActionName.Count == 2)
 		{
 			ChangeActionInfo param = new ChangeActionInfo
@@ -603,7 +630,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 
 	private void OnWaitGamepadKeyInput(KeySettingRowData keySettingRowData, KeySettingRowKeyItem keySettingRowKeyItem, KeySettingRowContainerItem keySettingRowContainerItem)
 	{
-		GamepadKeySettingPanel?.SelectKeySettingRow(keySettingRowContainerItem);
+		GamepadKeySettingPanel?.SelectKeySettingRow(keySettingRowContainerItem, keySettingRowData);
 		EKeySettingOpenViewType openViewType = keySettingRowData.OpenViewType;
 		if (openViewType != EKeySettingOpenViewType.None)
 		{
@@ -626,7 +653,6 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 			return;
 		}
 		WaitKeySettingRowData = keySettingRowData;
-		WaitKeySettingRowKeyItem = keySettingRowKeyItem;
 		if (keySettingRowData.BothActionName != null && keySettingRowData.BothActionName.Count == 2)
 		{
 			ChangeActionInfo param = new ChangeActionInfo
@@ -654,7 +680,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		if (bRevert)
 		{
 			WaitKeySettingRowData.ChangeBothAction(InputControllerType);
-			WaitKeySettingRowKeyItem?.Refresh(WaitKeySettingRowData, InputControllerType);
+			GetCurrentKeySettingPanel()?.RefreshRow(WaitKeySettingRowData);
 			InputSettingsController.Instance.InputSettingUpdateRequest();
 			InputSettings.Instance.SaveKeyMappings();
 		}
@@ -663,15 +689,92 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 
 	private void FillSettingRowDataLists(IReadOnlyList<KeyType> keyTypeConfigList)
 	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		HashSet<EKeySettingExclusiveType> hashSet = new HashSet<EKeySettingExclusiveType>(KeySettingDefine.menuKeySettingExclusiveTypeList);
+		IReadOnlyList<KeySetting> configList = ConfigKeySettingAll.GetConfigList(true);
+		if (configList != null)
+		{
+			foreach (KeySetting item in configList)
+			{
+				KeySetting current = item;
+				if (current.SubKeySetting != 0 && current.InputControllerType != 1 && Array.IndexOf(KeySettingDefine.menuKeySettingExclusiveTypeList, (EKeySettingExclusiveType)current.ExclusiveType) >= 0)
+				{
+					Nullable config = ConfigKeySettingById.GetConfig(current.SubKeySetting, true);
+					if (config.HasValue)
+					{
+						KeySetting value = config.Value;
+						hashSet.Add((EKeySettingExclusiveType)value.ExclusiveType);
+					}
+				}
+			}
+		}
 		foreach (EInputControllerType keySettingRowDataControllerType in KeySettingRowDataControllerTypeList)
 		{
-			EKeySettingExclusiveType[] menuKeySettingExclusiveTypeList = KeySettingDefine.menuKeySettingExclusiveTypeList;
-			foreach (EKeySettingExclusiveType exclusiveType in menuKeySettingExclusiveTypeList)
+			foreach (EKeySettingExclusiveType item2 in hashSet)
 			{
-				List<KeySettingRowData> keySettingRowDataList = GetKeySettingRowDataList(keySettingRowDataControllerType, exclusiveType, 0);
-				List<KeySettingRowData> keySettingRowDataList2 = GetKeySettingRowDataList(keySettingRowDataControllerType, exclusiveType, 1);
-				FillSettingRowDataList(keySettingRowDataList, keySettingRowDataList2, keyTypeConfigList, keySettingRowDataControllerType, exclusiveType);
+				List<KeySettingRowData> keySettingRowDataList = GetKeySettingRowDataList(keySettingRowDataControllerType, item2, 0);
+				List<KeySettingRowData> keySettingRowDataList2 = GetKeySettingRowDataList(keySettingRowDataControllerType, item2, 1);
+				FillSettingRowDataList(keySettingRowDataList, keySettingRowDataList2, keyTypeConfigList, keySettingRowDataControllerType, item2);
 			}
+		}
+		InitializeSubKeySettings();
+	}
+
+	private void InitializeSubKeySettings()
+	{
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		SubKeySettingIds.Clear();
+		foreach (KeySettingRowData value2 in KeySettingRowDataMap.Values)
+		{
+			Nullable keySettingConfig = value2.GetKeySettingConfig();
+			if (!keySettingConfig.HasValue)
+			{
+				continue;
+			}
+			KeySetting value = keySettingConfig.Value;
+			if (value.SubKeySetting == 0)
+			{
+				continue;
+			}
+			value = keySettingConfig.Value;
+			if (value.InputControllerType == 1)
+			{
+				continue;
+			}
+			value = keySettingConfig.Value;
+			int subKeySetting = value.SubKeySetting;
+			KeySettingRowData keySettingRowData = GetKeySettingDataByConfigId(subKeySetting) ?? GetHiddenKeySettingDataByConfigId(subKeySetting);
+			Nullable val = keySettingRowData?.GetKeySettingConfig();
+			if (keySettingRowData != null && keySettingRowData != value2 && val.HasValue)
+			{
+				value = val.Value;
+				if (value.SubKeySetting == 0)
+				{
+					value = val.Value;
+					if (value.InputControllerType != 1 && SubKeySettingIds.Add(subKeySetting))
+					{
+						value2.SubRowData = keySettingRowData;
+						continue;
+					}
+				}
+			}
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("主配置ID", value2.ConfigId);
+			buffer[1] = ("子配置ID", subKeySetting);
+			instance.Error((ELogModule)32, (ELogAuthor)96, "[KeySetting] 第二改键配置无效或重复引用", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -682,6 +785,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		{
 			KeySettingRowDataMap.Clear();
 			HiddenKeySettingRowDataMap.Clear();
+			KeySettingRowDataListMap.Clear();
 			InitializeKeySettingDeviceInfo();
 			FillSettingRowDataLists(allKeyTypeConfig);
 			InitializePlatformInfo();
@@ -701,7 +805,10 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		PcKeySettingPanel = null;
 		GamepadKeySettingPanel = null;
 		WaitKeySettingRowData = null;
-		WaitKeySettingRowKeyItem = null;
+		SubKeySettingIds.Clear();
+		KeySettingRowDataMap.Clear();
+		HiddenKeySettingRowDataMap.Clear();
+		KeySettingRowDataListMap.Clear();
 		XboxGamepadItem = null;
 		PsGamepadItem = null;
 		GamepadItem = null;
@@ -796,13 +903,18 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 					return;
 				}
 			}
-			List<KeySettingRowData> keySettingRowDataList = GetKeySettingRowDataList(EInputControllerType.Gamepad, CurrentExclusiveType, 0);
+			List<KeySettingRowData> keySettingRowDataList = GetKeySettingRowDataList(EInputControllerType.Gamepad, WaitKeySettingRowData.ExclusiveType, 0);
 			if (InputSettings.Instance.IsKeyboardKey(keyName) || InputSettings.Instance.IsMouseButton(keyName))
 			{
-				keySettingRowDataList = GetKeySettingRowDataList(EInputControllerType.Keyboard, CurrentExclusiveType, 0);
+				keySettingRowDataList = GetKeySettingRowDataList(EInputControllerType.Keyboard, WaitKeySettingRowData.ExclusiveType, 0);
 			}
 			KeySettingRowData sameKeySettingRowData = GetSameKeySettingRowData(keySettingRowDataList, EditKeyNameList, WaitKeySettingRowData);
-			if (sameKeySettingRowData != null && sameKeySettingRowData.IsCheckSameKey)
+			if (sameKeySettingRowData == null && InputControllerType == EInputControllerType.Gamepad)
+			{
+				List<KeySettingRowData> keySettingRowDataList2 = GetKeySettingRowDataList(InputControllerType, WaitKeySettingRowData.ExclusiveType, 1);
+				sameKeySettingRowData = GetSameKeySettingRowData(keySettingRowDataList2, EditKeyNameList, WaitKeySettingRowData, onlySubRows: true);
+			}
+			if (sameKeySettingRowData != null)
 			{
 				List<string> currentKeyName = WaitKeySettingRowData.GetCurrentKeyName(InputControllerType);
 				if (currentKeyName == null)
@@ -847,7 +959,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 							List<string> currentKeyName2 = WaitKeySettingRowData.GetCurrentKeyName(InputControllerType);
 							if (currentKeyName2 != null)
 							{
-								if (!sameKeySettingRowData.IsActionOrAxis && !WaitKeySettingRowData.IsActionOrAxis && sameKeySettingRowData.GetActionOrAxisName() == WaitKeySettingRowData.GetActionOrAxisName() && !sameKeySettingRowData.IsCombination(InputControllerType) && !WaitKeySettingRowData.IsCombination(InputControllerType))
+								if (!sameKeySettingRowData.IsActionOrAxis && !WaitKeySettingRowData.IsActionOrAxis && sameKeySettingRowData.BindingType == WaitKeySettingRowData.BindingType && sameKeySettingRowData.GetActionOrAxisName() == WaitKeySettingRowData.GetActionOrAxisName() && !sameKeySettingRowData.IsCombination(InputControllerType) && !WaitKeySettingRowData.IsCombination(InputControllerType))
 								{
 									Dictionary<string, float> axisKeyScaleMap = WaitKeySettingRowData.GetAxisKeyScaleMap();
 									string key2 = WaitKeySettingRowData.ConvertKeyToActionOrAxis(editKeyNameList[0]);
@@ -889,7 +1001,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 			else if (EditKeyNameList.Count > 0)
 			{
 				WaitKeySettingRowData.SetKey(EditKeyNameList, InputControllerType);
-				WaitKeySettingRowKeyItem?.Refresh(WaitKeySettingRowData, InputControllerType);
+				GetCurrentKeySettingPanel()?.RefreshRow(WaitKeySettingRowData);
 				SetAndRefreshConnectedKey(WaitKeySettingRowData, EditKeyNameList);
 				InputSettingsController.Instance.InputSettingUpdateRequest();
 				InputSettings.Instance.SaveKeyMappings();
@@ -913,70 +1025,41 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 
 	private List<KeySettingRowData> SetConnectedKey(KeySettingRowData keySettingRawData, List<string> keyNameList)
 	{
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
 		List<KeySettingRowData> list = new List<KeySettingRowData>();
-		foreach (int connectedKeySettingId in keySettingRawData.ConnectedKeySettingIdList)
+		foreach (int linkedTarget in InputSettingsManager.Instance.GetLinkedTargets(keySettingRawData.ConfigId))
 		{
 			KeySettingRowData keySettingRowData = null;
-			Nullable config = ConfigKeySettingById.GetConfig(connectedKeySettingId, true);
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			ref(string, object) reference = ref buffer[0];
-			Nullable keySettingConfig = keySettingRawData.GetKeySettingConfig();
-			int? num;
-			KeySetting val;
-			if (!keySettingConfig.HasValue)
+			Nullable config = ConfigKeySettingById.GetConfig(linkedTarget, true);
+			if (!config.HasValue)
 			{
-				num = null;
+				continue;
 			}
-			else
+			KeySetting value = config.Value;
+			if (value.InputControllerType != 0)
 			{
-				val = keySettingConfig.GetValueOrDefault();
-				num = val.Id;
-			}
-			reference = ("KeySettingRowData", num);
-			buffer[1] = ("Id", connectedKeySettingId);
-			instance.Info((ELogModule)32, (ELogAuthor)96, "[KeySetting] 设置连锁键位 连锁Id", (ReadOnlySpan<(string, object)>)buffer);
-			if (config.HasValue)
-			{
-				val = config.Value;
-				if (val.OnlyWorkNotShow)
+				value = config.Value;
+				if (value.InputControllerType != (int)InputControllerType)
 				{
-					keySettingRowData = GetHiddenKeySettingDataByConfigId(connectedKeySettingId);
-					goto IL_00ed;
+					continue;
 				}
 			}
-			keySettingRowData = GetKeySettingDataByConfigId(connectedKeySettingId);
-			goto IL_00ed;
-			IL_00ed:
+			value = config.Value;
+			keySettingRowData = ((!value.OnlyWorkNotShow) ? GetKeySettingDataByConfigId(linkedTarget) : GetHiddenKeySettingDataByConfigId(linkedTarget));
+			bool flag = keySettingRowData != null;
 			if (keySettingRowData == null)
 			{
-				Log instance2 = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-				ref(string, object) reference2 = ref buffer2[0];
-				keySettingConfig = keySettingRawData.GetKeySettingConfig();
-				int? num2;
-				if (!keySettingConfig.HasValue)
-				{
-					num2 = null;
-				}
-				else
-				{
-					val = keySettingConfig.GetValueOrDefault();
-					num2 = val.Id;
-				}
-				reference2 = ("KeySettingRowData", num2);
-				buffer2[1] = ("Id", connectedKeySettingId);
-				instance2.Info((ELogModule)32, (ELogAuthor)96, "[KeySetting] 设置连锁键位 连锁Id 找不到数据", (ReadOnlySpan<(string, object)>)buffer2);
+				keySettingRowData = new KeySettingRowData();
+				keySettingRowData.InitializeKeySetting(config.Value);
 			}
-			else
+			if (keySettingRowData.SetKey(keyNameList, InputControllerType) & flag)
 			{
-				keySettingRowData.SetKey(keyNameList, InputControllerType);
 				list.Add(keySettingRowData);
 			}
 		}
@@ -985,26 +1068,6 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 
 	private void SetAndRefreshConnectedKey(KeySettingRowData keySettingRawData, List<string> keyNameList)
 	{
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		Log instance = Log.Instance;
-		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-		ref(string, object) reference = ref buffer[0];
-		Nullable keySettingConfig = keySettingRawData.GetKeySettingConfig();
-		int? num;
-		if (!keySettingConfig.HasValue)
-		{
-			num = null;
-		}
-		else
-		{
-			KeySetting valueOrDefault = keySettingConfig.GetValueOrDefault();
-			num = valueOrDefault.Id;
-		}
-		reference = ("KeySettingRowData", num);
-		buffer[1] = ("KeyNameList", keyNameList);
-		buffer[2] = ("连锁列表", keySettingRawData.ConnectedKeySettingIdList);
-		instance.Info((ELogModule)32, (ELogAuthor)96, "[KeySetting] 设置连锁键位", (ReadOnlySpan<(string, object)>)buffer);
 		List<KeySettingRowData> list = SetConnectedKey(keySettingRawData, keyNameList);
 		KeySettingPanel currentKeySettingPanel = GetCurrentKeySettingPanel();
 		foreach (KeySettingRowData item in list)
@@ -1057,7 +1120,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
 		outputRowDataList.Clear();
 		outputHiddenRowDataList.Clear();
 		MenuBaseConfig instance = MenuBaseConfig.Instance;
@@ -1094,20 +1157,20 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 			foreach (KeySetting item2 in list)
 			{
 				KeySetting current3 = item2;
-				KeySettingRowData keySettingRowData2 = new KeySettingRowData();
-				if (!KeySettingRowDataMap.ContainsKey(current3.Id))
+				Dictionary<int, KeySettingRowData> dictionary = (current3.OnlyWorkNotShow ? HiddenKeySettingRowDataMap : KeySettingRowDataMap);
+				if (!dictionary.TryGetValue(current3.Id, out var value))
 				{
-					keySettingRowData2.InitializeKeySetting(current3);
-					if (current3.OnlyWorkNotShow)
-					{
-						outputHiddenRowDataList.Add(keySettingRowData2);
-						HiddenKeySettingRowDataMap.Add(current3.Id, keySettingRowData2);
-					}
-					else
-					{
-						outputRowDataList.Add(keySettingRowData2);
-						KeySettingRowDataMap.Add(current3.Id, keySettingRowData2);
-					}
+					value = new KeySettingRowData();
+					value.InitializeKeySetting(current3);
+					dictionary.Add(current3.Id, value);
+				}
+				if (current3.OnlyWorkNotShow)
+				{
+					outputHiddenRowDataList.Add(value);
+				}
+				else
+				{
+					outputRowDataList.Add(value);
 				}
 			}
 		}
@@ -1147,6 +1210,11 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 	public void Refresh(EInputControllerType inputControllerType)
 	{
 		InputControllerType = inputControllerType;
+		UUIItem? item = GetItem(18);
+		if (item != null)
+		{
+			item.SetUIActive(CurrentExclusiveType == EKeySettingExclusiveType.MeleeMecha);
+		}
 		EKeySettingDeviceType deviceType = InputControllerTypeConvertToDeviceType(inputControllerType);
 		RefreshDeviceSwitcher(deviceType);
 		RefreshKeySettingPanel(inputControllerType, CurrentExclusiveType);
@@ -1375,7 +1443,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		return EInputControllerType.Gamepad;
 	}
 
-	private KeySettingRowData? GetSameKeySettingRowData(List<KeySettingRowData> keySettingRowDataList, List<string> checkKeyNameList, KeySettingRowData? filterKeyRowData)
+	private KeySettingRowData? GetSameKeySettingRowData(List<KeySettingRowData> keySettingRowDataList, List<string> checkKeyNameList, KeySettingRowData? filterKeyRowData, bool onlySubRows = false)
 	{
 		if (checkKeyNameList.Count <= 0)
 		{
@@ -1383,7 +1451,7 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 		}
 		foreach (KeySettingRowData keySettingRowData in keySettingRowDataList)
 		{
-			if (keySettingRowData != filterKeyRowData && keySettingRowData.HasKey(checkKeyNameList, InputControllerType))
+			if (keySettingRowData != filterKeyRowData && keySettingRowData.GetRowType() == EKeySettingRowType.KeySetting && keySettingRowData.IsCheckSameKey && keySettingRowData.ExclusiveType == filterKeyRowData?.ExclusiveType && (!onlySubRows || SubKeySettingIds.Contains(keySettingRowData.ConfigId)) && keySettingRowData.HasKey(checkKeyNameList, InputControllerType))
 			{
 				return keySettingRowData;
 			}
@@ -1523,11 +1591,15 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 	public UUIItem? GetGuideItemByKeySettingId(int configId, bool? needScrollTo = false)
 	{
 		KeySettingPanel currentKeySettingPanel = GetCurrentKeySettingPanel();
-		KeySettingRowData keySettingDataByConfigId = GetKeySettingDataByConfigId(configId);
-		if (currentKeySettingPanel == null || keySettingDataByConfigId == null)
+		KeySettingRowData keySettingRowData = GetKeySettingDataByConfigId(configId);
+		if (keySettingRowData == null && InputControllerType == EInputControllerType.Gamepad && SubKeySettingIds.Contains(configId))
+		{
+			keySettingRowData = GetHiddenKeySettingDataByConfigId(configId);
+		}
+		if (currentKeySettingPanel == null || keySettingRowData == null)
 		{
 			return null;
 		}
-		return currentKeySettingPanel.GetRowByData(keySettingDataByConfigId, needScrollTo.Value)?.GetRootItem();
+		return currentKeySettingPanel.GetRowByData(keySettingRowData, needScrollTo == true)?.GetRootItem();
 	}
 }

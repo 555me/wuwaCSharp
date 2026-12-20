@@ -103,7 +103,7 @@ public class DropCatchGameplayDropItemMgr(IGameplayLogicContext context) : DropC
 					}
 					goto IL_0199;
 				}
-				Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "DropCatchGameplayDropItemMgr spawnDropItem failed, itemId is not found", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "DropCatchGameplayDropItemMgr spawnDropItem failed, itemId is not found", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0199:
 				val.GetResult();
@@ -185,7 +185,7 @@ public class DropCatchGameplayDropItemMgr(IGameplayLogicContext context) : DropC
 		Nullable gameplayConfig = Context.GetProxy().GetGameplayConfig();
 		if (!gameplayConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "DropCatchGameplayDropItemMgr init failed, gameplayConfig is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "DropCatchGameplayDropItemMgr init failed, gameplayConfig is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		DropPools.Clear();
@@ -284,7 +284,7 @@ public class DropCatchGameplayDropItemMgr(IGameplayLogicContext context) : DropC
 			Nullable dropCatchDropItemById = DropCatchConfig.Instance.GetDropCatchDropItemById(num);
 			if (!dropCatchDropItemById.HasValue)
 			{
-				Log.Instance.Error((ELogModule)324, (ELogAuthor)88, $"SpawnFromPool failed, itemId {num} not found in config", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)327, (ELogAuthor)88, $"SpawnFromPool failed, itemId {num} not found in config", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

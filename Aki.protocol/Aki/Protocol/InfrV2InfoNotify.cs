@@ -11,7 +11,7 @@ public sealed class InfrV2InfoNotify : IMessage<InfrV2InfoNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfrInfoFieldNumber = 7;
+	public const int InfrInfoFieldNumber = 1;
 
 	private InfrV2Pb infrInfo_;
 
@@ -126,7 +126,7 @@ public sealed class InfrV2InfoNotify : IMessage<InfrV2InfoNotify>, IMessage, IEq
 	{
 		if (infrInfo_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)InfrInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class InfrV2InfoNotify : IMessage<InfrV2InfoNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

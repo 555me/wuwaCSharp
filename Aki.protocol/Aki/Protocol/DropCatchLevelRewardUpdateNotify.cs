@@ -13,9 +13,9 @@ public sealed class DropCatchLevelRewardUpdateNotify : IMessage<DropCatchLevelRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DropCatchLevelInfosFieldNumber = 11;
+	public const int DropCatchLevelInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<DropCatchLevelInfo> _repeated_dropCatchLevelInfos_codec = FieldCodec.ForMessage<DropCatchLevelInfo>(90u, DropCatchLevelInfo.Parser);
+	private static readonly FieldCodec<DropCatchLevelInfo> _repeated_dropCatchLevelInfos_codec = FieldCodec.ForMessage<DropCatchLevelInfo>(26u, DropCatchLevelInfo.Parser);
 
 	private readonly RepeatedField<DropCatchLevelInfo> dropCatchLevelInfos_ = new RepeatedField<DropCatchLevelInfo>();
 
@@ -160,7 +160,7 @@ public sealed class DropCatchLevelRewardUpdateNotify : IMessage<DropCatchLevelRe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

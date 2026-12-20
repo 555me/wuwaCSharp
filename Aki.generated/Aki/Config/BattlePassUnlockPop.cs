@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct BattlePassUnlockPop : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? UnlockRewardCache;
+	private Dictionary<int, int>? UnlockRewardCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -156,13 +155,7 @@ public struct BattlePassUnlockPop : IFlatbufferObject
 	{
 		if (UnlockRewardCache == null)
 		{
-			UnlockRewardCache = UnlockRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			UnlockRewardCache = UnlockRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetUnlockRewardFrozenDict()
-	{
-		EnsureUnlockRewardCacheIfNeeded();
-		return UnlockRewardCache;
 	}
 }

@@ -152,6 +152,11 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern FVector2D VolumeSphereInWater(FVector Pos, float Radius, float WaterHeight);
 
+	public static void UpdateUnderwaterPreviewRenderState(UObject? WorldContextObject, UMaterialInstanceDynamic? AbsorptionMID, UMaterialInstanceDynamic? ScatteringMID, UMaterialInstanceDynamic? PostProcessMID, bool bEnabled)
+	{
+		__UpdateUnderwaterPreviewRenderState_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero, AbsorptionMID?.NativePtr ?? IntPtr.Zero, ScatteringMID?.NativePtr ?? IntPtr.Zero, PostProcessMID?.NativePtr ?? IntPtr.Zero, bEnabled);
+	}
+
 	public static void UpdateOrAddCurveFloatValue(UCurveFloat? Curve, float InTime, float InValue)
 	{
 		__UpdateOrAddCurveFloatValue_Internal(Curve?.NativePtr ?? IntPtr.Zero, InTime, InValue);
@@ -201,6 +206,11 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 	public static void UnFreezeWorldLevelStreaming(UObject? WorldContextObject)
 	{
 		__UnFreezeWorldLevelStreaming_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero);
+	}
+
+	public static bool TriangulatePolygonEarClippingEditorOnly(in TArray<FVector>? PolygonVertices, ref TArray<int>? OutTriangleIndices)
+	{
+		return __TriangulatePolygonEarClippingEditorOnly_Internal((PolygonVertices ?? new TArray<FVector>()).NativePtr, (OutTriangleIndices ?? new TArray<int>()).NativePtr);
 	}
 
 	public static void SyncBridgeChainVelocityAfterPostSteps(ref TArray<FVector>? posArr, in TArray<FVector>? posFoeSnapshot, ref TArray<FVector>? volArr, bool isFirstFrame, float volDamping, float dt)
@@ -319,6 +329,11 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 	public static void SetupVolumeSize(AVolume? Volume, in FBox Bounds)
 	{
 		__SetupVolumeSize_Internal(Volume?.NativePtr ?? IntPtr.Zero, in Bounds);
+	}
+
+	public static void SetUnderwaterDATexture(UMaterialInstanceDynamic? MID, FName ParameterName, UTexture? Texture)
+	{
+		__SetUnderwaterDATexture_Internal(MID?.NativePtr ?? IntPtr.Zero, ParameterName, Texture?.NativePtr ?? IntPtr.Zero);
 	}
 
 	public static void SetTransformLocationInArray(ref TArray<FTransform>? TransformArray, int index, in FVector Location)
@@ -1493,6 +1508,11 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 		}
 	}
 
+	public static bool ApplyUnderwaterLookToMIDs(UObject? WorldContextObject, UMaterialInstanceDynamic? AbsorptionMID, UMaterialInstanceDynamic? ScatteringMID, UMaterialInstanceDynamic? PostProcessMID)
+	{
+		return __ApplyUnderwaterLookToMIDs_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero, AbsorptionMID?.NativePtr ?? IntPtr.Zero, ScatteringMID?.NativePtr ?? IntPtr.Zero, PostProcessMID?.NativePtr ?? IntPtr.Zero);
+	}
+
 	public static bool ApplyDreamReflectionCaptureParameters(USceneCaptureComponent2D? CaptureComponent, UTextureRenderTarget2D? RenderTarget, UMaterialInstanceDynamic? MaterialInstance)
 	{
 		return __ApplyDreamReflectionCaptureParameters_Internal(CaptureComponent?.NativePtr ?? IntPtr.Zero, RenderTarget?.NativePtr ?? IntPtr.Zero, MaterialInstance?.NativePtr ?? IntPtr.Zero);
@@ -1501,6 +1521,11 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 	public static bool AddWeatherDataType(UObject? WorldContextObject, FName Identifier, UClassStackOnlyPtr ClassType)
 	{
 		return __AddWeatherDataType_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero, Identifier, ClassType._NativePtr);
+	}
+
+	public static int AddPostprocessMaterialWithSourceActor(AActor? SourceActor, UMaterialInterface? Material, float Priority, bool bIsUiPostprocess = false)
+	{
+		return __AddPostprocessMaterialWithSourceActor_Internal(SourceActor?.NativePtr ?? IntPtr.Zero, Material?.NativePtr ?? IntPtr.Zero, Priority, bIsUiPostprocess);
 	}
 
 	public static int AddPostprocessMaterial(UObject? WorldContextObject, UMaterialInterface? Material, float Priority, bool bIsUiPostprocess = false)
@@ -1540,6 +1565,9 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 	private static extern void __WeaponInteractCollision_Internal(nint WorldContextObject, FVector HitPos, int WeaponTypeID, nint HitComponent, float SweepRadius, float SpeedThreshold, float ValidTimeWindow, bool bShowTrace, float TraceDebugLifeTime, ref bool HitBool, ref bool ValidBool, ref FVector OutHitPoint, ref FVector OutPos, ref FVector OutPosPre, ref FString DebugInfo);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __UpdateUnderwaterPreviewRenderState_Internal(nint WorldContextObject, nint AbsorptionMID, nint ScatteringMID, nint PostProcessMID, bool bEnabled);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __UpdateOrAddCurveFloatValue_Internal(nint Curve, float InTime, float InValue);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -1565,6 +1593,9 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __UnFreezeWorldLevelStreaming_Internal(nint WorldContextObject);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __TriangulatePolygonEarClippingEditorOnly_Internal(nint PolygonVertices, nint OutTriangleIndices);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SyncBridgeChainVelocityAfterPostSteps_Internal(nint posArr, nint posFoeSnapshot, nint volArr, bool isFirstFrame, float volDamping, float dt);
@@ -1607,6 +1638,9 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetupVolumeSize_Internal(nint Volume, in FBox Bounds);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetUnderwaterDATexture_Internal(nint MID, FName ParameterName, nint Texture);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetTransformLocationInArray_Internal(nint TransformArray, int index, in FVector Location);
@@ -2071,10 +2105,16 @@ public class UKuroRenderingRuntimeBPPluginBPLibrary : UBlueprintFunctionLibrary,
 	private static extern bool __BuildDreamReflectionCaptureMatrixRows_Internal(nint CaptureComponent, nint RenderTarget, ref FLinearColor OutWorldToCaptureClipRow0, ref FLinearColor OutWorldToCaptureClipRow1, ref FLinearColor OutWorldToCaptureClipRow2, ref FLinearColor OutWorldToCaptureClipRow3);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __ApplyUnderwaterLookToMIDs_Internal(nint WorldContextObject, nint AbsorptionMID, nint ScatteringMID, nint PostProcessMID);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __ApplyDreamReflectionCaptureParameters_Internal(nint CaptureComponent, nint RenderTarget, nint MaterialInstance);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __AddWeatherDataType_Internal(nint WorldContextObject, FName Identifier, nint ClassType);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __AddPostprocessMaterialWithSourceActor_Internal(nint SourceActor, nint Material, float Priority, bool bIsUiPostprocess);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern int __AddPostprocessMaterial_Internal(nint WorldContextObject, nint Material, float Priority, bool bIsUiPostprocess);

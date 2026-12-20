@@ -13,13 +13,13 @@ public sealed class RoguelikeSeasonRewardReceiveResponse : IMessage<RoguelikeSea
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemMapFieldNumber = 1;
+	public const int ItemMapFieldNumber = 13;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -142,12 +142,12 @@ public sealed class RoguelikeSeasonRewardReceiveResponse : IMessage<RoguelikeSea
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
+		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RoguelikeSeasonRewardReceiveResponse : IMessage<RoguelikeSea
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
-				break;
-			case 40u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
+				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
 			}
 		}

@@ -45,7 +45,7 @@ public class ShowerRoleItem : UiPanelBase
 		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
 		if (PosIndex < 0)
 		{
-			Log.Instance.Error((ELogModule)270, (ELogAuthor)79, "位置信息错误", new ReadOnlySpan<(string, object)>(("pos", (object)PosIndex)));
+			Log.Instance.Error((ELogModule)273, (ELogAuthor)79, "位置信息错误", new ReadOnlySpan<(string, object)>(("pos", (object)PosIndex)));
 			return;
 		}
 		bool flag = roleInstance != null;

@@ -48,11 +48,6 @@ public struct IGridObjectComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGridObjectComponent GetRootAsIGridObjectComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIGridObjectComponent(_bb, default);
@@ -74,75 +69,5 @@ public struct IGridObjectComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGridObjectComponent> CreateIGridObjectComponent(FlatBufferBuilder builder, bool Disabled = false, Offset<IVector2> CellSizeOffset = default(Offset<IVector2>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCellSize(builder, CellSizeOffset);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIGridObjectComponent(builder);
-	}
-
-	public static void StartIGridObjectComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddCellSize(FlatBufferBuilder builder, Offset<IVector2> cellSizeOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, cellSizeOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IGridObjectComponent> EndIGridObjectComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGridObjectComponent>(builder.EndTable());
-	}
-
-	public IGridObjectComponentT UnPack()
-	{
-		IGridObjectComponentT gridObjectComponentT = new IGridObjectComponentT();
-		UnPackTo(gridObjectComponentT);
-		return gridObjectComponentT;
-	}
-
-	public void UnPackTo(IGridObjectComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.CellSize = (CellSize.HasValue ? CellSize.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IGridObjectComponent> Pack(FlatBufferBuilder builder, IGridObjectComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVector2> cellSizeOffset = ((_o.CellSize == null) ? default(Offset<IVector2>) : IVector2.Pack(builder, _o.CellSize));
-		return CreateIGridObjectComponent(builder, _o.Disabled, cellSizeOffset, _o.NullMask);
 	}
 }

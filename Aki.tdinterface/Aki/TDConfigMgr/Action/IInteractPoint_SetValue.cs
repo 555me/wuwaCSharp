@@ -15,4 +15,6 @@ public class IInteractPoint_SetValue
 	public bool? CancelRaycast;
 
 	public IDragInteractPointInteraction? InteractionConfig;
+
+	public bool? IsResetObjectAfterInteract;
 }

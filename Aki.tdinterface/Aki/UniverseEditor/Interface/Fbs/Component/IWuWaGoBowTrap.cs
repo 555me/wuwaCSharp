@@ -21,11 +21,6 @@ public struct IWuWaGoBowTrap : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWuWaGoBowTrap GetRootAsIWuWaGoBowTrap(ByteBuffer _bb)
 	{
 		return GetRootAsIWuWaGoBowTrap(_bb, default);
@@ -47,53 +42,5 @@ public struct IWuWaGoBowTrap : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWuWaGoBowTrap> CreateIWuWaGoBowTrap(FlatBufferBuilder builder, EWuWaGoEntityType Type = EWuWaGoEntityType.LevelCenter)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIWuWaGoBowTrap(builder);
-	}
-
-	public static void StartIWuWaGoBowTrap(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWuWaGoEntityType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IWuWaGoBowTrap> EndIWuWaGoBowTrap(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWuWaGoBowTrap>(builder.EndTable());
-	}
-
-	public IWuWaGoBowTrapT UnPack()
-	{
-		IWuWaGoBowTrapT wuWaGoBowTrapT = new IWuWaGoBowTrapT();
-		UnPackTo(wuWaGoBowTrapT);
-		return wuWaGoBowTrapT;
-	}
-
-	public void UnPackTo(IWuWaGoBowTrapT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IWuWaGoBowTrap> Pack(FlatBufferBuilder builder, IWuWaGoBowTrapT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWuWaGoBowTrap(builder, _o.Type);
 	}
 }

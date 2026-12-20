@@ -1,4 +1,3 @@
-using System;
 using Aki.UniverseEditor.Interface.Fbs.Action;
 using Google.FlatBuffers;
 
@@ -75,11 +74,6 @@ public struct ISceneTextComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISceneTextComponent GetRootAsISceneTextComponent(ByteBuffer _bb)
 	{
 		return GetRootAsISceneTextComponent(_bb, default);
@@ -103,16 +97,6 @@ public struct ISceneTextComponent : IFlatbufferObject
 		return this;
 	}
 
-	public Span<byte> GetDisplayStateBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetDisplayStateArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
 	public TTable? TextConfig<TTable>() where TTable : struct, IFlatbufferObject
 	{
 		int num = __p.__offset(12);
@@ -131,115 +115,5 @@ public struct ISceneTextComponent : IFlatbufferObject
 	public ISceneTextSubtitleWithVoice TextConfigAsISceneTextSubtitleWithVoice()
 	{
 		return this.TextConfig<ISceneTextSubtitleWithVoice>().Value;
-	}
-
-	public static Offset<ISceneTextComponent> CreateISceneTextComponent(FlatBufferBuilder builder, bool Disabled = false, StringOffset DisplayStateOffset = default(StringOffset), Offset<IPosAndRot> RelativeTransformOffset = default(Offset<IPosAndRot>), TSceneText TextConfig_type = TSceneText.NONE, int TextConfigOffset = 0, byte NullMask = 0)
-	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(6);
-		AddTextConfig(builder, TextConfigOffset);
-		AddRelativeTransform(builder, RelativeTransformOffset);
-		AddDisplayState(builder, DisplayStateOffset);
-		AddNullMask(builder, NullMask);
-		AddTextConfigType(builder, TextConfig_type);
-		AddDisabled(builder, Disabled);
-		return EndISceneTextComponent(builder);
-	}
-
-	public static void StartISceneTextComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(6);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddDisplayState(FlatBufferBuilder builder, StringOffset displayStateOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, displayStateOffset.Value, 0);
-	}
-
-	public static void AddRelativeTransform(FlatBufferBuilder builder, Offset<IPosAndRot> relativeTransformOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, relativeTransformOffset.Value, 0);
-	}
-
-	public static void AddTextConfigType(FlatBufferBuilder builder, TSceneText textConfigType)
-	{
-		builder.AddByte(3, (byte)textConfigType, (byte)0);
-	}
-
-	public static void AddTextConfig(FlatBufferBuilder builder, int textConfigOffset)
-	{
-		builder.AddOffset(4, textConfigOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(5, nullMask, (byte)0);
-	}
-
-	public static Offset<ISceneTextComponent> EndISceneTextComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISceneTextComponent>(builder.EndTable());
-	}
-
-	public ISceneTextComponentT UnPack()
-	{
-		ISceneTextComponentT sceneTextComponentT = new ISceneTextComponentT();
-		UnPackTo(sceneTextComponentT);
-		return sceneTextComponentT;
-	}
-
-	public void UnPackTo(ISceneTextComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.DisplayState = DisplayState;
-		_o.RelativeTransform = (RelativeTransform.HasValue ? RelativeTransform.Value.UnPack() : null);
-		_o.TextConfig = new TSceneTextUnion();
-		_o.TextConfig.Type = TextConfigType;
-		switch (TextConfigType)
-		{
-		case TSceneText.ISceneTextGuideUi:
-			_o.TextConfig.Value = (this.TextConfig<ISceneTextGuideUi>().HasValue ? this.TextConfig<ISceneTextGuideUi>().Value.UnPack() : null);
-			break;
-		case TSceneText.ISceneTextSubtitleWithVoice:
-			_o.TextConfig.Value = (this.TextConfig<ISceneTextSubtitleWithVoice>().HasValue ? this.TextConfig<ISceneTextSubtitleWithVoice>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISceneTextComponent> Pack(FlatBufferBuilder builder, ISceneTextComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset displayStateOffset = ((_o.DisplayState == null) ? default(StringOffset) : builder.CreateString(_o.DisplayState));
-		Offset<IPosAndRot> relativeTransformOffset = ((_o.RelativeTransform == null) ? default(Offset<IPosAndRot>) : IPosAndRot.Pack(builder, _o.RelativeTransform));
-		TSceneText textConfig_type = ((_o.TextConfig != null) ? _o.TextConfig.Type : TSceneText.NONE);
-		int textConfigOffset = ((_o.TextConfig != null) ? TSceneTextUnion.Pack(builder, _o.TextConfig) : 0);
-		return CreateISceneTextComponent(builder, _o.Disabled, displayStateOffset, relativeTransformOffset, textConfig_type, textConfigOffset, _o.NullMask);
 	}
 }

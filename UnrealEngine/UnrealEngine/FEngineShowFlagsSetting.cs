@@ -39,7 +39,7 @@ public class FEngineShowFlagsSetting : UnrealScriptStructProxy, IUnrealScriptStr
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Engine.EngineShowFlagsSetting", ref _ScriptStructPtr);
 	}
@@ -63,12 +63,12 @@ public class FEngineShowFlagsSetting : UnrealScriptStructProxy, IUnrealScriptStr
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FEngineShowFlagsSetting(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FEngineShowFlagsSetting(Pointer, MemoryOwner);
 	}

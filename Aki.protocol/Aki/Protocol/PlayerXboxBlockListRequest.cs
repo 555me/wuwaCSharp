@@ -13,9 +13,9 @@ public sealed class PlayerXboxBlockListRequest : IMessage<PlayerXboxBlockListReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int XboxAccountIdsFieldNumber = 14;
+	public const int XboxAccountIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<string> _repeated_xboxAccountIds_codec = FieldCodec.ForString(114u);
+	private static readonly FieldCodec<string> _repeated_xboxAccountIds_codec = FieldCodec.ForString(50u);
 
 	private readonly RepeatedField<string> xboxAccountIds_ = new RepeatedField<string>();
 
@@ -160,7 +160,7 @@ public sealed class PlayerXboxBlockListRequest : IMessage<PlayerXboxBlockListReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

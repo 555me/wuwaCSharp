@@ -13,13 +13,13 @@ public sealed class UpdateSceneItemBlackboardRequest : IMessage<UpdateSceneItemB
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int ParamsFieldNumber = 1;
+	public const int ParamsFieldNumber = 3;
 
-	private static readonly FieldCodec<SceneItemBlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<SceneItemBlackboardParam>(10u, SceneItemBlackboardParam.Parser);
+	private static readonly FieldCodec<SceneItemBlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<SceneItemBlackboardParam>(26u, SceneItemBlackboardParam.Parser);
 
 	private readonly RepeatedField<SceneItemBlackboardParam> params_ = new RepeatedField<SceneItemBlackboardParam>();
 
@@ -145,7 +145,7 @@ public sealed class UpdateSceneItemBlackboardRequest : IMessage<UpdateSceneItemB
 		params_.WriteTo(ref output, _repeated_params_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class UpdateSceneItemBlackboardRequest : IMessage<UpdateSceneItemB
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 26u:
 				params_.AddEntriesFrom(ref input, _repeated_params_codec);
 				break;
-			case 120u:
+			case 64u:
 				EntityId = input.ReadInt64();
 				break;
 			}

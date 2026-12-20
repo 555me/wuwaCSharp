@@ -33,13 +33,13 @@ public class SceneItemGraphComponent : EntityComponent, ISceneItemGraph
 		Graph3dComponent component = TdUtils.GetComponent<Graph3dComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)196);
 		if (((component != null) ? component.GraphConfig : null) == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[SceneItemGraphComponent]未配置GraphConfig", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[SceneItemGraphComponent]未配置GraphConfig", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
 		InternalGraph = CreateGraphFromConfig((IGraph3dBase)(object)component.GraphConfig, val.Transform);
 		if (!InternalGraph.IsFullyConnected())
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[SceneItemGraphComponent]图不连通，请检查配置", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[SceneItemGraphComponent]图不连通，请检查配置", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		}
 		return true;
 	}

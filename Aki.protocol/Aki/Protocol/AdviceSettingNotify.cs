@@ -11,7 +11,7 @@ public sealed class AdviceSettingNotify : IMessage<AdviceSettingNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsShowFieldNumber = 13;
+	public const int IsShowFieldNumber = 10;
 
 	private bool isShow_;
 
@@ -126,7 +126,7 @@ public sealed class AdviceSettingNotify : IMessage<AdviceSettingNotify>, IMessag
 	{
 		if (IsShow)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(IsShow);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AdviceSettingNotify : IMessage<AdviceSettingNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

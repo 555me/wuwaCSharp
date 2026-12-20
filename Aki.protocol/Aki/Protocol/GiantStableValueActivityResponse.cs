@@ -13,13 +13,13 @@ public sealed class GiantStableValueActivityResponse : IMessage<GiantStableValue
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int GotRewardIdsFieldNumber = 9;
+	public const int GotRewardIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_gotRewardIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_gotRewardIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> gotRewardIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class GiantStableValueActivityResponse : IMessage<GiantStableValue
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		gotRewardIds_.WriteTo(ref output, _repeated_gotRewardIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
-		gotRewardIds_.WriteTo(ref output, _repeated_gotRewardIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class GiantStableValueActivityResponse : IMessage<GiantStableValue
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 64u:
+			case 66u:
+				gotRewardIds_.AddEntriesFrom(ref input, _repeated_gotRewardIds_codec);
 				break;
 			case 72u:
-			case 74u:
-				gotRewardIds_.AddEntriesFrom(ref input, _repeated_gotRewardIds_codec);
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

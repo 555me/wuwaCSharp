@@ -11,15 +11,15 @@ public sealed class EntityWalkingPatternFinishRequest : IMessage<EntityWalkingPa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 8;
+	public const int HostPlayerIdFieldNumber = 14;
 
 	private int hostPlayerId_;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int PointFieldNumber = 9;
+	public const int PointFieldNumber = 15;
 
 	private int point_;
 
@@ -180,17 +180,17 @@ public sealed class EntityWalkingPatternFinishRequest : IMessage<EntityWalkingPa
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
 		}
 		if (HostPlayerId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(HostPlayerId);
 		}
 		if (Point != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Point);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class EntityWalkingPatternFinishRequest : IMessage<EntityWalkingPa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				EntityId = input.ReadInt64();
 				break;
-			case 64u:
+			case 112u:
 				HostPlayerId = input.ReadInt32();
 				break;
-			case 72u:
+			case 120u:
 				Point = input.ReadInt32();
 				break;
 			}

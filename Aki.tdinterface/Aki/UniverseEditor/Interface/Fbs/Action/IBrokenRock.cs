@@ -34,11 +34,6 @@ public struct IBrokenRock : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBrokenRock GetRootAsIBrokenRock(ByteBuffer _bb)
 	{
 		return GetRootAsIBrokenRock(_bb, default);
@@ -60,60 +55,5 @@ public struct IBrokenRock : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBrokenRock> CreateIBrokenRock(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher, int Id = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndIBrokenRock(builder);
-	}
-
-	public static void StartIBrokenRock(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static Offset<IBrokenRock> EndIBrokenRock(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBrokenRock>(builder.EndTable());
-	}
-
-	public IBrokenRockT UnPack()
-	{
-		IBrokenRockT brokenRockT = new IBrokenRockT();
-		UnPackTo(brokenRockT);
-		return brokenRockT;
-	}
-
-	public void UnPackTo(IBrokenRockT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-	}
-
-	public static Offset<IBrokenRock> Pack(FlatBufferBuilder builder, IBrokenRockT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBrokenRock(builder, _o.Type, _o.Id);
 	}
 }

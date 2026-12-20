@@ -11,7 +11,7 @@ public sealed class KurotatoGoldAddRequest : IMessage<KurotatoGoldAddRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GoldCountFieldNumber = 11;
+	public const int GoldCountFieldNumber = 15;
 
 	private int goldCount_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoGoldAddRequest : IMessage<KurotatoGoldAddRequest>, I
 	{
 		if (GoldCount != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(GoldCount);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoGoldAddRequest : IMessage<KurotatoGoldAddRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

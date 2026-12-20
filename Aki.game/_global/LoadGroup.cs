@@ -102,7 +102,7 @@ public class LoadGroup
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("name", item3);
 							buffer[1] = ("index", num2);
-							instance.Error((ELogModule)82, (ELogAuthor)3, "执行函数Handle失败", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)84, (ELogAuthor)3, "执行函数Handle失败", (ReadOnlySpan<(string, object)>)buffer);
 							result = false;
 							break;
 						}

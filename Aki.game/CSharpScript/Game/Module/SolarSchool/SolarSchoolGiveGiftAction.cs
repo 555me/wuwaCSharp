@@ -26,7 +26,7 @@ public class SolarSchoolGiveGiftAction : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("actionId", ActionId);
 			buffer[1] = ("roleId", RoleId);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 赠礼 Action 角色参数非法或角色未解锁", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 赠礼 Action 角色参数非法或角色未解锁", (ReadOnlySpan<(string, object)>)buffer);
 			MarkFailed();
 		}
 		else

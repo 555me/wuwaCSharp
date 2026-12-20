@@ -45,7 +45,7 @@ public class InsideInterfaceData
 	{
 		if (CurUnit == null)
 		{
-			Log.Instance.Error((ELogModule)53, (ELogAuthor)8, "里列表当前单元无效!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "里列表当前单元无效!", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		return CurUnit.GetMaxCount();
@@ -55,7 +55,7 @@ public class InsideInterfaceData
 	{
 		if (CurUnit == null)
 		{
-			Log.Instance.Error((ELogModule)53, (ELogAuthor)8, "里列表当前单元无效!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "里列表当前单元无效!", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		return CurUnit.GetAddItemTime();
@@ -84,12 +84,12 @@ public class InsideInterfaceData
 	{
 		if (CurUnit == null)
 		{
-			Log.Instance.Info((ELogModule)53, (ELogAuthor)10, "里列表关闭时没有数据可以拿", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "里列表关闭时没有数据可以拿", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (CurUnit.WaitList.Count > 0)
 		{
-			Log.Instance.Warn((ELogModule)53, (ELogAuthor)8, "里列表关闭时, 还有数据在队列中未开始播放!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)55, (ELogAuthor)8, "里列表关闭时, 还有数据在队列中未开始播放!", default(ReadOnlySpan<(string, object)>));
 		}
 		if (InterfaceDataUnitArray.Count > 0)
 		{

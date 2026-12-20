@@ -21,5 +21,6 @@ public enum ESkillBehaviorActionType : byte
 	播放蒙太奇,
 	更新自定义数据,
 	批量生成子弹,
+	召唤或遣散伴生物,
 	ESkillBehaviorActionType_MAX
 }

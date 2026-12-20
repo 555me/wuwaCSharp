@@ -13,17 +13,17 @@ public sealed class NewPlayerSupportActivityTrialRoleUpdateV2Notify : IMessage<N
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int TrialRoleIdFieldNumber = 15;
+	public const int TrialRoleIdFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_trialRoleId_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_trialRoleId_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> trialRoleId_ = new RepeatedField<int>();
 
-	public const int CurUseRoleInfoFieldNumber = 2;
+	public const int CurUseRoleInfoFieldNumber = 8;
 
 	private roleInfo curUseRoleInfo_;
 
@@ -169,17 +169,17 @@ public sealed class NewPlayerSupportActivityTrialRoleUpdateV2Notify : IMessage<N
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (curUseRoleInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
 		}
 		trialRoleId_.WriteTo(ref output, _repeated_trialRoleId_codec);
+		if (curUseRoleInfo_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,19 +250,19 @@ public sealed class NewPlayerSupportActivityTrialRoleUpdateV2Notify : IMessage<N
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 8u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 32u:
+			case 34u:
+				trialRoleId_.AddEntriesFrom(ref input, _repeated_trialRoleId_codec);
+				break;
+			case 66u:
 				if (curUseRoleInfo_ == null)
 				{
 					CurUseRoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)CurUseRoleInfo);
-				break;
-			case 72u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 120u:
-			case 122u:
-				trialRoleId_.AddEntriesFrom(ref input, _repeated_trialRoleId_codec);
 				break;
 			}
 		}

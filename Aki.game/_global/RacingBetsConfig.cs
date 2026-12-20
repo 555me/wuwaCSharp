@@ -18,7 +18,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetsSeasonById.GetConfig(seasonId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsSeason表无效id", new ReadOnlySpan<(string, object)>(("SeasonId", (object)seasonId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsSeason表无效id", new ReadOnlySpan<(string, object)>(("SeasonId", (object)seasonId)));
 			return null;
 		}
 		return config;
@@ -29,7 +29,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetsGroupMatchById.GetConfig(matchId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsGroupMatch表无效MatchId", new ReadOnlySpan<(string, object)>(("MatchId", (object)matchId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsGroupMatch表无效MatchId", new ReadOnlySpan<(string, object)>(("MatchId", (object)matchId)));
 			return null;
 		}
 		return config;
@@ -40,7 +40,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetsLegMatchesById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsLegMatches表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsLegMatches表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -51,7 +51,7 @@ public class RacingBetsConfig : ConfigBase
 		IReadOnlyList<RacingBetsReward> configList = ConfigRacingBetsRewardBySeasonId.GetConfigList(seasonId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsReward表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsReward表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
 			return null;
 		}
 		return configList;
@@ -62,7 +62,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetsRewardById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsReward表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsReward表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -73,7 +73,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetsBulletScreenById.GetConfig(bulletScreenId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsBulletScreen表无效bulletScreenId", new ReadOnlySpan<(string, object)>(("bulletScreenId", (object)bulletScreenId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsBulletScreen表无效bulletScreenId", new ReadOnlySpan<(string, object)>(("bulletScreenId", (object)bulletScreenId)));
 			return null;
 		}
 		return config;
@@ -84,7 +84,7 @@ public class RacingBetsConfig : ConfigBase
 		IReadOnlyList<RacingBetsBulletScreen> configList = ConfigRacingBetsBulletScreenBySeasonId.GetConfigList(seasonId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsBulletScreen表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsBulletScreen表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
 			return null;
 		}
 		return configList;
@@ -95,7 +95,7 @@ public class RacingBetsConfig : ConfigBase
 		IReadOnlyList<RacingBettingGear> configList = ConfigRacingBettingGearBySeasonId.GetConfigList(seasonId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBettingGear表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBettingGear表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
 			return null;
 		}
 		return configList;
@@ -106,7 +106,7 @@ public class RacingBetsConfig : ConfigBase
 		IReadOnlyList<RacingBetConversionRate> configList = ConfigRacingBetConversionRateBySeasonId.GetConfigList(seasonId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetConversionRate表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetConversionRate表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
 			return null;
 		}
 		return configList;
@@ -117,7 +117,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetMapPointById.GetConfig(pointId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "RacingBetMapPoint表无效pointId", new ReadOnlySpan<(string, object)>(("pointId", (object)pointId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "RacingBetMapPoint表无效pointId", new ReadOnlySpan<(string, object)>(("pointId", (object)pointId)));
 			return null;
 		}
 		return config;
@@ -128,7 +128,7 @@ public class RacingBetsConfig : ConfigBase
 		IReadOnlyList<RacingBetMapPoint> configList = ConfigRacingBetMapPointBySeasonId.GetConfigList(seasonId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetMapPoint表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetMapPoint表无效seasonId", new ReadOnlySpan<(string, object)>(("seasonId", (object)seasonId)));
 			return null;
 		}
 		return configList;
@@ -139,7 +139,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetRankOpenTimeById.GetConfig(legMatchId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetRankOpenTime表无效legMatchId", new ReadOnlySpan<(string, object)>(("legMatchId", (object)legMatchId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetRankOpenTime表无效legMatchId", new ReadOnlySpan<(string, object)>(("legMatchId", (object)legMatchId)));
 			return null;
 		}
 		return config;
@@ -150,7 +150,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigDangoBroadcastById.GetConfig(dangoId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "DangoBroadcast表无效dangoId", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "DangoBroadcast表无效dangoId", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
 			return null;
 		}
 		return config;
@@ -163,7 +163,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetConversionRateById.GetConfig(rank, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "RacingBetConversionRate表无效rank", new ReadOnlySpan<(string, object)>(("rank", (object)rank)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "RacingBetConversionRate表无效rank", new ReadOnlySpan<(string, object)>(("rank", (object)rank)));
 			return 0;
 		}
 		RacingBetConversionRate value = config.Value;
@@ -195,7 +195,7 @@ public class RacingBetsConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("seasonId", seasonId);
 			buffer[1] = ("sortId", sortId);
-			instance.Error((ELogModule)239, (ELogAuthor)79, "GetPointIdBySortId pointId is undefined", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)242, (ELogAuthor)79, "GetPointIdBySortId pointId is undefined", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return value;
@@ -296,7 +296,7 @@ public class RacingBetsConfig : ConfigBase
 		Nullable config = ConfigRacingBetsOrganById.GetConfig(organId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "RacingBetsOrgan表无效organId", new ReadOnlySpan<(string, object)>(("organId", (object)organId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "RacingBetsOrgan表无效organId", new ReadOnlySpan<(string, object)>(("organId", (object)organId)));
 			return null;
 		}
 		return config;

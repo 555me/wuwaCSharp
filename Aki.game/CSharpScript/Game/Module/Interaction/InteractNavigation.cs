@@ -41,7 +41,7 @@ public class InteractNavigation
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("lookUpThreshold", lookUpThreshold);
 			buffer[1] = ("zoomThreshold", zoomThreshold);
-			instance.Error((ELogModule)130, (ELogAuthor)8, "设置lookUp阈值和zoomThreshold阈值错误!", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)8, "设置lookUp阈值和zoomThreshold阈值错误!", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		LookUpThreshold = lookUpThreshold;
 		ZoomThreshold = zoomThreshold;

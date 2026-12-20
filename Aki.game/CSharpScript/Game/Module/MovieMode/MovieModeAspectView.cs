@@ -239,7 +239,7 @@ public class MovieModeAspectView : UiPanelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("AdaptUiLayers", Array.ConvertAll(AdaptUiLayers, (ELayerType layer) => layer.ToString()));
 		buffer[1] = ("RealtimeLayers", Array.ConvertAll(RealtimeLayers, (ELayerType layer) => layer.ToString()));
-		instance.Info((ELogModule)310, (ELogAuthor)88, "设置适配的UI层级", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)313, (ELogAuthor)88, "设置适配的UI层级", (ReadOnlySpan<(string, object)>)buffer);
 		IsBanAdaptation = OpenParam.IsBanAdaptation;
 		SaveUiLayerSafeZoneInfo();
 	}
@@ -310,7 +310,7 @@ public class MovieModeAspectView : UiPanelBase
 			fadeCompletePromise.SetResult();
 		}
 		RemoveTick();
-		Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "电影模式黑边设置完成", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "电影模式黑边设置完成", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void RemoveTick()
@@ -352,7 +352,7 @@ public class MovieModeAspectView : UiPanelBase
 			buffer[3] = ("currentValue", CurrentValue);
 			buffer[4] = ("targetValue", TargetValue);
 			buffer[5] = ("BlendTime", BlendTime);
-			instance.Info((ELogModule)310, (ELogAuthor)88, "进出电影模式，更新黑边", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)313, (ELogAuthor)88, "进出电影模式，更新黑边", (ReadOnlySpan<(string, object)>)buffer);
 			if (BlendTime <= 0f)
 			{
 				CurrentValue = TargetValue;
@@ -437,7 +437,7 @@ public class MovieModeAspectView : UiPanelBase
 		{
 			if (IsBanAdaptation)
 			{
-				Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "没有黑边,不需要适配UI", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "没有黑边,不需要适配UI", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -494,7 +494,7 @@ public class MovieModeAspectView : UiPanelBase
 			UUIItem layerRootUiItem = UiLayer.Instance.GetLayerRootUiItem(eLayerType);
 			if (layerRootUiItem == null)
 			{
-				Log.Instance.Error((ELogModule)310, (ELogAuthor)88, "获取UI层失败", new ReadOnlySpan<(string, object)>(("layer", (object)eLayerType.ToString())));
+				Log.Instance.Error((ELogModule)313, (ELogAuthor)88, "获取UI层失败", new ReadOnlySpan<(string, object)>(("layer", (object)eLayerType.ToString())));
 				continue;
 			}
 			layerRootUiItem.SetAnchorOffset(Vector2D.ZeroVector);
@@ -541,7 +541,7 @@ public class MovieModeAspectView : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("layer", eLayerType.ToString());
 				buffer[1] = ("bVisible", bVisible);
-				instance.Info((ELogModule)310, (ELogAuthor)88, "设置UI层可见状态", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)313, (ELogAuthor)88, "设置UI层可见状态", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -572,7 +572,7 @@ public class MovieModeAspectView : UiPanelBase
 				buffer[2] = ("stretchRight", num2);
 				buffer[3] = ("stretchTop", num3);
 				buffer[4] = ("stretchBottom", num4);
-				instance.Info((ELogModule)310, (ELogAuthor)88, "保存UI层安全区信息", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)313, (ELogAuthor)88, "保存UI层安全区信息", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -617,6 +617,6 @@ public class MovieModeAspectView : UiPanelBase
 		buffer[2] = ("isFadeIn", IsFadeIn);
 		buffer[3] = ("currentValue", CurrentValue);
 		buffer[4] = ("targetValue", TargetValue);
-		instance.Info((ELogModule)310, (ELogAuthor)88, "屏幕分辨率有改变，更新黑边", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)313, (ELogAuthor)88, "屏幕分辨率有改变，更新黑边", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

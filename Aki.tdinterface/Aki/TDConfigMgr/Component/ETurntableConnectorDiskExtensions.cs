@@ -12,6 +12,7 @@ public static class ETurntableConnectorDiskExtensions
 			ETurntableConnectorDisk.Disk1 => "Disk1", 
 			ETurntableConnectorDisk.Disk2 => "Disk2", 
 			ETurntableConnectorDisk.Disk3 => "Disk3", 
+			ETurntableConnectorDisk.DiskOuter => "DiskOuter", 
 			_ => value.ToString(), 
 		};
 	}
@@ -46,6 +47,9 @@ public static class ETurntableConnectorDiskExtensions
 		case "Disk3":
 			value = ETurntableConnectorDisk.Disk3;
 			return true;
+		case "DiskOuter":
+			value = ETurntableConnectorDisk.DiskOuter;
+			return true;
 		default:
 			value = ETurntableConnectorDisk.Disk0;
 			return false;
@@ -54,22 +58,23 @@ public static class ETurntableConnectorDiskExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[4] { "Disk0", "Disk1", "Disk2", "Disk3" };
+		return new string[5] { "Disk0", "Disk1", "Disk2", "Disk3", "DiskOuter" };
 	}
 
 	public static ETurntableConnectorDisk[] GetValues()
 	{
-		return new ETurntableConnectorDisk[4]
+		return new ETurntableConnectorDisk[5]
 		{
 			ETurntableConnectorDisk.Disk0,
 			ETurntableConnectorDisk.Disk1,
 			ETurntableConnectorDisk.Disk2,
-			ETurntableConnectorDisk.Disk3
+			ETurntableConnectorDisk.Disk3,
+			ETurntableConnectorDisk.DiskOuter
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[4] { "Disk0", "Disk1", "Disk2", "Disk3" };
+		return new string[5] { "Disk0", "Disk1", "Disk2", "Disk3", "DiskOuter" };
 	}
 }

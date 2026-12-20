@@ -10,5 +10,6 @@ public enum ISplineMovePattern_Union : byte
 	IAirPassageMove,
 	IMechaAirPassageMove,
 	IPetalGrabMove,
-	IMotorcycleTrack
+	IMotorcycleTrack,
+	IDivingPassageMove
 }

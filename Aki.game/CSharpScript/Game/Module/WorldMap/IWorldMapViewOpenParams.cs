@@ -36,5 +36,7 @@ public interface IWorldMapViewOpenParams
 
 	object? SkipToExtraUiParam { get; set; }
 
+	bool? SkipToAberrantWeatherPanel { get; set; }
+
 	IRegionalTerminalBarItemParams? RegionalTerminalBarItemParams { get; set; }
 }

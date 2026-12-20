@@ -45,7 +45,7 @@ public class SkipInterfaceController : ControllerBase
 				if (num != 0)
 				{
 					AccessPathConfigRequest val = AccessPathConfigRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28506, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17988, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -74,6 +74,151 @@ public class SkipInterfaceController : ControllerBase
 			}
 			_003C_003E1__state = -2;
 			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CRequestConditionGroupState_003Ed__7 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<Dictionary<int, HashSet<int>>> _003C_003Et__builder;
+
+		public List<int> conditionGroupIds;
+
+		private Dictionary<int, HashSet<int>> _003CresultMap_003E5__2;
+
+		private Awaiter<IMessage> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Expected Obj, but got Unknown
+			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			Dictionary<int, HashSet<int>> result;
+			try
+			{
+				Awaiter<IMessage> val2;
+				if (num != 0)
+				{
+					_003CresultMap_003E5__2 = new Dictionary<int, HashSet<int>>();
+					ConditionGroupStateRequest val = ConditionGroupStateRequest.Create();
+					val.ConditionModule = 24;
+					List<int>.Enumerator enumerator = conditionGroupIds.GetEnumerator();
+					try
+					{
+						while (enumerator.MoveNext())
+						{
+							int current = enumerator.Current;
+							val.ConditionGroupIds.Add(current);
+							Log.Instance.Info((ELogModule)222, (ELogAuthor)109, "复合途径向服务器请求条件组完成状态", new ReadOnlySpan<(string, object)>(("conditionGroupId", (object)current)));
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25166, (IMessage)(object)val, 0).GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestConditionGroupState_003Ed__7>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				ConditionGroupStateResponse val3 = (ConditionGroupStateResponse)val2.GetResult();
+				if (val3 == null || (int)val3.ErrorCode != 0)
+				{
+					Log.Instance.Error((ELogModule)222, (ELogAuthor)109, "复合途径请求条件组完成状态失败", default(ReadOnlySpan<(string, object)>));
+					result = _003CresultMap_003E5__2;
+				}
+				else
+				{
+					IEnumerator<ConditionGroupFinishInfo> enumerator2 = val3.ConditionGroupFinishInfos.GetEnumerator();
+					try
+					{
+						while (enumerator2.MoveNext())
+						{
+							ConditionGroupFinishInfo current2 = enumerator2.Current;
+							HashSet<int> hashSet = new HashSet<int>();
+							IEnumerator<int> enumerator3 = current2.FinishConditions.GetEnumerator();
+							try
+							{
+								while (enumerator3.MoveNext())
+								{
+									int current3 = enumerator3.Current;
+									hashSet.Add(current3);
+								}
+							}
+							finally
+							{
+								if (num < 0)
+								{
+									enumerator3?.Dispose();
+								}
+							}
+							_003CresultMap_003E5__2[current2.ConditionGroupId] = hashSet;
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							enumerator2?.Dispose();
+						}
+					}
+					result = _003CresultMap_003E5__2;
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003CresultMap_003E5__2 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003CresultMap_003E5__2 = null;
+			_003C_003Et__builder.SetResult(result);
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -142,6 +287,20 @@ public class SkipInterfaceController : ControllerBase
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CRequestAccessPathConfig_003Ed__6>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CRequestConditionGroupState_003Ed__7))]
+	public UniTask<Dictionary<int, HashSet<int>>> RequestConditionGroupState(List<int> conditionGroupIds)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CRequestConditionGroupState_003Ed__7 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<Dictionary<int, HashSet<int>>>.Create();
+		obj.conditionGroupIds = conditionGroupIds;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRequestConditionGroupState_003Ed__7>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

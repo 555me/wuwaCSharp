@@ -7,14 +7,33 @@ public class LevelConditionListenerCheckGameplayTag : LevelListenerBase
 {
 	private bool? OldHasTag;
 
+	private EntityHandle? ListeningEntityHandle;
+
+	private bool IsPlayer;
+
 	protected override void OnListen(object listeningInfo, TListenerCallbackFunc callback, GeneralContext? context = null, params object[] otherParams)
 	{
-		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
-		SceneTeamModel instance = SceneTeamModel.Instance;
-		if (instance != null && instance.GetCurrentEntity?.Valid == true)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		ITargetEntityType target = ((ICheckGameplayTagCondition)listeningInfo).Target;
+		if (!(target is IPlayerEntity))
 		{
-			AddTagListenerToEntity(SceneTeamModel.Instance.GetCurrentEntity);
-			RefreshHasTag(callbackIfUpdate: false);
+			ITargetEntity val = (ITargetEntity)(object)((target is ITargetEntity) ? target : null);
+			if (val != null)
+			{
+				ListeningEntityHandle = CreatureModel.Instance.GetEntityByPbDataId(val.EntityId);
+			}
+		}
+		else
+		{
+			EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+			ListeningEntityHandle = SceneTeamModel.Instance?.GetCurrentEntity;
+			IsPlayer = true;
+		}
+		EntityHandle? listeningEntityHandle = ListeningEntityHandle;
+		if (listeningEntityHandle != null && listeningEntityHandle.Valid)
+		{
+			AddTagListenerToEntity(ListeningEntityHandle);
+			RefreshHasTag(ListeningEntityHandle, callbackIfUpdate: false);
 		}
 	}
 
@@ -38,31 +57,34 @@ public class LevelConditionListenerCheckGameplayTag : LevelListenerBase
 
 	private void OnChangeRole(EntityHandle newEntityHandle, EntityHandle? oldEntityHandle)
 	{
-		if (oldEntityHandle != null && oldEntityHandle.Valid)
+		if (IsPlayer)
 		{
-			RemoveTagListenerFromEntity(oldEntityHandle);
+			if (oldEntityHandle != null && oldEntityHandle.Valid)
+			{
+				RemoveTagListenerFromEntity(oldEntityHandle);
+			}
+			ListeningEntityHandle = newEntityHandle;
+			if (newEntityHandle != null && newEntityHandle.Valid)
+			{
+				AddTagListenerToEntity(newEntityHandle);
+			}
+			RefreshHasTag(ListeningEntityHandle, callbackIfUpdate: true);
 		}
-		if (newEntityHandle != null && newEntityHandle.Valid)
-		{
-			AddTagListenerToEntity(newEntityHandle);
-		}
-		RefreshHasTag(callbackIfUpdate: true);
 	}
 
 	private void OnTagAddOrRemove(int tagId, bool tagExist)
 	{
-		RefreshHasTag(callbackIfUpdate: true);
+		RefreshHasTag(ListeningEntityHandle, callbackIfUpdate: true);
 	}
 
-	private void RefreshHasTag(bool callbackIfUpdate)
+	private void RefreshHasTag(EntityHandle? entityHandle, bool callbackIfUpdate)
 	{
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		SceneTeamModel instance = SceneTeamModel.Instance;
-		if (instance == null || instance.GetCurrentEntity?.Valid != true)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		if (entityHandle == null || !entityHandle.Valid)
 		{
 			return;
 		}
-		BaseTagComponent component = ((Entity)SceneTeamModel.Instance.GetCurrentEntity.Entity).GetComponent<BaseTagComponent>();
+		BaseTagComponent component = ((Entity)entityHandle.Entity).GetComponent<BaseTagComponent>();
 		if (component == null)
 		{
 			return;
@@ -81,11 +103,16 @@ public class LevelConditionListenerCheckGameplayTag : LevelListenerBase
 
 	protected override void OnUnListen()
 	{
-		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
-		SceneTeamModel instance = SceneTeamModel.Instance;
-		if (instance != null && instance.GetCurrentEntity?.Valid == true)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		if (((ICheckGameplayTagCondition)ListeningInfo).Target is IPlayerEntity)
 		{
-			RemoveTagListenerFromEntity(SceneTeamModel.Instance.GetCurrentEntity);
+			EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
 		}
+		EntityHandle? listeningEntityHandle = ListeningEntityHandle;
+		if (listeningEntityHandle != null && listeningEntityHandle.Valid)
+		{
+			RemoveTagListenerFromEntity(ListeningEntityHandle);
+		}
+		ListeningEntityHandle = null;
 	}
 }

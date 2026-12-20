@@ -79,7 +79,7 @@ public class PanoramicModel : ModelBase
 		Dictionary<long, PanoramicPointComponent>? allPoints = AllPoints;
 		if (allPoints != null && allPoints.ContainsKey(num))
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)46, "[环视] AddPoint but already have", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)46, "[环视] AddPoint but already have", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
 		}
 		if (AllPoints != null)
 		{
@@ -103,7 +103,7 @@ public class PanoramicModel : ModelBase
 
 	public void ClearPoint()
 	{
-		Log.Instance.Info((ELogModule)307, (ELogAuthor)46, "[环视] ClearPoint", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)310, (ELogAuthor)46, "[环视] ClearPoint", default(ReadOnlySpan<(string, object)>));
 		AllPoints?.Clear();
 		AllPoints = null;
 	}
@@ -113,7 +113,7 @@ public class PanoramicModel : ModelBase
 		Dictionary<long, PanoramicPointComponent>? allPoints = AllPoints;
 		if (allPoints == null || !allPoints.ContainsKey(num))
 		{
-			Log.Instance.Warn((ELogModule)307, (ELogAuthor)46, "[环视] FindPoint not find", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)310, (ELogAuthor)46, "[环视] FindPoint not find", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return AllPoints?.GetValueOrDefault(num);

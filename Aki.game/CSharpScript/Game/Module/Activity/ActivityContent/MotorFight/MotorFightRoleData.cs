@@ -53,7 +53,7 @@ public class MotorFightRoleData
 			Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(trialRole);
 			if (!roleConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗角色不存在", new ReadOnlySpan<(string, object)>(("roleId", (object)trialRole)));
+				Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗角色不存在", new ReadOnlySpan<(string, object)>(("roleId", (object)trialRole)));
 				return "";
 			}
 			RoleInfo value = roleConfig.Value;

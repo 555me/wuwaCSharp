@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Foliage.FoliageType_InstancedStaticMesh")]
-[UnrealStructLayout(2504, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2504)]
+[UnrealStructLayout(2592, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2592)]
 public class UFoliageType_InstancedStaticMesh : UFoliageType, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Foliage.FoliageType_InstancedStaticMesh";

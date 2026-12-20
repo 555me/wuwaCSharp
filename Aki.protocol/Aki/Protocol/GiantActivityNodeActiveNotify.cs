@@ -13,9 +13,9 @@ public sealed class GiantActivityNodeActiveNotify : IMessage<GiantActivityNodeAc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActiveIdsFieldNumber = 7;
+	public const int ActiveIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_activeIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_activeIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> activeIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class GiantActivityNodeActiveNotify : IMessage<GiantActivityNodeAc
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56 && num != 58)
+			if (num != 96 && num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

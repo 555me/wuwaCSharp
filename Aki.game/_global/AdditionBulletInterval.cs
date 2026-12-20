@@ -32,7 +32,7 @@ public class AdditionBulletInterval(int activeHandleId, int index, RequireAndLim
 				buffer[1] = ("参数", text);
 				buffer[2] = ("参数索引", i);
 				buffer[3] = ("参数数量", num);
-				instance.Error((ELogModule)110, (ELogAuthor)21, "参数数量不足, 需要2个", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)113, (ELogAuthor)21, "参数数量不足, 需要2个", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

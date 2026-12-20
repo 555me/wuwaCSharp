@@ -47,6 +47,8 @@ public class KuroEffectHandle
 
 	public bool IsLoop { get; set; }
 
+	public int OwnerEntityId => (Context?.EntityId).GetValueOrDefault();
+
 	public void Init(EffectContext? context, Action<int>? beforeInitCallback = null, Action<ELoadEffectResult, int>? callback = null, Action<int>? beforePlayCallback = null)
 	{
 		Context = context;

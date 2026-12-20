@@ -17,7 +17,7 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 
 	private const int NAVIGATION_COMPLETE_DISTANCE = 20;
 
-	private Vector? TargetLocation;
+	private FVectorDouble TargetLocation;
 
 	private bool FoundPath;
 
@@ -25,9 +25,11 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 
 	private CharacterMoveComponent? MoveComp;
 
-	private Vector? CacheVector;
+	private FVectorDouble CacheVector;
 
-	private Vector? CacheForward;
+	private FVectorDouble CacheForward;
+
+	private bool CacheForwardInited;
 
 	private EMovementMode OldMovementMode = (EMovementMode)1;
 
@@ -61,6 +63,8 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 
 	private static nint _ClassDefaultObjectPtr;
 
+	private static int __PropertyOffset_UseCurrentLocationAsCenter;
+
 	private static int __PropertyOffset_Yaw;
 
 	private static int __PropertyOffset_Pitch;
@@ -75,7 +79,26 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 
 	private static int __PropertyOffset_TurnSpeed;
 
+	private static int __PropertyOffset_EnablePitchRotation;
+
+	private static int __PropertyOffset_RestrictInWater;
+
+	private static int __PropertyOffset_WaterSurfaceMargin;
+
 	private static int __PropertyOffset_DebugMode;
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool UseCurrentLocationAsCenter
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_UseCurrentLocationAsCenter);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_UseCurrentLocationAsCenter) = value;
+		}
+	}
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe float Yaw
@@ -169,6 +192,45 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 	}
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool EnablePitchRotation
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnablePitchRotation);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnablePitchRotation) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool RestrictInWater
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_RestrictInWater);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_RestrictInWater) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe float WaterSurfaceMargin
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_WaterSurfaceMargin);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_WaterSurfaceMargin) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe bool DebugMode
 	{
 		get
@@ -223,9 +285,9 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 	{
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
 		InitTsVariables();
 		AiController aiController = (ownerController as TsAiController)?.AiController;
 		if (aiController == null)
@@ -244,6 +306,10 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 			Finish(bSuccess: false);
 			return;
 		}
+		if (((ACharacter)ActorComp.Actor).CharacterMovement != null)
+		{
+			OldMovementMode = TEnumAsByte<EMovementMode>.op_Implicit(((ACharacter)ActorComp.Actor).CharacterMovement.MovementMode);
+		}
 		Entity entity = ((EntityComponent)ActorComp).Entity;
 		MoveComp = entity.GetComponent<CharacterMoveComponent>();
 		InitRangeEntity(entity);
@@ -252,16 +318,8 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 			Finish(bSuccess: false);
 			return;
 		}
-		if (CacheVector == null)
-		{
-			CacheVector = Vector.Create();
-		}
 		FindWanderLocation();
 		NavigationEndTime = Time.Instance.WorldTime + 5000.0;
-		if (((ACharacter)ActorComp.Actor).CharacterMovement != null)
-		{
-			OldMovementMode = TEnumAsByte<EMovementMode>.op_Implicit(((ACharacter)ActorComp.Actor).CharacterMovement.MovementMode);
-		}
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -289,8 +347,15 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 
 	protected virtual void ReceiveTickAI_Implementation(AAIController? ownerController, APawn? controlledPawn, float deltaSeconds)
 	{
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
 		if (!(ownerController is TsAiController))
 		{
 			Finish(bSuccess: false);
@@ -320,8 +385,9 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 				Context = "[TsTaskAirTerritoryWander.ReceiveTickAI]"
 			});
 		}
-		CacheVector.FromUeVector(TargetLocation);
-		CacheVector.Subtraction(ActorComp.ActorLocationProxy, CacheVector);
+		ref FVectorDouble targetLocation = ref TargetLocation;
+		FVectorDouble actorLocation = ActorComp.ActorLocation;
+		CacheVector = (ref targetLocation) - (ref actorLocation);
 		double num = CacheVector.Size();
 		CacheVector.Normalize(9.99999993922529E-09);
 		if (num < 20.0)
@@ -329,8 +395,14 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 			Finish(bSuccess: true);
 			return;
 		}
+		if (RestrictInWater && !AiWaterHelper.TryClampMoveDirection(ActorComp, ref CacheVector, WaterSurfaceMargin))
+		{
+			Finish(bSuccess: false);
+			return;
+		}
 		ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(CacheVector));
-		AiControllerLibrary.TurnToDirect(ActorComp, CacheVector, TsTurnSpeed);
+		ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit(FVectorDouble.op_Implicit(ref CacheVector)), !EnablePitchRotation);
+		ActorComp.SetOverrideTurnSpeed(TsTurnSpeed);
 	}
 
 	protected override void OnClear()
@@ -352,45 +424,70 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 
 	private void InitRangeEntity(Entity entity)
 	{
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Expected Obj, but got Unknown
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Invalid comparison between Unknown and I4
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Expected Obj, but got Unknown
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Invalid comparison between Unknown and I4
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Expected Obj, but got Unknown
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Expected Obj, but got Unknown
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Expected Obj, but got Unknown
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Expected Obj, but got Unknown
 		if (RangeInited)
 		{
 			return;
 		}
-		RangeInited = true;
-		AnimalComponent component = TdUtils.GetComponent<AnimalComponent>(((IEntityBase)entity.GetComponent<CreatureDataComponent>().GetPbEntityInitData()).ComponentsData, (EConfigComponent)90);
-		if (component == null || !component.MoveRange.HasValue || component.MoveRange.Value == 0)
+		IEntityData pbEntityInitData = entity.GetComponent<CreatureDataComponent>().GetPbEntityInitData();
+		AnimalComponent component = TdUtils.GetComponent<AnimalComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)90);
+		if (component == null)
 		{
 			return;
 		}
-		IEntityData? entityData = CreatureModel.Instance.GetEntityData(component.MoveRange);
-		RangeComponent component2 = TdUtils.GetComponent<RangeComponent>(((IEntityBase)entityData).ComponentsData, (EConfigComponent)95);
-		ITransform transform = entityData.Transform;
+		RangeComponent component2;
+		ITransform transform;
+		if (component.UseRangeComponentAsMoveRange == true)
+		{
+			component2 = TdUtils.GetComponent<RangeComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)95);
+			transform = pbEntityInitData.Transform;
+		}
+		else
+		{
+			if (!component.MoveRange.HasValue || component.MoveRange.Value == 0)
+			{
+				return;
+			}
+			IEntityData? entityData = CreatureModel.Instance.GetEntityData(component.MoveRange);
+			component2 = TdUtils.GetComponent<RangeComponent>(((IEntityBase)entityData).ComponentsData, (EConfigComponent)95);
+			transform = entityData.Transform;
+		}
 		ETriggerShape type = component2.Shape.Type;
 		if ((int)type != 0)
 		{
 			if ((int)type == 1)
 			{
-				RangeInfo = new SphereRangeEntityInfo((ISphereTriggerShape)component2.Shape, transform);
+				RangeInfo = (UseCurrentLocationAsCenter ? new SphereRangeEntityInfo((ISphereTriggerShape)component2.Shape, ActorComp.ActorTransform) : new SphereRangeEntityInfo((ISphereTriggerShape)component2.Shape, transform));
 			}
 		}
 		else
 		{
-			RangeInfo = new BoxRangeEntityInfo((IBoxTriggerShape)component2.Shape, transform);
+			RangeInfo = (UseCurrentLocationAsCenter ? new BoxRangeEntityInfo((IBoxTriggerShape)component2.Shape, ActorComp.ActorTransform) : new BoxRangeEntityInfo((IBoxTriggerShape)component2.Shape, transform));
 		}
+		RangeInited = RangeInfo != null;
 	}
 
-	protected void RandomPointInSphereFan(float inner, float outer, float minTheta, float maxTheta, float minPhi, float maxPhi, Vector outVec)
+	protected void RandomPointInSphereFan(float inner, float outer, float minTheta, float maxTheta, float minPhi, float maxPhi, ref FVectorDouble outVec)
 	{
-		outVec.Reset();
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		outVec = FVectorDouble.ZeroVector;
 		if (!(minTheta > maxTheta) && !(inner > outer) && !(minPhi > maxPhi) && !(inner < 0f))
 		{
 			double num = Math.Pow(MathUtils.Instance.GetRandomRange((double)(inner * inner * inner), (double)(outer * outer * outer)), 0.3333333432674408);
@@ -404,66 +501,110 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 
 	private void FindWanderLocation()
 	{
-		if (TargetLocation == null)
-		{
-			TargetLocation = Vector.Create();
-		}
-		FoundPath = GetNextTargetLocation(TargetLocation);
+		FoundPath = GetNextTargetLocation(ref TargetLocation);
 		if (FoundPath)
 		{
 			DebugDraw();
 		}
 	}
 
-	private bool GetNextTargetLocation(Vector outVec)
+	private bool GetNextTargetLocation(ref FVectorDouble outVec)
 	{
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		if (RangeInfo == null)
 		{
 			return false;
 		}
 		if (TsGlobalSample)
 		{
-			return AiControllerLibrary.GlobalSamplePoint(RangeInfo, outVec);
+			int i = 0;
+			for (int num = Math.Max(1, TsMaxSampleStep); i < num; i++)
+			{
+				Vector tmpVector = RangeEntityInfo.TmpVector2;
+				if (!AiControllerLibrary.GlobalSamplePoint(RangeInfo, tmpVector))
+				{
+					return false;
+				}
+				outVec = new FVectorDouble(tmpVector.X, tmpVector.Y, tmpVector.Z);
+				if ((!RestrictInWater || AiWaterHelper.TryClampPoint(ActorComp, ref outVec, WaterSurfaceMargin)) && IsInRange(in outVec) && AiLibrary.IsFlightPathClear(ActorComp, in outVec))
+				{
+					return true;
+				}
+			}
 		}
-		return LocalSamplePoint(outVec);
+		return LocalSamplePoint(ref outVec);
 	}
 
-	private bool LocalSamplePoint(Vector outVec)
+	private bool LocalSamplePoint(ref FVectorDouble outVec)
 	{
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
 		if (RangeInfo == null)
 		{
 			return false;
 		}
-		if (CacheForward == null)
-		{
-			CacheForward = Vector.Create();
-		}
-		Vector actorForwardProxy = ActorComp.ActorForwardProxy;
-		Vector actorLocationProxy = ActorComp.ActorLocationProxy;
-		Rotator actorRotationProxy = ActorComp.ActorRotationProxy;
-		Vector tmpVector = RangeEntityInfo.TmpVector1;
-		Vector tmpVector2 = RangeEntityInfo.TmpVector2;
-		Rotator tmpRotator = RangeEntityInfo.TmpRotator;
-		RangeInfo.Transform.GetLocation().Subtraction(actorLocationProxy, tmpVector);
-		tmpVector.GetSafeNormal(tmpVector2, 9.99999993922529E-09);
-		CacheForward.DeepCopy(actorForwardProxy);
-		tmpRotator.DeepCopy(actorRotationProxy);
+		FVectorDouble actorForward = ActorComp.ActorForward;
+		FVectorDouble actorLocation = ActorComp.ActorLocation;
+		FRotator actorRotation = ActorComp.ActorRotation;
+		Vector location = RangeInfo.Transform.GetLocation();
+		FVectorDouble val = new FVectorDouble(location.X, location.Y, location.Z);
+		FVectorDouble val2 = (ref val) - (ref actorLocation);
+		val2 = val2.GetSafeNormal(9.99999993922529E-09);
+		CacheForward = actorForward;
+		CacheForwardInited = true;
+		FRotator val3 = actorRotation;
 		int num = 0;
 		while (num < TsMaxSampleStep)
 		{
-			RandomPointInSphereFan(TsInnerDiameter, TsOuterDiameter, (tmpRotator.Yaw - TsYaw) * ((float)Math.PI / 180f), (tmpRotator.Yaw + TsYaw) * ((float)Math.PI / 180f), (tmpRotator.Pitch - TsPitch) * ((float)Math.PI / 180f), (tmpRotator.Pitch + TsPitch) * ((float)Math.PI / 180f), outVec);
-			outVec.AdditionEqual(actorLocationProxy);
-			if (RangeInfo.IsInRange(outVec))
+			RandomPointInSphereFan(TsInnerDiameter, TsOuterDiameter, (val3.Yaw - TsYaw) * ((float)Math.PI / 180f), (val3.Yaw + TsYaw) * ((float)Math.PI / 180f), (val3.Pitch - TsPitch) * ((float)Math.PI / 180f), (val3.Pitch + TsPitch) * ((float)Math.PI / 180f), ref outVec);
+			outVec = (ref outVec) + (ref actorLocation);
+			if (IsInRange(in outVec) && (!RestrictInWater || (AiWaterHelper.TryClampPoint(ActorComp, ref outVec, WaterSurfaceMargin) && IsInRange(in outVec))) && AiLibrary.IsFlightPathClear(ActorComp, in outVec))
 			{
 				return true;
 			}
 			num++;
-			CacheForward.AdditionEqual(tmpVector2);
+			CacheForward = (ref CacheForward) + (ref val2);
 			CacheForward.Normalize(9.99999993922529E-09);
-			CacheForward.Rotation((IRotator)(object)tmpRotator);
+			val3 = CacheForward.Rotation();
 		}
-		outVec.DeepCopy(RangeInfo.Transform.GetLocation());
-		return true;
+		outVec = new FVectorDouble(location.X, location.Y, location.Z);
+		if (!RestrictInWater || (AiWaterHelper.TryClampPoint(ActorComp, ref outVec, WaterSurfaceMargin) && IsInRange(in outVec)))
+		{
+			return AiLibrary.IsFlightPathClear(ActorComp, in outVec);
+		}
+		return false;
+	}
+
+	private bool IsInRange(in FVectorDouble point)
+	{
+		Vector tmpVector = RangeEntityInfo.TmpVector1;
+		tmpVector.Set(point.X, point.Y, point.Z);
+		return RangeInfo.IsInRange(tmpVector);
 	}
 
 	private void DebugDraw()
@@ -479,31 +620,39 @@ public class TsTaskAirTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObje
 	private void DebugDrawLocalSampleRange()
 	{
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		if (!TsGlobalSample)
 		{
-			UKismetSystemLibrary.D_DrawDebugCone((UObject)(object)this, ActorComp.ActorLocation, CacheForward.ToUeVector(false), TsOuterDiameter, TsYaw * ((float)Math.PI / 180f), TsPitch * ((float)Math.PI / 180f), 12, ColorUtils.LinearGreen, 3f, 0f);
-			UKismetSystemLibrary.D_DrawDebugCone((UObject)(object)this, ActorComp.ActorLocation, CacheForward.ToUeVector(false), TsInnerDiameter, TsYaw * ((float)Math.PI / 180f), TsPitch * ((float)Math.PI / 180f), 12, ColorUtils.LinearRed, 3f, 0f);
+			UKismetSystemLibrary.D_DrawDebugCone((UObject)(object)this, ActorComp.ActorLocation, CacheForward, TsOuterDiameter, TsYaw * ((float)Math.PI / 180f), TsPitch * ((float)Math.PI / 180f), 12, ColorUtils.LinearGreen, 3f, 0f);
+			UKismetSystemLibrary.D_DrawDebugCone((UObject)(object)this, ActorComp.ActorLocation, CacheForward, TsInnerDiameter, TsYaw * ((float)Math.PI / 180f), TsPitch * ((float)Math.PI / 180f), 12, ColorUtils.LinearRed, 3f, 0f);
 		}
 	}
 
 	private void DebugDrawTargetPoint()
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)this, TargetLocation.ToUeVector(false), 30f, 10, (Nullable)ColorUtils.LinearRed, 3f, 0f);
-		Vector tmpVector = RangeEntityInfo.TmpVector1;
-		tmpVector.DeepCopy(CacheForward);
-		tmpVector.MultiplyEqual(500.0);
-		tmpVector.AdditionEqual(ActorComp.ActorLocationProxy);
-		UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)this, ActorComp.ActorLocation, tmpVector.ToUeVector(false), 5f, ColorUtils.LinearRed, 3f, 5f);
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)this, TargetLocation, 30f, 10, (Nullable)ColorUtils.LinearRed, 3f, 0f);
+		if (CacheForwardInited)
+		{
+			FVectorDouble val = (ref CacheForward) * 500.0;
+			FVectorDouble actorLocation = ActorComp.ActorLocation;
+			FVectorDouble val2 = (ref val) + (ref actorLocation);
+			UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)this, ActorComp.ActorLocation, val2, 5f, ColorUtils.LinearRed, 3f, 5f);
+		}
 	}
 
 	private void DebugDrawRangeEntity()

@@ -21,11 +21,6 @@ public struct IWindProtagonistParkour5 : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWindProtagonistParkour5 GetRootAsIWindProtagonistParkour5(ByteBuffer _bb)
 	{
 		return GetRootAsIWindProtagonistParkour5(_bb, default);
@@ -47,53 +42,5 @@ public struct IWindProtagonistParkour5 : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWindProtagonistParkour5> CreateIWindProtagonistParkour5(FlatBufferBuilder builder, ELeisureInteract Type = ELeisureInteract.CustomSkill)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIWindProtagonistParkour5(builder);
-	}
-
-	public static void StartIWindProtagonistParkour5(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELeisureInteract type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IWindProtagonistParkour5> EndIWindProtagonistParkour5(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWindProtagonistParkour5>(builder.EndTable());
-	}
-
-	public IWindProtagonistParkour5T UnPack()
-	{
-		IWindProtagonistParkour5T windProtagonistParkour5T = new IWindProtagonistParkour5T();
-		UnPackTo(windProtagonistParkour5T);
-		return windProtagonistParkour5T;
-	}
-
-	public void UnPackTo(IWindProtagonistParkour5T _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IWindProtagonistParkour5> Pack(FlatBufferBuilder builder, IWindProtagonistParkour5T _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWindProtagonistParkour5(builder, _o.Type);
 	}
 }

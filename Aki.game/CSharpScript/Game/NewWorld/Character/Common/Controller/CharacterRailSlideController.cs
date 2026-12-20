@@ -233,7 +233,7 @@ public class CharacterRailSlideController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", pbDataId);
 			buffer[1] = ("DaPath", daPath);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 获取Follower参数DA失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 获取Follower参数DA失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return new RailSlideFollowerParams(bP_RailSlideFollowerConfig_C);

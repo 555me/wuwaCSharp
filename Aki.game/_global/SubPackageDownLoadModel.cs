@@ -10,6 +10,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.ResManager;
 using CSharpScript.Game.Module.ResManager.Model;
 using CSharpScript.Game.Ui;
+using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.DiffPatch.Data;
 using CSharpScript.Launcher.DiffPatch.Update;
 using CSharpScript.Launcher.Update.ResourceDiffUpdate;
@@ -21,7 +22,7 @@ using UnrealEngine;
 public class SubPackageDownLoadModel : ModelBase
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass50_0
+	private sealed class _003C_003Ec__DisplayClass51_0
 	{
 		public SubPackageDownLoadModel _003C_003E4__this;
 
@@ -35,7 +36,7 @@ public class SubPackageDownLoadModel : ModelBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass55_0
+	private sealed class _003C_003Ec__DisplayClass56_0
 	{
 		public Dictionary<int, int> orderIndexMap;
 
@@ -61,7 +62,7 @@ public class SubPackageDownLoadModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBuildRecallDynamicItem_003Ed__50 : IAsyncStateMachine
+	private struct _003CBuildRecallDynamicItem_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -71,7 +72,7 @@ public class SubPackageDownLoadModel : ModelBase
 
 		public int recallId;
 
-		private _003C_003Ec__DisplayClass50_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass51_0 _003C_003E8__1;
 
 		public bool detectCleared;
 
@@ -112,7 +113,7 @@ public class SubPackageDownLoadModel : ModelBase
 					num = (_003C_003E1__state = -1);
 					goto IL_01b8;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass50_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass51_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				Nullable config = ConfigRecallConfigByRecallId.GetConfig(recallId, true);
 				if (!config.HasValue)
@@ -134,14 +135,14 @@ public class SubPackageDownLoadModel : ModelBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("recallId", recallId);
 							buffer[1] = ("dynamicId", _003CdynamicId_003E5__3);
-							instance.Info((ELogModule)301, (ELogAuthor)5, "清理重复调用产生的旧回顾视频动态条目", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)304, (ELogAuthor)5, "清理重复调用产生的旧回顾视频动态条目", (ReadOnlySpan<(string, object)>)buffer);
 						}
 						val = ResourceDiffUpdaterFactory.CreateVideoUpdater(_003CdynamicId_003E5__3.ToString(), _003CdynamicId_003E5__3, (EVideoResSizeType)6, new List<int>(_003CvideoCgIdSet_003E5__2), skipFilter: true).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<VideoResourceDiffUpdater>, _003CBuildRecallDynamicItem_003Ed__50>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<VideoResourceDiffUpdater>, _003CBuildRecallDynamicItem_003Ed__51>(ref val, ref this);
 							return;
 						}
 						goto IL_01b8;
@@ -160,7 +161,7 @@ public class SubPackageDownLoadModel : ModelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("recallId", recallId);
 					buffer2[1] = ("dynamicId", _003CdynamicId_003E5__3);
-					instance2.Info((ELogModule)301, (ELogAuthor)5, "回顾视频资源已被清理，跳过重建", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)304, (ELogAuthor)5, "回顾视频资源已被清理，跳过重建", (ReadOnlySpan<(string, object)>)buffer2);
 					result = (0, true);
 				}
 				else
@@ -178,7 +179,7 @@ public class SubPackageDownLoadModel : ModelBase
 					buffer3[2] = ("VideoDownLoadVersion", _003Cversion_003E5__4);
 					buffer3[3] = ("cgCount", _003CvideoCgIdSet_003E5__2.Count);
 					buffer3[4] = ("isComplete", flag);
-					instance3.Info((ELogModule)301, (ELogAuthor)5, text, (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Info((ELogModule)304, (ELogAuthor)5, text, (ReadOnlySpan<(string, object)>)buffer3);
 					subPackageDownLoadModel.SubPackageDownLoadResourceDiffUpdaterMap[_003CdynamicId_003E5__3] = new List<ResourceDiffUpdater> { (ResourceDiffUpdater)(object)_003C_003E8__1.videoUpdater };
 					if (!subPackageDownLoadModel.DynamicRecallVersionMap.ContainsKey(_003Cversion_003E5__4))
 					{
@@ -225,7 +226,7 @@ public class SubPackageDownLoadModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDownLoadRecallResource_003Ed__48 : IAsyncStateMachine
+	private struct _003CDownLoadRecallResource_003Ed__49 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -243,34 +244,34 @@ public class SubPackageDownLoadModel : ModelBase
 
 		private void MoveNext()
 		{
-			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0364: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0369: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0371: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0329: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0332: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0337: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0384: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0389: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0391: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0349: Unknown result type (might be due to invalid IL or missing references)
 			//IL_034e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0274: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0297: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0352: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0357: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0295: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			SubPackageDownLoadModel subPackageDownLoadModel = _003C_003E4__this;
 			try
@@ -281,7 +282,7 @@ public class SubPackageDownLoadModel : ModelBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02ce;
+					goto IL_02ea;
 				}
 				Awaiter val2;
 				if (num == 1)
@@ -289,126 +290,127 @@ public class SubPackageDownLoadModel : ModelBase
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0380;
+					goto IL_03a0;
 				}
 				Nullable config = ConfigRecallConfigByRecallId.GetConfig(recallId, true);
-				if (!config.HasValue)
-				{
-					Log.Instance.Error((ELogModule)301, (ELogAuthor)5, "找不到回顾配置", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
-				}
-				else
+				int i;
+				if (config.HasValue)
 				{
 					int dynamicRecallId = SubPackageDefine.GetDynamicRecallId(recallId);
-					if (!subPackageDownLoadModel.SubPackageDownLoadResourceDiffUpdaterMap.ContainsKey(dynamicRecallId))
+					bool flag = subPackageDownLoadModel.SubPackageDownLoadResourceDiffUpdaterMap.ContainsKey(dynamicRecallId);
+					if (flag)
 					{
-						subPackageDownLoadModel.RecordRecallProtectedId(recallId);
-						List<int> list = new List<int>();
-						int num2 = 0;
-						RecallConfig value;
-						while (true)
-						{
-							int num3 = num2;
-							value = config.Value;
-							if (num3 >= value.RecallQuestsLength)
-							{
-								break;
-							}
-							value = config.Value;
-							Nullable val3 = value.RecallQuests(num2);
-							if (val3.HasValue)
-							{
-								DicIntInt value2 = val3.Value;
-								list.Add(value2.Value);
-							}
-							num2++;
-						}
-						_003CdownLoadIdList_003E5__2 = new List<int>();
-						HashSet<int> hashSet = new HashSet<int>();
-						bool flag = ResourceDiffUpdaterManager.Instance.IsGrayBoxHit();
-						List<int>.Enumerator enumerator = list.GetEnumerator();
-						try
-						{
-							while (enumerator.MoveNext())
-							{
-								int current = enumerator.Current;
-								if (!flag)
-								{
-									continue;
-								}
-								Nullable config2 = ConfigQuestReachableBlockByQuestId.GetConfig(current, true);
-								object obj;
-								if (!config2.HasValue)
-								{
-									obj = null;
-								}
-								else
-								{
-									QuestReachableBlock valueOrDefault = config2.GetValueOrDefault();
-									obj = valueOrDefault.GetReachableBlockIdsArray();
-								}
-								if (obj == null)
-								{
-									obj = Array.Empty<int>();
-								}
-								int[] array = (int[])obj;
-								foreach (int key in array)
-								{
-									if (subPackageDownLoadModel.BlockIdToSubPackageIdMap.TryGetValue(key, out var value3) && value3 != 0)
-									{
-										hashSet.Add(value3);
-									}
-								}
-							}
-						}
-						finally
-						{
-							if (num < 0)
-							{
-								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
-							}
-						}
-						if (flag)
-						{
-							value = config.Value;
-							int[] array = value.GetBlockListArray();
-							foreach (int key2 in array)
-							{
-								if (subPackageDownLoadModel.BlockIdToSubPackageIdMap.TryGetValue(key2, out var value4) && value4 != 0)
-								{
-									hashSet.Add(value4);
-								}
-							}
-						}
-						_003CdownLoadIdList_003E5__2.AddRange(hashSet);
-						val = subPackageDownLoadModel.BuildRecallDynamicItem(recallId, forDownLoad: true, detectCleared: false).GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CDownLoadRecallResource_003Ed__48>(ref val, ref this);
-							return;
-						}
-						goto IL_02ce;
+						Log instance = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+						buffer[0] = ("recallId", recallId);
+						buffer[1] = ("dynamicId", dynamicRecallId);
+						instance.Info((ELogModule)304, (ELogAuthor)5, "回顾下载条目已存在，跳过重复创建，复用原条目", (ReadOnlySpan<(string, object)>)buffer);
 					}
-					Log instance = Log.Instance;
-					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-					buffer[0] = ("recallId", recallId);
-					buffer[1] = ("dynamicId", dynamicRecallId);
-					instance.Info((ELogModule)301, (ELogAuthor)5, "回顾下载条目已存在，跳过重复创建", (ReadOnlySpan<(string, object)>)buffer);
+					subPackageDownLoadModel.RecordRecallProtectedId(recallId);
+					List<int> list = new List<int>();
+					int num2 = 0;
+					RecallConfig value;
+					while (true)
+					{
+						int num3 = num2;
+						value = config.Value;
+						if (num3 >= value.RecallQuestsLength)
+						{
+							break;
+						}
+						value = config.Value;
+						Nullable val3 = value.RecallQuests(num2);
+						if (val3.HasValue)
+						{
+							DicIntInt value2 = val3.Value;
+							list.Add(value2.Value);
+						}
+						num2++;
+					}
+					_003CdownLoadIdList_003E5__2 = new List<int>();
+					HashSet<int> hashSet = new HashSet<int>();
+					bool flag2 = ResourceDiffUpdaterManager.Instance.IsGrayBoxHit();
+					List<int>.Enumerator enumerator = list.GetEnumerator();
+					try
+					{
+						while (enumerator.MoveNext())
+						{
+							int current = enumerator.Current;
+							if (!flag2)
+							{
+								continue;
+							}
+							Nullable config2 = ConfigQuestReachableBlockByQuestId.GetConfig(current, true);
+							object obj;
+							if (!config2.HasValue)
+							{
+								obj = null;
+							}
+							else
+							{
+								QuestReachableBlock valueOrDefault = config2.GetValueOrDefault();
+								obj = valueOrDefault.GetReachableBlockIdsArray();
+							}
+							if (obj == null)
+							{
+								obj = Array.Empty<int>();
+							}
+							int[] array = (int[])obj;
+							foreach (int key in array)
+							{
+								if (subPackageDownLoadModel.BlockIdToSubPackageIdMap.TryGetValue(key, out var value3) && value3 != 0)
+								{
+									hashSet.Add(value3);
+								}
+							}
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					if (flag2)
+					{
+						value = config.Value;
+						int[] array = value.GetBlockListArray();
+						foreach (int key2 in array)
+						{
+							if (subPackageDownLoadModel.BlockIdToSubPackageIdMap.TryGetValue(key2, out var value4) && value4 != 0)
+							{
+								hashSet.Add(value4);
+							}
+						}
+					}
+					hashSet.RemoveWhere(subPackageDownLoadModel.IsSubPackageCompleteDownloaded);
+					_003CdownLoadIdList_003E5__2.AddRange(hashSet);
+					if (flag)
+					{
+						i = dynamicRecallId;
+						goto IL_02f8;
+					}
+					val = subPackageDownLoadModel.BuildRecallDynamicItem(recallId, forDownLoad: true, detectCleared: false).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CDownLoadRecallResource_003Ed__49>(ref val, ref this);
+						return;
+					}
+					goto IL_02ea;
 				}
+				Log.Instance.Error((ELogModule)304, (ELogAuthor)5, "找不到回顾配置", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
 				goto end_IL_000e;
-				IL_0380:
-				val2.GetResult();
-				subPackageDownLoadModel.ShowStartDownLoadConfirm();
-				goto IL_038d;
-				IL_02ce:
-				int item = val.GetResult().Item1;
-				if (item != 0)
+				IL_02f8:
+				int num4 = i;
+				if (num4 != 0)
 				{
-					List<ResourceDiffUpdater> subPackageDownLoadItemUpdater = subPackageDownLoadModel.GetSubPackageDownLoadItemUpdater(item);
+					List<ResourceDiffUpdater> subPackageDownLoadItemUpdater = subPackageDownLoadModel.GetSubPackageDownLoadItemUpdater(num4);
 					if (subPackageDownLoadItemUpdater.Count == 0 || !subPackageDownLoadItemUpdater[0].IsCompleteDownloaded())
 					{
-						_003CdownLoadIdList_003E5__2.Add(item);
+						_003CdownLoadIdList_003E5__2.Add(num4);
 					}
 				}
 				if (_003CdownLoadIdList_003E5__2.Count > 0)
@@ -419,14 +421,22 @@ public class SubPackageDownLoadModel : ModelBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownLoadRecallResource_003Ed__48>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownLoadRecallResource_003Ed__49>(ref val2, ref this);
 						return;
 					}
-					goto IL_0380;
+					goto IL_03a0;
 				}
-				goto IL_038d;
-				IL_038d:
+				goto IL_03ad;
+				IL_02ea:
+				i = val.GetResult().Item1;
+				goto IL_02f8;
+				IL_03ad:
 				EventSystem.Instance.Emit(EEventName.OnRefreshSubPackDownLoadState);
+				goto end_IL_000e;
+				IL_03a0:
+				val2.GetResult();
+				subPackageDownLoadModel.ShowStartDownLoadConfirm();
+				goto IL_03ad;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -661,7 +671,7 @@ public class SubPackageDownLoadModel : ModelBase
 				}
 				if (!subPackageDownLoadModel.IsInitSubPackageDownLoadItemUpdater && ResourceDiffUpdaterManager.Instance.IsGrayBoxHit())
 				{
-					Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "Start InitSubPackageDownLoadItemUpdater", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "Start InitSubPackageDownLoadItemUpdater", default(ReadOnlySpan<(string, object)>));
 					subPackageDownLoadModel.InitSubPackageUpdater();
 					subPackageDownLoadModel.IsInitSubPackageDownLoadItemUpdater = true;
 					_003CfinishBlockList_003E5__2 = new List<int>();
@@ -674,7 +684,7 @@ public class SubPackageDownLoadModel : ModelBase
 				goto end_IL_000e;
 				IL_0784:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "Finish InitSubPackageDownLoadItemUpdater", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "Finish InitSubPackageDownLoadItemUpdater", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00a3:
 				try
@@ -811,7 +821,7 @@ public class SubPackageDownLoadModel : ModelBase
 							buffer[1] = ("isFinish", flag);
 							buffer[2] = ("isKeyHave", _003CisKeyHave_003E5__8);
 							buffer[3] = ("state", eSubPackageDownLoadState);
-							instance.Info((ELogModule)301, (ELogAuthor)5, "SubPackage-InitSubPackageDownLoadItemUpdater", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)304, (ELogAuthor)5, "SubPackage-InitSubPackageDownLoadItemUpdater", (ReadOnlySpan<(string, object)>)buffer);
 							if (_003Cconfig_003E5__9.Type == 2 && (flag | _003CisKeyHave_003E5__8))
 							{
 								_003CfinishBlockList_003E5__2.AddRange(_003Cconfig_003E5__9.GetAreaArray());
@@ -973,7 +983,7 @@ public class SubPackageDownLoadModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshRecallDynamicItemsByStorage_003Ed__55 : IAsyncStateMachine
+	private struct _003CRefreshRecallDynamicItemsByStorage_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -983,7 +993,7 @@ public class SubPackageDownLoadModel : ModelBase
 
 		public SubPackageDownLoadModel _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass55_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass56_0 _003C_003E8__1;
 
 		private List<int> _003CstoredDynamicList_003E5__2;
 
@@ -1047,7 +1057,7 @@ public class SubPackageDownLoadModel : ModelBase
 					num = (_003C_003E1__state = -1);
 					goto IL_04d5;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass55_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass56_0();
 				if (ResourceDiffUpdaterManager.Instance.IsGrayBoxHit() && VideoResUpdate.Instance.GetIsSeparateVideo())
 				{
 					HashSet<int> player = LocalStorage.GetPlayer<HashSet<int>>(ELocalStoragePlayerKey.SubDownLoadRecallProtectedIds);
@@ -1080,7 +1090,7 @@ public class SubPackageDownLoadModel : ModelBase
 					buffer[0] = ("lastStaticList", string.Join(",", _003ClastStaticList_003E5__7));
 					buffer[1] = ("lastDownLoadingId", _003ClastDownLoadingId_003E5__8);
 					buffer[2] = ("isStaticFirst", _003CisStaticFirst_003E5__10);
-					instance.Info((ELogModule)301, (ELogAuthor)5, "重登还原静态分包队列", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)304, (ELogAuthor)5, "重登还原静态分包队列", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				EventSystem.Instance.Emit(EEventName.OnRefreshSubPackageDownLoadByPriority);
 				goto end_IL_000e;
@@ -1117,7 +1127,7 @@ public class SubPackageDownLoadModel : ModelBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CRefreshRecallDynamicItemsByStorage_003Ed__55>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CRefreshRecallDynamicItemsByStorage_003Ed__56>(ref val2, ref this);
 							return;
 						}
 						goto IL_0150;
@@ -1168,7 +1178,7 @@ public class SubPackageDownLoadModel : ModelBase
 					else
 					{
 						LocalStorage.SetPlayer(ELocalStoragePlayerKey.SubDownLoadLastPauseId, 0);
-						Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "暂停位已被占用,回顾暂停条目降级为等待", new ReadOnlySpan<(string, object)>(("pauseId", (object)_003ClastPauseId_003E5__4)));
+						Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "暂停位已被占用,回顾暂停条目降级为等待", new ReadOnlySpan<(string, object)>(("pauseId", (object)_003ClastPauseId_003E5__4)));
 					}
 				}
 				Log instance2 = Log.Instance;
@@ -1176,7 +1186,7 @@ public class SubPackageDownLoadModel : ModelBase
 				buffer2[0] = ("rebuilt", string.Join(",", _003Crebuilt_003E5__5));
 				buffer2[1] = ("toDownLoad", string.Join(",", _003CtoDownLoad_003E5__6));
 				buffer2[2] = ("lastPauseId", _003ClastPauseId_003E5__4);
-				instance2.Info((ELogModule)301, (ELogAuthor)5, "按本地持久集合刷新回顾视频动态条目", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)304, (ELogAuthor)5, "按本地持久集合刷新回顾视频动态条目", (ReadOnlySpan<(string, object)>)buffer2);
 				if (subPackageDownLoadModel.PauseSubPackageId == 0)
 				{
 					SubPackageController.Instance.RestorePauseIdFromStorage();
@@ -1197,7 +1207,7 @@ public class SubPackageDownLoadModel : ModelBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshRecallDynamicItemsByStorage_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshRecallDynamicItemsByStorage_003Ed__56>(ref val, ref this);
 						return;
 					}
 					goto IL_04d5;
@@ -1393,7 +1403,7 @@ public class SubPackageDownLoadModel : ModelBase
 		buffer[0] = ("state", state);
 		buffer[1] = ("updater", updater.Name);
 		buffer[2] = ("downLoadingId", downLoadingSubPackageId);
-		instance.Info((ELogModule)301, (ELogAuthor)5, "SubPackage-OnDownloadFinish", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)304, (ELogAuthor)5, "SubPackage-OnDownloadFinish", (ReadOnlySpan<(string, object)>)buffer);
 		if (downLoadingSubPackageId == 0)
 		{
 			return;
@@ -1412,7 +1422,7 @@ public class SubPackageDownLoadModel : ModelBase
 			}
 			if (flag != true && !ConfirmBoxController.Instance.CheckIsConfirmBoxOpen() && UiManager.Instance.IsViewOpen(EUiViewName.LoginView))
 			{
-				Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "在登录界面下载资源失败，原因不为空间不足，且没有打开其他确认框，打开保底确认框", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "在登录界面下载资源失败，原因不为空间不足，且没有打开其他确认框，打开保底确认框", default(ReadOnlySpan<(string, object)>));
 				SubPackageController.Instance.ShowDownloadSubPackageNetFailedConfirm(downLoadingSubPackageId);
 			}
 		}
@@ -1433,8 +1443,25 @@ public class SubPackageDownLoadModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "获取分包下载器失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "获取分包下载器失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return new List<ResourceDiffUpdater>();
+	}
+
+	public bool IsSubPackageCompleteDownloaded(int id)
+	{
+		List<ResourceDiffUpdater> subPackageDownLoadItemUpdater = GetSubPackageDownLoadItemUpdater(id);
+		if (subPackageDownLoadItemUpdater.Count == 0)
+		{
+			return false;
+		}
+		foreach (ResourceDiffUpdater item in subPackageDownLoadItemUpdater)
+		{
+			if (!item.IsCompleteDownloaded())
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public ESubPackageDownLoadState GetSubPackageDownLoadItemStateById(int id)
@@ -1446,7 +1473,7 @@ public class SubPackageDownLoadModel : ModelBase
 		List<ResourceDiffUpdater> subPackageDownLoadItemUpdater = GetSubPackageDownLoadItemUpdater(id);
 		if (subPackageDownLoadItemUpdater == null || subPackageDownLoadItemUpdater.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)301, (ELogAuthor)5, "获取分包下载状态失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)304, (ELogAuthor)5, "获取分包下载状态失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return ESubPackageDownLoadState.None;
 		}
 		bool flag = true;
@@ -1621,12 +1648,12 @@ public class SubPackageDownLoadModel : ModelBase
 			}
 			SetSubPackageDownLoadItemStateMap(pauseId, ESubPackageDownLoadState.Waiting);
 			LocalStorage.SetPlayer(ELocalStoragePlayerKey.SubDownLoadLastPauseId, 0);
-			Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "已有条目下载中,暂停条目退化为等待", new ReadOnlySpan<(string, object)>(("pauseId", (object)pauseId)));
+			Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "已有条目下载中,暂停条目退化为等待", new ReadOnlySpan<(string, object)>(("pauseId", (object)pauseId)));
 		}
 		else
 		{
 			SetSubPackageDownLoadItemStateMap(pauseId, ESubPackageDownLoadState.Pause);
-			Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "重登还原暂停条目", new ReadOnlySpan<(string, object)>(("pauseId", (object)pauseId)));
+			Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "重登还原暂停条目", new ReadOnlySpan<(string, object)>(("pauseId", (object)pauseId)));
 		}
 	}
 
@@ -1685,7 +1712,7 @@ public class SubPackageDownLoadModel : ModelBase
 			buffer[1] = ("TotalSize", item2.ViewInfo.TotalSize);
 			buffer[2] = ("SavedSize", item2.ViewInfo.SavedSize);
 			buffer[3] = ("updater", item2.Name);
-			instance.Info((ELogModule)301, (ELogAuthor)5, "获取SubPackage对应包已下载大小", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)304, (ELogAuthor)5, "获取SubPackage对应包已下载大小", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return num;
 	}
@@ -1864,11 +1891,11 @@ public class SubPackageDownLoadModel : ModelBase
 		{
 			if (RecallNeedReLogin(recallId))
 			{
-				Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "回顾资源完备但地块需重登，弹重启确认框", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
+				Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "回顾资源完备但地块需重登，弹重启确认框", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
 				OpenBlockNeedReLoginConfirm();
 				return false;
 			}
-			Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "回顾资源完备", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
+			Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "回顾资源完备", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
 			return true;
 		}
 		string text = ((double)recallResourceSize / 1073741824.0).ToString("F2");
@@ -1963,18 +1990,18 @@ public class SubPackageDownLoadModel : ModelBase
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CDownLoadRecallResource_003Ed__48))]
+	[AsyncStateMachine(typeof(_003CDownLoadRecallResource_003Ed__49))]
 	public UniTask DownLoadRecallResource(int recallId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CDownLoadRecallResource_003Ed__48 obj = default;
+		_003CDownLoadRecallResource_003Ed__49 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.recallId = recallId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDownLoadRecallResource_003Ed__48>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDownLoadRecallResource_003Ed__49>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2000,20 +2027,20 @@ public class SubPackageDownLoadModel : ModelBase
 		return hashSet;
 	}
 
-	[AsyncStateMachine(typeof(_003CBuildRecallDynamicItem_003Ed__50))]
+	[AsyncStateMachine(typeof(_003CBuildRecallDynamicItem_003Ed__51))]
 	private UniTask<(int dynamicId, bool cleared)> BuildRecallDynamicItem(int recallId, bool forDownLoad, bool detectCleared)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CBuildRecallDynamicItem_003Ed__50 obj = default;
+		_003CBuildRecallDynamicItem_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, bool)>.Create();
 		obj._003C_003E4__this = this;
 		obj.recallId = recallId;
 		obj.forDownLoad = forDownLoad;
 		obj.detectCleared = detectCleared;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBuildRecallDynamicItem_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBuildRecallDynamicItem_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2028,7 +2055,7 @@ public class SubPackageDownLoadModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("recallId", recallId);
 			buffer[1] = ("protectedIds", string.Join(",", player));
-			instance.Info((ELogModule)301, (ELogAuthor)5, "移除受保护回顾资源recallId", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)304, (ELogAuthor)5, "移除受保护回顾资源recallId", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2104,18 +2131,18 @@ public class SubPackageDownLoadModel : ModelBase
 		return hashSet;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshRecallDynamicItemsByStorage_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CRefreshRecallDynamicItemsByStorage_003Ed__56))]
 	public UniTask RefreshRecallDynamicItemsByStorage(HashSet<int> clearedCandidates = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshRecallDynamicItemsByStorage_003Ed__55 obj = default;
+		_003CRefreshRecallDynamicItemsByStorage_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.clearedCandidates = clearedCandidates;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshRecallDynamicItemsByStorage_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshRecallDynamicItemsByStorage_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2160,7 +2187,7 @@ public class SubPackageDownLoadModel : ModelBase
 		buffer[0] = ("candidates", string.Join(",", clearedCandidates));
 		buffer[1] = ("removed", string.Join(",", list));
 		buffer[2] = ("partlyCleared", string.Join(",", list2));
-		instance.Info((ELogModule)301, (ELogAuthor)5, "清理后复检回顾视频动态条目", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)304, (ELogAuthor)5, "清理后复检回顾视频动态条目", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem.Instance.Emit(EEventName.OnRefreshSubPackageDownLoadByPriority);
 	}
 
@@ -2175,7 +2202,7 @@ public class SubPackageDownLoadModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("recallId", recallId);
 			buffer[1] = ("protectedIds", string.Join(",", hashSet));
-			instance.Info((ELogModule)301, (ELogAuthor)5, "记录受保护回顾资源recallId", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)304, (ELogAuthor)5, "记录受保护回顾资源recallId", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2202,7 +2229,7 @@ public class SubPackageDownLoadModel : ModelBase
 			Nullable config = ConfigRecallConfigByRecallId.GetConfig(item, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Warn((ELogModule)301, (ELogAuthor)5, "受保护回顾配置缺失", new ReadOnlySpan<(string, object)>(("recallId", (object)item)));
+				Log.Instance.Warn((ELogModule)304, (ELogAuthor)5, "受保护回顾配置缺失", new ReadOnlySpan<(string, object)>(("recallId", (object)item)));
 				continue;
 			}
 			Dictionary<int, int> dictionary = new Dictionary<int, int>();
@@ -2241,7 +2268,7 @@ public class SubPackageDownLoadModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("protectedIds", string.Join(",", player));
 		buffer[1] = ("protectedQuestIds", string.Join(",", hashSet));
-		instance.Info((ELogModule)301, (ELogAuthor)5, "受保护回顾资源关联任务", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)304, (ELogAuthor)5, "受保护回顾资源关联任务", (ReadOnlySpan<(string, object)>)buffer);
 		return hashSet;
 	}
 
@@ -2294,7 +2321,7 @@ public class SubPackageDownLoadModel : ModelBase
 		Nullable config = ConfigRecallConfigByRecallId.GetConfig(recallId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)301, (ELogAuthor)5, "找不到回顾配置", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
+			Log.Instance.Error((ELogModule)304, (ELogAuthor)5, "找不到回顾配置", new ReadOnlySpan<(string, object)>(("recallId", (object)recallId)));
 			return 0L;
 		}
 		List<int> list = new List<int>();
@@ -2378,13 +2405,20 @@ public class SubPackageDownLoadModel : ModelBase
 		}
 		foreach (int item4 in hashSet2)
 		{
-			num3 += GetSubPackageSpace(item4) - GetSubPackageHaveDownLoadSpace(item4);
+			if (!IsSubPackageCompleteDownloaded(item4))
+			{
+				num3 += GetSubPackageSpace(item4) - GetSubPackageHaveDownLoadSpace(item4);
+			}
 		}
 		return num3;
 	}
 
 	public bool NeedShowBattleViewButton()
 	{
+		if (BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip())
+		{
+			return false;
+		}
 		if (DownLoadingSubPackageId != 0 || PauseSubPackageId != 0)
 		{
 			return true;
@@ -2418,7 +2452,7 @@ public class SubPackageDownLoadModel : ModelBase
 	{
 		if (cd.GetValueOrDefault() > 0.0 && NextCanOpenConfirmTime > TimeUtil.Instance.GetServerTimeStamp())
 		{
-			Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "分包下载确认框CD时间未到", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "分包下载确认框CD时间未到", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		NextCanOpenConfirmTime = TimeUtil.Instance.GetServerTimeStamp() + cd.GetValueOrDefault();

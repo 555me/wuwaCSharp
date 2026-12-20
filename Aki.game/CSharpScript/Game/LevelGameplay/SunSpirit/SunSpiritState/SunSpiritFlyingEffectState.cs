@@ -116,7 +116,7 @@ public class SunSpiritFlyingEffectState : SunSpiritBaseState
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("SunSpiritId", SunSpiritData.SunSpiritId);
 		buffer[1] = ("SunSpiritConfigId", SunSpiritData.ConfigId);
-		instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 飞行中遇到传送或切场景，直接尝试设置到终点并结束", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 飞行中遇到传送或切场景，直接尝试设置到终点并结束", (ReadOnlySpan<(string, object)>)buffer);
 		Vector tempVector = TempVector;
 		Quat tempQuat = TempQuat;
 		Func<Vector, Quat, bool>? flyingTargetGetter = FlyingTargetGetter;
@@ -138,7 +138,7 @@ public class SunSpiritFlyingEffectState : SunSpiritBaseState
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("SunSpiritId", SunSpiritData.SunSpiritId);
 				buffer[1] = ("SunSpiritConfigId", SunSpiritData.ConfigId);
-				instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 飞行中错误累积超时，直接结束", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 飞行中错误累积超时，直接结束", (ReadOnlySpan<(string, object)>)buffer);
 				OnSunSpiritFlyToTargetEnd(bKeepEffect: false, bIsInterrupt: true);
 			}
 			else
@@ -217,7 +217,7 @@ public class SunSpiritFlyingEffectState : SunSpiritBaseState
 					buffer[1] = ("SunSpiritConfigId", SunSpiritData.ConfigId);
 					buffer[2] = ("Pos", tempVector);
 					buffer[3] = ("Rot", tempQuat);
-					instance3.Info((ELogModule)317, (ELogAuthor)40, "日灵: 飞行中信息", (ReadOnlySpan<(string, object)>)buffer);
+					instance3.Info((ELogModule)320, (ELogAuthor)40, "日灵: 飞行中信息", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				return;
 			}

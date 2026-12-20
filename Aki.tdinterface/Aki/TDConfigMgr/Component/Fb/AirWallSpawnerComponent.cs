@@ -12,7 +12,7 @@ public class AirWallSpawnerComponent : IComponentBase
 
 	private bool _WallActorsRefInited;
 
-	private IAirWallWholeSpawnMode? _SpawnModeCache;
+	private Aki.TDConfigMgr.Component.IAirWallSpawnMode _SpawnModeCache;
 
 	private bool _SpawnModeInited;
 
@@ -73,7 +73,7 @@ public class AirWallSpawnerComponent : IComponentBase
 		}
 	}
 
-	public virtual IAirWallWholeSpawnMode? SpawnMode
+	public virtual Aki.TDConfigMgr.Component.IAirWallSpawnMode SpawnMode
 	{
 		get
 		{
@@ -82,7 +82,7 @@ public class AirWallSpawnerComponent : IComponentBase
 				return _SpawnModeCache;
 			}
 			_SpawnModeInited = true;
-			_SpawnModeCache = IAirWallWholeSpawnMode.Create(Instance.SpawnMode);
+			_SpawnModeCache = ComponentReadHelper.ReadAirWallSpawnerComponent_SpawnMode(Instance);
 			return _SpawnModeCache;
 		}
 	}

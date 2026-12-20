@@ -11,7 +11,7 @@ public sealed class SetFanStateRequest : IMessage<SetFanStateRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FanEntityIdFieldNumber = 4;
+	public const int FanEntityIdFieldNumber = 10;
 
 	private long fanEntityId_;
 
@@ -153,7 +153,7 @@ public sealed class SetFanStateRequest : IMessage<SetFanStateRequest>, IMessage,
 	{
 		if (FanEntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(FanEntityId);
 		}
 		if (IsActive != 0)
@@ -224,7 +224,7 @@ public sealed class SetFanStateRequest : IMessage<SetFanStateRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 80u:
 				FanEntityId = input.ReadInt64();
 				break;
 			case 96u:

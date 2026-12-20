@@ -21,5 +21,7 @@ internal enum _003CWheelTowerRoleInfoPanel_003EF6C3343BB97914C7D5169DFF49C8E4278
 	BtnL,
 	WarningTips,
 	ItemSkillBranch,
-	ItemSkillBranchSwitch
+	ItemSkillBranchSwitch,
+	PnlHotTips,
+	TxtHotDesc
 }

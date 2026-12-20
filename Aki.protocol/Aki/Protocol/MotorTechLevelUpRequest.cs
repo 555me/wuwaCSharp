@@ -11,7 +11,7 @@ public sealed class MotorTechLevelUpRequest : IMessage<MotorTechLevelUpRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TechIdFieldNumber = 10;
+	public const int TechIdFieldNumber = 1;
 
 	private int techId_;
 
@@ -126,7 +126,7 @@ public sealed class MotorTechLevelUpRequest : IMessage<MotorTechLevelUpRequest>,
 	{
 		if (TechId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TechId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorTechLevelUpRequest : IMessage<MotorTechLevelUpRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

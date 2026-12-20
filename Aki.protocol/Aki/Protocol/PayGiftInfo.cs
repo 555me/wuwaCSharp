@@ -148,6 +148,26 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 
 	private bool needConsoleRulePrompt_;
 
+	public const int BuyLimitGroupFieldNumber = 34;
+
+	private int buyLimitGroup_;
+
+	public const int OriPayIdFieldNumber = 35;
+
+	private int oriPayId_;
+
+	public const int OriProductIdFieldNumber = 36;
+
+	private string oriProductId_ = "";
+
+	public const int ShowEndTimeFieldNumber = 37;
+
+	private long showEndTime_;
+
+	public const int OriAmountFieldNumber = 38;
+
+	private string oriAmount_ = "";
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<PayGiftInfo> Parser => _parser;
@@ -612,6 +632,76 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int BuyLimitGroup
+	{
+		get
+		{
+			return buyLimitGroup_;
+		}
+		set
+		{
+			buyLimitGroup_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int OriPayId
+	{
+		get
+		{
+			return oriPayId_;
+		}
+		set
+		{
+			oriPayId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public string OriProductId
+	{
+		get
+		{
+			return oriProductId_;
+		}
+		set
+		{
+			oriProductId_ = ProtoPreconditions.CheckNotNull<string>(value, "value");
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public long ShowEndTime
+	{
+		get
+		{
+			return showEndTime_;
+		}
+		set
+		{
+			showEndTime_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public string OriAmount
+	{
+		get
+		{
+			return oriAmount_;
+		}
+		set
+		{
+			oriAmount_ = ProtoPreconditions.CheckNotNull<string>(value, "value");
+		}
+	}
+
 	public static PayGiftInfo Create()
 	{
 		return new PayGiftInfo();
@@ -661,6 +751,11 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 		versionId_ = other.versionId_;
 		shopId_ = other.shopId_;
 		needConsoleRulePrompt_ = other.needConsoleRulePrompt_;
+		buyLimitGroup_ = other.buyLimitGroup_;
+		oriPayId_ = other.oriPayId_;
+		oriProductId_ = other.oriProductId_;
+		showEndTime_ = other.showEndTime_;
+		oriAmount_ = other.oriAmount_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -822,6 +917,26 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 		{
 			return false;
 		}
+		if (BuyLimitGroup != other.BuyLimitGroup)
+		{
+			return false;
+		}
+		if (OriPayId != other.OriPayId)
+		{
+			return false;
+		}
+		if (OriProductId != other.OriProductId)
+		{
+			return false;
+		}
+		if (ShowEndTime != other.ShowEndTime)
+		{
+			return false;
+		}
+		if (OriAmount != other.OriAmount)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -958,6 +1073,26 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 		if (NeedConsoleRulePrompt)
 		{
 			num ^= NeedConsoleRulePrompt.GetHashCode();
+		}
+		if (BuyLimitGroup != 0)
+		{
+			num ^= BuyLimitGroup.GetHashCode();
+		}
+		if (OriPayId != 0)
+		{
+			num ^= OriPayId.GetHashCode();
+		}
+		if (OriProductId.Length != 0)
+		{
+			num ^= OriProductId.GetHashCode();
+		}
+		if (ShowEndTime != 0L)
+		{
+			num ^= ShowEndTime.GetHashCode();
+		}
+		if (OriAmount.Length != 0)
+		{
+			num ^= OriAmount.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -1145,6 +1280,31 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 			output.WriteRawTag((byte)136, (byte)2);
 			output.WriteBool(NeedConsoleRulePrompt);
 		}
+		if (BuyLimitGroup != 0)
+		{
+			output.WriteRawTag((byte)144, (byte)2);
+			output.WriteInt32(BuyLimitGroup);
+		}
+		if (OriPayId != 0)
+		{
+			output.WriteRawTag((byte)152, (byte)2);
+			output.WriteInt32(OriPayId);
+		}
+		if (OriProductId.Length != 0)
+		{
+			output.WriteRawTag((byte)162, (byte)2);
+			output.WriteString(OriProductId);
+		}
+		if (ShowEndTime != 0L)
+		{
+			output.WriteRawTag((byte)168, (byte)2);
+			output.WriteInt64(ShowEndTime);
+		}
+		if (OriAmount.Length != 0)
+		{
+			output.WriteRawTag((byte)178, (byte)2);
+			output.WriteString(OriAmount);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -1284,6 +1444,26 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 		if (NeedConsoleRulePrompt)
 		{
 			num += 3;
+		}
+		if (BuyLimitGroup != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeInt32Size(BuyLimitGroup);
+		}
+		if (OriPayId != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeInt32Size(OriPayId);
+		}
+		if (OriProductId.Length != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeStringSize(OriProductId);
+		}
+		if (ShowEndTime != 0L)
+		{
+			num += 2 + CodedOutputStream.ComputeInt64Size(ShowEndTime);
+		}
+		if (OriAmount.Length != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeStringSize(OriAmount);
 		}
 		if (_unknownFields != null)
 		{
@@ -1427,6 +1607,26 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 			{
 				NeedConsoleRulePrompt = other.NeedConsoleRulePrompt;
 			}
+			if (other.BuyLimitGroup != 0)
+			{
+				BuyLimitGroup = other.BuyLimitGroup;
+			}
+			if (other.OriPayId != 0)
+			{
+				OriPayId = other.OriPayId;
+			}
+			if (other.OriProductId.Length != 0)
+			{
+				OriProductId = other.OriProductId;
+			}
+			if (other.ShowEndTime != 0L)
+			{
+				ShowEndTime = other.ShowEndTime;
+			}
+			if (other.OriAmount.Length != 0)
+			{
+				OriAmount = other.OriAmount;
+			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -1548,6 +1748,21 @@ public sealed class PayGiftInfo : IMessage<PayGiftInfo>, IMessage, IEquatable<Pa
 				break;
 			case 264u:
 				NeedConsoleRulePrompt = input.ReadBool();
+				break;
+			case 272u:
+				BuyLimitGroup = input.ReadInt32();
+				break;
+			case 280u:
+				OriPayId = input.ReadInt32();
+				break;
+			case 290u:
+				OriProductId = input.ReadString();
+				break;
+			case 296u:
+				ShowEndTime = input.ReadInt64();
+				break;
+			case 306u:
+				OriAmount = input.ReadString();
 				break;
 			}
 		}

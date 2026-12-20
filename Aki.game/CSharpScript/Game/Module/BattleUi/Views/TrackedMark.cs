@@ -130,6 +130,22 @@ public class TrackedMark : UiPanelBase
 
 	private readonly bool AutoHide;
 
+	private readonly bool OnlyShowOffScreen;
+
+	private const float MaxScreenEdgeMarginRatio = 0.49f;
+
+	private readonly float ScreenEdgeMarginRatio;
+
+	private FVector2D VisibilityScreenPosition;
+
+	private bool HasVisibilityProjection;
+
+	private bool VisibilityProjectionInFront;
+
+	private int VisibilityViewportWidth;
+
+	private int VisibilityViewportHeight;
+
 	private bool FirstStartSequencePlaying;
 
 	private UUIItem? DistanceComp;
@@ -197,23 +213,25 @@ public class TrackedMark : UiPanelBase
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
 		if (GlobalData.World == null)
 		{
 			return;
 		}
 		TrackSource = TrackData.TrackSource;
-		IconPath = TrackData.IconPath;
+		TrackMarkViewConfig markViewConfig = TrackData.MarkViewConfig;
+		TrackMarkViewConfig_Common trackMarkViewConfig_Common = markViewConfig as TrackMarkViewConfig_Common;
+		IconPath = trackMarkViewConfig_Common?.IconPath ?? string.Empty;
 		ShowGroupId = TrackData.ShowGroupId;
 		MarkId = TrackData.Id;
 		MarkType = TrackData.MarkType.GetValueOrDefault();
-		IsWeakTrackExpress = TrackData.WeakTrack == true;
-		if (TrackData.TaskMarkConfigId.HasValue)
+		if (trackMarkViewConfig_Common != null)
 		{
-			Nullable taskMarkConfig = MapConfig.Instance.GetTaskMarkConfig(TrackData.TaskMarkConfigId.Value);
+			IsWeakTrackExpress = trackMarkViewConfig_Common.IsCustomIcon;
+			Nullable taskMarkConfig = MapConfig.Instance.GetTaskMarkConfig(trackMarkViewConfig_Common.TaskMarkConfigId);
 			if (taskMarkConfig.HasValue)
 			{
 				TaskMark valueOrDefault = taskMarkConfig.GetValueOrDefault();
@@ -230,9 +248,9 @@ public class TrackedMark : UiPanelBase
 		{
 			TaskTrackedMarkItem = new TaskTrackedMarkItem(markPointInfo, TrackSource);
 		}
-		if (TrackData.TrackAutoCancelDistance != -1f && TrackData.TrackAutoCancelDistance.HasValue)
+		if (markViewConfig.TrackAutoCancelDistance != -1f && markViewConfig.TrackAutoCancelDistance.HasValue)
 		{
-			TrackAutoCancelDistance = TrackData.TrackAutoCancelDistance.Value * 0.01f;
+			TrackAutoCancelDistance = markViewConfig.TrackAutoCancelDistance.Value * 0.01f;
 		}
 		AlreadyCancelTrack = false;
 		MarkHideDis = TrackData.TrackHideDis;
@@ -249,15 +267,17 @@ public class TrackedMark : UiPanelBase
 			trackInstanceId2 = trackInstanceId.GetValueOrDefault();
 		}
 		TrackInstanceId = trackInstanceId2;
-		IsInTrackRange = TrackData.IsInTrackRange == true;
-		AutoHide = TrackData.AutoHideTrack == true;
+		IsInTrackRange = markViewConfig.IsInTrackRange == true;
+		AutoHide = markViewConfig.AutoHideTrack == true;
+		OnlyShowOffScreen = markViewConfig.OnlyShowOffScreen;
+		ScreenEdgeMarginRatio = (float.IsNaN(markViewConfig.ScreenEdgeMarginRatio) ? 0f : Math.Clamp(markViewConfig.ScreenEdgeMarginRatio, 0f, 0.49f));
 		ConfigShowTime = ConfigCommonParamById.GetIntConfig("QuestMarkTrackStayTime") ?? 10;
-		Offset = TrackData.Offset ?? Vector.Create();
+		Offset = markViewConfig.Offset ?? Vector.Create();
 		NiagaraDuration = 0f;
 		CurNiagaraShowTime = 0f;
 		NiagaraNeedActivateNextTick = false;
-		IsSubTrack = TrackData.IsSubTrack == true;
-		TrackType = TrackData.TrackType.GetValueOrDefault();
+		IsSubTrack = markViewConfig.IsSubTrack == true;
+		TrackType = markViewConfig.TrackType.GetValueOrDefault();
 		if (TrackType == ETrackType.AudioHint)
 		{
 			IsForceHideDistance = true;
@@ -276,9 +296,9 @@ public class TrackedMark : UiPanelBase
 				obj = ((entity != null) ? ((Entity)entity).GetComponent<SceneItemNearbyTrackingComponent>() : null);
 			}
 			SceneItemNearbyTrackingComponent sceneItemNearbyTrackingComponent = (SceneItemNearbyTrackingComponent)obj;
-			AudioNearRadius = (float)(sceneItemNearbyTrackingComponent?.AudioPointNearRadius).GetValueOrDefault() * 0.01f;
-			AudioMiddleRadius = (float)(sceneItemNearbyTrackingComponent?.AudioPointMiddleRadius).GetValueOrDefault() * 0.01f;
-			AudioFarRadius = (float)(sceneItemNearbyTrackingComponent?.AudioPointFarRadius).GetValueOrDefault() * 0.01f;
+			AudioNearRadius = (sceneItemNearbyTrackingComponent?.AudioPointNearRadius).GetValueOrDefault() * 0.01f;
+			AudioMiddleRadius = (sceneItemNearbyTrackingComponent?.AudioPointMiddleRadius).GetValueOrDefault() * 0.01f;
+			AudioFarRadius = (sceneItemNearbyTrackingComponent?.AudioPointFarRadius).GetValueOrDefault() * 0.01f;
 		}
 		else
 		{
@@ -287,6 +307,7 @@ public class TrackedMark : UiPanelBase
 			IsForceNotPlayStartSeq = false;
 			IsForceHideIcon = false;
 		}
+		IsForceNotPlayStartSeq |= OnlyShowOffScreen;
 		TempTrackPosition = Vector.Create();
 		ScreenPosition = Vector2D.Create();
 		LastScreenPosition = Vector2D.Create();
@@ -429,6 +450,16 @@ public class TrackedMark : UiPanelBase
 		}
 		CreateMark();
 		OnUiShow();
+	}
+
+	protected override void OnAfterShow()
+	{
+		base.OnAfterShow();
+		if (OnlyShowOffScreen)
+		{
+			UpdateTrackDistance();
+			Update(0f);
+		}
 	}
 
 	protected override void OnBeforeDestroy()
@@ -777,39 +808,65 @@ public class TrackedMark : UiPanelBase
 
 	public void UpdateTrackDistance()
 	{
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
 		Vector playerLocation = GeneralLogicTreeUtil.Instance.GetPlayerLocation();
-		if (playerLocation != null)
+		if (playerLocation == null)
 		{
-			MapUtil.GetTrackPositionByTrackTarget(TrackTarget, addHalfCapsule: true, TempTrackPosition, TrackInstanceId);
-			if (!Offset.Equals(Vector.ZeroVectorProxy, 9.999999747378752E-05) && TrackTarget is TTrackTarget_AActor tTrackTarget_AActor && ((UnrealObject)tTrackTarget_AActor.Value).IsValid())
+			return;
+		}
+		MapUtil.GetTrackPositionByTrackTarget(TrackTarget, addHalfCapsule: true, TempTrackPosition, TrackInstanceId);
+		if (!Offset.Equals(Vector.ZeroVectorProxy, 9.999999747378752E-05))
+		{
+			FTransformDouble val2;
+			if (TrackTarget is TTrackTarget_AActor tTrackTarget_AActor && ((UnrealObject)tTrackTarget_AActor.Value).IsValid())
 			{
 				Vector val = Vector.Create();
-				FTransformDouble val2 = tTrackTarget_AActor.Value.D_GetTransform();
+				val2 = tTrackTarget_AActor.Value.D_GetTransform();
 				FVectorDouble val3 = Offset.ToUeVector(false);
 				FVectorDouble val4 = val2.TransformPositionNoScale(ref val3);
 				val.FromUeVector(ref val4);
 				TempTrackPosition = val;
 			}
-			double trackDistance = (TrackDistance = Vector.Distance(playerLocation, TempTrackPosition) * 0.009999999776482582);
-			TrackModel.Instance.UpdateGroupMinDistance(ShowGroupId ?? 0, trackDistance);
+			else if (TrackTarget is TTrackTarget_Int tTrackTarget_Int)
+			{
+				EntityHandle entityHandle = CreatureModel.Instance.GetEntityByPbDataId(tTrackTarget_Int.Value) ?? CreatureModel.Instance.GetEntityById(tTrackTarget_Int.Value);
+				BaseActorComponent baseActorComponent = ((entityHandle == null) ? null : CharacterController.Instance.GetActorComponent(entityHandle));
+				if (baseActorComponent != null)
+				{
+					Vector val5 = Vector.Create();
+					val2 = baseActorComponent.ActorTransform;
+					FVectorDouble val3 = Offset.ToUeVector(false);
+					FVectorDouble val4 = val2.TransformPositionNoScale(ref val3);
+					val5.FromUeVector(ref val4);
+					TempTrackPosition = val5;
+				}
+			}
 		}
+		double trackDistance = (TrackDistance = Vector.Distance(playerLocation, TempTrackPosition) * 0.009999999776482582);
+		TrackModel.Instance.UpdateGroupMinDistance(ShowGroupId ?? 0, trackDistance);
 	}
 
 	public virtual void Update(float delta)
 	{
+		HasVisibilityProjection = false;
 		if (GlobalData.World == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "【疑难杂症】标记固定在屏幕中心，GameWorld为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "【疑难杂症】标记固定在屏幕中心，GameWorld为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (UiLayer.Instance.UiRootItem == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "【疑难杂症】标记固定在屏幕中心，RootItem为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "【疑难杂症】标记固定在屏幕中心，RootItem为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -837,16 +894,27 @@ public class TrackedMark : UiPanelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("MarkType", MarkType);
 					buffer[1] = ("MarkId", MarkId);
-					instance.Error((ELogModule)57, (ELogAuthor)87, "[追踪标记]->自动取消标记追踪失败，请检查配置或是否逻辑漏传参数", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)59, (ELogAuthor)87, "[追踪标记]->自动取消标记追踪失败，请检查配置或是否逻辑漏传参数", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			CurShowTime += delta / 1000f;
 			bool flag = IsShowTrackingMark();
+			if (OnlyShowOffScreen)
+			{
+				flag = flag && IsTargetOutsideHideRegion();
+			}
 			bool flag2 = flag != IsShowTrackingMarkCurrent;
 			IsShowTrackingMarkCurrent = flag;
 			if (!IsShowTrackingMarkCurrent)
 			{
-				SetRootItemState(bActive: false);
+				if (OnlyShowOffScreen)
+				{
+					RootItem.SetUIActive(false);
+				}
+				else
+				{
+					SetRootItemState(bActive: false);
+				}
 				return;
 			}
 			if (flag2)
@@ -862,7 +930,14 @@ public class TrackedMark : UiPanelBase
 				}
 				return;
 			}
-			SetRootItemState(bActive: true);
+			if (OnlyShowOffScreen)
+			{
+				RootItem.SetUIActive(true);
+			}
+			else
+			{
+				SetRootItemState(bActive: true);
+			}
 			UpdatePositionAndRotation(delta);
 			UUIItem item = GetItem(4);
 			if (InRange && !IsInTrackRange && !IsForceHideDistance)
@@ -918,24 +993,38 @@ public class TrackedMark : UiPanelBase
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
 		TsCharacterController characterController = Global.CharacterController;
 		FVectorDouble val = TempTrackPosition.ToUeVector(false);
-		bool flag = UGameplayStatics.D_ProjectWorldToScreen((APlayerController)(object)characterController, ref val, ref ScreenPositionRef, false);
+		bool flag;
+		if (HasVisibilityProjection)
+		{
+			flag = VisibilityProjectionInFront;
+			if (flag)
+			{
+				ScreenPositionRef.X = VisibilityScreenPosition.X;
+				ScreenPositionRef.Y = VisibilityScreenPosition.Y;
+			}
+			HasVisibilityProjection = false;
+		}
+		else
+		{
+			flag = UGameplayStatics.D_ProjectWorldToScreen((APlayerController)(object)characterController, ref val, ref ScreenPositionRef, false);
+		}
 		if (!flag)
 		{
 			FTransformDouble value = CameraModel.Instance.MainModel.CameraTransform.Value;
@@ -946,7 +1035,7 @@ public class TrackedMark : UiPanelBase
 		}
 		FVector2D screenPositionRef = ScreenPositionRef;
 		ScreenPosition.Set((double)screenPositionRef.X, (double)screenPositionRef.Y);
-		if (LastScreenPosition.Equals(ScreenPosition, 1.0) && !NiagaraNeedActivateNextTick)
+		if (!OnlyShowOffScreen && LastScreenPosition.Equals(ScreenPosition, 1.0) && !NiagaraNeedActivateNextTick)
 		{
 			return;
 		}
@@ -1002,7 +1091,36 @@ public class TrackedMark : UiPanelBase
 		return new Vector2D(current.X + (double)(num5 * (float)Math.Cos(num4)), current.Y + (double)(num5 * (float)Math.Sin(num4)));
 	}
 
-	private bool IsShowTrackingMark()
+	private bool IsTargetOutsideHideRegion()
+	{
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		TsCharacterController characterController = Global.CharacterController;
+		if (characterController == null || TempTrackPosition == null)
+		{
+			return false;
+		}
+		((APlayerController)characterController).GetViewportSize(ref VisibilityViewportWidth, ref VisibilityViewportHeight);
+		if (VisibilityViewportWidth <= 0 || VisibilityViewportHeight <= 0)
+		{
+			return false;
+		}
+		FVectorDouble val = TempTrackPosition.ToUeVector(false);
+		VisibilityProjectionInFront = UGameplayStatics.D_ProjectWorldToScreen((APlayerController)(object)characterController, ref val, ref VisibilityScreenPosition, false);
+		HasVisibilityProjection = true;
+		if (!VisibilityProjectionInFront)
+		{
+			return true;
+		}
+		float num = (float)Math.Min(VisibilityViewportWidth, VisibilityViewportHeight) * ScreenEdgeMarginRatio;
+		if (!(VisibilityScreenPosition.X < num) && !(VisibilityScreenPosition.X > (float)VisibilityViewportWidth - num) && !(VisibilityScreenPosition.Y < num))
+		{
+			return VisibilityScreenPosition.Y > (float)VisibilityViewportHeight - num;
+		}
+		return true;
+	}
+
+	protected bool IsShowTrackingMark()
 	{
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Invalid comparison between Unknown and I4
@@ -1045,6 +1163,10 @@ public class TrackedMark : UiPanelBase
 		{
 			return false;
 		}
+		if (TrackSource == ETrackSource.PathEffect)
+		{
+			return TrackModel.Instance.IsTracking(TrackSource, MarkId);
+		}
 		if (GameModeController.Instance.IsInInstance() && !RecallQuestModel.Instance.IsInRecallInstance())
 		{
 			bool flag = false;
@@ -1071,6 +1193,11 @@ public class TrackedMark : UiPanelBase
 		if (inFront && x * x / (double)(limitA * limitA) + y * y / (double)(limitB * limitB) <= 1.0)
 		{
 			return true;
+		}
+		if (OnlyShowOffScreen && Math.Abs(x) + Math.Abs(y) < 0.001)
+		{
+			vector.Set(0.0, (double)(0f - limitB));
+			return false;
 		}
 		float num = limitA * limitB / (float)Math.Sqrt((double)(limitB * limitB) * x * x + (double)(limitA * limitA) * y * y);
 		vector.MultiplyEqual((double)num);

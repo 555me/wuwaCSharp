@@ -11,7 +11,7 @@ public sealed class RoleFavorLevelUpdateNotify : IMessage<RoleFavorLevelUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 1;
+	public const int RoleIdFieldNumber = 7;
 
 	private int roleId_;
 
@@ -19,7 +19,7 @@ public sealed class RoleFavorLevelUpdateNotify : IMessage<RoleFavorLevelUpdateNo
 
 	private int level_;
 
-	public const int ExpFieldNumber = 12;
+	public const int ExpFieldNumber = 3;
 
 	private int exp_;
 
@@ -178,20 +178,20 @@ public sealed class RoleFavorLevelUpdateNotify : IMessage<RoleFavorLevelUpdateNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
+		if (Exp != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(RoleId);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(Exp);
 		}
 		if (Level != 0)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteInt32(Level);
 		}
-		if (Exp != 0)
+		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(Exp);
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoleFavorLevelUpdateNotify : IMessage<RoleFavorLevelUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				RoleId = input.ReadInt32();
+			case 24u:
+				Exp = input.ReadInt32();
 				break;
 			case 40u:
 				Level = input.ReadInt32();
 				break;
-			case 96u:
-				Exp = input.ReadInt32();
+			case 56u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

@@ -34,11 +34,6 @@ public struct ITeleportTransitionWithCustomLoading : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITeleportTransitionWithCustomLoading GetRootAsITeleportTransitionWithCustomLoading(ByteBuffer _bb)
 	{
 		return GetRootAsITeleportTransitionWithCustomLoading(_bb, default);
@@ -60,60 +55,5 @@ public struct ITeleportTransitionWithCustomLoading : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITeleportTransitionWithCustomLoading> CreateITeleportTransitionWithCustomLoading(FlatBufferBuilder builder, ETeleportTransitionType Type = ETeleportTransitionType.PlayMp4, int ConfigId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddConfigId(builder, ConfigId);
-		AddType(builder, Type);
-		return EndITeleportTransitionWithCustomLoading(builder);
-	}
-
-	public static void StartITeleportTransitionWithCustomLoading(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeleportTransitionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddConfigId(FlatBufferBuilder builder, int configId)
-	{
-		builder.AddInt(1, configId, 0);
-	}
-
-	public static Offset<ITeleportTransitionWithCustomLoading> EndITeleportTransitionWithCustomLoading(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITeleportTransitionWithCustomLoading>(builder.EndTable());
-	}
-
-	public ITeleportTransitionWithCustomLoadingT UnPack()
-	{
-		ITeleportTransitionWithCustomLoadingT teleportTransitionWithCustomLoadingT = new ITeleportTransitionWithCustomLoadingT();
-		UnPackTo(teleportTransitionWithCustomLoadingT);
-		return teleportTransitionWithCustomLoadingT;
-	}
-
-	public void UnPackTo(ITeleportTransitionWithCustomLoadingT _o)
-	{
-		_o.Type = Type;
-		_o.ConfigId = ConfigId;
-	}
-
-	public static Offset<ITeleportTransitionWithCustomLoading> Pack(FlatBufferBuilder builder, ITeleportTransitionWithCustomLoadingT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITeleportTransitionWithCustomLoading(builder, _o.Type, _o.ConfigId);
 	}
 }

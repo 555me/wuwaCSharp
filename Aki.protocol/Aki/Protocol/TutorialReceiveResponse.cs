@@ -13,13 +13,13 @@ public sealed class TutorialReceiveResponse : IMessage<TutorialReceiveResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 1;
+	public const int ErrorParamsFieldNumber = 6;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(10u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(50u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -158,13 +158,13 @@ public sealed class TutorialReceiveResponse : IMessage<TutorialReceiveResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
+		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class TutorialReceiveResponse : IMessage<TutorialReceiveResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
 			case 26u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
-			case 88u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 50u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
 			}
 		}

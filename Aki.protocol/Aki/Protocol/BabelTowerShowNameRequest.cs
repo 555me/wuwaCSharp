@@ -11,11 +11,11 @@ public sealed class BabelTowerShowNameRequest : IMessage<BabelTowerShowNameReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int ShowNameFieldNumber = 1;
+	public const int ShowNameFieldNumber = 15;
 
 	private bool showName_;
 
@@ -151,15 +151,15 @@ public sealed class BabelTowerShowNameRequest : IMessage<BabelTowerShowNameReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ShowName)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(ShowName);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
+		}
+		if (ShowName)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(ShowName);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BabelTowerShowNameRequest : IMessage<BabelTowerShowNameReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ShowName = input.ReadBool();
-				break;
-			case 72u:
+			case 48u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 120u:
+				ShowName = input.ReadBool();
 				break;
 			}
 		}

@@ -51,12 +51,12 @@ public class TopPanelWavePlateTip : BattleVisibleChildView
 		//IL_0152: Expected Obj, but got Unknown
 		if (IsRefresh)
 		{
-			Log.Instance.Info((ELogModule)97, (ELogAuthor)59, "TopPanelWavePlateTip-OnShow Return", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)99, (ELogAuthor)59, "TopPanelWavePlateTip-OnShow Return", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!PowerModel.Instance.GetCanShowPowerTip())
 		{
-			Log.Instance.Info((ELogModule)97, (ELogAuthor)59, "TopPanelWavePlateTip-Hide", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)99, (ELogAuthor)59, "TopPanelWavePlateTip-Hide", default(ReadOnlySpan<(string, object)>));
 			SetVisible(0, bVisible: false);
 			return;
 		}
@@ -68,18 +68,18 @@ public class TopPanelWavePlateTip : BattleVisibleChildView
 		GetText(0).SetText(powerDataById2.GetCurrentPower().ToString(), true);
 		int value = ConfigCommonParamById.GetIntConfig("PowerTipShowTime").Value;
 		PowerModel.Instance.SetCanShowPowerTip(state: false);
-		Log.Instance.Info((ELogModule)97, (ELogAuthor)59, "TopPanelWavePlateTip-PlaySequence Show", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)99, (ELogAuthor)59, "TopPanelWavePlateTip-PlaySequence Show", default(ReadOnlySpan<(string, object)>));
 		UiLevelSequence.PlaySequence("Show");
 		TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 		{
 			UiLevelSequence?.PlaySequence("Hide");
-			Log.Instance.Info((ELogModule)97, (ELogAuthor)59, "TopPanelWavePlateTip-PlaySequence Hide", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)99, (ELogAuthor)59, "TopPanelWavePlateTip-PlaySequence Hide", default(ReadOnlySpan<(string, object)>));
 		}), (float)value, (Stat)null, (string)null, true, 1f);
 	}
 
 	protected override void OnHideBattleChildView()
 	{
-		Log.Instance.Info((ELogModule)97, (ELogAuthor)59, "TopPanelWavePlateTip-OnHide", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)99, (ELogAuthor)59, "TopPanelWavePlateTip-OnHide", default(ReadOnlySpan<(string, object)>));
 		IsRefresh = false;
 	}
 }

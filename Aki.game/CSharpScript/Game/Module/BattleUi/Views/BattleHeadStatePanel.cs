@@ -55,7 +55,7 @@ public class BattleHeadStatePanel
 				{
 					UniTask val = UniTask.WhenAll(new UniTask[2]
 					{
-						battleHeadStatePanel.PreloadByType((EHeadStateViewType)1, 6),
+						battleHeadStatePanel.PreloadByType((EHeadStateViewType)1, 7),
 						battleHeadStatePanel.PreloadByType((EHeadStateViewType)2, 4)
 					});
 					val2 = val.GetAwaiter();
@@ -371,6 +371,23 @@ public class BattleHeadStatePanel
 		DurabilityHeadStateScaleCurve = null;
 	}
 
+	public void RecycleAllHeadState()
+	{
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		foreach (HeadStateViewBase value in HeadStateMap.Values)
+		{
+			if (HeadStatePreloadMap.ContainsKey(value.HeadStateType))
+			{
+				value.RecycleHeadStateView(OnRecycleHeadStateView);
+			}
+			else
+			{
+				value.DestroyHeadStateView();
+			}
+		}
+		HeadStateMap.Clear();
+	}
+
 	public void ClearAllHeadState()
 	{
 		foreach (HeadStateViewBase value in HeadStateMap.Values)
@@ -563,12 +580,12 @@ public class BattleHeadStatePanel
 
 	private void OnOpenLoading()
 	{
-		ClearAllHeadState();
+		RecycleAllHeadState();
 	}
 
 	private void OnTeleportComplete(TeleportContext? _)
 	{
-		ClearAllHeadState();
+		RecycleAllHeadState();
 	}
 
 	private void OnAddOrRemoveBuff(int entityId, GameplayCue cue, bool isAdd, int handleId)

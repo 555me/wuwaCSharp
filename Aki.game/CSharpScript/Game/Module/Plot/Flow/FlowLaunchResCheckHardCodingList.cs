@@ -41,8 +41,5 @@ public class FlowLaunchResCheckHardCodingList
 	public static readonly HashSet<string> TempDisableNextFrameDelay = new HashSet<string> { "剧情_3_3_拉海洛主线_上半新,6,4" };
 
 	[StaticVariableRuleIgnore]
-	public static readonly HashSet<string> TempWaitNpcRenderedBeforeEndSwitch = new HashSet<string> { "剧情_3_8_予以明日的花束5,14,1" };
-
-	[StaticVariableRuleIgnore]
 	public static readonly HashSet<string> TempReadFinalPosByGenderTag = new HashSet<string> { "剧情_3_8_予以明日的花束5,14,1" };
 }

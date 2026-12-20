@@ -72,6 +72,18 @@ public class HudUnitHandleManager
 			{
 				EHudUnitType.RoverlikeMonsterCursor,
 				typeof(RoverlikeMonsterCursorHandle)
+			},
+			{
+				EHudUnitType.MechaHud,
+				typeof(MechaHudHandle)
+			},
+			{
+				EHudUnitType.LawlessZoneInvisibe,
+				typeof(LawlessZoneInvisibeHandle)
+			},
+			{
+				EHudUnitType.TargetSelectionAim,
+				typeof(TargetSelectionAimHandle)
 			}
 		};
 	}

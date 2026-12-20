@@ -93,7 +93,7 @@ public abstract class ActivityActionBase : IStaticVariableResetter
 			buffer[0] = ("Uid", Uid);
 			buffer[1] = ("ActionId", ActionId);
 			buffer[2] = ("Type", GetType().Name);
-			instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityAction 执行失败(MarkFailed)", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityAction 执行失败(MarkFailed)", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -146,7 +146,7 @@ public abstract class ActivityActionBase : IStaticVariableResetter
 			buffer[0] = ("Uid", Uid);
 			buffer[1] = ("ActionId", ActionId);
 			buffer[2] = ("Type", GetType().Name);
-			instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityAction 已收口后再挂 FinishCallback，回调不会触发", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityAction 已收口后再挂 FinishCallback，回调不会触发", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

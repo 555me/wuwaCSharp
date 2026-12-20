@@ -2,5 +2,6 @@ namespace Aki.UniverseEditor.Interface.Fbs.Condition;
 
 public enum EMechConditionType : byte
 {
-	PlayerInMech
+	PlayerInMech,
+	SprintMove
 }

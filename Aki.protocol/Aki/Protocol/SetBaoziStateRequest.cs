@@ -11,7 +11,7 @@ public sealed class SetBaoziStateRequest : IMessage<SetBaoziStateRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FanEntityIdFieldNumber = 3;
+	public const int FanEntityIdFieldNumber = 1;
 
 	private long fanEntityId_;
 
@@ -19,7 +19,7 @@ public sealed class SetBaoziStateRequest : IMessage<SetBaoziStateRequest>, IMess
 
 	private long baoziEntityId_;
 
-	public const int IsActiveFieldNumber = 14;
+	public const int IsActiveFieldNumber = 7;
 
 	private int isActive_;
 
@@ -180,18 +180,18 @@ public sealed class SetBaoziStateRequest : IMessage<SetBaoziStateRequest>, IMess
 	{
 		if (FanEntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(FanEntityId);
+		}
+		if (IsActive != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(IsActive);
 		}
 		if (BaoziEntityId != 0L)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteInt64(BaoziEntityId);
-		}
-		if (IsActive != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(IsActive);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class SetBaoziStateRequest : IMessage<SetBaoziStateRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				FanEntityId = input.ReadInt64();
+				break;
+			case 56u:
+				IsActive = input.ReadInt32();
 				break;
 			case 80u:
 				BaoziEntityId = input.ReadInt64();
-				break;
-			case 112u:
-				IsActive = input.ReadInt32();
 				break;
 			}
 		}

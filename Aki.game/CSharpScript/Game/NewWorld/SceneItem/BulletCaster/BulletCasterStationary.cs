@@ -85,7 +85,7 @@ public class BulletCasterStationary : BulletCasterCommon
 			buffer[0] = ("OwnerEntityId", ((ObjectBase)OwnerEntity).Id);
 			buffer[1] = ("sceneBulletOwner", sceneBulletOwner);
 			buffer[2] = ("MovementType", (object)(EBatchBulletMovementType)1);
-			instance.Error((ELogModule)74, (ELogAuthor)73, "Bullet生成错误, 找场景子弹owner还未初始化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)73, "Bullet生成错误, 找场景子弹owner还未初始化", (ReadOnlySpan<(string, object)>)buffer);
 			return -1;
 		}
 		BulletEntity bulletEntity = BulletController.Instance.CreateBulletCustomTarget((Entity?)(object)sceneBulletOwner.Entity, CasterConfig.BulletType.ToString(), value, new BulletController.BulletCreateParams
@@ -99,7 +99,7 @@ public class BulletCasterStationary : BulletCasterCommon
 			buffer2[0] = ("OwnerEntityId", ((ObjectBase)OwnerEntity).Id);
 			buffer2[1] = ("BulletContextId", BulletContextId);
 			buffer2[2] = ("MovementType", (object)(EBatchBulletMovementType)1);
-			instance2.Error((ELogModule)74, (ELogAuthor)73, "Bullet生成错误", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)73, "Bullet生成错误", (ReadOnlySpan<(string, object)>)buffer2);
 			return -1;
 		}
 		int bulletId = ((ObjectBase)bulletEntity).Id;

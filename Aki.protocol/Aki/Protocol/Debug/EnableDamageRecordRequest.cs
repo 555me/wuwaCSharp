@@ -11,11 +11,11 @@ public sealed class EnableDamageRecordRequest : IMessage<EnableDamageRecordReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EnableFieldNumber = 6;
+	public const int EnableFieldNumber = 4;
 
 	private bool enable_;
 
-	public const int DamageRandomSeedFieldNumber = 7;
+	public const int DamageRandomSeedFieldNumber = 15;
 
 	private int damageRandomSeed_;
 
@@ -153,12 +153,12 @@ public sealed class EnableDamageRecordRequest : IMessage<EnableDamageRecordReque
 	{
 		if (Enable)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(Enable);
 		}
 		if (DamageRandomSeed != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(DamageRandomSeed);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EnableDamageRecordRequest : IMessage<EnableDamageRecordReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 32u:
 				Enable = input.ReadBool();
 				break;
-			case 56u:
+			case 120u:
 				DamageRandomSeed = input.ReadInt32();
 				break;
 			}

@@ -13,7 +13,7 @@ public sealed class FishingSellPreviewResponse : IMessage<FishingSellPreviewResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -144,7 +144,7 @@ public sealed class FishingSellPreviewResponse : IMessage<FishingSellPreviewResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
@@ -205,7 +205,7 @@ public sealed class FishingSellPreviewResponse : IMessage<FishingSellPreviewResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 122u:

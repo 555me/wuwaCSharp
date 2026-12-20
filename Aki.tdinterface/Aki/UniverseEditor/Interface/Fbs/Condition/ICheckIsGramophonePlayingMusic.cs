@@ -47,11 +47,6 @@ public struct ICheckIsGramophonePlayingMusic : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckIsGramophonePlayingMusic GetRootAsICheckIsGramophonePlayingMusic(ByteBuffer _bb)
 	{
 		return GetRootAsICheckIsGramophonePlayingMusic(_bb, default);
@@ -73,75 +68,5 @@ public struct ICheckIsGramophonePlayingMusic : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckIsGramophonePlayingMusic> CreateICheckIsGramophonePlayingMusic(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int TargetGramophone = 0, Offset<IGramophoneCheckCondition> CheckConditionOffset = default(Offset<IGramophoneCheckCondition>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCheckCondition(builder, CheckConditionOffset);
-		AddTargetGramophone(builder, TargetGramophone);
-		AddType(builder, Type);
-		return EndICheckIsGramophonePlayingMusic(builder);
-	}
-
-	public static void StartICheckIsGramophonePlayingMusic(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetGramophone(FlatBufferBuilder builder, int targetGramophone)
-	{
-		builder.AddInt(1, targetGramophone, 0);
-	}
-
-	public static void AddCheckCondition(FlatBufferBuilder builder, Offset<IGramophoneCheckCondition> checkConditionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, checkConditionOffset.Value, 0);
-	}
-
-	public static Offset<ICheckIsGramophonePlayingMusic> EndICheckIsGramophonePlayingMusic(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckIsGramophonePlayingMusic>(builder.EndTable());
-	}
-
-	public ICheckIsGramophonePlayingMusicT UnPack()
-	{
-		ICheckIsGramophonePlayingMusicT checkIsGramophonePlayingMusicT = new ICheckIsGramophonePlayingMusicT();
-		UnPackTo(checkIsGramophonePlayingMusicT);
-		return checkIsGramophonePlayingMusicT;
-	}
-
-	public void UnPackTo(ICheckIsGramophonePlayingMusicT _o)
-	{
-		_o.Type = Type;
-		_o.TargetGramophone = TargetGramophone;
-		_o.CheckCondition = (CheckCondition.HasValue ? CheckCondition.Value.UnPack() : null);
-	}
-
-	public static Offset<ICheckIsGramophonePlayingMusic> Pack(FlatBufferBuilder builder, ICheckIsGramophonePlayingMusicT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IGramophoneCheckCondition> checkConditionOffset = ((_o.CheckCondition == null) ? default(Offset<IGramophoneCheckCondition>) : IGramophoneCheckCondition.Pack(builder, _o.CheckCondition));
-		return CreateICheckIsGramophonePlayingMusic(builder, _o.Type, _o.TargetGramophone, checkConditionOffset);
 	}
 }

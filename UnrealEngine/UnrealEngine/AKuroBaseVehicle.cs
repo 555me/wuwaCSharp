@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroVehicle.KuroBaseVehicle")]
-[UnrealStructLayout(2064, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2064)]
+[UnrealStructLayout(2080, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2080)]
 public class AKuroBaseVehicle : ABaseCharacter, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 4)]

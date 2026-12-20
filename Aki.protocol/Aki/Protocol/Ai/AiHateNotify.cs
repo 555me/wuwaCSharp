@@ -13,9 +13,9 @@ public sealed class AiHateNotify : IMessage<AiHateNotify>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HateListFieldNumber = 4;
+	public const int HateListFieldNumber = 11;
 
-	private static readonly FieldCodec<AiHateEntity> _repeated_hateList_codec = FieldCodec.ForMessage<AiHateEntity>(34u, AiHateEntity.Parser);
+	private static readonly FieldCodec<AiHateEntity> _repeated_hateList_codec = FieldCodec.ForMessage<AiHateEntity>(90u, AiHateEntity.Parser);
 
 	private readonly RepeatedField<AiHateEntity> hateList_ = new RepeatedField<AiHateEntity>();
 
@@ -160,7 +160,7 @@ public sealed class AiHateNotify : IMessage<AiHateNotify>, IMessage, IEquatable<
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -134,7 +134,7 @@ public class SubLevelModel : ModelBase
 						buffer[4] = ("loadType", loadState);
 						buffer[5] = ("foreceRemove", bForceRemove);
 						buffer[6] = ("isInUnloadLevel", flag);
-						instance.Info((ELogModule)81, (ELogAuthor)3, "切换子关卡:卸载子关卡。", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)83, (ELogAuthor)3, "切换子关卡:卸载子关卡。", (ReadOnlySpan<(string, object)>)buffer);
 						val = subLevel.UnLoadPromise.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -262,12 +262,12 @@ public class SubLevelModel : ModelBase
 	{
 		if (PreloadLevelMap.ContainsKey(path))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[GameModeModel.AddPreloadSubLevel] 重复添加预加载的Level，因为存在于this.PreloadLevelMap中", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[GameModeModel.AddPreloadSubLevel] 重复添加预加载的Level，因为存在于this.PreloadLevelMap中", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			return null;
 		}
 		if (SubLevelMap.ContainsKey(path))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[GameModeModel.AddPreloadSubLevel] 重复添加预加载Level，因为存在于SubLevelMap中", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[GameModeModel.AddPreloadSubLevel] 重复添加预加载Level，因为存在于SubLevelMap中", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			return null;
 		}
 		SubLevel subLevel = new SubLevel(path, visibleAfterLoad: false);
@@ -315,7 +315,7 @@ public class SubLevelModel : ModelBase
 	{
 		if (SubLevelMap.ContainsKey(path))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[GameModeModel.AddSubLevel] 重复添加子关卡。", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[GameModeModel.AddSubLevel] 重复添加子关卡。", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			return null;
 		}
 		SubLevel subLevel = new SubLevel(path, visibleAfterLoad);
@@ -353,7 +353,7 @@ public class SubLevelModel : ModelBase
 	{
 		if (SubLevelMap.ContainsKey(level.Path))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[GameModeModel.AddSubLevelInstance] 重复添加子关卡。", new ReadOnlySpan<(string, object)>(("Path", (object)level.Path)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[GameModeModel.AddSubLevelInstance] 重复添加子关卡。", new ReadOnlySpan<(string, object)>(("Path", (object)level.Path)));
 			return false;
 		}
 		SubLevelMap[level.Path] = level;

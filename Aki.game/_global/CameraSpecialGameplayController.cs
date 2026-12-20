@@ -36,12 +36,23 @@ public class CameraSpecialGameplayController : CameraControllerBase
 
 	public void EnterSpecialGameplayController(int gameplayId, float blendInTime = 0f, EViewTargetBlendFunction blendFunction = (EViewTargetBlendFunction)0, TsBaseCharacter? character = null, PhotoCameraType? defaultPhotoMode = null, PhotoCameraLensState? pendingPhotoLens = null)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		CurrentGameplay?.OnDestroy();
+		CurrentGameplay = null;
+		CurrentGameplayId = null;
 		if (CameraActor == null)
 		{
 			CameraActor = CameraController.Instance.SpawnCameraActor();
 		}
-		CameraController.Instance.SetViewTarget((AActor?)(object)CameraActor, "EnterSpecialGameplayController", blendInTime, blendFunction, 0f, false, false, Camera.CameraModel.CameraName);
+		if (gameplayId == 5)
+		{
+			CameraController.Instance.SetViewTarget((AActor?)(object)CameraActor, "EnterSpecialGameplayController", blendInTime, blendFunction, 0f, true, false, Camera.CameraModel.CameraName);
+		}
+		else
+		{
+			CameraController.Instance.SetViewTarget((AActor?)(object)CameraActor, "EnterSpecialGameplayController", blendInTime, blendFunction, 0f, false, false, Camera.CameraModel.CameraName);
+		}
 		if (SpecialGameplayCamera.GameplayMap.ContainsKey(gameplayId))
 		{
 			CurrentGameplay = SpecialGameplayCamera.GameplayMap[gameplayId]();
@@ -64,11 +75,13 @@ public class CameraSpecialGameplayController : CameraControllerBase
 		Unlock(this);
 	}
 
-	public void ExitSpecialGameplayController(float blendOutTime = 0f)
+	public void ExitSpecialGameplayController(float blendOutTime = 0f, bool useLastCameraCache = false)
 	{
-		if (((UnrealObject)Camera.CameraActor).IsValid())
+		CameraModelInstance cameraModel = CameraModel;
+		ACameraActor val = cameraModel?.FightCamera?.DisplayComponent?.CameraActor;
+		if (val != null && ((UnrealObject)val).IsValid())
 		{
-			CameraController.Instance.SetViewTarget((AActor?)(object)Camera.CameraActor, "ExitSpecialGameplayController", blendOutTime, (EViewTargetBlendFunction)0, 0f, false, false, Camera.CameraModel.CameraName);
+			CameraController.Instance.SetViewTarget((AActor?)(object)val, "ExitSpecialGameplayController", blendOutTime, (EViewTargetBlendFunction)0, 0f, useLastCameraCache, useLastCameraCache, cameraModel.CameraName);
 		}
 		if (CameraActor != null)
 		{

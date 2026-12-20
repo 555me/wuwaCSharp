@@ -411,7 +411,7 @@ public class BattleHonamiStoryRoleItem : UiPanelBase
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
 		if (!roleConfig.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)284, (ELogAuthor)49, "拾取提示角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)roleId)));
+			Log.Instance.Warn((ELogModule)287, (ELogAuthor)49, "拾取提示角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)roleId)));
 			OnAfterHideCallback?.Invoke();
 			return;
 		}

@@ -52,7 +52,7 @@ public class FurnitureAtmosphereLevelItem : UiPanelBase
 			Nullable val = SpringManorConfig.Instance?.GetLevelConfigById(Data.Level);
 			if (!val.HasValue)
 			{
-				Log.Instance.Error((ELogModule)321, (ELogAuthor)91, $"获取不到等级配置！{Data.Level}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)324, (ELogAuthor)91, $"获取不到等级配置！{Data.Level}", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			MathUtils instance = MathUtils.Instance;

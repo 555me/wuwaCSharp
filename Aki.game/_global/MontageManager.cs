@@ -43,6 +43,22 @@ public class MontageManager : IClear
 
 	private readonly Queue<Action> CallbackQueue = new Queue<Action>(4);
 
+	private int LoopCtrlHandleId;
+
+	private bool LoopCtrlIsThreeSection;
+
+	private int LoopCtrlRepeatTimes;
+
+	private int LoopCtrlRepeatPlayed;
+
+	private float LoopCtrlLastPos;
+
+	private float LoopCtrlDurationMs;
+
+	private float LoopCtrlElapsedMs;
+
+	private bool LoopCtrlEnded;
+
 	private UAnimInstance AnimInst => AnimComp.MainAnimInstance;
 
 	public UAnimMontage? GetPlayingMontage()
@@ -69,7 +85,7 @@ public class MontageManager : IClear
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("pbDataId", EntityHandle?.PbDataId);
-			instance.Error((ELogModule)187, (ELogAuthor)27, "[Montage] NeedQueue true when clear", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)190, (ELogAuthor)27, "[Montage] NeedQueue true when clear", new ReadOnlySpan<(string, object)>(in reference));
 			NeedQueue = false;
 		}
 		UnsubscribeMontageEvents();
@@ -91,6 +107,7 @@ public class MontageManager : IClear
 		OnEnd = null;
 		OnBlendOut = null;
 		BlinkCurveOwnerHandleId = null;
+		ResetLoopControl();
 		CallbackQueue.Clear();
 	}
 
@@ -121,7 +138,7 @@ public class MontageManager : IClear
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("pbDataId", EntityHandle.PbDataId);
 			buffer[1] = ("EntityId", ((ObjectBase)EntityHandle.Entity).Id);
-			instance.Error((ELogModule)187, (ELogAuthor)27, "[Montage] 播放蒙太奇嵌套", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 播放蒙太奇嵌套", (ReadOnlySpan<(string, object)>)buffer);
 			return -1;
 		}
 		NeedQueue = true;
@@ -168,10 +185,10 @@ public class MontageManager : IClear
 		{
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
-			buffer2[0] = ("ELogModule", (object)(ELogModule)187);
+			buffer2[0] = ("ELogModule", (object)(ELogModule)190);
 			buffer2[1] = ("ELogAuthor", (object)(ELogAuthor)27);
 			buffer2[2] = ("pbDataId", EntityHandle.PbDataId);
-			instance2.Error((ELogModule)187, (ELogAuthor)27, "[Montage] 实体播放蒙太奇路径和资产都为空", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 实体播放蒙太奇路径和资产都为空", (ReadOnlySpan<(string, object)>)buffer2);
 			ClearAndDoCallback();
 			NeedQueue = false;
 			while (!CallbackQueue.Empty)
@@ -224,7 +241,14 @@ public class MontageManager : IClear
 				if (AnimInst.Montage_Play(CurrentMontage, 1f, (EMontagePlayReturnType)0, num.GetValueOrDefault(), param.KeepOtherMontage != true) > 0f)
 				{
 					UpdateDelayEndTimer(param.Duration, EStopMethod.WaitNextEndSection);
-					UpdateLoopState(param.IsLoop);
+					if (param.LoopControl != null)
+					{
+						InitLoopControl(handleId, param.LoopControl);
+					}
+					else
+					{
+						UpdateLoopState(param.IsLoop);
+					}
 					if (inheritedMontage == null)
 					{
 						SubscribeMontageEvents();
@@ -502,11 +526,11 @@ public class MontageManager : IClear
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
-			buffer[0] = ("ELogModule", (object)(ELogModule)187);
+			buffer[0] = ("ELogModule", (object)(ELogModule)190);
 			buffer[1] = ("ELogAuthor", (object)(ELogAuthor)27);
 			buffer[2] = ("montage", CurrentMontage);
 			buffer[3] = ("pbDataId", EntityHandle.PbDataId);
-			instance.Error((ELogModule)187, (ELogAuthor)27, "[Montage] 蒙太奇片段不合法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 蒙太奇片段不合法", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (isLoop == true)
 		{
@@ -593,6 +617,7 @@ public class MontageManager : IClear
 		bool num = CurrentMontage == null && string.IsNullOrEmpty(CurrentMontagePath);
 		LoadHandleId = -1;
 		Duration = 0f;
+		ResetLoopControl();
 		CurrentMontage = null;
 		CurrentMontagePath = null;
 		Action<UAnimMontage?> onPlayCallback = OnPlay;
@@ -674,7 +699,7 @@ public class MontageManager : IClear
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("group", Group);
 			buffer[1] = ("pbDataId", EntityHandle.PbDataId);
-			instance.Error((ELogModule)187, (ELogAuthor)27, "[Montage] 未知的PerformGroup", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 未知的PerformGroup", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		USkeleton val = AnimComp?.GetSkeleton();
@@ -715,15 +740,169 @@ public class MontageManager : IClear
 				buffer2[2] = ("group", Group);
 				buffer2[3] = ("slotGroup", slotGroupName);
 				buffer2[4] = ("pbDataId", EntityHandle.PbDataId);
-				instance2.Error((ELogModule)187, (ELogAuthor)27, "[Montage] 蒙太奇Slot不属于目标SlotGroup", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 蒙太奇Slot不属于目标SlotGroup", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 		}
 		return true;
 	}
 
+	private void ScanSections(UAnimMontage montage, out bool hasLoop, out bool hasDefault)
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		hasLoop = false;
+		hasDefault = false;
+		TArray<FCompositeSection> compositeSections = montage.CompositeSections;
+		int num = compositeSections.Num();
+		for (int i = 0; i < num; i++)
+		{
+			FName sectionName = compositeSections.Get(i).SectionName;
+			if (sectionName.Equals(CharacterNameDefines.Instance.LOOP_SECTION))
+			{
+				hasLoop = true;
+				break;
+			}
+			if (sectionName.Equals(CharacterNameDefines.Instance.DEFAULT_SECTION_NAME))
+			{
+				hasDefault = true;
+				break;
+			}
+		}
+	}
+
+	private void ResetLoopControl()
+	{
+		LoopCtrlHandleId = 0;
+		LoopCtrlIsThreeSection = false;
+		LoopCtrlRepeatTimes = 0;
+		LoopCtrlRepeatPlayed = 0;
+		LoopCtrlLastPos = 0f;
+		LoopCtrlDurationMs = 0f;
+		LoopCtrlElapsedMs = 0f;
+		LoopCtrlEnded = false;
+	}
+
+	private void InitLoopControl(int handleId, IMontageLoopControl control)
+	{
+		ResetLoopControl();
+		ScanSections(CurrentMontage, out var hasLoop, out var hasDefault);
+		int valueOrDefault = control.RepeatTimes.GetValueOrDefault();
+		float valueOrDefault2 = control.LoopDurationSec.GetValueOrDefault();
+		if (hasLoop)
+		{
+			if (valueOrDefault != 0)
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("montage", CurrentMontage);
+				buffer[1] = ("repeatTimes", valueOrDefault);
+				buffer[2] = ("pbDataId", EntityHandle?.PbDataId);
+				instance.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 三段式蒙太奇配置了RepeatTimes，按完整播一次处理", (ReadOnlySpan<(string, object)>)buffer);
+				UpdateLoopState(false);
+			}
+			else if (valueOrDefault2 == 0f)
+			{
+				UpdateLoopState(false);
+			}
+			else
+			{
+				UpdateLoopState(true);
+				if (valueOrDefault2 > 0f)
+				{
+					LoopCtrlHandleId = handleId;
+					LoopCtrlIsThreeSection = true;
+					LoopCtrlDurationMs = valueOrDefault2 * 1000f;
+				}
+			}
+		}
+		else if (hasDefault)
+		{
+			if (valueOrDefault2 != 0f)
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+				buffer2[0] = ("montage", CurrentMontage);
+				buffer2[1] = ("loopDuration", valueOrDefault2);
+				buffer2[2] = ("pbDataId", EntityHandle?.PbDataId);
+				instance2.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 单段式蒙太奇配置了LoopDuration，按播一次处理", (ReadOnlySpan<(string, object)>)buffer2);
+				UpdateLoopState(false);
+				return;
+			}
+			if (valueOrDefault == 0 || valueOrDefault == 1)
+			{
+				UpdateLoopState(false);
+				return;
+			}
+			UpdateLoopState(true);
+			if (valueOrDefault > 1)
+			{
+				LoopCtrlHandleId = handleId;
+				LoopCtrlIsThreeSection = false;
+				LoopCtrlRepeatTimes = valueOrDefault;
+				LoopCtrlRepeatPlayed = 0;
+				LoopCtrlLastPos = AnimInst.Montage_GetPosition(CurrentMontage);
+			}
+		}
+		else
+		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("montage", CurrentMontage);
+			buffer3[1] = ("pbDataId", EntityHandle?.PbDataId);
+			instance3.Error((ELogModule)190, (ELogAuthor)27, "[Montage] 循环控制：蒙太奇既无Loop也无Default片段", (ReadOnlySpan<(string, object)>)buffer3);
+		}
+	}
+
+	private void TickLoopControl(float delta)
+	{
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		if (LoopCtrlHandleId == 0 || LoopCtrlEnded || LoopCtrlHandleId != HandleId || !ObjectUtils.IsValid((UObject)(object)CurrentMontage) || AnimComp?.MainAnimInstance == null)
+		{
+			return;
+		}
+		if (LoopCtrlIsThreeSection)
+		{
+			FName val = AnimInst.Montage_GetCurrentSection(CurrentMontage);
+			if (val.Equals(CharacterNameDefines.Instance.LOOP_SECTION))
+			{
+				LoopCtrlElapsedMs += delta;
+				if (LoopCtrlElapsedMs >= LoopCtrlDurationMs)
+				{
+					LoopCtrlEnded = true;
+					StopMontage(new IStopMontageParam
+					{
+						HandleId = HandleId,
+						Method = EStopMethod.BlendToEndSection
+					});
+				}
+			}
+		}
+		else
+		{
+			float num = AnimInst.Montage_GetPosition(CurrentMontage);
+			if (num + 0.0001f < LoopCtrlLastPos)
+			{
+				LoopCtrlRepeatPlayed++;
+			}
+			LoopCtrlLastPos = num;
+			if (LoopCtrlRepeatPlayed + 1 >= LoopCtrlRepeatTimes)
+			{
+				LoopCtrlEnded = true;
+				AnimInst.Montage_SetNextSection(CharacterNameDefines.Instance.DEFAULT_SECTION_NAME, CharacterNameDefines.Instance.NULL_SECTION, CurrentMontage);
+			}
+		}
+	}
+
 	public void OnTick(float delta)
 	{
+		TickLoopControl(delta);
 		if (!(Duration <= 0f))
 		{
 			Duration -= delta;

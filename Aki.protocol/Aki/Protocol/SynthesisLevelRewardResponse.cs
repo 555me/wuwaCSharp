@@ -11,11 +11,11 @@ public sealed class SynthesisLevelRewardResponse : IMessage<SynthesisLevelReward
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 4;
+	public const int CodeFieldNumber = 1;
 
 	private ErrorCode code_;
 
-	public const int LevelInfoFieldNumber = 10;
+	public const int LevelInfoFieldNumber = 3;
 
 	private SynthesisLevelInfo levelInfo_;
 
@@ -153,12 +153,12 @@ public sealed class SynthesisLevelRewardResponse : IMessage<SynthesisLevelReward
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Code);
 		}
 		if (levelInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)LevelInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class SynthesisLevelRewardResponse : IMessage<SynthesisLevelReward
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 26u:
 				if (levelInfo_ == null)
 				{
 					LevelInfo = new SynthesisLevelInfo();

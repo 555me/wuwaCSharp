@@ -67,7 +67,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 				}
 				catch (Exception item)
 				{
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 等待编队加载异常", new ReadOnlySpan<(string, object)>(("error", (object)item)));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 等待编队加载异常", new ReadOnlySpan<(string, object)>(("error", (object)item)));
 					plotFormationMemory.FinishRestore("PlotFormationMemory.Restore");
 				}
 			}
@@ -139,7 +139,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 		}
 		if (GameModeModel.Instance.IsMulti)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 跳过：联机下不启用", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 跳过：联机下不启用", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -156,12 +156,12 @@ public class PlotFormationMemory : IStaticVariableResetter
 				sceneTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
 				if (sceneTeamItem != null)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 编队中无主角，降级保留当前控制角色", new ReadOnlySpan<(string, object)>(("keepCreatureDataId", (object)sceneTeamItem.GetCreatureDataId())));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 编队中无主角，降级保留当前控制角色", new ReadOnlySpan<(string, object)>(("keepCreatureDataId", (object)sceneTeamItem.GetCreatureDataId())));
 				}
 			}
 			if (sceneTeamItem == null)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 无主角且无当前控制角色，放弃优化", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 无主角且无当前控制角色，放弃优化", default(ReadOnlySpan<(string, object)>));
 				TryCloseMask("PlotFormationMemory.Enter");
 				return;
 			}
@@ -172,13 +172,13 @@ public class PlotFormationMemory : IStaticVariableResetter
 				return;
 			}
 			long waitCreatureDataId = sceneTeamItem.GetCreatureDataId();
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 保留角色实体未就绪，等待加载后收缩", new ReadOnlySpan<(string, object)>(("keepCreatureDataId", (object)waitCreatureDataId)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 保留角色实体未就绪，等待加载后收缩", new ReadOnlySpan<(string, object)>(("keepCreatureDataId", (object)waitCreatureDataId)));
 			EnterWaitTask = WaitEntityTask.Create("PlotFormationMemory.Enter", new List<long> { waitCreatureDataId }, (bool? result) =>
 			{
 				EnterWaitTask = null;
 				if (!PlotModel.Instance.IsInPlot)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 等待保留角色实体期间剧情已结束，放弃收缩", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 等待保留角色实体期间剧情已结束，放弃收缩", default(ReadOnlySpan<(string, object)>));
 					TryCloseMask("PlotFormationMemory.Enter");
 				}
 				else
@@ -193,7 +193,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("keepCreatureDataId", waitCreatureDataId);
 						buffer[1] = ("result", result);
-						instance.Warn((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 保留角色实体加载失败/超时，放弃优化", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 保留角色实体加载失败/超时，放弃优化", (ReadOnlySpan<(string, object)>)buffer);
 						TryCloseMask("PlotFormationMemory.Enter");
 					}
 					else
@@ -222,7 +222,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("keepCreatureDataId", creatureDataId);
 			buffer[1] = ("currentCreatureDataId", getCurrentTeamItem?.GetCreatureDataId());
-			instance.Warn((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 切换保留角色失败，放弃优化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 切换保留角色失败，放弃优化", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		List<long> list = new List<long>();
@@ -252,7 +252,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 		WorldController.Instance.ForceGarbageCollection(bFullPurge: true);
 		PlotModel.Instance.IsFormationMemoryOptimized = true;
 		PlotModel.Instance.IsFormationMemoryShrunk = true;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 进入完成", new ReadOnlySpan<(string, object)>(("keepCreatureDataId", (object)creatureDataId)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 进入完成", new ReadOnlySpan<(string, object)>(("keepCreatureDataId", (object)creatureDataId)));
 	}
 
 	public void EnsureMaskBeforePlotEnd()
@@ -269,17 +269,17 @@ public class PlotFormationMemory : IStaticVariableResetter
 		{
 			EnterWaitTask.Cancel();
 			EnterWaitTask = null;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 剧情结束时仍在等待保留角色实体，取消等待并收幕", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 剧情结束时仍在等待保留角色实体，取消等待并收幕", default(ReadOnlySpan<(string, object)>));
 			TryCloseMask("PlotFormationMemory.Restore.EnterWaitCancel");
 			PlotModel.Instance.FormationMemoryNeedMask = false;
 		}
 		else if (PlotModel.Instance.IsFormationMemoryOptimized)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] Restore 开始：请求服务端编队快照", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] Restore 开始：请求服务端编队快照", default(ReadOnlySpan<(string, object)>));
 			PlotModel.Instance.IsFormationMemoryOptimized = false;
 			TryOpenMask(PlotModel.Instance.FormationMemoryNeedMask, "PlotFormationMemory.Restore");
 			SceneGroupDataAndCurFormationEntityRequest val = SceneGroupDataAndCurFormationEntityRequest.Create();
-			Net.Instance.Call((ERequestMessageId)26969, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)16481, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -303,7 +303,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("errorCode", (response != null) ? new Nullable(response.ErrorCode) : ((Nullable)null));
-			instance.Error((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 还原编队请求失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 还原编队请求失败", new ReadOnlySpan<(string, object)>(in reference));
 			FinishRestore("PlotFormationMemory.Restore");
 			PlotModel.Instance.IsFormationMemoryShrunk = false;
 			return;
@@ -316,7 +316,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 				EntityHandle entityHandle = CreatureController.Instance.CreateEntity(curFormationRoleEntity, "PlotFormationMemory.Restore");
 				if (entityHandle == null)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 还原时实体创建失败，跳过该角色", new ReadOnlySpan<(string, object)>(("creatureDataId", (object)id)));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 还原时实体创建失败，跳过该角色", new ReadOnlySpan<(string, object)>(("creatureDataId", (object)id)));
 				}
 				else
 				{
@@ -331,13 +331,13 @@ public class PlotFormationMemory : IStaticVariableResetter
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("entityCount", response.CurFormationRoleEntitys.Count);
 		buffer[1] = ("playerCount", list.Count);
-		instance2.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] Restore 服务端快照已应用", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] Restore 服务端快照已应用", (ReadOnlySpan<(string, object)>)buffer);
 		Nullable val = SceneTeamModel.Instance.LoadTeamPromise?.Promise;
 		if (val.HasValue)
 		{
 			RestoreTimeoutHandle = TimerSystem.RealTimeInstance.Delay((TTimerAction)((float _) =>
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 等待编队加载超时，强制收幕", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 等待编队加载超时，强制收幕", default(ReadOnlySpan<(string, object)>));
 				FinishRestore("PlotFormationMemory.Restore.Timeout");
 			}), 15000f, (Stat)null, "PlotFormationMemory.Restore", true, 1f);
 			UniTaskExtensions.Forget(WaitTeamLoadedThenCloseMask(val.Value));
@@ -346,7 +346,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 		{
 			FinishRestore("PlotFormationMemory.Restore");
 		}
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 还原编队完成", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 还原编队完成", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void FinishRestore(string reason)
@@ -438,7 +438,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 		{
 			LevelLoadingController.Instance.OpenLoading(ELoadingReason.PlotFormationMemory, ELoadingPerform.CameraFade, context, null, 0);
 			MaskOpened = true;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 开幕（CameraFade 计数+1）", new ReadOnlySpan<(string, object)>(("context", (object)context)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 开幕（CameraFade 计数+1）", new ReadOnlySpan<(string, object)>(("context", (object)context)));
 		}
 	}
 
@@ -448,7 +448,7 @@ public class PlotFormationMemory : IStaticVariableResetter
 		{
 			LevelLoadingController.Instance.CloseLoading(ELoadingReason.PlotFormationMemory, context);
 			MaskOpened = false;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[编队内存优化] 收幕（CameraFade 计数-1）", new ReadOnlySpan<(string, object)>(("context", (object)context)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[编队内存优化] 收幕（CameraFade 计数-1）", new ReadOnlySpan<(string, object)>(("context", (object)context)));
 		}
 	}
 

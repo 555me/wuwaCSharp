@@ -96,7 +96,7 @@ public class PinballSettleResultStrategyBase : IPinballSettleResultStrategy
 		Nullable pinballLevelConfigById = PinballConfig.Instance.GetPinballLevelConfigById(levelId);
 		if (!pinballLevelConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("LevelId", (object)levelId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("LevelId", (object)levelId)));
 			return;
 		}
 		PinballLevelConfig value = pinballLevelConfigById.Value;

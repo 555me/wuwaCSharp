@@ -1218,7 +1218,7 @@ public class MatchThreePieceView : UiPanelBase
 						{
 							if (matchThreePieceView.Pos.Row == 0 && matchThreePieceView.Pos.Col == 0)
 							{
-								Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[PlayRestartCleanAsync] Clean 动画未收到 On 事件，动画结束后兜底刷新棋子", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[PlayRestartCleanAsync] Clean 动画未收到 On 事件，动画结束后兜底刷新棋子", default(ReadOnlySpan<(string, object)>));
 							}
 							matchThreePieceView.RestartCleanOnReceived = true;
 							UniTaskExtensions.Forget(matchThreePieceView.ApplyRestartCleanPieceAsync(piece, _003Cversion_003E5__2, _003Cgate_003E5__3));
@@ -1900,7 +1900,7 @@ public class MatchThreePieceView : UiPanelBase
 			if (PlayingHint)
 			{
 				Hinting = false;
-				Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "[StartHint] 棋子单元模板上没配 Tip 序列，交换提示不播", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
+				Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "[StartHint] 棋子单元模板上没配 Tip 序列，交换提示不播", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
 			}
 			else
 			{

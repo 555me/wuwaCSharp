@@ -76,7 +76,7 @@ public class RogueBattleController : UiControllerBase
 						}
 					}
 					val.Index = formationIndex;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24365, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25778, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -96,7 +96,7 @@ public class RogueBattleController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0 && (int)val3.ErrorCode != 1500154)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)23844);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)22126);
 					}
 					else
 					{
@@ -251,7 +251,7 @@ public class RogueBattleController : UiControllerBase
 						}
 					}
 					val2.Index = formationIndex;
-					val = Net.Instance.CallAsync((ERequestMessageId)24365, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25778, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -261,7 +261,7 @@ public class RogueBattleController : UiControllerBase
 					}
 					goto IL_0205;
 				}
-				Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "没有找到阵型数据", new ReadOnlySpan<(string, object)>(("Index:", (object)formationIndex)));
+				Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "没有找到阵型数据", new ReadOnlySpan<(string, object)>(("Index:", (object)formationIndex)));
 				goto end_IL_0007;
 				IL_0205:
 				RogueResChangeFormationResponse val3 = (RogueResChangeFormationResponse)val.GetResult();
@@ -269,7 +269,7 @@ public class RogueBattleController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0 && (int)val3.ErrorCode != 1500154)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)23844);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)22126);
 					}
 					else
 					{
@@ -339,7 +339,7 @@ public class RogueBattleController : UiControllerBase
 				if (num != 0)
 				{
 					RogueResGotoNextRoomRequest val = RogueResGotoNextRoomRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22010, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21785, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -357,7 +357,7 @@ public class RogueBattleController : UiControllerBase
 				RogueResGotoNextRoomResponse val3 = (RogueResGotoNextRoomResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)16110);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)18543);
 				}
 			}
 			catch (Exception exception)
@@ -431,7 +431,7 @@ public class RogueBattleController : UiControllerBase
 				RogueResOption optionDataById = RogueBattleModel.Instance.GetOptionDataById(bindId);
 				if (optionDataById == null)
 				{
-					Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "没有肉鸽界面数据!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "没有肉鸽界面数据!", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -443,7 +443,7 @@ public class RogueBattleController : UiControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("BindId:", bindId);
 						buffer[1] = ("Data:", optionDataById);
-						instance.Info((ELogModule)218, (ELogAuthor)35, "肉鸽选择界面数据:", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)221, (ELogAuthor)35, "肉鸽选择界面数据:", (ReadOnlySpan<(string, object)>)buffer);
 						val = UiManager.Instance.OpenViewAsync(viewNameByGainType.Value, bindId).GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -525,7 +525,7 @@ public class RogueBattleController : UiControllerBase
 				{
 					RogueResOpDoneRequest val = RogueResOpDoneRequest.Create();
 					val.ClientSelectId = index;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27894, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22248, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -545,7 +545,7 @@ public class RogueBattleController : UiControllerBase
 				{
 					if ((int)val3.ErrCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)16584);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)17798);
 					}
 					EventSystem.Instance.Emit(EEventName.RogueBattleSelectOption);
 				}
@@ -616,7 +616,7 @@ public class RogueBattleController : UiControllerBase
 				{
 					RogueResSwitchFormationRequest val = RogueResSwitchFormationRequest.Create();
 					val.Index = index;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27031, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16834, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -634,7 +634,7 @@ public class RogueBattleController : UiControllerBase
 				RogueResSwitchFormationResponse val3 = (RogueResSwitchFormationResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0 && (int)val3.ErrorCode != 1500154)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)22098);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)15509);
 				}
 			}
 			catch (Exception exception)
@@ -672,22 +672,22 @@ public class RogueBattleController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28115, (Action<IMessage, CallbackStatus>)OnRogueRoomInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)28509, (Action<IMessage, CallbackStatus>)OnRogueResInstOptionsUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29404, (Action<IMessage, CallbackStatus>)OnRogueResGainDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)27121, (Action<IMessage, CallbackStatus>)OnRogueResElementUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21609, (Action<IMessage, CallbackStatus>)OnRogueResRoleBondUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28455, (Action<IMessage, CallbackStatus>)OnRogueResFormationUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17621, (Action<IMessage, CallbackStatus>)OnRogueRoomInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)22593, (Action<IMessage, CallbackStatus>)OnRogueResInstOptionsUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19168, (Action<IMessage, CallbackStatus>)OnRogueResGainDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25962, (Action<IMessage, CallbackStatus>)OnRogueResElementUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26110, (Action<IMessage, CallbackStatus>)OnRogueResRoleBondUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21662, (Action<IMessage, CallbackStatus>)OnRogueResFormationUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28115);
-		Net.Instance.UnRegister((ENotifyMessageId)28509);
-		Net.Instance.UnRegister((ENotifyMessageId)29404);
-		Net.Instance.UnRegister((ENotifyMessageId)27121);
-		Net.Instance.UnRegister((ENotifyMessageId)21609);
-		Net.Instance.UnRegister((ENotifyMessageId)28455);
+		Net.Instance.UnRegister((ENotifyMessageId)17621);
+		Net.Instance.UnRegister((ENotifyMessageId)22593);
+		Net.Instance.UnRegister((ENotifyMessageId)19168);
+		Net.Instance.UnRegister((ENotifyMessageId)25962);
+		Net.Instance.UnRegister((ENotifyMessageId)26110);
+		Net.Instance.UnRegister((ENotifyMessageId)21662);
 	}
 
 	protected override void OnAddEvents()
@@ -890,7 +890,7 @@ public class RogueBattleController : UiControllerBase
 		case 2:
 			return EUiViewName.RogueBattlePhantomSelectView;
 		default:
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "当前增益类型没有对应的界面数据", new ReadOnlySpan<(string, object)>(("type", (object)((object)type/*cast due to constrained. prefix*/).ToString())));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "当前增益类型没有对应的界面数据", new ReadOnlySpan<(string, object)>(("type", (object)((object)type/*cast due to constrained. prefix*/).ToString())));
 			return null;
 		}
 	}

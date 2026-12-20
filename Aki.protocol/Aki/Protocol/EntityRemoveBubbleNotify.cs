@@ -11,7 +11,7 @@ public sealed class EntityRemoveBubbleNotify : IMessage<EntityRemoveBubbleNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
@@ -151,15 +151,15 @@ public sealed class EntityRemoveBubbleNotify : IMessage<EntityRemoveBubbleNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(EntityId);
+		}
 		if (ActionGuid.Length != 0)
 		{
 			output.WriteRawTag((byte)74);
 			output.WriteString(ActionGuid);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityRemoveBubbleNotify : IMessage<EntityRemoveBubbleNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 56u:
+				EntityId = input.ReadInt64();
+				break;
 			case 74u:
 				ActionGuid = input.ReadString();
-				break;
-			case 112u:
-				EntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct ISetRegionConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetRegionConfig GetRootAsISetRegionConfig(ByteBuffer _bb)
 	{
 		return GetRootAsISetRegionConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ISetRegionConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetRegionConfig> CreateISetRegionConfig(FlatBufferBuilder builder, ERegionConfigType Type = ERegionConfigType.Mpc)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISetRegionConfig(builder);
-	}
-
-	public static void StartISetRegionConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERegionConfigType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISetRegionConfig> EndISetRegionConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetRegionConfig>(builder.EndTable());
-	}
-
-	public ISetRegionConfigT UnPack()
-	{
-		ISetRegionConfigT setRegionConfigT = new ISetRegionConfigT();
-		UnPackTo(setRegionConfigT);
-		return setRegionConfigT;
-	}
-
-	public void UnPackTo(ISetRegionConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISetRegionConfig> Pack(FlatBufferBuilder builder, ISetRegionConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetRegionConfig(builder, _o.Type);
 	}
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,7 +10,7 @@ public struct ResonantChain : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ActivateConsumeCache;
+	private Dictionary<int, int>? ActivateConsumeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -390,13 +389,7 @@ public struct ResonantChain : IFlatbufferObject
 	{
 		if (ActivateConsumeCache == null)
 		{
-			ActivateConsumeCache = ActivateConsumeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ActivateConsumeCache = ActivateConsumeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetActivateConsumeFrozenDict()
-	{
-		EnsureActivateConsumeCacheIfNeeded();
-		return ActivateConsumeCache;
 	}
 }

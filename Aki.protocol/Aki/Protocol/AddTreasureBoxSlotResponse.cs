@@ -11,11 +11,11 @@ public sealed class AddTreasureBoxSlotResponse : IMessage<AddTreasureBoxSlotResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 5;
+	public const int CodeFieldNumber = 1;
 
 	private ErrorCode code_;
 
-	public const int TreasureBoxSlotInfoFieldNumber = 12;
+	public const int TreasureBoxSlotInfoFieldNumber = 4;
 
 	private TreasureBoxSlotInfo treasureBoxSlotInfo_;
 
@@ -153,12 +153,12 @@ public sealed class AddTreasureBoxSlotResponse : IMessage<AddTreasureBoxSlotResp
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Code);
 		}
 		if (treasureBoxSlotInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)TreasureBoxSlotInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class AddTreasureBoxSlotResponse : IMessage<AddTreasureBoxSlotResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 8u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 34u:
 				if (treasureBoxSlotInfo_ == null)
 				{
 					TreasureBoxSlotInfo = new TreasureBoxSlotInfo();

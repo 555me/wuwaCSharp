@@ -24,6 +24,10 @@ public class RoleMorphController : UiControllerBase
 		{
 			5021,
 			() => new RoleMorphGuYingXiongKaiHandle()
+		},
+		{
+			5073,
+			() => new RoleMorphGrandCannonHandle()
 		}
 	};
 
@@ -76,6 +80,7 @@ public class RoleMorphController : UiControllerBase
 			if (num2.HasValue && HandleMap.TryGetValue(num2.Value, out Func<RoleMorphHandleBase> value))
 			{
 				CurMorphHandle = value();
+				CurMorphHandle.InitRoleData(curRoleData);
 				CurMorphHandle.BeginMorph();
 			}
 		}

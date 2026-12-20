@@ -21,11 +21,6 @@ public struct ILevelAIBehaviourBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevelAIBehaviourBase GetRootAsILevelAIBehaviourBase(ByteBuffer _bb)
 	{
 		return GetRootAsILevelAIBehaviourBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ILevelAIBehaviourBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevelAIBehaviourBase> CreateILevelAIBehaviourBase(FlatBufferBuilder builder, ELevelAIBehaviourType Type = ELevelAIBehaviourType.Spline)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILevelAIBehaviourBase(builder);
-	}
-
-	public static void StartILevelAIBehaviourBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELevelAIBehaviourType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILevelAIBehaviourBase> EndILevelAIBehaviourBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevelAIBehaviourBase>(builder.EndTable());
-	}
-
-	public ILevelAIBehaviourBaseT UnPack()
-	{
-		ILevelAIBehaviourBaseT levelAIBehaviourBaseT = new ILevelAIBehaviourBaseT();
-		UnPackTo(levelAIBehaviourBaseT);
-		return levelAIBehaviourBaseT;
-	}
-
-	public void UnPackTo(ILevelAIBehaviourBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILevelAIBehaviourBase> Pack(FlatBufferBuilder builder, ILevelAIBehaviourBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILevelAIBehaviourBase(builder, _o.Type);
 	}
 }

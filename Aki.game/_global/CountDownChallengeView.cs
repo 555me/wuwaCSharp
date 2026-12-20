@@ -73,7 +73,7 @@ public class CountDownChallengeView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			if (artTextData == null || !((UnrealObject)artTextData).IsValid())
 			{
-				Log.Instance.Error((ELogModule)206, (ELogAuthor)19, "CountDownChallengeView找不到artTextData：TextData_NumB1", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)209, (ELogAuthor)19, "CountDownChallengeView找不到artTextData：TextData_NumB1", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

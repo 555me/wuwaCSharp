@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,9 +8,9 @@ public struct BattlePassReward : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FreeRewardCache;
+	private Dictionary<int, int>? FreeRewardCache;
 
-	private FrozenDictionary<int, int>? PayRewardCache;
+	private Dictionary<int, int>? PayRewardCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -201,7 +200,7 @@ public struct BattlePassReward : IFlatbufferObject
 	{
 		if (FreeRewardCache == null)
 		{
-			FreeRewardCache = FreeRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FreeRewardCache = FreeRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -209,19 +208,7 @@ public struct BattlePassReward : IFlatbufferObject
 	{
 		if (PayRewardCache == null)
 		{
-			PayRewardCache = PayRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PayRewardCache = PayRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFreeRewardFrozenDict()
-	{
-		EnsureFreeRewardCacheIfNeeded();
-		return FreeRewardCache;
-	}
-
-	public FrozenDictionary<int, int> GetPayRewardFrozenDict()
-	{
-		EnsurePayRewardCacheIfNeeded();
-		return PayRewardCache;
 	}
 }

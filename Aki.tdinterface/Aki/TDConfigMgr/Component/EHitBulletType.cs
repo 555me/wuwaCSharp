@@ -10,5 +10,6 @@ public enum EHitBulletType
 	PlayerAttack,
 	FixedBulletId,
 	AllCharacterAttack,
-	PlayerOrThrenodianAttack
+	PlayerOrThrenodianAttack,
+	MechaAttack
 }

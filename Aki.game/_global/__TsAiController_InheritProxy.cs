@@ -20,6 +20,12 @@ public class __TsAiController_InheritProxy : TsAiController
 	{
 	}
 
+	protected unsafe override void __CPPCALL_ReceiveUnPossess_Implementation(__ReceiveUnPossess_FunctionParams* __Params)
+	{
+		APawn orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<APawn>(((__ReceiveUnPossess_FunctionParams)__Params).UnpossessedPawn);
+		base.ReceiveUnPossess_Implementation(orCreateUObjectByNativePointer);
+	}
+
 	protected override void __CPPCALL_OnStart_Implementation()
 	{
 		OnStart_Implementation();
@@ -221,25 +227,21 @@ public class __TsAiController_InheritProxy : TsAiController
 
 	protected unsafe override void __CPPCALL_检查状态机状态_Implementation(__检查状态机状态_FunctionParams* __Params)
 	{
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> states = new TArray<string>((nint)(&__Params->states), true, true);
 		__Params->__Result = 检查状态机状态_Implementation(ref states);
 		if (states != null)
 		{
-			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states));
 		}
 	}
 
 	protected unsafe override void __CPPCALL_切换状态机状态_Implementation(__切换状态机状态_FunctionParams* __Params)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> states = new TArray<string>((nint)(&__Params->states), true, true);
 		切换状态机状态_Implementation(ref states);
 		if (states != null)
 		{
-			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states));
 		}
 	}
 
@@ -271,13 +273,11 @@ public class __TsAiController_InheritProxy : TsAiController
 
 	protected unsafe override void __CPPCALL_GetDebugStateMachine_Implementation(__GetDebugStateMachine_FunctionParams* __Params)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FText> output = new TArray<FText>((nint)(&__Params->output), true, true);
 		GetDebugStateMachine_Implementation(ref output);
 		if (output != null)
 		{
-			((UnrealProxyObject)output).CopyTo((nint)(&__Params->output), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)output).CopyTo((nint)(&__Params->output));
 		}
 	}
 

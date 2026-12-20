@@ -13,15 +13,15 @@ public sealed class SceneBlockChangePush : IMessage<SceneBlockChangePush>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DownloadBlockIdFieldNumber = 2;
+	public const int DownloadBlockIdFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> downloadBlockId_ = new RepeatedField<int>();
 
-	public const int DeleteBlockIdFieldNumber = 10;
+	public const int DeleteBlockIdFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_deleteBlockId_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_deleteBlockId_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> deleteBlockId_ = new RepeatedField<int>();
 
@@ -184,12 +184,12 @@ public sealed class SceneBlockChangePush : IMessage<SceneBlockChangePush>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
+			case 64u:
+			case 66u:
 				downloadBlockId_.AddEntriesFrom(ref input, _repeated_downloadBlockId_codec);
 				break;
-			case 80u:
-			case 82u:
+			case 72u:
+			case 74u:
 				deleteBlockId_.AddEntriesFrom(ref input, _repeated_deleteBlockId_codec);
 				break;
 			}

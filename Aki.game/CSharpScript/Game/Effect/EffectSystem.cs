@@ -33,6 +33,16 @@ public class EffectSystem : Singleton, ITickable
 		}
 	}
 
+	public bool IsEffectSpawnBlocked(int entityId, string? path)
+	{
+		EffectEnvironment instance = EffectEnvironment.Instance;
+		if (instance.IsEffectSourceBlocked(entityId))
+		{
+			return !instance.IsEffectAllowedForBlockedSource(path);
+		}
+		return false;
+	}
+
 	public bool Initialize()
 	{
 		UKuroEffectSystemFunctionLibrary.SetUseDebugDrawNew(true);
@@ -68,6 +78,10 @@ public class EffectSystem : Singleton, ITickable
 
 	public int SpawnEffectWithActor(UObject worldContext, AActor? actor, string path, string reason, bool autoPlay = true, EffectContext? context = null, bool isExternalActor = true, EEffectType effectType = EEffectType.Scene)
 	{
+		if (IsEffectSpawnBlocked((context?.EntityId).GetValueOrDefault(), path))
+		{
+			return 0;
+		}
 		return KuroEffectSystemInstance.SpawnEffectWithActor(worldContext, actor, path, reason, autoPlay, context, isExternalActor, effectType);
 	}
 
@@ -98,6 +112,11 @@ public class EffectSystem : Singleton, ITickable
 
 	public int SpawnUnloopedEffect(UObject? worldContext, in Nullable transform, string? path, string reason, EffectContext? context = null, EEffectType effectType = EEffectType.Scene, Action<int>? beforeInitCallback = null, Action<ELoadEffectResult, int>? callback = null, Action<int>? beforePlayCallback = null, bool prepare = false, bool forceCreateActor = false)
 	{
+		if (IsEffectSpawnBlocked((context?.EntityId).GetValueOrDefault(), path))
+		{
+			callback?.Invoke(ELoadEffectResult.CanNotPlay, 0);
+			return 0;
+		}
 		if (path != null && EFFECT_BLACK_LIST.Contains(path))
 		{
 			return 0;
@@ -107,6 +126,11 @@ public class EffectSystem : Singleton, ITickable
 
 	public int SpawnEffect(UObject? worldContext, in Nullable transform, string? path, string reason, EffectContext? context = null, EEffectType effectType = EEffectType.Scene, Action<int>? beforeInitCallback = null, Action<ELoadEffectResult, int>? callback = null, Action<int>? beforePlayCallback = null, bool prepare = false, bool forceCreateActor = false)
 	{
+		if (IsEffectSpawnBlocked((context?.EntityId).GetValueOrDefault(), path))
+		{
+			callback?.Invoke(ELoadEffectResult.CanNotPlay, 0);
+			return 0;
+		}
 		if (path != null && EFFECT_BLACK_LIST.Contains(path))
 		{
 			return 0;
@@ -352,6 +376,11 @@ public class EffectSystem : Singleton, ITickable
 		return KuroEffectSystemInstance.GetHideOnBurstSkill(id);
 	}
 
+	public IReadOnlyCollection<int>? GetEffectHandlesFromEntity(int entityId)
+	{
+		return KuroEffectSystemInstance.GetEffectHandlesFromEntity(entityId);
+	}
+
 	public void RegisterCustomCheckOwnerFunc(int id, Func<int, bool> func)
 	{
 		KuroEffectSystemInstance.RegisterCustomCheckOwnerFunc(id, func);
@@ -359,13 +388,13 @@ public class EffectSystem : Singleton, ITickable
 
 	public void EnableNiagaraDownSampling()
 	{
-		Log.Instance.Info((ELogModule)77, (ELogAuthor)37, "Enable Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)79, (ELogAuthor)37, "Enable Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Kuro.Niagara.SystemSimulation.TickOptimizeEnable 1", (APlayerController)null);
 	}
 
 	public void DisableNiagaraDownSampling()
 	{
-		Log.Instance.Info((ELogModule)77, (ELogAuthor)37, "Disable Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)79, (ELogAuthor)37, "Disable Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Kuro.Niagara.SystemSimulation.TickOptimizeEnable 0", (APlayerController)null);
 	}
 

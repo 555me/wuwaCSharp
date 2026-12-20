@@ -103,7 +103,7 @@ public class SceneItemManipulableLevitateCastState : SceneItemManipulableCastSta
 	{
 		BeControlledEntityHoverRequest val = BeControlledEntityHoverRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(SceneItem.ActorComp.CreatureData.GetCreatureDataId());
-		Net.Instance.Call((ERequestMessageId)15955, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21125, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -114,7 +114,7 @@ public class SceneItemManipulableLevitateCastState : SceneItemManipulableCastSta
 			Nullable val3 = ((val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
 			if (!val3.HasValue || (int)val3.GetValueOrDefault() != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)27351);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16694);
 			}
 		}), 0);
 	}

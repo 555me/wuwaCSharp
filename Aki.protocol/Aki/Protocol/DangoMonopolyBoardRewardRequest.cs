@@ -13,13 +13,13 @@ public sealed class DangoMonopolyBoardRewardRequest : IMessage<DangoMonopolyBoar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 14;
 
 	private int activityId_;
 
-	public const int BoardIdsFieldNumber = 5;
+	public const int BoardIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_boardIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_boardIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> boardIds_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class DangoMonopolyBoardRewardRequest : IMessage<DangoMonopolyBoar
 		boardIds_.WriteTo(ref output, _repeated_boardIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class DangoMonopolyBoardRewardRequest : IMessage<DangoMonopolyBoar
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
+			case 80u:
+			case 82u:
 				boardIds_.AddEntriesFrom(ref input, _repeated_boardIds_codec);
 				break;
-			case 56u:
+			case 112u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

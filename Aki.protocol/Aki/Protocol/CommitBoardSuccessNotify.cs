@@ -11,7 +11,7 @@ public sealed class CommitBoardSuccessNotify : IMessage<CommitBoardSuccessNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BoardEntityIdFieldNumber = 8;
+	public const int BoardEntityIdFieldNumber = 1;
 
 	private long boardEntityId_;
 
@@ -126,7 +126,7 @@ public sealed class CommitBoardSuccessNotify : IMessage<CommitBoardSuccessNotify
 	{
 		if (BoardEntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(BoardEntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CommitBoardSuccessNotify : IMessage<CommitBoardSuccessNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

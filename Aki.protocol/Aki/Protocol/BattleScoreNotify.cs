@@ -11,11 +11,11 @@ public sealed class BattleScoreNotify : IMessage<BattleScoreNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BattleScoreConfIdFieldNumber = 9;
+	public const int BattleScoreConfIdFieldNumber = 12;
 
 	private int battleScoreConfId_;
 
-	public const int ScoreTotalFieldNumber = 2;
+	public const int ScoreTotalFieldNumber = 1;
 
 	private int scoreTotal_;
 
@@ -153,12 +153,12 @@ public sealed class BattleScoreNotify : IMessage<BattleScoreNotify>, IMessage, I
 	{
 		if (ScoreTotal != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ScoreTotal);
 		}
 		if (BattleScoreConfId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(BattleScoreConfId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BattleScoreNotify : IMessage<BattleScoreNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				ScoreTotal = input.ReadInt32();
 				break;
-			case 72u:
+			case 96u:
 				BattleScoreConfId = input.ReadInt32();
 				break;
 			}

@@ -8,5 +8,6 @@ public enum TVehicleFeature : byte
 	IMovablePlatformVehicleFeature,
 	IMovementVehicleFeature,
 	IPerformanceVehicleFeature,
+	IRoleRideAnimVehicleFeature,
 	ISharingVehicleFeature
 }

@@ -635,7 +635,7 @@ public class ComposeModel : ModelBase
 		Nullable synthesisFormulaById = ComposeConfig.Instance.GetSynthesisFormulaById(id);
 		if (!synthesisFormulaById.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)176, (ELogAuthor)75, "合成配方不存在, 跳过CheckCoinEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
+			Log.Instance.Warn((ELogModule)179, (ELogAuthor)75, "合成配方不存在, 跳过CheckCoinEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
 			return true;
 		}
 		List<OneItemConfig> list = new List<OneItemConfig>();
@@ -684,7 +684,7 @@ public class ComposeModel : ModelBase
 		Nullable synthesisFormulaById = ComposeConfig.Instance.GetSynthesisFormulaById(id);
 		if (!synthesisFormulaById.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)176, (ELogAuthor)75, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
+			Log.Instance.Warn((ELogModule)179, (ELogAuthor)75, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
 			return true;
 		}
 		int num = 0;
@@ -728,7 +728,7 @@ public class ComposeModel : ModelBase
 		IExchangeData exchangeDataById = GetExchangeDataById(id);
 		if (exchangeDataById == null)
 		{
-			Log.Instance.Warn((ELogModule)176, (ELogAuthor)75, "置换数据不存在, 跳过CheckExchangeMaterialEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
+			Log.Instance.Warn((ELogModule)179, (ELogAuthor)75, "置换数据不存在, 跳过CheckExchangeMaterialEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
 			return true;
 		}
 		foreach (ISingleItemInfo item in GetExchangeMaterialListByGroupId(exchangeDataById.ExchangeGroupId))
@@ -1586,7 +1586,7 @@ public class ComposeModel : ModelBase
 	{
 		if (!ComposeConfig.Instance.GetSynthesisFormulaById(id).HasValue)
 		{
-			Log.Instance.Warn((ELogModule)176, (ELogAuthor)75, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
+			Log.Instance.Warn((ELogModule)179, (ELogAuthor)75, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", new ReadOnlySpan<(string, object)>(("id=", (object)id)));
 			return true;
 		}
 		return GetMaxCreateCountPurification(id) > 0;

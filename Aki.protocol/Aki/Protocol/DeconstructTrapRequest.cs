@@ -11,7 +11,7 @@ public sealed class DeconstructTrapRequest : IMessage<DeconstructTrapRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 7;
+	public const int IdFieldNumber = 14;
 
 	private long id_;
 
@@ -126,7 +126,7 @@ public sealed class DeconstructTrapRequest : IMessage<DeconstructTrapRequest>, I
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DeconstructTrapRequest : IMessage<DeconstructTrapRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

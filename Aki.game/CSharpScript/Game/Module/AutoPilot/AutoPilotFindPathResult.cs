@@ -30,7 +30,7 @@ public class AutoPilotFindPathResult
 
 	private readonly Stack<List<double>> RoadWaySplinePointsPool = new Stack<List<double>>();
 
-	private bool IsNeedForceRefresh;
+	private bool IsNeedForceRefresh = true;
 
 	private bool HasArriveStartPoint;
 
@@ -200,7 +200,7 @@ public class AutoPilotFindPathResult
 		{
 			if (value)
 			{
-				Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "直接连接玩家和目标点", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+				Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "直接连接玩家和目标点", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 			}
 			IsShowPlayerToTargetLine = value;
 		}
@@ -245,20 +245,30 @@ public class AutoPilotFindPathResult
 
 	public void RefreshDataInAutoPilot()
 	{
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
 		IsNeedForceRefresh = true;
 		StartPoint.FromUeVector(PlayerPoint);
 		DistSquaredPlayerToEndPointInner = Vector.DistSquared(PlayerPoint, EndPoint);
 		int? num = AutoPilotModel.Instance?.SplineMoveComp?.CurrentSplineMoveParams?.CurrentRouteIndex;
-		if (num.HasValue)
+		if (!num.HasValue || num.Value >= Roadways.Length)
 		{
-			if (num == Roadways.Length - 1 && AutoPilotUtil.CheckReachEnd(Roadways[num.Value].RoadSpline, StartPoint, EndPoint))
+			return;
+		}
+		UKuroRoadway val = Roadways[num.Value];
+		if (!((UnrealObject)val).IsValid())
+		{
+			return;
+		}
+		USplineComponent roadSpline = val.RoadSpline;
+		if (roadSpline != null && ((UnrealObject)roadSpline).IsValid())
+		{
+			if (num == Roadways.Length - 1 && AutoPilotUtil.CheckReachEnd(val.RoadSpline, StartPoint, EndPoint))
 			{
 				UniTaskExtensions.Forget(AutoPilotController.Instance.ExitAutoPilot("OnReachEndPoint", clearTracking: true));
 			}
 			else
 			{
-				AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(Roadways[num.Value], SplinePoints, StartPoint, RoadWaySplinePointsMap);
+				AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(val, SplinePoints, StartPoint, RoadWaySplinePointsMap);
 			}
 		}
 	}

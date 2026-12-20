@@ -13,23 +13,23 @@ public sealed class TowerDefenceRandListResponse : IMessage<TowerDefenceRandList
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int FriendPassDataFieldNumber = 5;
+	public const int FriendPassDataFieldNumber = 12;
 
-	private static readonly FieldCodec<OneTowerDefencePassInfo> _repeated_friendPassData_codec = FieldCodec.ForMessage<OneTowerDefencePassInfo>(42u, OneTowerDefencePassInfo.Parser);
+	private static readonly FieldCodec<OneTowerDefencePassInfo> _repeated_friendPassData_codec = FieldCodec.ForMessage<OneTowerDefencePassInfo>(98u, OneTowerDefencePassInfo.Parser);
 
 	private readonly RepeatedField<OneTowerDefencePassInfo> friendPassData_ = new RepeatedField<OneTowerDefencePassInfo>();
 
-	public const int SelfPassDataFieldNumber = 9;
+	public const int SelfPassDataFieldNumber = 8;
 
-	private static readonly FieldCodec<OneTowerDefencePassInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<OneTowerDefencePassInfo>(74u, OneTowerDefencePassInfo.Parser);
+	private static readonly FieldCodec<OneTowerDefencePassInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<OneTowerDefencePassInfo>(66u, OneTowerDefencePassInfo.Parser);
 
 	private readonly RepeatedField<OneTowerDefencePassInfo> selfPassData_ = new RepeatedField<OneTowerDefencePassInfo>();
 
-	public const int ShowNameFieldNumber = 3;
+	public const int ShowNameFieldNumber = 15;
 
 	private bool showName_;
 
@@ -185,17 +185,17 @@ public sealed class TowerDefenceRandListResponse : IMessage<TowerDefenceRandList
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ShowName)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(ShowName);
-		}
-		friendPassData_.WriteTo(ref output, _repeated_friendPassData_codec);
 		selfPassData_.WriteTo(ref output, _repeated_selfPassData_codec);
+		friendPassData_.WriteTo(ref output, _repeated_friendPassData_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (ShowName)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(ShowName);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,17 +264,17 @@ public sealed class TowerDefenceRandListResponse : IMessage<TowerDefenceRandList
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ShowName = input.ReadBool();
-				break;
-			case 42u:
-				friendPassData_.AddEntriesFrom(ref input, _repeated_friendPassData_codec);
-				break;
-			case 74u:
+			case 66u:
 				selfPassData_.AddEntriesFrom(ref input, _repeated_selfPassData_codec);
 				break;
-			case 120u:
+			case 98u:
+				friendPassData_.AddEntriesFrom(ref input, _repeated_friendPassData_codec);
+				break;
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
+				ShowName = input.ReadBool();
 				break;
 			}
 		}

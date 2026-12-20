@@ -22,7 +22,27 @@ public class AiConfig : ConfigBase
 
 	public bool CppAsyncAiPerception;
 
+	private const int StateMachineGraphCacheCapacityLowMemory = 10;
+
+	private const int StateMachineGraphCacheCapacityNormal = 50;
+
+	private readonly Dictionary<string, LinkedListNode<(string StateMachineName, AiStateMachineGraphCache Cache)>> StateMachineGraphCacheMap = new Dictionary<string, LinkedListNode<(string, AiStateMachineGraphCache)>>();
+
+	private readonly LinkedList<(string StateMachineName, AiStateMachineGraphCache Cache)> StateMachineGraphCacheLruList = new LinkedList<(string, AiStateMachineGraphCache)>();
+
 	private static AiConfig? _Instance;
+
+	private static int StateMachineGraphCacheCapacity
+	{
+		get
+		{
+			if (!Info.Instance.IsLowMemoryDevice)
+			{
+				return 50;
+			}
+			return 10;
+		}
+	}
 
 	public static AiConfig Instance => _Instance;
 
@@ -51,7 +71,78 @@ public class AiConfig : ConfigBase
 	protected override bool OnClear()
 	{
 		BlackboardWhiteList.Clear();
+		StateMachineGraphCacheMap.Clear();
+		StateMachineGraphCacheLruList.Clear();
 		return true;
+	}
+
+	public AiStateMachineGraphCache GetOrBuildStateMachineGraphCache(string stateMachineName, string stateMachineJson)
+	{
+		if (StateMachineGraphCacheMap.TryGetValue(stateMachineName, out LinkedListNode<(string, AiStateMachineGraphCache)> value))
+		{
+			StateMachineGraphCacheLruList.Remove(value);
+			StateMachineGraphCacheLruList.AddFirst(value);
+			return value.Value.Item2;
+		}
+		AiStateMachineGraphCache aiStateMachineGraphCache = BuildStateMachineGraphCache(stateMachineJson);
+		if (StateMachineGraphCacheMap.Count >= StateMachineGraphCacheCapacity)
+		{
+			LinkedListNode<(string, AiStateMachineGraphCache)> last = StateMachineGraphCacheLruList.Last;
+			StateMachineGraphCacheLruList.RemoveLast();
+			StateMachineGraphCacheMap.Remove(last.Value.Item1);
+		}
+		LinkedListNode<(string, AiStateMachineGraphCache)> linkedListNode = new LinkedListNode<(string, AiStateMachineGraphCache)>((stateMachineName, aiStateMachineGraphCache));
+		StateMachineGraphCacheLruList.AddFirst(linkedListNode);
+		StateMachineGraphCacheMap[stateMachineName] = linkedListNode;
+		return aiStateMachineGraphCache;
+	}
+
+	public AiStateMachineGraphCache BuildStateMachineGraphCacheUncached(string stateMachineJson)
+	{
+		return BuildStateMachineGraphCache(stateMachineJson);
+	}
+
+	private AiStateMachineGraphCache BuildStateMachineGraphCache(string stateMachineJson)
+	{
+		CombatStateMachineDefine.Fsm.StateMachineGroup jsonObject = Json.Parse<CombatStateMachineDefine.Fsm.StateMachineGroup>(stateMachineJson, (JsonSerializerOptions)null);
+		return BuildStateMachineGraphCacheFromParsedJson(jsonObject);
+	}
+
+	public AiStateMachineGraphCache BuildStateMachineGraphCacheFromParsedJson(CombatStateMachineDefine.Fsm.StateMachineGroup jsonObject)
+	{
+		Dictionary<int, CombatStateMachineDefine.Fsm.Node> dictionary = new Dictionary<int, CombatStateMachineDefine.Fsm.Node>();
+		Dictionary<int, int> dictionary2 = new Dictionary<int, int>();
+		Dictionary<int, int> dictionary3 = new Dictionary<int, int>();
+		foreach (CombatStateMachineDefine.Fsm.Node node in CommonStateMachineJsonObject.Nodes)
+		{
+			dictionary[node.Uuid] = node;
+			if (node.ReferenceUuid.HasValue)
+			{
+				dictionary2[node.Uuid] = node.ReferenceUuid.Value;
+			}
+		}
+		foreach (CombatStateMachineDefine.Fsm.Node node2 in jsonObject.Nodes)
+		{
+			dictionary[node2.Uuid] = node2;
+		}
+		foreach (CombatStateMachineDefine.Fsm.Node node3 in jsonObject.Nodes)
+		{
+			if (node3.OverrideCommonUuid.HasValue)
+			{
+				dictionary3[node3.OverrideCommonUuid.Value] = node3.Uuid;
+			}
+			if (node3.ReferenceUuid.HasValue)
+			{
+				dictionary2[node3.Uuid] = node3.ReferenceUuid.Value;
+			}
+		}
+		return new AiStateMachineGraphCache
+		{
+			JsonObject = jsonObject,
+			NodeDataMap = dictionary,
+			NodeReferenceMap = dictionary2,
+			NodeOverrideMap = dictionary3
+		};
 	}
 
 	public bool CheckBlackboardWhiteList(string key)
@@ -136,29 +227,17 @@ public class AiConfig : ConfigBase
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0473: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0478: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0246: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0274: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0304: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0321: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0314: Unknown result type (might be due to invalid IL or missing references)
 		CharacterActorComponent charActorComp = aiController.CharActorComp;
 		Nullable specialConfig = LoadSpecialHateAndSenseConfig(aiController);
 		CharacterActorComponent? charActorComp2 = aiController.CharActorComp;
@@ -181,8 +260,8 @@ public class AiConfig : ConfigBase
 		{
 			return;
 		}
-		value2 = aiController.AiBase.Value;
-		string subBehaviorConfigs = value2.GetSubBehaviorConfigs("AiWander");
+		AiBase aiBase = aiController.AiBase.Value;
+		string subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiWander");
 		if (subBehaviorConfigs != null)
 		{
 			if (aiController.AiWanderInfos == null)
@@ -201,8 +280,7 @@ public class AiConfig : ConfigBase
 				instance.Error((ELogModule)27, (ELogAuthor)6, "缺少AiWander配置", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
-		value2 = aiController.AiBase.Value;
-		subBehaviorConfigs = value2.GetSubBehaviorConfigs("AiBattleWander");
+		subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiBattleWander");
 		if (subBehaviorConfigs != null)
 		{
 			if (aiController.AiWanderInfos == null)
@@ -252,8 +330,7 @@ public class AiConfig : ConfigBase
 				}
 			}
 		}
-		value2 = aiController.AiBase.Value;
-		subBehaviorConfigs = value2.GetSubBehaviorConfigs("AiBaseSkill");
+		subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiBaseSkill");
 		if (subBehaviorConfigs != null)
 		{
 			aiController.AiSkill = new AiSkill(aiController);
@@ -273,19 +350,16 @@ public class AiConfig : ConfigBase
 				LoadAiSkillDetails(aiController.AiSkill);
 			}
 		}
-		aiController.AiHateList.AiHate = LoadAiHateByController(aiController, specialConfig, (val != null) ? new long?(val.HatredId) : ((long?)null));
-		value2 = aiController.AiBase.Value;
-		subBehaviorConfigs = value2.GetSubBehaviorConfigs("AiAlert");
+		aiController.AiHateList.AiHate = LoadAiHateByController(aiController, specialConfig, ref aiBase, (val != null) ? new long?(val.HatredId) : ((long?)null));
+		subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiAlert");
 		aiController.AiAlert.AiAlertConfig = LoadAiAlert(subBehaviorConfigs);
 		if (!isNpc || aiController.AiAlert.AiAlertConfig.HasValue)
 		{
-			value2 = aiController.AiBase.Value;
-			subBehaviorConfigs = value2.GetSubBehaviorConfigs("AiSense");
+			subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiSense");
 			aiController.AiPerception = LoadAiSenseConfigCreateAiPerception(aiController, (IReadOnlyList<int>?)((val != null) ? val.BasicPerceptionIds : null), subBehaviorConfigs, specialConfig);
 		}
-		value2 = aiController.AiBase.Value;
-		subBehaviorConfigs = value2.GetSubBehaviorConfigs("AiPatrol");
-		bool flag = MonsterGroupPatrolController.Instance.IsEntityInGroupPatrol(((EntityComponent)charActorComp).Entity);
+		subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiPatrol");
+		bool flag = !string.IsNullOrEmpty(subBehaviorConfigs) && MonsterGroupPatrolController.Instance.IsEntityInGroupPatrol(((EntityComponent)charActorComp).Entity);
 		if (!string.IsNullOrEmpty(subBehaviorConfigs) && !flag)
 		{
 			Nullable config2 = ConfigAiPatrolById.GetConfig(int.TryParse(subBehaviorConfigs.Split('|')[0], out var result4) ? result4 : 0, true);
@@ -300,8 +374,7 @@ public class AiConfig : ConfigBase
 				instance4.Error((ELogModule)27, (ELogAuthor)6, "缺少AiPatrol配置", (ReadOnlySpan<(string, object)>)buffer4);
 			}
 		}
-		value2 = aiController.AiBase.Value;
-		subBehaviorConfigs = value2.GetSubBehaviorConfigs("AiFlee");
+		subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiFlee");
 		if (subBehaviorConfigs != null)
 		{
 			int num3 = (int.TryParse(subBehaviorConfigs, out var result5) ? result5 : 0);
@@ -389,7 +462,7 @@ public class AiConfig : ConfigBase
 		aiTeam.AiTeamLevel = ConfigAiTeamLevelNewById.GetConfig(aiTeamLevelId, true);
 		if (!aiTeam.AiTeamLevel.HasValue)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)6, "没有配置AiTeamLevel", new ReadOnlySpan<(string, object)>(("Id", (object)aiTeamLevelId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)6, "没有配置AiTeamLevel", new ReadOnlySpan<(string, object)>(("Id", (object)aiTeamLevelId)));
 			return;
 		}
 		aiTeam.AiTeamAreas = new List<AiTeamAreaNew>();
@@ -573,10 +646,20 @@ public class AiConfig : ConfigBase
 
 	public Nullable LoadAiHateByController(AiController aiController, Nullable specialConfig, long? hatredId = null)
 	{
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		if (hatredId.HasValue && hatredId > 0)
+		{
+			return LoadAiHate((int)hatredId.Value);
+		}
+		AiBase aiBase = aiController.AiBase.Value;
+		return LoadAiHateByController(aiController, specialConfig, ref aiBase, hatredId);
+	}
+
+	private Nullable LoadAiHateByController(AiController aiController, Nullable specialConfig, ref AiBase aiBase, long? hatredId)
+	{
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 		if (hatredId.HasValue && hatredId > 0)
 		{
 			return LoadAiHate((int)hatredId.Value);
@@ -586,8 +669,7 @@ public class AiConfig : ConfigBase
 		{
 			val = LoadSpecialHateAndSenseConfig(aiController);
 		}
-		AiBase value = aiController.AiBase.Value;
-		string subBehaviorConfigs = value.GetSubBehaviorConfigs("AiHate");
+		string subBehaviorConfigs = aiBase.GetSubBehaviorConfigs("AiHate");
 		string s;
 		if (!val.HasValue)
 		{
@@ -595,8 +677,8 @@ public class AiConfig : ConfigBase
 		}
 		else
 		{
-			SpecialHateAndSense value2 = val.Value;
-			s = value2.AiHateId.ToString();
+			SpecialHateAndSense value = val.Value;
+			s = value.AiHateId.ToString();
 		}
 		int aiHateId = (int.TryParse(s, out var result) ? result : 0);
 		return LoadAiHate(aiHateId);

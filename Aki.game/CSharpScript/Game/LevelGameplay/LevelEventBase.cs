@@ -39,7 +39,7 @@ public class LevelEventBase
 		BaseContext = context;
 		if (LevelGeneralController.Instance.LevelEventLogOpen)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)19, "LevelEvent:开始执行行为", new ReadOnlySpan<(string, object)>(("行为类型", (object)Type)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)19, "LevelEvent:开始执行行为", new ReadOnlySpan<(string, object)>(("行为类型", (object)Type)));
 		}
 		if (AutoRunModel.Instance.IsInLogicTreeGmMode())
 		{
@@ -60,7 +60,7 @@ public class LevelEventBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("行为类型", Type);
 					buffer[1] = ("ActionId", actionId);
-					instance.Info((ELogModule)119, (ELogAuthor)80, "CombinationContext内不包含EntityContext, 直接传递CombinationContext", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)122, (ELogAuthor)80, "CombinationContext内不包含EntityContext, 直接传递CombinationContext", (ReadOnlySpan<(string, object)>)buffer);
 					ExecuteNew(inParams, context, actionId);
 				}
 				else
@@ -106,7 +106,7 @@ public class LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("行为类型", Type);
 			buffer[1] = ("EntityIds", ((object)entityIds/*cast due to constrained. prefix*/).ToString());
-			instance.Info((ELogModule)119, (ELogAuthor)7, "等待实体创建", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)122, (ELogAuthor)7, "等待实体创建", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		int count = 1;
 		if (entityIds.IsT1)
@@ -168,7 +168,7 @@ public class LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("行为类型", Type);
 			buffer[1] = ("EntityIds", ((object)entityIds/*cast due to constrained. prefix*/).ToString());
-			instance.Info((ELogModule)119, (ELogAuthor)7, "等待实体创建", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)122, (ELogAuthor)7, "等待实体创建", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		int count = 1;
 		if (entityIds.IsT1)
@@ -239,7 +239,7 @@ public class LevelEventBase
 		Release();
 		if (LevelGeneralController.Instance.LevelEventLogOpen)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)19, "LevelEvent:行为执行完毕_NodeFinished", new ReadOnlySpan<(string, object)>(("行为类型", (object)Type)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)19, "LevelEvent:行为执行完毕_NodeFinished", new ReadOnlySpan<(string, object)>(("行为类型", (object)Type)));
 		}
 		EventSystem.Instance.Emit(EEventName.HandleNextAction, GroupId);
 	}
@@ -265,7 +265,7 @@ public class LevelEventBase
 		}
 		OnFailure();
 		Release();
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)19, "LevelEvent:行为执行失败", new ReadOnlySpan<(string, object)>(("行为类型", (object)Type)));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)19, "LevelEvent:行为执行失败", new ReadOnlySpan<(string, object)>(("行为类型", (object)Type)));
 		EventSystem.Instance.Emit(EEventName.HandleActionFailure, GroupId, Type, isError, showLog);
 	}
 

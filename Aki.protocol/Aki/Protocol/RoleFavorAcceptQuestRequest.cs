@@ -11,15 +11,15 @@ public sealed class RoleFavorAcceptQuestRequest : IMessage<RoleFavorAcceptQuestR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 6;
+	public const int RoleIdFieldNumber = 3;
 
 	private int roleId_;
 
-	public const int QuestTypeFieldNumber = 10;
+	public const int QuestTypeFieldNumber = 15;
 
 	private FavorQuestType questType_;
 
-	public const int ChapterFieldNumber = 2;
+	public const int ChapterFieldNumber = 6;
 
 	private int chapter_;
 
@@ -178,19 +178,19 @@ public sealed class RoleFavorAcceptQuestRequest : IMessage<RoleFavorAcceptQuestR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Chapter != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(Chapter);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleId);
+		}
+		if (Chapter != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Chapter);
 		}
 		if (QuestType != FavorQuestType.Talk)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)QuestType);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class RoleFavorAcceptQuestRequest : IMessage<RoleFavorAcceptQuestR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Chapter = input.ReadInt32();
-				break;
-			case 48u:
+			case 24u:
 				RoleId = input.ReadInt32();
 				break;
-			case 80u:
+			case 48u:
+				Chapter = input.ReadInt32();
+				break;
+			case 120u:
 				QuestType = (FavorQuestType)input.ReadEnum();
 				break;
 			}

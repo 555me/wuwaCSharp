@@ -21,7 +21,7 @@ public class GuessJokerRoundPlayStage(GuessJokerStageFsm stageFsm) : GuessJokerS
 
 	protected override void OnEnter()
 	{
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "RoundPlay Stage OnEnter", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "RoundPlay Stage OnEnter", default(ReadOnlySpan<(string, object)>));
 		InitTaskList();
 		TryExecuteTask();
 	}
@@ -43,7 +43,7 @@ public class GuessJokerRoundPlayStage(GuessJokerStageFsm stageFsm) : GuessJokerS
 	private void InitTaskList()
 	{
 		UpdateTaskList();
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"RoundPlay Stage InitTaskList: {TaskList.Count}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"RoundPlay Stage InitTaskList: {TaskList.Count}", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void UpdateTaskList()
@@ -77,7 +77,7 @@ public class GuessJokerRoundPlayStage(GuessJokerStageFsm stageFsm) : GuessJokerS
 			{
 				list.Add(TaskList[i].GetType().Name);
 			}
-			Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "猜鬼牌待执行Task列表: " + string.Join(", ", list), default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "猜鬼牌待执行Task列表: " + string.Join(", ", list), default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

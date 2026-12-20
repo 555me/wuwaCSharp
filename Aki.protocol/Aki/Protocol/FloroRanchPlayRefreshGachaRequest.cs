@@ -11,15 +11,15 @@ public sealed class FloroRanchPlayRefreshGachaRequest : IMessage<FloroRanchPlayR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 12;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 2;
+	public const int SubInsIdFieldNumber = 1;
 
 	private int subInsId_;
 
-	public const int IncIdFieldNumber = 7;
+	public const int IncIdFieldNumber = 3;
 
 	private int incId_;
 
@@ -180,17 +180,17 @@ public sealed class FloroRanchPlayRefreshGachaRequest : IMessage<FloroRanchPlayR
 	{
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SubInsId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(IncId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class FloroRanchPlayRefreshGachaRequest : IMessage<FloroRanchPlayR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				SubInsId = input.ReadInt32();
 				break;
-			case 56u:
+			case 24u:
 				IncId = input.ReadInt32();
 				break;
-			case 96u:
+			case 88u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

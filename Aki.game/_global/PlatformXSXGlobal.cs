@@ -71,7 +71,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 					}
 					goto IL_00f0;
 				}
-				Log.Instance.Warn((ELogModule)113, (ELogAuthor)28, "GetExternalCollectionId CallPluginAsync failed", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)116, (ELogAuthor)28, "GetExternalCollectionId CallPluginAsync failed", default(ReadOnlySpan<(string, object)>));
 				DelegateUtils.ReleaseManualReleaseDelegate((Delegate)callback);
 				result = "";
 				goto end_IL_0007;
@@ -166,7 +166,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 				HttpResponseData val2 = val.GetResult();
 				bool flag = val2.Success && val2.Code == 200;
 				BaseConfigController.Instance.SetGARRequestResult(flag, _003CgarUrlVersion_003E5__5);
-				Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetOnlyRegionInfo", new ReadOnlySpan<(string, object)>(("data", (object)val2.Data)));
+				Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetOnlyRegionInfo", new ReadOnlySpan<(string, object)>(("data", (object)val2.Data)));
 				if (!flag)
 				{
 					Log instance = Log.Instance;
@@ -175,7 +175,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 					buffer[1] = ("code", val2.Code);
 					buffer[2] = ("attempt", _003Cattempt_003E5__4 + 1);
 					buffer[3] = ("willRetry", _003Cattempt_003E5__4 + 1 < 2);
-					instance.Warn((ELogModule)113, (ELogAuthor)28, "GetOnlyRegionInfo请求失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)116, (ELogAuthor)28, "GetOnlyRegionInfo请求失败", (ReadOnlySpan<(string, object)>)buffer);
 					_003Cattempt_003E5__4++;
 					goto IL_02fb;
 				}
@@ -195,7 +195,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 				{
 					_003CgarUrlVersion_003E5__5 = BaseConfigController.Instance.GarUrlVersion;
 					_003Curl_003E5__6 = PublicUtil.Instance.GetXboxRegionUrl();
-					Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetOnlyRegionInfo", new ReadOnlySpan<(string, object)>(("url", (object)_003Curl_003E5__6)));
+					Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetOnlyRegionInfo", new ReadOnlySpan<(string, object)>(("url", (object)_003Curl_003E5__6)));
 					if (!string.IsNullOrEmpty(_003Curl_003E5__6))
 					{
 						UniTaskCompletionSource<HttpResponseData> responsePromise = new UniTaskCompletionSource<HttpResponseData>();
@@ -314,7 +314,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 					UniTaskCompletionSource<bool> resultPromise = new UniTaskCompletionSource<bool>();
 					long garUrlVersion = BaseConfigController.Instance.GarUrlVersion;
 					string text = PublicUtil.Instance.SetXboxRegionUrl();
-					Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SaveSingleServerRegion", new ReadOnlySpan<(string, object)>(("url", (object)text)));
+					Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SaveSingleServerRegion", new ReadOnlySpan<(string, object)>(("url", (object)text)));
 					if (string.IsNullOrEmpty(text))
 					{
 						resultPromise.TrySetResult(false);
@@ -338,7 +338,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 					}, (JsonSerializerOptions)null), new Dictionary<string, string> { ["Content-Type"] = "application/json" }, (Action<bool, int, string>)((bool success, int code, string data) =>
 					{
 						BaseConfigController.Instance.SetGARRequestResult(success && code == 200, garUrlVersion);
-						Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SaveSingleServerRegion", new ReadOnlySpan<(string, object)>(("data", (object)data)));
+						Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SaveSingleServerRegion", new ReadOnlySpan<(string, object)>(("data", (object)data)));
 						if (success && code == 200)
 						{
 							SetXboxRegionInfo setXboxRegionInfo = Json.Parse<SetXboxRegionInfo>(data, (JsonSerializerOptions)null);
@@ -454,7 +454,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		UKuroSDKManager.Get().OnLoginDelegate.Add((Action<string>)OnLoginCallBack);
 		XboxGameInviteDelegate = DelegateUtils.ToManualReleaseDelegate<FOnXboxInviteReceivedDynamic>((Delegate)new Action<FXboxInviteInfo>(OnXboxGameInvite));
 		bool flag = UKuroStaticXSXLibrary.RegisterForXboxGameInviteEventWithCallback(XboxGameInviteDelegate);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "RegisterForXboxGameInviteEventWithCallback", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "RegisterForXboxGameInviteEventWithCallback", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
 		QueryExternalAchievementDelegate = DelegateUtils.ToManualReleaseDelegate<FOnXboxAchievementsReceived>((Delegate)new _003C_003EA_007B00000018_007D<bool, TArray<FXboxAchievementInfo>>(OnQueryExternalAchievement));
 		UKuroStaticXSXLibrary.RegisterXboxAchievementsCallback(QueryExternalAchievementDelegate);
 		CheckPermissionDelegate = DelegateUtils.ToManualReleaseDelegate<FOnXboxPermissionCheckResult>((Delegate)new Action<FXboxPermissionCheckResult>(OnCheckPermission));
@@ -511,7 +511,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		string text = JsonSerializer.Serialize(value, options);
 		Log instance = Log.Instance;
 		(string, object) reference = ("sdkJson", text ?? "");
-		instance.Info((ELogModule)113, (ELogAuthor)28, "OpenWebView", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)116, (ELogAuthor)28, "OpenWebView", new ReadOnlySpan<(string, object)>(in reference));
 		UKuroSDKManager.OpenWebView(title, url, isLandscape, transparent, webAccelerated, identifier, text);
 	}
 
@@ -530,7 +530,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		string text = JsonSerializer.Serialize(value, options);
 		Log instance = Log.Instance;
 		(string, object) reference = ("sdkJson", text ?? "");
-		instance.Info((ELogModule)113, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)116, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
 		return text;
 	}
 
@@ -548,7 +548,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		initializePostWebViewParam.cdn = new string[1] { PublicUtil.Instance.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil.Instance.GetGameId() + "/" };
 		initializePostWebViewParam.serverId = currentSelectServerId;
 		string text = Json.Stringify((object)initializePostWebViewParam, (JsonSerializerOptions)null);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
 		UKuroSDKEventType val = (UKuroSDKEventType)10;
 		UKuroSDKManager.KuroSDKEvent(ref val, text);
 	}
@@ -588,7 +588,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 	public override void SdkCreateRole()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string createRoleInfo = GetCreateRoleInfo();
@@ -600,7 +600,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 	public override void SdkSelectRole()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报选择角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报选择角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = GetRoleInfo();
@@ -612,7 +612,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 	public override void SdkLevelUpRole()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报角色升级", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报角色升级", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = GetRoleInfo();
@@ -733,7 +733,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		deviceFontAsset = ((!Info.Instance.IsWinGDKPlatform()) ? (UBlueprintPathsLibrary.RootDir() + "Client/Binaries/XSX/ThirdParty/KrXsxSdk_Global/" + deviceFontAsset) : (UBlueprintPathsLibrary.RootDir() + "Client/Binaries/WinGDK/ThirdParty/KrXboxPcSdk_Global/" + deviceFontAsset));
 		setFontParamWindows.path = deviceFontAsset;
 		string text = JsonSerializer.Serialize(setFontParamWindows, options);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("data", (object)text)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("data", (object)text)));
 		UKuroSDKManager.SetFont(text);
 	}
 
@@ -785,7 +785,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		if (xSXPaymentSt != null && xSXPaymentSt.error == 0)
 		{
 			arg = true;
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "OnPaymentCallBack Windows Success", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "OnPaymentCallBack Windows Success", default(ReadOnlySpan<(string, object)>));
 		}
 		paymentFunction(arg, strResult);
 	}
@@ -822,7 +822,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		Action<FXboxAvoidListResult> callback = null;
 		callback = (FXboxAvoidListResult result) =>
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "CacheBlockList", new ReadOnlySpan<(string, object)>(("result", (object)result)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "CacheBlockList", new ReadOnlySpan<(string, object)>(("result", (object)result)));
 			DelegateUtils.ReleaseManualReleaseDelegate((Delegate)callback);
 			int num = result.Xuids.Num();
 			for (int i = 0; i < num; i++)
@@ -893,7 +893,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		Action<bool> setMpCb = null;
 		setMpCb = (bool bSuccess) =>
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "CreateXboxMultiplayerActivityAsync", new ReadOnlySpan<(string, object)>(("bSuccess", (object)bSuccess)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "CreateXboxMultiplayerActivityAsync", new ReadOnlySpan<(string, object)>(("bSuccess", (object)bSuccess)));
 			DelegateUtils.ReleaseManualReleaseDelegate((Delegate)setMpCb);
 		};
 		FOnXboxCallResult val = DelegateUtils.ToManualReleaseDelegate<FOnXboxCallResult>((Delegate)setMpCb);
@@ -904,7 +904,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		buffer[1] = ("maxPlayerCount", maxPlayerCount);
 		buffer[2] = ("playerSession", playerSession);
 		buffer[3] = ("restriction", restriction);
-		instance.Info((ELogModule)113, (ELogAuthor)28, "SetMultiPlayerActivity", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)116, (ELogAuthor)28, "SetMultiPlayerActivity", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void GetMultiPlayerActivityInfo()
@@ -920,16 +920,16 @@ public class PlatformXSXGlobal : PlatformSdkBase
 		int num3 = num;
 		int num4 = num2;
 		string item2 = text2;
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("connectionString", (object)item)));
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("maxPlayers", (object)num3)));
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("currentPlayers", (object)num4)));
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("groupId", (object)item2)));
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("result", (object)xboxMultiplayerActivity)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("connectionString", (object)item)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("maxPlayers", (object)num3)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("currentPlayers", (object)num4)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("groupId", (object)item2)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "GetXboxMultiplayerActivityInfo", new ReadOnlySpan<(string, object)>(("result", (object)xboxMultiplayerActivity)));
 	}
 
 	public override void LeaveMultiPlayerActivity()
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "LeaveMultiPlayerActivity", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "LeaveMultiPlayerActivity", default(ReadOnlySpan<(string, object)>));
 		Action<bool> deleteMpCb = null;
 		deleteMpCb = (bool bSuccess) =>
 		{
@@ -942,7 +942,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 
 	private void OnDeleteMultiPlayerActivityAsyncComplete(bool bSuccess)
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "LeaveMultiPlayerActivity", new ReadOnlySpan<(string, object)>(("bSuccess", (object)bSuccess)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "LeaveMultiPlayerActivity", new ReadOnlySpan<(string, object)>(("bSuccess", (object)bSuccess)));
 	}
 
 	public override bool CheckPrivilege(ESdkPrivilege privilege)
@@ -1067,7 +1067,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 
 	private void OnXboxGameInvite(FXboxInviteInfo info)
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "XboxGameInviteCallback", new ReadOnlySpan<(string, object)>(("inviteInfo", (object)info)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "XboxGameInviteCallback", new ReadOnlySpan<(string, object)>(("inviteInfo", (object)info)));
 		if (info.bHasInvite)
 		{
 			string text = info.InvitedXuid.ToString();
@@ -1137,7 +1137,7 @@ public class PlatformXSXGlobal : PlatformSdkBase
 			Action<bool> recentCb = null;
 			recentCb = (bool bSuccess) =>
 			{
-				Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "UpdateXboxMultiplayerActivityRecentPlayersAsync", new ReadOnlySpan<(string, object)>(("bSuccess", (object)bSuccess)));
+				Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "UpdateXboxMultiplayerActivityRecentPlayersAsync", new ReadOnlySpan<(string, object)>(("bSuccess", (object)bSuccess)));
 				DelegateUtils.ReleaseManualReleaseDelegate((Delegate)recentCb);
 				UKuroStaticXSXLibrary.FlushXboxMultiplayerActivityRecentPlayersAsync(userHandle);
 			};

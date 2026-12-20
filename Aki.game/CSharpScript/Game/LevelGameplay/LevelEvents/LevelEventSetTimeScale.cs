@@ -28,7 +28,7 @@ public class LevelEventSetTimeScale : LevelEventBase, IStaticVariableResetter
 		//IL_0166: Invalid comparison between Unknown and I4
 		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01bd: Expected I4, but got Unknown
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)58, "[LevelEventSetTimeScale]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)58, "[LevelEventSetTimeScale]", default(ReadOnlySpan<(string, object)>));
 		SetTimeScale val = (SetTimeScale)(object)((inParams is SetTimeScale) ? inParams : null);
 		if (val == null)
 		{
@@ -57,9 +57,9 @@ public class LevelEventSetTimeScale : LevelEventBase, IStaticVariableResetter
 				ResumeTimerHandle = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 				{
 					CharacterController.Instance.ExitSelfCenteredMode(ESelfCenteredMode.LevelEvent);
-					Log.Instance.Info((ELogModule)119, (ELogAuthor)58, "[LevelEventSetTimeScale] AutoClose", new ReadOnlySpan<(string, object)>(("interval(ms)", (object)interval)));
+					Log.Instance.Info((ELogModule)122, (ELogAuthor)58, "[LevelEventSetTimeScale] AutoClose", new ReadOnlySpan<(string, object)>(("interval(ms)", (object)interval)));
 				}), (float)(int)interval, (Stat)null, (string)null, true, 1f);
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)58, "[LevelEventSetTimeScale] Open", new ReadOnlySpan<(string, object)>(("interval(ms)", (object)interval)));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)58, "[LevelEventSetTimeScale] Open", new ReadOnlySpan<(string, object)>(("interval(ms)", (object)interval)));
 			}
 			return;
 		}
@@ -80,7 +80,7 @@ public class LevelEventSetTimeScale : LevelEventBase, IStaticVariableResetter
 			}
 			Log instance = Log.Instance;
 			(string, object) reference = ("TimeScaleCloseSource", ((int?)val3.TimeScaleCloseSource) ?? (-1));
-			instance.Info((ELogModule)119, (ELogAuthor)58, "[LevelEventSetTimeScale] Close", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)122, (ELogAuthor)58, "[LevelEventSetTimeScale] Close", new ReadOnlySpan<(string, object)>(in reference));
 		}
 	}
 

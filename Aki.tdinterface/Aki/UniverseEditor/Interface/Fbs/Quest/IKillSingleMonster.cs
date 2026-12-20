@@ -34,11 +34,6 @@ public struct IKillSingleMonster : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IKillSingleMonster GetRootAsIKillSingleMonster(ByteBuffer _bb)
 	{
 		return GetRootAsIKillSingleMonster(_bb, default);
@@ -60,60 +55,5 @@ public struct IKillSingleMonster : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IKillSingleMonster> CreateIKillSingleMonster(FlatBufferBuilder builder, int EntityId = 0, int AddTime = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddAddTime(builder, AddTime);
-		AddEntityId(builder, EntityId);
-		return EndIKillSingleMonster(builder);
-	}
-
-	public static void StartIKillSingleMonster(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddAddTime(FlatBufferBuilder builder, int addTime)
-	{
-		builder.AddInt(1, addTime, 0);
-	}
-
-	public static Offset<IKillSingleMonster> EndIKillSingleMonster(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IKillSingleMonster>(builder.EndTable());
-	}
-
-	public IKillSingleMonsterT UnPack()
-	{
-		IKillSingleMonsterT killSingleMonsterT = new IKillSingleMonsterT();
-		UnPackTo(killSingleMonsterT);
-		return killSingleMonsterT;
-	}
-
-	public void UnPackTo(IKillSingleMonsterT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.AddTime = AddTime;
-	}
-
-	public static Offset<IKillSingleMonster> Pack(FlatBufferBuilder builder, IKillSingleMonsterT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIKillSingleMonster(builder, _o.EntityId, _o.AddTime);
 	}
 }

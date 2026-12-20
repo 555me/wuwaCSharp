@@ -74,7 +74,7 @@ public sealed class VisualNovelBackgroundMoveAction : VisualNovelAction
 				IVisualNovelPortraitTransform targetTransform = visualNovelBackgroundMoveAction.Performance.TargetTransform;
 				if (targetTransform == null)
 				{
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说 BackgroundMove 缺少 TargetTransform", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说 BackgroundMove 缺少 TargetTransform", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{

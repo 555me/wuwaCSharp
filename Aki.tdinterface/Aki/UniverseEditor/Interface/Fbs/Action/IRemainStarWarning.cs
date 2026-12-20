@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -35,11 +34,6 @@ public struct IRemainStarWarning : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRemainStarWarning GetRootAsIRemainStarWarning(ByteBuffer _bb)
 	{
 		return GetRootAsIRemainStarWarning(_bb, default);
@@ -61,78 +55,5 @@ public struct IRemainStarWarning : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetWarningTextBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetWarningTextArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IRemainStarWarning> CreateIRemainStarWarning(FlatBufferBuilder builder, ECommonTipType Type = ECommonTipType.ChallengeCondition, StringOffset WarningTextOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddWarningText(builder, WarningTextOffset);
-		AddType(builder, Type);
-		return EndIRemainStarWarning(builder);
-	}
-
-	public static void StartIRemainStarWarning(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTipType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddWarningText(FlatBufferBuilder builder, StringOffset warningTextOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, warningTextOffset.Value, 0);
-	}
-
-	public static Offset<IRemainStarWarning> EndIRemainStarWarning(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRemainStarWarning>(builder.EndTable());
-	}
-
-	public IRemainStarWarningT UnPack()
-	{
-		IRemainStarWarningT remainStarWarningT = new IRemainStarWarningT();
-		UnPackTo(remainStarWarningT);
-		return remainStarWarningT;
-	}
-
-	public void UnPackTo(IRemainStarWarningT _o)
-	{
-		_o.Type = Type;
-		_o.WarningText = WarningText;
-	}
-
-	public static Offset<IRemainStarWarning> Pack(FlatBufferBuilder builder, IRemainStarWarningT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset warningTextOffset = ((_o.WarningText == null) ? default(StringOffset) : builder.CreateString(_o.WarningText));
-		return CreateIRemainStarWarning(builder, _o.Type, warningTextOffset);
 	}
 }

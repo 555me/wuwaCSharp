@@ -5,6 +5,7 @@ using Google.Protobuf.Collections;
 
 namespace CSharpScript.Game.AI.StateMachine.Condition;
 
+[ResourceCollectionExempt("此类的OnClear只是把Clear转发给子Condition，自身不持有需要释放的资源；子Condition如有资源，由其自行登记")]
 public class AiStateMachineConditionOr : AiStateMachineCondition
 {
 	public AiStateMachineCondition[]? Conditions;

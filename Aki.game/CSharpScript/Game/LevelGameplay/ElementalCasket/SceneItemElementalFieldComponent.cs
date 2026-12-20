@@ -75,7 +75,7 @@ public class SceneItemElementalFieldComponent : EntityComponent
 		AActor? obj = BaseActorComponent?.Owner;
 		if (obj == null || !((UnrealObject)obj).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SceneItemElementalFieldComponent]实体没有Owner Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SceneItemElementalFieldComponent]实体没有Owner Actor", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		ShapeContext = new SceneItemElementalFieldShapeContext
@@ -212,20 +212,20 @@ public class SceneItemElementalFieldComponent : EntityComponent
 				ShapeStrategy = SceneItemElementalFieldShapeStrategy.createSceneItemElementalFieldShapeStrategy(ShapeContext);
 				if (ShapeStrategy == null)
 				{
-					Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[SceneItemElementalFieldComponent]未配置支持的形状(ForwardCone/Sphere)", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+					Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[SceneItemElementalFieldComponent]未配置支持的形状(ForwardCone/Sphere)", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 					return;
 				}
 				AActor val = BaseActorComponent?.Owner;
 				if (val == null || !((UnrealObject)val).IsValid())
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SceneItemElementalFieldComponent]无有效Owner", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SceneItemElementalFieldComponent]无有效Owner", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 					return;
 				}
 				UActorComponent val2 = val.AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UKuroFastCollisionShapeComponent.StaticClass()), false, ref MathUtils.Instance.DefaultTransform, false, default(FName));
 				UKuroFastCollisionShapeComponent val3 = (UKuroFastCollisionShapeComponent)(object)((val2 is UKuroFastCollisionShapeComponent) ? val2 : null);
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SceneItemElementalFieldComponent]创建组件失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SceneItemElementalFieldComponent]创建组件失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 					return;
 				}
 				ShapeStrategy.ApplyStaticConfig(val3);

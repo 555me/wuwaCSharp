@@ -16,7 +16,7 @@ public class BattleViewDynamicUIController : UiControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateDynamicUIAsync_003Ed__12 : IAsyncStateMachine
+	private struct _003CCreateDynamicUIAsync_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -60,7 +60,7 @@ public class BattleViewDynamicUIController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateDynamicUIAsync_003Ed__12>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateDynamicUIAsync_003Ed__18>(ref val2, ref this);
 							return;
 						}
 					}
@@ -81,6 +81,7 @@ public class BattleViewDynamicUIController : UiControllerBase
 					buffer[1] = ("resourceId", resourceId);
 					buffer[2] = ("error", ex.Message);
 					instance.ErrorWithStack((ELogModule)35, (ELogAuthor)18, "[BattleViewDynamicUI] 资源加载失败", ex, (ReadOnlySpan<(string, object)>)buffer);
+					battleViewDynamicUIController.TickDynamicUITypeSet.Remove(uiType);
 					battleViewDynamicUIController.DynamicUIMap.Remove(uiType);
 				}
 			}
@@ -116,6 +117,10 @@ public class BattleViewDynamicUIController : UiControllerBase
 	private BattleView? CurrentBattleView;
 
 	private readonly Dictionary<EBattleViewDynamicUIType, DynamicUIRecord> DynamicUIMap = new Dictionary<EBattleViewDynamicUIType, DynamicUIRecord>();
+
+	private readonly HashSet<EBattleViewDynamicUIType> TickDynamicUITypeSet = new HashSet<EBattleViewDynamicUIType>();
+
+	private readonly List<BattleViewDynamicUiBase> TickingDynamicUIList = new List<BattleViewDynamicUiBase>();
 
 	private bool IsClearing;
 
@@ -203,21 +208,78 @@ public class BattleViewDynamicUIController : UiControllerBase
 		UniTaskExtensions.Forget(CreateDynamicUIAsync(uiType, value.ResourceId, dynamicUIRootItem, panel));
 	}
 
-	public void TryDestroyDynamicUI(EBattleViewDynamicUIType uiType)
+	public bool IsDynamicUiShow(EBattleViewDynamicUIType uiType)
 	{
-		if (!DynamicUIMap.TryGetValue(uiType, out DynamicUIRecord value))
+		return DynamicUIMap.ContainsKey(uiType);
+	}
+
+	public void TickDynamicUI(BattleView battleView, float delta)
+	{
+		if (CurrentBattleView != battleView || TickDynamicUITypeSet.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)35, (ELogAuthor)18, "[BattleViewDynamicUI] TryDestroyDynamicUI：未找到对应实例，可能已销毁或从未创建", new ReadOnlySpan<(string, object)>(("uiType", (object)uiType.ToString())));
 			return;
 		}
-		DynamicUIMap.Remove(uiType);
-		DestroyUIFromRecord(value);
+		TickingDynamicUIList.Clear();
+		foreach (EBattleViewDynamicUIType item in TickDynamicUITypeSet)
+		{
+			if (DynamicUIMap.TryGetValue(item, out DynamicUIRecord value) && !value.IsLoading && value.Instance != null)
+			{
+				TickingDynamicUIList.Add(value.Instance);
+			}
+		}
+		try
+		{
+			for (int i = 0; i < TickingDynamicUIList.Count; i++)
+			{
+				TickingDynamicUIList[i].Tick(delta);
+			}
+		}
+		finally
+		{
+			TickingDynamicUIList.Clear();
+		}
+	}
+
+	public void RegisterDynamicUITick(BattleViewDynamicUiBase dynamicUI)
+	{
+		if (dynamicUI.CanTick && BattleViewDynamicUIDefine.TryGetDynamicUIType(dynamicUI.GetType(), out var uiType))
+		{
+			TickDynamicUITypeSet.Add(uiType);
+		}
+	}
+
+	public void UnregisterDynamicUITick(BattleViewDynamicUiBase dynamicUI)
+	{
+		if (BattleViewDynamicUIDefine.TryGetDynamicUIType(dynamicUI.GetType(), out var uiType))
+		{
+			TickDynamicUITypeSet.Remove(uiType);
+		}
+	}
+
+	public void TryDestroyDynamicUI(EBattleViewDynamicUIType uiType)
+	{
+		bool flag = PendingUITypes.Remove(uiType);
+		if (!DynamicUIMap.TryGetValue(uiType, out DynamicUIRecord value))
+		{
+			if (!flag)
+			{
+				Log.Instance.Warn((ELogModule)35, (ELogAuthor)18, "[BattleViewDynamicUI] TryDestroyDynamicUI：未找到对应实例，可能已销毁或从未创建", new ReadOnlySpan<(string, object)>(("uiType", (object)uiType.ToString())));
+			}
+		}
+		else
+		{
+			TickDynamicUITypeSet.Remove(uiType);
+			DynamicUIMap.Remove(uiType);
+			DestroyUIFromRecord(value);
+		}
 	}
 
 	public void ClearAllDynamicUI()
 	{
 		if (DynamicUIMap.Count == 0)
 		{
+			TickDynamicUITypeSet.Clear();
+			TickingDynamicUIList.Clear();
 			return;
 		}
 		IsClearing = true;
@@ -225,17 +287,19 @@ public class BattleViewDynamicUIController : UiControllerBase
 		{
 			DestroyUIFromRecord(value);
 		}
+		TickingDynamicUIList.Clear();
+		TickDynamicUITypeSet.Clear();
 		DynamicUIMap.Clear();
 		IsClearing = false;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateDynamicUIAsync_003Ed__12))]
+	[AsyncStateMachine(typeof(_003CCreateDynamicUIAsync_003Ed__18))]
 	private UniTask CreateDynamicUIAsync(EBattleViewDynamicUIType uiType, string resourceId, UUIItem parentItem, BattleViewDynamicUiBase panel)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateDynamicUIAsync_003Ed__12 obj = default;
+		_003CCreateDynamicUIAsync_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.uiType = uiType;
@@ -243,7 +307,7 @@ public class BattleViewDynamicUIController : UiControllerBase
 		obj.parentItem = parentItem;
 		obj.panel = panel;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateDynamicUIAsync_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateDynamicUIAsync_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -265,6 +329,7 @@ public class BattleViewDynamicUIController : UiControllerBase
 		}
 		else if (panel.IsDestroyOrDestroying)
 		{
+			TickDynamicUITypeSet.Remove(uiType);
 			DynamicUIMap.Remove(uiType);
 		}
 		else
@@ -274,6 +339,7 @@ public class BattleViewDynamicUIController : UiControllerBase
 				Instance = panel,
 				IsLoading = false
 			};
+			RegisterDynamicUITick(panel);
 		}
 	}
 

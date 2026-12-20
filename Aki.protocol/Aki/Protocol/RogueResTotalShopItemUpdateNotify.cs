@@ -11,11 +11,11 @@ public sealed class RogueResTotalShopItemUpdateNotify : IMessage<RogueResTotalSh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonIdFieldNumber = 2;
+	public const int SeasonIdFieldNumber = 13;
 
 	private int seasonId_;
 
-	public const int TotalShopItemFieldNumber = 6;
+	public const int TotalShopItemFieldNumber = 11;
 
 	private int totalShopItem_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResTotalShopItemUpdateNotify : IMessage<RogueResTotalSh
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SeasonId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(SeasonId);
-		}
 		if (TotalShopItem != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(TotalShopItem);
+		}
+		if (SeasonId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(SeasonId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueResTotalShopItemUpdateNotify : IMessage<RogueResTotalSh
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				SeasonId = input.ReadInt32();
-				break;
-			case 48u:
+			case 88u:
 				TotalShopItem = input.ReadInt32();
+				break;
+			case 104u:
+				SeasonId = input.ReadInt32();
 				break;
 			}
 		}

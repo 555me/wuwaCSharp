@@ -13,13 +13,13 @@ public sealed class PhantomVicePolishRequest : IMessage<PhantomVicePolishRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdFieldNumber = 7;
+	public const int IncrIdFieldNumber = 12;
 
 	private int incrId_;
 
-	public const int LockPropIndexFieldNumber = 8;
+	public const int LockPropIndexFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_lockPropIndex_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_lockPropIndex_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> lockPropIndex_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class PhantomVicePolishRequest : IMessage<PhantomVicePolishRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		lockPropIndex_.WriteTo(ref output, _repeated_lockPropIndex_codec);
 		if (IncrId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(IncrId);
 		}
-		lockPropIndex_.WriteTo(ref output, _repeated_lockPropIndex_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class PhantomVicePolishRequest : IMessage<PhantomVicePolishRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				IncrId = input.ReadInt32();
-				break;
-			case 64u:
-			case 66u:
+			case 8u:
+			case 10u:
 				lockPropIndex_.AddEntriesFrom(ref input, _repeated_lockPropIndex_codec);
+				break;
+			case 96u:
+				IncrId = input.ReadInt32();
 				break;
 			}
 		}

@@ -55,7 +55,7 @@ public class ChatRoom
 		{
 			CreateTimeStamp = TimeUtil.Instance.GetServerTime();
 			IsOpen = true;
-			Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 打开聊天室", new ReadOnlySpan<(string, object)>(("uniqueId", (object)GetUniqueId())));
+			Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 打开聊天室", new ReadOnlySpan<(string, object)>(("uniqueId", (object)GetUniqueId())));
 		}
 	}
 
@@ -66,7 +66,7 @@ public class ChatRoom
 			ChatContentList.Clear();
 			CreateTimeStamp = -1.0;
 			IsOpen = false;
-			Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 关闭聊天室", new ReadOnlySpan<(string, object)>(("uniqueId", (object)GetUniqueId())));
+			Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 关闭聊天室", new ReadOnlySpan<(string, object)>(("uniqueId", (object)GetUniqueId())));
 		}
 	}
 

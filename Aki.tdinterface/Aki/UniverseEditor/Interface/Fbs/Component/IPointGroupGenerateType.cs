@@ -21,11 +21,6 @@ public struct IPointGroupGenerateType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPointGroupGenerateType GetRootAsIPointGroupGenerateType(ByteBuffer _bb)
 	{
 		return GetRootAsIPointGroupGenerateType(_bb, default);
@@ -47,53 +42,5 @@ public struct IPointGroupGenerateType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPointGroupGenerateType> CreateIPointGroupGenerateType(FlatBufferBuilder builder, EPointGroupGenerateType Type = EPointGroupGenerateType.Layer)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPointGroupGenerateType(builder);
-	}
-
-	public static void StartIPointGroupGenerateType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPointGroupGenerateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPointGroupGenerateType> EndIPointGroupGenerateType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPointGroupGenerateType>(builder.EndTable());
-	}
-
-	public IPointGroupGenerateTypeT UnPack()
-	{
-		IPointGroupGenerateTypeT pointGroupGenerateTypeT = new IPointGroupGenerateTypeT();
-		UnPackTo(pointGroupGenerateTypeT);
-		return pointGroupGenerateTypeT;
-	}
-
-	public void UnPackTo(IPointGroupGenerateTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPointGroupGenerateType> Pack(FlatBufferBuilder builder, IPointGroupGenerateTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPointGroupGenerateType(builder, _o.Type);
 	}
 }

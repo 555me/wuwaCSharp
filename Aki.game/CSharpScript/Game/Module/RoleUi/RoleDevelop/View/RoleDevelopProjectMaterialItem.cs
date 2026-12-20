@@ -624,13 +624,13 @@ public class RoleDevelopProjectMaterialItem : GridProxyAbstract<RoleDevelopProje
 		}
 		if (!ResolveMapJumpMarkId(out var markId) || markId == 0)
 		{
-			Log.Instance.Error((ELogModule)160, (ELogAuthor)109, "点击地图跳转按钮但未找到对应地图标记", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)163, (ELogAuthor)109, "点击地图跳转按钮但未找到对应地图标记", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable val = MapConfig.Instance?.GetConfigMark(markId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)160, (ELogAuthor)109, "地图标记配置不存在", new ReadOnlySpan<(string, object)>(("MarkId:", (object)markId)));
+			Log.Instance.Error((ELogModule)163, (ELogAuthor)109, "地图标记配置不存在", new ReadOnlySpan<(string, object)>(("MarkId:", (object)markId)));
 			return;
 		}
 		WorldMapViewOpenParams worldMapViewOpenParams = new WorldMapViewOpenParams();

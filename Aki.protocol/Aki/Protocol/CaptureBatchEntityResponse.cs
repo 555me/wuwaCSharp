@@ -13,13 +13,13 @@ public sealed class CaptureBatchEntityResponse : IMessage<CaptureBatchEntityResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 12;
+	public const int ErrCodeFieldNumber = 4;
 
 	private ErrorCode errCode_;
 
-	public const int IdsFieldNumber = 13;
+	public const int IdsFieldNumber = 12;
 
-	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(106u);
+	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(98u);
 
 	private readonly RepeatedField<long> ids_ = new RepeatedField<long>();
 
@@ -144,7 +144,7 @@ public sealed class CaptureBatchEntityResponse : IMessage<CaptureBatchEntityResp
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrCode);
 		}
 		ids_.WriteTo(ref output, _repeated_ids_codec);
@@ -205,11 +205,11 @@ public sealed class CaptureBatchEntityResponse : IMessage<CaptureBatchEntityResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 32u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 104u:
-			case 106u:
+			case 96u:
+			case 98u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}

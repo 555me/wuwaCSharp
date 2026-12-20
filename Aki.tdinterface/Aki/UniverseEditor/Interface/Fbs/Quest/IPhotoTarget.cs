@@ -1,4 +1,3 @@
-using System;
 using Aki.UniverseEditor.Interface.Fbs.Action;
 using Google.FlatBuffers;
 
@@ -75,11 +74,6 @@ public struct IPhotoTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhotoTarget GetRootAsIPhotoTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIPhotoTarget(_bb, default);
@@ -101,107 +95,5 @@ public struct IPhotoTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetTidDescriptionBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetTidDescriptionArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IPhotoTarget> CreateIPhotoTarget(FlatBufferBuilder builder, int EntityId = 0, StringOffset TidDescriptionOffset = default(StringOffset), bool IsOptionalTarget = false, Offset<ISetVar> SetVarOffset = default(Offset<ISetVar>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddSetVar(builder, SetVarOffset);
-		AddTidDescription(builder, TidDescriptionOffset);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		AddIsOptionalTarget(builder, IsOptionalTarget);
-		return EndIPhotoTarget(builder);
-	}
-
-	public static void StartIPhotoTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddTidDescription(FlatBufferBuilder builder, StringOffset tidDescriptionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, tidDescriptionOffset.Value, 0);
-	}
-
-	public static void AddIsOptionalTarget(FlatBufferBuilder builder, bool isOptionalTarget)
-	{
-		builder.AddBool(2, isOptionalTarget, false);
-	}
-
-	public static void AddSetVar(FlatBufferBuilder builder, Offset<ISetVar> setVarOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, setVarOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IPhotoTarget> EndIPhotoTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhotoTarget>(builder.EndTable());
-	}
-
-	public IPhotoTargetT UnPack()
-	{
-		IPhotoTargetT photoTargetT = new IPhotoTargetT();
-		UnPackTo(photoTargetT);
-		return photoTargetT;
-	}
-
-	public void UnPackTo(IPhotoTargetT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.TidDescription = TidDescription;
-		_o.IsOptionalTarget = IsOptionalTarget;
-		_o.SetVar = (SetVar.HasValue ? SetVar.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPhotoTarget> Pack(FlatBufferBuilder builder, IPhotoTargetT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset tidDescriptionOffset = ((_o.TidDescription == null) ? default(StringOffset) : builder.CreateString(_o.TidDescription));
-		Offset<ISetVar> setVarOffset = ((_o.SetVar == null) ? default(Offset<ISetVar>) : ISetVar.Pack(builder, _o.SetVar));
-		return CreateIPhotoTarget(builder, _o.EntityId, tidDescriptionOffset, _o.IsOptionalTarget, setVarOffset, _o.NullMask);
 	}
 }

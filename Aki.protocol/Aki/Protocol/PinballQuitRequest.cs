@@ -11,11 +11,11 @@ public sealed class PinballQuitRequest : IMessage<PinballQuitRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PayloadFieldNumber = 5;
+	public const int PayloadFieldNumber = 4;
 
 	private PinballSettlePayload payload_;
 
-	public const int NeedNotifyFieldNumber = 3;
+	public const int NeedNotifyFieldNumber = 10;
 
 	private bool needNotify_;
 
@@ -151,15 +151,15 @@ public sealed class PinballQuitRequest : IMessage<PinballQuitRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NeedNotify)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(NeedNotify);
-		}
 		if (payload_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Payload);
+		}
+		if (NeedNotify)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(NeedNotify);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PinballQuitRequest : IMessage<PinballQuitRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				NeedNotify = input.ReadBool();
-				break;
-			case 42u:
+			case 34u:
 				if (payload_ == null)
 				{
 					Payload = new PinballSettlePayload();
 				}
 				input.ReadMessage((IMessage)(object)Payload);
+				break;
+			case 80u:
+				NeedNotify = input.ReadBool();
 				break;
 			}
 		}

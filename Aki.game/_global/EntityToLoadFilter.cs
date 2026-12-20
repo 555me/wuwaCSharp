@@ -60,10 +60,10 @@ public class EntityToLoadFilter : Filter<EntityHandle>, IEntityToLoadParam
 		return true;
 	}
 
-	public static EntityToLoadFilter Create()
+	public static EntityToLoadFilter Create<T>() where T : EntityToLoadFilter, new()
 	{
-		EntityToLoadFilter entityToLoadFilter = new EntityToLoadFilter();
-		entityToLoadFilter.Init();
-		return entityToLoadFilter;
+		T val = new T();
+		val.Init();
+		return val;
 	}
 }

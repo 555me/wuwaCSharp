@@ -179,7 +179,7 @@ public class BossRushController : ActivityControllerBase
 					}
 				}
 				_003C_003E7__wrap1 = default;
-				Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "找不到BossRush活动", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "找不到BossRush活动", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				end_IL_0007:;
 			}
@@ -245,7 +245,7 @@ public class BossRushController : ActivityControllerBase
 				if (num != 0)
 				{
 					BossRushChooseBuffRequest val = BossRushChooseBuffRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29389, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18907, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -263,7 +263,7 @@ public class BossRushController : ActivityControllerBase
 				BossRushChooseBuffResponse val3 = (BossRushChooseBuffResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19084);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26123);
 					result = false;
 				}
 				else
@@ -338,7 +338,7 @@ public class BossRushController : ActivityControllerBase
 				{
 					BossRushBuffChooseResultRequest val = BossRushBuffChooseResultRequest.Create();
 					val.Index = index;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23159, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21578, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -356,7 +356,7 @@ public class BossRushController : ActivityControllerBase
 				BossRushBuffChooseResultResponse val3 = (BossRushBuffChooseResultResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24781);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26579);
 					result = false;
 				}
 				else
@@ -427,20 +427,20 @@ public class BossRushController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16040, (Action<IMessage, CallbackStatus>)OnChallengeEndNotify);
-		Net.Instance.Register((ENotifyMessageId)28132, (Action<IMessage, CallbackStatus>)OnBossRushLevelInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)19850, (Action<IMessage, CallbackStatus>)OnBossRushFailNotify);
-		Net.Instance.Register((ENotifyMessageId)28139, (Action<IMessage, CallbackStatus>)OnBossRushTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23543, (Action<IMessage, CallbackStatus>)OnBossRushSelectBuffNotify);
+		Net.Instance.Register((ENotifyMessageId)24591, (Action<IMessage, CallbackStatus>)OnChallengeEndNotify);
+		Net.Instance.Register((ENotifyMessageId)27508, (Action<IMessage, CallbackStatus>)OnBossRushLevelInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)21781, (Action<IMessage, CallbackStatus>)OnBossRushFailNotify);
+		Net.Instance.Register((ENotifyMessageId)28035, (Action<IMessage, CallbackStatus>)OnBossRushTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19505, (Action<IMessage, CallbackStatus>)OnBossRushSelectBuffNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16040);
-		Net.Instance.UnRegister((ENotifyMessageId)28132);
-		Net.Instance.UnRegister((ENotifyMessageId)19850);
-		Net.Instance.UnRegister((ENotifyMessageId)28139);
-		Net.Instance.UnRegister((ENotifyMessageId)23543);
+		Net.Instance.UnRegister((ENotifyMessageId)24591);
+		Net.Instance.UnRegister((ENotifyMessageId)27508);
+		Net.Instance.UnRegister((ENotifyMessageId)21781);
+		Net.Instance.UnRegister((ENotifyMessageId)28035);
+		Net.Instance.UnRegister((ENotifyMessageId)19505);
 	}
 
 	protected override void OnAddEvents()
@@ -758,7 +758,7 @@ public class BossRushController : ActivityControllerBase
 			return;
 		}
 		val.TaskRewardIds.AddRange((IEnumerable<int>)bossRushData.GetFinishAndUnclaimedTaskList());
-		Net.Instance.Call((ERequestMessageId)27431, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18892, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -767,7 +767,7 @@ public class BossRushController : ActivityControllerBase
 			BossRushBatchClaimRewardResponse val2 = (BossRushBatchClaimRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26097);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22833);
 			}
 			EventSystem.Instance.Emit(EEventName.BossRefreshBossRushRewardRedDot, activityId);
 			EventSystem.Instance.Emit(EEventName.BossRefreshBossRushReward);
@@ -782,7 +782,7 @@ public class BossRushController : ActivityControllerBase
 		//IL_00dd: Invalid comparison between Unknown and I4
 		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
 		if (LastRequestBossRushTime != 0f && Time.Instance.Now - (double)LastRequestBossRushTime <= 1000.0)
 		{
 			return;
@@ -837,7 +837,7 @@ public class BossRushController : ActivityControllerBase
 	public void RequestSettlement()
 	{
 		BossRushSettlementRequest val = BossRushSettlementRequest.Create();
-		Net.Instance.Call((ERequestMessageId)19575, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23503, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -846,7 +846,7 @@ public class BossRushController : ActivityControllerBase
 			BossRushSettlementResponse val2 = (BossRushSettlementResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25837);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28534);
 			}
 		}), 0);
 	}
@@ -858,7 +858,7 @@ public class BossRushController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.RewardId = rewardId;
 		val.RewardType = type;
-		Net.Instance.Call((ERequestMessageId)17500, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19738, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -867,7 +867,7 @@ public class BossRushController : ActivityControllerBase
 			BossRushClaimRewardResponse val2 = (BossRushClaimRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23469);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20673);
 			}
 			EventSystem.Instance.Emit(EEventName.BossRefreshBossRushRewardRedDot, activityId);
 			EventSystem.Instance.Emit(EEventName.BossRefreshBossRushReward);
@@ -880,7 +880,7 @@ public class BossRushController : ActivityControllerBase
 		BossRushLevelScoreRewardRequest val = BossRushLevelScoreRewardRequest.Create();
 		val.BossRushActivityId = configId;
 		val.Index = index;
-		Net.Instance.Call((ERequestMessageId)24337, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27032, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -889,7 +889,7 @@ public class BossRushController : ActivityControllerBase
 			BossRushLevelScoreRewardResponse val2 = (BossRushLevelScoreRewardResponse)msg;
 			if ((int)val2.Error != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 23469);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 20673);
 			}
 			if (ActivityModel.Instance.GetActivityById(activityId) is BossRushData bossRushData)
 			{

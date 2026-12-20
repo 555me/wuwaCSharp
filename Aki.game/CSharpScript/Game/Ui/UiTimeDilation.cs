@@ -176,7 +176,7 @@ public class UiTimeDilation : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("原因", debugReason);
 		buffer[1] = ("是否触发真时停", (double)dilation < 0.0001);
-		instance.Info((ELogModule)128, (ELogAuthor)10, "输出外部调用时停原因", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)131, (ELogAuthor)10, "输出外部调用时停原因", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void SaveCacheTimeDilationData(UiViewInfoForTimeDilation viewInfo)
@@ -187,7 +187,7 @@ public class UiTimeDilation : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("触发界面", viewInfo.DebugName);
 			buffer[1] = ("界面Id", viewInfo.ViewId);
-			instance.Info((ELogModule)128, (ELogAuthor)10, "缓存数据添加", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)131, (ELogAuthor)10, "缓存数据添加", (ReadOnlySpan<(string, object)>)buffer);
 			CacheTimeDilationData = viewInfo;
 		}
 	}
@@ -200,7 +200,7 @@ public class UiTimeDilation : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("触发界面", viewInfo.DebugName);
 			buffer[1] = ("界面Id", viewInfo.ViewId);
-			instance.Info((ELogModule)128, (ELogAuthor)10, "GameModeModel不存在,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)131, (ELogAuthor)10, "GameModeModel不存在,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (InMultiplayerWorld())
@@ -209,7 +209,7 @@ public class UiTimeDilation : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("触发界面", viewInfo.DebugName);
 			buffer2[1] = ("界面Id", viewInfo.ViewId);
-			instance2.Info((ELogModule)128, (ELogAuthor)10, "联机状态,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)131, (ELogAuthor)10, "联机状态,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		TrySetTimeDilation(viewInfo);
@@ -218,7 +218,7 @@ public class UiTimeDilation : Singleton
 		buffer3[0] = ("触发界面", viewInfo.DebugName);
 		buffer3[1] = ("设置流速", viewInfo.TimeDilation);
 		buffer3[2] = ("界面Id", viewInfo.ViewId);
-		instance3.Info((ELogModule)128, (ELogAuthor)10, "界面时停设置", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)131, (ELogAuthor)10, "界面时停设置", (ReadOnlySpan<(string, object)>)buffer3);
 		return true;
 	}
 
@@ -229,7 +229,7 @@ public class UiTimeDilation : Singleton
 		PrintDebugReason(timeDilation, viewInfo.Reason);
 		if (IsHookInHighLevel)
 		{
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "界面时停被更高级别时停影响，实际未生效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "界面时停被更高级别时停影响，实际未生效", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!GmSwitch)
 		{
@@ -281,7 +281,7 @@ public class UiTimeDilation : Singleton
 			buffer[0] = ("触发界面", viewInfo.DebugName);
 			buffer[1] = ("界面Id", viewInfo.ViewId);
 			buffer[2] = ("Tag", WaitSetTimeDilationTagSet);
-			instance.Info((ELogModule)128, (ELogAuthor)10, "指定Plot层级,有需要等待设置时停的tag,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)131, (ELogAuthor)10, "指定Plot层级,有需要等待设置时停的tag,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer);
 			SnapShotSaveCacheTimeDilationData(viewInfo);
 			return false;
 		}
@@ -292,7 +292,7 @@ public class UiTimeDilation : Singleton
 			buffer2[0] = ("触发界面", viewInfo.DebugName);
 			buffer2[1] = ("界面Id", viewInfo.ViewId);
 			buffer2[2] = ("Tag", WaitSetTimeDilationTagSet);
-			instance2.Info((ELogModule)128, (ELogAuthor)10, "有需要等待设置时停的tag,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)131, (ELogAuthor)10, "有需要等待设置时停的tag,不允许设置界面时停", (ReadOnlySpan<(string, object)>)buffer2);
 			SaveCacheTimeDilationData(viewInfo);
 			return false;
 		}
@@ -310,7 +310,7 @@ public class UiTimeDilation : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("恢复界面", name);
 			buffer[1] = ("界面Id", viewId);
-			instance.Info((ELogModule)128, (ELogAuthor)10, "缓存的数据清除", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)131, (ELogAuthor)10, "缓存的数据清除", (ReadOnlySpan<(string, object)>)buffer);
 			if (InTimeFlowViewId == viewId)
 			{
 				InTimeFlowViewId = null;
@@ -329,7 +329,7 @@ public class UiTimeDilation : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("恢复界面", name);
 			buffer2[1] = ("界面Id", viewId);
-			instance2.Info((ELogModule)128, (ELogAuthor)10, "界面时停恢复", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)131, (ELogAuthor)10, "界面时停恢复", (ReadOnlySpan<(string, object)>)buffer2);
 			SetNextViewTimeDilation();
 		}
 	}
@@ -345,7 +345,7 @@ public class UiTimeDilation : Singleton
 	private void ForceResetTimeDilation()
 	{
 		TimeDilationData = null;
-		Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "时停强制重置为1", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "时停强制重置为1", default(ReadOnlySpan<(string, object)>));
 		if (!GmSwitch)
 		{
 			GameModeController.Instance.SetGamePaused(bPaused: false, "UiTimeDilation");
@@ -374,7 +374,7 @@ public class UiTimeDilation : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("时停参数", timeDilation);
 		buffer[1] = ("Reason", reason);
-		instance.Info((ELogModule)128, (ELogAuthor)10, "设置高级别时停", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)131, (ELogAuthor)10, "设置高级别时停", (ReadOnlySpan<(string, object)>)buffer);
 		IsHookInHighLevel = true;
 		if (!GmSwitch)
 		{
@@ -395,7 +395,7 @@ public class UiTimeDilation : Singleton
 
 	public void ResetTimeDilationHighLevel(string reason)
 	{
-		Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "恢复高级别时停", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "恢复高级别时停", default(ReadOnlySpan<(string, object)>));
 		IsHookInHighLevel = false;
 		GameModeController.Instance.SetGamePaused(IsUiTimeDilationGamePause, "UiTimeDilation");
 		float timeDilation = TimeDilation;
@@ -531,7 +531,7 @@ public class UiTimeDilation : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("界面", value.DebugName);
 				buffer[1] = ("界面Id", num);
-				instance.Info((ELogModule)128, (ELogAuthor)10, "界面时停设置下个数据", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)131, (ELogAuthor)10, "界面时停设置下个数据", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -541,16 +541,16 @@ public class UiTimeDilation : Singleton
 		if (SnapShotData != null)
 		{
 			SnapShotData.WaitSetTimeDilationTagSet.Add(tag);
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "指定Plot层级,添加等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "指定Plot层级,添加等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 		}
 		else
 		{
 			WaitSetTimeDilationTagSet.Add(tag);
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "添加等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "添加等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 		}
 		if (TimeDilationData != null)
 		{
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "目前存在界面正在时停中,缓存并且临时恢复", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "目前存在界面正在时停中,缓存并且临时恢复", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			SaveCacheTimeDilationData(TimeDilationData);
 			SetGameTimeDilationPrivate(new UiViewInfoForTimeDilation
 			{
@@ -570,19 +570,19 @@ public class UiTimeDilation : Singleton
 			{
 				if (SnapShotData.CacheTimeDilationTagSet.Remove(tag))
 				{
-					Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "指定Plot层级,缓存数据中删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+					Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "指定Plot层级,缓存数据中删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 				}
 			}
 			else if (SnapShotData.WaitSetTimeDilationTagSet.Remove(tag))
 			{
-				Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "指定Plot层级,删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+				Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "指定Plot层级,删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			}
 			SnapShotData.WaitSetTimeDilationTagSet.Remove(tag);
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "指定Plot层级,删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "指定Plot层级,删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 		}
 		else if (WaitSetTimeDilationTagSet.Remove(tag))
 		{
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "删除等待设置时停的tag", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 		}
 		TriggerCacheTimeDilationData();
 	}
@@ -609,7 +609,7 @@ public class UiTimeDilation : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("界面", debugName);
 				buffer[1] = ("界面Id", InTimeFlowViewId);
-				instance.Info((ELogModule)128, (ELogAuthor)10, "缓存数据设置成功", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)131, (ELogAuthor)10, "缓存数据设置成功", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -667,17 +667,17 @@ public class UiTimeDilation : Singleton
 			if (num >= 0)
 			{
 				SnapShotData.ViewIdList.RemoveAt(num);
-				Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "时停数据快照期间时停集合数据被删除", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "时停数据快照期间时停集合数据被删除", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		if (SnapShotData.CacheTimeDilationData != null && SnapShotData.CacheTimeDilationData.ViewId == viewId)
 		{
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "时停数据快照期间时停缓存时停数据被删除", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "时停数据快照期间时停缓存时停数据被删除", default(ReadOnlySpan<(string, object)>));
 			SnapShotData.CacheTimeDilationData = null;
 		}
 		if (SnapShotData.InTimeFlowViewId == viewId)
 		{
-			Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "时停数据快照期间第一个触发时停界面数据被删除", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "时停数据快照期间第一个触发时停界面数据被删除", default(ReadOnlySpan<(string, object)>));
 			SnapShotData.TimeDilationData = null;
 			SnapShotData.InTimeFlowViewId = null;
 		}
@@ -685,7 +685,7 @@ public class UiTimeDilation : Singleton
 
 	public void TemporarySaveData()
 	{
-		Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "[OpenView]指定Plot层级打开界面,临时进行数据快照,重置时停表现", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "[OpenView]指定Plot层级打开界面,临时进行数据快照,重置时停表现", default(ReadOnlySpan<(string, object)>));
 		CreateSnapShotData();
 		ClearCurrentData();
 		GameModeController.Instance.SetGamePaused(bPaused: false, "UiTimeDilation");
@@ -693,7 +693,7 @@ public class UiTimeDilation : Singleton
 
 	public void RestoreSaveData()
 	{
-		Log.Instance.Info((ELogModule)128, (ELogAuthor)10, "[CloseView]指定Plot层级关闭界面,还原数据快照,设置时停表现", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)131, (ELogAuthor)10, "[CloseView]指定Plot层级关闭界面,还原数据快照,设置时停表现", default(ReadOnlySpan<(string, object)>));
 		RestoreSnapShotData();
 		if (TimeDilationData != null)
 		{
@@ -718,7 +718,7 @@ public class UiTimeDilation : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("触发界面", viewInfo.DebugName);
 			buffer[1] = ("界面Id", viewInfo.ViewId);
-			instance.Info((ELogModule)128, (ELogAuthor)10, "指定Plot层级,缓存数据添加", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)131, (ELogAuthor)10, "指定Plot层级,缓存数据添加", (ReadOnlySpan<(string, object)>)buffer);
 			CacheTimeDilationData = viewInfo;
 		}
 	}

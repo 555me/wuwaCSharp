@@ -233,7 +233,7 @@ public class ReachAreaBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 		{
 			return 500;
 		}
-		if (SceneTeamModel.Instance.IsAllDid())
+		if (SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			return 500;
 		}
@@ -254,10 +254,10 @@ public class ReachAreaBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 
 	private double CheckReached()
 	{
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Expected I4, but got Unknown
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Expected I4, but got Unknown
 		List<IMatchRoleType>? matchRoleOption = MatchRoleOption;
 		if (matchRoleOption != null && matchRoleOption.Count > 0)
 		{

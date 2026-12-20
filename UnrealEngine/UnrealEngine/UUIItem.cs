@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIItem")]
-[UnrealStructLayout(1600, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1600)]
+[UnrealStructLayout(1616, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1616)]
 public class UUIItem : USceneComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIItem";
@@ -16,6 +16,8 @@ public class UUIItem : USceneComponent, IUnrealUObject, IUnrealObject
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
+
+	internal static int __PropertyOffset_bAllowInactiveParentTransformDeferral;
 
 	internal static int __PropertyOffset_widget;
 
@@ -84,6 +86,18 @@ public class UUIItem : USceneComponent, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_DebugCollisionLine;
 
 	internal static int __PropertyOffset_AdditionalRenderOrder;
+
+	public unsafe bool bAllowInactiveParentTransformDeferral
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bAllowInactiveParentTransformDeferral);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bAllowInactiveParentTransformDeferral) = value;
+		}
+	}
 
 	public FUIWidget widget
 	{

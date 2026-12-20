@@ -11,11 +11,11 @@ public sealed class ReorderFormationRequest : IMessage<ReorderFormationRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FormationIdFieldNumber = 2;
+	public const int FormationIdFieldNumber = 15;
 
 	private int formationId_;
 
-	public const int TargetIdFieldNumber = 12;
+	public const int TargetIdFieldNumber = 14;
 
 	private int targetId_;
 
@@ -151,15 +151,15 @@ public sealed class ReorderFormationRequest : IMessage<ReorderFormationRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FormationId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(FormationId);
-		}
 		if (TargetId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(TargetId);
+		}
+		if (FormationId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(FormationId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ReorderFormationRequest : IMessage<ReorderFormationRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				FormationId = input.ReadInt32();
-				break;
-			case 96u:
+			case 112u:
 				TargetId = input.ReadInt32();
+				break;
+			case 120u:
+				FormationId = input.ReadInt32();
 				break;
 			}
 		}

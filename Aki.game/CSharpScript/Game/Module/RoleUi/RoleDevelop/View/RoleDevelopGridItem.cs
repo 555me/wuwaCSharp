@@ -19,10 +19,10 @@ public class RoleDevelopGridItem : LoopScrollMediumItemGrid<RoleDevelopData>
 
 	protected override void OnRefresh(RoleDevelopData data, bool isSelected, int gridIndex)
 	{
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		int id = data.GetId();
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(id);
@@ -32,7 +32,8 @@ public class RoleDevelopGridItem : LoopScrollMediumItemGrid<RoleDevelopData>
 		bool value = SceneTeamModel.Instance.GetTeamItem(id, new GetTeamItemOptions
 		{
 			ParamType = ETeamParamType.ConfigId,
-			OnlyMyRole = true
+			OnlyMyRole = true,
+			IncludeMecha = false
 		}) != null;
 		if (flag)
 		{

@@ -47,11 +47,6 @@ public struct IZaxisViewRange : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IZaxisViewRange GetRootAsIZaxisViewRange(ByteBuffer _bb)
 	{
 		return GetRootAsIZaxisViewRange(_bb, default);
@@ -73,67 +68,5 @@ public struct IZaxisViewRange : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IZaxisViewRange> CreateIZaxisViewRange(FlatBufferBuilder builder, int Up = 0, int Down = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDown(builder, Down);
-		AddUp(builder, Up);
-		AddNullMask(builder, NullMask);
-		return EndIZaxisViewRange(builder);
-	}
-
-	public static void StartIZaxisViewRange(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddUp(FlatBufferBuilder builder, int up)
-	{
-		builder.AddInt(0, up, 0);
-	}
-
-	public static void AddDown(FlatBufferBuilder builder, int down)
-	{
-		builder.AddInt(1, down, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IZaxisViewRange> EndIZaxisViewRange(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IZaxisViewRange>(builder.EndTable());
-	}
-
-	public IZaxisViewRangeT UnPack()
-	{
-		IZaxisViewRangeT zaxisViewRangeT = new IZaxisViewRangeT();
-		UnPackTo(zaxisViewRangeT);
-		return zaxisViewRangeT;
-	}
-
-	public void UnPackTo(IZaxisViewRangeT _o)
-	{
-		_o.Up = Up;
-		_o.Down = Down;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IZaxisViewRange> Pack(FlatBufferBuilder builder, IZaxisViewRangeT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIZaxisViewRange(builder, _o.Up, _o.Down, _o.NullMask);
 	}
 }

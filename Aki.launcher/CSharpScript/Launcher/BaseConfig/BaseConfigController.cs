@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using CSharpScript.Launcher.DiffPatch.Data;
 using CSharpScript.Launcher.Download;
 using CSharpScript.Launcher.Platform;
 using CSharpScript.Launcher.Ui.HotFix;
@@ -19,7 +20,7 @@ namespace CSharpScript.Launcher.BaseConfig;
 public class BaseConfigController : Singleton
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass13_0
+	private sealed class _003C_003Ec__DisplayClass14_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CDoRequest_003Eb__0_003Ed : IAsyncStateMachine
@@ -28,7 +29,7 @@ public class BaseConfigController : Singleton
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass13_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass14_0 _003C_003E4__this;
 
 			public Func<UniTask<IDoResult>> doFunc;
 
@@ -57,7 +58,7 @@ public class BaseConfigController : Singleton
 				//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 				//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass13_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass14_0 obj = _003C_003E4__this;
 				IDoResult result;
 				try
 				{
@@ -147,7 +148,7 @@ public class BaseConfigController : Singleton
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass13_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass14_0 _003C_003E4__this;
 
 			public Func<UniTask<IDoResult>> doFunc;
 
@@ -187,7 +188,7 @@ public class BaseConfigController : Singleton
 				//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 				//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass13_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass14_0 obj = _003C_003E4__this;
 				IDoResult result;
 				try
 				{
@@ -388,7 +389,7 @@ public class BaseConfigController : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDoRequest_003Ed__13 : IAsyncStateMachine
+	private struct _003CDoRequest_003Ed__14 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -402,7 +403,7 @@ public class BaseConfigController : Singleton
 
 		public Func<string, IResponse, bool> resolveFunc;
 
-		private _003C_003Ec__DisplayClass13_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass14_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -429,7 +430,7 @@ public class BaseConfigController : Singleton
 					num = (_003C_003E1__state = -1);
 					goto IL_0137;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass13_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass14_0();
 				_003C_003E8__1.view = view;
 				_003C_003E8__1.httpList = httpList;
 				_003C_003E8__1.getHttpFunction = getHttpFunction;
@@ -438,29 +439,29 @@ public class BaseConfigController : Singleton
 				if (_003C_003E8__1.httpList.Count != 0)
 				{
 					Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>> func = null;
-					UniTask val2 = ProcedureUtil.whetherRepeatDoOnFailedAsync(postDoFailed: (!CSharpScript.Launcher.Platform.Platform.Instance.IsPs5Platform()) ? ((Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eb__1_003Ed))] (object? obj2, Func<UniTask<IDoResult>> doFunc) =>
+					UniTask val2 = ProcedureUtil.whetherRepeatDoOnFailedAsync(postDoFailed: (!CSharpScript.Launcher.Platform.Platform.Instance.IsPs5Platform()) ? ((Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eb__1_003Ed))] (object? obj2, Func<UniTask<IDoResult>> doFunc) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eb__1_003Ed obj = default;
+						_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eb__1_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.doFunc = doFunc;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eb__1_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eb__1_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
-					})) : ((Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eb__0_003Ed))] (object? obj2, Func<UniTask<IDoResult>> doFunc) =>
+					})) : ((Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eb__0_003Ed))] (object? obj2, Func<UniTask<IDoResult>> doFunc) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.doFunc = doFunc;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					})), doSomething: requestHttp);
 					val = val2.GetAwaiter();
@@ -468,7 +469,7 @@ public class BaseConfigController : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoRequest_003Ed__13>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoRequest_003Ed__14>(ref val, ref this);
 						return;
 					}
 					goto IL_0137;
@@ -491,17 +492,17 @@ public class BaseConfigController : Singleton
 			_003C_003E1__state = -2;
 			_003C_003E8__1 = null;
 			_003C_003Et__builder.SetResult(result);
-			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eg__requestHttp_007C2_003Ed))]
+			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eg__requestHttp_007C2_003Ed))]
 			UniTask<IDoResult> requestHttp()
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eg__requestHttp_007C2_003Ed obj = default;
+				_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eg__requestHttp_007C2_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 				obj._003C_003E4__this = this;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass13_0._003C_003CDoRequest_003Eg__requestHttp_007C2_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass14_0._003C_003CDoRequest_003Eg__requestHttp_007C2_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}
 		}
@@ -651,9 +652,23 @@ public class BaseConfigController : Singleton
 				LauncherLog.Instance.Error("获取远程基础配置失败，原因：应用内置cdn前缀有效数量少于3个！", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
-				IL_02d3:
+				IL_02d6:
 				string appParallel = UKuroLauncherLibrary.GetAppParallel();
 				BaseConfigModel.Instance.parseClientEntryJson(appParallel, _003C_003E8__1.resResult);
+				bool flag2 = baseConfigController.IsPatchRecoveryEnabled();
+				LauncherLog.Instance.Info("[PatchTask] 首CDN Patch流程开关", ("enabled", (object)flag2));
+				if (!flag2)
+				{
+					try
+					{
+						PatchTaskRecord.ClearAll();
+					}
+					catch (Exception item)
+					{
+						LauncherLog.Instance.Error("[PatchTask] 开关关闭，残留清理失败，继续原热更", ("exception", (object)item));
+					}
+				}
+				baseConfigController.ApplyVulkanSettingsFromCdn();
 				baseConfigController.ParseGrayBox();
 				UKuroNetworkDetection.SetCDNConfig(_003C_003E8__1.contentRef ?? "");
 				result = true;
@@ -672,7 +687,7 @@ public class BaseConfigController : Singleton
 						if (UKuroLauncherLibrary.Decrypt(response.Result, ref _003C_003E8__1.contentRef))
 						{
 							_003C_003E8__1.resResult = baseConfigController.ParseEntryMap(_003C_003E8__1.contentRef);
-							goto IL_02d3;
+							goto IL_02d6;
 						}
 						LauncherLog.Instance.Error("解析启动配置内容失败，异常流程", default(ReadOnlySpan<(string, object)>));
 						result = false;
@@ -686,7 +701,7 @@ public class BaseConfigController : Singleton
 					}
 					if (_003C_003E8__1.resResult != null)
 					{
-						goto IL_02d3;
+						goto IL_02d6;
 					}
 					LauncherLog.Instance.Error("获取CDN数据失败，异常流程", default(ReadOnlySpan<(string, object)>));
 					result = false;
@@ -768,6 +783,60 @@ public class BaseConfigController : Singleton
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CRequestBaseData_003Ed__9>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	private void ApplyVulkanSettingsFromCdn()
+	{
+		if (!CSharpScript.Launcher.Platform.Platform.Instance.IsAndroidPlatform() || CSharpScript.Launcher.Platform.Platform.Instance.IsCloudGame())
+		{
+			return;
+		}
+		string deviceProfileProfileName = UKuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileProfileName();
+		Dictionary<string, VulkanSettingConfig> dictionary = GetCdnReturnConfigInfo()?.VulkanSettings;
+		VulkanSettingConfig value = default;
+		bool flag = dictionary == null || !dictionary.TryGetValue(deviceProfileProfileName, out value) || value == null;
+		bool flag2;
+		int? defaultValue;
+		if (!flag)
+		{
+			defaultValue = value.DefaultValue;
+			if (defaultValue.HasValue)
+			{
+				int valueOrDefault = defaultValue.GetValueOrDefault();
+				if ((uint)valueOrDefault <= 1u)
+				{
+					flag2 = true;
+					goto IL_0074;
+				}
+			}
+			flag2 = false;
+			goto IL_0074;
+		}
+		goto IL_007b;
+		IL_0074:
+		flag = !flag2;
+		goto IL_007b;
+		IL_007b:
+		if (flag)
+		{
+			return;
+		}
+		defaultValue = value.Revision;
+		if (defaultValue.HasValue && defaultValue.GetValueOrDefault() > 0)
+		{
+			int consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.VulkanSettingRefreshRevision");
+			int valueOrDefault2 = LauncherStorageLib.Instance.GetGlobal<int?>(ELauncherStorageGlobalKey.VulkanRefreshRevision).GetValueOrDefault();
+			if (value.Revision.Value > consoleVariableIntValue && value.Revision.Value > valueOrDefault2)
+			{
+				UKuroRenderingRuntimeBPPluginBPLibrary.SetVulkanPromotion(value.DefaultValue.Value > 0);
+				LauncherLog instance = LauncherLog.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("profileName", deviceProfileProfileName);
+				buffer[1] = ("revision", value.Revision.Value);
+				buffer[2] = ("defaultValue", value.DefaultValue.Value);
+				instance.Info("CDN Vulkan配置已请求写入，下次启动生效", buffer);
+			}
+		}
 	}
 
 	private Dictionary<string, EntryJson> ParseEntryMap(string contentJson)
@@ -896,20 +965,20 @@ public class BaseConfigController : Singleton
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CDoRequest_003Ed__13))]
+	[AsyncStateMachine(typeof(_003CDoRequest_003Ed__14))]
 	public UniTask<IResponse?> DoRequest(List<string> httpList, Func<string, string> getHttpFunction, HotFixManager? view, Func<string, IResponse, bool>? resolveFunc = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		_003CDoRequest_003Ed__13 obj = default;
+		_003CDoRequest_003Ed__14 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IResponse>.Create();
 		obj.httpList = httpList;
 		obj.getHttpFunction = getHttpFunction;
 		obj.view = view;
 		obj.resolveFunc = resolveFunc;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDoRequest_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDoRequest_003Ed__14>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1131,9 +1200,19 @@ public class BaseConfigController : Singleton
 		return GetCdnReturnConfigInfo()?.RptOpen ?? true;
 	}
 
+	public bool IsShaderEarlyCompileEnabled()
+	{
+		return GetCdnReturnConfigInfo()?.EnableShaderEarlyCompile == true;
+	}
+
 	public bool IsUseThreadCheck()
 	{
 		return GetCdnReturnConfigInfo()?.AsyncCheck.GetValueOrDefault() ?? false;
+	}
+
+	public bool IsPatchRecoveryEnabled()
+	{
+		return GetCdnReturnConfigInfo()?.EnablePatchRecovery == true;
 	}
 
 	public bool IsUseNewHttpTimer()

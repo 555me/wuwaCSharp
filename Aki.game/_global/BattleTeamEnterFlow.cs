@@ -180,7 +180,7 @@ public class BattleTeamEnterFlow
 
 	private static void EnterButtonSoloBegin()
 	{
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
 		BattleTeamModel instance = BattleTeamModel.Instance;
 		if (instance.NeedEntrance)
 		{

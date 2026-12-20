@@ -219,12 +219,12 @@ public class RoguelikeInfo
 		{
 			return AttributeDict.TryGetValue(attrId, out value) ? value : 0;
 		}
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		if (teamItems.Count <= 0)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		if (teamNormalRoleItems.Count <= 0)
 		{
 			return 0f;
 		}
-		return RoleModel.Instance.GetRoleDataById(teamItems[0].GetConfigId)?.GetShowAttributeValueById(attrId) ?? 0f;
+		return RoleModel.Instance.GetRoleDataById(teamNormalRoleItems[0].GetConfigId)?.GetShowAttributeValueById(attrId) ?? 0f;
 	}
 
 	public List<AttrListScrollData> GetShowAttrList()
@@ -251,12 +251,12 @@ public class RoguelikeInfo
 			list.Sort((AttrListScrollData a, AttrListScrollData b) => a.Priority - b.Priority);
 			return list;
 		}
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		if (teamItems.Count <= 0)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		if (teamNormalRoleItems.Count <= 0)
 		{
 			return new List<AttrListScrollData>();
 		}
-		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamItems[0].GetConfigId);
+		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamNormalRoleItems[0].GetConfigId);
 		if (roleDataById == null)
 		{
 			return new List<AttrListScrollData>();

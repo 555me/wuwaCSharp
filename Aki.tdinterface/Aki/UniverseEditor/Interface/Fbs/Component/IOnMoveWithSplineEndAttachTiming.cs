@@ -34,11 +34,6 @@ public struct IOnMoveWithSplineEndAttachTiming : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOnMoveWithSplineEndAttachTiming GetRootAsIOnMoveWithSplineEndAttachTiming(ByteBuffer _bb)
 	{
 		return GetRootAsIOnMoveWithSplineEndAttachTiming(_bb, default);
@@ -60,60 +55,5 @@ public struct IOnMoveWithSplineEndAttachTiming : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOnMoveWithSplineEndAttachTiming> CreateIOnMoveWithSplineEndAttachTiming(FlatBufferBuilder builder, EAttachTimingType Type = EAttachTimingType.Default, int SplineEntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSplineEntityId(builder, SplineEntityId);
-		AddType(builder, Type);
-		return EndIOnMoveWithSplineEndAttachTiming(builder);
-	}
-
-	public static void StartIOnMoveWithSplineEndAttachTiming(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAttachTimingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSplineEntityId(FlatBufferBuilder builder, int splineEntityId)
-	{
-		builder.AddInt(1, splineEntityId, 0);
-	}
-
-	public static Offset<IOnMoveWithSplineEndAttachTiming> EndIOnMoveWithSplineEndAttachTiming(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOnMoveWithSplineEndAttachTiming>(builder.EndTable());
-	}
-
-	public IOnMoveWithSplineEndAttachTimingT UnPack()
-	{
-		IOnMoveWithSplineEndAttachTimingT onMoveWithSplineEndAttachTimingT = new IOnMoveWithSplineEndAttachTimingT();
-		UnPackTo(onMoveWithSplineEndAttachTimingT);
-		return onMoveWithSplineEndAttachTimingT;
-	}
-
-	public void UnPackTo(IOnMoveWithSplineEndAttachTimingT _o)
-	{
-		_o.Type = Type;
-		_o.SplineEntityId = SplineEntityId;
-	}
-
-	public static Offset<IOnMoveWithSplineEndAttachTiming> Pack(FlatBufferBuilder builder, IOnMoveWithSplineEndAttachTimingT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOnMoveWithSplineEndAttachTiming(builder, _o.Type, _o.SplineEntityId);
 	}
 }

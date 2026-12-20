@@ -24,5 +24,6 @@ public enum EFilterDataType
 	WeaponSkinHandBook,
 	PinballFormation,
 	PinballWeapon,
-	PinballRoleSelect
+	PinballRoleSelect,
+	DiceGameAssembly
 }

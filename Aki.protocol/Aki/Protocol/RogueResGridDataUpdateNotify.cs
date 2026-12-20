@@ -14,25 +14,25 @@ public sealed class RogueResGridDataUpdateNotify : IMessage<RogueResGridDataUpda
 	public enum DataOneofCase
 	{
 		None = 0,
-		PlayerIndex = 11,
-		LightBlockByLocation = 5
+		PlayerIndex = 8,
+		LightBlockByLocation = 12
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int RogueResGridDataDictFieldNumber = 1;
+	public const int RogueResGridDataDictFieldNumber = 11;
 
-	private static readonly Codec<int, RogueResGridData> _map_rogueResGridDataDict_codec = new Codec<int, RogueResGridData>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResGridData>(18u, RogueResGridData.Parser), 10u);
+	private static readonly Codec<int, RogueResGridData> _map_rogueResGridDataDict_codec = new Codec<int, RogueResGridData>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResGridData>(18u, RogueResGridData.Parser), 90u);
 
 	private readonly MapField<int, RogueResGridData> rogueResGridDataDict_ = new MapField<int, RogueResGridData>();
 
-	public const int ReasonFieldNumber = 3;
+	public const int ReasonFieldNumber = 9;
 
 	private GridDataUpdateReason reason_;
 
-	public const int PlayerIndexFieldNumber = 11;
+	public const int PlayerIndexFieldNumber = 8;
 
-	public const int LightBlockByLocationFieldNumber = 5;
+	public const int LightBlockByLocationFieldNumber = 12;
 
 	private object data_;
 
@@ -251,21 +251,21 @@ public sealed class RogueResGridDataUpdateNotify : IMessage<RogueResGridDataUpda
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rogueResGridDataDict_.WriteTo(ref output, _map_rogueResGridDataDict_codec);
-		if (Reason != GridDataUpdateReason.GridUpdate)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)Reason);
-		}
-		if (dataCase_ == DataOneofCase.LightBlockByLocation)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)LightBlockByLocation);
-		}
 		if (HasPlayerIndex)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(PlayerIndex);
+		}
+		if (Reason != GridDataUpdateReason.GridUpdate)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)Reason);
+		}
+		rogueResGridDataDict_.WriteTo(ref output, _map_rogueResGridDataDict_codec);
+		if (dataCase_ == DataOneofCase.LightBlockByLocation)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)LightBlockByLocation);
 		}
 		if (_unknownFields != null)
 		{
@@ -346,13 +346,16 @@ public sealed class RogueResGridDataUpdateNotify : IMessage<RogueResGridDataUpda
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				rogueResGridDataDict_.AddEntriesFrom(ref input, _map_rogueResGridDataDict_codec);
+			case 64u:
+				PlayerIndex = input.ReadInt32();
 				break;
-			case 24u:
+			case 72u:
 				Reason = (GridDataUpdateReason)input.ReadEnum();
 				break;
-			case 42u:
+			case 90u:
+				rogueResGridDataDict_.AddEntriesFrom(ref input, _map_rogueResGridDataDict_codec);
+				break;
+			case 98u:
 			{
 				LightBlockByLocationParam lightBlockByLocationParam = new LightBlockByLocationParam();
 				if (dataCase_ == DataOneofCase.LightBlockByLocation)
@@ -363,9 +366,6 @@ public sealed class RogueResGridDataUpdateNotify : IMessage<RogueResGridDataUpda
 				LightBlockByLocation = lightBlockByLocationParam;
 				break;
 			}
-			case 88u:
-				PlayerIndex = input.ReadInt32();
-				break;
 			}
 		}
 	}

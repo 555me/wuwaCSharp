@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aki.Game.NewWorld.Character.Common.Component.Abilities.Follow;
 using Aki.Protocol.Summon;
 using CSharpScript.Core.Extension;
 using CSharpScript.Game.Utils.Command;
@@ -10,6 +11,13 @@ namespace CSharpScript.Game.NewWorld.Character.Common.Component.Abilities.Follow
 
 public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVariableResetter
 {
+	private sealed class PlayerFollowerRecord(long creatureDataId, EPlayerFollowerHandlerType handlerType)
+	{
+		public long CreatureDataId { get; } = creatureDataId;
+
+		public EPlayerFollowerHandlerType HandlerType { get; } = handlerType;
+	}
+
 	private static IParameterHandler<EntityHandleParameterContext>? getHandlerTypeChain;
 
 	private static Dictionary<EPlayerFollowerHandlerType, IPlayerFollowerHandlerFactory<IPlayerFollowerHandler>>? FollowerHandlerFactory;
@@ -21,7 +29,7 @@ public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVa
 
 	private Dictionary<EPlayerFollowerHandlerType, IPlayerFollowerHandler>? FollowerHandlesMap;
 
-	private Dictionary<int, long>? FollowersMap;
+	private Dictionary<int, PlayerFollowerRecord>? FollowersMap;
 
 	private int PlayerId;
 
@@ -42,6 +50,10 @@ public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVa
 			{
 				typeof(IPlayerFollowerChairHandler),
 				EPlayerFollowerHandlerType.Chair
+			},
+			{
+				typeof(IPlayerFollowerMechaHandler),
+				EPlayerFollowerHandlerType.Mecha
 			}
 		};
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -62,7 +74,7 @@ public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVa
 	public static void CreateStaticDefaultValue()
 	{
 		getHandlerTypeChain = new RegardAsFollowShooterHandler();
-		getHandlerTypeChain.SetNext(new RegardAsVehicleHandler()).SetNext(new RegardAsChairHandler());
+		getHandlerTypeChain.SetNext(new RegardAsVehicleHandler()).SetNext(new RegardAsChairHandler()).SetNext(new RegardAsMechaHandler());
 		FollowerHandlerFactory = new Dictionary<EPlayerFollowerHandlerType, IPlayerFollowerHandlerFactory<IPlayerFollowerHandler>>
 		{
 			{
@@ -76,6 +88,10 @@ public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVa
 			{
 				EPlayerFollowerHandlerType.Chair,
 				new PlayerFollowerChairHandlerFactory()
+			},
+			{
+				EPlayerFollowerHandlerType.Mecha,
+				new PlayerFollowerMechaHandlerFactory()
 			}
 		};
 	}
@@ -138,6 +154,21 @@ public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVa
 		return playerFollowerHandler;
 	}
 
+	private void SubmitRemoveFollowerCommand(PlayerFollowerRecord record, HashSet<EPlayerFollowerHandlerType> affectedHandlerTypes)
+	{
+		IPlayerFollowerHandler playerFollowerHandler = FollowerHandlesMap?.GetValueOrDefault(record.HandlerType);
+		if (playerFollowerHandler != null)
+		{
+			IGameCommandWithReceivers<ICommandTypeRemoveFollower> gameCommandWithReceivers = GameCommandFactory.CreateGameCommandWithReceivers(new TCommandHandleParamsRemoveFollower
+			{
+				CreatureDataId = record.CreatureDataId
+			});
+			gameCommandWithReceivers.AddReceiver(playerFollowerHandler.RemoveFollowerReceiver());
+			CommandInvoker?.SubmitCommand(gameCommandWithReceivers, immediatelyExecuteCommands: false);
+			affectedHandlerTypes.Add(record.HandlerType);
+		}
+	}
+
 	public void UpdatePlayerFollowers(IEnumerable<IPlayerFollowerItemInfo> followers)
 	{
 		if (FollowersMap == null || FollowerHandlesMap == null)
@@ -145,82 +176,122 @@ public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVa
 			return;
 		}
 		CommandInvoker?.ClearAllCommand();
+		HashSet<EPlayerFollowerHandlerType> hashSet = new HashSet<EPlayerFollowerHandlerType>();
 		foreach (IPlayerFollowerItemInfo follower in followers)
 		{
 			long num = MathUtils.Instance.LongToNumber(follower.EntityId);
 			if (num <= 0)
 			{
-				if (!FollowersMap.ContainsKey(follower.Type))
+				if (FollowersMap.Remove(follower.Type, out PlayerFollowerRecord value))
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+					buffer[0] = ("FollowerType", follower.Type);
+					buffer[1] = ("CreatureDataId", value.CreatureDataId);
+					buffer[2] = ("HandlerType", value.HandlerType);
+					instance.Info((ELogModule)9, (ELogAuthor)73, "[PlayerFollowableComponent] 删除Follower", (ReadOnlySpan<(string, object)>)buffer);
+					SubmitRemoveFollowerCommand(value, hashSet);
+				}
+				continue;
+			}
+			PlayerFollowerRecord value2 = null;
+			if (FollowersMap.TryGetValue(follower.Type, out value2))
+			{
+				if (value2.CreatureDataId == num)
 				{
 					continue;
 				}
-				long valueOrDefault = FollowersMap.GetValueOrDefault(follower.Type, 0L);
+				SubmitRemoveFollowerCommand(value2, hashSet);
 				FollowersMap.Remove(follower.Type);
-				IGameCommandWithReceivers<ICommandTypeRemoveFollower> gameCommandWithReceivers = GameCommandFactory.CreateGameCommandWithReceivers(new TCommandHandleParamsRemoveFollower
-				{
-					CreatureDataId = valueOrDefault
-				});
-				foreach (IPlayerFollowerHandler value2 in FollowerHandlesMap.Values)
-				{
-					gameCommandWithReceivers.AddReceiver(value2.RemoveFollowerReceiver());
-				}
-				CommandInvoker?.SubmitCommand(gameCommandWithReceivers, immediatelyExecuteCommands: false);
+			}
+			PlayerFollowerHandlerResolveResult playerFollowerHandlerResolveResult = PlayerFollowerHandlerTypeResolver.Resolve(follower.Type);
+			if (playerFollowerHandlerResolveResult.Status == EPlayerFollowerHandlerResolveStatus.DataNotReady)
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+				buffer2[0] = ("FollowerType", follower.Type);
+				buffer2[1] = ("CreatureDataId", num);
+				buffer2[2] = ("ResolveType", playerFollowerHandlerResolveResult.ResolveType);
+				instance2.Warn((ELogModule)9, (ELogAuthor)73, "[PlayerFollowableComponent] Follower Handler解析所需数据未就绪", (ReadOnlySpan<(string, object)>)buffer2);
 				continue;
 			}
-			if (FollowersMap.TryGetValue(follower.Type, out var value) && value != num)
+			if (playerFollowerHandlerResolveResult.Status == EPlayerFollowerHandlerResolveStatus.Failed || !playerFollowerHandlerResolveResult.HandlerType.HasValue)
 			{
-				IGameCommandWithReceivers<ICommandTypeRemoveFollower> gameCommandWithReceivers2 = GameCommandFactory.CreateGameCommandWithReceivers(new TCommandHandleParamsRemoveFollower
+				Log instance3 = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+				buffer3[0] = ("FollowerType", follower.Type);
+				buffer3[1] = ("CreatureDataId", num);
+				buffer3[2] = ("ResolveType", playerFollowerHandlerResolveResult.ResolveType);
+				instance3.Error((ELogModule)9, (ELogAuthor)73, "[PlayerFollowableComponent] UpdatePlayerFollowers 无法识别Follower对应的handler", (ReadOnlySpan<(string, object)>)buffer3);
+				continue;
+			}
+			EPlayerFollowerHandlerType value3 = playerFollowerHandlerResolveResult.HandlerType.Value;
+			Log instance4 = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer4 = default;
+			buffer4[0] = ("FollowerType", follower.Type);
+			buffer4[1] = ("CreatureDataId", num);
+			buffer4[2] = ("HandlerType", value3);
+			buffer4[3] = ("ResolveType", playerFollowerHandlerResolveResult.ResolveType);
+			instance4.Info((ELogModule)9, (ELogAuthor)73, "[PlayerFollowableComponent] Follower Handler解析成功", (ReadOnlySpan<(string, object)>)buffer4);
+			Log instance5 = Log.Instance;
+			string text = ((value2 == null) ? "[PlayerFollowableComponent] 新增Follower" : "[PlayerFollowableComponent] 替换Follower");
+			_003C_003Ey__InlineArray5<(string, object)> buffer5 = default;
+			buffer5[0] = ("FollowerType", follower.Type);
+			buffer5[1] = ("PreviousCreatureDataId", value2?.CreatureDataId ?? 0);
+			buffer5[2] = ("PreviousHandlerType", value2?.HandlerType);
+			buffer5[3] = ("CreatureDataId", num);
+			buffer5[4] = ("HandlerType", value3);
+			instance5.Info((ELogModule)9, (ELogAuthor)73, text, (ReadOnlySpan<(string, object)>)buffer5);
+			FollowersMap[follower.Type] = new PlayerFollowerRecord(num, value3);
+		}
+		foreach (var (num3, playerFollowerRecord2) in FollowersMap)
+		{
+			IPlayerFollowerHandler valueOrDefault = FollowerHandlesMap.GetValueOrDefault(playerFollowerRecord2.HandlerType);
+			if (valueOrDefault != null)
+			{
+				hashSet.Add(playerFollowerRecord2.HandlerType);
+				int? valueOrNull = DictionaryExtension.GetValueOrNull<int, int>((IReadOnlyDictionary<int, int>)FollowDefine.PlayerFollowerPriority, num3);
+				IGameCommandWithReceivers<ICommandTypeAddFollower> gameCommandWithReceivers = GameCommandFactory.CreateGameCommandWithReceivers(new TCommandHandleParamsAddFollower
 				{
-					CreatureDataId = value
+					PlayerFollowerInfo = new PlayerFollowerInfo(playerFollowerRecord2.CreatureDataId, valueOrNull)
 				});
-				foreach (IPlayerFollowerHandler value3 in FollowerHandlesMap.Values)
-				{
-					gameCommandWithReceivers2.AddReceiver(value3.RemoveFollowerReceiver());
-				}
-				CommandInvoker?.SubmitCommand(gameCommandWithReceivers2, immediatelyExecuteCommands: false);
+				gameCommandWithReceivers.AddReceiver(valueOrDefault.AddFollowerReceiver());
+				CommandInvoker?.SubmitCommand(gameCommandWithReceivers, immediatelyExecuteCommands: false);
 			}
-			FollowersMap[follower.Type] = num;
 		}
-		foreach (var (num4, creatureDataId) in FollowersMap)
+		IGameCommandWithReceivers<ICommandTypeFlushFollower> gameCommandWithReceivers2 = GameCommandFactory.CreateGameCommandWithReceivers(new TCommandHandleParamsFlushFollower());
+		foreach (EPlayerFollowerHandlerType item in hashSet)
 		{
-			int? valueOrNull = DictionaryExtension.GetValueOrNull<int, int>((IReadOnlyDictionary<int, int>)FollowDefine.PlayerFollowerPriority, num4);
-			IGameCommandWithReceivers<ICommandTypeAddFollower> gameCommandWithReceivers3 = GameCommandFactory.CreateGameCommandWithReceivers(new TCommandHandleParamsAddFollower
+			IPlayerFollowerHandler valueOrDefault2 = FollowerHandlesMap.GetValueOrDefault(item);
+			if (valueOrDefault2 != null)
 			{
-				PlayerFollowerInfo = new PlayerFollowerInfo(creatureDataId, valueOrNull)
-			});
-			foreach (IPlayerFollowerHandler value4 in FollowerHandlesMap.Values)
-			{
-				gameCommandWithReceivers3.AddReceiver(value4.AddFollowerReceiver());
+				gameCommandWithReceivers2.AddReceiver(valueOrDefault2.FlushFollowerReceiver());
 			}
-			CommandInvoker?.SubmitCommand(gameCommandWithReceivers3, immediatelyExecuteCommands: false);
 		}
-		IGameCommandWithReceivers<ICommandTypeFlushFollower> gameCommandWithReceivers4 = GameCommandFactory.CreateGameCommandWithReceivers(new TCommandHandleParamsFlushFollower());
-		foreach (IPlayerFollowerHandler value5 in FollowerHandlesMap.Values)
-		{
-			gameCommandWithReceivers4.AddReceiver(value5.FlushFollowerReceiver());
-		}
-		CommandInvoker?.SubmitCommand(gameCommandWithReceivers4, immediatelyExecuteCommands: false);
+		CommandInvoker?.SubmitCommand(gameCommandWithReceivers2, immediatelyExecuteCommands: false);
 		CommandInvoker?.ExecuteAllCommand();
 	}
 
 	public long GetFollowerCreatureDataId(EClientPlayerFollower type)
 	{
-		Dictionary<int, long>? followersMap = FollowersMap;
-		return ((followersMap != null) ? DictionaryExtension.GetValueOrNull<int, long>((IReadOnlyDictionary<int, long>)followersMap, (int)type) : ((long?)null)).GetValueOrDefault();
+		return GetFollowerCreatureDataId((int)type);
 	}
 
 	public long GetFollowerCreatureDataId(EPlayerFollower type)
 	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Expected I4, but got Unknown
-		Dictionary<int, long>? followersMap = FollowersMap;
-		return ((followersMap != null) ? DictionaryExtension.GetValueOrNull<int, long>((IReadOnlyDictionary<int, long>)followersMap, (int)type) : ((long?)null)).GetValueOrDefault();
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Expected I4, but got Unknown
+		return GetFollowerCreatureDataId((int)type);
 	}
 
 	public long GetFollowerCreatureDataId(int type)
 	{
-		Dictionary<int, long>? followersMap = FollowersMap;
-		return ((followersMap != null) ? DictionaryExtension.GetValueOrNull<int, long>((IReadOnlyDictionary<int, long>)followersMap, type) : ((long?)null)).GetValueOrDefault();
+		Dictionary<int, PlayerFollowerRecord>? followersMap = FollowersMap;
+		if (followersMap == null || !followersMap.TryGetValue(type, out PlayerFollowerRecord value))
+		{
+			return 0L;
+		}
+		return value.CreatureDataId;
 	}
 
 	[Obsolete]
@@ -234,7 +305,7 @@ public class PlayerFollowableComponent : EntityComponent, IFollowable, IStaticVa
 		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d0: Expected I4, but got Unknown
 		((EntityComponent)this).OnInitData(args);
-		FollowersMap = new Dictionary<int, long>();
+		FollowersMap = new Dictionary<int, PlayerFollowerRecord>();
 		FollowerHandlesMap = new Dictionary<EPlayerFollowerHandlerType, IPlayerFollowerHandler>();
 		CommandInvoker = new CommandInvoker();
 		CreatureDataComponent creatureDataComponent = ((EntityComponent)this).Entity.CheckGetComponent<CreatureDataComponent>();

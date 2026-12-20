@@ -19,5 +19,6 @@ public enum EExploreSkillInteractType
 	FoxJumpInteractPoint,
 	MonsterSummonInteractPoint,
 	Eavesdrop,
-	GraffitiPuzzle
+	GraffitiPuzzle,
+	MechaRailParkour
 }

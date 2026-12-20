@@ -13,9 +13,9 @@ public sealed class PlayerAttrNotify : IMessage<PlayerAttrNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AttributesFieldNumber = 2;
+	public const int AttributesFieldNumber = 11;
 
-	private static readonly FieldCodec<PlayerAttr> _repeated_attributes_codec = FieldCodec.ForMessage<PlayerAttr>(18u, PlayerAttr.Parser);
+	private static readonly FieldCodec<PlayerAttr> _repeated_attributes_codec = FieldCodec.ForMessage<PlayerAttr>(90u, PlayerAttr.Parser);
 
 	private readonly RepeatedField<PlayerAttr> attributes_ = new RepeatedField<PlayerAttr>();
 
@@ -160,7 +160,7 @@ public sealed class PlayerAttrNotify : IMessage<PlayerAttrNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

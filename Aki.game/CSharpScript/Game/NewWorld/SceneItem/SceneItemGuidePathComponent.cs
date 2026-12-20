@@ -487,7 +487,7 @@ public class SceneItemGuidePathComponent : EntityComponent, IGuidePathVisibility
 	{
 		CommonOrganResetTimeRequest val = CommonOrganResetTimeRequest.Create();
 		val.EntityId = ActorComp.CreatureData.GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)22989, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19183, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -503,14 +503,14 @@ public class SceneItemGuidePathComponent : EntityComponent, IGuidePathVisibility
 			CommonOrganResetTimeResponse val2 = (CommonOrganResetTimeResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)18085);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)19619);
 			}
 			CurCountdownTime = val2.ResetTime;
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("entityID", val2.EntityId);
 			buffer[1] = ("resetTime", val2.ResetTime);
-			instance.Info((ELogModule)74, (ELogAuthor)32, "response", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)32, "response", (ReadOnlySpan<(string, object)>)buffer);
 			if (needEnableTick)
 			{
 				UKuroSceneItemGuidePathComponent? guidePathComp = GuidePathComp;

@@ -48,6 +48,6 @@ public class RbBaseMoveState
 		RollBlockMovementFinishRequest val = RollBlockMovementFinishRequest.Create();
 		val.IncId = Owner.IncId.Value;
 		val.EntityId = Owner.CreatureDataId;
-		Net.Instance.Call((ERequestMessageId)25774, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)16041, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 }

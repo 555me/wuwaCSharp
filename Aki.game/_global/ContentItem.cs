@@ -93,7 +93,7 @@ internal class ContentItem : UiPanelBase
 			((UUIItem)text).SetUIActive(false);
 			break;
 		default:
-			Log.Instance.Error((ELogModule)169, (ELogAuthor)10, "出现未知关系类型", new ReadOnlySpan<(string, object)>(("Relation", (object)relation)));
+			Log.Instance.Error((ELogModule)172, (ELogAuthor)10, "出现未知关系类型", new ReadOnlySpan<(string, object)>(("Relation", (object)relation)));
 			break;
 		}
 	}

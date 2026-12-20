@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RoverRogueRoad : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FinishRewardItemCache;
+	private Dictionary<int, int>? FinishRewardItemCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -187,13 +186,7 @@ public struct RoverRogueRoad : IFlatbufferObject
 	{
 		if (FinishRewardItemCache == null)
 		{
-			FinishRewardItemCache = FinishRewardItemIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FinishRewardItemCache = FinishRewardItemIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFinishRewardItemFrozenDict()
-	{
-		EnsureFinishRewardItemCacheIfNeeded();
-		return FinishRewardItemCache;
 	}
 }

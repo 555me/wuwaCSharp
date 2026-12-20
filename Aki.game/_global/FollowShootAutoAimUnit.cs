@@ -85,7 +85,7 @@ public class FollowShootAutoAimUnit : HudUnitBase
 					}
 					goto IL_00e2;
 				}
-				Log.Instance.Warn((ELogModule)170, (ELogAuthor)17, "重复隐藏FollowShootAutoAimUnit", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)173, (ELogAuthor)17, "重复隐藏FollowShootAutoAimUnit", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00e2:
 				val.GetResult();

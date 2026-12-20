@@ -21,6 +21,8 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 
 	private bool IsAsync;
 
+	private int EntityConfigId;
+
 	private int EntityId;
 
 	private bool IsPlayer;
@@ -39,54 +41,72 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Invalid comparison between Unknown and I4
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Expected I4, but got Unknown
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 		if (Params == null)
 		{
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		ESplineMoveTargetType type = Params.MoveTarget.Type;
-		if ((int)type != 0)
+		switch ((int)type)
 		{
-			if ((int)type == 1)
+		case 0:
+			IsPlayer = false;
+			EntityId = 0;
+			EntityConfigId = ((IEntitySplineMoveTarget)Params.MoveTarget).EntityId;
+			break;
+		case 1:
+			IsPlayer = true;
+			EntityConfigId = 0;
+			EntityId = 0;
+			ExecuteWhenEntitiesReady();
+			return;
+		case 2:
+		{
+			int trailRoleId = ((IAssistCharacterSplineMoveTarget)Params.MoveTarget).TrailRoleId;
+			EntityHandle trialRoleByGroupId = SceneTeamModel.Instance.GetTrialRoleByGroupId(trailRoleId);
+			if (trialRoleByGroupId == null || !trialRoleByGroupId.Valid)
 			{
-				IsPlayer = true;
-				ExecuteWhenEntitiesReady();
+				FinishExecute(isSuccess: false);
 				return;
 			}
-		}
-		else
-		{
-			IsPlayer = false;
-			ISplineMoveTargetType moveTarget = Params.MoveTarget;
-			ISplineMoveTargetType obj = ((moveTarget is IEntitySplineMoveTarget) ? moveTarget : null);
-			EntityId = ((obj != null) ? ((IEntitySplineMoveTarget)obj).EntityId : 0);
-		}
-		if (EntityId != 0)
-		{
-			CreateWaitEntityTask(OneOf<List<int>, int>.op_Implicit(EntityId));
+			EntityId = trialRoleByGroupId.Id;
+			IsPlayer = true;
+			EntityConfigId = 0;
+			ExecuteWhenEntitiesReady();
 			return;
 		}
-		Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "[MoveWithSpline]配置的目标Id无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
+		}
+		if (EntityConfigId != 0)
+		{
+			CreateWaitEntityTask(OneOf<List<int>, int>.op_Implicit(EntityConfigId));
+			return;
+		}
+		Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "[MoveWithSpline]配置的目标Id无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityConfigId)));
 		FinishExecute(isSuccess: false);
 	}
 
 	protected override void ExecuteWhenEntitiesReady()
 	{
-		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029e: Invalid comparison between Unknown and I4
-		//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ac: Invalid comparison between Unknown and I4
-		//IL_036d: Unknown result type (might be due to invalid IL or missing references)
-		if (IsPlayer)
+		//IL_02be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c4: Invalid comparison between Unknown and I4
+		//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d2: Invalid comparison between Unknown and I4
+		//IL_0393: Unknown result type (might be due to invalid IL or missing references)
+		if (EntityConfigId != 0)
 		{
-			EntityHandle = SceneTeamModel.Instance.GetCurrentEntity;
+			EntityHandle = CreatureModel.Instance.GetEntityByPbDataId(EntityConfigId);
 		}
-		else
+		if (EntityId != 0)
 		{
 			EntityHandle = CreatureModel.Instance.GetEntityById(EntityId);
+		}
+		else if (IsPlayer)
+		{
+			EntityHandle = SceneTeamModel.Instance.GetCurrentEntity;
 		}
 		if (EntityHandle != null && !EventSystem.Instance.HasWithTarget<ERemoveEntityType, EntityHandle>(EntityHandle, EEventName.RemoveEntity, OnRemoveEntity))
 		{
@@ -95,7 +115,7 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 		EntityHandle? entityHandle = EntityHandle;
 		if (entityHandle == null || !entityHandle.IsInit)
 		{
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)7, "[MoveWithSpline]实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)7, "[MoveWithSpline]实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityConfigId)));
 			FinishExecute(isSuccess: false);
 			return;
 		}
@@ -105,9 +125,9 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("PbDataId", EntityId);
+			buffer[0] = ("PbDataId", EntityConfigId);
 			buffer[1] = ("Name", component2?.Owner);
-			instance.Warn((ELogModule)119, (ELogAuthor)7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（沿着样条移动）", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)122, (ELogAuthor)7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（沿着样条移动）", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(isSuccess: false);
 			return;
 		}
@@ -177,7 +197,7 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 			((Entity)EntityHandle.Entity).GetComponent<CharacterActorComponent>().ClearInput();
 			CharacterInputComponent component = ((Entity)EntityHandle.Entity).GetComponent<CharacterInputComponent>();
 			component.ClearMoveVectorCache();
-			component.SetActive(value: false);
+			component.SetActive(value: false, EDisableInputReason.SpecialMove);
 			((Entity)EntityHandle.Entity).GetComponent<CharacterSkillComponent>()?.EndOwnerAndFollowSkills();
 		}
 		MoveAlongPath(spline, splineData);
@@ -352,14 +372,14 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 		{
 			EventSystem.Instance.RemoveWithTarget<ERemoveEntityType, EntityHandle>(EntityHandle, EEventName.RemoveEntity, OnRemoveEntity);
 		}
-		long? creatureDataIdByPbDataId = CreatureModel.Instance.GetCreatureDataIdByPbDataId(EntityId);
+		long? creatureDataIdByPbDataId = CreatureModel.Instance.GetCreatureDataIdByPbDataId(EntityConfigId);
 		if (IsPlayer || !creatureDataIdByPbDataId.HasValue)
 		{
 			return;
 		}
 		QuestNpcMoveOverRequest val = QuestNpcMoveOverRequest.Create();
 		val.EntityId = creatureDataIdByPbDataId.Value;
-		Net.Instance.Call((ERequestMessageId)19428, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26829, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -368,7 +388,7 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 			QuestNpcMoveOverResponse val2 = (QuestNpcMoveOverResponse)msg;
 			if (val2 != null && (int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, (EResponseMessageId)21885);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, (EResponseMessageId)18703);
 			}
 		}), 0);
 	}
@@ -399,7 +419,7 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 
 	private void OnRemoveEntity(ERemoveEntityType removeType, EntityHandle handle)
 	{
-		Log.Instance.Warn((ELogModule)119, (ELogAuthor)43, "[LevelEventMoveWithSpline]检测到移动实体被销毁，直接设置节点执行成功", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)122, (ELogAuthor)43, "[LevelEventMoveWithSpline]检测到移动实体被销毁，直接设置节点执行成功", default(ReadOnlySpan<(string, object)>));
 		FinishExecute(isSuccess: true);
 	}
 
@@ -409,10 +429,10 @@ public class LevelFlowMoveWithSpline : LevelFlowActionBase
 		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 		buffer[0] = ("ActionId", ActionId);
 		buffer[1] = ("ActionName", GetType().Name);
-		buffer[2] = ("EntityId", EntityId);
+		buffer[2] = ("EntityId", EntityConfigId);
 		ref(string, object) reference = ref buffer[3];
 		MoveWithSpline? val = Params;
 		reference = ("SplineEntityId", (val != null) ? new int?(val.SplineEntityId) : ((int?)null));
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

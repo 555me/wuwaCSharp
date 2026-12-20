@@ -13,13 +13,13 @@ public sealed class EdgeRunnerTaskRewardRequest : IMessage<EdgeRunnerTaskRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
-	public const int TaskIdsFieldNumber = 6;
+	public const int TaskIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class EdgeRunnerTaskRewardRequest : IMessage<EdgeRunnerTaskRewardR
 		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class EdgeRunnerTaskRewardRequest : IMessage<EdgeRunnerTaskRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-			case 50u:
+			case 16u:
+			case 18u:
 				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
-			case 64u:
+			case 80u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

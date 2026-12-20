@@ -13,25 +13,25 @@ public sealed class InstSettleNotify : IMessage<InstSettleNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsSuccessFieldNumber = 12;
+	public const int IsSuccessFieldNumber = 3;
 
 	private bool isSuccess_;
 
-	public const int RewardFailTipsFieldNumber = 6;
+	public const int RewardFailTipsFieldNumber = 9;
 
 	private bool rewardFailTips_;
 
-	public const int MagnificationFieldNumber = 11;
+	public const int MagnificationFieldNumber = 6;
 
 	private int magnification_;
 
-	public const int FromFieldNumber = 2;
+	public const int FromFieldNumber = 14;
 
 	private DoubleDropFrom from_;
 
-	public const int RewardItemsFieldNumber = 5;
+	public const int RewardItemsFieldNumber = 4;
 
-	private static readonly Codec<int, RewardItemInfoList> _map_rewardItems_codec = new Codec<int, RewardItemInfoList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RewardItemInfoList>(18u, RewardItemInfoList.Parser), 42u);
+	private static readonly Codec<int, RewardItemInfoList> _map_rewardItems_codec = new Codec<int, RewardItemInfoList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RewardItemInfoList>(18u, RewardItemInfoList.Parser), 34u);
 
 	private readonly MapField<int, RewardItemInfoList> rewardItems_ = new MapField<int, RewardItemInfoList>();
 
@@ -223,26 +223,26 @@ public sealed class InstSettleNotify : IMessage<InstSettleNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (From != DoubleDropFrom.UnDefineDouble)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)From);
-		}
-		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
-		if (RewardFailTips)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(RewardFailTips);
-		}
-		if (Magnification != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(Magnification);
-		}
 		if (IsSuccess)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsSuccess);
+		}
+		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
+		if (Magnification != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Magnification);
+		}
+		if (RewardFailTips)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(RewardFailTips);
+		}
+		if (From != DoubleDropFrom.UnDefineDouble)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)From);
 		}
 		if (_unknownFields != null)
 		{
@@ -325,20 +325,20 @@ public sealed class InstSettleNotify : IMessage<InstSettleNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				From = (DoubleDropFrom)input.ReadEnum();
+			case 24u:
+				IsSuccess = input.ReadBool();
 				break;
-			case 42u:
+			case 34u:
 				rewardItems_.AddEntriesFrom(ref input, _map_rewardItems_codec);
 				break;
 			case 48u:
-				RewardFailTips = input.ReadBool();
-				break;
-			case 88u:
 				Magnification = input.ReadInt32();
 				break;
-			case 96u:
-				IsSuccess = input.ReadBool();
+			case 72u:
+				RewardFailTips = input.ReadBool();
+				break;
+			case 112u:
+				From = (DoubleDropFrom)input.ReadEnum();
 				break;
 			}
 		}

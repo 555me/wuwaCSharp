@@ -70,14 +70,14 @@ public class MotorcycleAccelerateAlongRailMoveData(Entity owner, MotorcycleRailC
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: Spline is undefined", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: Spline is undefined", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		if (MoveGetter == null || !MoveGetter(CurrentLocation, CurrentRotator))
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance2.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 拿不到位置旋转", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 拿不到位置旋转", new ReadOnlySpan<(string, object)>(in reference2));
 			return false;
 		}
 		float num = Spline.FindInputKeyClosestToWorldLocation(CurrentLocation);
@@ -92,7 +92,7 @@ public class MotorcycleAccelerateAlongRailMoveData(Entity owner, MotorcycleRailC
 		{
 			Log instance3 = Log.Instance;
 			(string, object) reference3 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance3.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 拿不到速度", new ReadOnlySpan<(string, object)>(in reference3));
+			instance3.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 拿不到速度", new ReadOnlySpan<(string, object)>(in reference3));
 			return false;
 		}
 		if (tmpVector.IsNearlyZero(1.0))
@@ -104,7 +104,7 @@ public class MotorcycleAccelerateAlongRailMoveData(Entity owner, MotorcycleRailC
 		{
 			Log instance4 = Log.Instance;
 			(string, object) reference4 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance4.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 朝向出错", new ReadOnlySpan<(string, object)>(in reference4));
+			instance4.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 朝向出错", new ReadOnlySpan<(string, object)>(in reference4));
 			return false;
 		}
 		double num2 = MathUtils.Instance.DotProduct((IVector)(object)tmpVector, (IVector)(object)tmpVector2);
@@ -126,7 +126,7 @@ public class MotorcycleAccelerateAlongRailMoveData(Entity owner, MotorcycleRailC
 			buffer[0] = ("SplineId", RelatedRail?.GetRailSplineId());
 			buffer[1] = ("SplineDir", tmpVector4);
 			buffer[2] = ("CurrentRotForward", tmpVector2);
-			instance5.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 朝向和样条方向点乘为0", (ReadOnlySpan<(string, object)>)buffer);
+			instance5.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 朝向和样条方向点乘为0", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		IsMoveAlongSplineForward = num3 > 0.0;
@@ -282,7 +282,7 @@ public class MotorcycleAccelerateAlongRailMoveData(Entity owner, MotorcycleRailC
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BlockingTime", BlockingTime);
 			buffer[1] = ("CurrentLocation", CurrentLocation);
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] Finish move on blocking", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleAccelerateAlongRailMoveData] Finish move on blocking", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (Spline != null)
 		{

@@ -83,7 +83,7 @@ public class AnimatedScreenTextView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 		}
 		if (!(OpenParam is AnimatedScreenTextParams animatedScreenTextParams) || DialogText == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)117, "独立字幕参数无效或文本组件缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)117, "独立字幕参数无效或文本组件缺失", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		((UUIItem)DialogText).SetRaycastTarget(false);

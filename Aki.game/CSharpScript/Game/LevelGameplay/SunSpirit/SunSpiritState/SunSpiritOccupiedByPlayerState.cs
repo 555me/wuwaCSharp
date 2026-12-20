@@ -88,7 +88,7 @@ public class SunSpiritOccupiedByPlayerState : SunSpiritBaseState
 		Transform transform = SunSpiritData.Transform;
 		if (transform == null || !CheckTransformValid(transform))
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 当前位置不合法，重新查询角色附近的可用位置", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 当前位置不合法，重新查询角色附近的可用位置", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 			bool flag = false;
 			UKuroCrowdAiSubsystem crowdAiSubsystem = CrowdAiController.Instance.CrowdAiSubsystem;
 			if (crowdAiSubsystem != null)
@@ -108,7 +108,7 @@ public class SunSpiritOccupiedByPlayerState : SunSpiritBaseState
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("SpiritConfigId", SunSpiritData.ConfigId);
 				buffer[1] = ("TargetLocation", characterActorComponent.ActorLocationProxy);
-				instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 查找角色附近的可用位置失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 查找角色附近的可用位置失败", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 		}

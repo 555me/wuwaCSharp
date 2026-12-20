@@ -15,12 +15,12 @@ public class QuestTrackAssistant : ControllerAssistantBase
 
 	public override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25995, (Action<IMessage, CallbackStatus>)OnTraceQuestNotify);
+		Net.Instance.Register((ENotifyMessageId)28362, (Action<IMessage, CallbackStatus>)OnTraceQuestNotify);
 	}
 
 	public override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25995);
+		Net.Instance.UnRegister((ENotifyMessageId)28362);
 	}
 
 	public override void OnAddEvents()
@@ -85,7 +85,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 			Quest quest = instance.GetQuest(questId);
 			if (quest == null)
 			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestTrackAssistant.RequestTrackQuest:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)questId)));
+				Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestTrackAssistant.RequestTrackQuest:找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)questId)));
 				finishCallback?.Invoke();
 				return ESetTrackResult.QuestNotExist;
 			}
@@ -106,7 +106,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 			}
 			else if (!quest.CanShowTrackExpression())
 			{
-				Log.Instance.Warn((ELogModule)104, (ELogAuthor)19, "QuestTrackAssistant.RequestTrackQuest,任务不可显示追踪表现", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
+				Log.Instance.Warn((ELogModule)106, (ELogAuthor)19, "QuestTrackAssistant.RequestTrackQuest,任务不可显示追踪表现", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
 				finishCallback?.Invoke();
 				return ESetTrackResult.QuestNotCanShowTrackExpression;
 			}
@@ -123,7 +123,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 			val.RecallQuestId = questId;
 			val.TraceType = (bTrack ? 1 : 2);
 			val.Operate = (int)operate;
-			Net.Instance.Call((ERequestMessageId)25878, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23776, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -132,7 +132,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 				TraceRecallQuestResponse val3 = (TraceRecallQuestResponse)msg;
 				if (val3 != null && (int)val3.ErrorId != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 28806);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 25276);
 					finishCallback?.Invoke();
 				}
 			}), 0);
@@ -142,7 +142,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 		val2.QuestId = questId;
 		val2.TraceType = (bTrack ? 1 : 2);
 		val2.Operate = (int)operate;
-		Net.Instance.Call((ERequestMessageId)26774, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28781, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -151,7 +151,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 			TraceQuestResponse val3 = (TraceQuestResponse)msg;
 			if (val3 != null && (int)val3.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 15680);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 19202);
 			}
 			finishCallback?.Invoke();
 		}), 0);
@@ -163,7 +163,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 		QuestNewModel instance = QuestNewModel.Instance;
 		if (instance.IsInFocusMode())
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "QuestTrackAssistant.专注模式下不允许切换任务追踪", new ReadOnlySpan<(string, object)>(("newQuestId", (object)newQuestId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "QuestTrackAssistant.专注模式下不允许切换任务追踪", new ReadOnlySpan<(string, object)>(("newQuestId", (object)newQuestId)));
 			return false;
 		}
 		Quest quest = instance.GetQuest(newQuestId);
@@ -198,7 +198,7 @@ public class QuestTrackAssistant : ControllerAssistantBase
 		QuestNewModel instance = QuestNewModel.Instance;
 		if (instance.IsInFocusMode())
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "QuestTrackAssistant.专注模式下不允许切换任务追踪2", new ReadOnlySpan<(string, object)>(("newQuestId", (object)newQuestId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "QuestTrackAssistant.专注模式下不允许切换任务追踪2", new ReadOnlySpan<(string, object)>(("newQuestId", (object)newQuestId)));
 			return false;
 		}
 		Quest curTrackedQuest = instance.GetCurTrackedQuest();

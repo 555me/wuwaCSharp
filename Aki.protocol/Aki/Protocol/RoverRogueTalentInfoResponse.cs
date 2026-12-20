@@ -13,7 +13,7 @@ public sealed class RoverRogueTalentInfoResponse : IMessage<RoverRogueTalentInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
@@ -23,7 +23,7 @@ public sealed class RoverRogueTalentInfoResponse : IMessage<RoverRogueTalentInfo
 
 	private readonly RepeatedField<int> talentId_ = new RepeatedField<int>();
 
-	public const int PointFieldNumber = 6;
+	public const int PointFieldNumber = 5;
 
 	private int point_;
 
@@ -171,12 +171,12 @@ public sealed class RoverRogueTalentInfoResponse : IMessage<RoverRogueTalentInfo
 	{
 		if (Point != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Point);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		talentId_.WriteTo(ref output, _repeated_talentId_codec);
@@ -245,10 +245,10 @@ public sealed class RoverRogueTalentInfoResponse : IMessage<RoverRogueTalentInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 40u:
 				Point = input.ReadInt32();
 				break;
-			case 96u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 120u:

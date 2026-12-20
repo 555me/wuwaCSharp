@@ -28,6 +28,8 @@ public class DamageViewData
 
 	public int CriticalNiagaraId = -1;
 
+	public int TextUiType;
+
 	public void Initialize(DamageText damageTextConfig)
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
@@ -46,6 +48,7 @@ public class DamageViewData
 		CriticalTextColor = FColor.FromHex(damageTextConfig.CritTextColor);
 		StrokeColor = FColor.FromHex(damageTextConfig.StrokeColor);
 		CriticalStrokeColor = FColor.FromHex(damageTextConfig.CritStrokeColor);
+		TextUiType = damageTextConfig.TextUiType;
 	}
 
 	public int GetConfigId()

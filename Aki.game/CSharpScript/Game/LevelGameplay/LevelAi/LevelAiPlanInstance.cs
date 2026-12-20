@@ -218,7 +218,7 @@ public class LevelAiPlanInstance
 	{
 		if (IsPlanning())
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[StartPlanning] 规划中，重复调用", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[StartPlanning] 规划中，重复调用", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (OwnerComponent != null && OwnerComponent.GetCurrentLevelAiAsset() != null)
 		{
@@ -312,12 +312,12 @@ public class LevelAiPlanInstance
 	{
 		if (!HasPlan())
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[StartExecuteTask] 当前没有规划", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[StartExecuteTask] 当前没有规划", default(ReadOnlySpan<(string, object)>));
 			return ELevelAiNodeResult.Failed;
 		}
 		if (!(CurrentPlan.GetStep(planStepId).Node is LevelAiTask levelAiTask))
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[StartExecuteTask] 执行了非Task节点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[StartExecuteTask] 执行了非Task节点", default(ReadOnlySpan<(string, object)>));
 			return ELevelAiNodeResult.Failed;
 		}
 		List<SubNodesInfo> list = new List<SubNodesInfo>();
@@ -396,7 +396,7 @@ public class LevelAiPlanInstance
 		ELevelAiNodeResult eLevelAiNodeResult = taskInCurrentPlan.WrappedAbortTask();
 		if (eLevelAiNodeResult != ELevelAiNodeResult.Aborted)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[AbortExecutingPlanStep] 失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[AbortExecutingPlanStep] 失败", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (eLevelAiNodeResult == ELevelAiNodeResult.Aborted)
 		{
@@ -408,12 +408,12 @@ public class LevelAiPlanInstance
 	{
 		if (task == null)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[OnTaskFinished] Task无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[OnTaskFinished] Task无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!HasPlan())
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[OnTaskFinished] Plan无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[OnTaskFinished] Plan无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		task.WrappedOnTaskFinished(result);
@@ -519,7 +519,7 @@ public class LevelAiPlanInstance
 	{
 		if (CurrentPlan != null)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[OnPlanningTaskFinished] 初始化规划失败，当前规划正在运行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[OnPlanningTaskFinished] 初始化规划失败，当前规划正在运行", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CurrentPlan = newPlan;
@@ -695,7 +695,7 @@ public class LevelAiPlanInstance
 	{
 		if (subNodesInfo.SubNodesExecuting)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[StartSubNodesInSubNodeGroup] 错误的调用，子节点执行中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[StartSubNodesInSubNodeGroup] 错误的调用，子节点执行中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		subNodesInfo.SubNodesExecuting = true;
@@ -722,7 +722,7 @@ public class LevelAiPlanInstance
 			GetSubNodesInCurrentPlanToAbort(list, planStepId);
 			break;
 		case ELevelAiNodeResult.InProgress:
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[FinishSubNodesAtPlanStep] 错误的调用，结束时节点状态为InProgress", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[FinishSubNodesAtPlanStep] 错误的调用，结束时节点状态为InProgress", default(ReadOnlySpan<(string, object)>));
 			break;
 		}
 		foreach (SubNodesInfo item in list)
@@ -735,7 +735,7 @@ public class LevelAiPlanInstance
 	{
 		if (!subNodesInfo.SubNodesExecuting)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "[FinishSubNodesInSubNodeGroup] 错误的调用，子节点非执行中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "[FinishSubNodesInSubNodeGroup] 错误的调用，子节点非执行中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		subNodesInfo.SubNodesExecuting = false;

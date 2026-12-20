@@ -12,31 +12,31 @@ public sealed class EntityAttachChangeNotify : IMessage<EntityAttachChangeNotify
 	public enum TargetOneofCase
 	{
 		None = 0,
-		AttachEntity = 3,
-		AttachPath = 1
+		AttachEntity = 12,
+		AttachPath = 5
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int RelatePosFieldNumber = 11;
+	public const int RelatePosFieldNumber = 8;
 
 	private Vector relatePos_;
 
-	public const int RelateRotFieldNumber = 5;
+	public const int RelateRotFieldNumber = 2;
 
 	private Rotator relateRot_;
 
-	public const int TargetTypeFieldNumber = 10;
+	public const int TargetTypeFieldNumber = 4;
 
 	private AttachTargetType targetType_;
 
-	public const int AttachEntityFieldNumber = 3;
+	public const int AttachEntityFieldNumber = 12;
 
-	public const int AttachPathFieldNumber = 1;
+	public const int AttachPathFieldNumber = 5;
 
 	private object target_;
 
@@ -314,35 +314,35 @@ public sealed class EntityAttachChangeNotify : IMessage<EntityAttachChangeNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasAttachPath)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(AttachPath);
-		}
-		if (targetCase_ == TargetOneofCase.AttachEntity)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)AttachEntity);
-		}
 		if (relateRot_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)RelateRot);
 		}
 		if (TargetType != AttachTargetType.AttachTargetNone)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)TargetType);
+		}
+		if (HasAttachPath)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteString(AttachPath);
 		}
 		if (relatePos_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)RelatePos);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
+		}
+		if (targetCase_ == TargetOneofCase.AttachEntity)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)AttachEntity);
 		}
 		if (_unknownFields != null)
 		{
@@ -453,10 +453,30 @@ public sealed class EntityAttachChangeNotify : IMessage<EntityAttachChangeNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
+				if (relateRot_ == null)
+				{
+					RelateRot = new Rotator();
+				}
+				input.ReadMessage((IMessage)(object)RelateRot);
+				break;
+			case 32u:
+				TargetType = (AttachTargetType)input.ReadEnum();
+				break;
+			case 42u:
 				AttachPath = input.ReadString();
 				break;
-			case 26u:
+			case 66u:
+				if (relatePos_ == null)
+				{
+					RelatePos = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)RelatePos);
+				break;
+			case 72u:
+				EntityId = input.ReadInt64();
+				break;
+			case 98u:
 			{
 				AttachTargetEntityInfo attachTargetEntityInfo = new AttachTargetEntityInfo();
 				if (targetCase_ == TargetOneofCase.AttachEntity)
@@ -467,26 +487,6 @@ public sealed class EntityAttachChangeNotify : IMessage<EntityAttachChangeNotify
 				AttachEntity = attachTargetEntityInfo;
 				break;
 			}
-			case 42u:
-				if (relateRot_ == null)
-				{
-					RelateRot = new Rotator();
-				}
-				input.ReadMessage((IMessage)(object)RelateRot);
-				break;
-			case 80u:
-				TargetType = (AttachTargetType)input.ReadEnum();
-				break;
-			case 90u:
-				if (relatePos_ == null)
-				{
-					RelatePos = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)RelatePos);
-				break;
-			case 104u:
-				EntityId = input.ReadInt64();
-				break;
 			}
 		}
 	}

@@ -13,17 +13,17 @@ public sealed class TemplateEntitySpawnerContentNotify : IMessage<TemplateEntity
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int SpawnerTypeFieldNumber = 4;
+	public const int SpawnerTypeFieldNumber = 1;
 
 	private TemplateSpawnerType spawnerType_;
 
-	public const int CreateEntityInfosFieldNumber = 14;
+	public const int CreateEntityInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<SpawnerEntityInfo> _repeated_createEntityInfos_codec = FieldCodec.ForMessage<SpawnerEntityInfo>(114u, SpawnerEntityInfo.Parser);
+	private static readonly FieldCodec<SpawnerEntityInfo> _repeated_createEntityInfos_codec = FieldCodec.ForMessage<SpawnerEntityInfo>(34u, SpawnerEntityInfo.Parser);
 
 	private readonly RepeatedField<SpawnerEntityInfo> createEntityInfos_ = new RepeatedField<SpawnerEntityInfo>();
 
@@ -169,17 +169,17 @@ public sealed class TemplateEntitySpawnerContentNotify : IMessage<TemplateEntity
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(EntityId);
-		}
 		if (SpawnerType != TemplateSpawnerType.TemplateDefault)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)SpawnerType);
 		}
 		createEntityInfos_.WriteTo(ref output, _repeated_createEntityInfos_codec);
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(EntityId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -246,13 +246,13 @@ public sealed class TemplateEntitySpawnerContentNotify : IMessage<TemplateEntity
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				EntityId = input.ReadInt64();
-				break;
-			case 32u:
 				SpawnerType = (TemplateSpawnerType)input.ReadEnum();
 				break;
-			case 114u:
+			case 34u:
 				createEntityInfos_.AddEntriesFrom(ref input, _repeated_createEntityInfos_codec);
+				break;
+			case 56u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

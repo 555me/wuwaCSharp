@@ -79,7 +79,7 @@ public class ItemInspectTalkAudioPlayer
 		PlotPlayEventResult = instance2.PostEvent(text, val2, (Nullable)value3);
 		WaitAudioLoadTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "物品检视，加载剧情音频超时", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "物品检视，加载剧情音频超时", default(ReadOnlySpan<(string, object)>));
 			Stop();
 		}), 3000f, (Stat)null, (string)null, true, 1f);
 	}

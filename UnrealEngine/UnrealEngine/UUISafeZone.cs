@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -8,25 +7,9 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UISafeZone")]
-[UnrealStructLayout(568, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 568)]
+[UnrealStructLayout(584, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 584)]
 public class UUISafeZone : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __SetWidthAndHeightRadio_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float Left;
-
-		[FieldOffset(4)]
-		public float Right;
-
-		[FieldOffset(8)]
-		public float Top;
-
-		[FieldOffset(12)]
-		public float Bottom;
-	}
-
 	public new const string __ObjectPath = "/Script/LGUI.UISafeZone";
 
 	private static nint _ClassPtr;
@@ -44,10 +27,6 @@ public class UUISafeZone : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_CustomDeviceMargins;
 
 	private TMap<string, FMargin>? _CustomDeviceMargins;
-
-	private static nint __SetWidthAndHeightRadio_NativeFunctionPtr;
-
-	private static nint __ForceApplyScreenAdaptation_NativeFunctionPtr;
 
 	public unsafe FMargin Padding
 	{
@@ -125,23 +104,21 @@ public class UUISafeZone : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetWidthAndHeightRadio(float Left = 0f, float Right = 0f, float Top = 0f, float Bottom = 0f)
+	public void SetWidthAndHeightRadio(float Left = 0f, float Right = 0f, float Top = 0f, float Bottom = 0f)
 	{
-		__SetWidthAndHeightRadio_FunctionParams* ptr = (__SetWidthAndHeightRadio_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetWidthAndHeightRadio_NativeFunctionPtr, ptr);
-		ptr->Left = Left;
-		ptr->Right = Right;
-		ptr->Top = Top;
-		ptr->Bottom = Bottom;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetWidthAndHeightRadio_NativeFunctionPtr, ptr);
+		__SetWidthAndHeightRadio_Internal(NativePtr, Left, Right, Top, Bottom);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ForceApplyScreenAdaptation()
+	public void ForceApplyScreenAdaptation()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ForceApplyScreenAdaptation_NativeFunctionPtr, null);
+		__ForceApplyScreenAdaptation_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetWidthAndHeightRadio_Internal(nint @this, float Left, float Right, float Top, float Bottom);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ForceApplyScreenAdaptation_Internal(nint @this);
 
 	static UUISafeZone()
 	{

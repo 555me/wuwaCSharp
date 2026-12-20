@@ -13,9 +13,9 @@ public sealed class AchievementListProgressNotify : IMessage<AchievementListProg
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AchievementEntryListFieldNumber = 2;
+	public const int AchievementEntryListFieldNumber = 1;
 
-	private static readonly FieldCodec<AchievementEntry> _repeated_achievementEntryList_codec = FieldCodec.ForMessage<AchievementEntry>(18u, AchievementEntry.Parser);
+	private static readonly FieldCodec<AchievementEntry> _repeated_achievementEntryList_codec = FieldCodec.ForMessage<AchievementEntry>(10u, AchievementEntry.Parser);
 
 	private readonly RepeatedField<AchievementEntry> achievementEntryList_ = new RepeatedField<AchievementEntry>();
 
@@ -160,7 +160,7 @@ public sealed class AchievementListProgressNotify : IMessage<AchievementListProg
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

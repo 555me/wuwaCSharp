@@ -1030,7 +1030,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 				{
 					if (scene == null)
 					{
-						Log.Instance.Error((ELogModule)352, (ELogAuthor)44, "SolarSchoolRootView 缺少 VisualNovelScene", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)355, (ELogAuthor)44, "SolarSchoolRootView 缺少 VisualNovelScene", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -1416,7 +1416,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 							buffer[1] = ("skeletonDataPath", skeletonDataPath);
 							buffer[2] = ("atlasLoaded", val2 != null && ((UnrealObject)val2).IsValid());
 							buffer[3] = ("skeletonDataLoaded", val3 != null && ((UnrealObject)val3).IsValid());
-							instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院主界面背景 Spine 资源加载失败", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院主界面背景 Spine 资源加载失败", (ReadOnlySpan<(string, object)>)buffer);
 						}
 						else
 						{
@@ -1430,7 +1430,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 								_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 								buffer2[0] = ("skeletonDataPath", skeletonDataPath);
 								buffer2[1] = ("animation", "idle");
-								instance2.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院主界面背景 Spine 缺少动画", (ReadOnlySpan<(string, object)>)buffer2);
+								instance2.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院主界面背景 Spine 缺少动画", (ReadOnlySpan<(string, object)>)buffer2);
 							}
 							else
 							{
@@ -1549,7 +1549,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 				UTexture result = val.GetResult();
 				if (result == null || !((UnrealObject)result).IsValid())
 				{
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)79, "第二索拉学院视觉小说 AVG 背景资源加载失败", new ReadOnlySpan<(string, object)>(("path", (object)backgroundPath)));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)79, "第二索拉学院视觉小说 AVG 背景资源加载失败", new ReadOnlySpan<(string, object)>(("path", (object)backgroundPath)));
 					solarSchoolRootView.BackgroundReady.TrySetResult();
 					result2 = null;
 				}
@@ -3297,7 +3297,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					}
 					goto IL_00e0;
 				}
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] RoleRootItem 缺失，无法显示地点角色立绘", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] RoleRootItem 缺失，无法显示地点角色立绘", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_0186:
@@ -3940,7 +3940,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		}
 		if (IdleCharacterItems.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "AVG Spine 角色槽没有预先创建", new ReadOnlySpan<(string, object)>(("characterId", (object)characterId)));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "AVG Spine 角色槽没有预先创建", new ReadOnlySpan<(string, object)>(("characterId", (object)characterId)));
 			return null;
 		}
 		SolarSchoolCharacterSpineItem solarSchoolCharacterSpineItem = IdleCharacterItems[IdleCharacterItems.Count - 1];
@@ -3956,7 +3956,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 	{
 		if (IdleTextureCharacterItems.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "AVG 图片角色槽没有预先创建", new ReadOnlySpan<(string, object)>(("characterId", (object)characterId)));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "AVG 图片角色槽没有预先创建", new ReadOnlySpan<(string, object)>(("characterId", (object)characterId)));
 			return null;
 		}
 		SolarSchoolCharacterTextureItem solarSchoolCharacterTextureItem = IdleTextureCharacterItems[IdleTextureCharacterItems.Count - 1];
@@ -4026,7 +4026,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		{
 			return result;
 		}
-		Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "SolarSchoolRootView 当前子页面不是视觉小说界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "SolarSchoolRootView 当前子页面不是视觉小说界面", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -4353,7 +4353,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("atlasResourceId", item);
 			buffer[1] = ("skeletonDataResourceId", item2);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院主界面背景 Spine 未配置资源", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院主界面背景 Spine 未配置资源", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if ((!(resourcePath == PendingBackgroundSpineAtlasPath) || !(resourcePath2 == PendingBackgroundSpineSkeletonDataPath)) && (!BackgroundSpineShown || !(resourcePath == BackgroundSpineAtlasPath) || !(resourcePath2 == BackgroundSpineSkeletonDataPath)))
 		{
@@ -4361,7 +4361,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 			USpineSkeletonAnimationComponent spine = GetSpine(14);
 			if (spine == null || !((UnrealObject)spine).IsValid())
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院主界面缺少背景 Spine 组件", new ReadOnlySpan<(string, object)>(("index", (object)14)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院主界面缺少背景 Spine 组件", new ReadOnlySpan<(string, object)>(("index", (object)14)));
 				return;
 			}
 			if (resourcePath == BackgroundSpineAtlasPath && resourcePath2 == BackgroundSpineSkeletonDataPath && ((USpineSkeletonComponent)spine).Atlas != null && ((UnrealObject)((USpineSkeletonComponent)spine).Atlas).IsValid() && ((USpineSkeletonComponent)spine).SkeletonData != null && ((UnrealObject)((USpineSkeletonComponent)spine).SkeletonData).IsValid())
@@ -4403,7 +4403,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		UUIItem val = (UUIItem)(object)((obj is UUIItem) ? obj : null);
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院背景 Spine 缺少 UI 节点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院背景 Spine 缺少 UI 节点", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		((UActorComponent)spine).SetActive(true, false);
@@ -4459,7 +4459,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		UUITexture backgroundTexture = GetTexture(5);
 		if (backgroundTexture == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)44, "SolarSchoolRootView 缺少背景 Texture 组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)44, "SolarSchoolRootView 缺少背景 Texture 组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool entering = BackgroundEnterPending || BackgroundId == 0;
@@ -4586,7 +4586,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		Nullable config = ConfigAvgBackgroundById.GetConfig(backgroundId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院找不到 AVG 背景配置", new ReadOnlySpan<(string, object)>(("backgroundId", (object)backgroundId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院找不到 AVG 背景配置", new ReadOnlySpan<(string, object)>(("backgroundId", (object)backgroundId)));
 			return string.Empty;
 		}
 		AvgBackground value;
@@ -4607,7 +4607,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("backgroundId", backgroundId);
 			buffer[1] = ("useNightPic", useNightPic);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "第二索拉学院 AVG 背景资源路径为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "第二索拉学院 AVG 背景资源路径为空", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return text;
 	}

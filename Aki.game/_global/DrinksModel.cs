@@ -157,7 +157,7 @@ public class DrinksModel : ModelBase
 		}
 		if (DrinksProxy != null)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "Proxy has been created.", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "Proxy has been created.", default(ReadOnlySpan<(string, object)>));
 		}
 		DrinksProxy = new DrinksPlayProxy();
 	}
@@ -834,7 +834,7 @@ public class DrinksModel : ModelBase
 	public void EntityShowOnOpenInviteView()
 	{
 		InitDrinksEntity();
-		Log.Instance.Info((ELogModule)323, (ELogAuthor)79, "[DBG] EntityShowOnOpenInviteView 进入", new ReadOnlySpan<(string, object)>(("DrinksEntity.Count", (object)DrinksEntity.Count)));
+		Log.Instance.Info((ELogModule)326, (ELogAuthor)79, "[DBG] EntityShowOnOpenInviteView 进入", new ReadOnlySpan<(string, object)>(("DrinksEntity.Count", (object)DrinksEntity.Count)));
 		foreach (KeyValuePair<int, int> item in DrinksEntity)
 		{
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(item.Value);
@@ -845,7 +845,7 @@ public class DrinksModel : ModelBase
 			buffer[2] = ("handleNull", entityByPbDataId == null);
 			buffer[3] = ("valid", entityByPbDataId?.Valid);
 			buffer[4] = ("entityNull", entityByPbDataId?.Entity == null);
-			instance.Info((ELogModule)323, (ELogAuthor)79, "[DBG] 检查 entity", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)326, (ELogAuthor)79, "[DBG] 检查 entity", (ReadOnlySpan<(string, object)>)buffer);
 			if (entityByPbDataId != null && entityByPbDataId.Valid && entityByPbDataId.Entity != null)
 			{
 				FlowSpecialRotationByRoleId(item.Key, isNormal: true);

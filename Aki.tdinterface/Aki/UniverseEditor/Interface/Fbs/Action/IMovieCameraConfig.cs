@@ -21,11 +21,6 @@ public struct IMovieCameraConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMovieCameraConfig GetRootAsIMovieCameraConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMovieCameraConfig(_bb, default);
@@ -72,74 +67,5 @@ public struct IMovieCameraConfig : IFlatbufferObject
 	public IEnterSpecMovieCamera MovieCameraTypeAsIEnterSpecMovieCamera()
 	{
 		return this.MovieCameraType<IEnterSpecMovieCamera>().Value;
-	}
-
-	public static Offset<IMovieCameraConfig> CreateIMovieCameraConfig(FlatBufferBuilder builder, TEnterMovieCameraType MovieCameraType_type = TEnterMovieCameraType.NONE, int MovieCameraTypeOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMovieCameraType(builder, MovieCameraTypeOffset);
-		AddMovieCameraTypeType(builder, MovieCameraType_type);
-		return EndIMovieCameraConfig(builder);
-	}
-
-	public static void StartIMovieCameraConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddMovieCameraTypeType(FlatBufferBuilder builder, TEnterMovieCameraType movieCameraTypeType)
-	{
-		builder.AddByte(0, (byte)movieCameraTypeType, (byte)0);
-	}
-
-	public static void AddMovieCameraType(FlatBufferBuilder builder, int movieCameraTypeOffset)
-	{
-		builder.AddOffset(1, movieCameraTypeOffset, 0);
-	}
-
-	public static Offset<IMovieCameraConfig> EndIMovieCameraConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMovieCameraConfig>(builder.EndTable());
-	}
-
-	public IMovieCameraConfigT UnPack()
-	{
-		IMovieCameraConfigT movieCameraConfigT = new IMovieCameraConfigT();
-		UnPackTo(movieCameraConfigT);
-		return movieCameraConfigT;
-	}
-
-	public void UnPackTo(IMovieCameraConfigT _o)
-	{
-		_o.MovieCameraType = new TEnterMovieCameraTypeUnion();
-		_o.MovieCameraType.Type = MovieCameraTypeType;
-		switch (MovieCameraTypeType)
-		{
-		case TEnterMovieCameraType.IEnterCommonMovieCamera:
-			_o.MovieCameraType.Value = (this.MovieCameraType<IEnterCommonMovieCamera>().HasValue ? this.MovieCameraType<IEnterCommonMovieCamera>().Value.UnPack() : null);
-			break;
-		case TEnterMovieCameraType.IEnterRandomMovieCamera:
-			_o.MovieCameraType.Value = (this.MovieCameraType<IEnterRandomMovieCamera>().HasValue ? this.MovieCameraType<IEnterRandomMovieCamera>().Value.UnPack() : null);
-			break;
-		case TEnterMovieCameraType.IEnterSpecMovieCamera:
-			_o.MovieCameraType.Value = (this.MovieCameraType<IEnterSpecMovieCamera>().HasValue ? this.MovieCameraType<IEnterSpecMovieCamera>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IMovieCameraConfig> Pack(FlatBufferBuilder builder, IMovieCameraConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TEnterMovieCameraType movieCameraType_type = ((_o.MovieCameraType != null) ? _o.MovieCameraType.Type : TEnterMovieCameraType.NONE);
-		int movieCameraTypeOffset = ((_o.MovieCameraType != null) ? TEnterMovieCameraTypeUnion.Pack(builder, _o.MovieCameraType) : 0);
-		return CreateIMovieCameraConfig(builder, movieCameraType_type, movieCameraTypeOffset);
 	}
 }

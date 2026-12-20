@@ -7,4 +7,6 @@ public class ISceneTextGuideUi_SetValue
 	public ISceneTextGuideUiScaleConfig ScaleConfig;
 
 	public ISceneTextGuideUiContent Content;
+
+	public int? EdGuideId;
 }

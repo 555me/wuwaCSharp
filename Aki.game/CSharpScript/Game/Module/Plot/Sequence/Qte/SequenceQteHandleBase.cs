@@ -58,6 +58,10 @@ public class SequenceQteHandleBase<T> : ISequenceCommonQteHandle where T : Commo
 
 	protected int SectionLength;
 
+	protected int CacheResponseTimes;
+
+	protected int ResponseTimes;
+
 	protected float CacheSpineProgress;
 
 	protected PlotSubtitleView? View;
@@ -85,6 +89,8 @@ public class SequenceQteHandleBase<T> : ISequenceCommonQteHandle where T : Commo
 	public int OptionIndex { get; set; } = -1;
 
 	public bool IsProgressQte { get; set; }
+
+	public bool NeedPauseSequence { get; set; }
 
 	public FFrameTime? SequenceQteStartRange { get; set; }
 
@@ -136,8 +142,8 @@ public class SequenceQteHandleBase<T> : ISequenceCommonQteHandle where T : Commo
 
 	public virtual void OnBegin()
 	{
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		if (!IsProgressQte)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		if (!NeedPauseSequence && IsProgressQte)
 		{
 			float playRate = Context.Config?.BaseConfig.TimeDilation ?? 1f;
 			QteManager.SetPlayRate(playRate);
@@ -232,6 +238,11 @@ public class SequenceQteHandleBase<T> : ISequenceCommonQteHandle where T : Commo
 		{
 			CacheProgress = Progress;
 		}
+		if (ResponseTimes > CacheResponseTimes)
+		{
+			QteManager.QteTriggerInput(Context.QteId);
+		}
+		CacheResponseTimes = ResponseTimes;
 		UpdateSequenceQte(num);
 		UpdateSpine();
 		if (HasCommonQteFinished && CheckProgressFinish())
@@ -250,10 +261,13 @@ public class SequenceQteHandleBase<T> : ISequenceCommonQteHandle where T : Commo
 		}
 		else if (CacheProgress < LastProgress)
 		{
-			MarkSequenceQtePending = true;
+			if (NeedPauseSequence)
+			{
+				MarkSequenceQtePending = true;
+			}
 			QteManager.BackwardSequenceAnim(Context.QteId, CacheProgress, SequenceQteStartRange);
 		}
-		if (IsUpdateWithProgress && IsProgressQte && !(delta <= 0f))
+		if (NeedPauseSequence && IsUpdateWithProgress && IsProgressQte && !(delta <= 0f))
 		{
 			float? num = Math.Abs(CacheProgress - LastProgress) * (float)SectionLength / SequenceModel.Instance.CurFrameRate * 1000f / delta;
 			QteManager.SetPlayRate(num.GetValueOrDefault());
@@ -315,7 +329,10 @@ public class SequenceQteHandleBase<T> : ISequenceCommonQteHandle where T : Commo
 	{
 		HasCommonQteFinished = true;
 		AudioSystem.Instance.SetRtpcValue("plot_seq_qte_time_scale", 1f, (Nullable)null);
-		QteManager.ResetPlayRate();
+		if (NeedPauseSequence)
+		{
+			QteManager.ResetPlayRate();
+		}
 		CheckFinish();
 	}
 

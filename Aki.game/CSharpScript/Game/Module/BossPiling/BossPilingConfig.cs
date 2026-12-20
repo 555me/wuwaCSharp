@@ -17,7 +17,7 @@ public class BossPilingConfig : ConfigBase
 		Nullable config = ConfigBossPilingLevelsById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)331, (ELogAuthor)78, "BossPilingLevels数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)334, (ELogAuthor)78, "BossPilingLevels数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -27,7 +27,7 @@ public class BossPilingConfig : ConfigBase
 		Nullable config = ConfigBossPilingBuffById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)331, (ELogAuthor)78, "BossPilingBuff数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)334, (ELogAuthor)78, "BossPilingBuff数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -37,7 +37,7 @@ public class BossPilingConfig : ConfigBase
 		Nullable config = ConfigBossPilingTaskById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)331, (ELogAuthor)78, "BossPilingTask数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)334, (ELogAuthor)78, "BossPilingTask数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}

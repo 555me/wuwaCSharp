@@ -7,5 +7,6 @@ public enum INpcRideInVehiclePerformType_Union : byte
 	INpcRideInGongduolaPerform,
 	INpcRideInAutoGongduolaPerform,
 	ICyberpunkShareEmptyVehiclePerform,
-	IWoodenOxenAndFlowingHorsesPerform
+	IWoodenOxenAndFlowingHorsesPerform,
+	ISceneItemAutoMoveVehiclePerform
 }

@@ -59,7 +59,7 @@ public class MingSuView : CollectItemViewBase
 
 	protected override void OnRegisterComponent()
 	{
-		Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "创建鸣素体界面!!!!", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "创建鸣素体界面!!!!", default(ReadOnlySpan<(string, object)>));
 		InitComponent();
 	}
 
@@ -360,14 +360,14 @@ public class MingSuView : CollectItemViewBase
 	{
 		CurrentShowLevel--;
 		RefreshAll();
-		Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "当前等级: " + CurrentShowLevel + " left " + MingSuModel.Instance.GetTargetDragonPoolMaxLevelById(PoolConfigId), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "当前等级: " + CurrentShowLevel + " left " + MingSuModel.Instance.GetTargetDragonPoolMaxLevelById(PoolConfigId), default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void OnRightMove()
 	{
 		CurrentShowLevel++;
 		RefreshAll();
-		Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "当前等级: " + CurrentShowLevel + " right " + MingSuModel.Instance.GetTargetDragonPoolMaxLevelById(PoolConfigId), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "当前等级: " + CurrentShowLevel + " right " + MingSuModel.Instance.GetTargetDragonPoolMaxLevelById(PoolConfigId), default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void OnAddCore()
@@ -388,12 +388,12 @@ public class MingSuView : CollectItemViewBase
 					IsInLevelUpDisplay = true;
 				}
 				MingSuController.SendHandInMingSuRequest(PoolConfigId);
-				Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "可以升级", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "可以升级", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
 				EventSystem.Instance.Emit(EEventName.OnSubmitItemFail);
-				Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "不可升级!!!!", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "不可升级!!!!", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		else

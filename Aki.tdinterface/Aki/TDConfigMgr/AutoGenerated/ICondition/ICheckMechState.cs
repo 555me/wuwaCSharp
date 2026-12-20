@@ -9,10 +9,6 @@ public class ICheckMechState : ICondition2
 
 	protected new ICheckMechState_SetValue? PocoInterface;
 
-	private ICheckPlayerInMech _ConditionCache;
-
-	private bool _ConditionInited;
-
 	public override ECondition Type
 	{
 		get
@@ -33,29 +29,19 @@ public class ICheckMechState : ICondition2
 		}
 	}
 
-	public virtual ICheckPlayerInMech Condition
+	public virtual IMechCondition Condition
 	{
 		get
 		{
-			if (_ConditionInited)
-			{
-				return _ConditionCache;
-			}
-			_ConditionInited = true;
 			if (FbInstance != null)
 			{
-				_ConditionCache = ICheckPlayerInMech.Create(FbInstance.Condition);
+				return FbInstance.Condition;
 			}
-			else
-			{
-				_ConditionCache = PocoInterface?.Condition;
-			}
-			return _ConditionCache;
+			return PocoInterface?.Condition;
 		}
 		set
 		{
 			GetOrCreatePoco().Condition = value;
-			_ConditionInited = false;
 		}
 	}
 
@@ -63,7 +49,7 @@ public class ICheckMechState : ICondition2
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ICheckMechState 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ICheckMechState_SetValue());
 	}

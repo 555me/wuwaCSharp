@@ -111,7 +111,7 @@ public class MengZhouCollectView : CollectItemViewBase
 
 	protected override void OnSubmitItemLevelUpSequencePlayFail()
 	{
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)59, "[CollectionItemDisplay]当交付等级提升Sequence播放失败时，重新显示提交道具界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)59, "[CollectionItemDisplay]当交付等级提升Sequence播放失败时，重新显示提交道具界面", default(ReadOnlySpan<(string, object)>));
 		IsInLevelUpDisplay = false;
 		SetActive(visibility: true);
 		EventSystem.Instance.Emit(EEventName.HangPlotViewHud, p1: false);
@@ -124,7 +124,7 @@ public class MengZhouCollectView : CollectItemViewBase
 
 	protected override void OnCloseRewardView()
 	{
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)59, "[CollectionItemDisplay]当关闭了交付奖励结算界面时，重新显示提交道具界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)59, "[CollectionItemDisplay]当关闭了交付奖励结算界面时，重新显示提交道具界面", default(ReadOnlySpan<(string, object)>));
 		IsInLevelUpDisplay = false;
 		SetActive(visibility: true);
 		EventSystem.Instance.Emit(EEventName.HangPlotViewHud, p1: false);
@@ -166,7 +166,7 @@ public class MengZhouCollectView : CollectItemViewBase
 	{
 		if (IsInLevelUpDisplay)
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)59, "[CollectionItemDisplay]当点击交付按钮时，在播放等级提升动画，不做任何响应", new ReadOnlySpan<(string, object)>(("PoolConfigId", (object)PoolConfigId)));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)59, "[CollectionItemDisplay]当点击交付按钮时，在播放等级提升动画，不做任何响应", new ReadOnlySpan<(string, object)>(("PoolConfigId", (object)PoolConfigId)));
 			return;
 		}
 		MingSuModel instance = MingSuModel.Instance;
@@ -176,7 +176,7 @@ public class MengZhouCollectView : CollectItemViewBase
 		buffer[0] = ("CurrentShowLevel", CurrentShowLevel);
 		buffer[1] = ("dragonPoolLevel", targetDragonPoolLevelById);
 		buffer[2] = ("PoolConfigId", PoolConfigId);
-		instance2.Info((ELogModule)186, (ELogAuthor)59, "[CollectionItemDisplay]当点击交付按钮时", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)189, (ELogAuthor)59, "[CollectionItemDisplay]当点击交付按钮时", (ReadOnlySpan<(string, object)>)buffer);
 		if (CurrentShowLevel == targetDragonPoolLevelById + 1)
 		{
 			if (instance.CheckUp(PoolConfigId))
@@ -184,15 +184,15 @@ public class MengZhouCollectView : CollectItemViewBase
 				instance.MingSuLastLevel = instance.GetTargetDragonPoolLevelById(PoolConfigId);
 				if (instance.CanLevelUp(PoolConfigId))
 				{
-					Log.Instance.Info((ELogModule)186, (ELogAuthor)59, "[CollectionItemDisplay]提交声匣之后，等级提升会播放等级提升Sequence，IsInLevelUpDisplay设置为true", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)189, (ELogAuthor)59, "[CollectionItemDisplay]提交声匣之后，等级提升会播放等级提升Sequence，IsInLevelUpDisplay设置为true", default(ReadOnlySpan<(string, object)>));
 					IsInLevelUpDisplay = true;
 				}
-				Log.Instance.Info((ELogModule)186, (ELogAuthor)59, "[CollectionItemDisplay]提交声匣之后，隐藏界面并发送给服务端", new ReadOnlySpan<(string, object)>(("PoolConfigId", (object)PoolConfigId)));
+				Log.Instance.Info((ELogModule)189, (ELogAuthor)59, "[CollectionItemDisplay]提交声匣之后，隐藏界面并发送给服务端", new ReadOnlySpan<(string, object)>(("PoolConfigId", (object)PoolConfigId)));
 				MingSuController.SendHandInMingSuRequest(PoolConfigId);
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)186, (ELogAuthor)59, "[CollectionItemDisplay]当点击交付按钮时,当前经验无法升级，不会播放提交道具表现", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)189, (ELogAuthor)59, "[CollectionItemDisplay]当点击交付按钮时,当前经验无法升级，不会播放提交道具表现", default(ReadOnlySpan<(string, object)>));
 				EventSystem.Instance.Emit(EEventName.OnSubmitItemFail);
 			}
 		}

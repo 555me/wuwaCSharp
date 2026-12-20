@@ -272,7 +272,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				{
 					SpringSignDrawRewardRequest val = SpringSignDrawRewardRequest.Create();
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17001, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16346, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -292,7 +292,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23619);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22393);
 					}
 					else
 					{
@@ -364,7 +364,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				if (num != 0)
 				{
 					SpringSignDrawRoleRequest val = SpringSignDrawRoleRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18204, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16367, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -386,7 +386,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25860);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15891);
 					result = false;
 				}
 				else
@@ -458,7 +458,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				if (num != 0)
 				{
 					SpringSignPhotoRewardRequest val = SpringSignPhotoRewardRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26463, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26431, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -476,7 +476,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				SpringSignPhotoRewardResponse val3 = (SpringSignPhotoRewardResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20917);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26741);
 				}
 			}
 			catch (Exception exception)
@@ -540,7 +540,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				if (num != 0)
 				{
 					SpringSignSkinRewardRequest val = SpringSignSkinRewardRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20317, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15696, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -560,7 +560,7 @@ public class ActivitySpring25Controller : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26418);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23032);
 					}
 					else
 					{

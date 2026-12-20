@@ -15,7 +15,7 @@ public sealed class FlySkinUnLoadRequest : IMessage<FlySkinUnLoadRequest>, IMess
 
 	private int roleId_;
 
-	public const int SkinIdFieldNumber = 8;
+	public const int SkinIdFieldNumber = 7;
 
 	private int skinId_;
 
@@ -153,7 +153,7 @@ public sealed class FlySkinUnLoadRequest : IMessage<FlySkinUnLoadRequest>, IMess
 	{
 		if (SkinId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SkinId);
 		}
 		if (RoleId != 0)
@@ -224,7 +224,7 @@ public sealed class FlySkinUnLoadRequest : IMessage<FlySkinUnLoadRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 56u:
 				SkinId = input.ReadInt32();
 				break;
 			case 88u:

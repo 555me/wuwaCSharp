@@ -10,7 +10,6 @@ using CSharpScript.Launcher.Util;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -182,7 +181,7 @@ public class TsSplash : UObject, IStaticVariableResetter, IUnrealUObject, IUnrea
 		}
 		WorldContext = worldContext;
 		DoInit(worldContext);
-		UObjectExtensions.GetWorld(worldContext).AuthorityGameMode.bUseSeamlessTravel = true;
+		UObjectGlobals.GetWorld(worldContext).AuthorityGameMode.bUseSeamlessTravel = true;
 		ShowSplashView();
 	}
 

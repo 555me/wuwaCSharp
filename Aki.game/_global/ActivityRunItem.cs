@@ -6,7 +6,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ActivityRunItem : UiPanelBase, IGridProxy<int>
+public class ActivityRunItem : UiPanelBase, IGridProxy<int>, IGridProxy
 {
 	private class EComponents
 	{
@@ -27,7 +27,7 @@ public class ActivityRunItem : UiPanelBase, IGridProxy<int>
 
 	private int CurrentScore;
 
-	public IScrollViewDelegate<IGridProxy<int>, int>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

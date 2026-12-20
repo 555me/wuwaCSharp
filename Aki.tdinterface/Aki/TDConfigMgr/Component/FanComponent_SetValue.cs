@@ -27,5 +27,7 @@ public class FanComponent_SetValue
 
 	public IFanEffectConfig? EffectConfig;
 
+	public List<int>? SupportPortalDeliver;
+
 	public List<IFanStateEffect>? EffectByState;
 }

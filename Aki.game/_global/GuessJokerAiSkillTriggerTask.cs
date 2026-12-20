@@ -20,7 +20,7 @@ public class GuessJokerAiSkillTriggerTask : GuessJokerTaskBase
 
 	protected override void OnExecute()
 	{
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"Ai技能触发：{SkillId} 剩余次数：{SkillRemindCount}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"Ai技能触发：{SkillId} 剩余次数：{SkillRemindCount}", default(ReadOnlySpan<(string, object)>));
 		List<GuessJokerActionBase> list = new List<GuessJokerActionBase>();
 		GuessJokerGamePlayView gamePlayView = GuessJokerGamePlayModel.Instance?.GetGamePlayView();
 		if (gamePlayView == null)

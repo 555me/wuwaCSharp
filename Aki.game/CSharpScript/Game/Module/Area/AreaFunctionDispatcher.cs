@@ -29,7 +29,7 @@ public class AreaFunctionDispatcher
 		CurFunctionIds = new List<int>();
 		if (PendingAreaRequests > 0)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AreaFunctionDispatcher.Destroy] 销毁时仍有未完成的 EnterArea 请求,可能是断线或场景切换导致,强制清零", new ReadOnlySpan<(string, object)>(("count", (object)PendingAreaRequests)));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AreaFunctionDispatcher.Destroy] 销毁时仍有未完成的 EnterArea 请求,可能是断线或场景切换导致,强制清零", new ReadOnlySpan<(string, object)>(("count", (object)PendingAreaRequests)));
 		}
 		PendingAreaRequests = 0;
 	}
@@ -71,7 +71,7 @@ public class AreaFunctionDispatcher
 	{
 		if (PendingAreaRequests <= 0)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AreaFunctionDispatcher.DecrementPendingAreaRequest] 计数器已为 0,可能有重复 decrement", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AreaFunctionDispatcher.DecrementPendingAreaRequest] 计数器已为 0,可能有重复 decrement", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -173,7 +173,7 @@ public class AreaFunctionDispatcher
 			IAreaFunction val = AreaConfig.Instance?.GetAreaFunction(functionId);
 			if (val == null)
 			{
-				Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "区域功能配置缺失", new ReadOnlySpan<(string, object)>(("id", (object)functionId)));
+				Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "区域功能配置缺失", new ReadOnlySpan<(string, object)>(("id", (object)functionId)));
 				continue;
 			}
 			EAreaFunctionType type = val.Data.Type;
@@ -183,7 +183,7 @@ public class AreaFunctionDispatcher
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("type", ((object)type/*cast due to constrained. prefix*/).ToString());
 				buffer[1] = ("skipped", functionId);
-				instance.Warn((ELogModule)134, (ELogAuthor)101, "同 Type 多份功能,只保留首个", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)137, (ELogAuthor)101, "同 Type 多份功能,只保留首个", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			IAreaFunctionHandler functionHandler = AreaFunctionRegistry.GetFunctionHandler(type);
@@ -193,7 +193,7 @@ public class AreaFunctionDispatcher
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("type", type);
 				buffer2[1] = ("id", functionId);
-				instance2.Warn((ELogModule)134, (ELogAuthor)101, "未注册的 Type,跳过", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)137, (ELogAuthor)101, "未注册的 Type,跳过", (ReadOnlySpan<(string, object)>)buffer2);
 				continue;
 			}
 			IAreaFunctionInstance areaFunctionInstance = functionHandler.Create(val.Data, val.Id);

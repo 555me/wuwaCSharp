@@ -13,25 +13,25 @@ public sealed class BossRushLevelInfoNotify : IMessage<BossRushLevelInfoNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int BossRushLevelInfoFieldNumber = 9;
+	public const int BossRushLevelInfoFieldNumber = 8;
 
-	private static readonly FieldCodec<BossRushLevelData> _repeated_bossRushLevelInfo_codec = FieldCodec.ForMessage<BossRushLevelData>(74u, BossRushLevelData.Parser);
+	private static readonly FieldCodec<BossRushLevelData> _repeated_bossRushLevelInfo_codec = FieldCodec.ForMessage<BossRushLevelData>(66u, BossRushLevelData.Parser);
 
 	private readonly RepeatedField<BossRushLevelData> bossRushLevelInfo_ = new RepeatedField<BossRushLevelData>();
 
-	public const int BossRushScoreScoreRewardInfoFieldNumber = 4;
+	public const int BossRushScoreScoreRewardInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<BossRushScoreRewardData> _repeated_bossRushScoreScoreRewardInfo_codec = FieldCodec.ForMessage<BossRushScoreRewardData>(34u, BossRushScoreRewardData.Parser);
+	private static readonly FieldCodec<BossRushScoreRewardData> _repeated_bossRushScoreScoreRewardInfo_codec = FieldCodec.ForMessage<BossRushScoreRewardData>(26u, BossRushScoreRewardData.Parser);
 
 	private readonly RepeatedField<BossRushScoreRewardData> bossRushScoreScoreRewardInfo_ = new RepeatedField<BossRushScoreRewardData>();
 
-	public const int UnlockedBuffIndicesFieldNumber = 14;
+	public const int UnlockedBuffIndicesFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_unlockedBuffIndices_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_unlockedBuffIndices_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> unlockedBuffIndices_ = new RepeatedField<int>();
 
@@ -177,7 +177,7 @@ public sealed class BossRushLevelInfoNotify : IMessage<BossRushLevelInfoNotify>,
 		bossRushScoreScoreRewardInfo_.WriteTo(ref output, _repeated_bossRushScoreScoreRewardInfo_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActivityId);
 		}
 		bossRushLevelInfo_.WriteTo(ref output, _repeated_bossRushLevelInfo_codec);
@@ -243,17 +243,17 @@ public sealed class BossRushLevelInfoNotify : IMessage<BossRushLevelInfoNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 26u:
 				bossRushScoreScoreRewardInfo_.AddEntriesFrom(ref input, _repeated_bossRushScoreScoreRewardInfo_codec);
 				break;
-			case 64u:
+			case 56u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 74u:
+			case 66u:
 				bossRushLevelInfo_.AddEntriesFrom(ref input, _repeated_bossRushLevelInfo_codec);
 				break;
-			case 112u:
-			case 114u:
+			case 80u:
+			case 82u:
 				unlockedBuffIndices_.AddEntriesFrom(ref input, _repeated_unlockedBuffIndices_codec);
 				break;
 			}

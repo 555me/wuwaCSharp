@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using CSharpScript.Game.Module.SkipInterface;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -599,8 +598,6 @@ public class ItemTipsWithButtonComponent : UiPanelBase
 
 	private void OnClickPreview()
 	{
-		ESkipName tipsPreviewType = ItemTipsComponentContentComponent.GetTipsPreviewType();
-		int tipsItemConfigId = ItemTipsComponentContentComponent.GetTipsItemConfigId();
-		SkipTaskManager.Run(tipsPreviewType, tipsItemConfigId);
+		ItemTipsComponentContentComponent.OpenPreview();
 	}
 }

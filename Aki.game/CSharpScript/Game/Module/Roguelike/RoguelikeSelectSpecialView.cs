@@ -240,7 +240,7 @@ public class RoguelikeSelectSpecialView : RogueSelectBaseView
 		RoguelikeChooseData = OpenParam as RoguelikeChooseData;
 		if (RoguelikeChooseData == null)
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)59, "RoguelikeSelectSpecialView无效输入", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)59, "RoguelikeSelectSpecialView无效输入", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SpecialItemLayout = new GenericLayout<RoguelikeSelectSpecialItem, RogueGainEntry>((UUILayoutBase)(object)GetHorizontalLayout(2), CreateSpecialItem);

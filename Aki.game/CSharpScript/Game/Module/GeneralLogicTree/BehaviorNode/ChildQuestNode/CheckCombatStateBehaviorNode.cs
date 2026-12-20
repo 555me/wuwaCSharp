@@ -41,13 +41,13 @@ public class CheckCombatStateBehaviorNode(int nodeId) : TickBehaviorNode(nodeId)
 		InnerCorrelativeEntities.Add(val2.EntityId);
 		if (EntityDataId == 0)
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "行为树检测实体的GameplayTag时，实体不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "行为树检测实体的GameplayTag时，实体不存在", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CheckGameplayTag = GameplayTagUtils.GetTagIdByName(val2.State);
 		if (CheckGameplayTag == 0)
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "行为树检测的GameplayTag不存在", new ReadOnlySpan<(string, object)>(("tag", (object)val2.State)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "行为树检测的GameplayTag不存在", new ReadOnlySpan<(string, object)>(("tag", (object)val2.State)));
 			return false;
 		}
 		IsEquip = (int)val2.Compare.GetValueOrDefault() != 1;

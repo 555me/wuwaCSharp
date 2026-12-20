@@ -456,7 +456,7 @@ public class ActivitySubViewRoleGive : ActivitySubViewBase
 			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-			Log.Instance.Info((ELogModule)233, (ELogAuthor)35, "点击领取奖励", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)236, (ELogAuthor)35, "点击领取奖励", default(ReadOnlySpan<(string, object)>));
 			ActivityRoleGiveData? data = Data;
 			if (data == null || !data.RedPointShowState)
 			{

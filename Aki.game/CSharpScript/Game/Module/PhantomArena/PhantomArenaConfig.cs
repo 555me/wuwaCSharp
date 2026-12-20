@@ -235,7 +235,7 @@ public class PhantomArenaConfig : ConfigBase
 		Nullable config = ConfigPhantomBattleMasterLevelById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "获取召唤师等级配置失败", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "获取召唤师等级配置失败", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
 		}
 		return config;
 	}
@@ -257,7 +257,7 @@ public class PhantomArenaConfig : ConfigBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("level", level);
 		buffer[1] = ("activityId", activityId);
-		instance.Error((ELogModule)269, (ELogAuthor)72, "获取召唤师等级配置失败", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)272, (ELogAuthor)72, "获取召唤师等级配置失败", (ReadOnlySpan<(string, object)>)buffer);
 		return null;
 	}
 
@@ -296,7 +296,7 @@ public class PhantomArenaConfig : ConfigBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ActivityId", activityId);
 		buffer[1] = ("Level", level);
-		instance.Error((ELogModule)269, (ELogAuthor)76, "获取召唤师等级配置失败", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)272, (ELogAuthor)76, "获取召唤师等级配置失败", (ReadOnlySpan<(string, object)>)buffer);
 		return null;
 	}
 
@@ -311,7 +311,7 @@ public class PhantomArenaConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ActivityId", activityId);
 			buffer[1] = ("GymId", gymId);
-			instance.Warn((ELogModule)269, (ELogAuthor)76, "获取道馆的挑战列表失败，请检查PhantomBattleChallenge表", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)272, (ELogAuthor)76, "获取道馆的挑战列表失败，请检查PhantomBattleChallenge表", (ReadOnlySpan<(string, object)>)buffer);
 			return new List<int>();
 		}
 		List<int> list = new List<int>();
@@ -329,7 +329,7 @@ public class PhantomArenaConfig : ConfigBase
 		Nullable config = ConfigPhantomBattleCardRewardById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", new ReadOnlySpan<(string, object)>(("ConfigId", (object)config)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", new ReadOnlySpan<(string, object)>(("ConfigId", (object)config)));
 		}
 		return config.Value;
 	}
@@ -340,7 +340,7 @@ public class PhantomArenaConfig : ConfigBase
 		Nullable config = ConfigPhantomBattleBadgeRewardById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", new ReadOnlySpan<(string, object)>(("ConfigId", (object)config)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", new ReadOnlySpan<(string, object)>(("ConfigId", (object)config)));
 		}
 		return config.Value;
 	}
@@ -366,7 +366,7 @@ public class PhantomArenaConfig : ConfigBase
 		IReadOnlyList<PhantomBattleCardReward> configList = ConfigPhantomBattleCardRewardByActivityId.GetConfigList(activityId, true);
 		if (configList == null || configList.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
 			return new List<int>();
 		}
 		List<PhantomBattleCardReward> list = new List<PhantomBattleCardReward>(configList);
@@ -387,7 +387,7 @@ public class PhantomArenaConfig : ConfigBase
 		IReadOnlyList<PhantomBattleBadgeReward> configList = ConfigPhantomBattleBadgeRewardByActivityId.GetConfigList(activityId, true);
 		if (configList == null || configList.Count <= 0)
 		{
-			Log.Instance.Warn((ELogModule)269, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
+			Log.Instance.Warn((ELogModule)272, (ELogAuthor)76, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
 			return new List<int>();
 		}
 		List<PhantomBattleBadgeReward> list = new List<PhantomBattleBadgeReward>(configList);

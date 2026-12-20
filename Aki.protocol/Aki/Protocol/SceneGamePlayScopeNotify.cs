@@ -11,11 +11,11 @@ public sealed class SceneGamePlayScopeNotify : IMessage<SceneGamePlayScopeNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GamePlayIdFieldNumber = 10;
+	public const int GamePlayIdFieldNumber = 2;
 
 	private int gamePlayId_;
 
-	public const int IsEnterFieldNumber = 12;
+	public const int IsEnterFieldNumber = 9;
 
 	private bool isEnter_;
 
@@ -153,12 +153,12 @@ public sealed class SceneGamePlayScopeNotify : IMessage<SceneGamePlayScopeNotify
 	{
 		if (GamePlayId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(GamePlayId);
 		}
 		if (IsEnter)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(IsEnter);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SceneGamePlayScopeNotify : IMessage<SceneGamePlayScopeNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 16u:
 				GamePlayId = input.ReadInt32();
 				break;
-			case 96u:
+			case 72u:
 				IsEnter = input.ReadBool();
 				break;
 			}

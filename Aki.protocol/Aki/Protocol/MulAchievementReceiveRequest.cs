@@ -13,15 +13,15 @@ public sealed class MulAchievementReceiveRequest : IMessage<MulAchievementReceiv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AchievementIdsFieldNumber = 5;
+	public const int AchievementIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_achievementIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_achievementIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> achievementIds_ = new RepeatedField<int>();
 
-	public const int AchievementGroupIdsFieldNumber = 1;
+	public const int AchievementGroupIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_achievementGroupIds_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_achievementGroupIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> achievementGroupIds_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class MulAchievementReceiveRequest : IMessage<MulAchievementReceiv
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		achievementGroupIds_.WriteTo(ref output, _repeated_achievementGroupIds_codec);
 		achievementIds_.WriteTo(ref output, _repeated_achievementIds_codec);
+		achievementGroupIds_.WriteTo(ref output, _repeated_achievementGroupIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,13 +184,13 @@ public sealed class MulAchievementReceiveRequest : IMessage<MulAchievementReceiv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
-				achievementGroupIds_.AddEntriesFrom(ref input, _repeated_achievementGroupIds_codec);
-				break;
-			case 40u:
-			case 42u:
+			case 104u:
+			case 106u:
 				achievementIds_.AddEntriesFrom(ref input, _repeated_achievementIds_codec);
+				break;
+			case 112u:
+			case 114u:
+				achievementGroupIds_.AddEntriesFrom(ref input, _repeated_achievementGroupIds_codec);
 				break;
 			}
 		}

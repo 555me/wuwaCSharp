@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,13 +10,13 @@ public struct AbyssInst : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? BtPropNameCache;
+	private Dictionary<int, string>? BtPropNameCache;
 
-	private FrozenDictionary<int, int>? ConsumeItemCache;
+	private Dictionary<int, int>? ConsumeItemCache;
 
-	private FrozenDictionary<int, int>? MonsterTypeScoreCache;
+	private Dictionary<int, int>? MonsterTypeScoreCache;
 
-	private FrozenDictionary<int, int>? RewardTimeCache;
+	private Dictionary<int, int>? RewardTimeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -898,7 +897,7 @@ public struct AbyssInst : IFlatbufferObject
 	{
 		if (BtPropNameCache == null)
 		{
-			BtPropNameCache = BtPropNameIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			BtPropNameCache = BtPropNameIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -906,7 +905,7 @@ public struct AbyssInst : IFlatbufferObject
 	{
 		if (ConsumeItemCache == null)
 		{
-			ConsumeItemCache = ConsumeItemIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConsumeItemCache = ConsumeItemIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -914,7 +913,7 @@ public struct AbyssInst : IFlatbufferObject
 	{
 		if (MonsterTypeScoreCache == null)
 		{
-			MonsterTypeScoreCache = MonsterTypeScoreIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MonsterTypeScoreCache = MonsterTypeScoreIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -922,31 +921,7 @@ public struct AbyssInst : IFlatbufferObject
 	{
 		if (RewardTimeCache == null)
 		{
-			RewardTimeCache = RewardTimeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardTimeCache = RewardTimeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetBtPropNameFrozenDict()
-	{
-		EnsureBtPropNameCacheIfNeeded();
-		return BtPropNameCache;
-	}
-
-	public FrozenDictionary<int, int> GetConsumeItemFrozenDict()
-	{
-		EnsureConsumeItemCacheIfNeeded();
-		return ConsumeItemCache;
-	}
-
-	public FrozenDictionary<int, int> GetMonsterTypeScoreFrozenDict()
-	{
-		EnsureMonsterTypeScoreCacheIfNeeded();
-		return MonsterTypeScoreCache;
-	}
-
-	public FrozenDictionary<int, int> GetRewardTimeFrozenDict()
-	{
-		EnsureRewardTimeCacheIfNeeded();
-		return RewardTimeCache;
 	}
 }

@@ -15,15 +15,15 @@ public sealed class BtSetTimerInfoRequest : IMessage<BtSetTimerInfoRequest>, IMe
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 11;
+	public const int TreeIncIdFieldNumber = 7;
 
 	private long treeIncId_;
 
-	public const int TimerTypeFieldNumber = 2;
+	public const int TimerTypeFieldNumber = 11;
 
 	private string timerType_ = "";
 
-	public const int SetTypeFieldNumber = 12;
+	public const int SetTypeFieldNumber = 9;
 
 	private TimerSetType setType_;
 
@@ -31,7 +31,7 @@ public sealed class BtSetTimerInfoRequest : IMessage<BtSetTimerInfoRequest>, IMe
 
 	private int second_;
 
-	public const int NodeIdFieldNumber = 10;
+	public const int NodeIdFieldNumber = 14;
 
 	private int nodeId_;
 
@@ -264,30 +264,30 @@ public sealed class BtSetTimerInfoRequest : IMessage<BtSetTimerInfoRequest>, IMe
 			output.WriteRawTag((byte)8);
 			output.WriteInt32(TreeOwnerId);
 		}
-		if (TimerType.Length != 0)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteString(TimerType);
-		}
 		if (Second != 0)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt32(Second);
 		}
-		if (NodeId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(NodeId);
-		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(TreeIncId);
 		}
 		if (SetType != TimerSetType.Add)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)SetType);
+		}
+		if (TimerType.Length != 0)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteString(TimerType);
+		}
+		if (NodeId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(NodeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -387,20 +387,20 @@ public sealed class BtSetTimerInfoRequest : IMessage<BtSetTimerInfoRequest>, IMe
 			case 8u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 18u:
-				TimerType = input.ReadString();
-				break;
 			case 48u:
 				Second = input.ReadInt32();
 				break;
-			case 80u:
-				NodeId = input.ReadInt32();
-				break;
-			case 88u:
+			case 56u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 96u:
+			case 72u:
 				SetType = (TimerSetType)input.ReadEnum();
+				break;
+			case 90u:
+				TimerType = input.ReadString();
+				break;
+			case 112u:
+				NodeId = input.ReadInt32();
 				break;
 			}
 		}

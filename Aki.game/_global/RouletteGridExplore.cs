@@ -26,27 +26,29 @@ public class RouletteGridExplore : RouletteGridBase
 
 		private void MoveNext()
 		{
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0205: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0199: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			RouletteGridExplore rouletteGridExplore = _003C_003E4__this;
 			try
@@ -57,14 +59,14 @@ public class RouletteGridExplore : RouletteGridBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e4;
+					goto IL_00e7;
 				}
 				if (num == 1)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_019c;
+					goto IL_01e2;
 				}
 				rouletteGridExplore.IsIconTexture = false;
 				if (rouletteGridExplore.Data != null)
@@ -86,12 +88,22 @@ public class RouletteGridExplore : RouletteGridBase
 								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__0>(ref val, ref this);
 								return;
 							}
-							goto IL_00e4;
+							goto IL_00e7;
 						}
 						rouletteGridExplore.Data.Name = _003CskillData_003E5__2.Name;
 						rouletteGridExplore.Data.ShowNum = RouletteModel.Instance.IsExploreSkillHasNumBySkillData(_003CskillData_003E5__2);
 						rouletteGridExplore.Data.DataNum = RouletteModel.Instance.GetExploreSkillShowNumBySkillData(_003CskillData_003E5__2);
-						val2 = rouletteGridExplore.LoadSpriteIcon(_003CskillData_003E5__2.Icon);
+						string icon = _003CskillData_003E5__2.Icon;
+						if (_003CskillData_003E5__2.PhantomSkillId == 7013)
+						{
+							Nullable config = ConfigExploreToolsByPhantomSkillId.GetConfig(RouletteModel.Instance.GetCurrentAreaVehicleId(), true);
+							if (config.HasValue)
+							{
+								ExploreTools value = config.Value;
+								icon = value.Icon;
+							}
+						}
+						val2 = rouletteGridExplore.LoadSpriteIcon(icon);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -100,17 +112,17 @@ public class RouletteGridExplore : RouletteGridBase
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__0>(ref val, ref this);
 							return;
 						}
-						goto IL_019c;
+						goto IL_01e2;
 					}
 				}
 				goto end_IL_000e;
-				IL_00e4:
-				val.GetResult();
-				goto end_IL_000e;
-				IL_019c:
+				IL_01e2:
 				val.GetResult();
 				rouletteGridExplore.Data.UseType = (EGridUseType)_003CskillData_003E5__2.UseType;
 				_003CskillData_003E5__2 = default;
+				goto end_IL_000e;
+				IL_00e7:
+				val.GetResult();
 				end_IL_000e:;
 			}
 			catch (Exception exception)

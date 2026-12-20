@@ -39,9 +39,13 @@ public class UiModelAnsControllerComponent : UiModelComponentBase
 		{
 			value3.OnEffectPreHideRevert?.Invoke(uiAnsContextBase);
 		}
+		if (uiAnsContextBase is UiEffectAnsContext uiEffectAnsContext)
+		{
+			uiEffectAnsContext.SetEndReason(interrupted: false);
+		}
 	}
 
-	public void ReduceAns(UiAnsContextBase value)
+	public void ReduceAns(UiAnsContextBase value, bool interrupted = false, bool beforeDelayedEndStart = false)
 	{
 		if (!AnsContextMap.TryGetValue(value.GetType(), out AnsContextSet<UiAnsContextBase> value2))
 		{
@@ -62,6 +66,10 @@ public class UiModelAnsControllerComponent : UiModelComponentBase
 		}
 		TryPushAnsContext(uiAnsContextBase);
 		uiAnsContextBase.ExistCount--;
+		if (uiAnsContextBase is UiEffectAnsContext uiEffectAnsContext)
+		{
+			uiEffectAnsContext.SetEndReason(interrupted, beforeDelayedEndStart);
+		}
 		if (uiAnsContextBase.ExistCount == 0 && UiModelUtil.NeedPreHideAnsEffectOnEnd(uiAnsContextBase) && AnsContextTriggerMap.TryGetValue(uiAnsContextBase.GetType(), out AnsContextTrigger value3))
 		{
 			value3.OnEffectPreHide?.Invoke(uiAnsContextBase);
@@ -109,6 +117,18 @@ public class UiModelAnsControllerComponent : UiModelComponentBase
 			}
 		}
 		CurAnsSet.Clear();
+	}
+
+	public void ClearAnsContexts(Type type)
+	{
+		if (!AnsContextMap.Remove(type, out AnsContextSet<UiAnsContextBase> value))
+		{
+			return;
+		}
+		foreach (UiAnsContextBase item in value.ContextSet)
+		{
+			CurAnsSet.Delete(item);
+		}
 	}
 
 	public AnsContextSet<UiAnsContextBase> GetAnsContextSet(Type type)

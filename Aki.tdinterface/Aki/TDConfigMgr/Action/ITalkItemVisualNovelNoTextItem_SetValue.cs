@@ -32,6 +32,8 @@ public class ITalkItemVisualNovelNoTextItem_SetValue
 
 	public List<ITalkOption>? Options;
 
+	public ITalkOptionHintText? OptionHintText;
+
 	public PlayMontage? Montage;
 
 	public ICameraData? CameraData;

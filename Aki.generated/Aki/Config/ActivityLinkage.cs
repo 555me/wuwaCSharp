@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct ActivityLinkage : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RewardCache;
+	private Dictionary<int, int>? RewardCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -231,13 +230,7 @@ public struct ActivityLinkage : IFlatbufferObject
 	{
 		if (RewardCache == null)
 		{
-			RewardCache = RewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardCache = RewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRewardFrozenDict()
-	{
-		EnsureRewardCacheIfNeeded();
-		return RewardCache;
 	}
 }

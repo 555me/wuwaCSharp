@@ -11,7 +11,7 @@ public sealed class InfrV2TreeUpdateNotify : IMessage<InfrV2TreeUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeInfoFieldNumber = 1;
+	public const int TreeInfoFieldNumber = 8;
 
 	private InfrV2TreePb treeInfo_;
 
@@ -126,7 +126,7 @@ public sealed class InfrV2TreeUpdateNotify : IMessage<InfrV2TreeUpdateNotify>, I
 	{
 		if (treeInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)TreeInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class InfrV2TreeUpdateNotify : IMessage<InfrV2TreeUpdateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

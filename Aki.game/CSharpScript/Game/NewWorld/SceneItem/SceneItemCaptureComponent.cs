@@ -451,7 +451,7 @@ public class SceneItemCaptureComponent : EntityComponent
 		SModelConfig modelConfig = DataTableUtil.GetDataTableRowFromName<SModelConfig>(EDataTable.ModelConfig, modelId.ToString());
 		if ((UnrealScriptStructProxy)(object)modelConfig == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)37, "模型设置为空", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)37, "模型设置为空", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
 			return;
 		}
 		actorComponent.InitSkeletalMeshComponent();

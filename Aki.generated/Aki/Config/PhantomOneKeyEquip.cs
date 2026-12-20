@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct PhantomOneKeyEquip : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? NormalPlanCache;
+	private Dictionary<int, int>? NormalPlanCache;
 
-	private FrozenDictionary<int, int>? SpecialPlanCache;
+	private Dictionary<int, int>? SpecialPlanCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -236,7 +235,7 @@ public struct PhantomOneKeyEquip : IFlatbufferObject
 	{
 		if (NormalPlanCache == null)
 		{
-			NormalPlanCache = NormalPlanIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			NormalPlanCache = NormalPlanIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -244,19 +243,7 @@ public struct PhantomOneKeyEquip : IFlatbufferObject
 	{
 		if (SpecialPlanCache == null)
 		{
-			SpecialPlanCache = SpecialPlanIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SpecialPlanCache = SpecialPlanIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetNormalPlanFrozenDict()
-	{
-		EnsureNormalPlanCacheIfNeeded();
-		return NormalPlanCache;
-	}
-
-	public FrozenDictionary<int, int> GetSpecialPlanFrozenDict()
-	{
-		EnsureSpecialPlanCacheIfNeeded();
-		return SpecialPlanCache;
 	}
 }

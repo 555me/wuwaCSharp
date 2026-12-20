@@ -351,7 +351,7 @@ public class MultiMotorRankItem : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PlayerId", PlayerId);
 			buffer[1] = ("RankNumber", RankNumber);
-			instance.Info((ELogModule)313, (ELogAuthor)5, "联机摩托跑酷，属性排行Item初始化失败,有可能是玩家已退出玩法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)316, (ELogAuthor)5, "联机摩托跑酷，属性排行Item初始化失败,有可能是玩家已退出玩法", (ReadOnlySpan<(string, object)>)buffer);
 			NonePlayerState();
 			return;
 		}

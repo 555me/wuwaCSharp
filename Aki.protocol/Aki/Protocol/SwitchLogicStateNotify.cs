@@ -11,7 +11,7 @@ public sealed class SwitchLogicStateNotify : IMessage<SwitchLogicStateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StatesFieldNumber = 8;
+	public const int StatesFieldNumber = 7;
 
 	private LogicStateComponentPb states_;
 
@@ -126,7 +126,7 @@ public sealed class SwitchLogicStateNotify : IMessage<SwitchLogicStateNotify>, I
 	{
 		if (states_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)States);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SwitchLogicStateNotify : IMessage<SwitchLogicStateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

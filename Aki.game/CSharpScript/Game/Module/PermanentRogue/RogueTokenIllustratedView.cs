@@ -224,8 +224,8 @@ public class RogueTokenIllustratedView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private List<CommonTabItemData> GetTabItemData(List<RogueIllustratedTabData> tabData)
 	{
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		int count = tabData.Count;
 		List<CommonTabItemData> list = TabComponent.CreateTabItemDataByLength(count);
 		for (int i = 0; i < count; i++)
@@ -314,7 +314,7 @@ public class RogueTokenIllustratedView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		List<UiDynamicTab> viewTabList = DynamicTabConfig.Instance.GetViewTabList(EUiViewName.RogueTokenIllustratedView);
 		if (viewTabList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)78, "Missing Rogue Illustrated View Config, Use Default", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)78, "Missing Rogue Illustrated View Config, Use Default", default(ReadOnlySpan<(string, object)>));
 			return EUiTabViewName.RogueIllustratedTokenTabView;
 		}
 		UiDynamicTab val = viewTabList[0];

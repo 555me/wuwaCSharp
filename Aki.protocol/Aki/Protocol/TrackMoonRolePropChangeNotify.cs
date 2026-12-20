@@ -13,9 +13,9 @@ public sealed class TrackMoonRolePropChangeNotify : IMessage<TrackMoonRolePropCh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RolePropsFieldNumber = 7;
+	public const int RolePropsFieldNumber = 11;
 
-	private static readonly FieldCodec<EntrustRoleInfo> _repeated_roleProps_codec = FieldCodec.ForMessage<EntrustRoleInfo>(58u, EntrustRoleInfo.Parser);
+	private static readonly FieldCodec<EntrustRoleInfo> _repeated_roleProps_codec = FieldCodec.ForMessage<EntrustRoleInfo>(90u, EntrustRoleInfo.Parser);
 
 	private readonly RepeatedField<EntrustRoleInfo> roleProps_ = new RepeatedField<EntrustRoleInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TrackMoonRolePropChangeNotify : IMessage<TrackMoonRolePropCh
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

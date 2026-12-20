@@ -50,7 +50,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "TransitionType.CenterText开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "TransitionType.CenterText开始", default(ReadOnlySpan<(string, object)>));
 					if (needGuarantee.HasValue)
 					{
 						BlackScreenFadeController.Instance.NeedGuarantee = needGuarantee.Value;
@@ -58,7 +58,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					GameModeModel.Instance.UseShowCenterText = true;
 					if (transitionFlow == null)
 					{
-						Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "TransitionFlow为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "TransitionFlow为空", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -276,20 +276,22 @@ public class TeleportTransitionHelper : TeleportContextHolder
 
 		public int? fadeInScreenShowType;
 
+		public bool isBanMapSound;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -306,7 +308,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					{
 						GameModeModel.Instance.BlackScreenColor = (EFadeInScreenShowType)1;
 					}
-					UniTask val = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.LoadingTeleport, ELoadingPerform.CameraFade, "Teleport_FadeInScreen", 1f, GameModeModel.Instance.BlackScreenColor, false, false, null, true);
+					UniTask val = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.LoadingTeleport, ELoadingPerform.CameraFade, "Teleport_FadeInScreen", 1f, GameModeModel.Instance.BlackScreenColor, false, false, null, true, isBanMapSound);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -538,7 +540,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				{
 					TeleportFlowEndRequest val3 = TeleportFlowEndRequest.Create();
 					val3.FlowName = _003C_003E8__1.protoTransitionMp4.ResourePath;
-					Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -547,7 +549,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						TeleportFlowEndResponse val4 = (TeleportFlowEndResponse)msg;
 						if (val4 == null || (int)val4.Code != 0)
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val4.Code)));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val4.Code)));
 						}
 						_003C_003E8__1._003C_003E4__this.TeleportContext.CgTeleportCompleted?.SetResult(value: true);
 					}), 0);
@@ -632,7 +634,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					BlackScreenFadeController.Instance.NeedGuarantee = false;
 					goto IL_0051;
 				}
-				Log.Instance.Error((ELogModule)201, (ELogAuthor)88, "TransitionWithSpineLoadingPb为空", new ReadOnlySpan<(string, object)>(("tag", (object)tag)));
+				Log.Instance.Error((ELogModule)204, (ELogAuthor)88, "TransitionWithSpineLoadingPb为空", new ReadOnlySpan<(string, object)>(("tag", (object)tag)));
 				goto end_IL_0007;
 				IL_0051:
 				try
@@ -664,7 +666,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("exception", ex.Message);
 					buffer[1] = ("tag", tag);
-					instance.Error((ELogModule)201, (ELogAuthor)88, "TeleportWithSpecialTransition执行异常", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)204, (ELogAuthor)88, "TeleportWithSpecialTransition执行异常", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				end_IL_0007:;
 			}
@@ -834,7 +836,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					goto IL_0127;
 				}
-				Log.Instance.Error((ELogModule)201, (ELogAuthor)75, "传送过渡播放剧情: Proto_PlayFlowPb不合法", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)204, (ELogAuthor)75, "传送过渡播放剧情: Proto_PlayFlowPb不合法", default(ReadOnlySpan<(string, object)>));
 				onFlowEnd();
 				goto end_IL_0007;
 				IL_0127:
@@ -891,7 +893,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 		{
 			TeleportFlowEndRequest val = TeleportFlowEndRequest.Create();
 			val.FlowName = protoTransitionMp4.ResourePath;
-			Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -900,7 +902,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				TeleportFlowEndResponse val2 = (TeleportFlowEndResponse)msg;
 				if (val2 == null || (int)val2.Code != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
 				}
 				_003C_003E4__this.TeleportContext.CgTeleportCompleted?.SetResult(value: true);
 			}), 0);
@@ -920,7 +922,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 		{
 			TeleportFlowEndRequest val = TeleportFlowEndRequest.Create();
 			val.FlowName = mp4Option.Mp4Path;
-			Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -929,7 +931,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				TeleportFlowEndResponse val2 = (TeleportFlowEndResponse)msg;
 				if (val2 == null || (int)val2.Code != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "传送过渡: 播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "传送过渡: 播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
 				}
 				_003C_003E4__this.TeleportContext.CgTeleportCompleted?.SetResult(value: true);
 			}), 0);
@@ -944,7 +946,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			TeleportFlowEndResponse val = (TeleportFlowEndResponse)msg;
 			if (val == null || (int)val.Code != 0)
 			{
-				Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "传送过渡: 播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val.Code)));
+				Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "传送过渡: 播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val.Code)));
 			}
 			_003C_003E4__this.TeleportContext.CgTeleportCompleted?.SetResult(value: true);
 		}
@@ -967,36 +969,36 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0220: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0293: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0326: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0333: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0410: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0415: Unknown result type (might be due to invalid IL or missing references)
-			//IL_041d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0498: Unknown result type (might be due to invalid IL or missing references)
-			//IL_049d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0510: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0515: Unknown result type (might be due to invalid IL or missing references)
-			//IL_051d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0585: Unknown result type (might be due to invalid IL or missing references)
-			//IL_058a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0592: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0600: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0226: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0339: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0416: Unknown result type (might be due to invalid IL or missing references)
+			//IL_041b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0423: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0516: Unknown result type (might be due to invalid IL or missing references)
+			//IL_051b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0523: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0590: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0598: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0606: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
@@ -1007,70 +1009,72 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_0163: Expected I4, but got Unknown
 			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0364: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0368: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0546: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0554: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0441: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0447: Invalid comparison between Unknown and I4
-			//IL_0382: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0384: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_056a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_056c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0273: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0275: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0463: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0468: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0200: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0544: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0373: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0167: Invalid comparison between Unknown and I4
+			//IL_05e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_054c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0551: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0555: Unknown result type (might be due to invalid IL or missing references)
+			//IL_055a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0447: Unknown result type (might be due to invalid IL or missing references)
+			//IL_044d: Invalid comparison between Unknown and I4
+			//IL_0388: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0570: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0572: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0460: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0465: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0469: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0483: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0485: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			TeleportTransitionHelper teleportTransitionHelper = _003C_003E4__this;
 			bool result;
@@ -1097,43 +1101,64 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						}
 						goto IL_00ab;
 					}
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 播放过渡效果(协议) 开始执行", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 播放过渡效果(协议) 开始执行", default(ReadOnlySpan<(string, object)>));
 					option = teleportTransitionHelper.TeleportContext.Option;
-					switch (teleportTransitionHelper.TeleportContext.ServerReason)
+					Nullable serverReason = teleportTransitionHelper.TeleportContext.ServerReason;
+					if (serverReason.HasValue)
 					{
-					case (TeleportReason)7L:
-					case (TeleportReason)10L:
-					case (TeleportReason)14L:
-						break;
-					case (TeleportReason)0L:
-						goto IL_01cf;
-					case (TeleportReason)18L:
-						Log.Instance.Info((ELogModule)201, (ELogAuthor)32, "传送:重力翻转传送开始", default(ReadOnlySpan<(string, object)>));
-						goto end_IL_000f;
-					case (TeleportReason)11L:
-						goto IL_02db;
-					case (TeleportReason)6L:
-						goto IL_034e;
-					case (TeleportReason)12L:
-						goto IL_03c5;
-					case (TeleportReason)2L:
-						goto IL_0438;
-					default:
-						goto IL_0538;
-					case (TeleportReason)5L:
-					case (TeleportReason)20L:
-						goto end_IL_000f;
+						TeleportReason valueOrDefault = serverReason.GetValueOrDefault();
+						switch ((int)valueOrDefault)
+						{
+						default:
+							if ((int)valueOrDefault == 26)
+							{
+								goto IL_01d5;
+							}
+							goto IL_053e;
+						case 7:
+						case 10:
+						case 14:
+							break;
+						case 0:
+							goto IL_01d5;
+						case 18:
+							Log.Instance.Info((ELogModule)204, (ELogAuthor)32, "传送:重力翻转传送开始", default(ReadOnlySpan<(string, object)>));
+							goto end_IL_000f;
+						case 11:
+							goto IL_02e1;
+						case 6:
+							goto IL_0354;
+						case 12:
+							goto IL_03cb;
+						case 2:
+							goto IL_043e;
+						case 1:
+						case 3:
+						case 4:
+						case 8:
+						case 9:
+						case 13:
+						case 15:
+						case 16:
+						case 17:
+						case 19:
+							goto IL_053e;
+						case 5:
+						case 20:
+							goto end_IL_000f;
+						}
+						val2 = teleportTransitionHelper.PlayTransition();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 1);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
+							return;
+						}
+						goto IL_01c9;
 					}
-					val2 = teleportTransitionHelper.PlayTransition();
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 1);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
-						return;
-					}
-					goto IL_01c3;
+					goto IL_053e;
 				}
 				case 0:
 					val = _003C_003Eu__1;
@@ -1144,123 +1169,58 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01c3;
+					goto IL_01c9;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0237;
+					goto IL_023d;
 				case 3:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02aa;
+					goto IL_02b0;
 				case 4:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0342;
+					goto IL_0348;
 				case 5:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03b9;
+					goto IL_03bf;
 				case 6:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_042c;
+					goto IL_0432;
 				case 7:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_04b4;
+					goto IL_04ba;
 				case 8:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_052c;
+					goto IL_0532;
 				case 9:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_05a1;
+					goto IL_05a7;
 				case 10:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_060f;
+						goto IL_0615;
 					}
-					IL_01c3:
+					IL_023d:
 					val.GetResult();
 					break;
-					IL_052c:
-					val.GetResult();
-					break;
-					IL_00ab:
-					val.GetResult();
-					result = true;
-					goto end_IL_000e;
-					IL_03c5:
-					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.FadeLoading, null);
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 6);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
-						return;
-					}
-					goto IL_042c;
-					IL_0538:
-					if (option != null && (int)option.TransitionType != 0)
-					{
-						val2 = teleportTransitionHelper.PlayTransition();
-						val = val2.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 9);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
-							return;
-						}
-						goto IL_05a1;
-					}
-					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.Loading, null);
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 10);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
-						return;
-					}
-					goto IL_060f;
-					IL_034e:
-					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.CameraFade, "Proto_Fall");
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 5);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
-						return;
-					}
-					goto IL_03b9;
-					IL_0237:
-					val.GetResult();
-					break;
-					IL_03b9:
-					val.GetResult();
-					break;
-					IL_05a1:
-					val.GetResult();
-					break;
-					IL_042c:
-					val.GetResult();
-					break;
-					IL_02db:
+					IL_02e1:
 					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.FadeLoading, null);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1270,11 +1230,18 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
 						return;
 					}
-					goto IL_0342;
-					IL_060f:
+					goto IL_0348;
+					IL_00ab:
+					val.GetResult();
+					result = true;
+					goto end_IL_000e;
+					IL_03bf:
 					val.GetResult();
 					break;
-					IL_0438:
+					IL_0615:
+					val.GetResult();
+					break;
+					IL_043e:
 					if (option != null && (int)option.TransitionType == 4)
 					{
 						val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.CameraFade, "Proto_BtRollbackFailed");
@@ -1286,7 +1253,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
 							return;
 						}
-						goto IL_04b4;
+						goto IL_04ba;
 					}
 					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, teleportTransitionHelper.QueryDefaultTeleportMode(), null);
 					val = val2.GetAwaiter();
@@ -1297,11 +1264,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
 						return;
 					}
-					goto IL_052c;
-					IL_0342:
+					goto IL_0532;
+					IL_01c9:
 					val.GetResult();
 					break;
-					IL_01cf:
+					IL_01d5:
 					if (option != null && (int)option.TransitionType != 0)
 					{
 						val2 = teleportTransitionHelper.PlayTransition();
@@ -1313,7 +1280,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
 							return;
 						}
-						goto IL_0237;
+						goto IL_023d;
 					}
 					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.Loading, null);
 					val = val2.GetAwaiter();
@@ -1324,17 +1291,75 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
 						return;
 					}
-					goto IL_02aa;
-					IL_02aa:
+					goto IL_02b0;
+					IL_02b0:
 					val.GetResult();
 					break;
-					IL_04b4:
+					IL_04ba:
 					val.GetResult();
 					break;
+					IL_0348:
+					val.GetResult();
+					break;
+					IL_053e:
+					if (option != null && (int)option.TransitionType != 0)
+					{
+						val2 = teleportTransitionHelper.PlayTransition();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 9);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
+							return;
+						}
+						goto IL_05a7;
+					}
+					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.Loading, null);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 10);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
+						return;
+					}
+					goto IL_0615;
+					IL_0532:
+					val.GetResult();
+					break;
+					IL_03cb:
+					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.FadeLoading, null);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 6);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
+						return;
+					}
+					goto IL_0432;
+					IL_05a7:
+					val.GetResult();
+					break;
+					IL_0432:
+					val.GetResult();
+					break;
+					IL_0354:
+					val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.CameraFade, "Proto_Fall");
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 5);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTeleportTransition_003Ed__1>(ref val, ref this);
+						return;
+					}
+					goto IL_03bf;
 					end_IL_000f:
 					break;
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 播放过渡效果(协议) 执行完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 播放过渡效果(协议) 执行完成", default(ReadOnlySpan<(string, object)>));
 				result = true;
 				end_IL_000e:;
 			}
@@ -1393,27 +1418,27 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_0251: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
 			//IL_025d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0342: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0347: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_042f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0434: Unknown result type (might be due to invalid IL or missing references)
-			//IL_043b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0498: Unknown result type (might be due to invalid IL or missing references)
-			//IL_049d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0528: Unknown result type (might be due to invalid IL or missing references)
-			//IL_052d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0534: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0587: Unknown result type (might be due to invalid IL or missing references)
-			//IL_058c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0593: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0356: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0362: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0443: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0448: Unknown result type (might be due to invalid IL or missing references)
+			//IL_044f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_053c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0541: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0548: Unknown result type (might be due to invalid IL or missing references)
+			//IL_059b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
@@ -1431,60 +1456,60 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0283: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0291: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0401: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0461: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0465: Unknown result type (might be due to invalid IL or missing references)
-			//IL_046a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0297: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0407: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0410: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0415: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0470: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0475: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0479: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0504: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0508: Unknown result type (might be due to invalid IL or missing references)
+			//IL_050d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
 			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
 			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0223: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0415: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0416: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_050e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_050f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0552: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0556: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0429: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0492: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0493: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0522: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0523: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0561: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0566: Unknown result type (might be due to invalid IL or missing references)
+			//IL_056a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_056f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0306: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0314: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0389: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0392: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0397: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0570: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0571: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0323: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0328: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0329: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0584: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0585: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			TeleportTransitionHelper teleportTransitionHelper = _003C_003E4__this;
 			try
@@ -1528,17 +1553,17 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					case 3:
 						goto IL_0278;
 					case 5:
-						goto IL_02e6;
+						goto IL_02fa;
 					case 6:
-						goto IL_0369;
+						goto IL_037d;
 					case 7:
-						goto IL_03ec;
+						goto IL_0400;
 					case 8:
-						goto IL_0456;
+						goto IL_046a;
 					case 9:
-						goto IL_04bf;
+						goto IL_04d3;
 					default:
-						goto IL_054c;
+						goto IL_0560;
 					}
 					val2 = teleportTransitionHelper.PlayTransitionMp4(option.TransitionMp4);
 					val = val2.GetAwaiter();
@@ -1575,32 +1600,32 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02da;
+					goto IL_02ee;
 				case 5:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_035d;
+					goto IL_0371;
 				case 6:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03e0;
+					goto IL_03f4;
 				case 7:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_044a;
+					goto IL_045e;
 				case 8:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_04b3;
+					goto IL_04c7;
 				case 9:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0543;
+					goto IL_0557;
 				case 10:
 					{
 						val = _003C_003Eu__1;
@@ -1611,7 +1636,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					IL_026c:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_02e6:
+					IL_02fa:
 					transitionWithCharacterDisplay = option.TransitionWithCharacterDisplay;
 					val2 = PlayTransitionCharacterDisplay((transitionWithCharacterDisplay != null) ? new int?(transitionWithCharacterDisplay.StyleId) : ((int?)null));
 					val = val2.GetAwaiter();
@@ -1622,14 +1647,14 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransition_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_035d;
+					goto IL_0371;
 					IL_00a7:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_03e0:
+					IL_03f4:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_054c:
+					IL_0560:
 					val2 = teleportTransitionHelper.PlayTransitionFallback();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1651,7 +1676,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						return;
 					}
 					goto IL_01be;
-					IL_04bf:
+					IL_04d3:
 					cgCompleted = teleportTransitionHelper.TeleportContext.CgTeleportCompleted;
 					val2 = PlayTransitionWithPlayFlow(option.PlayFlowPb, () =>
 					{
@@ -1665,14 +1690,14 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransition_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_0543;
+					goto IL_0557;
 					IL_014f:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_0543:
+					IL_0557:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_0456:
+					IL_046a:
 					val2 = PlayTransitionSpecialCustomLoading(option.TransitionWithSpecialCustomLoadingPb);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1682,14 +1707,14 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransition_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_04b3;
-					IL_035d:
+					goto IL_04c7;
+					IL_0371:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_04b3:
+					IL_04c7:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_03ec:
+					IL_0400:
 					val2 = PlayTransitionSpecial(option.TransitionWithSpineLoadingPb);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1699,9 +1724,9 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransition_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_044a;
+					goto IL_045e;
 					IL_0278:
-					val2 = PlayTransitionFadeInScreen(option.FadeInScreenShowType);
+					val2 = PlayTransitionFadeInScreen(option.FadeInScreenShowType, teleportTransitionHelper.TeleportContext.IsBanMapSound == true);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -1710,11 +1735,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransition_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_02da;
-					IL_044a:
+					goto IL_02ee;
+					IL_045e:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_0369:
+					IL_037d:
 					transitionWithCustomLoading = option.TransitionWithCustomLoading;
 					val2 = PlayTransitionCustomLoading((transitionWithCustomLoading != null) ? new int?(transitionWithCustomLoading.ConfigId) : ((int?)null));
 					val = val2.GetAwaiter();
@@ -1725,12 +1750,12 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransition_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_03e0;
-					IL_02da:
+					goto IL_03f4;
+					IL_02ee:
 					val.GetResult();
 					goto end_IL_000e;
 					IL_01da:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)51, "TransitionType.Seamless开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)51, "TransitionType.Seamless开始", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.TeleportSeamlessHelper != null)
 					{
 						val2 = teleportTransitionHelper.TeleportContext.TeleportSeamlessHelper.SeamlessTeleportPreStart();
@@ -1806,27 +1831,27 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0272: Unknown result type (might be due to invalid IL or missing references)
 			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0465: Unknown result type (might be due to invalid IL or missing references)
-			//IL_046a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0472: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0547: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0554: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_067f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0684: Unknown result type (might be due to invalid IL or missing references)
-			//IL_068c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0312: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0317: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0479: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0486: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_055b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0560: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0568: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0693: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0698: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06a0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
@@ -1840,36 +1865,36 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
 			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0622: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0640: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0645: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0649: Unknown result type (might be due to invalid IL or missing references)
-			//IL_064e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0373: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0378: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0381: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0427: Unknown result type (might be due to invalid IL or missing references)
-			//IL_042c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0430: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0435: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0498: Unknown result type (might be due to invalid IL or missing references)
-			//IL_049d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0509: Unknown result type (might be due to invalid IL or missing references)
-			//IL_050e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0512: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0517: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0636: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0654: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0659: Unknown result type (might be due to invalid IL or missing references)
+			//IL_065d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0662: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0387: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0390: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0395: Unknown result type (might be due to invalid IL or missing references)
+			//IL_043b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0440: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0444: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0449: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_051d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0522: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0526: Unknown result type (might be due to invalid IL or missing references)
+			//IL_052b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0709: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
@@ -1878,20 +1903,20 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
 			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0664: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0666: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0396: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0398: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_052c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_052e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0678: Unknown result type (might be due to invalid IL or missing references)
+			//IL_067a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_045e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0460: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0540: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0542: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0252: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -1920,7 +1945,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ConfigId", teleportTransitionHelper.TeleportContext.TransitionConfigId);
 					buffer[1] = ("Type", option.Type);
-					instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 播放过渡效果(配置) 开始执行", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 播放过渡效果(配置) 开始执行", (ReadOnlySpan<(string, object)>)buffer);
 					ETeleportTransitionType type = option.Type;
 					switch ((int)type)
 					{
@@ -1935,17 +1960,17 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					case 4:
 						goto IL_02b5;
 					case 6:
-						goto IL_0326;
+						goto IL_033a;
 					case 7:
-						goto IL_03d9;
+						goto IL_03ed;
 					case 8:
-						goto IL_048d;
+						goto IL_04a1;
 					case 9:
-						goto IL_04fe;
+						goto IL_0512;
 					case 10:
-						goto IL_056f;
+						goto IL_0583;
 					default:
-						goto IL_0606;
+						goto IL_061a;
 					}
 					ITeleportTransitionType val2 = option;
 					ITeleportTransitionWithMp4 mp4Option = (ITeleportTransitionWithMp4)(object)((val2 is ITeleportTransitionWithMp4) ? val2 : null);
@@ -1979,41 +2004,41 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_031a;
+					goto IL_032e;
 				case 4:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03cd;
+					goto IL_03e1;
 				case 5:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0481;
+					goto IL_0495;
 				case 6:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_04f2;
+					goto IL_0506;
 				case 7:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0563;
+					goto IL_0577;
 				case 8:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_05fa;
+					goto IL_060e;
 				case 9:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_069b;
+						goto IL_06af;
 					}
-					IL_0606:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: 未知类型, 走默认路径", new ReadOnlySpan<(string, object)>(("Type", (object)option.Type)));
+					IL_061a:
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: 未知类型, 走默认路径", new ReadOnlySpan<(string, object)>(("Type", (object)option.Type)));
 					val3 = teleportTransitionHelper.PlayTransitionFallback();
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -2023,9 +2048,9 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransitionByConfig_003Ed__5>(ref val, ref this);
 						return;
 					}
-					goto IL_069b;
+					goto IL_06af;
 					IL_01f7:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)51, "TransitionType.Seamless开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)51, "TransitionType.Seamless开始", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.TeleportSeamlessHelper != null)
 					{
 						val3 = teleportTransitionHelper.TeleportContext.TeleportSeamlessHelper.SeamlessTeleportPreStart();
@@ -2040,10 +2065,10 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						goto IL_0289;
 					}
 					goto IL_0290;
-					IL_069b:
+					IL_06af:
 					val.GetResult();
 					break;
-					IL_056f:
+					IL_0583:
 					val4 = option;
 					obj = ((val4 is ITeleportTransitionWithPlayFlow) ? val4 : null);
 					cgCompleted = teleportTransitionHelper.TeleportContext.CgTeleportCompleted;
@@ -2059,14 +2084,14 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransitionByConfig_003Ed__5>(ref val, ref this);
 						return;
 					}
-					goto IL_05fa;
+					goto IL_060e;
 					IL_0289:
 					val.GetResult();
 					goto IL_0290;
-					IL_05fa:
+					IL_060e:
 					val.GetResult();
 					break;
-					IL_04fe:
+					IL_0512:
 					val5 = option;
 					val3 = PlayTransitionSpecialCustomLoadingByConfig((ITeleportTransitionWithSpecialCustomLoading)(object)((val5 is ITeleportTransitionWithSpecialCustomLoading) ? val5 : null));
 					val = val3.GetAwaiter();
@@ -2077,14 +2102,14 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransitionByConfig_003Ed__5>(ref val, ref this);
 						return;
 					}
-					goto IL_0563;
+					goto IL_0577;
 					IL_0290:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)51, "TransitionType.Seamless完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)51, "TransitionType.Seamless完成", default(ReadOnlySpan<(string, object)>));
 					break;
-					IL_0563:
+					IL_0577:
 					val.GetResult();
 					break;
-					IL_048d:
+					IL_04a1:
 					val6 = option;
 					val3 = PlayTransitionSpecialByConfig((ITeleportTransitionWithCustomScreen)(object)((val6 is ITeleportTransitionWithCustomScreen) ? val6 : null));
 					val = val3.GetAwaiter();
@@ -2095,18 +2120,18 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransitionByConfig_003Ed__5>(ref val, ref this);
 						return;
 					}
-					goto IL_04f2;
+					goto IL_0506;
 					IL_01e2:
 					val7 = option;
 					PlayTransitionEffectByConfig((ITeleportTransitionWithEffect)(object)((val7 is ITeleportTransitionWithEffect) ? val7 : null));
 					break;
-					IL_04f2:
+					IL_0506:
 					val.GetResult();
 					break;
-					IL_03d9:
+					IL_03ed:
 					val8 = option;
 					val9 = (ITeleportTransitionWithCustomLoading)(object)((val8 is ITeleportTransitionWithCustomLoading) ? val8 : null);
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: CustomLoading", new ReadOnlySpan<(string, object)>(("ConfigId", (object)val9.ConfigId)));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: CustomLoading", new ReadOnlySpan<(string, object)>(("ConfigId", (object)val9.ConfigId)));
 					val3 = PlayTransitionCustomLoading(val9.ConfigId);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -2116,7 +2141,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransitionByConfig_003Ed__5>(ref val, ref this);
 						return;
 					}
-					goto IL_0481;
+					goto IL_0495;
 					IL_016b:
 					val10 = option;
 					val3 = PlayTransitionCenterTextByConfig((ITeleportTransitionWithCenterText)(object)((val10 is ITeleportTransitionWithCenterText) ? val10 : null), false);
@@ -2129,13 +2154,13 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						return;
 					}
 					goto IL_01d6;
-					IL_0481:
+					IL_0495:
 					val.GetResult();
 					break;
-					IL_0326:
+					IL_033a:
 					val11 = option;
 					val12 = (ITeleportTransitionWithCharacterDisplay)(object)((val11 is ITeleportTransitionWithCharacterDisplay) ? val11 : null);
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: CharacterDisplay", new ReadOnlySpan<(string, object)>(("StyleId", (object)val12.StyleId)));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: CharacterDisplay", new ReadOnlySpan<(string, object)>(("StyleId", (object)val12.StyleId)));
 					val3 = PlayTransitionCharacterDisplay(val12.StyleId);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -2145,16 +2170,16 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransitionByConfig_003Ed__5>(ref val, ref this);
 						return;
 					}
-					goto IL_03cd;
+					goto IL_03e1;
 					IL_015f:
 					val.GetResult();
 					break;
-					IL_03cd:
+					IL_03e1:
 					val.GetResult();
 					break;
 					IL_02b5:
 					val13 = option;
-					val3 = PlayTransitionFadeInScreenByConfig((ITeleportTransitionWithFadeInScreen)(object)((val13 is ITeleportTransitionWithFadeInScreen) ? val13 : null));
+					val3 = PlayTransitionFadeInScreenByConfig((ITeleportTransitionWithFadeInScreen)(object)((val13 is ITeleportTransitionWithFadeInScreen) ? val13 : null), teleportTransitionHelper.TeleportContext.IsBanMapSound == true);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -2163,11 +2188,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTransitionByConfig_003Ed__5>(ref val, ref this);
 						return;
 					}
-					goto IL_031a;
+					goto IL_032e;
 					IL_01d6:
 					val.GetResult();
 					break;
-					IL_031a:
+					IL_032e:
 					val.GetResult();
 					break;
 				}
@@ -2175,7 +2200,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("ConfigId", teleportTransitionHelper.TeleportContext.TransitionConfigId);
 				buffer2[1] = ("Type", option.Type);
-				instance2.Info((ELogModule)200, (ELogAuthor)80, "传送: 播放过渡效果(配置) 执行完成", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)203, (ELogAuthor)80, "传送: 播放过渡效果(配置) 执行完成", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			catch (Exception exception)
 			{
@@ -2236,7 +2261,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "传送过渡: 黑幕白字 开始执行 PlayTransitionCenterText", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "传送过渡: 黑幕白字 开始执行 PlayTransitionCenterText", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2260,11 +2285,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "传送过渡: 黑幕白字 执行完成 PlayTransitionCenterText", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "传送过渡: 黑幕白字 执行完成 PlayTransitionCenterText", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)201, (ELogAuthor)46, "传送过渡: 黑幕白字 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)204, (ELogAuthor)46, "传送过渡: 黑幕白字 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2328,7 +2353,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "传送过渡: 黑幕白字开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "传送过渡: 黑幕白字开始", default(ReadOnlySpan<(string, object)>));
 					if (needGuarantee.HasValue)
 					{
 						BlackScreenFadeController.Instance.NeedGuarantee = needGuarantee.Value;
@@ -2354,7 +2379,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				}
 				val2.GetResult();
 				PlotModel.Instance.ShowCenterTextForTeleport();
-				Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "传送过渡: 黑幕白字完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "传送过渡: 黑幕白字完成", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -2413,7 +2438,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: 角色展示 开始执行 PlayTransitionCharacterDisplay", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: 角色展示 开始执行 PlayTransitionCharacterDisplay", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2437,11 +2462,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: 角色展示 执行完成 PlayTransitionCharacterDisplay", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: 角色展示 执行完成 PlayTransitionCharacterDisplay", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)201, (ELogAuthor)80, "传送过渡: 角色展示 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)204, (ELogAuthor)80, "传送过渡: 角色展示 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2502,7 +2527,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)72, "传送过渡: 自定义 开始执行 PlayTransitionCustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)72, "传送过渡: 自定义 开始执行 PlayTransitionCustomLoading", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2526,11 +2551,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)72, "传送过渡: 自定义 执行完成 PlayTransitionCustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)72, "传送过渡: 自定义 执行完成 PlayTransitionCustomLoading", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)201, (ELogAuthor)72, "传送过渡: 自定义 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)204, (ELogAuthor)72, "传送过渡: 自定义 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2571,34 +2596,36 @@ public class TeleportTransitionHelper : TeleportContextHolder
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
+		public bool isBanMapSound;
+
 		public int? fadeInScreenShowType;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: FadeInScreen 开始执行 PlayTransitionFadeInScreen", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: FadeInScreen 开始执行 PlayTransitionFadeInScreen", new ReadOnlySpan<(string, object)>(("IsBanMapSound", (object)isBanMapSound)));
 				}
 				try
 				{
 					Awaiter val2;
 					if (num != 0)
 					{
-						UniTask val = _003CPlayTransitionFadeInScreen_003Eg__PlayTransitionFadeInScreenWithoutLog_007C19_0(fadeInScreenShowType);
+						UniTask val = _003CPlayTransitionFadeInScreen_003Eg__PlayTransitionFadeInScreenWithoutLog_007C19_0(fadeInScreenShowType, isBanMapSound);
 						val2 = val.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -2615,11 +2642,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: FadeInScreen 执行完成 PlayTransitionFadeInScreen", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: FadeInScreen 执行完成 PlayTransitionFadeInScreen", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)201, (ELogAuthor)80, "传送过渡: FadeInScreen 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)204, (ELogAuthor)80, "传送过渡: FadeInScreen 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2662,30 +2689,36 @@ public class TeleportTransitionHelper : TeleportContextHolder
 
 		public ITeleportTransitionWithFadeInScreen option;
 
+		public bool isBanMapSound;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: FadeInScreen开始", new ReadOnlySpan<(string, object)>(("ScreenType", (object)option.ScreenType)));
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("ScreenType", option.ScreenType);
+					buffer[1] = ("IsBanMapSound", isBanMapSound);
+					instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: FadeInScreen开始", (ReadOnlySpan<(string, object)>)buffer);
 					GameModeModel.Instance.UseAsBlackScreen = true;
 					BlackScreenFadeController.Instance.NeedGuarantee = false;
 					if (option.ScreenType == (Nullable)0)
@@ -2696,7 +2729,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					{
 						GameModeModel.Instance.BlackScreenColor = (EFadeInScreenShowType)1;
 					}
-					UniTask val = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.LoadingTeleport, ELoadingPerform.CameraFade, "Teleport_FadeInScreen", 1f, GameModeModel.Instance.BlackScreenColor, false, false, null, true);
+					UniTask val = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.LoadingTeleport, ELoadingPerform.CameraFade, "Teleport_FadeInScreen", 1f, GameModeModel.Instance.BlackScreenColor, false, false, null, true, isBanMapSound);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -2713,7 +2746,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: FadeInScreen完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: FadeInScreen完成", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -2773,7 +2806,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送过渡: 默认 开始执行 PlayTransitionFallback", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送过渡: 默认 开始执行 PlayTransitionFallback", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2797,11 +2830,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送过渡: 默认 执行完成 PlayTransitionFallback", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送过渡: 默认 执行完成 PlayTransitionFallback", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送过渡: 默认 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送过渡: 默认 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2865,7 +2898,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送过渡: 播放MP4 开始执行 PlayTransitionMp4", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送过渡: 播放MP4 开始执行 PlayTransitionMp4", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2889,11 +2922,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送过渡: 播放MP4 执行完成 PlayTransitionMp4", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送过渡: 播放MP4 执行完成 PlayTransitionMp4", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送过渡: 播放MP4 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送过渡: 播放MP4 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2986,7 +3019,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					_003C_003E8__1 = new _003C_003Ec__DisplayClass7_0();
 					_003C_003E8__1.mp4Option = mp4Option;
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: 播放MP4开始", new ReadOnlySpan<(string, object)>(("Mp4Path", (object)_003C_003E8__1.mp4Option.Mp4Path)));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: 播放MP4开始", new ReadOnlySpan<(string, object)>(("Mp4Path", (object)_003C_003E8__1.mp4Option.Mp4Path)));
 					BlackScreenFadeController.Instance.NeedGuarantee = false;
 					if (_003C_003E8__1.mp4Option.IsFadeInScreenAfterTeleport != true)
 					{
@@ -3029,7 +3062,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				{
 					TeleportFlowEndRequest val3 = TeleportFlowEndRequest.Create();
 					val3.FlowName = _003C_003E8__1.mp4Option.Mp4Path;
-					Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -3038,7 +3071,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						TeleportFlowEndResponse val4 = (TeleportFlowEndResponse)msg;
 						if (val4 == null || (int)val4.Code != 0)
 						{
-							Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "传送过渡: 播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val4.Code)));
+							Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "传送过渡: 播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val4.Code)));
 						}
 						_003C_003E8__1._003C_003E4__this.TeleportContext.CgTeleportCompleted?.SetResult(value: true);
 					}), 0);
@@ -3054,7 +3087,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				goto IL_028d;
 				IL_028d:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: 播放MP4完成", new ReadOnlySpan<(string, object)>(("Mp4Path", (object)_003C_003E8__1.mp4Option.Mp4Path)));
+				Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: 播放MP4完成", new ReadOnlySpan<(string, object)>(("Mp4Path", (object)_003C_003E8__1.mp4Option.Mp4Path)));
 			}
 			catch (Exception exception)
 			{
@@ -3117,7 +3150,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "传送过渡: Spine 开始执行 PlayTransitionSpecial", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "传送过渡: Spine 开始执行 PlayTransitionSpecial", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -3141,11 +3174,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "传送过渡: Spine 执行完成 PlayTransitionSpecial", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "传送过渡: Spine 执行完成 PlayTransitionSpecial", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)201, (ELogAuthor)88, "传送过渡: Spine 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)204, (ELogAuthor)88, "传送过渡: Spine 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -3206,7 +3239,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "传送过渡: CustomScreen开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "传送过渡: CustomScreen开始", default(ReadOnlySpan<(string, object)>));
 					BlackScreenFadeController.Instance.NeedGuarantee = false;
 				}
 				try
@@ -3234,9 +3267,9 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)201, (ELogAuthor)88, "传送过渡: CustomScreen执行异常", ex, new ReadOnlySpan<(string, object)>(("Error", (object)ex.Message)));
+					Log.Instance.ErrorWithStack((ELogModule)204, (ELogAuthor)88, "传送过渡: CustomScreen执行异常", ex, new ReadOnlySpan<(string, object)>(("Error", (object)ex.Message)));
 				}
-				Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "传送过渡: CustomScreen完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "传送过渡: CustomScreen完成", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -3295,7 +3328,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)44, "传送过渡: 特殊自定义 开始执行 PlayTransitionSpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)44, "传送过渡: 特殊自定义 开始执行 PlayTransitionSpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -3319,11 +3352,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)44, "传送过渡: 特殊自定义 执行完成 PlayTransitionSpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)44, "传送过渡: 特殊自定义 执行完成 PlayTransitionSpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)201, (ELogAuthor)44, "传送过渡: 特殊自定义 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)204, (ELogAuthor)44, "传送过渡: 特殊自定义 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -3385,7 +3418,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)44, "传送过渡: SpecialCustomLoading开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)44, "传送过渡: SpecialCustomLoading开始", default(ReadOnlySpan<(string, object)>));
 					LoadingModel.Instance?.SetSpecialCustomLoadingInfoByConfig(option);
 					UniTask val = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Teleport, ELoadingPerform.Loading, null);
 					val2 = val.GetAwaiter();
@@ -3404,7 +3437,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)44, "传送过渡: SpecialCustomLoading完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)44, "传送过渡: SpecialCustomLoading完成", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -3465,7 +3498,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)75, "传送过渡: 播放剧情 开始执行 PlayTransitionWithPlayFlow", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)75, "传送过渡: 播放剧情 开始执行 PlayTransitionWithPlayFlow", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -3489,11 +3522,11 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)75, "传送过渡: 播放剧情 执行完成 PlayTransitionWithPlayFlow", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)75, "传送过渡: 播放剧情 执行完成 PlayTransitionWithPlayFlow", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)201, (ELogAuthor)75, "传送过渡: 播放剧情 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)204, (ELogAuthor)75, "传送过渡: 播放剧情 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -3567,7 +3600,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					num = (_003C_003E1__state = -1);
 					goto IL_0172;
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)75, "传送过渡: 播放剧情开始", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)75, "传送过渡: 播放剧情开始", default(ReadOnlySpan<(string, object)>));
 				if (option.Flow != null)
 				{
 					IFadeBackgroundFadeInEffect fadeInEffect = option.FadeInEffect;
@@ -3576,7 +3609,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					IFadeBackgroundFadeInEffectBlack val3 = (IFadeBackgroundFadeInEffectBlack)(object)((val2 is IFadeBackgroundFadeInEffectBlack) ? val2 : null);
 					if (val3 != null && val3.FadeInTime.HasValue)
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)75, "传送过渡: 播放剧情淡入黑幕", new ReadOnlySpan<(string, object)>(("FadeInTime", (object)val3.FadeInTime)));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)75, "传送过渡: 播放剧情淡入黑幕", new ReadOnlySpan<(string, object)>(("FadeInTime", (object)val3.FadeInTime)));
 						EFadeInScreenShowType val4 = (EFadeInScreenShowType)((int)val3.FadeColor != 0);
 						UniTask val5 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.LoadingTeleport, ELoadingPerform.CameraFade, "Teleport_PlayFlow_FadeIn", val3.FadeInTime, val4);
 						val = val5.GetAwaiter();
@@ -3591,23 +3624,23 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					goto IL_0179;
 				}
-				Log.Instance.Error((ELogModule)200, (ELogAuthor)75, "传送过渡: 播放剧情Flow不合法", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)203, (ELogAuthor)75, "传送过渡: 播放剧情Flow不合法", default(ReadOnlySpan<(string, object)>));
 				onFlowEnd();
 				goto end_IL_0007;
 				IL_0172:
 				val.GetResult();
 				goto IL_0179;
 				IL_0179:
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)75, "传送过渡: 启动剧情Flow", new ReadOnlySpan<(string, object)>(("FlowListName", (object)option.Flow.FlowListName)));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)75, "传送过渡: 启动剧情Flow", new ReadOnlySpan<(string, object)>(("FlowListName", (object)option.Flow.FlowListName)));
 				FlowController.Instance.StartFlowForTeleportTransition(option.Flow.FlowListName, option.Flow.FlowId, option.Flow.StateId, onFlowEnd);
 				IFadeBackgroundFadeInEffectTypeBase val6 = _003CfadeInEffect_003E5__2;
 				IFadeBackgroundFadeInEffectBlack val7 = (IFadeBackgroundFadeInEffectBlack)(object)((val6 is IFadeBackgroundFadeInEffectBlack) ? val6 : null);
 				if (val7 != null && val7.FadeOutTime.HasValue)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)75, "传送过渡: 播放剧情淡出黑幕", new ReadOnlySpan<(string, object)>(("FadeOutTime", (object)val7.FadeOutTime)));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)75, "传送过渡: 播放剧情淡出黑幕", new ReadOnlySpan<(string, object)>(("FadeOutTime", (object)val7.FadeOutTime)));
 					LevelLoadingController.Instance.CloseLoading(ELoadingReason.LoadingTeleport, "Teleport_PlayFlow_FadeIn", null, val7.FadeOutTime);
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)75, "传送过渡: 播放剧情完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)75, "传送过渡: 播放剧情完成", default(ReadOnlySpan<(string, object)>));
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -3789,7 +3822,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				_003CfadeOutBlack_003E5__2 = (IFadeBackgroundFadeOutEffectBlack)(object)((val2 is IFadeBackgroundFadeOutEffectBlack) ? val2 : null);
 				if (_003CfadeOutBlack_003E5__2 != null && _003CfadeOutBlack_003E5__2.FadeInTime.HasValue)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)75, "传送过渡: 剧情结束淡出开始", new ReadOnlySpan<(string, object)>(("FadeInTime", (object)_003CfadeOutBlack_003E5__2.FadeInTime)));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)75, "传送过渡: 剧情结束淡出开始", new ReadOnlySpan<(string, object)>(("FadeInTime", (object)_003CfadeOutBlack_003E5__2.FadeInTime)));
 					EFadeInScreenShowType val3 = (EFadeInScreenShowType)((int)_003CfadeOutBlack_003E5__2.FadeColor != 0);
 					UniTask val4 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.LoadingTeleport, ELoadingPerform.CameraFade, "Teleport_PlayFlow_FadeOut", _003CfadeOutBlack_003E5__2.FadeInTime, val3);
 					val = val4.GetAwaiter();
@@ -3809,7 +3842,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				{
 					LevelLoadingController.Instance.CloseLoading(ELoadingReason.LoadingTeleport, "Teleport_PlayFlow_FadeOut", null, _003CfadeOutBlack_003E5__2.FadeOutTime);
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)75, "传送过渡: 剧情结束淡出完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)75, "传送过渡: 剧情结束淡出完成", default(ReadOnlySpan<(string, object)>));
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -3860,51 +3893,53 @@ public class TeleportTransitionHelper : TeleportContextHolder
 			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0291: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0296: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0200: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_025f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0268: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e3: Invalid comparison between Unknown and I4
 			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0284: Unknown result type (might be due to invalid IL or missing references)
 			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0112: Invalid comparison between Unknown and I4
 			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
 			//IL_011b: Invalid comparison between Unknown and I4
 			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0109: Expected I4, but got Unknown
-			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Invalid comparison between Unknown and I4
 			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			TeleportTransitionHelper teleportTransitionHelper = _003C_003E4__this;
 			bool result;
@@ -3930,7 +3965,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						}
 						goto IL_008f;
 					}
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待过渡效果(协议) 开始执行", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待过渡效果(协议) 开始执行", default(ReadOnlySpan<(string, object)>));
 					Nullable serverReason = teleportTransitionHelper.TeleportContext.ServerReason;
 					if (serverReason.HasValue)
 					{
@@ -3945,9 +3980,9 @@ public class TeleportTransitionHelper : TeleportContextHolder
 									break;
 								case 1:
 								case 4:
-									goto IL_01a0;
+									goto IL_01a9;
 								default:
-									goto IL_0245;
+									goto IL_024e;
 								}
 								val2 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.Teleport, "Proto_Fall");
 								val = val2.GetAwaiter();
@@ -3958,22 +3993,25 @@ public class TeleportTransitionHelper : TeleportContextHolder
 									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitTeleportTransition_003Ed__2>(ref val, ref this);
 									return;
 								}
-								goto IL_0194;
+								goto IL_019d;
 							}
 						}
 						else if ((int)valueOrDefault != 14)
 						{
-							if ((int)valueOrDefault != 18)
+							if ((int)valueOrDefault == 18)
 							{
-								goto IL_0245;
+								CameraUtility.ResetFocus();
+								Log.Instance.Info((ELogModule)204, (ELogAuthor)32, "传送:重力翻转传送完成", default(ReadOnlySpan<(string, object)>));
+								break;
 							}
-							CameraUtility.ResetFocus();
-							Log.Instance.Info((ELogModule)201, (ELogAuthor)32, "传送:重力翻转传送完成", default(ReadOnlySpan<(string, object)>));
-							break;
+							if ((int)valueOrDefault != 26)
+							{
+								goto IL_024e;
+							}
 						}
-						goto IL_01a0;
+						goto IL_01a9;
 					}
-					goto IL_0245;
+					goto IL_024e;
 				}
 				case 0:
 					val = _003C_003Eu__1;
@@ -3984,38 +4022,23 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0194;
+					goto IL_019d;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0206;
+					goto IL_020f;
 				case 3:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_02ad;
+						goto IL_02b6;
 					}
-					IL_0245:
-					val2 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.Teleport);
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 3);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitTeleportTransition_003Ed__2>(ref val, ref this);
-						return;
-					}
-					goto IL_02ad;
-					IL_02ad:
+					IL_020f:
 					val.GetResult();
 					break;
-					IL_008f:
-					val.GetResult();
-					result = true;
-					goto end_IL_000e;
-					IL_01a0:
+					IL_01a9:
 					val2 = teleportTransitionHelper.WaitTransition(teleportTransitionHelper.TeleportContext.Option);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4025,15 +4048,30 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitTeleportTransition_003Ed__2>(ref val, ref this);
 						return;
 					}
-					goto IL_0206;
-					IL_0194:
+					goto IL_020f;
+					IL_008f:
+					val.GetResult();
+					result = true;
+					goto end_IL_000e;
+					IL_024e:
+					val2 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.Teleport);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 3);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitTeleportTransition_003Ed__2>(ref val, ref this);
+						return;
+					}
+					goto IL_02b6;
+					IL_019d:
 					val.GetResult();
 					break;
-					IL_0206:
+					IL_02b6:
 					val.GetResult();
 					break;
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待过渡效果(协议) 执行完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待过渡效果(协议) 执行完成", default(ReadOnlySpan<(string, object)>));
 				result = true;
 				end_IL_000e:;
 			}
@@ -4221,7 +4259,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					case 2:
 						goto IL_0236;
 					case 0:
-						Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: PlayEffect", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: PlayEffect", default(ReadOnlySpan<(string, object)>));
 						goto end_IL_000e;
 					case 4:
 						goto IL_0393;
@@ -4234,7 +4272,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					default:
 						goto IL_06b4;
 					}
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡: 播放MP4", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡: 播放MP4", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.CgTeleportCompleted != null)
 					{
 						val2 = teleportTransitionHelper.TeleportContext.CgTeleportCompleted.Promise.GetAwaiter();
@@ -4307,7 +4345,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						break;
 					}
 					IL_0411:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡: 纯黑幕", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡: 纯黑幕", default(ReadOnlySpan<(string, object)>));
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.LoadingTeleport);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4322,7 +4360,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					val.GetResult();
 					GameModeModel.Instance.UseAsBlackScreen = false;
 					GameModeModel.Instance.BlackScreenColor = (EFadeInScreenShowType)1;
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: 纯黑幕", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: 纯黑幕", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 					IL_00af:
 					val.GetResult();
@@ -4345,7 +4383,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					val.GetResult();
 					goto end_IL_000e;
 					IL_0582:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)75, "等待传送过渡: 播放剧情", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)75, "等待传送过渡: 播放剧情", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.CgTeleportCompleted != null)
 					{
 						val2 = teleportTransitionHelper.TeleportContext.CgTeleportCompleted.Promise.GetAwaiter();
@@ -4360,7 +4398,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					goto IL_061c;
 					IL_0236:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡: 黑幕白字", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡: 黑幕白字", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.CgTeleportCompleted != null)
 					{
 						val2 = teleportTransitionHelper.TeleportContext.CgTeleportCompleted.Promise.GetAwaiter();
@@ -4377,7 +4415,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					IL_0337:
 					val.GetResult();
 					GameModeModel.Instance.UseShowCenterText = false;
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: 黑幕白字", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: 黑幕白字", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 					IL_0614:
 					val2.GetResult();
@@ -4411,7 +4449,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					IL_01ff:
 					val.GetResult();
 					GameModeModel.Instance.PlayTravelMp4 = false;
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: 播放MP4", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: 播放MP4", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 					IL_02d0:
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.LoadingTeleport);
@@ -4426,10 +4464,10 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					goto IL_0337;
 					IL_068b:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)75, "等待传送过渡完成: 播放剧情", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)75, "等待传送过渡完成: 播放剧情", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 					IL_04da:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "等待传送过渡: 特殊过度效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "等待传送过渡: 特殊过度效果", default(ReadOnlySpan<(string, object)>));
 					val3 = SpecialTransitionController.Instance.CloseSpecialTransitionLoading();
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4457,7 +4495,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					goto end_IL_000e;
 					IL_0556:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "等待传送过渡完成: 特殊过度效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "等待传送过渡完成: 特殊过度效果", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				}
 				val.GetResult();
@@ -4650,7 +4688,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ConfigId", teleportTransitionHelper.TeleportContext.TransitionConfigId);
 					buffer[1] = ("Type", option.Type);
-					instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待过渡效果(配置) 开始执行", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待过渡效果(配置) 开始执行", (ReadOnlySpan<(string, object)>)buffer);
 					ETeleportTransitionType type = option.Type;
 					switch ((int)type)
 					{
@@ -4677,7 +4715,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					default:
 						goto IL_0927;
 					}
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡: 播放MP4", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡: 播放MP4", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.CgTeleportCompleted != null)
 					{
 						val2 = teleportTransitionHelper.TeleportContext.CgTeleportCompleted.Promise.GetAwaiter();
@@ -4760,7 +4798,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 						goto IL_09cb;
 					}
 					IL_0927:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "等待传送过渡: 未知类型, 走默认路径", new ReadOnlySpan<(string, object)>(("Type", (object)option.Type)));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "等待传送过渡: 未知类型, 走默认路径", new ReadOnlySpan<(string, object)>(("Type", (object)option.Type)));
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.Teleport);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4772,13 +4810,13 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					goto IL_09cb;
 					IL_0379:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: PlayEffect", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: PlayEffect", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_09cb:
 					val.GetResult();
 					break;
 					IL_07fa:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)75, "等待传送过渡: 播放剧情", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)75, "等待传送过渡: 播放剧情", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.CgTeleportCompleted != null)
 					{
 						val2 = teleportTransitionHelper.TeleportContext.CgTeleportCompleted.Promise.GetAwaiter();
@@ -4793,7 +4831,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					goto IL_0895;
 					IL_023d:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡: 黑幕白字", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡: 黑幕白字", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.CgTeleportCompleted != null)
 					{
 						val2 = teleportTransitionHelper.TeleportContext.CgTeleportCompleted.Promise.GetAwaiter();
@@ -4808,7 +4846,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					goto IL_02d7;
 					IL_0437:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)51, "等待传送过渡完成: Seamless", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)51, "等待传送过渡完成: Seamless", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_088d:
 					val2.GetResult();
@@ -4838,10 +4876,10 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					goto IL_0206;
 					IL_08fb:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)75, "等待传送过渡完成: 播放剧情", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)75, "等待传送过渡完成: 播放剧情", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_0742:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)44, "等待传送过渡: SpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)44, "等待传送过渡: SpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.Teleport);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4857,10 +4895,10 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					goto IL_019b;
 					IL_07ce:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)44, "等待传送过渡完成: SpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)44, "等待传送过渡完成: SpecialCustomLoading", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_068b:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "等待传送过渡: CustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "等待传送过渡: CustomLoading", default(ReadOnlySpan<(string, object)>));
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.Teleport);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4876,10 +4914,10 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					goto IL_02d7;
 					IL_0716:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "等待传送过渡完成: CustomLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "等待传送过渡完成: CustomLoading", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_05d4:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "等待传送过渡: CharacterDisplay", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "等待传送过渡: CharacterDisplay", default(ReadOnlySpan<(string, object)>));
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.Teleport);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4903,10 +4941,10 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					goto IL_0342;
 					IL_065f:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "等待传送过渡完成: CharacterDisplay", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "等待传送过渡完成: CharacterDisplay", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_0529:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "等待传送过渡: 特殊过渡效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "等待传送过渡: 特殊过渡效果", default(ReadOnlySpan<(string, object)>));
 					val3 = SpecialTransitionController.Instance.CloseSpecialTransitionLoading();
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4920,14 +4958,14 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					IL_0206:
 					val.GetResult();
 					GameModeModel.Instance.PlayTravelMp4 = false;
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: 播放MP4", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: 播放MP4", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_05a8:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)88, "等待传送过渡完成: 特殊过渡效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)88, "等待传送过渡完成: 特殊过渡效果", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_045c:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡: 纯黑幕", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡: 纯黑幕", default(ReadOnlySpan<(string, object)>));
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.LoadingTeleport);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4941,16 +4979,16 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					IL_0342:
 					val.GetResult();
 					GameModeModel.Instance.UseShowCenterText = false;
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: 黑幕白字", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: 黑幕白字", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_04e7:
 					val.GetResult();
 					GameModeModel.Instance.UseAsBlackScreen = false;
 					GameModeModel.Instance.BlackScreenColor = (EFadeInScreenShowType)1;
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)46, "等待传送过渡完成: 纯黑幕", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)46, "等待传送过渡完成: 纯黑幕", default(ReadOnlySpan<(string, object)>));
 					break;
 					IL_039e:
-					Log.Instance.Info((ELogModule)201, (ELogAuthor)51, "等待传送过渡: Seamless", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)204, (ELogAuthor)51, "等待传送过渡: Seamless", default(ReadOnlySpan<(string, object)>));
 					if (teleportTransitionHelper.TeleportContext.TeleportSeamlessHelper != null)
 					{
 						val3 = teleportTransitionHelper.TeleportContext.TeleportSeamlessHelper.SeamlessTeleportEnd();
@@ -4973,7 +5011,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("ConfigId", teleportTransitionHelper.TeleportContext.TransitionConfigId);
 				buffer2[1] = ("Type", option.Type);
-				instance2.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待过渡效果(配置) 执行完成", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待过渡效果(配置) 执行完成", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			catch (Exception exception)
 			{
@@ -5128,23 +5166,24 @@ public class TeleportTransitionHelper : TeleportContextHolder
 
 	private static void PlayTransitionEffectByConfig(ITeleportTransitionWithEffect option)
 	{
-		Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: PlayEffect开始", new ReadOnlySpan<(string, object)>(("EffectDaPath", (object)option.EffectDaPath)));
+		Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: PlayEffect开始", new ReadOnlySpan<(string, object)>(("EffectDaPath", (object)option.EffectDaPath)));
 		if (option.EffectDaPath != "")
 		{
 			ScreenEffectModel.Instance?.PlayScreenEffect(option.EffectDaPath, "Teleport");
 		}
-		Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡: PlayEffect完成", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡: PlayEffect完成", default(ReadOnlySpan<(string, object)>));
 	}
 
 	[AsyncStateMachine(typeof(_003CPlayTransitionFadeInScreenByConfig_003Ed__10))]
-	private static UniTask PlayTransitionFadeInScreenByConfig(ITeleportTransitionWithFadeInScreen option)
+	private static UniTask PlayTransitionFadeInScreenByConfig(ITeleportTransitionWithFadeInScreen option, bool isBanMapSound)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		_003CPlayTransitionFadeInScreenByConfig_003Ed__10 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.option = option;
+		obj.isBanMapSound = isBanMapSound;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CPlayTransitionFadeInScreenByConfig_003Ed__10>(ref obj);
 		return obj._003C_003Et__builder.Task;
@@ -5253,15 +5292,15 @@ public class TeleportTransitionHelper : TeleportContextHolder
 
 	private static void PlayTransitionEffect(TransitionMp4Pb protoTransitionMp4)
 	{
-		Log.Instance.Info((ELogModule)201, (ELogAuthor)101, "传送过渡: PlayEffect 开始执行 PlayTransitionEffect", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)204, (ELogAuthor)101, "传送过渡: PlayEffect 开始执行 PlayTransitionEffect", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			PlayTransitionEffectWithoutLog(protoTransitionMp4);
-			Log.Instance.Info((ELogModule)201, (ELogAuthor)101, "传送过渡: PlayEffect 执行完成 PlayTransitionEffect", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)204, (ELogAuthor)101, "传送过渡: PlayEffect 执行完成 PlayTransitionEffect", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)201, (ELogAuthor)101, "传送过渡: PlayEffect 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)204, (ELogAuthor)101, "传送过渡: PlayEffect 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		static void PlayTransitionEffectWithoutLog(TransitionMp4Pb val)
@@ -5274,14 +5313,15 @@ public class TeleportTransitionHelper : TeleportContextHolder
 	}
 
 	[AsyncStateMachine(typeof(_003CPlayTransitionFadeInScreen_003Ed__19))]
-	private static UniTask PlayTransitionFadeInScreen(int? fadeInScreenShowType)
+	private static UniTask PlayTransitionFadeInScreen(int? fadeInScreenShowType, bool isBanMapSound)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		_003CPlayTransitionFadeInScreen_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.fadeInScreenShowType = fadeInScreenShowType;
+		obj.isBanMapSound = isBanMapSound;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CPlayTransitionFadeInScreen_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
@@ -5408,7 +5448,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)201, (ELogAuthor)88, "传送过渡: 未处理的Mp4背景色枚举值", new ReadOnlySpan<(string, object)>(("color", (object)EMp4BackgroundColorExtensions.ToEnumString(val7.BackgroundColor.FadeIn))));
+						Log.Instance.Error((ELogModule)204, (ELogAuthor)88, "传送过渡: 未处理的Mp4背景色枚举值", new ReadOnlySpan<(string, object)>(("color", (object)EMp4BackgroundColorExtensions.ToEnumString(val7.BackgroundColor.FadeIn))));
 						val.TransitionMp4.Mp4BackgroundColor.FadeIn = (Mp4BackgroundColor)0;
 					}
 				}
@@ -5425,7 +5465,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)201, (ELogAuthor)88, "传送过渡: 未处理的Mp4背景色枚举值", new ReadOnlySpan<(string, object)>(("color", (object)EMp4BackgroundColorExtensions.ToEnumString(val7.BackgroundColor.FadeOut))));
+						Log.Instance.Error((ELogModule)204, (ELogAuthor)88, "传送过渡: 未处理的Mp4背景色枚举值", new ReadOnlySpan<(string, object)>(("color", (object)EMp4BackgroundColorExtensions.ToEnumString(val7.BackgroundColor.FadeOut))));
 						val.TransitionMp4.Mp4BackgroundColor.FadeOut = (Mp4BackgroundColor)0;
 					}
 				}
@@ -5446,7 +5486,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 					val.TransitionMp4.AfterTeleportScreenColor = (AfterTeleportScreenColor)1;
 					break;
 				}
-				Log.Instance.Error((ELogModule)201, (ELogAuthor)88, "传送过渡: 未处理的传送后屏幕色枚举值", new ReadOnlySpan<(string, object)>(("color", (object)EAfterTeleportScreenColorExtensions.ToEnumString(value))));
+				Log.Instance.Error((ELogModule)204, (ELogAuthor)88, "传送过渡: 未处理的传送后屏幕色枚举值", new ReadOnlySpan<(string, object)>(("color", (object)EAfterTeleportScreenColorExtensions.ToEnumString(value))));
 				val.TransitionMp4.AfterTeleportScreenColor = (AfterTeleportScreenColor)0;
 			}
 			else
@@ -5649,7 +5689,7 @@ public class TeleportTransitionHelper : TeleportContextHolder
 		FVectorDouble targetPosition = TeleportContext.TargetPosition;
 		double num = FVectorDouble.Dist(ref actorLocation, ref targetPosition);
 		int? intConfig = ConfigCommonParamById.GetIntConfig("TeleportRatingRange");
-		Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "QueryDefaultTeleportMode", new ReadOnlySpan<(string, object)>(("threshold", (object)intConfig)));
+		Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "QueryDefaultTeleportMode", new ReadOnlySpan<(string, object)>(("threshold", (object)intConfig)));
 		if (num < (double)intConfig.Value)
 		{
 			return ELoadingPerform.CameraFade;
@@ -5706,14 +5746,15 @@ public class TeleportTransitionHelper : TeleportContextHolder
 
 	[AsyncStateMachine(typeof(_003C_003CPlayTransitionFadeInScreen_003Eg__PlayTransitionFadeInScreenWithoutLog_007C19_0_003Ed))]
 	[CompilerGenerated]
-	internal static UniTask _003CPlayTransitionFadeInScreen_003Eg__PlayTransitionFadeInScreenWithoutLog_007C19_0(int? fadeInScreenShowType)
+	internal static UniTask _003CPlayTransitionFadeInScreen_003Eg__PlayTransitionFadeInScreenWithoutLog_007C19_0(int? fadeInScreenShowType, bool isBanMapSound)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		_003C_003CPlayTransitionFadeInScreen_003Eg__PlayTransitionFadeInScreenWithoutLog_007C19_0_003Ed obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.fadeInScreenShowType = fadeInScreenShowType;
+		obj.isBanMapSound = isBanMapSound;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003C_003CPlayTransitionFadeInScreen_003Eg__PlayTransitionFadeInScreenWithoutLog_007C19_0_003Ed>(ref obj);
 		return obj._003C_003Et__builder.Task;

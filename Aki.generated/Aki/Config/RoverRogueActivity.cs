@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,13 +10,13 @@ public struct RoverRogueActivity : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? AttributeNameCache;
+	private Dictionary<int, string>? AttributeNameCache;
 
-	private FrozenDictionary<int, string>? SettleLevelIconCache;
+	private Dictionary<int, string>? SettleLevelIconCache;
 
-	private FrozenDictionary<int, string>? SlotEmptyIconCache;
+	private Dictionary<int, string>? SlotEmptyIconCache;
 
-	private FrozenDictionary<int, string>? SlotNameCache;
+	private Dictionary<int, string>? SlotNameCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -787,7 +786,7 @@ public struct RoverRogueActivity : IFlatbufferObject
 	{
 		if (AttributeNameCache == null)
 		{
-			AttributeNameCache = AttributeNameIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			AttributeNameCache = AttributeNameIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -795,7 +794,7 @@ public struct RoverRogueActivity : IFlatbufferObject
 	{
 		if (SettleLevelIconCache == null)
 		{
-			SettleLevelIconCache = SettleLevelIconIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			SettleLevelIconCache = SettleLevelIconIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -803,7 +802,7 @@ public struct RoverRogueActivity : IFlatbufferObject
 	{
 		if (SlotEmptyIconCache == null)
 		{
-			SlotEmptyIconCache = SlotEmptyIconIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			SlotEmptyIconCache = SlotEmptyIconIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -811,31 +810,7 @@ public struct RoverRogueActivity : IFlatbufferObject
 	{
 		if (SlotNameCache == null)
 		{
-			SlotNameCache = SlotNameIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			SlotNameCache = SlotNameIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetAttributeNameFrozenDict()
-	{
-		EnsureAttributeNameCacheIfNeeded();
-		return AttributeNameCache;
-	}
-
-	public FrozenDictionary<int, string> GetSettleLevelIconFrozenDict()
-	{
-		EnsureSettleLevelIconCacheIfNeeded();
-		return SettleLevelIconCache;
-	}
-
-	public FrozenDictionary<int, string> GetSlotEmptyIconFrozenDict()
-	{
-		EnsureSlotEmptyIconCacheIfNeeded();
-		return SlotEmptyIconCache;
-	}
-
-	public FrozenDictionary<int, string> GetSlotNameFrozenDict()
-	{
-		EnsureSlotNameCacheIfNeeded();
-		return SlotNameCache;
 	}
 }

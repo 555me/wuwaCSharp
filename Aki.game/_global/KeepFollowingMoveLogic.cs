@@ -6,14 +6,16 @@ using Aki.TDConfigMgr.Component;
 using AkiClient.Game.Aki.Data.Level.KeepFollowing;
 using CSharpScript.Game;
 using CSharpScript.Game.Camera;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.LevelGamePlay.Common;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.NewWorld.Pawn.Controllers;
 using CSharpScript.Game.Utils;
 using UnrealEngine;
 
-public class KeepFollowingMoveLogic
+public class KeepFollowingMoveLogic : IMoveLogic
 {
 	private readonly Vector TempVector = Vector.Create();
 
@@ -84,6 +86,8 @@ public class KeepFollowingMoveLogic
 	private bool InFollowingState;
 
 	private KeepFollowingParams? FollowingParams;
+
+	private int FollowLeaderPlayerId;
 
 	private bool SetExitFollowing;
 
@@ -167,6 +171,10 @@ public class KeepFollowingMoveLogic
 	[StaticVariableRuleIgnore]
 	private static readonly Transform TmpTransform = Transform.Create();
 
+	public Action? OnStopped { get; set; }
+
+	public bool IsRunning => IsMoving();
+
 	private bool IsKeepingMove
 	{
 		get
@@ -208,6 +216,8 @@ public class KeepFollowingMoveLogic
 		Nullable val = ActorComp?.CreatureData.GetEntityType();
 		IsAutonomous = val == (Nullable)0 || (int)val.GetValueOrDefault() == 1;
 		CapsuleHeight = (ActorComp.ScaledHalfHeight - ActorComp.ScaledRadius) * 2f;
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnOtherChangeRole, OnChangeRole);
 	}
 
 	public void UpdateMove(float deltaSeconds)
@@ -219,43 +229,55 @@ public class KeepFollowingMoveLogic
 		if (SetExitFollowing && !IsRotatingToTarget)
 		{
 			MoveEnd(ELevelEventState.Success);
+			return;
 		}
-		else if (!CheckLeaderState())
+		KeepFollowingParams? followingParams = FollowingParams;
+		if (followingParams != null)
 		{
-			StopFollowingMove();
-		}
-		else if (!CheckFollowSitDown())
-		{
-			if (IsRotatingToTarget)
+			CharacterActorComponent? leader = followingParams.Leader;
+			if (((leader != null) ? new bool?(((EntityComponent)leader).Valid) : ((bool?)null)) == true && ((EntityComponent)FollowingParams.Leader).Active)
 			{
-				KeepRotatingToTarget(deltaSeconds);
+				if (!CheckFollowSitDown())
+				{
+					if (IsRotatingToTarget)
+					{
+						KeepRotatingToTarget(deltaSeconds);
+					}
+					if (SplineDistanceParams != null && SplineDistanceParams.SplineId > 0)
+					{
+						ApplySplineDistanceLimit(deltaSeconds);
+					}
+					UpdateFollowingState(deltaSeconds);
+				}
+				return;
 			}
-			if (SplineDistanceParams != null && SplineDistanceParams.SplineId > 0)
-			{
-				ApplySplineDistanceLimit(deltaSeconds);
-			}
-			UpdateFollowingState(deltaSeconds);
 		}
+		StopFollowingMove();
 	}
 
-	private bool CheckLeaderState()
+	private void OnChangeRole(EntityHandle newEntity, EntityHandle? oldEntity)
 	{
-		if (FollowingParams == null)
+		KeepFollowingParams followingParams = FollowingParams;
+		if (!InFollowingState || FollowLeaderPlayerId == 0 || followingParams == null || !newEntity.Valid)
 		{
-			return false;
+			return;
 		}
-		CharacterActorComponent? leader = FollowingParams.Leader;
-		if (leader == null || !((EntityComponent)leader).Active)
+		if (oldEntity != null)
 		{
-			FollowingParams.Leader = Global.BaseCharacter?.CharacterActorComponent;
-			CharacterActorComponent? leader2 = FollowingParams.Leader;
-			if (leader2 == null)
+			CharacterActorComponent? leader = followingParams.Leader;
+			if (leader != null && ((EntityComponent)leader).Valid && oldEntity.Id != ((ObjectBase)((EntityComponent)followingParams.Leader).Entity).Id)
 			{
-				return false;
+				return;
 			}
-			return ((EntityComponent)leader2).Active;
 		}
-		return true;
+		WorldEntity? entity = newEntity.Entity;
+		CharacterActorComponent characterActorComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterActorComponent>() : null);
+		if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid && ActorComp != null && characterActorComponent.CreatureData.GetPlayerId() == FollowLeaderPlayerId)
+		{
+			AiModelController.Instance.RemoveFollowingMember(((ObjectBase)Entity).Id);
+			followingParams.Leader = characterActorComponent;
+			AiModelController.Instance.AddFollowingMember(ActorComp, newEntity.Id);
+		}
 	}
 
 	public bool IsMoving()
@@ -275,6 +297,10 @@ public class KeepFollowingMoveLogic
 	{
 		RestoreFreeFollowingNavEdgeProtection();
 		ClearFreeFollowingSafeNavLocation();
+		if (Entity != null)
+		{
+			AiModelController.Instance.RemoveFollowingMember(((ObjectBase)Entity).Id);
+		}
 		if (IsFollowSitting)
 		{
 			StopFollowingMove();
@@ -291,6 +317,7 @@ public class KeepFollowingMoveLogic
 		SetExitFollowing = false;
 		InFollowingState = false;
 		FollowingParams = null;
+		FollowLeaderPlayerId = 0;
 		FreeFollowingRuntime.Clear();
 		ClearFreeFollowingTargetCache();
 		ForceStopFollowSit();
@@ -298,21 +325,32 @@ public class KeepFollowingMoveLogic
 		StopRotatingToTarget();
 		ClearSplineDistanceClampMode();
 		ReleaseAllSplineAsset();
+		Action? onStopped = OnStopped;
+		OnStopped = null;
+		onStopped?.Invoke();
 	}
 
 	public void Dispose()
 	{
+		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnOtherChangeRole, OnChangeRole);
 		ForceStopFollowSit();
 		StopMove();
 	}
 
-	public void StartKeepFollowing(KeepFollowingParams parameters)
+	public bool StartKeepFollowing(KeepFollowingParams parameters)
 	{
 		RestoreFreeFollowingNavEdgeProtection();
 		ForceStopFollowSit();
-		MoveComp?.MoveController.StopMove("KeepFollowingMoveLogic.StartKeepFollowing");
+		BaseMoveComponent? moveComp = MoveComp;
+		if (moveComp == null || !moveComp.MoveController.PrepareForNewMove("KeepFollowingMoveLogic.StartKeepFollowing"))
+		{
+			return false;
+		}
 		InFollowingState = true;
 		FollowingParams = parameters;
+		CreatureDataComponent creatureDataComponent = parameters.Leader?.CreatureData;
+		FollowLeaderPlayerId = ((creatureDataComponent != null && creatureDataComponent.IsRole() && !creatureDataComponent.IsAutoRole()) ? creatureDataComponent.GetPlayerId() : 0);
 		InSplineDistanceClampMode = false;
 		IllegalDuration = 0f;
 		ObstacleDuration = 0f;
@@ -332,7 +370,7 @@ public class KeepFollowingMoveLogic
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 			buffer[1] = ("Reason", freeFollowing.InvalidReason);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[KeepFollowing][FreeFollowing] 参数非法，回退旧跟随", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[KeepFollowing][FreeFollowing] 参数非法，回退旧跟随", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (freeFollowing.Enable && ActorComp != null && parameters.Leader != null)
 		{
@@ -352,7 +390,7 @@ public class KeepFollowingMoveLogic
 				buffer2[0] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 				buffer2[1] = ("FollowRadius", freeFollowing.FollowRadius);
 				buffer2[2] = ("StartFollowingRadius", freeFollowing.StartFollowingRadius);
-				instance2.Warn((ELogModule)83, (ELogAuthor)43, "[KeepFollowing][FreeFollowing] StartFollowingRadius小于FollowRadius，已钳制为内圈半径", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)85, (ELogAuthor)43, "[KeepFollowing][FreeFollowing] StartFollowingRadius小于FollowRadius，已钳制为内圈半径", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			if (freeFollowing.ClampedWalkStartFollowingRadius)
 			{
@@ -361,10 +399,14 @@ public class KeepFollowingMoveLogic
 				buffer3[0] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 				buffer3[1] = ("WalkFollowRadius", freeFollowing.WalkFollowRadius);
 				buffer3[2] = ("WalkStartFollowingRadius", freeFollowing.WalkStartFollowingRadius);
-				instance3.Warn((ELogModule)83, (ELogAuthor)43, "[KeepFollowing][FreeFollowing] WalkStartFollowingRadius小于WalkFollowRadius，已钳制为内圈半径", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Warn((ELogModule)85, (ELogAuthor)43, "[KeepFollowing][FreeFollowing] WalkStartFollowingRadius小于WalkFollowRadius，已钳制为内圈半径", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 		}
 		UpdateFreeFollowingNavEdgeProtection();
+		if (ActorComp != null && parameters.Leader != null)
+		{
+			AiModelController.Instance.AddFollowingMember(ActorComp, ((ObjectBase)((EntityComponent)parameters.Leader).Entity).Id);
+		}
 		if (ActorComp != null)
 		{
 			CharacterActorComponent? actorComp = ActorComp;
@@ -373,9 +415,10 @@ public class KeepFollowingMoveLogic
 				MoveComp?.MoveController.EnableAutoSync();
 			}
 		}
+		return true;
 	}
 
-	public void StartKeepFollowingWithDataAssetPath(CharacterActorComponent leader, string daPath, EHandType? handType = null, bool followingOnce = false, Action<ELevelEventState>? onFinish = null, (double X, double Y)? walkOffset = null)
+	public bool StartKeepFollowingWithDataAssetPath(CharacterActorComponent leader, string daPath, EHandType? handType = null, bool followingOnce = false, Action<ELevelEventState>? onFinish = null, (double X, double Y)? walkOffset = null)
 	{
 		BP_KeepFollowingConfig_C bP_KeepFollowingConfig_C = ResourceSystem.Instance.Load<BP_KeepFollowingConfig_C>(daPath, "js_undefined");
 		if (bP_KeepFollowingConfig_C == null || !((UnrealObject)bP_KeepFollowingConfig_C).IsValid())
@@ -384,15 +427,13 @@ public class KeepFollowingMoveLogic
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("DaPath", daPath);
 			buffer[1] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[KeepFollowing] 获取跟随参数DA失败，取消跟随", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[KeepFollowing] 获取跟随参数DA失败，取消跟随", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
 		}
-		else
-		{
-			StartKeepFollowingWithDataAsset(leader, bP_KeepFollowingConfig_C, handType, followingOnce, onFinish, walkOffset);
-		}
+		return StartKeepFollowingWithDataAsset(leader, bP_KeepFollowingConfig_C, handType, followingOnce, onFinish, walkOffset);
 	}
 
-	public void StartKeepFollowingWithDataAsset(CharacterActorComponent leader, BP_KeepFollowingConfig_C da, EHandType? handType = null, bool followingOnce = false, Action<ELevelEventState>? onFinish = null, (double X, double Y)? walkOffset = null)
+	public bool StartKeepFollowingWithDataAsset(CharacterActorComponent leader, BP_KeepFollowingConfig_C da, EHandType? handType = null, bool followingOnce = false, Action<ELevelEventState>? onFinish = null, (double X, double Y)? walkOffset = null)
 	{
 		KeepFollowingParams keepFollowingParams = GetKeepFollowingParams(leader, da, handType);
 		keepFollowingParams.FollowingOnce = followingOnce;
@@ -402,7 +443,7 @@ public class KeepFollowingMoveLogic
 			keepFollowingParams.MoveParams.WalkOffsetLocation = walkOffset.Value;
 			keepFollowingParams.MoveParams.RunOffsetLocation = walkOffset.Value;
 		}
-		StartKeepFollowing(keepFollowingParams);
+		return StartKeepFollowing(keepFollowingParams);
 	}
 
 	private void SetTurnToTarget(Vector target, Vector faceLoc, float rotSpeed, string context, bool ignoreDir = false, Func<bool>? stopCondition = null)
@@ -470,7 +511,11 @@ public class KeepFollowingMoveLogic
 			{
 				RotatingStandDelay = null;
 				StopRotatingToTarget();
-				UnifiedComp?.SetMoveState(ECharMoveState.Stand);
+				BaseUnifiedStateComponent? unifiedComp = UnifiedComp;
+				if (unifiedComp != null && unifiedComp.PositionState == ECharPositionState.Ground)
+				{
+					UnifiedComp.SetMoveState(ECharMoveState.Stand);
+				}
 			}), 200f, (Stat)null, (string)null, true, 1f);
 		}
 		goto IL_00ba;
@@ -530,7 +575,9 @@ public class KeepFollowingMoveLogic
 
 	private void UpdateFollowingState(float delta)
 	{
-		//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03dd: Unknown result type (might be due to invalid IL or missing references)
 		KeepFollowingParams followingParams = FollowingParams;
 		CharacterActorComponent characterActorComponent = followingParams?.Leader;
 		if (followingParams == null || characterActorComponent == null || ActorComp == null || MoveComp == null)
@@ -552,6 +599,7 @@ public class KeepFollowingMoveLogic
 			StopFollowingMove();
 			return;
 		}
+		AiModelController.Instance.ReserveFollowingPosition(((ObjectBase)((EntityComponent)ActorComp).Entity).Id, TempVector.ToUeVector(false));
 		TempVector2.DeepCopy(characterActorComponent.ActorLocationProxy);
 		GravityUtils.Instance.AddZnInGravityForActor(characterActorComponent, TempVector2, 0f - characterActorComponent.ScaledHalfHeight);
 		TempVector3.DeepCopy(ActorComp.ActorLocationProxy);
@@ -654,6 +702,8 @@ public class KeepFollowingMoveLogic
 
 	private void UpdateFreeFollowingState(float delta, CharacterActorComponent leader, ECharMoveState? leaderMoveState, float rotSpeed)
 	{
+		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
 		KeepFollowingParams followingParams = FollowingParams;
 		FreeFollowingParams freeFollowing = followingParams.MoveParams.FreeFollowing;
 		FreeFollowingRuntime.Update(delta, leader, ActorComp, leaderMoveState, LeaderMoveState == ECharMoveState.Walk, followingParams.MoveParams.CompensateDistance, followingParams.MoveParams.ToleranceDistance, followingParams.MoveParams.IllegalDistance, freeFollowing);
@@ -662,7 +712,7 @@ public class KeepFollowingMoveLogic
 		if (flag && !flag2)
 		{
 			ClearFreeFollowingTargetCache();
-			if (freeFollowing.DebugDraw)
+			if (FreeFollowingDebug.ShouldDebug(ActorComp, freeFollowing.DebugDraw))
 			{
 				DebugDrawFreeFollowing(leader, leaderMoveState, freeFollowing);
 			}
@@ -688,7 +738,7 @@ public class KeepFollowingMoveLogic
 					return;
 				}
 			}
-			if (freeFollowing.DebugDraw)
+			if (FreeFollowingDebug.ShouldDebug(ActorComp, freeFollowing.DebugDraw))
 			{
 				DebugDrawFreeFollowing(leader, leaderMoveState, freeFollowing, FreeFollowingTargetCacheResolved ? FreeFollowingTargetCacheLocation : null, FreeFollowingTargetCacheResolved ? FreeFollowingTargetCacheMoveLocation : null);
 			}
@@ -696,8 +746,9 @@ public class KeepFollowingMoveLogic
 			return;
 		}
 		flag2 = FreeFollowingTargetCacheUseSafeNavLocation;
+		AiModelController.Instance.ReserveFollowingPosition(((ObjectBase)((EntityComponent)ActorComp).Entity).Id, (flag2 ? FreeFollowingTargetCacheMoveLocation : TempVector).ToUeVector(false));
 		bool flag3 = !flag2 && FreeFollowingRuntime.TryStopAtTarget(leader, ActorComp, TempVector, followingParams.MoveParams.ToleranceDistance, freeFollowing);
-		if (freeFollowing.DebugDraw)
+		if (FreeFollowingDebug.ShouldDebug(ActorComp, freeFollowing.DebugDraw))
 		{
 			DebugDrawFreeFollowing(leader, leaderMoveState, freeFollowing, TempVector, FreeFollowingTargetCacheMoveLocation);
 			if (flag3 && FreeFollowingRuntime.IsWalkTemporaryPauseActive())
@@ -757,7 +808,7 @@ public class KeepFollowingMoveLogic
 
 	private void UpdateFollowingMove(float deltaSeconds, float leaderSpeed, float dist, float allDist, ECharMoveState? leaderMoveState)
 	{
-		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
 		KeepFollowingParams followingParams = FollowingParams;
 		CharacterActorComponent characterActorComponent = followingParams?.Leader;
 		if (!InFollowingState || followingParams == null || characterActorComponent == null || ActorComp == null || MoveComp == null)
@@ -814,8 +865,12 @@ public class KeepFollowingMoveLogic
 		{
 			num3 = Math.Min(num3, followingParams.MoveParams.StandardRunSpeed + followingParams.MoveParams.RunSprintDivideFloat);
 		}
-		UnifiedComp?.SetMoveState(followerMoveState);
-		FollowerMoveState = followerMoveState;
+		BaseUnifiedStateComponent? unifiedComp = UnifiedComp;
+		if (unifiedComp != null && unifiedComp.PositionState == ECharPositionState.Ground)
+		{
+			UnifiedComp.SetMoveState(followerMoveState);
+			FollowerMoveState = followerMoveState;
+		}
 		_ = FollowingParams?.DebugDraw ?? false;
 		MoveComp.SetMaxSpeed(num3);
 		TempVector4.Normalize(9.99999993922529E-09);
@@ -937,6 +992,10 @@ public class KeepFollowingMoveLogic
 
 	private void StopFollowingMove(bool stand = true)
 	{
+		if (Entity != null)
+		{
+			AiModelController.Instance.ClearFollowingPosition(((ObjectBase)Entity).Id);
+		}
 		FreeFollowingObstacleDuration = 0f;
 		bool flag = IsFreeFollowingActive();
 		if (flag && IsRotatingToTarget)
@@ -1122,6 +1181,12 @@ public class KeepFollowingMoveLogic
 	{
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		FreeFollowingTargetCacheUseSafeNavLocation = false;
 		if (FreeFollowingLastSafeNavLocationValid && GravityUtils.Instance.GetDistSquared2dForActor(ActorComp, ActorComp.ActorLocationProxy, FreeFollowingLastSafeNavLocation) <= 1.0)
 		{
@@ -1129,7 +1194,10 @@ public class KeepFollowingMoveLogic
 		}
 		UCharacterMovementComponent val = MoveComp?.CharacterMovement;
 		FVector val2 = ActorComp.ActorLocationProxy.ToUeVectorOld();
-		if (val != null && val.KuroFindNavFloor(ref val2, ref FreeFollowingSafeNavLocation))
+		FVector val3 = ActorComp.ActorUpProxy.ToUeVectorOld();
+		FVector val4 = (ref val3) * 3f;
+		FVector val5 = (ref val2) - (ref val4);
+		if (val != null && val.KuroFindNavFloor(ref val5, ref FreeFollowingSafeNavLocation))
 		{
 			TempVector5.FromUeVector(ref FreeFollowingSafeNavLocation);
 			if (GravityUtils.Instance.GetDistSquared2dForActor(ActorComp, ActorComp.ActorLocationProxy, TempVector5) <= 1.0)
@@ -1613,7 +1681,7 @@ public class KeepFollowingMoveLogic
 
 	public bool GetTargetFollowingPosition(Vector output, CharacterActorComponent leader)
 	{
-		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
 		KeepFollowingParams followingParams = FollowingParams;
 		float num = ActorComp.ScaledRadius * 0.6f;
 		float obstacleHeight = CapsuleHeight + 2f * num;
@@ -1621,7 +1689,7 @@ public class KeepFollowingMoveLogic
 		UTraceSphereElement actorTrace = TraceElementModel.Instance.GetActorTrace();
 		((UTraceBaseElement)actorTrace).WorldContextObject = (UObject)(object)ActorComp.Actor;
 		actorTrace.Radius = num2;
-		if (followingParams.DebugDraw)
+		if (FreeFollowingDebug.ShouldDebug(ActorComp, followingParams.DebugDraw))
 		{
 			((UTraceBaseElement)actorTrace).SetDrawDebugTrace((EDrawDebugTrace)1);
 		}
@@ -1675,10 +1743,12 @@ public class KeepFollowingMoveLogic
 
 	private bool TryValidateFollowingPoint(Vector output, Vector candidate, UTraceSphereElement element, float remainingRadius, float obstacleHeight)
 	{
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 		KeepFollowingParams followingParams = FollowingParams;
 		bool flag = DetectFloor(ActorComp, element, candidate, followingParams.MoveParams.HeightDifference, remainingRadius);
-		if (followingParams.DebugDraw)
+		if (FreeFollowingDebug.ShouldDebug(ActorComp, followingParams.DebugDraw))
 		{
 			DrawDebugSphere(candidate, ColorUtils.LinearWhite);
 		}
@@ -1691,6 +1761,10 @@ public class KeepFollowingMoveLogic
 		candidate.SubtractionEqual(TempVector2);
 		if (!flag2)
 		{
+			if (AiModelController.Instance.IsFollowingPositionOccupied(ActorComp, candidate.ToUeVector(false)))
+			{
+				return false;
+			}
 			output.DeepCopy(candidate);
 			return true;
 		}
@@ -1699,7 +1773,7 @@ public class KeepFollowingMoveLogic
 
 	private bool TryFindLegalFreeFollowingPoint(Vector output, CharacterActorComponent leader, UTraceSphereElement element, float remainingRadius, float obstacleHeight, FreeFollowingParams freeFollowing)
 	{
-		bool debugDraw = freeFollowing.DebugDraw;
+		bool flag = FreeFollowingDebug.ShouldDebug(ActorComp, freeFollowing.DebugDraw);
 		if (TryFindLegalFreeFollowingPointOnCurrentSide(output, leader, element, remainingRadius, obstacleHeight, freeFollowing))
 		{
 			return true;
@@ -1707,7 +1781,7 @@ public class KeepFollowingMoveLogic
 		if (!freeFollowing.AutoChangeSide)
 		{
 			output.DeepCopy(TempVector4);
-			if (debugDraw)
+			if (flag)
 			{
 				((UTraceBaseElement)element).SetDrawDebugTrace((EDrawDebugTrace)0);
 			}
@@ -1715,15 +1789,15 @@ public class KeepFollowingMoveLogic
 		}
 		EFreeFollowingSide currentSide = FreeFollowingRuntime.CurrentSide;
 		FreeFollowingRuntime.CurrentSide = ((currentSide != EFreeFollowingSide.Right) ? EFreeFollowingSide.Right : EFreeFollowingSide.Left);
-		bool flag = TryFindLegalFreeFollowingPointOnCurrentSide(output, leader, element, remainingRadius, obstacleHeight, freeFollowing);
+		bool flag2 = TryFindLegalFreeFollowingPointOnCurrentSide(output, leader, element, remainingRadius, obstacleHeight, freeFollowing);
 		FreeFollowingRuntime.CurrentSide = currentSide;
-		if (flag)
+		if (flag2)
 		{
 			FreeFollowingRuntime.StopConfirmTime = 0.0;
 			return true;
 		}
 		output.DeepCopy(TempVector4);
-		if (debugDraw)
+		if (flag)
 		{
 			((UTraceBaseElement)element).SetDrawDebugTrace((EDrawDebugTrace)0);
 		}
@@ -1732,7 +1806,7 @@ public class KeepFollowingMoveLogic
 
 	private bool TryFindLegalFreeFollowingPointOnCurrentSide(Vector output, CharacterActorComponent leader, UTraceSphereElement element, float remainingRadius, float obstacleHeight, FreeFollowingParams freeFollowing)
 	{
-		bool debugDraw = freeFollowing.DebugDraw;
+		bool flag = FreeFollowingDebug.ShouldDebug(ActorComp, freeFollowing.DebugDraw);
 		double[] freeFollowingCandidateAngles = FreeFollowingUtilsDefine.FreeFollowingCandidateAngles;
 		foreach (double angleOffset in freeFollowingCandidateAngles)
 		{
@@ -1741,13 +1815,13 @@ public class KeepFollowingMoveLogic
 			{
 				continue;
 			}
-			if (debugDraw)
+			if (flag)
 			{
 				FreeFollowingDebugHelper.DrawCandidate(TempVector4, valid: true);
 			}
 			if (!TryValidateFollowingPoint(output, TempVector4, element, remainingRadius, obstacleHeight))
 			{
-				if (debugDraw)
+				if (flag)
 				{
 					FreeFollowingDebugHelper.DrawCandidate(TempVector4, valid: false);
 				}
@@ -1755,13 +1829,13 @@ public class KeepFollowingMoveLogic
 			}
 			if (!ExtraDetectObstacle(ActorComp, element, TempVector4, obstacleHeight, leader))
 			{
-				if (debugDraw)
+				if (flag)
 				{
 					((UTraceBaseElement)element).SetDrawDebugTrace((EDrawDebugTrace)0);
 				}
 				return true;
 			}
-			if (debugDraw)
+			if (flag)
 			{
 				FreeFollowingDebugHelper.DrawCandidate(TempVector4, valid: false);
 			}
@@ -1866,7 +1940,7 @@ public class KeepFollowingMoveLogic
 		USplineComponent val = GameSplineModel.Instance.LoadAndGetSplineComponent(splineId, ((ObjectBase)Entity).Id, EIdType.EntityId);
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "[RailSlide] 无法加载SplineComponent", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "[RailSlide] 无法加载SplineComponent", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
 			return null;
 		}
 		LoadSplineMap[splineId] = val;

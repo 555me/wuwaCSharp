@@ -11,7 +11,7 @@ public sealed class InfluenceRewardRequest : IMessage<InfluenceRewardRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfluenceIdFieldNumber = 6;
+	public const int InfluenceIdFieldNumber = 5;
 
 	private int influenceId_;
 
@@ -126,7 +126,7 @@ public sealed class InfluenceRewardRequest : IMessage<InfluenceRewardRequest>, I
 	{
 		if (InfluenceId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(InfluenceId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InfluenceRewardRequest : IMessage<InfluenceRewardRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

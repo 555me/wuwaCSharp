@@ -11,19 +11,19 @@ public sealed class RemoveBuffS2cRequestNotify : IMessage<RemoveBuffS2cRequestNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleFieldNumber = 9;
+	public const int HandleFieldNumber = 5;
 
 	private int handle_;
 
-	public const int StackCountFieldNumber = 1;
+	public const int StackCountFieldNumber = 11;
 
 	private int stackCount_;
 
-	public const int ReasonFieldNumber = 11;
+	public const int ReasonFieldNumber = 2;
 
 	private int reason_;
 
-	public const int InstigatorIdFieldNumber = 15;
+	public const int InstigatorIdFieldNumber = 10;
 
 	private long instigatorId_;
 
@@ -205,25 +205,25 @@ public sealed class RemoveBuffS2cRequestNotify : IMessage<RemoveBuffS2cRequestNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (StackCount != 0)
+		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(StackCount);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(Reason);
 		}
 		if (Handle != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Handle);
-		}
-		if (Reason != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(Reason);
 		}
 		if (InstigatorId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(InstigatorId);
+		}
+		if (StackCount != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(StackCount);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RemoveBuffS2cRequestNotify : IMessage<RemoveBuffS2cRequestNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				StackCount = input.ReadInt32();
-				break;
-			case 72u:
-				Handle = input.ReadInt32();
-				break;
-			case 88u:
+			case 16u:
 				Reason = input.ReadInt32();
 				break;
-			case 120u:
+			case 40u:
+				Handle = input.ReadInt32();
+				break;
+			case 80u:
 				InstigatorId = input.ReadInt64();
+				break;
+			case 88u:
+				StackCount = input.ReadInt32();
 				break;
 			}
 		}

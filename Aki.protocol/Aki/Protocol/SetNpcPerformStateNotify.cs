@@ -11,15 +11,15 @@ public sealed class SetNpcPerformStateNotify : IMessage<SetNpcPerformStateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int TypeFieldNumber = 13;
+	public const int TypeFieldNumber = 6;
 
 	private string type_ = "";
 
-	public const int StateFieldNumber = 9;
+	public const int StateFieldNumber = 2;
 
 	private string state_ = "";
 
@@ -180,18 +180,18 @@ public sealed class SetNpcPerformStateNotify : IMessage<SetNpcPerformStateNotify
 	{
 		if (State.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)18);
 			output.WriteString(State);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(EntityId);
 		}
 		if (Type.Length != 0)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)50);
 			output.WriteString(Type);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class SetNpcPerformStateNotify : IMessage<SetNpcPerformStateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 18u:
 				State = input.ReadString();
 				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
-			case 106u:
+			case 50u:
 				Type = input.ReadString();
+				break;
+			case 104u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

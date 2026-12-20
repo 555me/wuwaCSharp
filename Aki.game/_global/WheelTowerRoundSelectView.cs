@@ -466,7 +466,11 @@ public class WheelTowerRoundSelectView : UiViewBase
 	private void OnClickStart()
 	{
 		WheelTowerModel instance = WheelTowerModel.Instance;
-		if (!instance.CheckSelectedRoleEnergyEnough())
+		if (instance.CheckSelectedRoleUsedBySpecialBuff())
+		{
+			ScrollingTipsController.Instance.ShowTipsByTextId("NewTower_SPBUFFRoleUsed");
+		}
+		else if (!instance.CheckSelectedRoleEnergyEnough())
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("WheelBattleTips_NoFatiguevalue");
 		}

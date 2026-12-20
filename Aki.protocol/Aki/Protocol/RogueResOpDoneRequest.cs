@@ -13,17 +13,17 @@ public sealed class RogueResOpDoneRequest : IMessage<RogueResOpDoneRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 6;
+	public const int IncIdFieldNumber = 13;
 
 	private int incId_;
 
-	public const int ClientSelectIdFieldNumber = 12;
+	public const int ClientSelectIdFieldNumber = 9;
 
 	private int clientSelectId_;
 
-	public const int ClientSelectIdsFieldNumber = 13;
+	public const int ClientSelectIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_clientSelectIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_clientSelectIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> clientSelectIds_ = new RepeatedField<int>();
 
@@ -169,17 +169,17 @@ public sealed class RogueResOpDoneRequest : IMessage<RogueResOpDoneRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(IncId);
-		}
 		if (ClientSelectId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ClientSelectId);
 		}
 		clientSelectIds_.WriteTo(ref output, _repeated_clientSelectIds_codec);
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(IncId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class RogueResOpDoneRequest : IMessage<RogueResOpDoneRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				IncId = input.ReadInt32();
-				break;
-			case 96u:
+			case 72u:
 				ClientSelectId = input.ReadInt32();
 				break;
-			case 104u:
-			case 106u:
+			case 88u:
+			case 90u:
 				clientSelectIds_.AddEntriesFrom(ref input, _repeated_clientSelectIds_codec);
+				break;
+			case 104u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

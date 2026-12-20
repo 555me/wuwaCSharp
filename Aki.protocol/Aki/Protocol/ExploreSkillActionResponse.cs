@@ -11,11 +11,11 @@ public sealed class ExploreSkillActionResponse : IMessage<ExploreSkillActionResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
-	public const int CodeFieldNumber = 7;
+	public const int CodeFieldNumber = 13;
 
 	private ErrorCode code_;
 
@@ -153,12 +153,12 @@ public sealed class ExploreSkillActionResponse : IMessage<ExploreSkillActionResp
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ExploreSkillActionResponse : IMessage<ExploreSkillActionResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 80u:
 				EntityId = input.ReadInt64();
 				break;
-			case 56u:
+			case 104u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

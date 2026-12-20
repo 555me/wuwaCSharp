@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using AkiClient.Game.Aki.Character.BaseCharacter;
@@ -63,6 +64,10 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 	private const float MIN_EDITOR_MOVE_CHANGED = 900f;
 
 	private const int LOGIC_TICK_INTERVAL = 100;
+
+	private int DaLoadGeneration;
+
+	private bool IsNpcCombineAssetLoaded;
 
 	public double TempDistanceSquared;
 
@@ -129,6 +134,10 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 	private static int __PropertyOffset_DA;
 
 	private FSoftObjectPath? _DA;
+
+	private static int __PropertyOffset_InitialHiddenAttachTypes;
+
+	private TArray<string>? _InitialHiddenAttachTypes;
 
 	private static int __PropertyOffset_DisappearOnSunny;
 
@@ -207,6 +216,20 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 			UnrealReflectionUtils.CopyNativeStruct(FSoftObjectPath.StaticStruct(), ((UnrealObject)this).NativePtr + __PropertyOffset_DA, (value != null) ? ((UnrealObject)value).NativePtr : 0, 1, false);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public TArray<string> InitialHiddenAttachTypes
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _InitialHiddenAttachTypes ?? (_InitialHiddenAttachTypes = new TArray<string>(((UnrealObject)this).NativePtr + __PropertyOffset_InitialHiddenAttachTypes, (UnrealObject)(object)this));
+		}
+		set
+		{
+			TArrayExtensions.CopyAssign<string>(InitialHiddenAttachTypes, value);
 		}
 	}
 
@@ -543,7 +566,7 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 		InstanceId = ++InstanceCount;
 		if (GlobalData.IsPlayInEditor)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)30, "创建SimpleNpc", new ReadOnlySpan<(string, object)>(("Id", (object)InstanceId)));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)30, "创建SimpleNpc", new ReadOnlySpan<(string, object)>(("Id", (object)InstanceId)));
 		}
 	}
 
@@ -598,6 +621,12 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 
 	protected void ReceiveEndPlay_Implementation(TEnumAsByte<EEndPlayReason> endPlayReason)
 	{
+		DaLoadGeneration++;
+		if (IsNpcCombineAssetLoaded)
+		{
+			NpcCombineLoader.Clear((AActor?)(object)this);
+			IsNpcCombineAssetLoaded = false;
+		}
 		SimpleNpcController.Instance.Remove(this);
 		if (RegisterLoopTimerId != null)
 		{
@@ -618,7 +647,7 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", InstanceId);
 			buffer[1] = ("DeleteCount", ++DeleteCount);
-			instance.Info((ELogModule)81, (ELogAuthor)30, "销毁SimpleNpc", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)30, "销毁SimpleNpc", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -835,55 +864,153 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 
 	public bool LoadModelByDA()
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		int generation = ++DaLoadGeneration;
 		if (CapsuleCollision == null || Mesh == null)
 		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("InstanceId", InstanceId);
+			buffer[1] = ("RequestGeneration", generation);
+			buffer[2] = ("HasCapsule", CapsuleCollision != null);
+			buffer[3] = ("HasMesh", Mesh != null);
+			instance.Warn((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc 无法请求 DA：缺少基础组件", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!ObjectUtils.SoftObjectPathIsValid(DA))
 		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("InstanceId", InstanceId);
+			buffer2[1] = ("RequestGeneration", generation);
+			instance2.Warn((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc 无法请求 DA：软引用无效", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
-		string text = ((object)DA.AssetPathName/*cast due to constrained. prefix*/).ToString();
-		if (string.IsNullOrEmpty(text))
+		string assetPath = ((object)DA.AssetPathName/*cast due to constrained. prefix*/).ToString();
+		if (string.IsNullOrEmpty(assetPath))
 		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("InstanceId", InstanceId);
+			buffer3[1] = ("RequestGeneration", generation);
+			instance3.Warn((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc 无法请求 DA：路径为空", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
-		ResourceSystem.Instance.LoadAsync<PD_NpcSetupData_C>(text, (Action<PD_NpcSetupData_C, string>)((PD_NpcSetupData_C? daConfig, string _) =>
+		Log.Instance.CheckDebug();
+		ResourceSystem.Instance.LoadAsync<UObject>(assetPath, (Action<UObject, string>)((UObject? daConfig, string _) =>
 		{
-			if (IsNotUnload)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			if (((UnrealObject)this).IsValid() && generation == DaLoadGeneration && ObjectUtils.SoftObjectPathIsValid(DA) && !(((object)DA.AssetPathName/*cast due to constrained. prefix*/).ToString() != assetPath) && IsNotUnload && HandleLoadedDaConfig(daConfig))
 			{
-				HandleLoadedDaConfig(daConfig);
+				bool? isInLogicRangeInternal = IsInLogicRangeInternal;
+				if (isInLogicRangeInternal.HasValue)
+				{
+					bool valueOrDefault = isInLogicRangeInternal == true;
+					SetTickEnabled(valueOrDefault);
+					SetMainShadowEnabled(valueOrDefault);
+				}
 			}
-			SetTickEnabled(IsInLogicRangeInternal.Value);
-			SetMainShadowEnabled(IsInLogicRangeInternal.Value);
 		}), 100, "js_undefined");
 		return true;
 	}
 
-	private void HandleLoadedDaConfig(PD_NpcSetupData_C? daConfig, bool isEditor = false)
+	private bool HandleLoadedDaConfig(UObject? daConfig, bool isEditor = false)
 	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		if (daConfig == null)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+		if (daConfig == null || !((UnrealObject)daConfig).IsValid())
 		{
-			Log.Instance.Error((ELogModule)29, (ELogAuthor)30, "[TsSimpleNpc.HandleLoadedDaConfig] DA资源类型错误", default(ReadOnlySpan<(string, object)>));
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("InstanceId", InstanceId);
+			buffer[1] = ("Actor", ((UnrealUObject)this).GetPathName());
+			ref(string, object) reference = ref buffer[2];
+			FSoftObjectPath dA = DA;
+			reference = ("DA", (dA != null) ? ((object)dA.AssetPathName/*cast due to constrained. prefix*/).ToString() : null);
+			buffer[3] = ("IsEditor", isEditor);
+			instance.Error((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc DA 为空或加载失败", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
 		}
-		else if (CapsuleCollision != null && Mesh != null)
+		if (CapsuleCollision == null || Mesh == null)
 		{
-			CombineMeshTool.LoadDaConfig((AActor?)(object)this, ((USceneComponent)CapsuleCollision).GetRelativeTransform(), Mesh, daConfig);
-			if (!isEditor)
-			{
-				CharRenderingComponent.UpdateNpcDitherComponent();
-				SimpleNpcController.Instance.CheckNpcShowState(this, isInit: true);
-			}
-			if (!GlobalData.IsPlayInEditor)
-			{
-				CacheComponents();
-				CloseSkeletalMeshShadow();
-			}
-			NeedResetCollision = true;
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+			buffer2[0] = ("InstanceId", InstanceId);
+			buffer2[1] = ("DA", ((UnrealUObject)daConfig).GetPathName());
+			buffer2[2] = ("HasCapsule", CapsuleCollision != null);
+			buffer2[3] = ("HasMesh", Mesh != null);
+			instance2.Error((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc DA 已加载，但基础组件缺失", (ReadOnlySpan<(string, object)>)buffer2);
+			return false;
 		}
+		UKuroNpcCombineAsset val = (UKuroNpcCombineAsset)(object)((daConfig is UKuroNpcCombineAsset) ? daConfig : null);
+		if (val != null)
+		{
+			if (Log.Instance.CheckInfo())
+			{
+				Log instance3 = Log.Instance;
+				_003C_003Ey__InlineArray5<(string, object)> buffer3 = default;
+				buffer3[0] = ("InstanceId", InstanceId);
+				buffer3[1] = ("Actor", ((UnrealUObject)this).GetPathName());
+				buffer3[2] = ("DA", ((UnrealUObject)val).GetPathName());
+				buffer3[3] = ("IsEditor", isEditor);
+				buffer3[4] = ("RequestGeneration", DaLoadGeneration);
+				instance3.Info((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc 进入新 DA 组装分支", (ReadOnlySpan<(string, object)>)buffer3);
+			}
+			if (!NpcCombineLoader.Load((AActor)(object)this, Mesh, val, ((USceneComponent)CapsuleCollision).GetRelativeTransform(), (IEnumerable<string>?)InitialHiddenAttachTypes))
+			{
+				return false;
+			}
+			IsNpcCombineAssetLoaded = true;
+		}
+		else
+		{
+			if (!(daConfig is PD_NpcSetupData_C config))
+			{
+				Log instance4 = Log.Instance;
+				_003C_003Ey__InlineArray5<(string, object)> buffer4 = default;
+				buffer4[0] = ("InstanceId", InstanceId);
+				buffer4[1] = ("Actor", ((UnrealUObject)this).GetPathName());
+				buffer4[2] = ("DA", ((UnrealUObject)daConfig).GetPathName());
+				buffer4[3] = ("ActualType", ((object)daConfig).GetType().Name);
+				buffer4[4] = ("ExpectedType", "UKuroNpcCombineAsset / PD_NpcSetupData_C");
+				instance4.Error((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc DA 类型不支持", (ReadOnlySpan<(string, object)>)buffer4);
+				return false;
+			}
+			if (IsNpcCombineAssetLoaded)
+			{
+				NpcCombineLoader.Clear((AActor?)(object)this);
+				IsNpcCombineAssetLoaded = false;
+			}
+			CombineMeshTool.LoadDaConfig((AActor?)(object)this, ((USceneComponent)CapsuleCollision).GetRelativeTransform(), Mesh, config);
+		}
+		if (!isEditor)
+		{
+			CharRenderingComponent.UpdateNpcDitherComponent();
+			SimpleNpcController.Instance.CheckNpcShowState(this, isInit: true);
+		}
+		if (!GlobalData.IsPlayInEditor)
+		{
+			CacheComponents();
+			CloseSkeletalMeshShadow();
+		}
+		NeedResetCollision = true;
+		if (IsNpcCombineAssetLoaded && Log.Instance.CheckInfo())
+		{
+			Log instance5 = Log.Instance;
+			_003C_003Ey__InlineArray5<(string, object)> buffer5 = default;
+			buffer5[0] = ("InstanceId", InstanceId);
+			buffer5[1] = ("Actor", ((UnrealUObject)this).GetPathName());
+			buffer5[2] = ("DA", ((UnrealUObject)daConfig).GetPathName());
+			buffer5[3] = ("IsEditor", isEditor);
+			buffer5[4] = ("NeedResetCollision", NeedResetCollision);
+			instance5.Info((ELogModule)29, (ELogAuthor)125, "[NpcCombine] SimpleNpc 新 DA 加载流程完成", (ReadOnlySpan<(string, object)>)buffer5);
+		}
+		return true;
 	}
 
 	public void StartFlowLogic()
@@ -1113,7 +1240,7 @@ public class TsSimpleNpc : AKuroEffectActor, IStaticVariableResetter, IUnrealUOb
 	{
 		if (CachedComponents == null)
 		{
-			Log.Instance.Error((ELogModule)186, (ELogAuthor)25, "You must call CloseSkeletalMeshShadow after CacheComponents", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)25, "You must call CloseSkeletalMeshShadow after CacheComponents", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int i = 0;

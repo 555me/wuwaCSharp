@@ -11,7 +11,7 @@ public sealed class UnlockHeadFrameNotify : IMessage<UnlockHeadFrameNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HeadFrameIdFieldNumber = 3;
+	public const int HeadFrameIdFieldNumber = 8;
 
 	private int headFrameId_;
 
@@ -126,7 +126,7 @@ public sealed class UnlockHeadFrameNotify : IMessage<UnlockHeadFrameNotify>, IMe
 	{
 		if (HeadFrameId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(HeadFrameId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class UnlockHeadFrameNotify : IMessage<UnlockHeadFrameNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

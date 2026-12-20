@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct AbyssSettle : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? TitleCache;
+	private Dictionary<int, string>? TitleCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -169,13 +168,7 @@ public struct AbyssSettle : IFlatbufferObject
 	{
 		if (TitleCache == null)
 		{
-			TitleCache = TitleIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TitleCache = TitleIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetTitleFrozenDict()
-	{
-		EnsureTitleCacheIfNeeded();
-		return TitleCache;
 	}
 }

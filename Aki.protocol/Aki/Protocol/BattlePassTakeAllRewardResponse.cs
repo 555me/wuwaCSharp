@@ -13,19 +13,19 @@ public sealed class BattlePassTakeAllRewardResponse : IMessage<BattlePassTakeAll
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TakenRewardsFieldNumber = 11;
+	public const int TakenRewardsFieldNumber = 1;
 
-	private static readonly FieldCodec<PbBattlePassReward> _repeated_takenRewards_codec = FieldCodec.ForMessage<PbBattlePassReward>(90u, PbBattlePassReward.Parser);
+	private static readonly FieldCodec<PbBattlePassReward> _repeated_takenRewards_codec = FieldCodec.ForMessage<PbBattlePassReward>(10u, PbBattlePassReward.Parser);
 
 	private readonly RepeatedField<PbBattlePassReward> takenRewards_ = new RepeatedField<PbBattlePassReward>();
 
-	public const int RecurringRewardsFieldNumber = 4;
+	public const int RecurringRewardsFieldNumber = 10;
 
-	private static readonly FieldCodec<PbBattlePassRecurringReward> _repeated_recurringRewards_codec = FieldCodec.ForMessage<PbBattlePassRecurringReward>(34u, PbBattlePassRecurringReward.Parser);
+	private static readonly FieldCodec<PbBattlePassRecurringReward> _repeated_recurringRewards_codec = FieldCodec.ForMessage<PbBattlePassRecurringReward>(82u, PbBattlePassRecurringReward.Parser);
 
 	private readonly RepeatedField<PbBattlePassRecurringReward> recurringRewards_ = new RepeatedField<PbBattlePassRecurringReward>();
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
@@ -158,13 +158,13 @@ public sealed class BattlePassTakeAllRewardResponse : IMessage<BattlePassTakeAll
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		takenRewards_.WriteTo(ref output, _repeated_takenRewards_codec);
+		recurringRewards_.WriteTo(ref output, _repeated_recurringRewards_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
-		recurringRewards_.WriteTo(ref output, _repeated_recurringRewards_codec);
-		takenRewards_.WriteTo(ref output, _repeated_takenRewards_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class BattlePassTakeAllRewardResponse : IMessage<BattlePassTakeAll
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 10u:
+				takenRewards_.AddEntriesFrom(ref input, _repeated_takenRewards_codec);
 				break;
-			case 34u:
+			case 82u:
 				recurringRewards_.AddEntriesFrom(ref input, _repeated_recurringRewards_codec);
 				break;
-			case 90u:
-				takenRewards_.AddEntriesFrom(ref input, _repeated_takenRewards_codec);
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

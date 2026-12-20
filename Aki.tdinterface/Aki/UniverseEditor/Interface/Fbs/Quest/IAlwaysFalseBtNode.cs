@@ -1,4 +1,3 @@
-using System;
 using Aki.UniverseEditor.Interface.Fbs.FixProcessor;
 using Google.FlatBuffers;
 
@@ -114,11 +113,6 @@ public struct IAlwaysFalseBtNode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAlwaysFalseBtNode GetRootAsIAlwaysFalseBtNode(ByteBuffer _bb)
 	{
 		return GetRootAsIAlwaysFalseBtNode(_bb, default);
@@ -140,16 +134,6 @@ public struct IAlwaysFalseBtNode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetDescBytes()
-	{
-		return __p.__vector_as_span<byte>(8, 1);
-	}
-
-	public byte[] GetDescArray()
-	{
-		return __p.__vector_as_array<byte>(8);
 	}
 
 	public TTable? Child<TTable>() where TTable : struct, IFlatbufferObject
@@ -230,172 +214,5 @@ public struct IAlwaysFalseBtNode : IFlatbufferObject
 	public IStartBtNode ChildAsIStartBtNode()
 	{
 		return this.Child<IStartBtNode>().Value;
-	}
-
-	public static Offset<IAlwaysFalseBtNode> CreateIAlwaysFalseBtNode(FlatBufferBuilder builder, EBtNode Type = EBtNode.Start, int Id = 0, StringOffset DescOffset = default(StringOffset), Offset<IFixProcessor> FixProcessorOffset = default(Offset<IFixProcessor>), bool _foldedForTree = false, bool Disabled = false, TBtNode Child_type = TBtNode.NONE, int ChildOffset = 0, byte NullMask = 0)
-	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(9);
-		AddChild(builder, ChildOffset);
-		AddFixProcessor(builder, FixProcessorOffset);
-		AddDesc(builder, DescOffset);
-		AddId(builder, Id);
-		AddNullMask(builder, NullMask);
-		AddChildType(builder, Child_type);
-		AddDisabled(builder, Disabled);
-		Add_FoldedForTree(builder, _foldedForTree);
-		AddType(builder, Type);
-		return EndIAlwaysFalseBtNode(builder);
-	}
-
-	public static void StartIAlwaysFalseBtNode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(9);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBtNode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static void AddDesc(FlatBufferBuilder builder, StringOffset descOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, descOffset.Value, 0);
-	}
-
-	public static void AddFixProcessor(FlatBufferBuilder builder, Offset<IFixProcessor> fixProcessorOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, fixProcessorOffset.Value, 0);
-	}
-
-	public static void Add_FoldedForTree(FlatBufferBuilder builder, bool _FoldedForTree)
-	{
-		builder.AddBool(4, _FoldedForTree, false);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(5, disabled, false);
-	}
-
-	public static void AddChildType(FlatBufferBuilder builder, TBtNode childType)
-	{
-		builder.AddByte(6, (byte)childType, (byte)0);
-	}
-
-	public static void AddChild(FlatBufferBuilder builder, int childOffset)
-	{
-		builder.AddOffset(7, childOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(8, nullMask, (byte)0);
-	}
-
-	public static Offset<IAlwaysFalseBtNode> EndIAlwaysFalseBtNode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAlwaysFalseBtNode>(builder.EndTable());
-	}
-
-	public IAlwaysFalseBtNodeT UnPack()
-	{
-		IAlwaysFalseBtNodeT alwaysFalseBtNodeT = new IAlwaysFalseBtNodeT();
-		UnPackTo(alwaysFalseBtNodeT);
-		return alwaysFalseBtNodeT;
-	}
-
-	public void UnPackTo(IAlwaysFalseBtNodeT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-		_o.Desc = Desc;
-		_o.FixProcessor = (FixProcessor.HasValue ? FixProcessor.Value.UnPack() : null);
-		_o._FoldedForTree = _FoldedForTree;
-		_o.Disabled = Disabled;
-		_o.Child = new TBtNodeUnion();
-		_o.Child.Type = ChildType;
-		switch (ChildType)
-		{
-		case TBtNode.IActionBtNode:
-			_o.Child.Value = (this.Child<IActionBtNode>().HasValue ? this.Child<IActionBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IActionWithResultBtNode:
-			_o.Child.Value = (this.Child<IActionWithResultBtNode>().HasValue ? this.Child<IActionWithResultBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IAlwaysFalseBtNode:
-			_o.Child.Value = (this.Child<IAlwaysFalseBtNode>().HasValue ? this.Child<IAlwaysFalseBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IAlwaysTrueBtNode:
-			_o.Child.Value = (this.Child<IAlwaysTrueBtNode>().HasValue ? this.Child<IAlwaysTrueBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IChildQuestBtNode:
-			_o.Child.Value = (this.Child<IChildQuestBtNode>().HasValue ? this.Child<IChildQuestBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IConditionBtNode:
-			_o.Child.Value = (this.Child<IConditionBtNode>().HasValue ? this.Child<IConditionBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IConditionSelectorBtNode:
-			_o.Child.Value = (this.Child<IConditionSelectorBtNode>().HasValue ? this.Child<IConditionSelectorBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IParallelSelectBtNode:
-			_o.Child.Value = (this.Child<IParallelSelectBtNode>().HasValue ? this.Child<IParallelSelectBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IQuestFailedBtNode:
-			_o.Child.Value = (this.Child<IQuestFailedBtNode>().HasValue ? this.Child<IQuestFailedBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IQuestSucceedBtNode:
-			_o.Child.Value = (this.Child<IQuestSucceedBtNode>().HasValue ? this.Child<IQuestSucceedBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IRepeaterBtNode:
-			_o.Child.Value = (this.Child<IRepeaterBtNode>().HasValue ? this.Child<IRepeaterBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.ISelectBtNode:
-			_o.Child.Value = (this.Child<ISelectBtNode>().HasValue ? this.Child<ISelectBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.ISequenceBtNode:
-			_o.Child.Value = (this.Child<ISequenceBtNode>().HasValue ? this.Child<ISequenceBtNode>().Value.UnPack() : null);
-			break;
-		case TBtNode.IStartBtNode:
-			_o.Child.Value = (this.Child<IStartBtNode>().HasValue ? this.Child<IStartBtNode>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IAlwaysFalseBtNode> Pack(FlatBufferBuilder builder, IAlwaysFalseBtNodeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset descOffset = ((_o.Desc == null) ? default(StringOffset) : builder.CreateString(_o.Desc));
-		Offset<IFixProcessor> fixProcessorOffset = ((_o.FixProcessor == null) ? default(Offset<IFixProcessor>) : IFixProcessor.Pack(builder, _o.FixProcessor));
-		TBtNode child_type = ((_o.Child != null) ? _o.Child.Type : TBtNode.NONE);
-		int childOffset = ((_o.Child != null) ? TBtNodeUnion.Pack(builder, _o.Child) : 0);
-		return CreateIAlwaysFalseBtNode(builder, _o.Type, _o.Id, descOffset, fixProcessorOffset, _o._FoldedForTree, _o.Disabled, child_type, childOffset, _o.NullMask);
 	}
 }

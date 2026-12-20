@@ -38,7 +38,7 @@ public class SceneItemGraphEffectComponent : EntityComponent
 		Graph3dEffectComponent component = TdUtils.GetComponent<Graph3dEffectComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)197);
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[SceneItemGraphEffectComponent]未配置Graph3dEffect", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[SceneItemGraphEffectComponent]未配置Graph3dEffect", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
 		Config = component;
@@ -102,13 +102,13 @@ public class SceneItemGraphEffectComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("Graph3dEntityId", Config.Graph3dEntityId);
-			instance.Warn((ELogModule)107, (ELogAuthor)73, "[SceneItemGraphEffectComponent]未找到图数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)109, (ELogAuthor)73, "[SceneItemGraphEffectComponent]未找到图数据", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		string valueOrDefault = SceneItemGraphDefine.graph3dEffectPathMap.GetValueOrDefault(((IGraph3dEffectBase)Config.EffectType).Type);
 		if (valueOrDefault == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[SceneItemGraphEffectComponent]未配置特效路径映射", new ReadOnlySpan<(string, object)>(("EffectType", (object)((IGraph3dEffectBase)Config.EffectType).Type)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[SceneItemGraphEffectComponent]未配置特效路径映射", new ReadOnlySpan<(string, object)>(("EffectType", (object)((IGraph3dEffectBase)Config.EffectType).Type)));
 			return;
 		}
 		BuildResult = BuildSpline(val, valueOrDefault, ((ObjectBase)((EntityComponent)this).Entity).Id);
@@ -118,7 +118,7 @@ public class SceneItemGraphEffectComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("Graph3dEntityId", Config.Graph3dEntityId);
-			instance2.Warn((ELogModule)107, (ELogAuthor)73, "[SceneItemGraphEffectComponent]图分解Spline失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)109, (ELogAuthor)73, "[SceneItemGraphEffectComponent]图分解Spline失败", (ReadOnlySpan<(string, object)>)buffer2);
 			BuildResult = null;
 		}
 		else

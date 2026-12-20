@@ -322,6 +322,30 @@ public class IEntityCategory
 		}
 	}
 
+	public virtual EMonsterChaseType? MonsterChaseType
+	{
+		get
+		{
+			if ((Instance.NullMask & 0x4000000) == 0)
+			{
+				return null;
+			}
+			return (EMonsterChaseType)Instance.MonsterChaseType;
+		}
+	}
+
+	public virtual EAbilityTransferGameplay? AbilityTransferType
+	{
+		get
+		{
+			if ((Instance.NullMask & 0x8000000) == 0)
+			{
+				return null;
+			}
+			return (EAbilityTransferGameplay)Instance.AbilityTransferType;
+		}
+	}
+
 	public static IEntityCategory Create(Aki.UniverseEditor.Interface.Fbs.Component.IEntityCategory? instance)
 	{
 		if (!instance.HasValue)

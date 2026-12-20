@@ -13,13 +13,13 @@ public sealed class AttributeInitRequest : IMessage<AttributeInitRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 3;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
-	public const int AttributesFieldNumber = 15;
+	public const int AttributesFieldNumber = 10;
 
-	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(122u, GameplayAttributeData.Parser);
+	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(82u, GameplayAttributeData.Parser);
 
 	private readonly RepeatedField<GameplayAttributeData> attributes_ = new RepeatedField<GameplayAttributeData>();
 
@@ -144,7 +144,7 @@ public sealed class AttributeInitRequest : IMessage<AttributeInitRequest>, IMess
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(Id);
 		}
 		attributes_.WriteTo(ref output, _repeated_attributes_codec);
@@ -205,10 +205,10 @@ public sealed class AttributeInitRequest : IMessage<AttributeInitRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 64u:
 				Id = input.ReadInt64();
 				break;
-			case 122u:
+			case 82u:
 				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
 				break;
 			}

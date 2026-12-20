@@ -167,7 +167,7 @@ public class MapRogueOpGotoLevelPlay : MapRogueOp
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("unloads", _003C_003E8__1.unloads);
 								buffer[1] = ("newLoads", _003C_003E8__1.newLoads);
-								instance.Error((ELogModule)218, (ELogAuthor)35, "常驻肉鸽子关卡切换失败", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)221, (ELogAuthor)35, "常驻肉鸽子关卡切换失败", (ReadOnlySpan<(string, object)>)buffer);
 								_003C_003E8__1.CS_0024_003C_003E8__locals1._003C_003E4__this.OpExecuteClientId = 0;
 								_003C_003E8__1.CS_0024_003C_003E8__locals1._003C_003E4__this.Execute(_003C_003E8__1.CS_0024_003C_003E8__locals1.gameInfo);
 							}
@@ -285,7 +285,7 @@ public class MapRogueOpGotoLevelPlay : MapRogueOp
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", unloads);
 				buffer[1] = ("newLoads", newLoads);
-				instance.Error((ELogModule)218, (ELogAuthor)35, "常驻肉鸽子关卡切换失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)221, (ELogAuthor)35, "常驻肉鸽子关卡切换失败", (ReadOnlySpan<(string, object)>)buffer);
 				CS_0024_003C_003E8__locals1._003C_003E4__this.OpExecuteClientId = 0;
 				CS_0024_003C_003E8__locals1._003C_003E4__this.Execute(CS_0024_003C_003E8__locals1.gameInfo);
 			}

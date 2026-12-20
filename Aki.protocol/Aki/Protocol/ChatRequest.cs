@@ -13,17 +13,17 @@ public sealed class ChatRequest : IMessage<ChatRequest>, IMessage, IEquatable<Ch
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChannelIdFieldNumber = 5;
+	public const int ChannelIdFieldNumber = 15;
 
 	private int channelId_;
 
-	public const int ContentFieldNumber = 15;
+	public const int ContentFieldNumber = 7;
 
 	private string content_ = "";
 
-	public const int ChatParamsFieldNumber = 13;
+	public const int ChatParamsFieldNumber = 12;
 
-	private static readonly FieldCodec<string> _repeated_chatParams_codec = FieldCodec.ForString(106u);
+	private static readonly FieldCodec<string> _repeated_chatParams_codec = FieldCodec.ForString(98u);
 
 	private readonly RepeatedField<string> chatParams_ = new RepeatedField<string>();
 
@@ -169,16 +169,16 @@ public sealed class ChatRequest : IMessage<ChatRequest>, IMessage, IEquatable<Ch
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChannelId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ChannelId);
-		}
-		chatParams_.WriteTo(ref output, _repeated_chatParams_codec);
 		if (Content.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)58);
 			output.WriteString(Content);
+		}
+		chatParams_.WriteTo(ref output, _repeated_chatParams_codec);
+		if (ChannelId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ChannelId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class ChatRequest : IMessage<ChatRequest>, IMessage, IEquatable<Ch
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ChannelId = input.ReadInt32();
+			case 58u:
+				Content = input.ReadString();
 				break;
-			case 106u:
+			case 98u:
 				chatParams_.AddEntriesFrom(ref input, _repeated_chatParams_codec);
 				break;
-			case 122u:
-				Content = input.ReadString();
+			case 120u:
+				ChannelId = input.ReadInt32();
 				break;
 			}
 		}

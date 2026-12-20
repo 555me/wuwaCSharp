@@ -104,7 +104,7 @@ public class UiNavigationViewHandle
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		if (CurrentPanel == null || !((UnrealObject)CurrentPanel).IsValid() || !((ULGUIBehaviour)CurrentPanel).RootUIComp.IsValid(false, false))
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "查找对象深度索引异常,对象无效", new ReadOnlySpan<(string, object)>(("ViewName", (object)ViewName)));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "查找对象深度索引异常,对象无效", new ReadOnlySpan<(string, object)>(("ViewName", (object)ViewName)));
 			return 0;
 		}
 		return ((ULGUIBehaviour)CurrentPanel).RootUIComp.Get().GetFlattenHierarchyIndex();
@@ -490,7 +490,7 @@ public class UiNavigationViewHandle
 		}
 		if (CurrentPanel == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "找不到合适的导航面板", new ReadOnlySpan<(string, object)>(("ViewName", (object)ViewName)));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "找不到合适的导航面板", new ReadOnlySpan<(string, object)>(("ViewName", (object)ViewName)));
 			return;
 		}
 		if (FocusListener != null)
@@ -691,7 +691,7 @@ public class UiNavigationViewHandle
 				buffer[0] = ("DisplayName", (listener != null) ? ((ULGUIBehaviour)listener).RootUIComp.Get().displayName : null);
 				buffer[1] = ("ViewName", ViewName);
 				buffer[2] = ("Path", (listener != null) ? UiNavigationUtil.GetFullPathOfActor(((UActorComponent)listener).GetOwner()) : "");
-				instance.Info((ELogModule)149, (ELogAuthor)10, "设置当前的导航对象", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)152, (ELogAuthor)10, "设置当前的导航对象", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			UiNavigationLogic.UpdateNavigationListener(listener);
 			if (listener != null)
@@ -772,7 +772,7 @@ public class UiNavigationViewHandle
 		RefreshHotKeyTextIdDirty = true;
 	}
 
-	private void RefreshNavigation()
+	internal void RefreshNavigation()
 	{
 		if (RefreshNavigationDirty)
 		{
@@ -843,7 +843,7 @@ public class UiNavigationViewHandle
 		if (HasGamepadControlMouse())
 		{
 			GamepadControlInternal = new GamepadControlMouse(MainPanel.GamepadMouseItem, this);
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "UiNavigation:GamepadControlMouse 初始化手柄控制鼠标", new ReadOnlySpan<(string, object)>(("ViewName", (object)ViewName)));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "UiNavigation:GamepadControlMouse 初始化手柄控制鼠标", new ReadOnlySpan<(string, object)>(("ViewName", (object)ViewName)));
 		}
 	}
 

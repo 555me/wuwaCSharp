@@ -13,13 +13,13 @@ public sealed class PhantomBattleCardRoleSkillRequest : IMessage<PhantomBattleCa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 13;
+	public const int SkillIdFieldNumber = 15;
 
 	private int skillId_;
 
-	public const int SelectFighterUIdFieldNumber = 3;
+	public const int SelectFighterUIdFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_selectFighterUId_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_selectFighterUId_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> selectFighterUId_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class PhantomBattleCardRoleSkillRequest : IMessage<PhantomBattleCa
 		selectFighterUId_.WriteTo(ref output, _repeated_selectFighterUId_codec);
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class PhantomBattleCardRoleSkillRequest : IMessage<PhantomBattleCa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
+			case 104u:
+			case 106u:
 				selectFighterUId_.AddEntriesFrom(ref input, _repeated_selectFighterUId_codec);
 				break;
-			case 104u:
+			case 120u:
 				SkillId = input.ReadInt32();
 				break;
 			}

@@ -13,6 +13,13 @@ namespace AkiClient.Game.Aki.Render.RuntimeBP.GI;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 {
+	[StructLayout(LayoutKind.Explicit, Size = 64)]
+	protected ref struct __UpdateTimeOnce_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float OverrideTime;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 32)]
 	protected ref struct __GetMilkyWayDMI_FunctionParams
 	{
@@ -119,13 +126,6 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 		public FRotator Result;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 64)]
-	protected ref struct __UpdateTimeOnce_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float OverrideTime;
-	}
-
 	[StructLayout(LayoutKind.Explicit, Size = 16)]
 	protected ref struct __GetViewLocation_FunctionParams
 	{
@@ -198,6 +198,13 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 		public bool Skip_Lerp_Data;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 1)]
+	protected ref struct __GI_UpdateSceneUI_FunctionParams
+	{
+		[FieldOffset(0)]
+		public bool Active;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 4)]
 	protected ref struct __OnKuroTickEditor_FunctionParams
 	{
@@ -229,11 +236,20 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 		public nint InUILevel;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 1)]
+	protected ref struct __ReceiveEndPlay_FunctionParams
+	{
+		[FieldOffset(0)]
+		public TEnumAsByte<EEndPlayReason> EndPlayReason;
+	}
+
 	public const string __ObjectPath = "/Game/Aki/Render/RuntimeBP/GI/BP_GlobalGI.BP_GlobalGI_C";
 
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
+
+	public static nint __OnUISceneActiveChanged__DelegateSignature_NativeFunctionPtr;
 
 	public static nint __CallCloudChange__DelegateSignature_NativeFunctionPtr;
 
@@ -569,6 +585,24 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_bEnableUpdateTimeTick;
 
+	internal static int __PropertyOffset_FilmLookMaterialReference;
+
+	internal static int __PropertyOffset_FilmLookLUTReferences;
+
+	private TArray<UTexture2D>? _FilmLookLUTReferences;
+
+	internal static int __PropertyOffset_PopUpDecalsClass;
+
+	internal static int __PropertyOffset_OnUISceneActiveChanged;
+
+	private OnUISceneActiveChanged? _OnUISceneActiveChanged;
+
+	internal static int __PropertyOffset_bUISceneActive;
+
+	private static nint __UpdateEclipse_NativeFunctionPtr;
+
+	private static nint __UpdateTimeOnce_NativeFunctionPtr;
+
 	private static nint __UodateSkylightBlendTick_NativeFunctionPtr;
 
 	private static nint __UpdateVolumeCloudGodRay_NativeFunctionPtr;
@@ -671,8 +705,6 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 
 	private static nint __UpdateTime_NativeFunctionPtr;
 
-	private static nint __UpdateTimeOnce_NativeFunctionPtr;
-
 	private static nint __GetViewLocation_NativeFunctionPtr;
 
 	private static nint __InitFeature_NativeFunctionPtr;
@@ -705,6 +737,8 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 
 	private static nint __UserConstructionScript_NativeFunctionPtr;
 
+	private static nint __GI_UpdateSceneUI_NativeFunctionPtr;
+
 	private static nint __OnKuroTickEditor_NativeFunctionPtr;
 
 	private static nint __OnKuroTick_NativeFunctionPtr;
@@ -720,6 +754,8 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 	private static nint __OnKuroStartUiScene_NativeFunctionPtr;
 
 	private static nint __OnKuroEndUiScene_NativeFunctionPtr;
+
+	private static nint __ReceiveEndPlay_NativeFunctionPtr;
 
 	public unsafe UChildActorComponent? KuroDynamicSky
 	{
@@ -2711,6 +2747,68 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 		}
 	}
 
+	public unsafe UMaterialInterface? FilmLookMaterialReference
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UMaterialInterface>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_FilmLookMaterialReference));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_FilmLookMaterialReference), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public TArray<UTexture2D> FilmLookLUTReferences
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _FilmLookLUTReferences ?? (_FilmLookLUTReferences = new TArray<UTexture2D>(((UnrealObject)this).NativePtr + __PropertyOffset_FilmLookLUTReferences, (UnrealObject)(object)this));
+		}
+		set
+		{
+			TArrayExtensions.CopyAssign<UTexture2D>(FilmLookLUTReferences, value);
+		}
+	}
+
+	public TSoftClassPtr<AActor> PopUpDecalsClass
+	{
+		get
+		{
+			return new TSoftClassPtr<AActor>(((UnrealObject)this).NativePtr + __PropertyOffset_PopUpDecalsClass, (UnrealObject)(object)this);
+		}
+		set
+		{
+			FSoftObjectPtr.NativeCopy(((UnrealObject)this).NativePtr + __PropertyOffset_PopUpDecalsClass, (value != null) ? ((UnrealObject)value).NativePtr : IntPtr.Zero, 1);
+		}
+	}
+
+	public OnUISceneActiveChanged OnUISceneActiveChanged
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _OnUISceneActiveChanged ?? (_OnUISceneActiveChanged = new OnUISceneActiveChanged(((UnrealObject)this).NativePtr + __PropertyOffset_OnUISceneActiveChanged, (UnrealObject?)(object)this));
+		}
+		set
+		{
+			FMulticastScriptDelegate.NativeCopy(((UnrealObject)this).NativePtr + __PropertyOffset_OnUISceneActiveChanged, (value != null) ? ((UnrealObject)value).NativePtr : 0);
+		}
+	}
+
+	public unsafe bool bUISceneActive
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bUISceneActive);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bUISceneActive) = value;
+		}
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -2737,6 +2835,22 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void UpdateEclipse()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __UpdateEclipse_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void UpdateTimeOnce(float OverrideTime)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__UpdateTimeOnce_FunctionParams* ptr = (__UpdateTimeOnce_FunctionParams*)(((long)stackalloc byte[79] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__UpdateTimeOnce_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->OverrideTime = OverrideTime;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __UpdateTimeOnce_NativeFunctionPtr, (void*)ptr);
 	}
 
 	[SkipLocalsInit]
@@ -3137,16 +3251,6 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 	}
 
 	[SkipLocalsInit]
-	public unsafe virtual void UpdateTimeOnce(float OverrideTime)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		__UpdateTimeOnce_FunctionParams* ptr = (__UpdateTimeOnce_FunctionParams*)(((long)stackalloc byte[79] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__UpdateTimeOnce_NativeFunctionPtr), (void*)ptr, 1);
-		ptr->OverrideTime = OverrideTime;
-		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __UpdateTimeOnce_NativeFunctionPtr, (void*)ptr);
-	}
-
-	[SkipLocalsInit]
 	public unsafe virtual void GetViewLocation(ref FVector WorldPosition, ref bool Suc)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
@@ -3305,6 +3409,16 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 	}
 
 	[SkipLocalsInit]
+	public unsafe virtual void GI_UpdateSceneUI(bool Active)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__GI_UpdateSceneUI_FunctionParams* ptr = (__GI_UpdateSceneUI_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__GI_UpdateSceneUI_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->Active = Active;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __GI_UpdateSceneUI_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
 	public unsafe override void OnKuroTickEditor(float DeltaTime)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
@@ -3436,6 +3550,32 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 	protected unsafe virtual void OnKuroEndUiScene_Implementation()
 	{
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __OnKuroEndUiScene_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void ReceiveEndPlay(EEndPlayReason EndPlayReason)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		__ReceiveEndPlay_FunctionParams* ptr = (__ReceiveEndPlay_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__ReceiveEndPlay_NativeFunctionPtr), (void*)ptr, 1);
+		Unsafe.Write(&ptr->EndPlayReason, TEnumAsByte<EEndPlayReason>.op_Implicit(EndPlayReason));
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __ReceiveEndPlay_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	protected unsafe virtual void ReceiveEndPlay_Implementation(EEndPlayReason EndPlayReason)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		__ReceiveEndPlay_FunctionParams* ptr = (__ReceiveEndPlay_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__ReceiveEndPlay_NativeFunctionPtr), (void*)ptr, 1);
+		Unsafe.Write(&ptr->EndPlayReason, TEnumAsByte<EEndPlayReason>.op_Implicit(EndPlayReason));
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __ReceiveEndPlay_NativeFunctionPtr, (void*)ptr);
 	}
 
 	protected BP_GlobalGI_C(nint NativeObjectPtr)

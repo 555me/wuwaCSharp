@@ -154,7 +154,7 @@ public class KurotatoActivityController : ActivityControllerBase
 	{
 		if (ActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "Kurotato活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "Kurotato活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return ActivityData;
@@ -177,22 +177,22 @@ public class KurotatoActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16470, (Action<IMessage, CallbackStatus>)OnKurotatoRoleUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)17855, (Action<IMessage, CallbackStatus>)OnKurotatoLevelDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17432, (Action<IMessage, CallbackStatus>)OnKurotatoWeaponUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)20943, (Action<IMessage, CallbackStatus>)OnKurotatoItemUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)27726, (Action<IMessage, CallbackStatus>)OnKurotatoNormalRewardUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29083, (Action<IMessage, CallbackStatus>)OnKurotatoLimitTimeRewardUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24978, (Action<IMessage, CallbackStatus>)OnKurotatoRoleUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)20210, (Action<IMessage, CallbackStatus>)OnKurotatoLevelDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21453, (Action<IMessage, CallbackStatus>)OnKurotatoWeaponUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)24089, (Action<IMessage, CallbackStatus>)OnKurotatoItemUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)19803, (Action<IMessage, CallbackStatus>)OnKurotatoNormalRewardUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28930, (Action<IMessage, CallbackStatus>)OnKurotatoLimitTimeRewardUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16470);
-		Net.Instance.UnRegister((ENotifyMessageId)17855);
-		Net.Instance.UnRegister((ENotifyMessageId)17432);
-		Net.Instance.UnRegister((ENotifyMessageId)20943);
-		Net.Instance.UnRegister((ENotifyMessageId)27726);
-		Net.Instance.UnRegister((ENotifyMessageId)29083);
+		Net.Instance.UnRegister((ENotifyMessageId)24978);
+		Net.Instance.UnRegister((ENotifyMessageId)20210);
+		Net.Instance.UnRegister((ENotifyMessageId)21453);
+		Net.Instance.UnRegister((ENotifyMessageId)24089);
+		Net.Instance.UnRegister((ENotifyMessageId)19803);
+		Net.Instance.UnRegister((ENotifyMessageId)28930);
 	}
 
 	private void OnKurotatoRoleUnlockNotify(IMessage? msg, CallbackStatus? status)
@@ -247,7 +247,7 @@ public class KurotatoActivityController : ActivityControllerBase
 	{
 		KurotatoResTaskReceiveRequest val = KurotatoResTaskReceiveRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)16881, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24446, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -258,7 +258,7 @@ public class KurotatoActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)21172);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)15675);
 				}
 				else
 				{
@@ -272,7 +272,7 @@ public class KurotatoActivityController : ActivityControllerBase
 	{
 		KurotatoLimitTaskReceiveRequest val = KurotatoLimitTaskReceiveRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)19700, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25698, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -283,7 +283,7 @@ public class KurotatoActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20933);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)15500);
 				}
 				KurotatoActivityData activityData = GetActivityData();
 				if (activityData != null)
@@ -305,7 +305,7 @@ public class KurotatoActivityController : ActivityControllerBase
 		}
 		List<int> canClaimedScoreIdList = activityData.GetCanClaimedScoreRewardList();
 		val.TaskIds.AddRange((IEnumerable<int>)canClaimedScoreIdList);
-		Net.Instance.Call((ERequestMessageId)25395, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16285, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -316,7 +316,7 @@ public class KurotatoActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20122);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)15989);
 				}
 				else
 				{

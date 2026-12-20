@@ -11,11 +11,11 @@ public sealed class BattleScoreEnableNotify : IMessage<BattleScoreEnableNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BattleScoreConfIdFieldNumber = 6;
+	public const int BattleScoreConfIdFieldNumber = 9;
 
 	private int battleScoreConfId_;
 
-	public const int EnableFieldNumber = 14;
+	public const int EnableFieldNumber = 8;
 
 	private bool enable_;
 
@@ -151,15 +151,15 @@ public sealed class BattleScoreEnableNotify : IMessage<BattleScoreEnableNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BattleScoreConfId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(BattleScoreConfId);
-		}
 		if (Enable)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(Enable);
+		}
+		if (BattleScoreConfId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(BattleScoreConfId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BattleScoreEnableNotify : IMessage<BattleScoreEnableNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				BattleScoreConfId = input.ReadInt32();
-				break;
-			case 112u:
+			case 64u:
 				Enable = input.ReadBool();
+				break;
+			case 72u:
+				BattleScoreConfId = input.ReadInt32();
 				break;
 			}
 		}

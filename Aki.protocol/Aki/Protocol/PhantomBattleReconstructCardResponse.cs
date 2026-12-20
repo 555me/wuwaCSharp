@@ -13,21 +13,21 @@ public sealed class PhantomBattleReconstructCardResponse : IMessage<PhantomBattl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int EffectUidFieldNumber = 13;
+	public const int EffectUidFieldNumber = 5;
 
 	private int effectUid_;
 
-	public const int SelectedCardUidFieldNumber = 15;
+	public const int SelectedCardUidFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_selectedCardUid_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_selectedCardUid_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> selectedCardUid_ = new RepeatedField<int>();
 
-	public const int HeapNumFieldNumber = 12;
+	public const int HeapNumFieldNumber = 1;
 
 	private int heapNum_;
 
@@ -196,19 +196,19 @@ public sealed class PhantomBattleReconstructCardResponse : IMessage<PhantomBattl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (HeapNum != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(HeapNum);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (EffectUid != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(EffectUid);
 		}
 		selectedCardUid_.WriteTo(ref output, _repeated_selectedCardUid_codec);
@@ -285,17 +285,17 @@ public sealed class PhantomBattleReconstructCardResponse : IMessage<PhantomBattl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
+			case 8u:
 				HeapNum = input.ReadInt32();
 				break;
-			case 104u:
+			case 32u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 40u:
 				EffectUid = input.ReadInt32();
 				break;
-			case 120u:
-			case 122u:
+			case 88u:
+			case 90u:
 				selectedCardUid_.AddEntriesFrom(ref input, _repeated_selectedCardUid_codec);
 				break;
 			}

@@ -24,11 +24,15 @@ public class MoveCharacterConfig
 
 	public Action<ELevelEventState>? Callback;
 
+	public bool ContinueMoveOnEnd;
+
 	public bool? UsePreviousIndex;
 
 	public bool? UseNearestPoint;
 
 	public float? TurnSpeed;
+
+	public float? InitialTurnSpeed;
 
 	public float? Distance;
 
@@ -49,4 +53,9 @@ public class MoveCharacterConfig
 	public bool? EnablePlayerAccurateMoveToTarget;
 
 	public Action? OnResetLocationCallback;
+
+	public MoveCharacterConfig Clone()
+	{
+		return (MoveCharacterConfig)MemberwiseClone();
+	}
 }

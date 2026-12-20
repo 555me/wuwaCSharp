@@ -332,7 +332,7 @@ public class SolarSchoolQuestInfoItem : UiPanelBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("eventName", "Sequence_Switch");
 						buffer[1] = ("questIds", questIds);
-						instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务入口 Switch 未触发内容切换事件", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务入口 Switch 未触发内容切换事件", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					val4 = solarSchoolQuestInfoItem.RefreshContentAsync(questIds);
 					val2 = val4.GetAwaiter();

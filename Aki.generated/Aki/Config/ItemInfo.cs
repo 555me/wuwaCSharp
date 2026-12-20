@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct ItemInfo : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ConvertItemsCache;
+	private Dictionary<int, int>? ConvertItemsCache;
 
-	private FrozenDictionary<int, int>? DecomposeInfoCache;
+	private Dictionary<int, int>? DecomposeInfoCache;
 
-	private FrozenDictionary<int, int>? ParametersCache;
+	private Dictionary<int, int>? ParametersCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -827,7 +826,7 @@ public struct ItemInfo : IFlatbufferObject
 	{
 		if (ConvertItemsCache == null)
 		{
-			ConvertItemsCache = ConvertItemsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConvertItemsCache = ConvertItemsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -835,7 +834,7 @@ public struct ItemInfo : IFlatbufferObject
 	{
 		if (DecomposeInfoCache == null)
 		{
-			DecomposeInfoCache = DecomposeInfoIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DecomposeInfoCache = DecomposeInfoIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -843,25 +842,7 @@ public struct ItemInfo : IFlatbufferObject
 	{
 		if (ParametersCache == null)
 		{
-			ParametersCache = ParametersIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ParametersCache = ParametersIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetConvertItemsFrozenDict()
-	{
-		EnsureConvertItemsCacheIfNeeded();
-		return ConvertItemsCache;
-	}
-
-	public FrozenDictionary<int, int> GetDecomposeInfoFrozenDict()
-	{
-		EnsureDecomposeInfoCacheIfNeeded();
-		return DecomposeInfoCache;
-	}
-
-	public FrozenDictionary<int, int> GetParametersFrozenDict()
-	{
-		EnsureParametersCacheIfNeeded();
-		return ParametersCache;
 	}
 }

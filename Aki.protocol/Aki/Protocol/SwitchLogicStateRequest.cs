@@ -11,11 +11,11 @@ public sealed class SwitchLogicStateRequest : IMessage<SwitchLogicStateRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StatesFieldNumber = 9;
+	public const int StatesFieldNumber = 1;
 
 	private LogicStateComponentPb states_;
 
-	public const int ClientEntityIdFieldNumber = 15;
+	public const int ClientEntityIdFieldNumber = 4;
 
 	private long clientEntityId_;
 
@@ -153,12 +153,12 @@ public sealed class SwitchLogicStateRequest : IMessage<SwitchLogicStateRequest>,
 	{
 		if (states_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)States);
 		}
 		if (ClientEntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(ClientEntityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SwitchLogicStateRequest : IMessage<SwitchLogicStateRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 10u:
 				if (states_ == null)
 				{
 					States = new LogicStateComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)States);
 				break;
-			case 120u:
+			case 32u:
 				ClientEntityId = input.ReadInt64();
 				break;
 			}

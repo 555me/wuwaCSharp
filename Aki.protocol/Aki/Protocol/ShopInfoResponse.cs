@@ -13,11 +13,11 @@ public sealed class ShopInfoResponse : IMessage<ShopInfoResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int VersionStrFieldNumber = 9;
+	public const int VersionStrFieldNumber = 2;
 
 	private string versionStr_ = "";
 
@@ -169,15 +169,15 @@ public sealed class ShopInfoResponse : IMessage<ShopInfoResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		shopList_.WriteTo(ref output, _repeated_shopList_codec);
 		if (VersionStr.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)18);
 			output.WriteString(VersionStr);
 		}
+		shopList_.WriteTo(ref output, _repeated_shopList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class ShopInfoResponse : IMessage<ShopInfoResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 18u:
+				VersionStr = input.ReadString();
+				break;
 			case 66u:
 				shopList_.AddEntriesFrom(ref input, _repeated_shopList_codec);
 				break;
-			case 74u:
-				VersionStr = input.ReadString();
-				break;
-			case 104u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -130,5 +130,12 @@ public enum ESystemType : byte
 	HandBookPage,
 	HandBookTips,
 	DiceNpcBattlePreparation,
-	DiceBattle
+	DiceBattle,
+	Newspaper,
+	PoolPartyWaterGunChooseLevel,
+	PoolPartySurfChooseLevel,
+	PoolPartyWoodenManChooseLevel,
+	PoolPartyMatch3ChooseLevel,
+	MechaUpgrade,
+	MonsterSettlementPhantomSuitSelect
 }

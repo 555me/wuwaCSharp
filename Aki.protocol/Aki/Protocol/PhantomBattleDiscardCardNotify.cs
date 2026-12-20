@@ -13,13 +13,13 @@ public sealed class PhantomBattleDiscardCardNotify : IMessage<PhantomBattleDisca
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DiscardCardNumFieldNumber = 6;
+	public const int DiscardCardNumFieldNumber = 14;
 
 	private int discardCardNum_;
 
-	public const int PhantomBattleHandCardInfosFieldNumber = 11;
+	public const int PhantomBattleHandCardInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(90u, PhantomBattleHandCardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(34u, PhantomBattleHandCardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfos_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
@@ -142,12 +142,12 @@ public sealed class PhantomBattleDiscardCardNotify : IMessage<PhantomBattleDisca
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
 		if (DiscardCardNum != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(DiscardCardNum);
 		}
-		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PhantomBattleDiscardCardNotify : IMessage<PhantomBattleDisca
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				DiscardCardNum = input.ReadInt32();
-				break;
-			case 90u:
+			case 34u:
 				phantomBattleHandCardInfos_.AddEntriesFrom(ref input, _repeated_phantomBattleHandCardInfos_codec);
+				break;
+			case 112u:
+				DiscardCardNum = input.ReadInt32();
 				break;
 			}
 		}

@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/NavigationSystem.NavigationSystemV1")]
-[UnrealStructLayout(5904, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 5904)]
+[UnrealStructLayout(6400, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 6400)]
 public class UNavigationSystemV1 : UNavigationSystemBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/NavigationSystem.NavigationSystemV1";

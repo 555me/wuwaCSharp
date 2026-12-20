@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct ActivityAction : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? ActionParamsCache;
+	private Dictionary<string, string>? ActionParamsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -135,13 +134,7 @@ public struct ActivityAction : IFlatbufferObject
 	{
 		if (ActionParamsCache == null)
 		{
-			ActionParamsCache = ActionParamsIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			ActionParamsCache = ActionParamsIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetActionParamsFrozenDict()
-	{
-		EnsureActionParamsCacheIfNeeded();
-		return ActionParamsCache;
 	}
 }

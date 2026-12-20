@@ -11,7 +11,7 @@ public sealed class SceneItemMoveTargetNotify : IMessage<SceneItemMoveTargetNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MoveInfoFieldNumber = 13;
+	public const int MoveInfoFieldNumber = 6;
 
 	private SceneItemMoveTargetInfo moveInfo_;
 
@@ -126,7 +126,7 @@ public sealed class SceneItemMoveTargetNotify : IMessage<SceneItemMoveTargetNoti
 	{
 		if (moveInfo_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)MoveInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SceneItemMoveTargetNotify : IMessage<SceneItemMoveTargetNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

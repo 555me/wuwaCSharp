@@ -11,7 +11,7 @@ public sealed class FollowTrackRequest : IMessage<FollowTrackRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class FollowTrackRequest : IMessage<FollowTrackRequest>, IMessage,
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FollowTrackRequest : IMessage<FollowTrackRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

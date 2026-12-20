@@ -11,7 +11,7 @@ internal class SelfieSightLimitSnapshot
 		SightLockDataCache = animComp.GetSightLockData();
 		if (SightLockDataCache == null)
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] ApplyLimit SightLockDataCache 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] ApplyLimit SightLockDataCache 为空", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -23,7 +23,7 @@ internal class SelfieSightLimitSnapshot
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		if (SightLockDataCache == null)
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] ApplyLimit SightLockDataCache 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] ApplyLimit SightLockDataCache 为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -37,7 +37,7 @@ internal class SelfieSightLimitSnapshot
 		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 		if (SightLockDataCache == null)
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] Restore SightLockDataCache 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] Restore SightLockDataCache 为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

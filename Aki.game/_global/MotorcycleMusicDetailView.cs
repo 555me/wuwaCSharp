@@ -36,18 +36,16 @@ public class MotorcycleMusicDetailView : UiViewBase
 
 		private void MoveNext()
 		{
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 			MotorcycleMusicDetailView motorcycleMusicDetailView = _003C_003E4__this;
 			try
 			{
@@ -61,29 +59,25 @@ public class MotorcycleMusicDetailView : UiViewBase
 					UUIText? text2 = motorcycleMusicDetailView.GetText(3);
 					value = val.Value;
 					text2.ShowTextNew(value.Title);
-					value = val.Value;
-					if (value.GetAlbumArray().Length != 0)
+					PhonographConfig instance = PhonographConfig.Instance;
+					Nullable val2;
+					if (instance == null)
 					{
-						PhonographConfig instance = PhonographConfig.Instance;
-						Nullable val2;
-						if (instance == null)
-						{
-							val2 = null;
-						}
-						else
-						{
-							value = val.Value;
-							val2 = instance.GetMusicAlbumById(value.GetAlbumArray()[0]);
-						}
-						Nullable val3 = val2;
-						if (val3.HasValue)
-						{
-							UUIText? text3 = motorcycleMusicDetailView.GetText(2);
-							PhonographAlbum value2 = val3.Value;
-							text3.ShowTextNew(value2.Title);
-							value2 = val3.Value;
-							motorcycleMusicDetailView.SetTextureByPath(value2.Cover, motorcycleMusicDetailView.GetTexture(1));
-						}
+						val2 = null;
+					}
+					else
+					{
+						value = val.Value;
+						val2 = instance.GetMusicAlbumById(value.AlbumId);
+					}
+					Nullable val3 = val2;
+					if (val3.HasValue)
+					{
+						UUIText? text3 = motorcycleMusicDetailView.GetText(2);
+						PhonographAlbum value2 = val3.Value;
+						text3.ShowTextNew(value2.Title);
+						value2 = val3.Value;
+						motorcycleMusicDetailView.SetTextureByPath(value2.Cover, motorcycleMusicDetailView.GetTexture(1));
 					}
 				}
 			}

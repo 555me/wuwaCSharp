@@ -11,43 +11,43 @@ public sealed class MoraleInfoNotify : IMessage<MoraleInfoNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 13;
+	public const int PlayerIdFieldNumber = 11;
 
 	private int playerId_;
 
-	public const int IsStartFieldNumber = 8;
+	public const int IsStartFieldNumber = 2;
 
 	private bool isStart_;
 
-	public const int MoraleConfigIdFieldNumber = 12;
+	public const int MoraleConfigIdFieldNumber = 9;
 
 	private int moraleConfigId_;
 
-	public const int IndomitableLevelFieldNumber = 6;
+	public const int IndomitableLevelFieldNumber = 3;
 
 	private int indomitableLevel_;
 
-	public const int KeepMoraleLevelFieldNumber = 9;
+	public const int KeepMoraleLevelFieldNumber = 13;
 
 	private int keepMoraleLevel_;
 
-	public const int KeepMoraleExpFieldNumber = 15;
+	public const int KeepMoraleExpFieldNumber = 6;
 
 	private int keepMoraleExp_;
 
-	public const int TempMoraleLevelFieldNumber = 14;
+	public const int TempMoraleLevelFieldNumber = 12;
 
 	private int tempMoraleLevel_;
 
-	public const int TempMoraleExpFieldNumber = 3;
+	public const int TempMoraleExpFieldNumber = 15;
 
 	private int tempMoraleExp_;
 
-	public const int ExpRatioFieldNumber = 10;
+	public const int ExpRatioFieldNumber = 8;
 
 	private int expRatio_;
 
-	public const int ReasonFieldNumber = 2;
+	public const int ReasonFieldNumber = 5;
 
 	private int reason_;
 
@@ -367,55 +367,55 @@ public sealed class MoraleInfoNotify : IMessage<MoraleInfoNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != 0)
+		if (IsStart)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(Reason);
-		}
-		if (TempMoraleExp != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(TempMoraleExp);
+			output.WriteBool(IsStart);
 		}
 		if (IndomitableLevel != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(IndomitableLevel);
 		}
-		if (IsStart)
+		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteBool(IsStart);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(Reason);
 		}
-		if (KeepMoraleLevel != 0)
+		if (KeepMoraleExp != 0)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(KeepMoraleLevel);
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(KeepMoraleExp);
 		}
 		if (ExpRatio != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ExpRatio);
 		}
 		if (MoraleConfigId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(MoraleConfigId);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(PlayerId);
 		}
 		if (TempMoraleLevel != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TempMoraleLevel);
 		}
-		if (KeepMoraleExp != 0)
+		if (KeepMoraleLevel != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(KeepMoraleLevel);
+		}
+		if (TempMoraleExp != 0)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(KeepMoraleExp);
+			output.WriteInt32(TempMoraleExp);
 		}
 		if (_unknownFields != null)
 		{
@@ -545,34 +545,34 @@ public sealed class MoraleInfoNotify : IMessage<MoraleInfoNotify>, IMessage, IEq
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				Reason = input.ReadInt32();
-				break;
-			case 24u:
-				TempMoraleExp = input.ReadInt32();
-				break;
-			case 48u:
-				IndomitableLevel = input.ReadInt32();
-				break;
-			case 64u:
 				IsStart = input.ReadBool();
 				break;
-			case 72u:
-				KeepMoraleLevel = input.ReadInt32();
+			case 24u:
+				IndomitableLevel = input.ReadInt32();
 				break;
-			case 80u:
+			case 40u:
+				Reason = input.ReadInt32();
+				break;
+			case 48u:
+				KeepMoraleExp = input.ReadInt32();
+				break;
+			case 64u:
 				ExpRatio = input.ReadInt32();
 				break;
-			case 96u:
+			case 72u:
 				MoraleConfigId = input.ReadInt32();
 				break;
-			case 104u:
+			case 88u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
 				TempMoraleLevel = input.ReadInt32();
 				break;
+			case 104u:
+				KeepMoraleLevel = input.ReadInt32();
+				break;
 			case 120u:
-				KeepMoraleExp = input.ReadInt32();
+				TempMoraleExp = input.ReadInt32();
 				break;
 			}
 		}

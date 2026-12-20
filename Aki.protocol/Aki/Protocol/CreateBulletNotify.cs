@@ -13,77 +13,77 @@ public sealed class CreateBulletNotify : IMessage<CreateBulletNotify>, IMessage,
 
 	private int _hasBits0;
 
-	public const int CombatCommonFieldNumber = 240;
+	public const int CombatCommonFieldNumber = 6;
 
 	private CombatCommon combatCommon_;
 
-	public const int HandleFieldNumber = 59;
+	public const int HandleFieldNumber = 48;
 
 	private ActiveBulletHandle handle_;
 
-	public const int OwnerEntityIdFieldNumber = 125;
+	public const int OwnerEntityIdFieldNumber = 231;
 
 	private long ownerEntityId_;
 
-	public const int BulletIdFieldNumber = 165;
+	public const int BulletIdFieldNumber = 161;
 
 	private long bulletId_;
 
-	public const int SkillIdFieldNumber = 31;
+	public const int SkillIdFieldNumber = 153;
 
 	private long skillId_;
 
-	public const int LocationFieldNumber = 170;
+	public const int LocationFieldNumber = 216;
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 101;
+	public const int RotationFieldNumber = 166;
 
 	private Rotator rotation_;
 
-	public const int ParentHandleFieldNumber = 39;
+	public const int ParentHandleFieldNumber = 178;
 
 	private ActiveBulletHandle parentHandle_;
 
-	public const int TargetIdFieldNumber = 184;
+	public const int TargetIdFieldNumber = 250;
 
 	private long targetId_;
 
-	public const int SpawnEntityIdFieldNumber = 186;
+	public const int SpawnEntityIdFieldNumber = 198;
 
 	private long spawnEntityId_;
 
-	public const int SpawnVelocityEntityIdFieldNumber = 3;
+	public const int SpawnVelocityEntityIdFieldNumber = 55;
 
 	private long spawnVelocityEntityId_;
 
-	public const int TarLocationFieldNumber = 214;
+	public const int TarLocationFieldNumber = 128;
 
 	private Vector tarLocation_;
 
-	public const int DtTypeFieldNumber = 155;
+	public const int DtTypeFieldNumber = 56;
 
 	private int dtType_;
 
-	public const int LocationEntityIdFieldNumber = 207;
+	public const int LocationEntityIdFieldNumber = 21;
 
 	private static readonly long LocationEntityIdDefaultValue;
 
 	private long locationEntityId_;
 
-	public const int SizeFieldNumber = 195;
+	public const int SizeFieldNumber = 165;
 
 	private Vector size_;
 
-	public const int RandomInitPosOffsetFieldNumber = 226;
+	public const int RandomInitPosOffsetFieldNumber = 229;
 
 	private Vector randomInitPosOffset_;
 
-	public const int RandomInitSpeedFieldNumber = 103;
+	public const int RandomInitSpeedFieldNumber = 201;
 
 	private Vector randomInitSpeed_;
 
-	public const int HitCaseFieldNumber = 6;
+	public const int HitCaseFieldNumber = 115;
 
 	private string hitCase_ = "";
 
@@ -604,95 +604,95 @@ public sealed class CreateBulletNotify : IMessage<CreateBulletNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SpawnVelocityEntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(SpawnVelocityEntityId);
-		}
-		if (HitCase.Length != 0)
+		if (combatCommon_ != null)
 		{
 			output.WriteRawTag((byte)50);
-			output.WriteString(HitCase);
-		}
-		if (SkillId != 0L)
-		{
-			output.WriteRawTag((byte)248, (byte)1);
-			output.WriteInt64(SkillId);
-		}
-		if (parentHandle_ != null)
-		{
-			output.WriteRawTag((byte)186, (byte)2);
-			output.WriteMessage((IMessage)(object)ParentHandle);
-		}
-		if (handle_ != null)
-		{
-			output.WriteRawTag((byte)218, (byte)3);
-			output.WriteMessage((IMessage)(object)Handle);
-		}
-		if (rotation_ != null)
-		{
-			output.WriteRawTag((byte)170, (byte)6);
-			output.WriteMessage((IMessage)(object)Rotation);
-		}
-		if (randomInitSpeed_ != null)
-		{
-			output.WriteRawTag((byte)186, (byte)6);
-			output.WriteMessage((IMessage)(object)RandomInitSpeed);
-		}
-		if (OwnerEntityId != 0L)
-		{
-			output.WriteRawTag((byte)232, (byte)7);
-			output.WriteInt64(OwnerEntityId);
-		}
-		if (DtType != 0)
-		{
-			output.WriteRawTag((byte)216, (byte)9);
-			output.WriteInt32(DtType);
-		}
-		if (BulletId != 0L)
-		{
-			output.WriteRawTag((byte)168, (byte)10);
-			output.WriteInt64(BulletId);
-		}
-		if (location_ != null)
-		{
-			output.WriteRawTag((byte)210, (byte)10);
-			output.WriteMessage((IMessage)(object)Location);
-		}
-		if (TargetId != 0L)
-		{
-			output.WriteRawTag((byte)192, (byte)11);
-			output.WriteInt64(TargetId);
-		}
-		if (SpawnEntityId != 0L)
-		{
-			output.WriteRawTag((byte)208, (byte)11);
-			output.WriteInt64(SpawnEntityId);
-		}
-		if (size_ != null)
-		{
-			output.WriteRawTag((byte)154, (byte)12);
-			output.WriteMessage((IMessage)(object)Size);
+			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (HasLocationEntityId)
 		{
-			output.WriteRawTag((byte)248, (byte)12);
+			output.WriteRawTag((byte)168, (byte)1);
 			output.WriteInt64(LocationEntityId);
+		}
+		if (handle_ != null)
+		{
+			output.WriteRawTag((byte)130, (byte)3);
+			output.WriteMessage((IMessage)(object)Handle);
+		}
+		if (SpawnVelocityEntityId != 0L)
+		{
+			output.WriteRawTag((byte)184, (byte)3);
+			output.WriteInt64(SpawnVelocityEntityId);
+		}
+		if (DtType != 0)
+		{
+			output.WriteRawTag((byte)192, (byte)3);
+			output.WriteInt32(DtType);
+		}
+		if (HitCase.Length != 0)
+		{
+			output.WriteRawTag((byte)154, (byte)7);
+			output.WriteString(HitCase);
 		}
 		if (tarLocation_ != null)
 		{
-			output.WriteRawTag((byte)178, (byte)13);
+			output.WriteRawTag((byte)130, (byte)8);
 			output.WriteMessage((IMessage)(object)TarLocation);
+		}
+		if (SkillId != 0L)
+		{
+			output.WriteRawTag((byte)200, (byte)9);
+			output.WriteInt64(SkillId);
+		}
+		if (BulletId != 0L)
+		{
+			output.WriteRawTag((byte)136, (byte)10);
+			output.WriteInt64(BulletId);
+		}
+		if (size_ != null)
+		{
+			output.WriteRawTag((byte)170, (byte)10);
+			output.WriteMessage((IMessage)(object)Size);
+		}
+		if (rotation_ != null)
+		{
+			output.WriteRawTag((byte)178, (byte)10);
+			output.WriteMessage((IMessage)(object)Rotation);
+		}
+		if (parentHandle_ != null)
+		{
+			output.WriteRawTag((byte)146, (byte)11);
+			output.WriteMessage((IMessage)(object)ParentHandle);
+		}
+		if (SpawnEntityId != 0L)
+		{
+			output.WriteRawTag((byte)176, (byte)12);
+			output.WriteInt64(SpawnEntityId);
+		}
+		if (randomInitSpeed_ != null)
+		{
+			output.WriteRawTag((byte)202, (byte)12);
+			output.WriteMessage((IMessage)(object)RandomInitSpeed);
+		}
+		if (location_ != null)
+		{
+			output.WriteRawTag((byte)194, (byte)13);
+			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (randomInitPosOffset_ != null)
 		{
-			output.WriteRawTag((byte)146, (byte)14);
+			output.WriteRawTag((byte)170, (byte)14);
 			output.WriteMessage((IMessage)(object)RandomInitPosOffset);
 		}
-		if (combatCommon_ != null)
+		if (OwnerEntityId != 0L)
 		{
-			output.WriteRawTag((byte)130, (byte)15);
-			output.WriteMessage((IMessage)(object)CombatCommon);
+			output.WriteRawTag((byte)184, (byte)14);
+			output.WriteInt64(OwnerEntityId);
+		}
+		if (TargetId != 0L)
+		{
+			output.WriteRawTag((byte)208, (byte)15);
+			output.WriteInt64(TargetId);
 		}
 		if (_unknownFields != null)
 		{
@@ -707,7 +707,7 @@ public sealed class CreateBulletNotify : IMessage<CreateBulletNotify>, IMessage,
 		int num = 0;
 		if (combatCommon_ != null)
 		{
-			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)CombatCommon);
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)CombatCommon);
 		}
 		if (handle_ != null)
 		{
@@ -747,7 +747,7 @@ public sealed class CreateBulletNotify : IMessage<CreateBulletNotify>, IMessage,
 		}
 		if (SpawnVelocityEntityId != 0L)
 		{
-			num += 1 + CodedOutputStream.ComputeInt64Size(SpawnVelocityEntityId);
+			num += 2 + CodedOutputStream.ComputeInt64Size(SpawnVelocityEntityId);
 		}
 		if (tarLocation_ != null)
 		{
@@ -775,7 +775,7 @@ public sealed class CreateBulletNotify : IMessage<CreateBulletNotify>, IMessage,
 		}
 		if (HitCase.Length != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeStringSize(HitCase);
+			num += 2 + CodedOutputStream.ComputeStringSize(HitCase);
 		}
 		if (_unknownFields != null)
 		{
@@ -922,95 +922,95 @@ public sealed class CreateBulletNotify : IMessage<CreateBulletNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SpawnVelocityEntityId = input.ReadInt64();
-				break;
 			case 50u:
-				HitCase = input.ReadString();
-				break;
-			case 248u:
-				SkillId = input.ReadInt64();
-				break;
-			case 314u:
-				if (parentHandle_ == null)
+				if (combatCommon_ == null)
 				{
-					ParentHandle = new ActiveBulletHandle();
+					CombatCommon = new CombatCommon();
 				}
-				input.ReadMessage((IMessage)(object)ParentHandle);
+				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 474u:
+			case 168u:
+				LocationEntityId = input.ReadInt64();
+				break;
+			case 386u:
 				if (handle_ == null)
 				{
 					Handle = new ActiveBulletHandle();
 				}
 				input.ReadMessage((IMessage)(object)Handle);
 				break;
-			case 810u:
-				if (rotation_ == null)
-				{
-					Rotation = new Rotator();
-				}
-				input.ReadMessage((IMessage)(object)Rotation);
+			case 440u:
+				SpawnVelocityEntityId = input.ReadInt64();
 				break;
-			case 826u:
-				if (randomInitSpeed_ == null)
-				{
-					RandomInitSpeed = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)RandomInitSpeed);
-				break;
-			case 1000u:
-				OwnerEntityId = input.ReadInt64();
-				break;
-			case 1240u:
+			case 448u:
 				DtType = input.ReadInt32();
 				break;
-			case 1320u:
-				BulletId = input.ReadInt64();
+			case 922u:
+				HitCase = input.ReadString();
 				break;
-			case 1362u:
-				if (location_ == null)
-				{
-					Location = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)Location);
-				break;
-			case 1472u:
-				TargetId = input.ReadInt64();
-				break;
-			case 1488u:
-				SpawnEntityId = input.ReadInt64();
-				break;
-			case 1562u:
-				if (size_ == null)
-				{
-					Size = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)Size);
-				break;
-			case 1656u:
-				LocationEntityId = input.ReadInt64();
-				break;
-			case 1714u:
+			case 1026u:
 				if (tarLocation_ == null)
 				{
 					TarLocation = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)TarLocation);
 				break;
-			case 1810u:
+			case 1224u:
+				SkillId = input.ReadInt64();
+				break;
+			case 1288u:
+				BulletId = input.ReadInt64();
+				break;
+			case 1322u:
+				if (size_ == null)
+				{
+					Size = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)Size);
+				break;
+			case 1330u:
+				if (rotation_ == null)
+				{
+					Rotation = new Rotator();
+				}
+				input.ReadMessage((IMessage)(object)Rotation);
+				break;
+			case 1426u:
+				if (parentHandle_ == null)
+				{
+					ParentHandle = new ActiveBulletHandle();
+				}
+				input.ReadMessage((IMessage)(object)ParentHandle);
+				break;
+			case 1584u:
+				SpawnEntityId = input.ReadInt64();
+				break;
+			case 1610u:
+				if (randomInitSpeed_ == null)
+				{
+					RandomInitSpeed = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)RandomInitSpeed);
+				break;
+			case 1730u:
+				if (location_ == null)
+				{
+					Location = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)Location);
+				break;
+			case 1834u:
 				if (randomInitPosOffset_ == null)
 				{
 					RandomInitPosOffset = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)RandomInitPosOffset);
 				break;
-			case 1922u:
-				if (combatCommon_ == null)
-				{
-					CombatCommon = new CombatCommon();
-				}
-				input.ReadMessage((IMessage)(object)CombatCommon);
+			case 1848u:
+				OwnerEntityId = input.ReadInt64();
+				break;
+			case 2000u:
+				TargetId = input.ReadInt64();
 				break;
 			}
 		}

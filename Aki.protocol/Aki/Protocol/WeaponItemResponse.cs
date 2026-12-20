@@ -13,9 +13,9 @@ public sealed class WeaponItemResponse : IMessage<WeaponItemResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponItemListFieldNumber = 10;
+	public const int WeaponItemListFieldNumber = 2;
 
-	private static readonly FieldCodec<WeaponItem> _repeated_weaponItemList_codec = FieldCodec.ForMessage<WeaponItem>(82u, WeaponItem.Parser);
+	private static readonly FieldCodec<WeaponItem> _repeated_weaponItemList_codec = FieldCodec.ForMessage<WeaponItem>(18u, WeaponItem.Parser);
 
 	private readonly RepeatedField<WeaponItem> weaponItemList_ = new RepeatedField<WeaponItem>();
 
@@ -160,7 +160,7 @@ public sealed class WeaponItemResponse : IMessage<WeaponItemResponse>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

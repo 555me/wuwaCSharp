@@ -39,10 +39,10 @@ public class ActivityDirectTrainController : ActivityControllerBase
 		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Add<int>(EEventName.RefreshCommonActivityRedDot, OnActivityUpdate);
 		EventSystem.Instance.Add<int, IReadOnlyList<int>>(EEventName.OnReceiveActivityData, OnReceiveActivityData);
-		Net.Instance.Register((ENotifyMessageId)29505, (Action<IMessage, CallbackStatus>)OnThroughTrainForceRemindNotify);
-		Net.Instance.Register((ENotifyMessageId)24510, (Action<IMessage, CallbackStatus>)OnDirectTrainPreOpenCloseNotify);
-		Net.Instance.Register((ENotifyMessageId)28851, (Action<IMessage, CallbackStatus>)OnDirectTrainInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)16954, (Action<IMessage, CallbackStatus>)OnDirectTrainInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24912, (Action<IMessage, CallbackStatus>)OnThroughTrainForceRemindNotify);
+		Net.Instance.Register((ENotifyMessageId)26416, (Action<IMessage, CallbackStatus>)OnDirectTrainPreOpenCloseNotify);
+		Net.Instance.Register((ENotifyMessageId)18048, (Action<IMessage, CallbackStatus>)OnDirectTrainInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)29119, (Action<IMessage, CallbackStatus>)OnDirectTrainInfoUpdateNotify);
 	}
 
 	protected override void OnRemoveEvents()
@@ -50,10 +50,10 @@ public class ActivityDirectTrainController : ActivityControllerBase
 		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Remove<int>(EEventName.RefreshCommonActivityRedDot, OnActivityUpdate);
 		EventSystem.Instance.Remove<int, IReadOnlyList<int>>(EEventName.OnReceiveActivityData, OnReceiveActivityData);
-		Net.Instance.UnRegister((ENotifyMessageId)29505);
-		Net.Instance.UnRegister((ENotifyMessageId)24510);
-		Net.Instance.UnRegister((ENotifyMessageId)28851);
-		Net.Instance.UnRegister((ENotifyMessageId)16954);
+		Net.Instance.UnRegister((ENotifyMessageId)24912);
+		Net.Instance.UnRegister((ENotifyMessageId)26416);
+		Net.Instance.UnRegister((ENotifyMessageId)18048);
+		Net.Instance.UnRegister((ENotifyMessageId)29119);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)

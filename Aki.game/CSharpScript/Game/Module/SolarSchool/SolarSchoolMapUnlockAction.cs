@@ -67,7 +67,7 @@ public class SolarSchoolMapUnlockAction : SolarSchoolActionBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("actionId", solarSchoolMapUnlockAction.ActionId);
 					buffer[1] = ("locationIds", string.Join(",", solarSchoolMapUnlockAction.LocationIds));
-					instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地图打开后未起播解锁表现", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地图打开后未起播解锁表现", (ReadOnlySpan<(string, object)>)buffer);
 					solarSchoolMapUnlockAction.AcceptUnlockResult = false;
 					solarSchoolMapUnlockAction.MarkFailed();
 				}
@@ -123,7 +123,7 @@ public class SolarSchoolMapUnlockAction : SolarSchoolActionBase
 				buffer[0] = ("actionId", ActionId);
 				buffer[1] = ("locationIds", text);
 				buffer[2] = ("invalidLocationId", text2);
-				instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地点列表参数格式错误", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地点列表参数格式错误", (ReadOnlySpan<(string, object)>)buffer);
 				LocationIds.Clear();
 				break;
 			}
@@ -136,7 +136,7 @@ public class SolarSchoolMapUnlockAction : SolarSchoolActionBase
 		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
 		if (LocationIds.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地点列表为空", new ReadOnlySpan<(string, object)>(("actionId", (object)ActionId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地点列表为空", new ReadOnlySpan<(string, object)>(("actionId", (object)ActionId)));
 			MarkFailed();
 			return;
 		}
@@ -148,7 +148,7 @@ public class SolarSchoolMapUnlockAction : SolarSchoolActionBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("actionId", ActionId);
 				buffer[1] = ("locationId", locationId);
-				instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地点配置不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] MapUnlockAction 地点配置不存在", (ReadOnlySpan<(string, object)>)buffer);
 				MarkFailed();
 				return;
 			}
@@ -160,7 +160,7 @@ public class SolarSchoolMapUnlockAction : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("actionId", ActionId);
 			buffer2[1] = ("locationIds", string.Join(",", LocationIds));
-			instance3.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] MapUnlockAction RootView 不存在，无法打开地图", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] MapUnlockAction RootView 不存在，无法打开地图", (ReadOnlySpan<(string, object)>)buffer2);
 			MarkFailed();
 		}
 		else

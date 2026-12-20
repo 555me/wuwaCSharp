@@ -21,11 +21,6 @@ public struct ITakePhoto2CloseCameraAfterFinishActions : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITakePhoto2CloseCameraAfterFinishActions GetRootAsITakePhoto2CloseCameraAfterFinishActions(ByteBuffer _bb)
 	{
 		return GetRootAsITakePhoto2CloseCameraAfterFinishActions(_bb, default);
@@ -47,53 +42,5 @@ public struct ITakePhoto2CloseCameraAfterFinishActions : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITakePhoto2CloseCameraAfterFinishActions> CreateITakePhoto2CloseCameraAfterFinishActions(FlatBufferBuilder builder, ETakePhoto2SuccessCameraBehavior Type = ETakePhoto2SuccessCameraBehavior.KeepOpen)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITakePhoto2CloseCameraAfterFinishActions(builder);
-	}
-
-	public static void StartITakePhoto2CloseCameraAfterFinishActions(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETakePhoto2SuccessCameraBehavior type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITakePhoto2CloseCameraAfterFinishActions> EndITakePhoto2CloseCameraAfterFinishActions(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITakePhoto2CloseCameraAfterFinishActions>(builder.EndTable());
-	}
-
-	public ITakePhoto2CloseCameraAfterFinishActionsT UnPack()
-	{
-		ITakePhoto2CloseCameraAfterFinishActionsT takePhoto2CloseCameraAfterFinishActionsT = new ITakePhoto2CloseCameraAfterFinishActionsT();
-		UnPackTo(takePhoto2CloseCameraAfterFinishActionsT);
-		return takePhoto2CloseCameraAfterFinishActionsT;
-	}
-
-	public void UnPackTo(ITakePhoto2CloseCameraAfterFinishActionsT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITakePhoto2CloseCameraAfterFinishActions> Pack(FlatBufferBuilder builder, ITakePhoto2CloseCameraAfterFinishActionsT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITakePhoto2CloseCameraAfterFinishActions(builder, _o.Type);
 	}
 }

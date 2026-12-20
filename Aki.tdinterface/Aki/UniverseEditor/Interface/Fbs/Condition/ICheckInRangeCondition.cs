@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Condition;
@@ -62,11 +60,6 @@ public struct ICheckInRangeCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckInRangeCondition GetRootAsICheckInRangeCondition(ByteBuffer _bb)
 	{
 		return GetRootAsICheckInRangeCondition(_bb, default);
@@ -100,16 +93,6 @@ public struct ICheckInRangeCondition : IFlatbufferObject
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public Span<int> GetRangeEntitiesBytes()
-	{
-		return __p.__vector_as_span<int>(6, 4);
-	}
-
-	public int[] GetRangeEntitiesArray()
-	{
-		return __p.__vector_as_array<int>(6);
-	}
-
 	public TTable? OnlinePlayerConditionTargetOption<TTable>() where TTable : struct, IFlatbufferObject
 	{
 		int num = __p.__offset(12);
@@ -128,148 +111,5 @@ public struct ICheckInRangeCondition : IFlatbufferObject
 	public IOnlinePlayerConditionTargetParticipator OnlinePlayerConditionTargetOptionAsIOnlinePlayerConditionTargetParticipator()
 	{
 		return this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value;
-	}
-
-	public static Offset<ICheckInRangeCondition> CreateICheckInRangeCondition(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, VectorOffset RangeEntitiesOffset = default(VectorOffset), bool InRange = false, TOnlinePlayerConditionTarget OnlinePlayerConditionTargetOption_type = TOnlinePlayerConditionTarget.NONE, int OnlinePlayerConditionTargetOptionOffset = 0)
-	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddOnlinePlayerConditionTargetOption(builder, OnlinePlayerConditionTargetOptionOffset);
-		AddRangeEntities(builder, RangeEntitiesOffset);
-		AddOnlinePlayerConditionTargetOptionType(builder, OnlinePlayerConditionTargetOption_type);
-		AddInRange(builder, InRange);
-		AddType(builder, Type);
-		return EndICheckInRangeCondition(builder);
-	}
-
-	public static void StartICheckInRangeCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRangeEntities(FlatBufferBuilder builder, VectorOffset rangeEntitiesOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, rangeEntitiesOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateRangeEntitiesVector(FlatBufferBuilder builder, int[] data)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddInt(data[num]);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateRangeEntitiesVectorBlock(FlatBufferBuilder builder, int[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<int>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateRangeEntitiesVectorBlock(FlatBufferBuilder builder, ArraySegment<int> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<int>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateRangeEntitiesVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<int>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartRangeEntitiesVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static void AddInRange(FlatBufferBuilder builder, bool inRange)
-	{
-		builder.AddBool(2, inRange, false);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOptionType(FlatBufferBuilder builder, TOnlinePlayerConditionTarget onlinePlayerConditionTargetOptionType)
-	{
-		builder.AddByte(3, (byte)onlinePlayerConditionTargetOptionType, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOption(FlatBufferBuilder builder, int onlinePlayerConditionTargetOptionOffset)
-	{
-		builder.AddOffset(4, onlinePlayerConditionTargetOptionOffset, 0);
-	}
-
-	public static Offset<ICheckInRangeCondition> EndICheckInRangeCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckInRangeCondition>(builder.EndTable());
-	}
-
-	public ICheckInRangeConditionT UnPack()
-	{
-		ICheckInRangeConditionT checkInRangeConditionT = new ICheckInRangeConditionT();
-		UnPackTo(checkInRangeConditionT);
-		return checkInRangeConditionT;
-	}
-
-	public void UnPackTo(ICheckInRangeConditionT _o)
-	{
-		_o.Type = Type;
-		_o.RangeEntities = new List<int>();
-		for (int i = 0; i < RangeEntitiesLength; i++)
-		{
-			_o.RangeEntities.Add(RangeEntities(i));
-		}
-		_o.InRange = InRange;
-		_o.OnlinePlayerConditionTargetOption = new TOnlinePlayerConditionTargetUnion();
-		_o.OnlinePlayerConditionTargetOption.Type = OnlinePlayerConditionTargetOptionType;
-		switch (OnlinePlayerConditionTargetOptionType)
-		{
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetHost:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().Value.UnPack() : null);
-			break;
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetParticipator:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ICheckInRangeCondition> Pack(FlatBufferBuilder builder, ICheckInRangeConditionT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset rangeEntitiesOffset = default;
-		if (_o.RangeEntities != null)
-		{
-			int[] data = _o.RangeEntities.ToArray();
-			rangeEntitiesOffset = CreateRangeEntitiesVector(builder, data);
-		}
-		TOnlinePlayerConditionTarget onlinePlayerConditionTargetOption_type = ((_o.OnlinePlayerConditionTargetOption != null) ? _o.OnlinePlayerConditionTargetOption.Type : TOnlinePlayerConditionTarget.NONE);
-		int onlinePlayerConditionTargetOptionOffset = ((_o.OnlinePlayerConditionTargetOption != null) ? TOnlinePlayerConditionTargetUnion.Pack(builder, _o.OnlinePlayerConditionTargetOption) : 0);
-		return CreateICheckInRangeCondition(builder, _o.Type, rangeEntitiesOffset, _o.InRange, onlinePlayerConditionTargetOption_type, onlinePlayerConditionTargetOptionOffset);
 	}
 }

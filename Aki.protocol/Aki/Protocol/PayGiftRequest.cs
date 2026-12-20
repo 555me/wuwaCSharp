@@ -11,11 +11,11 @@ public sealed class PayGiftRequest : IMessage<PayGiftRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 4;
+	public const int IdFieldNumber = 15;
 
 	private int id_;
 
-	public const int VersionFieldNumber = 15;
+	public const int VersionFieldNumber = 13;
 
 	private string version_ = "";
 
@@ -151,15 +151,15 @@ public sealed class PayGiftRequest : IMessage<PayGiftRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Id);
-		}
 		if (Version.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)106);
 			output.WriteString(Version);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PayGiftRequest : IMessage<PayGiftRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Id = input.ReadInt32();
-				break;
-			case 122u:
+			case 106u:
 				Version = input.ReadString();
+				break;
+			case 120u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

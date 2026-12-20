@@ -11,7 +11,7 @@ public sealed class TrackMoonBuildFlowRequest : IMessage<TrackMoonBuildFlowReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuildingIdFieldNumber = 8;
+	public const int BuildingIdFieldNumber = 3;
 
 	private int buildingId_;
 
@@ -126,7 +126,7 @@ public sealed class TrackMoonBuildFlowRequest : IMessage<TrackMoonBuildFlowReque
 	{
 		if (BuildingId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(BuildingId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrackMoonBuildFlowRequest : IMessage<TrackMoonBuildFlowReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

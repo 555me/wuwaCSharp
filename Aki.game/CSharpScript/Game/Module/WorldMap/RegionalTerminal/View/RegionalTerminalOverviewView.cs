@@ -510,7 +510,7 @@ public class RegionalTerminalOverviewView(UiViewInfo viewInfo) : UiViewBase(view
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("GameplayId", CurrentSelectGameplayData.Id);
 		buffer[1] = ("IsPin", isPin);
-		instance.Info((ELogModule)57, (ELogAuthor)38, "[RegionalTerminal] PinGameplay", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)59, (ELogAuthor)38, "[RegionalTerminal] PinGameplay", (ReadOnlySpan<(string, object)>)buffer);
 		int id = CurrentSelectGameplayData.Id;
 		RegionalTerminalController.Instance.RequestTerminalPinOperation(id, isPin, (bool success) =>
 		{

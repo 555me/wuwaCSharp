@@ -60,11 +60,6 @@ public struct IDartPlayableRoleInteractType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDartPlayableRoleInteractType GetRootAsIDartPlayableRoleInteractType(ByteBuffer _bb)
 	{
 		return GetRootAsIDartPlayableRoleInteractType(_bb, default);
@@ -86,74 +81,5 @@ public struct IDartPlayableRoleInteractType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDartPlayableRoleInteractType> CreateIDartPlayableRoleInteractType(FlatBufferBuilder builder, EDartInteractType Type = EDartInteractType.Machine, int CompetitorId = 0, int TargetEntityId = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTargetEntityId(builder, TargetEntityId);
-		AddCompetitorId(builder, CompetitorId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIDartPlayableRoleInteractType(builder);
-	}
-
-	public static void StartIDartPlayableRoleInteractType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartInteractType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompetitorId(FlatBufferBuilder builder, int competitorId)
-	{
-		builder.AddInt(1, competitorId, 0);
-	}
-
-	public static void AddTargetEntityId(FlatBufferBuilder builder, int targetEntityId)
-	{
-		builder.AddInt(2, targetEntityId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IDartPlayableRoleInteractType> EndIDartPlayableRoleInteractType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDartPlayableRoleInteractType>(builder.EndTable());
-	}
-
-	public IDartPlayableRoleInteractTypeT UnPack()
-	{
-		IDartPlayableRoleInteractTypeT dartPlayableRoleInteractTypeT = new IDartPlayableRoleInteractTypeT();
-		UnPackTo(dartPlayableRoleInteractTypeT);
-		return dartPlayableRoleInteractTypeT;
-	}
-
-	public void UnPackTo(IDartPlayableRoleInteractTypeT _o)
-	{
-		_o.Type = Type;
-		_o.CompetitorId = CompetitorId;
-		_o.TargetEntityId = TargetEntityId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IDartPlayableRoleInteractType> Pack(FlatBufferBuilder builder, IDartPlayableRoleInteractTypeT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDartPlayableRoleInteractType(builder, _o.Type, _o.CompetitorId, _o.TargetEntityId, _o.NullMask);
 	}
 }

@@ -15,7 +15,7 @@ namespace CSharpScript.Game.Ui;
 
 public class UiImageSettingModule : UiResourceLoadModule
 {
-	private sealed class PendingUiTransitionLoad
+	private abstract class PendingUiTransitionLoad
 	{
 		public int ResourceId = -1;
 
@@ -24,15 +24,45 @@ public class UiImageSettingModule : UiResourceLoadModule
 		public int MaxStateKey;
 
 		public bool Cancelled;
+
+		public void CancelLoad()
+		{
+			if (!Cancelled)
+			{
+				Cancelled = true;
+				if (ResourceId != -1)
+				{
+					CancelResource();
+				}
+			}
+		}
+
+		protected abstract void CancelResource();
+	}
+
+	private sealed class PendingSpriteLoad : PendingUiTransitionLoad
+	{
+		protected override void CancelResource()
+		{
+			LguiSpriteManager.Instance.CancelAsyncLoad(ResourceId);
+		}
+	}
+
+	private sealed class PendingTextureLoad : PendingUiTransitionLoad
+	{
+		protected override void CancelResource()
+		{
+			ResourceSystem.Instance.CancelAsyncLoad(ResourceId);
+		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadUiTransitionAsync_003Ed__26<TAsset> : IAsyncStateMachine where TAsset : notnull, UObject
+	private struct _003CLoadUiSpriteTransitionAsync_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
-		public AsyncUniTaskMethodBuilder<TAsset> _003C_003Et__builder;
+		public AsyncUniTaskMethodBuilder<ULGUISpriteData_BaseObject> _003C_003Et__builder;
 
 		public UiImageSettingModule _003C_003E4__this;
 
@@ -44,7 +74,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 		public string path;
 
-		private Awaiter<TAsset?> _003C_003Eu__1;
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
@@ -59,40 +89,40 @@ public class UiImageSettingModule : UiResourceLoadModule
 			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiImageSettingModule uiImageSettingModule = _003C_003E4__this;
-			TAsset result;
+			ULGUISpriteData_BaseObject result;
 			try
 			{
-				Awaiter<TAsset> val;
+				Awaiter<ULGUISpriteData_BaseObject> val;
 				if (num != 0)
 				{
 					UiImageSettingModule uiImageSettingModule2 = _003C_003E4__this;
 					UObject transition = this.transition;
 					uiImageSettingModule.CancelConflictingUiTransitionLoads(transition, stateKeys, maxStateKey);
-					UniTaskCompletionSource<TAsset?> customPromise = new UniTaskCompletionSource<TAsset>();
-					PendingUiTransitionLoad pending = new PendingUiTransitionLoad
+					UniTaskCompletionSource<ULGUISpriteData_BaseObject?> customPromise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+					PendingSpriteLoad pending = new PendingSpriteLoad
 					{
 						StateKeys = stateKeys,
 						MaxStateKey = maxStateKey
 					};
 					uiImageSettingModule.AddPendingUiTransitionLoad(transition, pending);
-					pending.ResourceId = ResourceSystem.Instance.LoadAsync<TAsset>(path, (Action<TAsset, string>)((TAsset? asset, string _) =>
+					pending.ResourceId = LguiSpriteManager.Instance.LoadAsync(path, (ULGUISpriteData_BaseObject? spriteData) =>
 					{
 						uiImageSettingModule2.RemovePendingUiTransitionLoad(transition, pending);
 						if (pending.Cancelled)
 						{
-							customPromise.TrySetResult(default(TAsset));
+							customPromise.TrySetResult((ULGUISpriteData_BaseObject)null);
 						}
 						else
 						{
-							customPromise.TrySetResult(asset);
+							customPromise.TrySetResult(spriteData);
 						}
-					}), 102, "js_undefined");
+					}, 102);
 					val = customPromise.Task.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<TAsset>, _003CLoadUiTransitionAsync_003Ed__26<TAsset>>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CLoadUiSpriteTransitionAsync_003Ed__28>(ref val, ref this);
 						return;
 					}
 				}
@@ -135,7 +165,114 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetExtendToggleSpriteTransitionByPath_003Ed__25 : IAsyncStateMachine
+	private struct _003CLoadUiTextureTransitionAsync_003Ed__29 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<UTexture> _003C_003Et__builder;
+
+		public UiImageSettingModule _003C_003E4__this;
+
+		public UObject transition;
+
+		public int[] stateKeys;
+
+		public int maxStateKey;
+
+		public string path;
+
+		private Awaiter<UTexture?> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			UiImageSettingModule uiImageSettingModule = _003C_003E4__this;
+			UTexture result;
+			try
+			{
+				Awaiter<UTexture> val;
+				if (num != 0)
+				{
+					UiImageSettingModule uiImageSettingModule2 = _003C_003E4__this;
+					UObject transition = this.transition;
+					uiImageSettingModule.CancelConflictingUiTransitionLoads(transition, stateKeys, maxStateKey);
+					UniTaskCompletionSource<UTexture?> customPromise = new UniTaskCompletionSource<UTexture>();
+					PendingTextureLoad pending = new PendingTextureLoad
+					{
+						StateKeys = stateKeys,
+						MaxStateKey = maxStateKey
+					};
+					uiImageSettingModule.AddPendingUiTransitionLoad(transition, pending);
+					pending.ResourceId = ResourceSystem.Instance.LoadAsync<UTexture>(path, (Action<UTexture, string>)((UTexture? texture, string _) =>
+					{
+						uiImageSettingModule2.RemovePendingUiTransitionLoad(transition, pending);
+						if (pending.Cancelled)
+						{
+							customPromise.TrySetResult((UTexture)null);
+						}
+						else
+						{
+							customPromise.TrySetResult(texture);
+						}
+					}), 102, "js_undefined");
+					val = customPromise.Task.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CLoadUiTextureTransitionAsync_003Ed__29>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				result = val.GetResult();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CSetExtendToggleSpriteTransitionByPath_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -187,12 +324,12 @@ public class UiImageSettingModule : UiResourceLoadModule
 					ULGUISpriteData_BaseObject val2 = uiImageSettingModule.TryGetSpriteFromAtlasManager(path);
 					if (val2 == null)
 					{
-						val = uiImageSettingModule.LoadUiTransitionAsync<ULGUISpriteData_BaseObject>((UObject)(object)uiExtendToggleSpriteTransition, path, array, 9).GetAwaiter();
+						val = uiImageSettingModule.LoadUiSpriteTransitionAsync((UObject)(object)uiExtendToggleSpriteTransition, path, array, 9).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CSetExtendToggleSpriteTransitionByPath_003Ed__25>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CSetExtendToggleSpriteTransitionByPath_003Ed__27>(ref val, ref this);
 							return;
 						}
 						goto IL_0121;
@@ -250,7 +387,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetExtendToggleTextureTransitionByPath_003Ed__21 : IAsyncStateMachine
+	private struct _003CSetExtendToggleTextureTransitionByPath_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -296,12 +433,12 @@ public class UiImageSettingModule : UiResourceLoadModule
 				}
 				if (GlobalData.World != null && uiExtendToggleTextureTransition != null && ((UnrealObject)uiExtendToggleTextureTransition).IsValid())
 				{
-					val = uiImageSettingModule.LoadUiTransitionAsync<UTexture>((UObject)(object)uiExtendToggleTextureTransition, path, new int[1] { (int)state }, 9).GetAwaiter();
+					val = uiImageSettingModule.LoadUiTextureTransitionAsync((UObject)(object)uiExtendToggleTextureTransition, path, new int[1] { (int)state }, 9).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetExtendToggleTextureTransitionByPath_003Ed__21>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetExtendToggleTextureTransitionByPath_003Ed__23>(ref val, ref this);
 						return;
 					}
 					goto IL_00ac;
@@ -353,7 +490,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetExtendToggleTextureTransitionGroupByPath_003Ed__22 : IAsyncStateMachine
+	private struct _003CSetExtendToggleTextureTransitionGroupByPath_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -396,12 +533,12 @@ public class UiImageSettingModule : UiResourceLoadModule
 				}
 				if (GlobalData.World != null && uiExtendToggleTextureTransition != null && ((UnrealObject)uiExtendToggleTextureTransition).IsValid())
 				{
-					val = uiImageSettingModule.LoadUiTransitionAsync<UTexture>((UObject)(object)uiExtendToggleTextureTransition, path, uiImageSettingModule.ToToggleStateKeys(states), 9).GetAwaiter();
+					val = uiImageSettingModule.LoadUiTextureTransitionAsync((UObject)(object)uiExtendToggleTextureTransition, path, uiImageSettingModule.ToToggleStateKeys(states), 9).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetExtendToggleTextureTransitionGroupByPath_003Ed__22>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetExtendToggleTextureTransitionGroupByPath_003Ed__24>(ref val, ref this);
 						return;
 					}
 					goto IL_00ac;
@@ -467,7 +604,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetItemIconTextureAsync_003Ed__35 : IAsyncStateMachine
+	private struct _003CSetItemIconTextureAsync_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -513,7 +650,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetItemIconTextureAsync_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetItemIconTextureAsync_003Ed__38>(ref val, ref this);
 						return;
 					}
 					goto IL_0088;
@@ -554,7 +691,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetSpriteAsync_003Ed__9 : IAsyncStateMachine
+	private struct _003CSetSpriteAsync_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -572,17 +709,17 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 		private void MoveNext()
 		{
-			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Expected Obj, but got Unknown
-			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Expected Obj, but got Unknown
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiImageSettingModule uiImageSettingModule = _003C_003E4__this;
 			try
@@ -593,11 +730,12 @@ public class UiImageSettingModule : UiResourceLoadModule
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_013a;
+					goto IL_0156;
 				}
 				UiImageSettingModule uiImageSettingModule2 = _003C_003E4__this;
 				UUISprite uiSprite = this.uiSprite;
 				bool setSize = this.setSize;
+				string path = this.path;
 				if (GlobalData.World != null && uiSprite != null && ((UnrealObject)uiSprite).IsValid())
 				{
 					uiImageSettingModule.CancelResource((UObject)(object)uiSprite);
@@ -605,28 +743,28 @@ public class UiImageSettingModule : UiResourceLoadModule
 					if (val2 == null)
 					{
 						UniTaskCompletionSource customPromise = new UniTaskCompletionSource();
-						int resourceId = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(path, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? image, string loadPath) =>
+						int resourceId = LguiSpriteManager.Instance.LoadAsync(path, (ULGUISpriteData_BaseObject? spriteData) =>
 						{
 							customPromise.TrySetResult();
 							uiImageSettingModule2.DeleteResourceHandle((UObject)(object)uiSprite);
-							uiImageSettingModule2.SetSpriteBySprite(image, uiSprite, setSize, loadPath);
-						}), 102, "js_undefined");
-						uiImageSettingModule.SetResourceId((UObject)(object)uiSprite, resourceId);
+							uiImageSettingModule2.SetSpriteBySprite(spriteData, uiSprite, setSize, path);
+						}, 102);
+						uiImageSettingModule.SetResourceId((UObject)(object)uiSprite, resourceId, LguiSpriteManager.Instance.CancelAsyncLoad);
 						UniTask task = customPromise.Task;
 						val = task.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetSpriteAsync_003Ed__9>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetSpriteAsync_003Ed__11>(ref val, ref this);
 							return;
 						}
-						goto IL_013a;
+						goto IL_0156;
 					}
 					uiImageSettingModule.SetSpriteBySprite(val2, uiSprite, setSize, path);
 				}
 				goto end_IL_000e;
-				IL_013a:
+				IL_0156:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -661,7 +799,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetSpriteTransitionByPath_003Ed__10 : IAsyncStateMachine
+	private struct _003CSetSpriteTransitionByPath_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -710,12 +848,12 @@ public class UiImageSettingModule : UiResourceLoadModule
 					ULGUISpriteData_BaseObject val2 = uiImageSettingModule.TryGetSpriteFromAtlasManager(path);
 					if (val2 == null)
 					{
-						val = uiImageSettingModule.LoadUiTransitionAsync<ULGUISpriteData_BaseObject>((UObject)(object)uiSpriteTransition, path, array, 5).GetAwaiter();
+						val = uiImageSettingModule.LoadUiSpriteTransitionAsync((UObject)(object)uiSpriteTransition, path, array, 5).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CSetSpriteTransitionByPath_003Ed__10>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CSetSpriteTransitionByPath_003Ed__12>(ref val, ref this);
 							return;
 						}
 						goto IL_00e6;
@@ -763,7 +901,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetTextureAsync_003Ed__19 : IAsyncStateMachine
+	private struct _003CSetTextureAsync_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -779,17 +917,17 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 		private void MoveNext()
 		{
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006f: Expected Obj, but got Unknown
-			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiImageSettingModule uiImageSettingModule = _003C_003E4__this;
 			try
@@ -800,7 +938,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00fd;
+					goto IL_00fe;
 				}
 				UiImageSettingModule uiImageSettingModule2 = _003C_003E4__this;
 				UUITexture uiTexture = this.uiTexture;
@@ -816,7 +954,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 						{
 							if (image == null || !((UnrealObject)image).IsValid())
 							{
-								Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "设置Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
+								Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "设置Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
 							}
 							else
 							{
@@ -831,13 +969,13 @@ public class UiImageSettingModule : UiResourceLoadModule
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTextureAsync_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTextureAsync_003Ed__21>(ref val, ref this);
 						return;
 					}
-					goto IL_00fd;
+					goto IL_00fe;
 				}
 				goto end_IL_000e;
-				IL_00fd:
+				IL_00fe:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -872,7 +1010,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetTextureCustomMaterialAsync_003Ed__23 : IAsyncStateMachine
+	private struct _003CSetTextureCustomMaterialAsync_003Ed__25 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -888,17 +1026,17 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 		private void MoveNext()
 		{
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006f: Expected Obj, but got Unknown
-			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiImageSettingModule uiImageSettingModule = _003C_003E4__this;
 			try
@@ -909,7 +1047,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00fd;
+					goto IL_00fe;
 				}
 				UiImageSettingModule uiImageSettingModule2 = _003C_003E4__this;
 				UUITexture uiTexture = this.uiTexture;
@@ -933,13 +1071,13 @@ public class UiImageSettingModule : UiResourceLoadModule
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTextureCustomMaterialAsync_003Ed__23>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTextureCustomMaterialAsync_003Ed__25>(ref val, ref this);
 						return;
 					}
-					goto IL_00fd;
+					goto IL_00fe;
 				}
 				goto end_IL_000e;
-				IL_00fd:
+				IL_00fe:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -974,7 +1112,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetTextureTransitionByPath_003Ed__20 : IAsyncStateMachine
+	private struct _003CSetTextureTransitionByPath_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1020,12 +1158,12 @@ public class UiImageSettingModule : UiResourceLoadModule
 				}
 				if (GlobalData.World != null && uiTextureTransition != null && ((UnrealObject)uiTextureTransition).IsValid())
 				{
-					val = uiImageSettingModule.LoadUiTransitionAsync<UTexture>((UObject)(object)uiTextureTransition, path, new int[1] { (int)state }, 5).GetAwaiter();
+					val = uiImageSettingModule.LoadUiTextureTransitionAsync((UObject)(object)uiTextureTransition, path, new int[1] { (int)state }, 5).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetTextureTransitionByPath_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetTextureTransitionByPath_003Ed__22>(ref val, ref this);
 						return;
 					}
 					goto IL_00ab;
@@ -1087,7 +1225,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 		{
 			if (sprite == null || !((UnrealObject)sprite).IsValid())
 			{
-				Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "设置Sprite失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
+				Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "设置Sprite失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -1132,7 +1270,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 			}
 			if (val == null || !((UnrealObject)val).IsValid())
 			{
-				Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "设置Sprite失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
+				Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "设置Sprite失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
 			}
 			else
 			{
@@ -1141,7 +1279,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "该界面不允许同步加载,Sprite改为异步加载", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+			Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "该界面不允许同步加载,Sprite改为异步加载", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 			SetSpriteByPathAsync(path, uiSprite, setSize, callback);
 		}
 	}
@@ -1159,12 +1297,12 @@ public class UiImageSettingModule : UiResourceLoadModule
 			SetSpriteBySprite(val, uiSprite, setSize, path, callback);
 			return;
 		}
-		int resourceId = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(path, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? image, string loadPath) =>
+		int resourceId = LguiSpriteManager.Instance.LoadAsync(path, (ULGUISpriteData_BaseObject? spriteData) =>
 		{
 			DeleteResourceHandle((UObject)(object)uiSprite);
-			SetSpriteBySprite(image, uiSprite, setSize, loadPath, callback);
-		}), 102, "js_undefined");
-		SetResourceId((UObject)(object)uiSprite, resourceId);
+			SetSpriteBySprite(spriteData, uiSprite, setSize, path, callback);
+		}, 102);
+		SetResourceId((UObject)(object)uiSprite, resourceId, LguiSpriteManager.Instance.CancelAsyncLoad);
 	}
 
 	public bool CancelSpriteLoad(UUISprite uiSprite)
@@ -1172,24 +1310,24 @@ public class UiImageSettingModule : UiResourceLoadModule
 		return CancelAndDeleteResource((UObject)(object)uiSprite);
 	}
 
-	[AsyncStateMachine(typeof(_003CSetSpriteAsync_003Ed__9))]
+	[AsyncStateMachine(typeof(_003CSetSpriteAsync_003Ed__11))]
 	public UniTask SetSpriteAsync(string path, UUISprite? uiSprite, bool setSize)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetSpriteAsync_003Ed__9 obj = default;
+		_003CSetSpriteAsync_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.uiSprite = uiSprite;
 		obj.setSize = setSize;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetSpriteAsync_003Ed__9>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetSpriteAsync_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSetSpriteTransitionByPath_003Ed__10))]
+	[AsyncStateMachine(typeof(_003CSetSpriteTransitionByPath_003Ed__12))]
 	public UniTask SetSpriteTransitionByPath(string path, UUISpriteTransition? uiSpriteTransition, EUISelectableSelectionState state = (EUISelectableSelectionState)5)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -1197,14 +1335,14 @@ public class UiImageSettingModule : UiResourceLoadModule
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetSpriteTransitionByPath_003Ed__10 obj = default;
+		_003CSetSpriteTransitionByPath_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.uiSpriteTransition = uiSpriteTransition;
 		obj.state = state;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetSpriteTransitionByPath_003Ed__10>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetSpriteTransitionByPath_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1224,7 +1362,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 			SetQualityIconByIdAsync(sprite, itemConfigData.QualityId, type, action);
 			return;
 		}
-		Log.Instance.Error((ELogModule)206, (ELogAuthor)64, $"GetItemConfigData with {itemId} results in null config data!", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)209, (ELogAuthor)64, $"GetItemConfigData with {itemId} results in null config data!", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private string GetQualityPath(UUISprite sprite, int qualityId, EQualityIconType type)
@@ -1250,7 +1388,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 		}
 		if (text2 == null)
 		{
-			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)text)));
+			Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)text)));
 			return "";
 		}
 		return text2;
@@ -1287,7 +1425,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "该界面不允许同步加载,Texture改为异步加载", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+			Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "该界面不允许同步加载,Texture改为异步加载", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 			SetTextureByPathAsync(path, uiTexture, callback);
 		}
 	}
@@ -1306,7 +1444,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 			{
 				if (image == null || !((UnrealObject)image).IsValid())
 				{
-					Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "设置Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)item)));
+					Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "设置Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)item)));
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1333,7 +1471,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 			{
 				if (image == null || !((UnrealObject)image).IsValid())
 				{
-					Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "设置RenderableMask Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)item)));
+					Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "设置RenderableMask Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)item)));
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1346,23 +1484,23 @@ public class UiImageSettingModule : UiResourceLoadModule
 		SetResourceId((UObject)(object)renderableMask, resourceId);
 	}
 
-	[AsyncStateMachine(typeof(_003CSetTextureAsync_003Ed__19))]
+	[AsyncStateMachine(typeof(_003CSetTextureAsync_003Ed__21))]
 	public UniTask SetTextureAsync(string path, UUITexture? uiTexture)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetTextureAsync_003Ed__19 obj = default;
+		_003CSetTextureAsync_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.uiTexture = uiTexture;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetTextureAsync_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetTextureAsync_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSetTextureTransitionByPath_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CSetTextureTransitionByPath_003Ed__22))]
 	public UniTask SetTextureTransitionByPath(string path, UUITextureTransitionComponent? uiTextureTransition, EUISelectableSelectionState state = (EUISelectableSelectionState)5)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -1370,18 +1508,18 @@ public class UiImageSettingModule : UiResourceLoadModule
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetTextureTransitionByPath_003Ed__20 obj = default;
+		_003CSetTextureTransitionByPath_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.uiTextureTransition = uiTextureTransition;
 		obj.state = state;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetTextureTransitionByPath_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetTextureTransitionByPath_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSetExtendToggleTextureTransitionByPath_003Ed__21))]
+	[AsyncStateMachine(typeof(_003CSetExtendToggleTextureTransitionByPath_003Ed__23))]
 	public UniTask SetExtendToggleTextureTransitionByPath(string path, UUIExtendToggleTextureTransition? uiExtendToggleTextureTransition, EToggleTransitionState state = (EToggleTransitionState)9)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -1389,47 +1527,47 @@ public class UiImageSettingModule : UiResourceLoadModule
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetExtendToggleTextureTransitionByPath_003Ed__21 obj = default;
+		_003CSetExtendToggleTextureTransitionByPath_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.uiExtendToggleTextureTransition = uiExtendToggleTextureTransition;
 		obj.state = state;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetExtendToggleTextureTransitionByPath_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetExtendToggleTextureTransitionByPath_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSetExtendToggleTextureTransitionGroupByPath_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CSetExtendToggleTextureTransitionGroupByPath_003Ed__24))]
 	public UniTask SetExtendToggleTextureTransitionGroupByPath(string path, UUIExtendToggleTextureTransition? uiExtendToggleTextureTransition, EToggleTransitionState[] states)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetExtendToggleTextureTransitionGroupByPath_003Ed__22 obj = default;
+		_003CSetExtendToggleTextureTransitionGroupByPath_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.uiExtendToggleTextureTransition = uiExtendToggleTextureTransition;
 		obj.states = states;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetExtendToggleTextureTransitionGroupByPath_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetExtendToggleTextureTransitionGroupByPath_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSetTextureCustomMaterialAsync_003Ed__23))]
+	[AsyncStateMachine(typeof(_003CSetTextureCustomMaterialAsync_003Ed__25))]
 	public UniTask SetTextureCustomMaterialAsync(string materialPath, UUITexture? uiTexture)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetTextureCustomMaterialAsync_003Ed__23 obj = default;
+		_003CSetTextureCustomMaterialAsync_003Ed__25 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.materialPath = materialPath;
 		obj.uiTexture = uiTexture;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetTextureCustomMaterialAsync_003Ed__23>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetTextureCustomMaterialAsync_003Ed__25>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1451,38 +1589,56 @@ public class UiImageSettingModule : UiResourceLoadModule
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetExtendToggleSpriteTransitionByPath_003Ed__25))]
+	[AsyncStateMachine(typeof(_003CSetExtendToggleSpriteTransitionByPath_003Ed__27))]
 	public UniTask SetExtendToggleSpriteTransitionByPath(string path, UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition, EToggleTransitionState[] stateList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetExtendToggleSpriteTransitionByPath_003Ed__25 obj = default;
+		_003CSetExtendToggleSpriteTransitionByPath_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.uiExtendToggleSpriteTransition = uiExtendToggleSpriteTransition;
 		obj.stateList = stateList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetExtendToggleSpriteTransitionByPath_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetExtendToggleSpriteTransitionByPath_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadUiTransitionAsync_003Ed__26<>))]
-	private unsafe UniTask<TAsset?> LoadUiTransitionAsync<TAsset>(UObject transition, string path, int[] stateKeys, int maxStateKey) where TAsset : UObject
+	[AsyncStateMachine(typeof(_003CLoadUiSpriteTransitionAsync_003Ed__28))]
+	private UniTask<ULGUISpriteData_BaseObject?> LoadUiSpriteTransitionAsync(UObject transition, string path, int[] stateKeys, int maxStateKey)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadUiTransitionAsync_003Ed__26<TAsset> obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<TAsset>.Create();
+		_003CLoadUiSpriteTransitionAsync_003Ed__28 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ULGUISpriteData_BaseObject>.Create();
 		obj._003C_003E4__this = this;
 		obj.transition = transition;
 		obj.path = path;
 		obj.stateKeys = stateKeys;
 		obj.maxStateKey = maxStateKey;
 		obj._003C_003E1__state = -1;
-		((AsyncUniTaskMethodBuilder<_003CLoadUiTransitionAsync_003Ed__26<TAsset>>*)(&obj._003C_003Et__builder))->Start<_003CLoadUiTransitionAsync_003Ed__26<TAsset>>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadUiSpriteTransitionAsync_003Ed__28>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CLoadUiTextureTransitionAsync_003Ed__29))]
+	private UniTask<UTexture?> LoadUiTextureTransitionAsync(UObject transition, string path, int[] stateKeys, int maxStateKey)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadUiTextureTransitionAsync_003Ed__29 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UTexture>.Create();
+		obj._003C_003E4__this = this;
+		obj.transition = transition;
+		obj.path = path;
+		obj.stateKeys = stateKeys;
+		obj.maxStateKey = maxStateKey;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CLoadUiTextureTransitionAsync_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1535,11 +1691,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 			PendingUiTransitionLoad pendingUiTransitionLoad = value[num];
 			if (StatesOverlap(pendingUiTransitionLoad.StateKeys, pendingUiTransitionLoad.MaxStateKey, newStateKeys, maxStateKey))
 			{
-				pendingUiTransitionLoad.Cancelled = true;
-				if (pendingUiTransitionLoad.ResourceId != -1)
-				{
-					ResourceSystem.Instance.CancelAsyncLoad(pendingUiTransitionLoad.ResourceId);
-				}
+				pendingUiTransitionLoad.CancelLoad();
 				value.RemoveAt(num);
 			}
 		}
@@ -1608,19 +1760,19 @@ public class UiImageSettingModule : UiResourceLoadModule
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetItemIconTextureAsync_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CSetItemIconTextureAsync_003Ed__38))]
 	public UniTask SetItemIconTextureAsync(UUITexture texture, int itemId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetItemIconTextureAsync_003Ed__35 obj = default;
+		_003CSetItemIconTextureAsync_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.texture = texture;
 		obj.itemId = itemId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetItemIconTextureAsync_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetItemIconTextureAsync_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1775,7 +1927,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 			{
 				if (image == null || !((UnrealObject)image).IsValid())
 				{
-					Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "设置Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
+					Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "设置Texture失败，图片加载失败", new ReadOnlySpan<(string, object)>(("图片路径", (object)path)));
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -1800,7 +1952,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "该界面不允许同步加载,Texture改为异步加载", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+				Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "该界面不允许同步加载,Texture改为异步加载", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 				SetNiagaraTextureAsync(iconPath, niagara, emitterName, variableName, callback);
 			}
 		}
@@ -1822,11 +1974,7 @@ public class UiImageSettingModule : UiResourceLoadModule
 		{
 			foreach (PendingUiTransitionLoad item in value)
 			{
-				item.Cancelled = true;
-				if (item.ResourceId != -1)
-				{
-					ResourceSystem.Instance.CancelAsyncLoad(item.ResourceId);
-				}
+				item.CancelLoad();
 			}
 		}
 		PendingUiTransitionLoadMap.Clear();

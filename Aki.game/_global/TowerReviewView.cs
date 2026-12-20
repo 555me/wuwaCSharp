@@ -187,7 +187,7 @@ public class TowerReviewView : UiViewBase
 			Nullable config = ConfigTowerQuickPassById.GetConfig(quickPassId, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Error((ELogModule)171, (ELogAuthor)44, "TowerReviewView: QuickPass config not found", new ReadOnlySpan<(string, object)>(("QuickPassId", (object)quickPassId)));
+				Log.Instance.Error((ELogModule)174, (ELogAuthor)44, "TowerReviewView: QuickPass config not found", new ReadOnlySpan<(string, object)>(("QuickPassId", (object)quickPassId)));
 			}
 			else
 			{

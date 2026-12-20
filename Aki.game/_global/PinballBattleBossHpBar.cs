@@ -122,7 +122,7 @@ public class PinballBattleBossHpBar : UiPanelBase
 		AKSC_Entity val = ((obj != null && obj.KscEntities.TryGetValue(entityId, out KscEntityHandle value)) ? value : null)?.KscEntity;
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, "未根据ksc实体id找到指定Ksc实体，无法绑定Boss血条！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, "未根据ksc实体id找到指定Ksc实体，无法绑定Boss血条！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EntityId = entityId;

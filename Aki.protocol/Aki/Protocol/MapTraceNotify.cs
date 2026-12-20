@@ -11,7 +11,7 @@ public sealed class MapTraceNotify : IMessage<MapTraceNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdFieldNumber = 8;
+	public const int MarkIdFieldNumber = 5;
 
 	private int markId_;
 
@@ -126,7 +126,7 @@ public sealed class MapTraceNotify : IMessage<MapTraceNotify>, IMessage, IEquata
 	{
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(MarkId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MapTraceNotify : IMessage<MapTraceNotify>, IMessage, IEquata
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -9,7 +9,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Roguelike;
 
-public class BlackFlowerRewardPreviewListItem : UiPanelBase, IGridProxy<TLevelDropReward>
+public class BlackFlowerRewardPreviewListItem : UiPanelBase, IGridProxy<TLevelDropReward>, IGridProxy
 {
 	private class EComponents
 	{
@@ -24,7 +24,7 @@ public class BlackFlowerRewardPreviewListItem : UiPanelBase, IGridProxy<TLevelDr
 
 	private int DropId;
 
-	public IScrollViewDelegate<IGridProxy<TLevelDropReward>, TLevelDropReward>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

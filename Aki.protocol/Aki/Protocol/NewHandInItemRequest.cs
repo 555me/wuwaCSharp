@@ -12,12 +12,12 @@ public sealed class NewHandInItemRequest : IMessage<NewHandInItemRequest>, IMess
 	public enum HandInfosOneofCase
 	{
 		None = 0,
-		ProjectionMachine = 8
+		ProjectionMachine = 12
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int ProjectionMachineFieldNumber = 8;
+	public const int ProjectionMachineFieldNumber = 12;
 
 	private object handInfos_;
 
@@ -159,7 +159,7 @@ public sealed class NewHandInItemRequest : IMessage<NewHandInItemRequest>, IMess
 	{
 		if (handInfosCase_ == HandInfosOneofCase.ProjectionMachine)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)ProjectionMachine);
 		}
 		if (_unknownFields != null)
@@ -217,7 +217,7 @@ public sealed class NewHandInItemRequest : IMessage<NewHandInItemRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

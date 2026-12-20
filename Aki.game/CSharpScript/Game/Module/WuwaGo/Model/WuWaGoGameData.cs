@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -217,7 +216,7 @@ public class WuWaGoGameData
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "V格缺少AttachedGridCenter,将回退到几何反推", new ReadOnlySpan<(string, object)>(("position", (object)grid.Position)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "V格缺少AttachedGridCenter,将回退到几何反推", new ReadOnlySpan<(string, object)>(("position", (object)grid.Position)));
 				}
 			}
 			AddGrid((IVector)(object)grid.Position, grid.GridShape, grid.GridLinkData, null, (IVector?)(object)localRotation, attachedCubeCoordinate);
@@ -322,19 +321,19 @@ public class WuWaGoGameData
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(pbDataId);
 		if (completeEntityData == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "找不到玩法引用的实体配置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "找不到玩法引用的实体配置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 			return null;
 		}
 		ITransform transform = completeEntityData.Transform;
 		if (transform == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "找不到玩法引用的实体的Transform", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "找不到玩法引用的实体的Transform", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 			return null;
 		}
 		WuWaGoComponent component = TdUtils.GetComponent<WuWaGoComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)190);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "找不到玩法引用的实体的WuWaGoComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "找不到玩法引用的实体的WuWaGoComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 			return null;
 		}
 		IWuWaGoEntityBase wuWaGoEntity = component.WuWaGoEntity;
@@ -355,7 +354,7 @@ public class WuWaGoGameData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("pbDataId", pbDataId);
 			buffer[1] = ("coordinate", ((object)val3).ToString());
-			instance.Error((ELogModule)348, (ELogAuthor)19, "实体坐标不合法，无法推断Shape", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)351, (ELogAuthor)19, "实体坐标不合法，无法推断Shape", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		Vector val5 = Vector.Create();
@@ -550,7 +549,7 @@ public class WuWaGoGameData
 			}
 			if (wuWaGoRole == null)
 			{
-				Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "角色创建失败", new ReadOnlySpan<(string, object)>(("type", (object)roleConfig.RoleType)));
+				Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "角色创建失败", new ReadOnlySpan<(string, object)>(("type", (object)roleConfig.RoleType)));
 				continue;
 			}
 			AllRoles.Add(wuWaGoRole);
@@ -562,7 +561,7 @@ public class WuWaGoGameData
 	{
 		if (role == MainControlRole)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "RemoveRole：禁止通过此接口移除主控角色", new ReadOnlySpan<(string, object)>(("id", (object)role.Id)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "RemoveRole：禁止通过此接口移除主控角色", new ReadOnlySpan<(string, object)>(("id", (object)role.Id)));
 			return;
 		}
 		WuWaGoGrid valueOrDefault = Girds.GetValueOrDefault(WuWaGoUtil.GetCoordinateKeyByVector(role.Coordinate));
@@ -677,7 +676,7 @@ public class WuWaGoGameData
 				buffer[1] = ("pbDataId", entity.EntityPbDataId);
 				buffer[2] = ("from", ((object)grid.Coordinate).ToString());
 				buffer[3] = ("to", ((object)initialCoordinate).ToString());
-				instance.Error((ELogModule)348, (ELogAuthor)19, "移动板初始位置与已有Grid冲突，跳过初始坐标同步", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)351, (ELogAuthor)19, "移动板初始位置与已有Grid冲突，跳过初始坐标同步", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -689,7 +688,7 @@ public class WuWaGoGameData
 				buffer2[1] = ("pbDataId", entity.EntityPbDataId);
 				buffer2[2] = ("from", coordinateKeyByVector);
 				buffer2[3] = ("to", coordinateKeyByVector2);
-				instance2.Info((ELogModule)348, (ELogAuthor)19, "移动板初始坐标已对齐到MoveData配置", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)351, (ELogAuthor)19, "移动板初始坐标已对齐到MoveData配置", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}
@@ -779,20 +778,22 @@ public class WuWaGoGameData
 
 	private void CollectValidLinkedPbDataIds(IReadOnlyList<ActionInfo> actionList, EWuWaGoEntityType entityType, HashSet<int> linkedPbDataIds)
 	{
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		foreach (ActionInfo action in actionList)
 		{
-			if (!(((object)action.Params).GetType().GetField("EntityIds")?.GetValue(action.Params) is List<int> { Count: not 0 } list))
+			ActionParams val = action.Params;
+			IChangeEntityStateBatchDirectly val2 = (IChangeEntityStateBatchDirectly)(object)((val is IChangeEntityStateBatchDirectly) ? val : null);
+			if (val2 == null || val2.EntityIds == null || val2.EntityIds.Count == 0)
 			{
 				continue;
 			}
-			foreach (int item in list)
+			foreach (int entityId in val2.EntityIds)
 			{
-				WuWaGoGameplayEntityBase? gameplayEntityByPbDataId = GetGameplayEntityByPbDataId(item);
+				WuWaGoGameplayEntityBase? gameplayEntityByPbDataId = GetGameplayEntityByPbDataId(entityId);
 				if (gameplayEntityByPbDataId != null && gameplayEntityByPbDataId.EntityType == entityType)
 				{
-					linkedPbDataIds.Add(item);
+					linkedPbDataIds.Add(entityId);
 				}
 			}
 		}
@@ -876,7 +877,7 @@ public class WuWaGoGameData
 						buffer[0] = ("groupRootPbDataId", num);
 						buffer[1] = ("pbDataId", groupMember);
 						buffer[2] = ("state", eGameplayEntityState);
-						instance.Warn((ELogModule)348, (ELogAuthor)19, "联通拉杆行为列表不一致，将以触发源配置为准", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)351, (ELogAuthor)19, "联通拉杆行为列表不一致，将以触发源配置为准", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 			}
@@ -903,7 +904,7 @@ public class WuWaGoGameData
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("groupRootPbDataId", num);
 					buffer[1] = ("pbDataId", groupMember);
-					instance.Warn((ELogModule)348, (ELogAuthor)19, "联通压力板进入行为列表不一致，将以触发源配置为准", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)351, (ELogAuthor)19, "联通压力板进入行为列表不一致，将以触发源配置为准", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				if (GetFilteredActionListSignature(wuWaGoPressureTriggerEntity2.ExitActionList, linkedGameplayEntityGroupSetByRootPbDataId) != filteredActionListSignature2)
 				{
@@ -911,7 +912,7 @@ public class WuWaGoGameData
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("groupRootPbDataId", num);
 					buffer2[1] = ("pbDataId", groupMember);
-					instance2.Warn((ELogModule)348, (ELogAuthor)19, "联通压力板离开行为列表不一致，将以触发源配置为准", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Warn((ELogModule)351, (ELogAuthor)19, "联通压力板离开行为列表不一致，将以触发源配置为准", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 			}
 		}
@@ -951,61 +952,49 @@ public class WuWaGoGameData
 
 	private IReadOnlyList<ActionInfo> FilterLinkedGameplayEntityActionListByGroupSet(IReadOnlyList<ActionInfo> actionList, IReadOnlySet<int> linkedGroupSet)
 	{
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0169: Expected Obj, but got Unknown
-		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017a: Expected Obj, but got Unknown
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Expected Obj, but got Unknown
 		bool flag = false;
 		List<ActionInfo> list = new List<ActionInfo>();
 		foreach (ActionInfo action in actionList)
 		{
-			FieldInfo field = ((object)action.Params).GetType().GetField("EntityIds");
-			if (field?.GetValue(action.Params) is List<int> { Count: not 0 } list2)
+			ActionParams val = action.Params;
+			IChangeEntityStateBatchDirectly val2 = (IChangeEntityStateBatchDirectly)(object)((val is IChangeEntityStateBatchDirectly) ? val : null);
+			if (val2 == null || val2.EntityIds == null || val2.EntityIds.Count == 0)
 			{
-				List<int> list3 = new List<int>();
-				foreach (int item in list2)
+				list.Add(action);
+				continue;
+			}
+			List<int> list2 = new List<int>();
+			foreach (int entityId in val2.EntityIds)
+			{
+				if (!linkedGroupSet.Contains(entityId))
 				{
-					if (!linkedGroupSet.Contains(item))
-					{
-						list3.Add(item);
-					}
+					list2.Add(entityId);
 				}
-				if (list3.Count == list2.Count)
-				{
-					list.Add(action);
-					continue;
-				}
-				flag = true;
-				if (list3.Count == 0)
-				{
-					continue;
-				}
-				object obj = Activator.CreateInstance(((object)action.Params).GetType());
-				if (obj != null)
-				{
-					FieldInfo[] fields = ((object)action.Params).GetType().GetFields();
-					foreach (FieldInfo fieldInfo in fields)
-					{
-						fieldInfo.SetValue(obj, fieldInfo.GetValue(action.Params));
-					}
-					field?.SetValue(obj, list3);
-				}
+			}
+			if (list2.Count == val2.EntityIds.Count)
+			{
+				list.Add(action);
+				continue;
+			}
+			flag = true;
+			if (list2.Count != 0)
+			{
+				IChangeEntityStateBatchDirectly_SetValue val3 = val2.ToSetValue();
+				val3.EntityIds = list2;
 				list.Add(new ActionInfo
 				{
 					Name = action.Name,
 					Async = action.Async,
-					Params = (ActionParams)obj,
+					Params = (ActionParams)(object)IChangeEntityStateBatchDirectly.CreateFromSetValue(val3),
 					ActionId = action.ActionId
 				});
-			}
-			else
-			{
-				list.Add(action);
 			}
 		}
 		if (!flag)
@@ -1103,7 +1092,7 @@ public class WuWaGoGameData
 			buffer[1] = ("coordinate", ((object)grid.Coordinate).ToString());
 			buffer[2] = ("entityType", entityType);
 			buffer[3] = ("pbDataIds", string.Join(",", list2));
-			instance.Error((ELogModule)348, (ELogAuthor)19, "同一格子存在多个同类型机关，按首个命中处理", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)351, (ELogAuthor)19, "同一格子存在多个同类型机关，按首个命中处理", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return list[0];
 	}

@@ -29,7 +29,8 @@ public static class MarkItemDataUtil
 		[(ENUMS)12] = EMarkType.HonamiScan,
 		[(ENUMS)13] = EMarkType.HonamiScanItem,
 		[(ENUMS)14] = EMarkType.SoundBox,
-		[(ENUMS)15] = EMarkType.SoundBox
+		[(ENUMS)15] = EMarkType.SoundBox,
+		[(ENUMS)16] = EMarkType.SoundBox
 	};
 
 	public static EMarkType TransformMarkTypeToClient(int markType)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using CSharpScript.Core.Common;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -17,11 +18,13 @@ public class BattleUiPool
 		public string ResourceId { get; init; } = string.Empty;
 
 		public int PreloadCount { get; init; }
+
+		public int PreloadCountForLowMemory { get; init; }
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInit_003Ed__16 : IAsyncStateMachine
+	private struct _003CInit_003Ed__17 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -33,15 +36,15 @@ public class BattleUiPool
 
 		private void MoveNext()
 		{
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattleUiPool battleUiPool = _003C_003E4__this;
 			bool result;
@@ -53,7 +56,7 @@ public class BattleUiPool
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0084;
+					goto IL_0094;
 				}
 				if (battleUiPool.Inited)
 				{
@@ -61,6 +64,7 @@ public class BattleUiPool
 				}
 				else
 				{
+					battleUiPool.LowMemoryDevice = Info.Instance.IsLowMemoryDevice;
 					if (battleUiPool.InitRoot())
 					{
 						val = battleUiPool.PreloadAllActor().GetAwaiter();
@@ -68,15 +72,15 @@ public class BattleUiPool
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInit_003Ed__16>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInit_003Ed__17>(ref val, ref this);
 							return;
 						}
-						goto IL_0084;
+						goto IL_0094;
 					}
 					result = false;
 				}
 				goto end_IL_000e;
-				IL_0084:
+				IL_0094:
 				val.GetResult();
 				battleUiPool.Inited = true;
 				result = true;
@@ -113,7 +117,7 @@ public class BattleUiPool
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadActor_003Ed__36 : IAsyncStateMachine
+	private struct _003CLoadActor_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -158,7 +162,7 @@ public class BattleUiPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadActor_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadActor_003Ed__37>(ref val, ref this);
 						return;
 					}
 					goto IL_00aa;
@@ -220,7 +224,7 @@ public class BattleUiPool
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadActorNoCache_003Ed__35 : IAsyncStateMachine
+	private struct _003CLoadActorNoCache_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -258,7 +262,7 @@ public class BattleUiPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadActorNoCache_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadActorNoCache_003Ed__36>(ref val, ref this);
 						return;
 					}
 				}
@@ -310,7 +314,7 @@ public class BattleUiPool
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadSingleActorByPath_003Ed__39 : IAsyncStateMachine
+	private struct _003CLoadSingleActorByPath_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -357,7 +361,7 @@ public class BattleUiPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadSingleActorByPath_003Ed__39>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadSingleActorByPath_003Ed__40>(ref val, ref this);
 						return;
 					}
 					goto IL_00b9;
@@ -410,7 +414,7 @@ public class BattleUiPool
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadActor_003Ed__19 : IAsyncStateMachine
+	private struct _003CPreloadActor_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -449,7 +453,7 @@ public class BattleUiPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CPreloadActor_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CPreloadActor_003Ed__20>(ref val, ref this);
 						return;
 					}
 				}
@@ -474,7 +478,12 @@ public class BattleUiPool
 						ExistMulti = (config.PreloadCount > 0)
 					};
 					List<AActor> list = new List<AActor> { result };
-					for (int i = 0; i < config.PreloadCount; i++)
+					int num2 = config.PreloadCount;
+					if (battleUiPool.LowMemoryDevice && config.PreloadCountForLowMemory > 0)
+					{
+						num2 = config.PreloadCountForLowMemory;
+					}
+					for (int i = 0; i < num2; i++)
 					{
 						AActor item = LguiUtil.Instance.DuplicateActor(result, (USceneComponent?)(object)parentItem);
 						list.Add(item);
@@ -516,7 +525,7 @@ public class BattleUiPool
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadAllActor_003Ed__18 : IAsyncStateMachine
+	private struct _003CPreloadAllActor_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -580,7 +589,7 @@ public class BattleUiPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CPreloadAllActor_003Ed__18>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CPreloadAllActor_003Ed__19>(ref val, ref this);
 						return;
 					}
 				}
@@ -624,7 +633,7 @@ public class BattleUiPool
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadSingleActorByPath_003Ed__41 : IAsyncStateMachine
+	private struct _003CPreloadSingleActorByPath_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -662,7 +671,7 @@ public class BattleUiPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CPreloadSingleActorByPath_003Ed__41>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CPreloadSingleActorByPath_003Ed__42>(ref val, ref this);
 						return;
 					}
 				}
@@ -726,7 +735,8 @@ public class BattleUiPool
 	private readonly PreLoadConfig buffItemConfig = new PreLoadConfig
 	{
 		ResourceId = "UiItem_BuffItem_Prefab",
-		PreloadCount = 5
+		PreloadCount = 30,
+		PreloadCountForLowMemory = 5
 	};
 
 	private readonly PreLoadConfig environmentItemConfig = new PreLoadConfig
@@ -755,6 +765,8 @@ public class BattleUiPool
 
 	private bool Inited;
 
+	private bool LowMemoryDevice;
+
 	private UUIItem? WorldRoot;
 
 	private UUIItem? PoolRoot;
@@ -763,17 +775,17 @@ public class BattleUiPool
 
 	private UUIItem? DamageViewRoot;
 
-	[AsyncStateMachine(typeof(_003CInit_003Ed__16))]
+	[AsyncStateMachine(typeof(_003CInit_003Ed__17))]
 	public UniTask<bool> Init()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInit_003Ed__16 obj = default;
+		_003CInit_003Ed__17 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInit_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInit_003Ed__17>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -804,33 +816,33 @@ public class BattleUiPool
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadAllActor_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CPreloadAllActor_003Ed__19))]
 	private UniTask<bool> PreloadAllActor()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadAllActor_003Ed__18 obj = default;
+		_003CPreloadAllActor_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadAllActor_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadAllActor_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadActor_003Ed__19))]
+	[AsyncStateMachine(typeof(_003CPreloadActor_003Ed__20))]
 	private UniTask<bool> PreloadActor(IPreLoad config, UUIItem parentItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadActor_003Ed__19 obj = default;
+		_003CPreloadActor_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.config = config;
 		obj.parentItem = parentItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadActor_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadActor_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1009,35 +1021,35 @@ public class BattleUiPool
 		return RecycleActor(weaknessItemConfig.ResourceId, actor, resetParent: true);
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadActorNoCache_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CLoadActorNoCache_003Ed__36))]
 	public UniTask<AActor?> LoadActorNoCache(string path, UUIItem parentItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadActorNoCache_003Ed__35 obj = default;
+		_003CLoadActorNoCache_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<AActor>.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.parentItem = parentItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadActorNoCache_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadActorNoCache_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadActor_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CLoadActor_003Ed__37))]
 	public UniTask<AActor?> LoadActor(string path, USceneComponent parentItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadActor_003Ed__36 obj = default;
+		_003CLoadActor_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<AActor>.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.parentItem = parentItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadActor_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadActor_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1077,19 +1089,19 @@ public class BattleUiPool
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSingleActorByPath_003Ed__39))]
+	[AsyncStateMachine(typeof(_003CLoadSingleActorByPath_003Ed__40))]
 	public UniTask<AActor?> LoadSingleActorByPath(string path, UUIItem parentItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSingleActorByPath_003Ed__39 obj = default;
+		_003CLoadSingleActorByPath_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<AActor>.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.parentItem = parentItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSingleActorByPath_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadSingleActorByPath_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1110,19 +1122,19 @@ public class BattleUiPool
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadSingleActorByPath_003Ed__41))]
+	[AsyncStateMachine(typeof(_003CPreloadSingleActorByPath_003Ed__42))]
 	public UniTask<bool> PreloadSingleActorByPath(string path, UUIItem parentItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadSingleActorByPath_003Ed__41 obj = default;
+		_003CPreloadSingleActorByPath_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.parentItem = parentItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadSingleActorByPath_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadSingleActorByPath_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1155,7 +1167,7 @@ public class BattleUiPool
 		span[num2] = new PreLoadConfig
 		{
 			ResourceId = "UiItem_LittleMonsterState_Prefab",
-			PreloadCount = 6
+			PreloadCount = 7
 		};
 		num2++;
 		span[num2] = new PreLoadConfig

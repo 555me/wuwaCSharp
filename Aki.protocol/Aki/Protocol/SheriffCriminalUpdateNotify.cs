@@ -13,9 +13,9 @@ public sealed class SheriffCriminalUpdateNotify : IMessage<SheriffCriminalUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CriminalInfosFieldNumber = 11;
+	public const int CriminalInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<SheriffCriminalInfo> _repeated_criminalInfos_codec = FieldCodec.ForMessage<SheriffCriminalInfo>(90u, SheriffCriminalInfo.Parser);
+	private static readonly FieldCodec<SheriffCriminalInfo> _repeated_criminalInfos_codec = FieldCodec.ForMessage<SheriffCriminalInfo>(34u, SheriffCriminalInfo.Parser);
 
 	private readonly RepeatedField<SheriffCriminalInfo> criminalInfos_ = new RepeatedField<SheriffCriminalInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SheriffCriminalUpdateNotify : IMessage<SheriffCriminalUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -11,11 +11,11 @@ public sealed class LowMemoryChangeSceneStartNotify : IMessage<LowMemoryChangeSc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsSwitchHLODFieldNumber = 2;
+	public const int IsSwitchHLODFieldNumber = 3;
 
 	private bool isSwitchHLOD_;
 
-	public const int AssignLoadingBackgroundImagePathFieldNumber = 4;
+	public const int AssignLoadingBackgroundImagePathFieldNumber = 5;
 
 	private string assignLoadingBackgroundImagePath_ = "";
 
@@ -153,12 +153,12 @@ public sealed class LowMemoryChangeSceneStartNotify : IMessage<LowMemoryChangeSc
 	{
 		if (IsSwitchHLOD)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsSwitchHLOD);
 		}
 		if (AssignLoadingBackgroundImagePath.Length != 0)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)42);
 			output.WriteString(AssignLoadingBackgroundImagePath);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class LowMemoryChangeSceneStartNotify : IMessage<LowMemoryChangeSc
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				IsSwitchHLOD = input.ReadBool();
 				break;
-			case 34u:
+			case 42u:
 				AssignLoadingBackgroundImagePath = input.ReadString();
 				break;
 			}

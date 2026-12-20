@@ -90,7 +90,7 @@ public class DangoBrawlDamageReporter
 				buffer[0] = ("source", evt.Source);
 				buffer[1] = ("uiDamageConfigId", uIDamageConfig);
 				buffer[2] = ("targetFighterUid", evt.TargetFighterUid);
-				instance.Error((ELogModule)345, (ELogAuthor)78, "[DispatchDamageText] 配置了 UI 飘字(UIDamageConfig!=0) 但来源无道具 UID(SourceItemUid=0)", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)348, (ELogAuthor)78, "[DispatchDamageText] 配置了 UI 飘字(UIDamageConfig!=0) 但来源无道具 UID(SourceItemUid=0)", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -139,7 +139,7 @@ public class DangoBrawlDamageReporter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ownerFighterUid", ownerFighterUid);
 			buffer[1] = ("effectId", effectId);
-			instance.Warn((ELogModule)345, (ELogAuthor)78, "[ReportEffectShow] Effect 配置查不到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)348, (ELogAuthor)78, "[ReportEffectShow] Effect 配置查不到", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		DangoBrawlEffect value = effectConfigById.Value;
@@ -154,7 +154,7 @@ public class DangoBrawlDamageReporter
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("ownerFighterUid", ownerFighterUid);
 				buffer2[1] = ("effectId", effectId);
-				instance3.Warn((ELogModule)345, (ELogAuthor)78, "[ReportEffectShow] DamageShow 配置查不到", (ReadOnlySpan<(string, object)>)buffer2);
+				instance3.Warn((ELogModule)348, (ELogAuthor)78, "[ReportEffectShow] DamageShow 配置查不到", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{

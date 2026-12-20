@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct AxisRevert : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, int>? RevertInfoCache;
+	private Dictionary<string, int>? RevertInfoCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -146,13 +145,7 @@ public struct AxisRevert : IFlatbufferObject
 	{
 		if (RevertInfoCache == null)
 		{
-			RevertInfoCache = RevertInfoIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			RevertInfoCache = RevertInfoIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, int> GetRevertInfoFrozenDict()
-	{
-		EnsureRevertInfoCacheIfNeeded();
-		return RevertInfoCache;
 	}
 }

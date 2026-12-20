@@ -354,7 +354,7 @@ public class MonthCardView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CQueryProductPriceAndRefresh_003Ed__25 : IAsyncStateMachine
+	private struct _003CQueryProductPriceAndRefresh_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -396,7 +396,7 @@ public class MonthCardView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CQueryProductPriceAndRefresh_003Ed__25>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CQueryProductPriceAndRefresh_003Ed__26>(ref val, ref this);
 						return;
 					}
 					goto IL_00a8;
@@ -521,7 +521,7 @@ public class MonthCardView : UiTabViewBase
 	protected override void OnBeforeShow()
 	{
 		RefreshView();
-		CheckIfNeedShowPlayStationStoreIcon((ESdkDialogResult)0);
+		CheckIfNeedShowPlayStationStoreIcon();
 	}
 
 	protected override void OnStart()
@@ -635,16 +635,21 @@ public class MonthCardView : UiTabViewBase
 	protected override void AddEventListener()
 	{
 		EventSystem.Instance.Add(EEventName.ReceiveMonthCardDataEvent, (Action)OnReceiveMonthCardData);
-		EventSystem.Instance.Add<ESdkDialogResult>(EEventName.SdkPayEnd, CheckIfNeedShowPlayStationStoreIcon);
+		EventSystem.Instance.Add<ESdkDialogResult>(EEventName.SdkPayEnd, OnSdkPayEnd);
 	}
 
 	protected override void RemoveEventListener()
 	{
 		EventSystem.Instance.Remove(EEventName.ReceiveMonthCardDataEvent, (Action)OnReceiveMonthCardData);
-		EventSystem.Instance.Remove(EEventName.SdkPayEnd, (Delegate)new _003C_003Ef__AnonymousDelegate2<ESdkDialogResult>(CheckIfNeedShowPlayStationStoreIcon));
+		EventSystem.Instance.Remove<ESdkDialogResult>(EEventName.SdkPayEnd, OnSdkPayEnd);
 	}
 
-	private void CheckIfNeedShowPlayStationStoreIcon(ESdkDialogResult eSdkDialogResult = (ESdkDialogResult)0)
+	private void OnSdkPayEnd(ESdkDialogResult _)
+	{
+		CheckIfNeedShowPlayStationStoreIcon();
+	}
+
+	private void CheckIfNeedShowPlayStationStoreIcon()
 	{
 		PlatformSdkNew platformSdk = PlatformSdkManagerNew.Instance.GetPlatformSdk();
 		if (platformSdk != null)
@@ -661,17 +666,17 @@ public class MonthCardView : UiTabViewBase
 		UniTaskExtensions.Forget(QueryProductPriceAndRefresh());
 	}
 
-	[AsyncStateMachine(typeof(_003CQueryProductPriceAndRefresh_003Ed__25))]
+	[AsyncStateMachine(typeof(_003CQueryProductPriceAndRefresh_003Ed__26))]
 	private UniTask QueryProductPriceAndRefresh()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CQueryProductPriceAndRefresh_003Ed__25 obj = default;
+		_003CQueryProductPriceAndRefresh_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CQueryProductPriceAndRefresh_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003CQueryProductPriceAndRefresh_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

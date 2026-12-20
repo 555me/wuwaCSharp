@@ -17,23 +17,23 @@ public class UiCameraActorDisplayComponent : UiCameraComponent
 		WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
 		if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
 		{
-			Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "Ui镜头隐藏玩家Actor失败，找不到当前玩家Entity", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "Ui镜头隐藏玩家Actor失败，找不到当前玩家Entity", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (PlayerDisableHandles.ContainsKey(((ObjectBase)worldEntity).Id))
 		{
-			Log.Instance.Info((ELogModule)67, (ELogAuthor)59, "Ui镜头已经隐藏过当前玩家Actor", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)worldEntity).Id)));
+			Log.Instance.Info((ELogModule)69, (ELogAuthor)59, "Ui镜头已经隐藏过当前玩家Actor", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)worldEntity).Id)));
 			return;
 		}
 		BaseActorComponent component = ((Entity)worldEntity).GetComponent<BaseActorComponent>();
 		if (component != null)
 		{
 			PlayerDisableHandles.Add(((ObjectBase)worldEntity).Id, component.DisableActor("UiCameraActorDisplayComponent.DisablePlayerActor"));
-			Log.Instance.Info((ELogModule)67, (ELogAuthor)59, "Ui镜头隐藏玩家Actor", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)worldEntity).Id)));
+			Log.Instance.Info((ELogModule)69, (ELogAuthor)59, "Ui镜头隐藏玩家Actor", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)worldEntity).Id)));
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "Ui镜头隐藏玩家Actor失败，找不到BaseActorComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)worldEntity).Id)));
+			Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "Ui镜头隐藏玩家Actor失败，找不到BaseActorComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)worldEntity).Id)));
 		}
 	}
 
@@ -49,7 +49,7 @@ public class UiCameraActorDisplayComponent : UiCameraComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", num3);
 				buffer[1] = ("DisableHandleId", num4);
-				instance.Warn((ELogModule)67, (ELogAuthor)59, "Ui镜头恢复玩家Actor失败，找不到BaseActorComponent", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)69, (ELogAuthor)59, "Ui镜头恢复玩家Actor失败，找不到BaseActorComponent", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -58,7 +58,7 @@ public class UiCameraActorDisplayComponent : UiCameraComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("EntityId", num3);
 				buffer2[1] = ("DisableHandleId", num4);
-				instance2.Info((ELogModule)67, (ELogAuthor)59, "Ui镜头在清理表现时显示玩家Actor", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)69, (ELogAuthor)59, "Ui镜头在清理表现时显示玩家Actor", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 		PlayerDisableHandles.Clear();
@@ -90,7 +90,7 @@ public class UiCameraActorDisplayComponent : UiCameraComponent
 				buffer[0] = ("EntityId", ((ObjectBase)worldEntity).Id);
 				buffer[1] = ("Position", position);
 				buffer[2] = ("CustomEntityId", num);
-				instance.Info((ELogModule)67, (ELogAuthor)59, "Ui镜头隐藏玩家伴生物", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)69, (ELogAuthor)59, "Ui镜头隐藏玩家伴生物", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -135,7 +135,7 @@ public class UiCameraActorDisplayComponent : UiCameraComponent
 						buffer[0] = ("EntityId", num);
 						buffer[1] = ("Position", num2);
 						buffer[2] = ("CustomEntityId", num3);
-						instance.Warn((ELogModule)67, (ELogAuthor)59, "Ui镜头恢复玩家伴生物失败，找不到BaseActorComponent", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)69, (ELogAuthor)59, "Ui镜头恢复玩家伴生物失败，找不到BaseActorComponent", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{
@@ -145,7 +145,7 @@ public class UiCameraActorDisplayComponent : UiCameraComponent
 						buffer2[0] = ("EntityId", num);
 						buffer2[1] = ("Position", num2);
 						buffer2[2] = ("CustomEntityId", num3);
-						instance2.Info((ELogModule)67, (ELogAuthor)59, "Ui镜头在清理表现时显示玩家伴生物", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)69, (ELogAuthor)59, "Ui镜头在清理表现时显示玩家伴生物", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 				}
 			}

@@ -11,11 +11,11 @@ public sealed class BabelTowerSelfPassResponse : IMessage<BabelTowerSelfPassResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int SelfPassDataFieldNumber = 11;
+	public const int SelfPassDataFieldNumber = 1;
 
 	private PublicBabelTowerInfo selfPassData_;
 
@@ -151,15 +151,15 @@ public sealed class BabelTowerSelfPassResponse : IMessage<BabelTowerSelfPassResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (selfPassData_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)SelfPassData);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class BabelTowerSelfPassResponse : IMessage<BabelTowerSelfPassResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 10u:
 				if (selfPassData_ == null)
 				{
 					SelfPassData = new PublicBabelTowerInfo();
 				}
 				input.ReadMessage((IMessage)(object)SelfPassData);
+				break;
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

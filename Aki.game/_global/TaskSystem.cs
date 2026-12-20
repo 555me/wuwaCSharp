@@ -64,7 +64,7 @@ public class TaskSystem : Singleton
 				{
 					if (taskSystem.Running)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:已在执行,本次Run视为抢占请求", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:已在执行,本次Run视为抢占请求", default(ReadOnlySpan<(string, object)>));
 						taskSystem.TryInterruptCurrent();
 						val = taskSystem.RunPromise.Promise.GetAwaiter();
 						if (!val.IsCompleted)
@@ -76,7 +76,7 @@ public class TaskSystem : Singleton
 						}
 						goto IL_00d3;
 					}
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:启动新一轮执行", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:启动新一轮执行", default(ReadOnlySpan<(string, object)>));
 					taskSystem.Running = true;
 					taskSystem.RunPromise = new CustomPromise<bool>();
 					val = taskSystem.RunInternal().GetAwaiter();
@@ -89,7 +89,7 @@ public class TaskSystem : Singleton
 					}
 					goto IL_0166;
 				}
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:Run未初始化,直接返回", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:Run未初始化,直接返回", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_0166:
@@ -173,7 +173,7 @@ public class TaskSystem : Singleton
 			{
 				if ((uint)num > 1u)
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "TaskSystem:开始", new ReadOnlySpan<(string, object)>(("Task个数", (object)taskSystem.QueuedSize)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "TaskSystem:开始", new ReadOnlySpan<(string, object)>(("Task个数", (object)taskSystem.QueuedSize)));
 					_003CcompletedNormally_003E5__2 = false;
 				}
 				try
@@ -202,7 +202,7 @@ public class TaskSystem : Singleton
 					buffer[0] = ("Name", _003Ctask_003E5__3.Name);
 					buffer[1] = ("Result", result);
 					buffer[2] = ("剩余Task个数", taskSystem.QueuedSize);
-					instance.Info((ELogModule)81, (ELogAuthor)3, "TaskSystem:执行Task后", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)83, (ELogAuthor)3, "TaskSystem:执行Task后", (ReadOnlySpan<(string, object)>)buffer);
 					if (taskSystem.InitState)
 					{
 						_003Ctask_003E5__3 = null;
@@ -220,7 +220,7 @@ public class TaskSystem : Singleton
 								_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 								buffer2[0] = ("SelfFeedStreak", taskSystem.SelfFeedStreak);
 								buffer2[1] = ("剩余Task个数", taskSystem.IncomingQueue.Size);
-								instance2.Error((ELogModule)81, (ELogAuthor)3, "TaskSystem:疑似无限自喂Task,让出一帧打破同帧死循环", (ReadOnlySpan<(string, object)>)buffer2);
+								instance2.Error((ELogModule)83, (ELogAuthor)3, "TaskSystem:疑似无限自喂Task,让出一帧打破同帧死循环", (ReadOnlySpan<(string, object)>)buffer2);
 								UniTask val3 = taskSystem.YieldFrame();
 								val = val3.GetAwaiter();
 								if (!val.IsCompleted)
@@ -264,7 +264,7 @@ public class TaskSystem : Singleton
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("Name", _003Ctask_003E5__3.Name);
 						buffer3[1] = ("剩余Task个数", taskSystem.QueuedSize);
-						instance3.Info((ELogModule)81, (ELogAuthor)3, "TaskSystem:执行Task前", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Info((ELogModule)83, (ELogAuthor)3, "TaskSystem:执行Task前", (ReadOnlySpan<(string, object)>)buffer3);
 						UniTask<bool> val4 = _003Ctask_003E5__3.Run();
 						taskSystem.TryInterruptCurrent();
 						val2 = val4.GetAwaiter();
@@ -294,14 +294,14 @@ public class TaskSystem : Singleton
 				}
 				if (!taskSystem.InitState)
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "TaskSystem:结束", new ReadOnlySpan<(string, object)>(("InitState", (object)taskSystem.InitState)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "TaskSystem:结束", new ReadOnlySpan<(string, object)>(("InitState", (object)taskSystem.InitState)));
 					taskSystem.RunPromise.SetResult(false);
 					taskSystem.ClearInternal();
 					result2 = false;
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "TaskSystem:结束", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "TaskSystem:结束", default(ReadOnlySpan<(string, object)>));
 					taskSystem.RunPromise.SetResult(true);
 					taskSystem.ClearInternal();
 					result2 = true;
@@ -365,7 +365,7 @@ public class TaskSystem : Singleton
 				Awaiter<bool> val;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:让出一帧打破自喂", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:让出一帧打破自喂", default(ReadOnlySpan<(string, object)>));
 					CustomPromise<bool> waiter = new CustomPromise<bool>();
 					TimerSystem.GameplayTimeInstance.Next((TTimerAction)((float _) =>
 					{
@@ -504,7 +504,7 @@ public class TaskSystem : Singleton
 		{
 			if (!task.Init())
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:Task初始化失败,不入队", new ReadOnlySpan<(string, object)>(("Name", (object)task.Name)));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:Task初始化失败,不入队", new ReadOnlySpan<(string, object)>(("Name", (object)task.Name)));
 				return;
 			}
 			IncomingQueue.Push(task);
@@ -514,20 +514,20 @@ public class TaskSystem : Singleton
 			buffer[0] = ("Name", task.Name);
 			buffer[1] = ("InterruptPriority", task.InterruptPriority);
 			buffer[2] = ("剩余Task个数", QueuedSize);
-			instance.Info((ELogModule)81, (ELogAuthor)3, "TaskSystem:入队Task", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)3, "TaskSystem:入队Task", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
 	public void Clear()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:Clear", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:Clear", default(ReadOnlySpan<(string, object)>));
 		InitState = false;
 		ClearInternal();
 	}
 
 	private void ClearInternal()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:清理内部状态", new ReadOnlySpan<(string, object)>(("剩余Task个数", (object)QueuedSize)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:清理内部状态", new ReadOnlySpan<(string, object)>(("剩余Task个数", (object)QueuedSize)));
 		IncomingQueue.Clear();
 		DrainBuffer.Clear();
 		QueuedTaskCountsByInterruptPriority.Clear();
@@ -559,7 +559,7 @@ public class TaskSystem : Singleton
 			buffer[0] = ("Name", currentTask.Name);
 			buffer[1] = ("当前优先级", currentTask.InterruptPriority);
 			buffer[2] = ("最高等待优先级", HighestQueuedInterruptPriority);
-			instance.Info((ELogModule)81, (ELogAuthor)3, "TaskSystem:打断Task", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)3, "TaskSystem:打断Task", (ReadOnlySpan<(string, object)>)buffer);
 			currentTask.RequestInterrupt();
 		}
 	}
@@ -569,7 +569,7 @@ public class TaskSystem : Singleton
 		Queue<TaskBase> drainBuffer = DrainBuffer;
 		DrainBuffer = IncomingQueue;
 		IncomingQueue = drainBuffer;
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskSystem:交换缓冲区,开始本轮排空", new ReadOnlySpan<(string, object)>(("本轮任务数", (object)DrainBuffer.Size)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskSystem:交换缓冲区,开始本轮排空", new ReadOnlySpan<(string, object)>(("本轮任务数", (object)DrainBuffer.Size)));
 	}
 
 	[AsyncStateMachine(typeof(_003CYieldFrame_003Ed__25))]

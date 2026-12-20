@@ -268,7 +268,7 @@ public class SolarSchoolPopupAction : SolarSchoolActionBase
 			buffer[0] = ("roleId", RoleId);
 			buffer[1] = ("previousLevel", PreviousLevel);
 			buffer[2] = ("finalLevel", FinalLevel);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 好感升级弹窗打开失败，按已完成跳过", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 好感升级弹窗打开失败，按已完成跳过", (ReadOnlySpan<(string, object)>)buffer);
 			MarkDone();
 		});
 	}
@@ -424,7 +424,7 @@ public class SolarSchoolPopupAction : SolarSchoolActionBase
 		buffer[16] = ("cycleMin", CycleMin);
 		buffer[17] = ("cycleMax", CycleMax);
 		buffer[18] = ("attributeRankUpCount", AttributeRankUps.Count);
-		instance.Error((ELogModule)352, (ELogAuthor)79, message, (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)355, (ELogAuthor)79, message, (ReadOnlySpan<(string, object)>)buffer);
 		MarkFailed();
 	}
 

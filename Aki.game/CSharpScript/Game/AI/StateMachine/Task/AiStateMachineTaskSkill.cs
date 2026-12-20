@@ -151,7 +151,7 @@ public class AiStateMachineTaskSkill(AiStateMachineBase StateMachineNode, Combat
 		CombatLog.Instance.Info(CombatLog.EDebugModule.StateMachineNew, Node.Entity, $"状态机技能释放失败 节点[{Node.Name}]，技能名[{SkillName}]", default(ReadOnlySpan<(string, object)>));
 		UseSkillFailPush val = UseSkillFailPush.Create();
 		val.SkillId = SkillId;
-		CombatNet.Instance.Send((EPushMessageId)15749, Node.Entity, (IMessage)(object)val, contextId);
+		CombatNet.Instance.Send((EPushMessageId)24421, Node.Entity, (IMessage)(object)val, contextId);
 		Node.TaskFinished = true;
 		Done = true;
 	}

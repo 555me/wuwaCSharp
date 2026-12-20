@@ -9,6 +9,8 @@ public interface IDiffPatchProcedure
 {
 	Func<DiffUpdate, HotFixManager, UniTask> RegistryExtraPack { get; set; }
 
+	Func<DiffUpdate, bool, UniTask> OnAfterAnalyzeRequireFiles { get; set; }
+
 	bool HadOldResCleaned { get; }
 
 	UniTask<bool> Start();

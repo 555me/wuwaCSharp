@@ -4,5 +4,7 @@ public class IFishDestroyState_SetValue
 {
 	public EFishState Type;
 
+	public int? FishCount;
+
 	public float DissolveDuration;
 }

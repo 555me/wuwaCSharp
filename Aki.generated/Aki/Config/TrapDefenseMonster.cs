@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
+using CSharpScript.Core.Common;
 using Google.FlatBuffers;
 
 namespace Aki.Config;
 
-[Obfuscation]
+[GeneratePropertyAccessMethod(false, false, "int")]
 public struct TrapDefenseMonster : IFlatbufferObject
 {
 	private Table __p;
@@ -321,6 +321,52 @@ public struct TrapDefenseMonster : IFlatbufferObject
 	public int[] GetAttrShowArray()
 	{
 		return __p.__vector_as_array<int>(28) ?? Array.Empty<int>();
+	}
+
+	public bool TryGetMember(string key, out int value)
+	{
+		switch (key)
+		{
+		case "Id":
+			value = Id;
+			return true;
+		case "DescArgsLength":
+			value = DescArgsLength;
+			return true;
+		case "MonsterType":
+			value = MonsterType;
+			return true;
+		case "SimpleCombatSubtypeId":
+			value = SimpleCombatSubtypeId;
+			return true;
+		case "InitBuffsLength":
+			value = InitBuffsLength;
+			return true;
+		case "DropGold":
+			value = DropGold;
+			return true;
+		case "Deathrattle":
+			value = Deathrattle;
+			return true;
+		case "CampDamage":
+			value = CampDamage;
+			return true;
+		case "TagLength":
+			value = TagLength;
+			return true;
+		case "TagDescLength":
+			value = TagDescLength;
+			return true;
+		case "AttrShowLength":
+			value = AttrShowLength;
+			return true;
+		case "Sort":
+			value = Sort;
+			return true;
+		default:
+			value = 0;
+			return false;
+		}
 	}
 
 	public int[] AttrShow()

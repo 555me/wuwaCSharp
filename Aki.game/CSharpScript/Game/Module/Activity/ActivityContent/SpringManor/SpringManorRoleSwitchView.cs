@@ -241,7 +241,7 @@ public class SpringManorRoleSwitchView : UiViewBase
 		FormationData formationData = FormationModel.Instance?.CurrentFormationData;
 		if (formationData == null)
 		{
-			Log.Instance.Error((ELogModule)321, (ELogAuthor)91, "检查试用角色时无当前编队数据！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)324, (ELogAuthor)91, "检查试用角色时无当前编队数据！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<int> roleIdList = formationData.RoleIdList;

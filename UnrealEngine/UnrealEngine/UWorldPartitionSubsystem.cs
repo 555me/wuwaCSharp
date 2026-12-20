@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.WorldPartitionSubsystem")]
-[UnrealStructLayout(1152, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1152)]
+[UnrealStructLayout(1184, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1184)]
 public class UWorldPartitionSubsystem : UWorldSubsystem, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.WorldPartitionSubsystem";

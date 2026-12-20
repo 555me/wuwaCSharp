@@ -60,11 +60,6 @@ public struct ITreasureBoxComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITreasureBoxComponent GetRootAsITreasureBoxComponent(ByteBuffer _bb)
 	{
 		return GetRootAsITreasureBoxComponent(_bb, default);
@@ -86,74 +81,5 @@ public struct ITreasureBoxComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITreasureBoxComponent> CreateITreasureBoxComponent(FlatBufferBuilder builder, bool Disabled = false, int TypeId = 0, bool IsSupportDiscoverDevice = false, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTypeId(builder, TypeId);
-		AddNullMask(builder, NullMask);
-		AddIsSupportDiscoverDevice(builder, IsSupportDiscoverDevice);
-		AddDisabled(builder, Disabled);
-		return EndITreasureBoxComponent(builder);
-	}
-
-	public static void StartITreasureBoxComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddTypeId(FlatBufferBuilder builder, int typeId)
-	{
-		builder.AddInt(1, typeId, 0);
-	}
-
-	public static void AddIsSupportDiscoverDevice(FlatBufferBuilder builder, bool isSupportDiscoverDevice)
-	{
-		builder.AddBool(2, isSupportDiscoverDevice, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<ITreasureBoxComponent> EndITreasureBoxComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITreasureBoxComponent>(builder.EndTable());
-	}
-
-	public ITreasureBoxComponentT UnPack()
-	{
-		ITreasureBoxComponentT treasureBoxComponentT = new ITreasureBoxComponentT();
-		UnPackTo(treasureBoxComponentT);
-		return treasureBoxComponentT;
-	}
-
-	public void UnPackTo(ITreasureBoxComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.TypeId = TypeId;
-		_o.IsSupportDiscoverDevice = IsSupportDiscoverDevice;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ITreasureBoxComponent> Pack(FlatBufferBuilder builder, ITreasureBoxComponentT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITreasureBoxComponent(builder, _o.Disabled, _o.TypeId, _o.IsSupportDiscoverDevice, _o.NullMask);
 	}
 }

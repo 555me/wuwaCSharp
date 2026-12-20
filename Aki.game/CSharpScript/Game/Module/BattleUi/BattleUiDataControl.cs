@@ -56,26 +56,24 @@ public class BattleUiDataControl : UiControllerBase
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Invalid comparison between Unknown and I4
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Invalid comparison between Unknown and I4
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Expected I4, but got Unknown
 		if (!(context is GeneralLogicTreeContext generalLogicTreeContext) || progress.MonsterCreator == null)
 		{
 			return;
 		}
 		IBtNode val = null;
 		BtType btType = generalLogicTreeContext.BtType;
-		if ((int)btType != 1)
+		switch (btType - 1)
 		{
-			if (btType - 2 <= 1)
-			{
-				val = LevelPlayModel.Instance.GetLevelPlayNodeConfig(generalLogicTreeContext.TreeConfigId, generalLogicTreeContext.NodeId);
-			}
-		}
-		else
-		{
+		case 0:
+		case 4:
 			val = QuestNewModel.Instance.GetQuestNodeConfig(generalLogicTreeContext.TreeConfigId, generalLogicTreeContext.NodeId);
+			break;
+		case 1:
+		case 2:
+			val = LevelPlayModel.Instance.GetLevelPlayNodeConfig(generalLogicTreeContext.TreeConfigId, generalLogicTreeContext.NodeId);
+			break;
 		}
 		IChildQuestBtNode val2 = (IChildQuestBtNode)(object)((val is IChildQuestBtNode) ? val : null);
 		if (val2 != null)

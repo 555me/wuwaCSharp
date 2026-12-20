@@ -44,13 +44,15 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 
 	internal static int __PropertyOffset_启用Modify镜头;
 
-	internal static int __PropertyOffset_启用技能修正镜头;
-
 	internal static int __PropertyOffset_启用锁定镜头;
+
+	internal static int __PropertyOffset_启用技能修正镜头;
 
 	internal static int __PropertyOffset_启用移动自动镜头;
 
 	internal static int __PropertyOffset_启用攀爬镜头;
+
+	internal static int __PropertyOffset_启用潜水镜头;
 
 	internal static int __PropertyOffset_锁定点名称;
 
@@ -72,6 +74,10 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 
 	private TMap<TEnumAsByte<EFightCameraFocus>, float>? _锁定镜头;
 
+	internal static int __PropertyOffset_引导镜头;
+
+	private TMap<TEnumAsByte<EFightCameraGuide>, float>? _引导镜头;
+
 	internal static int __PropertyOffset_镜头输入;
 
 	private TMap<TEnumAsByte<EFightCameraInput>, float>? _镜头输入;
@@ -79,10 +85,6 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 	internal static int __PropertyOffset_Modify镜头;
 
 	private TMap<TEnumAsByte<EFightCameraModify>, float>? _Modify镜头;
-
-	internal static int __PropertyOffset_引导镜头;
-
-	private TMap<TEnumAsByte<EFightCameraGuide>, float>? _引导镜头;
 
 	internal static int __PropertyOffset_跑图镜头;
 
@@ -103,6 +105,10 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 	internal static int __PropertyOffset_载具镜头;
 
 	private TMap<TEnumAsByte<EFightCameraVehicle>, float>? _载具镜头;
+
+	internal static int __PropertyOffset_潜水镜头;
+
+	private TMap<TEnumAsByte<EFightCameraDive>, float>? _潜水镜头;
 
 	internal static int __PropertyOffset_是否开启主镜头缓入缓出;
 
@@ -153,6 +159,10 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 	internal static int __PropertyOffset_载具镜头曲线配置;
 
 	private TMap<TEnumAsByte<EFightCameraVehicle>, SBaseCurve>? _载具镜头曲线配置;
+
+	internal static int __PropertyOffset_潜水镜头曲线配置;
+
+	private TMap<TEnumAsByte<EFightCameraDive>, SBaseCurve>? _潜水镜头曲线配置;
 
 	internal static int __PropertyOffset_是否独立过渡时间;
 
@@ -330,18 +340,6 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		}
 	}
 
-	public unsafe bool 启用技能修正镜头
-	{
-		get
-		{
-			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用技能修正镜头);
-		}
-		set
-		{
-			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用技能修正镜头) = value;
-		}
-	}
-
 	public unsafe bool 启用锁定镜头
 	{
 		get
@@ -351,6 +349,18 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用锁定镜头) = value;
+		}
+	}
+
+	public unsafe bool 启用技能修正镜头
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用技能修正镜头);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用技能修正镜头) = value;
 		}
 	}
 
@@ -375,6 +385,18 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用攀爬镜头) = value;
+		}
+	}
+
+	public unsafe bool 启用潜水镜头
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用潜水镜头);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_启用潜水镜头) = value;
 		}
 	}
 
@@ -443,6 +465,19 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		}
 	}
 
+	public TMap<TEnumAsByte<EFightCameraGuide>, float> 引导镜头
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _引导镜头 ?? (_引导镜头 = new TMap<TEnumAsByte<EFightCameraGuide>, float>(((UnrealObject)this).NativePtr + __PropertyOffset_引导镜头, (UnrealObject)(((object)((UnrealProxyObject)this).MemoryOwner) ?? ((object)this))));
+		}
+		set
+		{
+			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraGuide>, float>(引导镜头, value);
+		}
+	}
+
 	public TMap<TEnumAsByte<EFightCameraInput>, float> 镜头输入
 	{
 		get
@@ -466,19 +501,6 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		set
 		{
 			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraModify>, float>(Modify镜头, value);
-		}
-	}
-
-	public TMap<TEnumAsByte<EFightCameraGuide>, float> 引导镜头
-	{
-		get
-		{
-			((UnrealObject)this).FastCheckIsValid();
-			return _引导镜头 ?? (_引导镜头 = new TMap<TEnumAsByte<EFightCameraGuide>, float>(((UnrealObject)this).NativePtr + __PropertyOffset_引导镜头, (UnrealObject)(((object)((UnrealProxyObject)this).MemoryOwner) ?? ((object)this))));
-		}
-		set
-		{
-			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraGuide>, float>(引导镜头, value);
 		}
 	}
 
@@ -544,6 +566,19 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		set
 		{
 			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraVehicle>, float>(载具镜头, value);
+		}
+	}
+
+	public TMap<TEnumAsByte<EFightCameraDive>, float> 潜水镜头
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _潜水镜头 ?? (_潜水镜头 = new TMap<TEnumAsByte<EFightCameraDive>, float>(((UnrealObject)this).NativePtr + __PropertyOffset_潜水镜头, (UnrealObject)(((object)((UnrealProxyObject)this).MemoryOwner) ?? ((object)this))));
+		}
+		set
+		{
+			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraDive>, float>(潜水镜头, value);
 		}
 	}
 
@@ -712,6 +747,19 @@ public class SCameraConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		set
 		{
 			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraVehicle>, SBaseCurve>(载具镜头曲线配置, value);
+		}
+	}
+
+	public TMap<TEnumAsByte<EFightCameraDive>, SBaseCurve> 潜水镜头曲线配置
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _潜水镜头曲线配置 ?? (_潜水镜头曲线配置 = new TMap<TEnumAsByte<EFightCameraDive>, SBaseCurve>(((UnrealObject)this).NativePtr + __PropertyOffset_潜水镜头曲线配置, (UnrealObject)(((object)((UnrealProxyObject)this).MemoryOwner) ?? ((object)this))));
+		}
+		set
+		{
+			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraDive>, SBaseCurve>(潜水镜头曲线配置, value);
 		}
 	}
 

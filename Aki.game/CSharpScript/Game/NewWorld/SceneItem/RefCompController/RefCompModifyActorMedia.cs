@@ -34,7 +34,7 @@ public class RefCompModifyActorMedia : RefCompControllerBase
 				AActor actorByActorRef = GetActorByActorRef(actorRef, "[ChangeMediaDA]");
 				if (actorByActorRef == null || !((UnrealObject)actorByActorRef).IsValid())
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "[ChangeMediaDA]actor不存在", new ReadOnlySpan<(string, object)>(("path", (object)actorRef.PathName)));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "[ChangeMediaDA]actor不存在", new ReadOnlySpan<(string, object)>(("path", (object)actorRef.PathName)));
 				}
 				else if (actorByActorRef is MediaPlayForModel_Extra_C mediaPlayForModel_Extra_C)
 				{
@@ -53,7 +53,7 @@ public class RefCompModifyActorMedia : RefCompControllerBase
 			PDA_MediaPlayDataAsset_C? pDA_MediaPlayDataAsset_C = data;
 			if (pDA_MediaPlayDataAsset_C == null || !((UnrealObject)pDA_MediaPlayDataAsset_C).IsValid())
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "加载DA失败", new ReadOnlySpan<(string, object)>(("path", (object)inPath)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "加载DA失败", new ReadOnlySpan<(string, object)>(("path", (object)inPath)));
 				return;
 			}
 			foreach (IActorRef actorRef2 in inConfig.ActorRefs)
@@ -61,7 +61,7 @@ public class RefCompModifyActorMedia : RefCompControllerBase
 				AActor actorByActorRef2 = GetActorByActorRef(actorRef2, "[ChangeMediaDA]");
 				if (actorByActorRef2 == null || !((UnrealObject)actorByActorRef2).IsValid())
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)59, "[ChangeMediaDA]actor不存在", new ReadOnlySpan<(string, object)>(("path", (object)actorRef2.PathName)));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)59, "[ChangeMediaDA]actor不存在", new ReadOnlySpan<(string, object)>(("path", (object)actorRef2.PathName)));
 				}
 				else
 				{

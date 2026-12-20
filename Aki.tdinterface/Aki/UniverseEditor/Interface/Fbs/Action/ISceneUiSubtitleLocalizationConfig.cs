@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -21,11 +19,6 @@ public struct ISceneUiSubtitleLocalizationConfig : IFlatbufferObject
 			}
 			return __p.__vector_len(num);
 		}
-	}
-
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
 	}
 
 	public static ISceneUiSubtitleLocalizationConfig GetRootAsISceneUiSubtitleLocalizationConfig(ByteBuffer _bb)
@@ -59,115 +52,5 @@ public struct ISceneUiSubtitleLocalizationConfig : IFlatbufferObject
 			return null;
 		}
 		return default(ISceneUiSubtitleLanguageOverride).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<ISceneUiSubtitleLocalizationConfig> CreateISceneUiSubtitleLocalizationConfig(FlatBufferBuilder builder, VectorOffset OverrideListOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddOverrideList(builder, OverrideListOffset);
-		return EndISceneUiSubtitleLocalizationConfig(builder);
-	}
-
-	public static void StartISceneUiSubtitleLocalizationConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddOverrideList(FlatBufferBuilder builder, VectorOffset overrideListOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, overrideListOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateOverrideListVector(FlatBufferBuilder builder, Offset<ISceneUiSubtitleLanguageOverride>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateOverrideListVectorBlock(FlatBufferBuilder builder, Offset<ISceneUiSubtitleLanguageOverride>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<ISceneUiSubtitleLanguageOverride>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateOverrideListVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<ISceneUiSubtitleLanguageOverride>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<ISceneUiSubtitleLanguageOverride>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateOverrideListVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<ISceneUiSubtitleLanguageOverride>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartOverrideListVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<ISceneUiSubtitleLocalizationConfig> EndISceneUiSubtitleLocalizationConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISceneUiSubtitleLocalizationConfig>(builder.EndTable());
-	}
-
-	public ISceneUiSubtitleLocalizationConfigT UnPack()
-	{
-		ISceneUiSubtitleLocalizationConfigT sceneUiSubtitleLocalizationConfigT = new ISceneUiSubtitleLocalizationConfigT();
-		UnPackTo(sceneUiSubtitleLocalizationConfigT);
-		return sceneUiSubtitleLocalizationConfigT;
-	}
-
-	public void UnPackTo(ISceneUiSubtitleLocalizationConfigT _o)
-	{
-		_o.OverrideList = new List<ISceneUiSubtitleLanguageOverrideT>();
-		for (int i = 0; i < OverrideListLength; i++)
-		{
-			_o.OverrideList.Add(OverrideList(i).HasValue ? OverrideList(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<ISceneUiSubtitleLocalizationConfig> Pack(FlatBufferBuilder builder, ISceneUiSubtitleLocalizationConfigT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset overrideListOffset = default;
-		if (_o.OverrideList != null)
-		{
-			Offset<ISceneUiSubtitleLanguageOverride>[] array = new Offset<ISceneUiSubtitleLanguageOverride>[_o.OverrideList.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = ISceneUiSubtitleLanguageOverride.Pack(builder, _o.OverrideList[i]);
-			}
-			overrideListOffset = CreateOverrideListVector(builder, array);
-		}
-		return CreateISceneUiSubtitleLocalizationConfig(builder, overrideListOffset);
 	}
 }

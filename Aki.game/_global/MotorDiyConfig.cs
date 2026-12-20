@@ -14,7 +14,7 @@ public class MotorDiyConfig : ConfigBase
 		IReadOnlyList<MotorSkin> configList = ConfigMotorSkinAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorSkin表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorSkin表无效All", default(ReadOnlySpan<(string, object)>));
 			return new List<MotorSkin>();
 		}
 		return configList;
@@ -30,7 +30,7 @@ public class MotorDiyConfig : ConfigBase
 		IReadOnlyList<MotorScene> configList = ConfigMotorSceneAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorScene表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorScene表无效All", default(ReadOnlySpan<(string, object)>));
 			return new List<MotorScene>();
 		}
 		return configList;
@@ -86,7 +86,7 @@ public class MotorDiyConfig : ConfigBase
 		IReadOnlyList<MotorLoadProject> configList = ConfigMotorLoadProjectAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorLoadProject表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorLoadProject表无效All", default(ReadOnlySpan<(string, object)>));
 			return new List<MotorLoadProject>();
 		}
 		return configList;

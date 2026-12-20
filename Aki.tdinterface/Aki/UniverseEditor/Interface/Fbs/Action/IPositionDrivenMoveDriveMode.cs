@@ -47,11 +47,6 @@ public struct IPositionDrivenMoveDriveMode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPositionDrivenMoveDriveMode GetRootAsIPositionDrivenMoveDriveMode(ByteBuffer _bb)
 	{
 		return GetRootAsIPositionDrivenMoveDriveMode(_bb, default);
@@ -73,67 +68,5 @@ public struct IPositionDrivenMoveDriveMode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPositionDrivenMoveDriveMode> CreateIPositionDrivenMoveDriveMode(FlatBufferBuilder builder, ESplineMoveDriveMode Type = ESplineMoveDriveMode.InputDriven, bool IsFixedPitch = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddIsFixedPitch(builder, IsFixedPitch);
-		AddType(builder, Type);
-		return EndIPositionDrivenMoveDriveMode(builder);
-	}
-
-	public static void StartIPositionDrivenMoveDriveMode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESplineMoveDriveMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddIsFixedPitch(FlatBufferBuilder builder, bool isFixedPitch)
-	{
-		builder.AddBool(1, isFixedPitch, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IPositionDrivenMoveDriveMode> EndIPositionDrivenMoveDriveMode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPositionDrivenMoveDriveMode>(builder.EndTable());
-	}
-
-	public IPositionDrivenMoveDriveModeT UnPack()
-	{
-		IPositionDrivenMoveDriveModeT positionDrivenMoveDriveModeT = new IPositionDrivenMoveDriveModeT();
-		UnPackTo(positionDrivenMoveDriveModeT);
-		return positionDrivenMoveDriveModeT;
-	}
-
-	public void UnPackTo(IPositionDrivenMoveDriveModeT _o)
-	{
-		_o.Type = Type;
-		_o.IsFixedPitch = IsFixedPitch;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPositionDrivenMoveDriveMode> Pack(FlatBufferBuilder builder, IPositionDrivenMoveDriveModeT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPositionDrivenMoveDriveMode(builder, _o.Type, _o.IsFixedPitch, _o.NullMask);
 	}
 }

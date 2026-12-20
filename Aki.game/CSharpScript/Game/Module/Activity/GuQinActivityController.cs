@@ -102,12 +102,12 @@ public class GuQinActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22617, (Action<IMessage, CallbackStatus>)OnQingXiaoTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20254, (Action<IMessage, CallbackStatus>)OnQingXiaoTaskUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22617);
+		Net.Instance.UnRegister((ENotifyMessageId)20254);
 	}
 
 	protected override void OnAddEvents()
@@ -228,7 +228,7 @@ public class GuQinActivityController : ActivityControllerBase
 		QingXiaoTaskRewardRequest val = new QingXiaoTaskRewardRequest();
 		val.ActivityId = Data.Id;
 		val.TaskIds.Add(taskData.Id);
-		Net.Instance.Call((ERequestMessageId)29336, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23724, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -238,7 +238,7 @@ public class GuQinActivityController : ActivityControllerBase
 			QingXiaoTaskRewardResponse val2 = (QingXiaoTaskRewardResponse)msg;
 			if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 29336);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 23724);
 			}
 			else
 			{

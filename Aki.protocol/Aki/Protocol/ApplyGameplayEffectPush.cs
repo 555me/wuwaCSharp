@@ -14,37 +14,37 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 
 	private int _hasBits0;
 
-	public const int HandleFieldNumber = 8;
+	public const int HandleFieldNumber = 10;
 
 	private int handle_;
 
-	public const int IdFieldNumber = 15;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
-	public const int LevelFieldNumber = 7;
+	public const int LevelFieldNumber = 1;
 
 	private int level_;
 
-	public const int InstigatorIdFieldNumber = 10;
+	public const int InstigatorIdFieldNumber = 3;
 
 	private long instigatorId_;
 
-	public const int ApplyTypeFieldNumber = 6;
+	public const int ApplyTypeFieldNumber = 13;
 
 	private ApplyGEType applyType_;
 
-	public const int DurationFieldNumber = 11;
+	public const int DurationFieldNumber = 14;
 
 	private static readonly float DurationDefaultValue;
 
 	private float duration_;
 
-	public const int ServerIdFieldNumber = 3;
+	public const int ServerIdFieldNumber = 7;
 
 	private int serverId_;
 
-	public const int StackCountFieldNumber = 12;
+	public const int StackCountFieldNumber = 2;
 
 	private int stackCount_;
 
@@ -52,13 +52,17 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 
 	private bool isActive_;
 
-	public const int ReasonFieldNumber = 1;
+	public const int ReasonFieldNumber = 6;
 
 	private string reason_ = "";
 
-	public const int ConfBuffIdFieldNumber = 14;
+	public const int ConfBuffIdFieldNumber = 11;
 
 	private long confBuffId_;
+
+	public const int SourceStackKeyFieldNumber = 12;
+
+	private long sourceStackKey_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -231,6 +235,20 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public long SourceStackKey
+	{
+		get
+		{
+			return sourceStackKey_;
+		}
+		set
+		{
+			sourceStackKey_ = value;
+		}
+	}
+
 	public static ApplyGameplayEffectPush Create()
 	{
 		return new ApplyGameplayEffectPush();
@@ -259,6 +277,7 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 		isActive_ = other.isActive_;
 		reason_ = other.reason_;
 		confBuffId_ = other.confBuffId_;
+		sourceStackKey_ = other.sourceStackKey_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -339,6 +358,10 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 		{
 			return false;
 		}
+		if (SourceStackKey != other.SourceStackKey)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -391,6 +414,10 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 		{
 			num ^= ConfBuffId.GetHashCode();
 		}
+		if (SourceStackKey != 0L)
+		{
+			num ^= SourceStackKey.GetHashCode();
+		}
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -416,60 +443,65 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason.Length != 0)
+		if (Level != 0)
 		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(Reason);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(Level);
 		}
-		if (ServerId != 0)
+		if (StackCount != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(StackCount);
+		}
+		if (InstigatorId != 0L)
 		{
 			output.WriteRawTag((byte)24);
-			output.WriteInt32(ServerId);
+			output.WriteInt64(InstigatorId);
 		}
 		if (IsActive)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteBool(IsActive);
 		}
-		if (ApplyType != ApplyGEType.Common)
+		if (Reason.Length != 0)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ApplyType);
+			output.WriteRawTag((byte)50);
+			output.WriteString(Reason);
 		}
-		if (Level != 0)
+		if (ServerId != 0)
 		{
 			output.WriteRawTag((byte)56);
-			output.WriteInt32(Level);
-		}
-		if (Handle != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(Handle);
-		}
-		if (InstigatorId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(InstigatorId);
-		}
-		if (HasDuration)
-		{
-			output.WriteRawTag((byte)93);
-			output.WriteFloat(Duration);
-		}
-		if (StackCount != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(StackCount);
-		}
-		if (ConfBuffId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(ConfBuffId);
+			output.WriteInt32(ServerId);
 		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(Id);
+		}
+		if (Handle != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(Handle);
+		}
+		if (ConfBuffId != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(ConfBuffId);
+		}
+		if (SourceStackKey != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(SourceStackKey);
+		}
+		if (ApplyType != ApplyGEType.Common)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ApplyType);
+		}
+		if (HasDuration)
+		{
+			output.WriteRawTag((byte)117);
+			output.WriteFloat(Duration);
 		}
 		if (_unknownFields != null)
 		{
@@ -525,6 +557,10 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 		if (ConfBuffId != 0L)
 		{
 			num += 1 + CodedOutputStream.ComputeInt64Size(ConfBuffId);
+		}
+		if (SourceStackKey != 0L)
+		{
+			num += 1 + CodedOutputStream.ComputeInt64Size(SourceStackKey);
 		}
 		if (_unknownFields != null)
 		{
@@ -583,6 +619,10 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 			{
 				ConfBuffId = other.ConfBuffId;
 			}
+			if (other.SourceStackKey != 0L)
+			{
+				SourceStackKey = other.SourceStackKey;
+			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -606,38 +646,41 @@ public sealed class ApplyGameplayEffectPush : IMessage<ApplyGameplayEffectPush>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				Reason = input.ReadString();
+			case 8u:
+				Level = input.ReadInt32();
+				break;
+			case 16u:
+				StackCount = input.ReadInt32();
 				break;
 			case 24u:
-				ServerId = input.ReadInt32();
+				InstigatorId = input.ReadInt64();
 				break;
 			case 32u:
 				IsActive = input.ReadBool();
 				break;
-			case 48u:
-				ApplyType = (ApplyGEType)input.ReadEnum();
+			case 50u:
+				Reason = input.ReadString();
 				break;
 			case 56u:
-				Level = input.ReadInt32();
+				ServerId = input.ReadInt32();
 				break;
 			case 64u:
-				Handle = input.ReadInt32();
+				Id = input.ReadInt64();
 				break;
 			case 80u:
-				InstigatorId = input.ReadInt64();
+				Handle = input.ReadInt32();
 				break;
-			case 93u:
-				Duration = input.ReadFloat();
-				break;
-			case 96u:
-				StackCount = input.ReadInt32();
-				break;
-			case 112u:
+			case 88u:
 				ConfBuffId = input.ReadInt64();
 				break;
-			case 120u:
-				Id = input.ReadInt64();
+			case 96u:
+				SourceStackKey = input.ReadInt64();
+				break;
+			case 104u:
+				ApplyType = (ApplyGEType)input.ReadEnum();
+				break;
+			case 117u:
+				Duration = input.ReadFloat();
 				break;
 			}
 		}

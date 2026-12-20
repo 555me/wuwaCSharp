@@ -5,4 +5,6 @@ public class AddPassiveSkillParam
 	public long CombatMessageId { get; set; }
 
 	public long? PreMessageId { get; set; }
+
+	public long InstigatorId { get; set; }
 }

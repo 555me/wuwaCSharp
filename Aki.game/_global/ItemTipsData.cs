@@ -27,6 +27,8 @@ public class ItemTipsData
 
 	public bool ShowPreview;
 
+	public readonly Action PreviewFunction;
+
 	public IGetWayItemData[]? GetWayData;
 
 	public string? LimitTimeTxt;
@@ -39,12 +41,12 @@ public class ItemTipsData
 
 	public ItemTipsData(ItemTipsParam data)
 	{
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
 		CSharpScript.Game.Module.Inventory.ItemConfig itemConfigData = InventoryConfig.Instance.GetItemConfigData(data.ItemId);
 		ConfigId = data.ItemId;
 		IncId = data.ItemUid;
@@ -53,6 +55,17 @@ public class ItemTipsData
 		ShowPreview = itemConfigData.ShowPreview;
 		Title = itemConfigData.Name;
 		QualityId = itemConfigData.QualityId;
+		PreviewFunction = () =>
+		{
+			if (!CanSkip)
+			{
+				ScrollingTipsController.Instance.ShowTipsByTextId("SkipTask_Prevent");
+			}
+			else
+			{
+				SkipTaskManager.Run(PreviewType, ConfigId);
+			}
+		};
 		List<IGetWayItemData> list = new List<IGetWayItemData>();
 		if (itemConfigData.ItemAccess != null && itemConfigData.ItemAccess.Length != 0)
 		{

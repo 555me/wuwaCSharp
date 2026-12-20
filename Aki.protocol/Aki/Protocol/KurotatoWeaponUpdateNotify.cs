@@ -11,7 +11,7 @@ public sealed class KurotatoWeaponUpdateNotify : IMessage<KurotatoWeaponUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PanelPbDataFieldNumber = 7;
+	public const int PanelPbDataFieldNumber = 10;
 
 	private KurotatoWeaponPanelPbData panelPbData_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoWeaponUpdateNotify : IMessage<KurotatoWeaponUpdateNo
 	{
 		if (panelPbData_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)PanelPbData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class KurotatoWeaponUpdateNotify : IMessage<KurotatoWeaponUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

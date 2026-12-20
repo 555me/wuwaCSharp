@@ -81,7 +81,7 @@ public class BatchBulletPositionDotMatrix : IBatchBulletPositionShape
 	{
 		if (PositionOffset.Count <= index)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "批量生成子弹失败，生成子弹数量超出 位置偏移 数量", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "批量生成子弹失败，生成子弹数量超出 位置偏移 数量", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		Transform val = Transform.Create();

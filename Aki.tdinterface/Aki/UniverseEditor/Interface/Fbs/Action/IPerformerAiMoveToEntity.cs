@@ -34,11 +34,6 @@ public struct IPerformerAiMoveToEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPerformerAiMoveToEntity GetRootAsIPerformerAiMoveToEntity(ByteBuffer _bb)
 	{
 		return GetRootAsIPerformerAiMoveToEntity(_bb, default);
@@ -60,60 +55,5 @@ public struct IPerformerAiMoveToEntity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPerformerAiMoveToEntity> CreateIPerformerAiMoveToEntity(FlatBufferBuilder builder, EPerformerAiMoveToType Type = EPerformerAiMoveToType.Position, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIPerformerAiMoveToEntity(builder);
-	}
-
-	public static void StartIPerformerAiMoveToEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPerformerAiMoveToType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<IPerformerAiMoveToEntity> EndIPerformerAiMoveToEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPerformerAiMoveToEntity>(builder.EndTable());
-	}
-
-	public IPerformerAiMoveToEntityT UnPack()
-	{
-		IPerformerAiMoveToEntityT performerAiMoveToEntityT = new IPerformerAiMoveToEntityT();
-		UnPackTo(performerAiMoveToEntityT);
-		return performerAiMoveToEntityT;
-	}
-
-	public void UnPackTo(IPerformerAiMoveToEntityT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<IPerformerAiMoveToEntity> Pack(FlatBufferBuilder builder, IPerformerAiMoveToEntityT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPerformerAiMoveToEntity(builder, _o.Type, _o.EntityId);
 	}
 }

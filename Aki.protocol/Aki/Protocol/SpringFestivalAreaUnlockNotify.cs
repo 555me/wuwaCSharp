@@ -13,13 +13,13 @@ public sealed class SpringFestivalAreaUnlockNotify : IMessage<SpringFestivalArea
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int AreaInfosFieldNumber = 8;
+	public const int AreaInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<AreaInfo> _repeated_areaInfos_codec = FieldCodec.ForMessage<AreaInfo>(66u, AreaInfo.Parser);
+	private static readonly FieldCodec<AreaInfo> _repeated_areaInfos_codec = FieldCodec.ForMessage<AreaInfo>(26u, AreaInfo.Parser);
 
 	private readonly RepeatedField<AreaInfo> areaInfos_ = new RepeatedField<AreaInfo>();
 
@@ -169,16 +169,16 @@ public sealed class SpringFestivalAreaUnlockNotify : IMessage<SpringFestivalArea
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		areaInfos_.WriteTo(ref output, _repeated_areaInfos_codec);
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(ActivityId);
+		}
 		if (IsFullLoad)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteBool(IsFullLoad);
-		}
-		areaInfos_.WriteTo(ref output, _repeated_areaInfos_codec);
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class SpringFestivalAreaUnlockNotify : IMessage<SpringFestivalArea
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				IsFullLoad = input.ReadBool();
-				break;
-			case 66u:
+			case 26u:
 				areaInfos_.AddEntriesFrom(ref input, _repeated_areaInfos_codec);
 				break;
-			case 72u:
+			case 32u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 40u:
+				IsFullLoad = input.ReadBool();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class RogueWeeklyRewardRequest : IMessage<RogueWeeklyRewardRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 14;
 
 	private int activityId_;
 
-	public const int ConfigIdFieldNumber = 14;
+	public const int ConfigIdFieldNumber = 9;
 
 	private int configId_;
 
@@ -151,15 +151,15 @@ public sealed class RogueWeeklyRewardRequest : IMessage<RogueWeeklyRewardRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(ActivityId);
-		}
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ConfigId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueWeeklyRewardRequest : IMessage<RogueWeeklyRewardRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ActivityId = input.ReadInt32();
+			case 72u:
+				ConfigId = input.ReadInt32();
 				break;
 			case 112u:
-				ConfigId = input.ReadInt32();
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

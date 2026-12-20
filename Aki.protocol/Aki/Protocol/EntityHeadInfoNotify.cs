@@ -11,19 +11,19 @@ public sealed class EntityHeadInfoNotify : IMessage<EntityHeadInfoNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 14;
 
 	private long entityId_;
 
-	public const int TidNameFieldNumber = 3;
+	public const int TidNameFieldNumber = 13;
 
 	private string tidName_ = "";
 
-	public const int IconFieldNumber = 13;
+	public const int IconFieldNumber = 5;
 
 	private string icon_ = "";
 
-	public const int SecondaryNameFieldNumber = 5;
+	public const int SecondaryNameFieldNumber = 8;
 
 	private string secondaryName_ = "";
 
@@ -205,25 +205,25 @@ public sealed class EntityHeadInfoNotify : IMessage<EntityHeadInfoNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TidName.Length != 0)
+		if (Icon.Length != 0)
 		{
-			output.WriteRawTag((byte)26);
-			output.WriteString(TidName);
+			output.WriteRawTag((byte)42);
+			output.WriteString(Icon);
 		}
 		if (SecondaryName.Length != 0)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)66);
 			output.WriteString(SecondaryName);
+		}
+		if (TidName.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(TidName);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(EntityId);
-		}
-		if (Icon.Length != 0)
-		{
-			output.WriteRawTag((byte)106);
-			output.WriteString(Icon);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class EntityHeadInfoNotify : IMessage<EntityHeadInfoNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				TidName = input.ReadString();
-				break;
 			case 42u:
+				Icon = input.ReadString();
+				break;
+			case 66u:
 				SecondaryName = input.ReadString();
 				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
 			case 106u:
-				Icon = input.ReadString();
+				TidName = input.ReadString();
+				break;
+			case 112u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

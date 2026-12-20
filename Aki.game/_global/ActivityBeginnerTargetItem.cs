@@ -248,7 +248,7 @@ public class ActivityBeginnerTargetItem : GridProxyAbstract<int>
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Type: ", JumpParam.Item1);
 				buffer2[1] = ("Parma: ", JumpParam.Item2);
-				instance2.Error((ELogModule)199, (ELogAuthor)5, "配置了错误的鸣域新程", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)202, (ELogAuthor)5, "配置了错误的鸣域新程", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -308,7 +308,7 @@ public class ActivityBeginnerTargetItem : GridProxyAbstract<int>
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Type: ", JumpParam.Item1);
 			buffer[1] = ("Param: ", JumpParam.Item2);
-			instance.Error((ELogModule)199, (ELogAuthor)5, "配置了错误的鸣域新程", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)202, (ELogAuthor)5, "配置了错误的鸣域新程", (ReadOnlySpan<(string, object)>)buffer);
 			break;
 		}
 		}

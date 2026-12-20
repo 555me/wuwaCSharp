@@ -144,13 +144,10 @@ public class TsAnimNotifyChangeRoleQte : TsAnimNotifyBase, IUnrealUObject, IUnre
 			}
 			preMessageId = ((obj2 != null) ? ((Entity)obj2).GetComponent<BaseBuffComponent>().CreateAnimNotifyContent(((UnrealUObject)animation).GetName(), ((UKuroAnimNotify)this).exportIndex) : ((long?)null));
 		}
-		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems())
+		if (BattleQteCustomAction.FindChangeRoleTarget(getCurrentTeamItem) != null)
 		{
-			if (teamItem.GetCreatureDataId() != getCurrentTeamItem?.GetCreatureDataId() && teamItem.CanGoBattle() == EGoBattleResultType.Success)
-			{
-				PanelQteController.Instance.StartAnimNotifyQte(QteId, meshComp, preMessageId);
-				return true;
-			}
+			PanelQteController.Instance.StartAnimNotifyQte(QteId, meshComp, preMessageId);
+			return true;
 		}
 		return true;
 	}

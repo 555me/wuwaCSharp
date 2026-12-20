@@ -48,8 +48,8 @@ public class CodeFunctionAnimalFoxGetInputForwardAngle(SpecialSkillBase specialS
 
 	public override FKuroCodeFunctionResult Execute(FKuroCodeFunctionPayload payload)
 	{
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Invalid comparison between Unknown and I4
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Invalid comparison between Unknown and I4
 		Entity ownerEntity = SpecialSkill.GetOwnerEntity();
 		CharacterActorComponent component = ownerEntity.GetComponent<CharacterActorComponent>();
 		if (component == null)

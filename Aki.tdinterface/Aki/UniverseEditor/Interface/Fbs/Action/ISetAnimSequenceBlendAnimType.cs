@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -61,11 +60,6 @@ public struct ISetAnimSequenceBlendAnimType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetAnimSequenceBlendAnimType GetRootAsISetAnimSequenceBlendAnimType(ByteBuffer _bb)
 	{
 		return GetRootAsISetAnimSequenceBlendAnimType(_bb, default);
@@ -87,92 +81,5 @@ public struct ISetAnimSequenceBlendAnimType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetAnimSequenceBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetAnimSequenceArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<ISetAnimSequenceBlendAnimType> CreateISetAnimSequenceBlendAnimType(FlatBufferBuilder builder, EBlendAnimType Type = EBlendAnimType.StateMachine, StringOffset AnimSequenceOffset = default(StringOffset), float ProtectTime = 0f, byte NullMask = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddProtectTime(builder, ProtectTime);
-		AddAnimSequence(builder, AnimSequenceOffset);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndISetAnimSequenceBlendAnimType(builder);
-	}
-
-	public static void StartISetAnimSequenceBlendAnimType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBlendAnimType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddAnimSequence(FlatBufferBuilder builder, StringOffset animSequenceOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, animSequenceOffset.Value, 0);
-	}
-
-	public static void AddProtectTime(FlatBufferBuilder builder, float protectTime)
-	{
-		builder.AddFloat(2, protectTime, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<ISetAnimSequenceBlendAnimType> EndISetAnimSequenceBlendAnimType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetAnimSequenceBlendAnimType>(builder.EndTable());
-	}
-
-	public ISetAnimSequenceBlendAnimTypeT UnPack()
-	{
-		ISetAnimSequenceBlendAnimTypeT setAnimSequenceBlendAnimTypeT = new ISetAnimSequenceBlendAnimTypeT();
-		UnPackTo(setAnimSequenceBlendAnimTypeT);
-		return setAnimSequenceBlendAnimTypeT;
-	}
-
-	public void UnPackTo(ISetAnimSequenceBlendAnimTypeT _o)
-	{
-		_o.Type = Type;
-		_o.AnimSequence = AnimSequence;
-		_o.ProtectTime = ProtectTime;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISetAnimSequenceBlendAnimType> Pack(FlatBufferBuilder builder, ISetAnimSequenceBlendAnimTypeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset animSequenceOffset = ((_o.AnimSequence == null) ? default(StringOffset) : builder.CreateString(_o.AnimSequence));
-		return CreateISetAnimSequenceBlendAnimType(builder, _o.Type, animSequenceOffset, _o.ProtectTime, _o.NullMask);
 	}
 }

@@ -46,7 +46,7 @@ public class LevelConditionCheckMusicBeatsEvent : LevelConditionBase
 		EAkCallbackType val3 = (EAkCallbackType)clientEventContext.GetEventHandleParams(1);
 		if ((int)val3 == 7)
 		{
-			Log.Instance.Info((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 触发音乐开始行为", new ReadOnlySpan<(string, object)>(("MusicEventType", (object)val2)));
+			Log.Instance.Info((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 触发音乐开始行为", new ReadOnlySpan<(string, object)>(("MusicEventType", (object)val2)));
 			return true;
 		}
 		if ((int)val3 == 8)
@@ -76,7 +76,7 @@ public class LevelConditionCheckMusicBeatsEvent : LevelConditionBase
 			Nullable musicBeatTypeConfig = MusicBeatTypeConfig.Instance.GetMusicBeatTypeConfig(text);
 			if (!musicBeatTypeConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 音乐配置不存在", new ReadOnlySpan<(string, object)>(("BeatType", (object)text)));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 音乐配置不存在", new ReadOnlySpan<(string, object)>(("BeatType", (object)text)));
 				return false;
 			}
 			MusicBeatType valueOrDefault2 = musicBeatTypeConfig.GetValueOrDefault();
@@ -96,7 +96,7 @@ public class LevelConditionCheckMusicBeatsEvent : LevelConditionBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 不支持的节拍规则", new ReadOnlySpan<(string, object)>(("BeatConfigType", (object)valueOrDefault2.BeatConfigType)));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 不支持的节拍规则", new ReadOnlySpan<(string, object)>(("BeatConfigType", (object)valueOrDefault2.BeatConfigType)));
 			}
 		}
 		return false;
@@ -106,7 +106,7 @@ public class LevelConditionCheckMusicBeatsEvent : LevelConditionBase
 	{
 		if (config.BeatConfigLength != 2)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 不合法的节拍配置", new ReadOnlySpan<(string, object)>(("BeatType", (object)config.BeatType)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 不合法的节拍配置", new ReadOnlySpan<(string, object)>(("BeatType", (object)config.BeatType)));
 			return false;
 		}
 		int num = config.GetBeatConfigBytes()[0];
@@ -122,7 +122,7 @@ public class LevelConditionCheckMusicBeatsEvent : LevelConditionBase
 				buffer[2] = ("StartBeatIndex", num);
 				buffer[3] = ("BeatInterval", num2);
 				buffer[4] = ("BeatCount", beatCount);
-				instance.Info((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 触发节拍行为", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 触发节拍行为", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return true;
 		}
@@ -144,7 +144,7 @@ public class LevelConditionCheckMusicBeatsEvent : LevelConditionBase
 					buffer[0] = ("MusicType", config.MusicType);
 					buffer[1] = ("BeatType", config.BeatType);
 					buffer[2] = ("BeatCount", beatCount);
-					instance.Info((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 触发节拍行为", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 触发节拍行为", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				return true;
 			}

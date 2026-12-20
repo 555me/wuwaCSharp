@@ -12,4 +12,8 @@ public struct PostEventArgs
 	public string? ExternalSourceMediaName;
 
 	public bool? StopWhenOwnerDestroyed;
+
+	public Func<bool>? CanPost;
+
+	public Action<int, EAudioPostResult>? OnPostResult;
 }

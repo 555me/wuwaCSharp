@@ -11,15 +11,15 @@ public sealed class SurvivorsLockRequest : IMessage<SurvivorsLockRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 5;
+	public const int IncIdFieldNumber = 15;
 
 	private int incId_;
 
-	public const int IsLockFieldNumber = 8;
+	public const int IsLockFieldNumber = 12;
 
 	private bool isLock_;
 
-	public const int ClientSelectIdFieldNumber = 4;
+	public const int ClientSelectIdFieldNumber = 6;
 
 	private int clientSelectId_;
 
@@ -180,18 +180,18 @@ public sealed class SurvivorsLockRequest : IMessage<SurvivorsLockRequest>, IMess
 	{
 		if (ClientSelectId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ClientSelectId);
-		}
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(IncId);
 		}
 		if (IsLock)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsLock);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class SurvivorsLockRequest : IMessage<SurvivorsLockRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 48u:
 				ClientSelectId = input.ReadInt32();
 				break;
-			case 40u:
-				IncId = input.ReadInt32();
-				break;
-			case 64u:
+			case 96u:
 				IsLock = input.ReadBool();
+				break;
+			case 120u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

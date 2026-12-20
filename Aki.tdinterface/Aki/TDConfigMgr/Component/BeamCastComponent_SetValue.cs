@@ -31,4 +31,6 @@ public class BeamCastComponent_SetValue
 	public List<ActionInfo>? TriggerActions;
 
 	public bool? DisableDynamicRange;
+
+	public List<int>? SupportPortalDeliver;
 }

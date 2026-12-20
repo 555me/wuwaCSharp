@@ -4,6 +4,7 @@ using Aki.Config;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.LevelGamePlay.NpcSequencePerform;
 using CSharpScript.Game.Module.RoleUi;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Move.AssistedWalk;
 using CSharpScript.Game.NewWorld.Pawn.Component;
@@ -25,25 +26,27 @@ public class LevelEventSetNpcGroupPerform(int id) : LevelEventBase(id)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Invalid comparison between Unknown and I4
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Invalid comparison between Unknown and I4
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Expected I4, but got Unknown
 		Params = (SetNpcGroupPerform?)(object)((inParams is SetNpcGroupPerform) ? inParams : null);
 		Context = context;
 		ISetNpcGroupPerformType performType = Params.PerformType;
 		ENpcGroupPerformType type = Params.PerformType.Type;
 		if ((int)type != 0)
 		{
-			if ((int)type != 5)
+			switch (type - 5)
 			{
-				if ((int)type == 6)
-				{
-					FinishExecute(EnterAssistedWalkGroupPerform((ISetNpcSupportedWalkingPerform)(object)((performType is ISetNpcSupportedWalkingPerform) ? performType : null)));
-				}
-			}
-			else
-			{
+			case 0:
 				EnterGroupPerform((ISetNpcTwoPersonPerform)(object)((performType is ISetNpcTwoPersonPerform) ? performType : null));
+				break;
+			case 1:
+				FinishExecute(EnterAssistedWalkGroupPerform((ISetNpcSupportedWalkingPerform)(object)((performType is ISetNpcSupportedWalkingPerform) ? performType : null)));
+				break;
+			case 3:
+				FinishExecute(NpcSequencePerformController.Instance.Set(Params.Key, (ISetNpcSequencePerform?)(object)((performType is ISetNpcSequencePerform) ? performType : null), "关卡行为"));
+				break;
+			case 2:
+				break;
 			}
 		}
 		else

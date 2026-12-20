@@ -74,11 +74,11 @@ internal class SpawnEffectImplementation : Singleton
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		if (handler == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SpawnEffectImplementation] EEffectType参数不对", new ReadOnlySpan<(string, object)>(("EEffectType", (object)effectType)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SpawnEffectImplementation] EEffectType参数不对", new ReadOnlySpan<(string, object)>(("EEffectType", (object)effectType)));
 		}
 		else if (EffectHandlerRegistry.ContainsKey(effectType))
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SpawnEffectImplementation] EEffectType重复注册", new ReadOnlySpan<(string, object)>(("EEffectType", (object)effectType)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SpawnEffectImplementation] EEffectType重复注册", new ReadOnlySpan<(string, object)>(("EEffectType", (object)effectType)));
 		}
 		else
 		{
@@ -94,11 +94,11 @@ internal class SpawnEffectImplementation : Singleton
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		if (generator == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SpawnEffectImplementation] EPos2参数不对", new ReadOnlySpan<(string, object)>(("EPos2", (object)posType)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SpawnEffectImplementation] EPos2参数不对", new ReadOnlySpan<(string, object)>(("EPos2", (object)posType)));
 		}
 		else if (CommonEffectContextGeneratorRegistry.ContainsKey(posType))
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SpawnEffectImplementation] EPos2重复注册", new ReadOnlySpan<(string, object)>(("EPos2", (object)posType)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SpawnEffectImplementation] EPos2重复注册", new ReadOnlySpan<(string, object)>(("EPos2", (object)posType)));
 		}
 		else
 		{
@@ -114,11 +114,11 @@ internal class SpawnEffectImplementation : Singleton
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		if (handler == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType参数不对", new ReadOnlySpan<(string, object)>(("ESwitchEffectStateEffectType", (object)effectType)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType参数不对", new ReadOnlySpan<(string, object)>(("ESwitchEffectStateEffectType", (object)effectType)));
 		}
 		else if (SwitchEffectStateHandlerRegistry.ContainsKey(effectType))
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType重复注册", new ReadOnlySpan<(string, object)>(("ESwitchEffectStateEffectType", (object)effectType)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)75, "[SpawnEffectImplementation] ESwitchEffectStateEffectType重复注册", new ReadOnlySpan<(string, object)>(("ESwitchEffectStateEffectType", (object)effectType)));
 		}
 		else
 		{
@@ -145,7 +145,7 @@ internal class SpawnEffectImplementation : Singleton
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)77, (ELogAuthor)104, "屏幕特效绑定分屏失败：找不到分屏相机", new ReadOnlySpan<(string, object)>(("BindSubScreenKey", (object)val.BindSubScreenKey)));
+				Log.Instance.Warn((ELogModule)79, (ELogAuthor)104, "屏幕特效绑定分屏失败：找不到分屏相机", new ReadOnlySpan<(string, object)>(("BindSubScreenKey", (object)val.BindSubScreenKey)));
 			}
 		}
 		if (val.DestroyTime.HasValue)
@@ -278,13 +278,13 @@ internal class SpawnEffectImplementation : Singleton
 		Transform val = ResolveMpcEffectSpawnTransform(inParams.Pos2);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)101, "[MpcEffectHandler] 无法解析 Pos2", new ReadOnlySpan<(string, object)>(("Pos2Type", (object)inParams.Pos2.Type)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)101, "[MpcEffectHandler] 无法解析 Pos2", new ReadOnlySpan<(string, object)>(("Pos2Type", (object)inParams.Pos2.Type)));
 			return null;
 		}
 		int effectId = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, new Nullable(val.ToUeTransform()), ((PlayEffect2)inParams).Path, "[MpcEffectHandler]");
 		if (!EffectSystem.Instance.IsValid(effectId))
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)101, "[MpcEffectHandler] SpawnEffect 失败,跳过 MPC 参数写入与保底注册", new ReadOnlySpan<(string, object)>(("Path", (object)((PlayEffect2)inParams).Path)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)101, "[MpcEffectHandler] SpawnEffect 失败,跳过 MPC 参数写入与保底注册", new ReadOnlySpan<(string, object)>(("Path", (object)((PlayEffect2)inParams).Path)));
 			return null;
 		}
 		UMaterialParameterCollection mpc = RenderDataManager.Instance.GetMpcForGameplayParameterCollection();
@@ -309,7 +309,7 @@ internal class SpawnEffectImplementation : Singleton
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("EffectId", effectId);
 					buffer[1] = ("Path", ((PlayEffect2)inParams).Path);
-					instance.Info((ELogModule)107, (ELogAuthor)101, "[MpcEffectHandler] FinishCallback 触发,复位 MPC 参数", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)109, (ELogAuthor)101, "[MpcEffectHandler] FinishCallback 触发,复位 MPC 参数", (ReadOnlySpan<(string, object)>)buffer);
 					foreach (var item2 in writtenParams)
 					{
 						if (LevelEffectModel.Instance.ReleaseMpcParamIfOwner(item2.Key, effectId))
@@ -322,7 +322,7 @@ internal class SpawnEffectImplementation : Singleton
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)101, "[MpcEffectHandler] MPC_ForGameplayParameter 尚未加载完成,跳过本次参数写入", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)101, "[MpcEffectHandler] MPC_ForGameplayParameter 尚未加载完成,跳过本次参数写入", default(ReadOnlySpan<(string, object)>));
 		}
 		EventSystem.Instance.Emit(EEventName.AddGuaranteeAction, "LevelEventSpawnEffectV2", context, new GuaranteeActionInfo
 		{
@@ -428,7 +428,7 @@ internal class SpawnEffectImplementation : Singleton
 			UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world, mpc, value, ref val2);
 			return (text, dynamicFName.Value);
 		}
-		Log.Instance.Warn((ELogModule)107, (ELogAuthor)101, "[MpcEffectHandler] 未知 MPC 参数类型", new ReadOnlySpan<(string, object)>(("Type", (object)EMpcEffectParamTypeExtensions.ToEnumString(param.Type))));
+		Log.Instance.Warn((ELogModule)109, (ELogAuthor)101, "[MpcEffectHandler] 未知 MPC 参数类型", new ReadOnlySpan<(string, object)>(("Type", (object)EMpcEffectParamTypeExtensions.ToEnumString(param.Type))));
 		return null;
 	}
 
@@ -441,7 +441,7 @@ internal class SpawnEffectImplementation : Singleton
 		ISwitchEffectState val = (ISwitchEffectState)param;
 		if (!SwitchEffectStateHandlerRegistry.TryGetValue(val.EffectType.Type, out TSwitchEffectStateHandler value))
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)75, "[SwitchEffectStateHandler] 未注册的特效类型", new ReadOnlySpan<(string, object)>(("Type", (object)val.EffectType.Type)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)75, "[SwitchEffectStateHandler] 未注册的特效类型", new ReadOnlySpan<(string, object)>(("Type", (object)val.EffectType.Type)));
 			return null;
 		}
 		return value(val, context);

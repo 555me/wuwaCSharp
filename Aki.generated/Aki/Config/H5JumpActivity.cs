@@ -48,11 +48,24 @@ public struct H5JumpActivity : IFlatbufferObject
 		}
 	}
 
-	public string BgPath
+	public bool WebViewTransparent
 	{
 		get
 		{
 			int num = __p.__offset(10);
+			if (num == 0)
+			{
+				return true;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public string BgPath
+	{
+		get
+		{
+			int num = __p.__offset(12);
 			if (num == 0)
 			{
 				return null;
@@ -111,11 +124,11 @@ public struct H5JumpActivity : IFlatbufferObject
 
 	public Span<byte> GetBgPathBytes()
 	{
-		return __p.__vector_as_span<byte>(10, 1);
+		return __p.__vector_as_span<byte>(12, 1);
 	}
 
 	public byte[] GetBgPathArray()
 	{
-		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
 	}
 }

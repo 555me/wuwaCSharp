@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,15 +9,15 @@ public struct SkillButtonIndex : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? DesktopButtonTypeMapCache;
+	private Dictionary<int, IntArray>? DesktopButtonTypeMapCache;
 
-	private FrozenDictionary<int, IntArray>? GamepadButtonTypeMapCache;
+	private Dictionary<int, IntArray>? GamepadButtonTypeMapCache;
 
-	private FrozenDictionary<int, IntArray>? MotorJoystickPadButtonTypeMapCache;
+	private Dictionary<int, IntArray>? MotorJoystickPadButtonTypeMapCache;
 
-	private FrozenDictionary<int, IntArray>? MotorPadButtonTypeMapCache;
+	private Dictionary<int, IntArray>? MotorPadButtonTypeMapCache;
 
-	private FrozenDictionary<int, IntArray>? PadButtonTypeMapCache;
+	private Dictionary<int, IntArray>? PadButtonTypeMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -552,7 +551,7 @@ public struct SkillButtonIndex : IFlatbufferObject
 	{
 		if (DesktopButtonTypeMapCache == null)
 		{
-			DesktopButtonTypeMapCache = DesktopButtonTypeMapIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			DesktopButtonTypeMapCache = DesktopButtonTypeMapIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -560,7 +559,7 @@ public struct SkillButtonIndex : IFlatbufferObject
 	{
 		if (GamepadButtonTypeMapCache == null)
 		{
-			GamepadButtonTypeMapCache = GamepadButtonTypeMapIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			GamepadButtonTypeMapCache = GamepadButtonTypeMapIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -568,7 +567,7 @@ public struct SkillButtonIndex : IFlatbufferObject
 	{
 		if (MotorJoystickPadButtonTypeMapCache == null)
 		{
-			MotorJoystickPadButtonTypeMapCache = MotorJoystickPadButtonTypeMapIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			MotorJoystickPadButtonTypeMapCache = MotorJoystickPadButtonTypeMapIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -576,7 +575,7 @@ public struct SkillButtonIndex : IFlatbufferObject
 	{
 		if (MotorPadButtonTypeMapCache == null)
 		{
-			MotorPadButtonTypeMapCache = MotorPadButtonTypeMapIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			MotorPadButtonTypeMapCache = MotorPadButtonTypeMapIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -584,37 +583,7 @@ public struct SkillButtonIndex : IFlatbufferObject
 	{
 		if (PadButtonTypeMapCache == null)
 		{
-			PadButtonTypeMapCache = PadButtonTypeMapIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			PadButtonTypeMapCache = PadButtonTypeMapIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetDesktopButtonTypeMapFrozenDict()
-	{
-		EnsureDesktopButtonTypeMapCacheIfNeeded();
-		return DesktopButtonTypeMapCache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetGamepadButtonTypeMapFrozenDict()
-	{
-		EnsureGamepadButtonTypeMapCacheIfNeeded();
-		return GamepadButtonTypeMapCache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetMotorJoystickPadButtonTypeMapFrozenDict()
-	{
-		EnsureMotorJoystickPadButtonTypeMapCacheIfNeeded();
-		return MotorJoystickPadButtonTypeMapCache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetMotorPadButtonTypeMapFrozenDict()
-	{
-		EnsureMotorPadButtonTypeMapCacheIfNeeded();
-		return MotorPadButtonTypeMapCache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetPadButtonTypeMapFrozenDict()
-	{
-		EnsurePadButtonTypeMapCacheIfNeeded();
-		return PadButtonTypeMapCache;
 	}
 }

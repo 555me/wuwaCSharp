@@ -11,7 +11,7 @@ public sealed class TeleportDungeonForbidNotify : IMessage<TeleportDungeonForbid
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DungeonIdFieldNumber = 15;
+	public const int DungeonIdFieldNumber = 13;
 
 	private int dungeonId_;
 
@@ -126,7 +126,7 @@ public sealed class TeleportDungeonForbidNotify : IMessage<TeleportDungeonForbid
 	{
 		if (DungeonId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(DungeonId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TeleportDungeonForbidNotify : IMessage<TeleportDungeonForbid
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

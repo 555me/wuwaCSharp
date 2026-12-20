@@ -587,7 +587,7 @@ public class SubPackageController : UiControllerBase
 			buffer[1] = ("TotalProgress", item.ViewInfo.TotalSize);
 			buffer[2] = ("CurProgress", item.ViewInfo.SavedSize);
 			buffer[3] = ("updater", item.Name);
-			instance.Info((ELogModule)301, (ELogAuthor)5, "update.UpdateResourceProcedure()", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)304, (ELogAuthor)5, "update.UpdateResourceProcedure()", (ReadOnlySpan<(string, object)>)buffer);
 			UniTaskExtensions.Forget(item.UpdateResourceProcedure());
 		}
 		foreach (ResourceDiffUpdater item2 in list)
@@ -767,7 +767,7 @@ public class SubPackageController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("protectedQuestIds", string.Join(",", hashSet));
 			buffer[1] = ("clearQuestCount", list.Count);
-			instance.Info((ELogModule)301, (ELogAuthor)5, "自动清理可删除资源-剔除受保护回顾任务", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)304, (ELogAuthor)5, "自动清理可删除资源-剔除受保护回顾任务", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		ResourceManagerController.Instance.DeleteUnneededResource(list);
 		if (!isAutoClear)
@@ -801,7 +801,7 @@ public class SubPackageController : UiControllerBase
 			buffer[0] = ("newType", newType);
 			buffer[1] = ("downLoadingId", downLoadingId);
 			buffer[2] = ("AgreeUseCell", AgreeUseCell);
-			instance.Info((ELogModule)301, (ELogAuthor)5, "OnNetworkTypeChange,playerId未设置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)304, (ELogAuthor)5, "OnNetworkTypeChange,playerId未设置", (ReadOnlySpan<(string, object)>)buffer);
 			if (newType == 3 && downLoadingId != 0 && AgreeUseCell != true)
 			{
 				StopSubPackageDownLoading(downLoadingId);
@@ -831,7 +831,7 @@ public class SubPackageController : UiControllerBase
 		buffer2[0] = ("newType", newType);
 		buffer2[1] = ("downLoadingId", downLoadingId);
 		buffer2[2] = ("isAgreeUseCell", player);
-		instance2.Info((ELogModule)301, (ELogAuthor)5, "OnNetworkTypeChange", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)304, (ELogAuthor)5, "OnNetworkTypeChange", (ReadOnlySpan<(string, object)>)buffer2);
 		if (newType != 4 && downLoadingId != 0 && !player)
 		{
 			StopSubPackageDownLoading(downLoadingId);
@@ -893,18 +893,18 @@ public class SubPackageController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28372, (Action<IMessage, CallbackStatus>)SceneBlockSplitHumanChangleNotify);
-		Net.Instance.Register((ENotifyMessageId)18425, (Action<IMessage, CallbackStatus>)SceneBlockSplitHumanFullNotify);
-		Net.Instance.Register((ENotifyMessageId)18158, (Action<IMessage, CallbackStatus>)SceneBlockSplitHumanSwitchStateNotify);
-		Net.Instance.Register((ENotifyMessageId)24204, (Action<IMessage, CallbackStatus>)SceneBlockSplitPopWindowNotify);
+		Net.Instance.Register((ENotifyMessageId)24477, (Action<IMessage, CallbackStatus>)SceneBlockSplitHumanChangleNotify);
+		Net.Instance.Register((ENotifyMessageId)20654, (Action<IMessage, CallbackStatus>)SceneBlockSplitHumanFullNotify);
+		Net.Instance.Register((ENotifyMessageId)22079, (Action<IMessage, CallbackStatus>)SceneBlockSplitHumanSwitchStateNotify);
+		Net.Instance.Register((ENotifyMessageId)17327, (Action<IMessage, CallbackStatus>)SceneBlockSplitPopWindowNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28372);
-		Net.Instance.UnRegister((ENotifyMessageId)18425);
-		Net.Instance.UnRegister((ENotifyMessageId)18158);
-		Net.Instance.UnRegister((ENotifyMessageId)24204);
+		Net.Instance.UnRegister((ENotifyMessageId)24477);
+		Net.Instance.UnRegister((ENotifyMessageId)20654);
+		Net.Instance.UnRegister((ENotifyMessageId)22079);
+		Net.Instance.UnRegister((ENotifyMessageId)17327);
 	}
 
 	protected override void OnAddEvents()
@@ -959,14 +959,14 @@ public class SubPackageController : UiControllerBase
 		{
 			val.DeleteBlockId.AddRange((IEnumerable<int>)deleteBlockIdList);
 		}
-		Net.Instance.Send((EPushMessageId)18483, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)24780, (IMessage)(object)val);
 	}
 
 	public void SceneBlockSplitClientLoginPush(List<int> downloadBlockIdList)
 	{
 		SceneBlockSplitClientLoginPush val = SceneBlockSplitClientLoginPush.Create();
 		val.DownloadBlockId.AddRange((IEnumerable<int>)downloadBlockIdList);
-		Net.Instance.Send((EPushMessageId)24812, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)26403, (IMessage)(object)val);
 	}
 
 	public void DownLoadFinish()
@@ -987,7 +987,7 @@ public class SubPackageController : UiControllerBase
 				return;
 			}
 		}
-		Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "DownLoadFinish", new ReadOnlySpan<(string, object)>(("id", (object)downLoadingSubPackageId)));
+		Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "DownLoadFinish", new ReadOnlySpan<(string, object)>(("id", (object)downLoadingSubPackageId)));
 		if (downLoadingSubPackageId == 1 && GameModeModel.Instance.WorldDone)
 		{
 			SubPackageDownLoadModel.Instance.UpdaterDownLoadSize();
@@ -1173,7 +1173,7 @@ public class SubPackageController : UiControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "返回登录,停止下载中条目并按下载中落盘", new ReadOnlySpan<(string, object)>(("id", (object)downLoadingSubPackageId)));
+		Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "返回登录,停止下载中条目并按下载中落盘", new ReadOnlySpan<(string, object)>(("id", (object)downLoadingSubPackageId)));
 		if (downLoadingSubPackageId != 1)
 		{
 			SaveLocalDownLoadList();
@@ -1198,7 +1198,7 @@ public class SubPackageController : UiControllerBase
 	{
 		if (PlayerInfoModel.Instance.GetId().GetValueOrDefault() <= 0)
 		{
-			Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "SaveLocalDownLoadList,尚未登录直接返回", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "SaveLocalDownLoadList,尚未登录直接返回", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<int> list = new List<int>();
@@ -1244,7 +1244,7 @@ public class SubPackageController : UiControllerBase
 	{
 		if (PlayerInfoModel.Instance.GetId().GetValueOrDefault() <= 0)
 		{
-			Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "ClearLocalDownLoadList,尚未登录直接返回", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "ClearLocalDownLoadList,尚未登录直接返回", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LocalStorage.SetPlayer(ELocalStoragePlayerKey.SubDownLoadLastDownLoadList, new List<int>());
@@ -1421,7 +1421,7 @@ public class SubPackageController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("sceneIdList", sceneIdList);
 		buffer[1] = ("packNameSet", hashSet);
-		instance.Info((ELogModule)301, (ELogAuthor)5, "ClearSubPackage", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)304, (ELogAuthor)5, "ClearSubPackage", (ReadOnlySpan<(string, object)>)buffer);
 		((BaseResourceModule)ResourceDiffUpdaterManager.Instance.BlockModule).Delete((IReadOnlyList<string>)new List<string>(hashSet));
 		if (clearVideo)
 		{
@@ -1438,7 +1438,7 @@ public class SubPackageController : UiControllerBase
 			List<ResourceDiffUpdater> list2 = new List<ResourceDiffUpdater>();
 			if (recallDynamicIdsByVideoIds.Count > 0)
 			{
-				Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "清理视频前取消回顾视频动态条目下载", new ReadOnlySpan<(string, object)>(("dynamicIdList", (object)string.Join(",", recallDynamicIdsByVideoIds))));
+				Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "清理视频前取消回顾视频动态条目下载", new ReadOnlySpan<(string, object)>(("dynamicIdList", (object)string.Join(",", recallDynamicIdsByVideoIds))));
 				foreach (int item3 in recallDynamicIdsByVideoIds)
 				{
 					foreach (ResourceDiffUpdater item4 in SubPackageDownLoadModel.Instance.GetSubPackageDownLoadItemUpdater(item3) ?? new List<ResourceDiffUpdater>())
@@ -1497,7 +1497,7 @@ public class SubPackageController : UiControllerBase
 					TimerSystem.Instance.Remove(timeoutHandle);
 					timeoutHandle = null;
 				}
-				Log.Instance.Info((ELogModule)301, (ELogAuthor)5, "回顾视频下载器已停止，开始删除视频", new ReadOnlySpan<(string, object)>(("isTimeout", (object)isTimeout)));
+				Log.Instance.Info((ELogModule)304, (ELogAuthor)5, "回顾视频下载器已停止，开始删除视频", new ReadOnlySpan<(string, object)>(("isTimeout", (object)isTimeout)));
 				ResourceDiffUpdaterManager.Instance.VideoModule.DeleteByVideoIds(videoIdList);
 				RefreshAfterClearVideo(recallClearedCandidates);
 			}

@@ -10,6 +10,6 @@ public static class TotalTopUpUtil
 
 	public static void Error(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Error((ELogModule)320, (ELogAuthor)96, message, pairs);
+		Log.Instance.Error((ELogModule)323, (ELogAuthor)96, message, pairs);
 	}
 }

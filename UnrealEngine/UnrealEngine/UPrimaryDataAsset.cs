@@ -15,24 +15,26 @@ public abstract class UPrimaryDataAsset : UDataAsset, IUnrealUObject, IUnrealObj
 
 	private static nint _ClassDefaultObjectPtr;
 
-	private static nint __OnPreSave_NativeFunctionPtr;
-
 	public new static UClassStackOnlyPtr StaticClass()
 	{
 		return _ClassPtr;
 	}
 
-	[SkipLocalsInit]
-	public unsafe virtual void OnPreSave()
+	public virtual void OnPreSave()
 	{
-		UnrealReflectionUtils.CallVirtualUFunction(NativePtr, __OnPreSave_NativeFunctionPtr, null);
+		__OnPreSave_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	protected unsafe virtual void OnPreSave_Implementation()
+	protected virtual void OnPreSave_Implementation()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnPreSave_NativeFunctionPtr, null);
+		__OnPreSave_Implementation_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnPreSave_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnPreSave_Implementation_Internal(nint @this);
 
 	static UPrimaryDataAsset()
 	{

@@ -11,11 +11,11 @@ public sealed class EntityHonamiStoryEnhanceLevelNotify : IMessage<EntityHonamiS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int HonamiStoryEnhanceLevelComponentPbFieldNumber = 4;
+	public const int HonamiStoryEnhanceLevelComponentPbFieldNumber = 3;
 
 	private HonamiStoryEnhanceLevelComponentPb honamiStoryEnhanceLevelComponentPb_;
 
@@ -153,12 +153,12 @@ public sealed class EntityHonamiStoryEnhanceLevelNotify : IMessage<EntityHonamiS
 	{
 		if (honamiStoryEnhanceLevelComponentPb_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)HonamiStoryEnhanceLevelComponentPb);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class EntityHonamiStoryEnhanceLevelNotify : IMessage<EntityHonamiS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 26u:
 				if (honamiStoryEnhanceLevelComponentPb_ == null)
 				{
 					HonamiStoryEnhanceLevelComponentPb = new HonamiStoryEnhanceLevelComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)HonamiStoryEnhanceLevelComponentPb);
 				break;
-			case 48u:
+			case 32u:
 				EntityId = input.ReadInt64();
 				break;
 			}

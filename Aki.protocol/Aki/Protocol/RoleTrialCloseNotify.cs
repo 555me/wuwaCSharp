@@ -13,9 +13,9 @@ public sealed class RoleTrialCloseNotify : IMessage<RoleTrialCloseNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdsFieldNumber = 7;
+	public const int RoleIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
@@ -23,13 +23,13 @@ public sealed class RoleTrialCloseNotify : IMessage<RoleTrialCloseNotify>, IMess
 
 	private bool enableMapAndTeleport_;
 
-	public const int CanEnterDungeonListFieldNumber = 11;
+	public const int CanEnterDungeonListFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_canEnterDungeonList_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_canEnterDungeonList_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> canEnterDungeonList_ = new RepeatedField<int>();
 
-	public const int ShowTipsFieldNumber = 2;
+	public const int ShowTipsFieldNumber = 4;
 
 	private bool showTips_;
 
@@ -185,9 +185,10 @@ public sealed class RoleTrialCloseNotify : IMessage<RoleTrialCloseNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (ShowTips)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(ShowTips);
 		}
 		if (EnableMapAndTeleport)
@@ -195,7 +196,6 @@ public sealed class RoleTrialCloseNotify : IMessage<RoleTrialCloseNotify>, IMess
 			output.WriteRawTag((byte)40);
 			output.WriteBool(EnableMapAndTeleport);
 		}
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		canEnterDungeonList_.WriteTo(ref output, _repeated_canEnterDungeonList_codec);
 		if (_unknownFields != null)
 		{
@@ -264,18 +264,18 @@ public sealed class RoleTrialCloseNotify : IMessage<RoleTrialCloseNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
+			case 26u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				break;
+			case 32u:
 				ShowTips = input.ReadBool();
 				break;
 			case 40u:
 				EnableMapAndTeleport = input.ReadBool();
 				break;
-			case 56u:
-			case 58u:
-				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
-				break;
-			case 88u:
-			case 90u:
+			case 112u:
+			case 114u:
 				canEnterDungeonList_.AddEntriesFrom(ref input, _repeated_canEnterDungeonList_codec);
 				break;
 			}

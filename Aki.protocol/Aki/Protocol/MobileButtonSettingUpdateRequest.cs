@@ -13,9 +13,9 @@ public sealed class MobileButtonSettingUpdateRequest : IMessage<MobileButtonSett
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MobileButtonSettingsFieldNumber = 10;
+	public const int MobileButtonSettingsFieldNumber = 7;
 
-	private static readonly FieldCodec<MobileButtonSetting> _repeated_mobileButtonSettings_codec = FieldCodec.ForMessage<MobileButtonSetting>(82u, MobileButtonSetting.Parser);
+	private static readonly FieldCodec<MobileButtonSetting> _repeated_mobileButtonSettings_codec = FieldCodec.ForMessage<MobileButtonSetting>(58u, MobileButtonSetting.Parser);
 
 	private readonly RepeatedField<MobileButtonSetting> mobileButtonSettings_ = new RepeatedField<MobileButtonSetting>();
 
@@ -160,7 +160,7 @@ public sealed class MobileButtonSettingUpdateRequest : IMessage<MobileButtonSett
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

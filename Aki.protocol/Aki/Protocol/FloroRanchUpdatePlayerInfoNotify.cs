@@ -12,44 +12,44 @@ public sealed class FloroRanchUpdatePlayerInfoNotify : IMessage<FloroRanchUpdate
 	public enum DataOneofCase
 	{
 		None = 0,
-		UnlockCard = 10,
-		UnlockToy = 6,
-		UnlockSkill = 12,
-		Task = 2,
-		RaceUnLockInfo = 13,
-		FloroSubInsInfo = 14,
-		ConditionTask = 11,
-		SubInfHistory = 9,
-		InsLockInfo = 8
+		UnlockCard = 9,
+		UnlockToy = 12,
+		UnlockSkill = 5,
+		Task = 15,
+		RaceUnLockInfo = 4,
+		FloroSubInsInfo = 7,
+		ConditionTask = 8,
+		SubInfHistory = 14,
+		InsLockInfo = 1
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int FloroCfgTypeFieldNumber = 5;
+	public const int FloroCfgTypeFieldNumber = 6;
 
 	private FloroConfigType floroCfgType_;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
-	public const int UnlockCardFieldNumber = 10;
+	public const int UnlockCardFieldNumber = 9;
 
-	public const int UnlockToyFieldNumber = 6;
+	public const int UnlockToyFieldNumber = 12;
 
-	public const int UnlockSkillFieldNumber = 12;
+	public const int UnlockSkillFieldNumber = 5;
 
-	public const int TaskFieldNumber = 2;
+	public const int TaskFieldNumber = 15;
 
-	public const int RaceUnLockInfoFieldNumber = 13;
+	public const int RaceUnLockInfoFieldNumber = 4;
 
-	public const int FloroSubInsInfoFieldNumber = 14;
+	public const int FloroSubInsInfoFieldNumber = 7;
 
-	public const int ConditionTaskFieldNumber = 11;
+	public const int ConditionTaskFieldNumber = 8;
 
-	public const int SubInfHistoryFieldNumber = 9;
+	public const int SubInfHistoryFieldNumber = 14;
 
-	public const int InsLockInfoFieldNumber = 8;
+	public const int InsLockInfoFieldNumber = 1;
 
 	private object data_;
 
@@ -477,60 +477,60 @@ public sealed class FloroRanchUpdatePlayerInfoNotify : IMessage<FloroRanchUpdate
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (dataCase_ == DataOneofCase.Task)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)Task);
-		}
-		if (FloroCfgType != FloroConfigType.FloroCard)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)FloroCfgType);
-		}
-		if (dataCase_ == DataOneofCase.UnlockToy)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)UnlockToy);
-		}
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(ActivityId);
-		}
 		if (dataCase_ == DataOneofCase.InsLockInfo)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)InsLockInfo);
-		}
-		if (dataCase_ == DataOneofCase.SubInfHistory)
-		{
-			output.WriteRawTag((byte)74);
-			output.WriteMessage((IMessage)(object)SubInfHistory);
-		}
-		if (dataCase_ == DataOneofCase.UnlockCard)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)UnlockCard);
-		}
-		if (dataCase_ == DataOneofCase.ConditionTask)
-		{
-			output.WriteRawTag((byte)90);
-			output.WriteMessage((IMessage)(object)ConditionTask);
-		}
-		if (dataCase_ == DataOneofCase.UnlockSkill)
-		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)UnlockSkill);
 		}
 		if (dataCase_ == DataOneofCase.RaceUnLockInfo)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)RaceUnLockInfo);
+		}
+		if (dataCase_ == DataOneofCase.UnlockSkill)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)UnlockSkill);
+		}
+		if (FloroCfgType != FloroConfigType.FloroCard)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)FloroCfgType);
 		}
 		if (dataCase_ == DataOneofCase.FloroSubInsInfo)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)FloroSubInsInfo);
+		}
+		if (dataCase_ == DataOneofCase.ConditionTask)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)ConditionTask);
+		}
+		if (dataCase_ == DataOneofCase.UnlockCard)
+		{
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)UnlockCard);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ActivityId);
+		}
+		if (dataCase_ == DataOneofCase.UnlockToy)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)UnlockToy);
+		}
+		if (dataCase_ == DataOneofCase.SubInfHistory)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)SubInfHistory);
+		}
+		if (dataCase_ == DataOneofCase.Task)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
 		{
@@ -698,68 +698,54 @@ public sealed class FloroRanchUpdatePlayerInfoNotify : IMessage<FloroRanchUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 10u:
 			{
-				ActivityTask activityTask = new ActivityTask();
-				if (dataCase_ == DataOneofCase.Task)
-				{
-					activityTask.MergeFrom(Task);
-				}
-				input.ReadMessage((IMessage)(object)activityTask);
-				Task = activityTask;
-				break;
-			}
-			case 40u:
-				FloroCfgType = (FloroConfigType)input.ReadEnum();
-				break;
-			case 50u:
-			{
-				FloroUnLockInfo floroUnLockInfo4 = new FloroUnLockInfo();
-				if (dataCase_ == DataOneofCase.UnlockToy)
-				{
-					floroUnLockInfo4.MergeFrom(UnlockToy);
-				}
-				input.ReadMessage((IMessage)(object)floroUnLockInfo4);
-				UnlockToy = floroUnLockInfo4;
-				break;
-			}
-			case 56u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 66u:
-			{
-				FloroUnLockInfo floroUnLockInfo5 = new FloroUnLockInfo();
+				FloroUnLockInfo floroUnLockInfo2 = new FloroUnLockInfo();
 				if (dataCase_ == DataOneofCase.InsLockInfo)
 				{
-					floroUnLockInfo5.MergeFrom(InsLockInfo);
+					floroUnLockInfo2.MergeFrom(InsLockInfo);
 				}
-				input.ReadMessage((IMessage)(object)floroUnLockInfo5);
-				InsLockInfo = floroUnLockInfo5;
+				input.ReadMessage((IMessage)(object)floroUnLockInfo2);
+				InsLockInfo = floroUnLockInfo2;
 				break;
 			}
-			case 74u:
+			case 34u:
 			{
-				FloroRanchSubInsRecord floroRanchSubInsRecord = new FloroRanchSubInsRecord();
-				if (dataCase_ == DataOneofCase.SubInfHistory)
+				FloroUnLockInfo floroUnLockInfo4 = new FloroUnLockInfo();
+				if (dataCase_ == DataOneofCase.RaceUnLockInfo)
 				{
-					floroRanchSubInsRecord.MergeFrom(SubInfHistory);
+					floroUnLockInfo4.MergeFrom(RaceUnLockInfo);
 				}
-				input.ReadMessage((IMessage)(object)floroRanchSubInsRecord);
-				SubInfHistory = floroRanchSubInsRecord;
+				input.ReadMessage((IMessage)(object)floroUnLockInfo4);
+				RaceUnLockInfo = floroUnLockInfo4;
 				break;
 			}
-			case 82u:
+			case 42u:
 			{
 				FloroUnLockInfo floroUnLockInfo = new FloroUnLockInfo();
-				if (dataCase_ == DataOneofCase.UnlockCard)
+				if (dataCase_ == DataOneofCase.UnlockSkill)
 				{
-					floroUnLockInfo.MergeFrom(UnlockCard);
+					floroUnLockInfo.MergeFrom(UnlockSkill);
 				}
 				input.ReadMessage((IMessage)(object)floroUnLockInfo);
-				UnlockCard = floroUnLockInfo;
+				UnlockSkill = floroUnLockInfo;
 				break;
 			}
-			case 90u:
+			case 48u:
+				FloroCfgType = (FloroConfigType)input.ReadEnum();
+				break;
+			case 58u:
+			{
+				FloroSubInsInfo floroSubInsInfo = new FloroSubInsInfo();
+				if (dataCase_ == DataOneofCase.FloroSubInsInfo)
+				{
+					floroSubInsInfo.MergeFrom(FloroSubInsInfo);
+				}
+				input.ReadMessage((IMessage)(object)floroSubInsInfo);
+				FloroSubInsInfo = floroSubInsInfo;
+				break;
+			}
+			case 66u:
 			{
 				ConditionTask conditionTask = new ConditionTask();
 				if (dataCase_ == DataOneofCase.ConditionTask)
@@ -770,37 +756,51 @@ public sealed class FloroRanchUpdatePlayerInfoNotify : IMessage<FloroRanchUpdate
 				ConditionTask = conditionTask;
 				break;
 			}
+			case 74u:
+			{
+				FloroUnLockInfo floroUnLockInfo5 = new FloroUnLockInfo();
+				if (dataCase_ == DataOneofCase.UnlockCard)
+				{
+					floroUnLockInfo5.MergeFrom(UnlockCard);
+				}
+				input.ReadMessage((IMessage)(object)floroUnLockInfo5);
+				UnlockCard = floroUnLockInfo5;
+				break;
+			}
+			case 80u:
+				ActivityId = input.ReadInt32();
+				break;
 			case 98u:
 			{
 				FloroUnLockInfo floroUnLockInfo3 = new FloroUnLockInfo();
-				if (dataCase_ == DataOneofCase.UnlockSkill)
+				if (dataCase_ == DataOneofCase.UnlockToy)
 				{
-					floroUnLockInfo3.MergeFrom(UnlockSkill);
+					floroUnLockInfo3.MergeFrom(UnlockToy);
 				}
 				input.ReadMessage((IMessage)(object)floroUnLockInfo3);
-				UnlockSkill = floroUnLockInfo3;
-				break;
-			}
-			case 106u:
-			{
-				FloroUnLockInfo floroUnLockInfo2 = new FloroUnLockInfo();
-				if (dataCase_ == DataOneofCase.RaceUnLockInfo)
-				{
-					floroUnLockInfo2.MergeFrom(RaceUnLockInfo);
-				}
-				input.ReadMessage((IMessage)(object)floroUnLockInfo2);
-				RaceUnLockInfo = floroUnLockInfo2;
+				UnlockToy = floroUnLockInfo3;
 				break;
 			}
 			case 114u:
 			{
-				FloroSubInsInfo floroSubInsInfo = new FloroSubInsInfo();
-				if (dataCase_ == DataOneofCase.FloroSubInsInfo)
+				FloroRanchSubInsRecord floroRanchSubInsRecord = new FloroRanchSubInsRecord();
+				if (dataCase_ == DataOneofCase.SubInfHistory)
 				{
-					floroSubInsInfo.MergeFrom(FloroSubInsInfo);
+					floroRanchSubInsRecord.MergeFrom(SubInfHistory);
 				}
-				input.ReadMessage((IMessage)(object)floroSubInsInfo);
-				FloroSubInsInfo = floroSubInsInfo;
+				input.ReadMessage((IMessage)(object)floroRanchSubInsRecord);
+				SubInfHistory = floroRanchSubInsRecord;
+				break;
+			}
+			case 122u:
+			{
+				ActivityTask activityTask = new ActivityTask();
+				if (dataCase_ == DataOneofCase.Task)
+				{
+					activityTask.MergeFrom(Task);
+				}
+				input.ReadMessage((IMessage)(object)activityTask);
+				Task = activityTask;
 				break;
 			}
 			}

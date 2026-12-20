@@ -13,17 +13,17 @@ public sealed class DangoBrawlShopSellRequest : IMessage<DangoBrawlShopSellReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemUidFieldNumber = 13;
+	public const int ItemUidFieldNumber = 5;
 
 	private int itemUid_;
 
-	public const int FromBenchFieldNumber = 3;
+	public const int FromBenchFieldNumber = 8;
 
 	private bool fromBench_;
 
-	public const int ToBenchUidsFieldNumber = 6;
+	public const int ToBenchUidsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_toBenchUids_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_toBenchUids_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> toBenchUids_ = new RepeatedField<int>();
 
@@ -169,16 +169,16 @@ public sealed class DangoBrawlShopSellRequest : IMessage<DangoBrawlShopSellReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FromBench)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(FromBench);
-		}
 		toBenchUids_.WriteTo(ref output, _repeated_toBenchUids_codec);
 		if (ItemUid != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ItemUid);
+		}
+		if (FromBench)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(FromBench);
 		}
 		if (_unknownFields != null)
 		{
@@ -246,14 +246,14 @@ public sealed class DangoBrawlShopSellRequest : IMessage<DangoBrawlShopSellReque
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 24u:
-				FromBench = input.ReadBool();
-				break;
-			case 48u:
-			case 50u:
+			case 26u:
 				toBenchUids_.AddEntriesFrom(ref input, _repeated_toBenchUids_codec);
 				break;
-			case 104u:
+			case 40u:
 				ItemUid = input.ReadInt32();
+				break;
+			case 64u:
+				FromBench = input.ReadBool();
 				break;
 			}
 		}

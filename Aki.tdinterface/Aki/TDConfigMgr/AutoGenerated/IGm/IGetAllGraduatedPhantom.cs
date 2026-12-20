@@ -33,7 +33,7 @@ public class IGetAllGraduatedPhantom : IGmCommand
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IGetAllGraduatedPhantom 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IGetAllGraduatedPhantom_SetValue());
 	}

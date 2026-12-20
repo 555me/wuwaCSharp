@@ -57,7 +57,7 @@ public static class UnitTestSystem
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("执行中的单元测试", CurrentUnitTest.Name);
 					buffer[1] = ("Type", type.Name);
-					instance.Info((ELogModule)84, (ELogAuthor)3, "[测试用例] 测试用例正在执行中", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)86, (ELogAuthor)3, "[测试用例] 测试用例正在执行中", (ReadOnlySpan<(string, object)>)buffer);
 					result = (false, 0);
 				}
 				else
@@ -66,7 +66,7 @@ public static class UnitTestSystem
 					CurrentUnitTest = Activator.CreateInstance(type) as UnitTestBase;
 					if (CurrentUnitTest != null)
 					{
-						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "[测试用例] 开始", new ReadOnlySpan<(string, object)>(("Name", (object)CurrentUnitTest.Name)));
+						Log.Instance.Info((ELogModule)86, (ELogAuthor)3, "[测试用例] 开始", new ReadOnlySpan<(string, object)>(("Name", (object)CurrentUnitTest.Name)));
 						_003Cstopwatch_003E5__1 = new Stopwatch();
 						_003Cstopwatch_003E5__1.Start();
 						val = CurrentUnitTest.Run(args).GetAwaiter();
@@ -93,7 +93,7 @@ public static class UnitTestSystem
 				buffer2[0] = ("Name", CurrentUnitTest.Name);
 				buffer2[1] = ("是否通过", _003Cresult_003E5__2);
 				buffer2[2] = ("耗时(MS)", _003Cstopwatch_003E5__1.ElapsedMilliseconds);
-				instance2.Info((ELogModule)84, (ELogAuthor)3, "[测试用例] 结束", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)86, (ELogAuthor)3, "[测试用例] 结束", (ReadOnlySpan<(string, object)>)buffer2);
 				CurrentUnitTest = null;
 				Running = false;
 				result = (_003Cresult_003E5__2, (int)_003Cstopwatch_003E5__1.ElapsedMilliseconds);
@@ -310,21 +310,21 @@ public static class UnitTestSystem
 
 	public static void Debug(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Debug((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
+		Log.Instance.Debug((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
 	}
 
 	public static void Info(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
 	}
 
 	public static void Warn(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Warn((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
+		Log.Instance.Warn((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
 	}
 
 	public static void Error(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
+		Log.Instance.Error((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + CurrentUnitTest?.Name + "] " + message, pairs);
 	}
 }

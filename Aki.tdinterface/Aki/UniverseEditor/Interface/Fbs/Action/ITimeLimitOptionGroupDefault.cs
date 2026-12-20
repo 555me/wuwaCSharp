@@ -47,11 +47,6 @@ public struct ITimeLimitOptionGroupDefault : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITimeLimitOptionGroupDefault GetRootAsITimeLimitOptionGroupDefault(ByteBuffer _bb)
 	{
 		return GetRootAsITimeLimitOptionGroupDefault(_bb, default);
@@ -73,67 +68,5 @@ public struct ITimeLimitOptionGroupDefault : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITimeLimitOptionGroupDefault> CreateITimeLimitOptionGroupDefault(FlatBufferBuilder builder, ETimeLimitOptionGroupStyle Type = ETimeLimitOptionGroupStyle.Default, int TimeoutOptionIndex = 0, float TimeLimit = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTimeLimit(builder, TimeLimit);
-		AddTimeoutOptionIndex(builder, TimeoutOptionIndex);
-		AddType(builder, Type);
-		return EndITimeLimitOptionGroupDefault(builder);
-	}
-
-	public static void StartITimeLimitOptionGroupDefault(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETimeLimitOptionGroupStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTimeoutOptionIndex(FlatBufferBuilder builder, int timeoutOptionIndex)
-	{
-		builder.AddInt(1, timeoutOptionIndex, 0);
-	}
-
-	public static void AddTimeLimit(FlatBufferBuilder builder, float timeLimit)
-	{
-		builder.AddFloat(2, timeLimit, 0.0);
-	}
-
-	public static Offset<ITimeLimitOptionGroupDefault> EndITimeLimitOptionGroupDefault(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITimeLimitOptionGroupDefault>(builder.EndTable());
-	}
-
-	public ITimeLimitOptionGroupDefaultT UnPack()
-	{
-		ITimeLimitOptionGroupDefaultT timeLimitOptionGroupDefaultT = new ITimeLimitOptionGroupDefaultT();
-		UnPackTo(timeLimitOptionGroupDefaultT);
-		return timeLimitOptionGroupDefaultT;
-	}
-
-	public void UnPackTo(ITimeLimitOptionGroupDefaultT _o)
-	{
-		_o.Type = Type;
-		_o.TimeoutOptionIndex = TimeoutOptionIndex;
-		_o.TimeLimit = TimeLimit;
-	}
-
-	public static Offset<ITimeLimitOptionGroupDefault> Pack(FlatBufferBuilder builder, ITimeLimitOptionGroupDefaultT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITimeLimitOptionGroupDefault(builder, _o.Type, _o.TimeoutOptionIndex, _o.TimeLimit);
 	}
 }

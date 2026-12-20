@@ -47,11 +47,6 @@ public struct ICompareTimePeriod : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICompareTimePeriod GetRootAsICompareTimePeriod(ByteBuffer _bb)
 	{
 		return GetRootAsICompareTimePeriod(_bb, default);
@@ -73,67 +68,5 @@ public struct ICompareTimePeriod : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICompareTimePeriod> CreateICompareTimePeriod(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ECompare Compare = ECompare.Eq, ETimePeriod TimePeriod = ETimePeriod.DayTime)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTimePeriod(builder, TimePeriod);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICompareTimePeriod(builder);
-	}
-
-	public static void StartICompareTimePeriod(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddTimePeriod(FlatBufferBuilder builder, ETimePeriod timePeriod)
-	{
-		builder.AddByte(2, (byte)timePeriod, (byte)0);
-	}
-
-	public static Offset<ICompareTimePeriod> EndICompareTimePeriod(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICompareTimePeriod>(builder.EndTable());
-	}
-
-	public ICompareTimePeriodT UnPack()
-	{
-		ICompareTimePeriodT compareTimePeriodT = new ICompareTimePeriodT();
-		UnPackTo(compareTimePeriodT);
-		return compareTimePeriodT;
-	}
-
-	public void UnPackTo(ICompareTimePeriodT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.TimePeriod = TimePeriod;
-	}
-
-	public static Offset<ICompareTimePeriod> Pack(FlatBufferBuilder builder, ICompareTimePeriodT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICompareTimePeriod(builder, _o.Type, _o.Compare, _o.TimePeriod);
 	}
 }

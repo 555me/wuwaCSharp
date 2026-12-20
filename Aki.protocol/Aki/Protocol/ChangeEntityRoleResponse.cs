@@ -11,15 +11,15 @@ public sealed class ChangeEntityRoleResponse : IMessage<ChangeEntityRoleResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SuccessFieldNumber = 7;
+	public const int SuccessFieldNumber = 4;
 
 	private bool success_;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 15;
 
 	private long id_;
 
-	public const int PlayerIdFieldNumber = 9;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
@@ -178,19 +178,19 @@ public sealed class ChangeEntityRoleResponse : IMessage<ChangeEntityRoleResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Success)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(Success);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(PlayerId);
+		}
+		if (Success)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteBool(Success);
 		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ChangeEntityRoleResponse : IMessage<ChangeEntityRoleResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				Success = input.ReadBool();
-				break;
-			case 72u:
+			case 8u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 88u:
+			case 32u:
+				Success = input.ReadBool();
+				break;
+			case 120u:
 				Id = input.ReadInt64();
 				break;
 			}

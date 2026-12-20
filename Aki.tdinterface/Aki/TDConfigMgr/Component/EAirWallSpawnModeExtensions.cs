@@ -6,11 +6,12 @@ public static class EAirWallSpawnModeExtensions
 {
 	public static string ToEnumString(this EAirWallSpawnMode value)
 	{
-		if (value == EAirWallSpawnMode.Whole)
+		return value switch
 		{
-			return "Whole";
-		}
-		return value.ToString();
+			EAirWallSpawnMode.Whole => "Whole", 
+			EAirWallSpawnMode.Channel => "Channel", 
+			_ => value.ToString(), 
+		};
 	}
 
 	public static EAirWallSpawnMode FromString(string name)
@@ -29,27 +30,36 @@ public static class EAirWallSpawnModeExtensions
 			value = EAirWallSpawnMode.Whole;
 			return false;
 		}
-		if (name == "Whole")
+		if (!(name == "Whole"))
 		{
+			if (name == "Channel")
+			{
+				value = EAirWallSpawnMode.Channel;
+				return true;
+			}
 			value = EAirWallSpawnMode.Whole;
-			return true;
+			return false;
 		}
 		value = EAirWallSpawnMode.Whole;
-		return false;
+		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[1] { "Whole" };
+		return new string[2] { "Whole", "Channel" };
 	}
 
 	public static EAirWallSpawnMode[] GetValues()
 	{
-		return new EAirWallSpawnMode[1];
+		return new EAirWallSpawnMode[2]
+		{
+			EAirWallSpawnMode.Whole,
+			EAirWallSpawnMode.Channel
+		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[1] { "Whole" };
+		return new string[2] { "Whole", "Channel" };
 	}
 }

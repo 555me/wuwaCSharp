@@ -60,7 +60,7 @@ public class LevelEventClientModifyTargetTag : LevelEventBase
 						}
 						else if (baseTagComponent.HasTag(tagIdByName2))
 						{
-							Log.Instance.Error((ELogModule)119, (ELogAuthor)73, "ClientModifyTargetTag 不能删除非本行为添加的Tag", new ReadOnlySpan<(string, object)>(("Params", (object)clientModifyTargetTagParams)));
+							Log.Instance.Error((ELogModule)122, (ELogAuthor)73, "ClientModifyTargetTag 不能删除非本行为添加的Tag", new ReadOnlySpan<(string, object)>(("Params", (object)clientModifyTargetTagParams)));
 						}
 					}
 				}
@@ -89,7 +89,7 @@ public class LevelEventClientModifyTargetTag : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Params", inParams);
 			buffer[1] = ("Context", context);
-			instance.Error((ELogModule)119, (ELogAuthor)73, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)73, text, (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 }

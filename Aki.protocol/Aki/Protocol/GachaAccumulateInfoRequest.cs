@@ -11,7 +11,7 @@ public sealed class GachaAccumulateInfoRequest : IMessage<GachaAccumulateInfoReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GachaAccumulateIdFieldNumber = 7;
+	public const int GachaAccumulateIdFieldNumber = 5;
 
 	private int gachaAccumulateId_;
 
@@ -126,7 +126,7 @@ public sealed class GachaAccumulateInfoRequest : IMessage<GachaAccumulateInfoReq
 	{
 		if (GachaAccumulateId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(GachaAccumulateId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GachaAccumulateInfoRequest : IMessage<GachaAccumulateInfoReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

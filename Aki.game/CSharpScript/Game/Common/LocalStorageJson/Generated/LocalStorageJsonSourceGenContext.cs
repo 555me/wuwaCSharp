@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
+using Aki.Game.Module.Chronicle;
 using CSharpScript.Game.Module.SolarSchool;
 using CSharpScript.Game.Module.WorldMap;
 using FilterDefine;
@@ -22,6 +23,7 @@ namespace CSharpScript.Game.Common.LocalStorageJson.Generated;
 [JsonSerializable(typeof(float[]))]
 [JsonSerializable(typeof(AbyssDangoOwnerData))]
 [JsonSerializable(typeof(ActivityCacheData))]
+[JsonSerializable(typeof(Dictionary<int, ChronicleRecentQuestRecord>))]
 [JsonSerializable(typeof(AreaExplorePlayState))]
 [JsonSerializable(typeof(EMapNoteId))]
 [JsonSerializable(typeof(EExploreType))]
@@ -44,6 +46,7 @@ namespace CSharpScript.Game.Common.LocalStorageJson.Generated;
 [JsonSerializable(typeof(LocalPlayerIpLevelData))]
 [JsonSerializable(typeof(LocalPlayerIpLevelData[]))]
 [JsonSerializable(typeof(MarqueeStorageData))]
+[JsonSerializable(typeof(QuestReviewRecallLocalState))]
 [JsonSerializable(typeof(RacingBetsRedDotState))]
 [JsonSerializable(typeof(RegionAndIpSt))]
 [JsonSerializable(typeof(SortStorageData))]
@@ -121,6 +124,8 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 
 	private JsonTypeInfo<ActivityCacheData>? _ActivityCacheData;
 
+	private JsonTypeInfo<ChronicleRecentQuestRecord>? _ChronicleRecentQuestRecord;
+
 	private JsonTypeInfo<AreaExplorePlayState>? _AreaExplorePlayState;
 
 	private JsonTypeInfo<ESolarSchoolLocalRecordType>? _ESolarSchoolLocalRecordType;
@@ -177,6 +182,8 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 
 	private JsonTypeInfo<MarqueeStorageData>? _MarqueeStorageData;
 
+	private JsonTypeInfo<QuestReviewRecallLocalState>? _QuestReviewRecallLocalState;
+
 	private JsonTypeInfo<RacingBetsRedDotState>? _RacingBetsRedDotState;
 
 	private JsonTypeInfo<RegionAndIpSt>? _RegionAndIpSt;
@@ -198,6 +205,8 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 	private JsonTypeInfo<Dictionary<int, float>>? _DictionaryInt32Single;
 
 	private JsonTypeInfo<Dictionary<int, AbyssDangoOwnerData>>? _DictionaryInt32AbyssDangoOwnerData;
+
+	private JsonTypeInfo<Dictionary<int, ChronicleRecentQuestRecord>>? _DictionaryInt32ChronicleRecentQuestRecord;
 
 	private JsonTypeInfo<Dictionary<int, AreaExplorePlayState>>? _DictionaryInt32AreaExplorePlayState;
 
@@ -307,6 +316,8 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 
 	public JsonTypeInfo<ActivityCacheData> ActivityCacheData => _ActivityCacheData ?? (_ActivityCacheData = (JsonTypeInfo<ActivityCacheData>)Options.GetTypeInfo(typeof(ActivityCacheData)));
 
+	public JsonTypeInfo<ChronicleRecentQuestRecord> ChronicleRecentQuestRecord => _ChronicleRecentQuestRecord ?? (_ChronicleRecentQuestRecord = (JsonTypeInfo<ChronicleRecentQuestRecord>)Options.GetTypeInfo(typeof(ChronicleRecentQuestRecord)));
+
 	public JsonTypeInfo<AreaExplorePlayState> AreaExplorePlayState => _AreaExplorePlayState ?? (_AreaExplorePlayState = (JsonTypeInfo<AreaExplorePlayState>)Options.GetTypeInfo(typeof(AreaExplorePlayState)));
 
 	public JsonTypeInfo<ESolarSchoolLocalRecordType> ESolarSchoolLocalRecordType => _ESolarSchoolLocalRecordType ?? (_ESolarSchoolLocalRecordType = (JsonTypeInfo<ESolarSchoolLocalRecordType>)Options.GetTypeInfo(typeof(ESolarSchoolLocalRecordType)));
@@ -363,6 +374,8 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 
 	public JsonTypeInfo<MarqueeStorageData> MarqueeStorageData => _MarqueeStorageData ?? (_MarqueeStorageData = (JsonTypeInfo<MarqueeStorageData>)Options.GetTypeInfo(typeof(MarqueeStorageData)));
 
+	public JsonTypeInfo<QuestReviewRecallLocalState> QuestReviewRecallLocalState => _QuestReviewRecallLocalState ?? (_QuestReviewRecallLocalState = (JsonTypeInfo<QuestReviewRecallLocalState>)Options.GetTypeInfo(typeof(QuestReviewRecallLocalState)));
+
 	public JsonTypeInfo<RacingBetsRedDotState> RacingBetsRedDotState => _RacingBetsRedDotState ?? (_RacingBetsRedDotState = (JsonTypeInfo<RacingBetsRedDotState>)Options.GetTypeInfo(typeof(RacingBetsRedDotState)));
 
 	public JsonTypeInfo<RegionAndIpSt> RegionAndIpSt => _RegionAndIpSt ?? (_RegionAndIpSt = (JsonTypeInfo<RegionAndIpSt>)Options.GetTypeInfo(typeof(RegionAndIpSt)));
@@ -384,6 +397,8 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 	public JsonTypeInfo<Dictionary<int, float>> DictionaryInt32Single => _DictionaryInt32Single ?? (_DictionaryInt32Single = (JsonTypeInfo<Dictionary<int, float>>)Options.GetTypeInfo(typeof(Dictionary<int, float>)));
 
 	public JsonTypeInfo<Dictionary<int, AbyssDangoOwnerData>> DictionaryInt32AbyssDangoOwnerData => _DictionaryInt32AbyssDangoOwnerData ?? (_DictionaryInt32AbyssDangoOwnerData = (JsonTypeInfo<Dictionary<int, AbyssDangoOwnerData>>)Options.GetTypeInfo(typeof(Dictionary<int, AbyssDangoOwnerData>)));
+
+	public JsonTypeInfo<Dictionary<int, ChronicleRecentQuestRecord>> DictionaryInt32ChronicleRecentQuestRecord => _DictionaryInt32ChronicleRecentQuestRecord ?? (_DictionaryInt32ChronicleRecentQuestRecord = (JsonTypeInfo<Dictionary<int, ChronicleRecentQuestRecord>>)Options.GetTypeInfo(typeof(Dictionary<int, ChronicleRecentQuestRecord>)));
 
 	public JsonTypeInfo<Dictionary<int, AreaExplorePlayState>> DictionaryInt32AreaExplorePlayState => _DictionaryInt32AreaExplorePlayState ?? (_DictionaryInt32AreaExplorePlayState = (JsonTypeInfo<Dictionary<int, AreaExplorePlayState>>)Options.GetTypeInfo(typeof(Dictionary<int, AreaExplorePlayState>)));
 
@@ -760,6 +775,74 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 			PropertyName = "Value",
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(ActivityCacheData).GetField("Value", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		return array;
+	}
+
+	private JsonTypeInfo<ChronicleRecentQuestRecord> Create_ChronicleRecentQuestRecord(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<ChronicleRecentQuestRecord> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<ChronicleRecentQuestRecord> objectInfo = new JsonObjectInfoValues<ChronicleRecentQuestRecord>
+			{
+				ObjectCreator = () => new ChronicleRecentQuestRecord(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => ChronicleRecentQuestRecordPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(ChronicleRecentQuestRecord).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] ChronicleRecentQuestRecordPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[2];
+		JsonPropertyInfoValues<int> propertyInfo = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = true,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ChronicleRecentQuestRecord),
+			Converter = null,
+			Getter = (object obj) => ((ChronicleRecentQuestRecord)obj).GroupId,
+			Setter = (object obj, int value) =>
+			{
+				((ChronicleRecentQuestRecord)obj).GroupId = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "GroupId",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ChronicleRecentQuestRecord).GetProperty("GroupId", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<long> propertyInfo2 = new JsonPropertyInfoValues<long>
+		{
+			IsProperty = true,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ChronicleRecentQuestRecord),
+			Converter = null,
+			Getter = (object obj) => ((ChronicleRecentQuestRecord)obj).ProgressTime,
+			Setter = (object obj, long value) =>
+			{
+				((ChronicleRecentQuestRecord)obj).ProgressTime = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "ProgressTime",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ChronicleRecentQuestRecord).GetProperty("ProgressTime", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null)
 		};
 		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
 		return array;
@@ -2816,6 +2899,210 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 		};
 	}
 
+	private JsonTypeInfo<QuestReviewRecallLocalState> Create_QuestReviewRecallLocalState(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<QuestReviewRecallLocalState> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<QuestReviewRecallLocalState> objectInfo = new JsonObjectInfoValues<QuestReviewRecallLocalState>
+			{
+				ObjectCreator = () => new QuestReviewRecallLocalState(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => QuestReviewRecallLocalStatePropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] QuestReviewRecallLocalStatePropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[8];
+		JsonPropertyInfoValues<Dictionary<int, bool>> propertyInfo = new JsonPropertyInfoValues<Dictionary<int, bool>>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).NodeRedDot,
+			Setter = (object obj, Dictionary<int, bool>? value) =>
+			{
+				((QuestReviewRecallLocalState)obj).NodeRedDot = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "NodeRedDot",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("NodeRedDot", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<Dictionary<int, bool>> propertyInfo2 = new JsonPropertyInfoValues<Dictionary<int, bool>>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).NodeUnlockAnim,
+			Setter = (object obj, Dictionary<int, bool>? value) =>
+			{
+				((QuestReviewRecallLocalState)obj).NodeUnlockAnim = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "NodeUnlockAnim",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("NodeUnlockAnim", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<Dictionary<int, bool>> propertyInfo3 = new JsonPropertyInfoValues<Dictionary<int, bool>>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).LineUnlockAnim,
+			Setter = (object obj, Dictionary<int, bool>? value) =>
+			{
+				((QuestReviewRecallLocalState)obj).LineUnlockAnim = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "LineUnlockAnim",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("LineUnlockAnim", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<Dictionary<int, bool>> propertyInfo4 = new JsonPropertyInfoValues<Dictionary<int, bool>>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).LineDestroyAnim,
+			Setter = (object obj, Dictionary<int, bool>? value) =>
+			{
+				((QuestReviewRecallLocalState)obj).LineDestroyAnim = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "LineDestroyAnim",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("LineDestroyAnim", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		JsonPropertyInfoValues<Dictionary<int, bool>> propertyInfo5 = new JsonPropertyInfoValues<Dictionary<int, bool>>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).TabUnlockAnim,
+			Setter = (object obj, Dictionary<int, bool>? value) =>
+			{
+				((QuestReviewRecallLocalState)obj).TabUnlockAnim = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "TabUnlockAnim",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("TabUnlockAnim", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		JsonPropertyInfoValues<bool> propertyInfo6 = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).MainViewEntryAnim,
+			Setter = (object obj, bool value) =>
+			{
+				((QuestReviewRecallLocalState)obj).MainViewEntryAnim = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "MainViewEntryAnim",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("MainViewEntryAnim", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		JsonPropertyInfoValues<bool> propertyInfo7 = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).HasFused,
+			Setter = (object obj, bool value) =>
+			{
+				((QuestReviewRecallLocalState)obj).HasFused = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "HasFused",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("HasFused", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		JsonPropertyInfoValues<bool> propertyInfo8 = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(QuestReviewRecallLocalState),
+			Converter = null,
+			Getter = (object obj) => ((QuestReviewRecallLocalState)obj).NewLineHasFused,
+			Setter = (object obj, bool value) =>
+			{
+				((QuestReviewRecallLocalState)obj).NewLineHasFused = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "NewLineHasFused",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(QuestReviewRecallLocalState).GetField("NewLineHasFused", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		return array;
+	}
+
 	private JsonTypeInfo<RacingBetsRedDotState> Create_RacingBetsRedDotState(JsonSerializerOptions options)
 	{
 		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<RacingBetsRedDotState> jsonTypeInfo))
@@ -3188,6 +3475,22 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 				SerializeHandler = null
 			};
 			jsonTypeInfo = JsonMetadataServices.CreateDictionaryInfo<Dictionary<int, AbyssDangoOwnerData>, int, AbyssDangoOwnerData>(options, collectionInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private JsonTypeInfo<Dictionary<int, ChronicleRecentQuestRecord>> Create_DictionaryInt32ChronicleRecentQuestRecord(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<Dictionary<int, ChronicleRecentQuestRecord>> jsonTypeInfo))
+		{
+			JsonCollectionInfoValues<Dictionary<int, ChronicleRecentQuestRecord>> collectionInfo = new JsonCollectionInfoValues<Dictionary<int, ChronicleRecentQuestRecord>>
+			{
+				ObjectCreator = () => new Dictionary<int, ChronicleRecentQuestRecord>(),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateDictionaryInfo<Dictionary<int, ChronicleRecentQuestRecord>, int, ChronicleRecentQuestRecord>(options, collectionInfo);
 			jsonTypeInfo.NumberHandling = null;
 		}
 		jsonTypeInfo.OriginatingResolver = this;
@@ -3905,6 +4208,10 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 		{
 			return Create_ActivityCacheData(options);
 		}
+		if (type == typeof(ChronicleRecentQuestRecord))
+		{
+			return Create_ChronicleRecentQuestRecord(options);
+		}
 		if (type == typeof(AreaExplorePlayState))
 		{
 			return Create_AreaExplorePlayState(options);
@@ -4017,6 +4324,10 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 		{
 			return Create_MarqueeStorageData(options);
 		}
+		if (type == typeof(QuestReviewRecallLocalState))
+		{
+			return Create_QuestReviewRecallLocalState(options);
+		}
 		if (type == typeof(RacingBetsRedDotState))
 		{
 			return Create_RacingBetsRedDotState(options);
@@ -4060,6 +4371,10 @@ internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTy
 		if (type == typeof(Dictionary<int, AbyssDangoOwnerData>))
 		{
 			return Create_DictionaryInt32AbyssDangoOwnerData(options);
+		}
+		if (type == typeof(Dictionary<int, ChronicleRecentQuestRecord>))
+		{
+			return Create_DictionaryInt32ChronicleRecentQuestRecord(options);
 		}
 		if (type == typeof(Dictionary<int, AreaExplorePlayState>))
 		{

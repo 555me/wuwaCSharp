@@ -11,15 +11,15 @@ public sealed class ArtemisNodeUpdateNotify : IMessage<ArtemisNodeUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 13;
 
 	private int activityId_;
 
-	public const int UnlockIndexFieldNumber = 14;
+	public const int UnlockIndexFieldNumber = 12;
 
 	private int unlockIndex_;
 
-	public const int RewardedIndexFieldNumber = 12;
+	public const int RewardedIndexFieldNumber = 15;
 
 	private int rewardedIndex_;
 
@@ -178,20 +178,20 @@ public sealed class ArtemisNodeUpdateNotify : IMessage<ArtemisNodeUpdateNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (UnlockIndex != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(UnlockIndex);
+		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ActivityId);
 		}
 		if (RewardedIndex != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(RewardedIndex);
-		}
-		if (UnlockIndex != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(UnlockIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ArtemisNodeUpdateNotify : IMessage<ArtemisNodeUpdateNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 96u:
+				UnlockIndex = input.ReadInt32();
+				break;
+			case 104u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 96u:
+			case 120u:
 				RewardedIndex = input.ReadInt32();
-				break;
-			case 112u:
-				UnlockIndex = input.ReadInt32();
 				break;
 			}
 		}

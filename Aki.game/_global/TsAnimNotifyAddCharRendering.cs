@@ -7,9 +7,9 @@ using UnrealEngine.Utils;
 
 [UClass(/*Could not decode attribute arguments.*/)]
 [UnrealObjectPath("/Game/Aki/TypeScript/Game/Recorder/TsAnimNotifyAddCharRendering.TsAnimNotifyAddCharRendering_C")]
-public class TsAnimNotifyAddCharRendering : UKuroAnimNotify, IUnrealUObject, IUnrealObject
+public class TsAnimNotifyAddCharRendering : TsAnimNotifyBase, IUnrealUObject, IUnrealObject
 {
-	public const string __ObjectPath = "/Game/Aki/TypeScript/Game/Recorder/TsAnimNotifyAddCharRendering.TsAnimNotifyAddCharRendering_C";
+	public new const string __ObjectPath = "/Game/Aki/TypeScript/Game/Recorder/TsAnimNotifyAddCharRendering.TsAnimNotifyAddCharRendering_C";
 
 	private static nint _ClassPtr;
 
@@ -81,7 +81,7 @@ public class TsAnimNotifyAddCharRendering : UKuroAnimNotify, IUnrealUObject, IUn
 		return true;
 	}
 
-	public static UClassStackOnlyPtr StaticClass()
+	public new static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		if (_ClassPtr == IntPtr.Zero)

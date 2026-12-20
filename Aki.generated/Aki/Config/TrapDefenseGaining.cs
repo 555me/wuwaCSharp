@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct TrapDefenseGaining : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? MapParamsCache;
+	private Dictionary<int, int>? MapParamsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -311,13 +310,7 @@ public struct TrapDefenseGaining : IFlatbufferObject
 	{
 		if (MapParamsCache == null)
 		{
-			MapParamsCache = MapParamsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MapParamsCache = MapParamsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetMapParamsFrozenDict()
-	{
-		EnsureMapParamsCacheIfNeeded();
-		return MapParamsCache;
 	}
 }

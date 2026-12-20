@@ -47,14 +47,14 @@ public class BeginnerCarnivalController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23985, (Action<IMessage, CallbackStatus>)NewbieCarnivalTaskDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26302, (Action<IMessage, CallbackStatus>)NewbieCarnivalTaskJumpUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29313, (Action<IMessage, CallbackStatus>)NewbieCarnivalTaskDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17771, (Action<IMessage, CallbackStatus>)NewbieCarnivalTaskJumpUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23985);
-		Net.Instance.UnRegister((ENotifyMessageId)26302);
+		Net.Instance.UnRegister((ENotifyMessageId)29313);
+		Net.Instance.UnRegister((ENotifyMessageId)17771);
 	}
 
 	public void NewbieCarnivalTaskDataUpdateNotify(IMessage? msg, CallbackStatus? status)
@@ -120,7 +120,7 @@ public class BeginnerCarnivalController : ActivityControllerBase
 		NewbieCarnivalAwardRequest val = NewbieCarnivalAwardRequest.Create();
 		val.ActivityId = ActivityId;
 		val.Config = taskId;
-		Net.Instance.Call((ERequestMessageId)27569, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)25783, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -131,7 +131,7 @@ public class BeginnerCarnivalController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19176);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27211);
 				}
 				BeginnerCarnivalData beginnerCarnivalData = GetBeginnerCarnivalData();
 				if (beginnerCarnivalData != null)
@@ -163,7 +163,7 @@ public class BeginnerCarnivalController : ActivityControllerBase
 		NewbieCarnivalSwitchRoleRequest val = NewbieCarnivalSwitchRoleRequest.Create();
 		val.ActivityId = ActivityId;
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)26924, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)23651, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -174,7 +174,7 @@ public class BeginnerCarnivalController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27062);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19379);
 				}
 				GetBeginnerCarnivalData().ChoseRoleId = roleId;
 				EventSystem.Instance.Emit(EEventName.OnRefreshBeginnerCarnivalChoseRole);

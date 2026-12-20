@@ -81,7 +81,7 @@ public class SceneItemTurntableControllerComponent : EntityComponent
 		}
 		if (!num.HasValue || num <= 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "稷廷开门机关组件创建错误，圈数不对", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "稷廷开门机关组件创建错误，圈数不对", default(ReadOnlySpan<(string, object)>));
 			return true;
 		}
 		CreatureDataComponent = component;
@@ -109,7 +109,7 @@ public class SceneItemTurntableControllerComponent : EntityComponent
 		TagComponent = ((EntityComponent)this).Entity.GetComponent<LevelTagComponent>();
 		if (TagComponent == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "稷廷开门机关组件初始化错误，找不到LevelTagComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "稷廷开门机关组件初始化错误，找不到LevelTagComponent", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (ControllerConfig == null)
@@ -127,7 +127,7 @@ public class SceneItemTurntableControllerComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "SceneItemTurntableControllerComponent.OnActivate，重复添加事件", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "SceneItemTurntableControllerComponent.OnActivate，重复添加事件", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{
@@ -190,7 +190,7 @@ public class SceneItemTurntableControllerComponent : EntityComponent
 		SceneItemActorComponent component = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "稷廷开门机关组件初始化错误，SceneItemActorComponent组件获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "稷廷开门机关组件初始化错误，SceneItemActorComponent组件获取失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		foreach (RotatingRing rotatingRing in RotatingRings)
@@ -199,7 +199,7 @@ public class SceneItemTurntableControllerComponent : EntityComponent
 			AActor actorInSceneInteraction = component.GetActorInSceneInteraction(text);
 			if (actorInSceneInteraction == null || !((UnrealObject)actorInSceneInteraction).IsValid())
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "稷廷开门机关组件初始化错误，对应Actor无效", new ReadOnlySpan<(string, object)>(("key", (object)text)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "稷廷开门机关组件初始化错误，对应Actor无效", new ReadOnlySpan<(string, object)>(("key", (object)text)));
 				return false;
 			}
 			rotatingRing.ControllerRingActor = actorInSceneInteraction;
@@ -929,7 +929,7 @@ public class SceneItemTurntableControllerComponent : EntityComponent
 		}
 		TurntableCompleteRequest val = TurntableCompleteRequest.Create();
 		val.EntityId = CreatureDataComponent.GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)20102, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23860, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

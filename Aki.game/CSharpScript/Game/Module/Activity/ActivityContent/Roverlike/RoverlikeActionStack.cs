@@ -27,7 +27,7 @@ public class RoverlikeActionStack
 		}
 		if (num < 0)
 		{
-			Log.Instance.Warn((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] ActionStack Pop: 未找到目标", new ReadOnlySpan<(string, object)>(("Panel", (object)panel.GetType().Name)));
+			Log.Instance.Warn((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] ActionStack Pop: 未找到目标", new ReadOnlySpan<(string, object)>(("Panel", (object)panel.GetType().Name)));
 			return;
 		}
 		Stack.RemoveAt(num);
@@ -35,7 +35,7 @@ public class RoverlikeActionStack
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Panel", panel.GetType().Name);
 		buffer[1] = ("StackSize", Stack.Count);
-		instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] ActionStack Pop", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] ActionStack Pop", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool IsTop(UiPanelBase panel)
@@ -75,7 +75,7 @@ public class RoverlikeActionStack
 			AActor rootActor = uiPanelBase.GetRootActor();
 			if (rootActor == null || !((UnrealObject)rootActor).IsValid())
 			{
-				Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] ActionStack 自动清理已销毁的栈顶", new ReadOnlySpan<(string, object)>(("Panel", (object)uiPanelBase.GetType().Name)));
+				Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] ActionStack 自动清理已销毁的栈顶", new ReadOnlySpan<(string, object)>(("Panel", (object)uiPanelBase.GetType().Name)));
 				Stack.RemoveAt(Stack.Count - 1);
 				continue;
 			}

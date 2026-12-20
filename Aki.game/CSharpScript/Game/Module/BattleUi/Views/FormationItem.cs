@@ -5,12 +5,14 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.Protocol;
+using Aki.TDConfigMgr.Action;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Battle;
 using CSharpScript.Game.Module.RoleUi;
 using CSharpScript.Game.Module.Skin;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Abilities;
+using CSharpScript.Game.Utils;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -46,12 +48,14 @@ public class FormationItem : BattleChildView
 		LinkExplosionNiagara,
 		QTETongZouNiagara,
 		ExtraContainer,
+		DynamicNiagara,
+		ClickTipEffect,
 		KeyItem
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitTrialComponent_003Ed__42 : IAsyncStateMachine
+	private struct _003CInitTrialComponent_003Ed__46 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -80,13 +84,13 @@ public class FormationItem : BattleChildView
 				if (num != 0)
 				{
 					formationItem.TrialComponent = new FormationTrialItem();
-					UniTask val = formationItem.TrialComponent.CreateThenShowByResourceIdAsync("UiItem_FigthRoleHeadTest", formationItem.RootItem);
+					UniTask val = formationItem.TrialComponent.CreateByResourceIdAsync("UiItem_FigthRoleHeadTest", formationItem.RootItem);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitTrialComponent_003Ed__42>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitTrialComponent_003Ed__46>(ref val2, ref this);
 						return;
 					}
 				}
@@ -129,7 +133,7 @@ public class FormationItem : BattleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__41 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -144,19 +148,19 @@ public class FormationItem : BattleChildView
 			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -172,15 +176,15 @@ public class FormationItem : BattleChildView
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_010f;
+						goto IL_0115;
 					}
 					if (Info.Instance.IsInTouch())
 					{
-						goto IL_00ba;
+						goto IL_00c0;
 					}
 					formationItem.InitTweenAnim(18);
 					formationItem.InitTweenAnim(19);
-					UUIItem item = formationItem.GetItem(25);
+					UUIItem item = formationItem.GetItem(27);
 					formationItem.KeyItem = new CombineKeyItem();
 					val2 = formationItem.KeyItem.CreateByActorAsync(((UActorComponent)item).GetOwner());
 					val = val2.GetAwaiter();
@@ -188,7 +192,7 @@ public class FormationItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__41>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__45>(ref val, ref this);
 						return;
 					}
 				}
@@ -199,21 +203,22 @@ public class FormationItem : BattleChildView
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				goto IL_00ba;
-				IL_010f:
+				formationItem.RefreshKeyItem();
+				goto IL_00c0;
+				IL_0115:
 				val.GetResult();
 				goto end_IL_000e;
-				IL_00ba:
+				IL_00c0:
 				val2 = formationItem.InitTrialComponent();
 				val = val2.GetAwaiter();
 				if (!val.IsCompleted)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__41>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__45>(ref val, ref this);
 					return;
 				}
-				goto IL_010f;
+				goto IL_0115;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -252,6 +257,8 @@ public class FormationItem : BattleChildView
 	private const float LOW_HP_PERCENT = 0.2f;
 
 	private const int LEVE_UP_TIME = 5000;
+
+	public static readonly FColor ColorLock = new FColor((byte)130, (byte)130, (byte)130, byte.MaxValue);
 
 	private readonly Dictionary<ERoleQteType, EChildType> QteTypeNiagaraMap = new Dictionary<ERoleQteType, EChildType>
 	{
@@ -325,11 +332,17 @@ public class FormationItem : BattleChildView
 
 	private List<string>? InvisibleKeyList;
 
+	private List<string> CacheInvisibleKeyList = new List<string>();
+
+	private bool IsCombineKeyPress;
+
+	private bool IsLock;
+
 	private TimerHandle? RefreshKeyItemTimer;
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 25;
+		int num = 27;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -383,10 +396,14 @@ public class FormationItem : BattleChildView
 		span[num2] = (23, typeof(UUINiagara));
 		num2++;
 		span[num2] = (24, typeof(UUIItem));
+		num2++;
+		span[num2] = (25, typeof(UUINiagara));
+		num2++;
+		span[num2] = (26, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		if (!Info.Instance.IsInTouch())
 		{
-			ComponentRegisterInfos.Add((25, typeof(UUIItem)));
+			ComponentRegisterInfos.Add((27, typeof(UUIItem)));
 		}
 	}
 
@@ -399,31 +416,31 @@ public class FormationItem : BattleChildView
 		AddEvents();
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__41))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__45))]
 	protected override UniTask InitializeAsync(object? param = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__41 obj = default;
+		_003CInitializeAsync_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitTrialComponent_003Ed__42))]
+	[AsyncStateMachine(typeof(_003CInitTrialComponent_003Ed__46))]
 	private UniTask InitTrialComponent()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitTrialComponent_003Ed__42 obj = default;
+		_003CInitTrialComponent_003Ed__46 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitTrialComponent_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitTrialComponent_003Ed__46>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -459,6 +476,7 @@ public class FormationItem : BattleChildView
 			RefreshRoleName();
 		}
 		RefreshOnlineItem();
+		RefreshKeyItem();
 		WorldEntity worldEntity = roleData?.EntityHandle?.Entity;
 		if (worldEntity == null || !((Entity)worldEntity).IsInit)
 		{
@@ -470,16 +488,18 @@ public class FormationItem : BattleChildView
 		}
 		EntityId = ((ObjectBase)worldEntity).Id;
 		IsAssistRole = RoleData?.GameplayTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.辅战QTE状态"]) ?? false;
+		bool uIActive = RoleData?.GameplayTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["功能.功能制作.编队头像.可切换特效"]) ?? false;
+		GetItem(26).SetUIActive(uIActive);
 		AddEntityEvents((Entity)(object)worldEntity);
 		RefreshRoleHealthPercent();
 		RefreshFormationConcertoItem();
 		RefreshSuperSkillVisible();
 		RefreshUltimateColor();
-		RefreshKeyItem();
 		RefreshChangeCoolDown();
 		RefreshQteActive();
 		RefreshLinkEffect();
 		RefreshIsAssist();
+		RefreshTeamDisplayMode();
 		SetActive(visibility: true);
 	}
 
@@ -514,6 +534,7 @@ public class FormationItem : BattleChildView
 		EventSystem.Instance.Add<int, bool>(EEventName.CharInQteChanged, OnCharInQteChanged);
 		EventSystem.Instance.Add(EEventName.OnBattleStateChanged, (Delegate)new Action<bool>(OnBattleStateChanged));
 		EventSystem.Instance.Add<ELinkStatus>(EEventName.OnBattleLinkStatusChanged, OnBattleLinkStatusChanged);
+		EventSystem.Instance.Add<ETeamDisplayModeInSkillOp>(EEventName.TeamDisplayModeChanged, OnTeamDisplayModeChanged);
 	}
 
 	private void RemoveEvents()
@@ -531,22 +552,23 @@ public class FormationItem : BattleChildView
 		EventSystem.Instance.Remove(EEventName.CharInQteChanged, (Delegate)new Action<int, bool>(OnCharInQteChanged));
 		EventSystem.Instance.Remove(EEventName.OnBattleStateChanged, (Delegate)new Action<bool>(OnBattleStateChanged));
 		EventSystem.Instance.Remove(EEventName.OnBattleLinkStatusChanged, (Delegate)new Action<ELinkStatus>(OnBattleLinkStatusChanged));
+		EventSystem.Instance.Remove(EEventName.TeamDisplayModeChanged, (Delegate)new Action<ETeamDisplayModeInSkillOp>(OnTeamDisplayModeChanged));
 	}
 
 	private void AddEntityEvents(Entity entity)
 	{
 		EventSystem.Instance.AddWithTarget<double>(entity, EEventName.OnChangeRoleCoolDownChanged, OnEnterChangeCoolDownCallback);
+		BaseTagComponent component = entity.GetComponent<BaseTagComponent>();
 		if (!IsMyRole)
 		{
-			BaseTagComponent component = entity.GetComponent<BaseTagComponent>();
 			ListenForTagSignificantChanged(component, GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.激活QTE"], OnTeammateQteEnableTagChanged);
 		}
 		else
 		{
-			BaseTagComponent component2 = entity.GetComponent<BaseTagComponent>();
-			ListenForTagSignificantChanged(component2, GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.辅战CD"], OnAssistQteCdTagChanged);
-			ListenForTagSignificantChanged(component2, GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.辅战QTE状态"], OnAssistRoleTagChanged);
+			ListenForTagSignificantChanged(component, GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.辅战CD"], OnAssistQteCdTagChanged);
+			ListenForTagSignificantChanged(component, GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.辅战QTE状态"], OnAssistRoleTagChanged);
 		}
+		ListenForTagSignificantChanged(component, GameplayTagDefine.EGameplayTagId["功能.功能制作.编队头像.可切换特效"], OnEnableChangeRoleEffectTagChanged);
 	}
 
 	private void ListenForTagSignificantChanged(BaseTagComponent gameplayTagComponent, int tagId, BaseTagComponent.TTagSwitchedCallback callback)
@@ -574,6 +596,7 @@ public class FormationItem : BattleChildView
 	protected override void OnShowBattleChildView()
 	{
 		SetCoolDownItemVisible(bVisible: false);
+		RefreshKeyItem();
 	}
 
 	public override void Reset()
@@ -695,6 +718,11 @@ public class FormationItem : BattleChildView
 			IsAssistRole = tagExist;
 			RefreshIsAssist();
 		}
+	}
+
+	private void OnEnableChangeRoleEffectTagChanged(int tagId, bool tagExist)
+	{
+		GetItem(26).SetUIActive(tagExist);
 	}
 
 	private void OnBattleUiDeadTagChanged(int entityId, int tagId, bool tagExist)
@@ -1013,14 +1041,15 @@ public class FormationItem : BattleChildView
 
 	public void RefreshRoleName()
 	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
 		int roleConfigId = RoleConfigId;
 		if (roleConfigId <= 100000)
 		{
-			TrialComponent?.SetActive(visibility: false);
+			TrialComponent?.DisableMode(EFormationTrialItemMode.Trail);
+			TrialComponent?.SetNameText("");
 			return;
 		}
 		Nullable trialRoleConfig = CSharpScript.Game.Module.RoleUi.RoleConfig.Instance.GetTrialRoleConfig(roleConfigId);
@@ -1030,11 +1059,11 @@ public class FormationItem : BattleChildView
 			val = trialRoleConfig.GetValueOrDefault();
 			if (val.HideTrialLabel)
 			{
-				TrialComponent?.SetActive(visibility: false);
+				TrialComponent?.DisableMode(EFormationTrialItemMode.Trail);
+				TrialComponent?.SetNameText("");
 				return;
 			}
 		}
-		TrialComponent?.SetActive(visibility: true);
 		string nameText;
 		if (IsMyRole)
 		{
@@ -1053,6 +1082,7 @@ public class FormationItem : BattleChildView
 		}
 		string trialRoleLabelIconByType = RoleUtils.GetTrialRoleLabelIconByType(trialRoleType);
 		TrialComponent?.SetTrialIcon(trialRoleLabelIconByType);
+		TrialComponent?.EnableMode(EFormationTrialItemMode.Trail);
 	}
 
 	public void SetRoleSelected(bool bSelected)
@@ -1062,7 +1092,7 @@ public class FormationItem : BattleChildView
 		if ((int)Info.Instance.OperationType == 2)
 		{
 			bool selectedNiagara = false;
-			if (SceneTeamModel.Instance.GetTeamLength() > 1)
+			if (SceneTeamModel.Instance.GetTeamNormalRoleLength() > 1)
 			{
 				selectedNiagara = bSelected;
 			}
@@ -1202,6 +1232,7 @@ public class FormationItem : BattleChildView
 
 	public void RefreshSelectedRole()
 	{
+		RefreshTeamDisplayMode();
 		if (RoleData?.AttributeComponent == null)
 		{
 			return;
@@ -1380,37 +1411,56 @@ public class FormationItem : BattleChildView
 		}
 	}
 
-	private void RefreshKeyItem()
+	public void RefreshKeyItem()
 	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Invalid comparison between Unknown and I4
-		if ((int)Info.Instance.OperationType != 2)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Invalid comparison between Unknown and I4
+		if (KeyItem == null || KeyItem.InAsyncLoading())
 		{
 			return;
 		}
-		if (IsMyRole && IsCurrentRole())
+		BattleUiFormationPanelData? formationPanelData = BattleUiModel.Instance.FormationPanelData;
+		if (formationPanelData != null && !formationPanelData.KeyHintsVisible)
 		{
 			KeyItem.SetActive(visibility: false);
-			return;
 		}
-		int num = BattleUiModel.Instance.FormationPanelData?.GetRolePosition(PlayerId, RoleConfigId) ?? 0;
-		if (num <= 0)
+		else
 		{
-			KeyItem.SetActive(visibility: false);
-			return;
-		}
-		KeyItem.RefreshAction($"切换角色{num}");
-		string keyName = KeyItem.GetKeyName();
-		if (!string.IsNullOrEmpty(keyName))
-		{
-			List<string>? invisibleKeyList = InvisibleKeyList;
-			if (invisibleKeyList != null && invisibleKeyList.Contains(keyName))
+			if ((int)Info.Instance.OperationType != 2)
+			{
+				return;
+			}
+			if (IsMyRole && IsCurrentRole())
 			{
 				KeyItem.SetActive(visibility: false);
 				return;
 			}
+			int num = BattleUiModel.Instance.FormationPanelData?.GetRolePosition(PlayerId, RoleConfigId) ?? 0;
+			if (num <= 0)
+			{
+				KeyItem.SetActive(visibility: false);
+				return;
+			}
+			KeyItem.RefreshAction($"切换角色{num}");
+			string keyName = KeyItem.GetKeyName();
+			if (!string.IsNullOrEmpty(keyName))
+			{
+				List<string>? invisibleKeyList = InvisibleKeyList;
+				if (invisibleKeyList != null && invisibleKeyList.Contains(keyName))
+				{
+					KeyItem.SetActive(visibility: false);
+					return;
+				}
+			}
+			if (IsCombineKeyPress && !KeyItem.GetIsIdleAction())
+			{
+				KeyItem.SetActive(visibility: false);
+			}
+			else
+			{
+				KeyItem.SetActive(visibility: true);
+			}
 		}
-		KeyItem.SetActive(visibility: true);
 	}
 
 	private void RefreshKeyItemGray()
@@ -1710,6 +1760,38 @@ public class FormationItem : BattleChildView
 
 	private void OnBattleLinkStatusChanged(ELinkStatus state)
 	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		Nullable linkConfig = BattleLinkModel.Instance.GetLinkConfig();
+		object obj;
+		if (!linkConfig.HasValue)
+		{
+			obj = null;
+		}
+		else
+		{
+			LinkData valueOrDefault = linkConfig.GetValueOrDefault();
+			obj = valueOrDefault.GetHighLightButtonsArray();
+		}
+		if (obj == null)
+		{
+			obj = Array.Empty<int>();
+		}
+		bool flag = false;
+		int[] array = (int[])obj;
+		foreach (int num in array)
+		{
+			if (5 == num || num == 0)
+			{
+				flag = true;
+				break;
+			}
+		}
+		if (!flag)
+		{
+			RefreshLinkActive(isActive: false);
+			return;
+		}
 		if (WeeklyRogueModel.Instance.CheckIsInWeeklyRogue())
 		{
 			RefreshLinkActive(isActive: false);
@@ -1749,10 +1831,47 @@ public class FormationItem : BattleChildView
 		}
 	}
 
+	public bool IsInvisibleByKeyListChange(List<string>? keyList)
+	{
+		if (CacheInvisibleKeyList.Count != (keyList?.Count ?? 0))
+		{
+			return true;
+		}
+		if (keyList == null)
+		{
+			return false;
+		}
+		foreach (string key in keyList)
+		{
+			if (!CacheInvisibleKeyList.Contains(key))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public void SetInvisibleByKeyList(List<string>? keyList)
 	{
-		InvisibleKeyList = keyList;
-		RefreshKeyItemNextTick();
+		if (IsInvisibleByKeyListChange(keyList))
+		{
+			CacheInvisibleKeyList.Clear();
+			if (keyList != null)
+			{
+				CacheInvisibleKeyList.AddRange(keyList);
+			}
+			InvisibleKeyList = keyList;
+			RefreshKeyItemNextTick();
+		}
+	}
+
+	public void SetIsCombineKeyPress(bool isPress)
+	{
+		if (IsCombineKeyPress != isPress)
+		{
+			IsCombineKeyPress = isPress;
+			RefreshKeyItemNextTick();
+		}
 	}
 
 	private void RefreshKeyItemNextTick()
@@ -1767,5 +1886,51 @@ public class FormationItem : BattleChildView
 				RefreshKeyItemTimer = null;
 			}), (Stat)null, (string)null);
 		}
+	}
+
+	private void OnTeamDisplayModeChanged(ETeamDisplayModeInSkillOp teamDisplayMode)
+	{
+		RefreshTeamDisplayMode();
+	}
+
+	private void RefreshTeamDisplayMode()
+	{
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Invalid comparison between Unknown and I4
+		ETeamDisplayModeInSkillOp teamDisplayMode = BattleUiModel.Instance.FormationData.TeamDisplayMode;
+		bool flag = false;
+		if (IsMyRole && !IsCurrentRole() && (int)teamDisplayMode == 1)
+		{
+			flag = true;
+			TrialComponent?.SetTrialIcon("SP_FightComLockC", EFormationTrialItemMode.Lock);
+		}
+		if (IsLock != flag)
+		{
+			IsLock = flag;
+			RefreshRoleHeadColor();
+			TrialComponent?.SetMode(EFormationTrialItemMode.Lock, IsLock);
+		}
+	}
+
+	private void RefreshRoleHeadColor()
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		FColor color = (IsLock ? ColorLock : ColorUtils.ColorWhile);
+		UUITexture? texture = GetTexture(9);
+		if (texture != null)
+		{
+			((UUIItem)texture).SetColor(color);
+		}
+	}
+
+	static FormationItem()
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

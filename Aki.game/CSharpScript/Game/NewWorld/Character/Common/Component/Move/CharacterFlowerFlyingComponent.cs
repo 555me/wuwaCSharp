@@ -98,7 +98,7 @@ public class CharacterFlowerFlyingComponent : EntityComponent
 			string customMovementDataTablePath = GetCustomMovementDataTablePath();
 			if (customMovementDataTablePath == null)
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)58, "[CharacterFlowerFlyingComponent] CustomMovementDataTable 无效，跳过配置注册", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "[CharacterFlowerFlyingComponent] CustomMovementDataTable 无效，跳过配置注册", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -129,30 +129,25 @@ public class CharacterFlowerFlyingComponent : EntityComponent
 
 	private void RefreshInput()
 	{
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		if (FlowerFlyingExtension != null)
 		{
 			if (IsInFocusMode() && !HasInput())
 			{
 				RefreshFocusInput();
 				UKuroCustomMovementFlowerFlying? flowerFlyingExtension = FlowerFlyingExtension;
-				FVectorDouble val = focusInput.ToUeVector(false);
-				FVector val2 = FVectorDouble.op_Implicit(ref val);
-				flowerFlyingExtension.SetDirectionInput(ref val2, true);
+				FVector val = focusInput.ToUeVectorOld();
+				flowerFlyingExtension.SetDirectionInput(ref val, true);
 			}
 			else
 			{
+				Vector inputDirect = ActorComp.GetInputDirect(EInputDirectSpace.Relative);
 				UKuroCustomMovementFlowerFlying? flowerFlyingExtension2 = FlowerFlyingExtension;
-				FVectorDouble val = ActorComp.InputDirectProxy.ToUeVector(false);
-				FVector val2 = FVectorDouble.op_Implicit(ref val);
-				flowerFlyingExtension2.SetDirectionInput(ref val2, false);
+				FVector val = inputDirect.ToUeVectorOld();
+				flowerFlyingExtension2.SetDirectionInput(ref val, false);
 			}
 		}
 	}
@@ -161,13 +156,13 @@ public class CharacterFlowerFlyingComponent : EntityComponent
 	{
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		FVector2D inputDeadZone = FlowerFlyingExtension.LocationParams.InputDeadZone;
-		Vector inputDirectProxy = ActorComp.InputDirectProxy;
-		if (!(Math.Abs(inputDirectProxy.X) > (double)inputDeadZone.X))
+		Vector inputDirect = ActorComp.GetInputDirect(EInputDirectSpace.Relative);
+		if (!(Math.Abs(inputDirect.X) > (double)inputDeadZone.X))
 		{
-			return Math.Abs(inputDirectProxy.Y) > (double)inputDeadZone.Y;
+			return Math.Abs(inputDirect.Y) > (double)inputDeadZone.Y;
 		}
 		return true;
 	}

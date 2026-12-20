@@ -971,7 +971,7 @@ public class SolarSchoolMapPanel : SolarSchoolChildViewBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("locationId", locationId);
 				buffer[1] = ("locationIds", string.Join(",", locationIds));
-				instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 待解锁建筑地图节点不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 待解锁建筑地图节点不存在", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			num += (double)val.Value.X;

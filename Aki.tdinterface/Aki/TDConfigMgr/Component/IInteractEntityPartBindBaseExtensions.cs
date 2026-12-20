@@ -7,14 +7,14 @@ public static class IInteractEntityPartBindBaseExtensions
 {
 	public static IReadOnlyList<object> GetOptionPoints(this IInteractEntityPartBindBase p)
 	{
-		if (!(p is IInteractEntityPartPrefabBind interactEntityPartPrefabBind))
+		if (!(p is IInteractEntityPartModelBind interactEntityPartModelBind))
 		{
-			if (p is IInteractEntityPartModelBind interactEntityPartModelBind)
+			if (p is IInteractEntityPartPrefabBind interactEntityPartPrefabBind)
 			{
-				return interactEntityPartModelBind.OptionPoints;
+				return interactEntityPartPrefabBind.OptionPoints;
 			}
 			throw new NotImplementedException("获取类型:" + p.GetType().Name + "的OptionPoints的字段失败");
 		}
-		return interactEntityPartPrefabBind.OptionPoints;
+		return interactEntityPartModelBind.OptionPoints;
 	}
 }

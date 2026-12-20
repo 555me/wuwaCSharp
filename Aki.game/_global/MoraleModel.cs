@@ -735,7 +735,7 @@ public class MoraleModel : ModelBase
 			buffer[0] = ("士气等级", num);
 			buffer[1] = ("临时士气等级", num2);
 			buffer[2] = ("总士气等级", num3);
-			instance.Error((ELogModule)274, (ELogAuthor)70, "通过士气等级得到属性成长配置-未找到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)277, (ELogAuthor)70, "通过士气等级得到属性成长配置-未找到", (ReadOnlySpan<(string, object)>)buffer);
 			return new List<IMoraleBuffAddItemData>();
 		}
 		IReadOnlyList<int> allAttrAddIdList = MoraleConfig.Instance.GetAllAttrAddIdList();

@@ -55,6 +55,8 @@ public class AiPatrolController : IStaticVariableResetter
 
 	private static UTraceLineElement? LineTrace;
 
+	public bool IsPatrolSplineOverridden { get; private set; }
+
 	public bool IsInitialized => IsInitializedInternal;
 
 	public int PatrolIndex => PatrolIndexInternal;
@@ -158,7 +160,7 @@ public class AiPatrolController : IStaticVariableResetter
 				}
 				EntityPatrolStopRequest val2 = EntityPatrolStopRequest.Create();
 				val2.EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId());
-				Net.Instance.Call((ERequestMessageId)24266, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+				Net.Instance.Call((ERequestMessageId)16723, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 				{
 				}), 0);
 			}
@@ -187,11 +189,214 @@ public class AiPatrolController : IStaticVariableResetter
 		return NewPatrolConfig;
 	}
 
+	public int GetSplineEntityIdByIndex(int stageIndex)
+	{
+		IEntityData val = ActorComp?.CreatureData?.GetPbEntityInitData();
+		if (val == null)
+		{
+			return 0;
+		}
+		AiComponent? component = TdUtils.GetComponent<AiComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)33);
+		IPatrol val2 = ((component != null) ? component.Patrol : null);
+		if (val2 == null)
+		{
+			return 0;
+		}
+		List<int> splineEntityIds = val2.SplineEntityIds;
+		int num = ((splineEntityIds != null && stageIndex >= 0 && stageIndex < splineEntityIds.Count) ? splineEntityIds[stageIndex] : 0);
+		if (num != 0)
+		{
+			return num;
+		}
+		if (stageIndex == 0 && val2.SplineEntityId != 0)
+		{
+			return val2.SplineEntityId;
+		}
+		return 0;
+	}
+
+	public bool SwitchPatrolSplineByIndex(int stageIndex)
+	{
+		if (NewPatrolConfig == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("StageIndex", stageIndex);
+			buffer[1] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
+			instance.Error((ELogModule)97, (ELogAuthor)73, "[AiPatrolController.SwitchPatrolSplineByIndex] 巡逻配置未初始化", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		int splineEntityIdByIndex = GetSplineEntityIdByIndex(stageIndex);
+		if (splineEntityIdByIndex == 0)
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("StageIndex", stageIndex);
+			buffer2[1] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
+			instance2.Error((ELogModule)97, (ELogAuthor)73, "[AiPatrolController.SwitchPatrolSplineByIndex] 索引样条未配置", (ReadOnlySpan<(string, object)>)buffer2);
+			return false;
+		}
+		if (NewPatrolConfig.SplineEntityId == splineEntityIdByIndex)
+		{
+			return true;
+		}
+		Log instance3 = Log.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer3 = default;
+		buffer3[0] = ("StageIndex", stageIndex);
+		buffer3[1] = ("OldSplineId", NewPatrolConfig.SplineEntityId);
+		buffer3[2] = ("NewSplineId", splineEntityIdByIndex);
+		buffer3[3] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
+		instance3.Info((ELogModule)97, (ELogAuthor)73, "[AiPatrolController.SwitchPatrolSplineByIndex] 切换巡逻样条", (ReadOnlySpan<(string, object)>)buffer3);
+		NewPatrolConfig.SplineEntityId = splineEntityIdByIndex;
+		IsInitializedInternal = false;
+		int id = ((ObjectBase)((EntityComponent)ActorComp).Entity).Id;
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolIndex", 0);
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolTimes", 0);
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolEnd", 0);
+		PatrolIndexInternal = 0;
+		PatrolTimes = 0;
+		InversePath = false;
+		EntityPatrolStopRequest val = EntityPatrolStopRequest.Create();
+		val.EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId());
+		Net.Instance.Call((ERequestMessageId)16723, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		{
+		}), 0);
+		return true;
+	}
+
+	public bool SwitchPatrolSplineBySplineId(int splineId)
+	{
+		if (NewPatrolConfig == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("splineId", splineId);
+			buffer[1] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
+			instance.Error((ELogModule)97, (ELogAuthor)114, "[AiPatrolController.SwitchPatrolSplineByIndex] 巡逻配置未初始化", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		if (splineId == 0)
+		{
+			ClearPatrolSpline();
+			return false;
+		}
+		if (NewPatrolConfig.SplineEntityId == splineId)
+		{
+			return true;
+		}
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+		buffer2[0] = ("splineId", splineId);
+		buffer2[1] = ("OldSplineId", NewPatrolConfig.SplineEntityId);
+		buffer2[2] = ("NewSplineId", splineId);
+		buffer2[3] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
+		instance2.Info((ELogModule)97, (ELogAuthor)114, "[AiPatrolController.SwitchPatrolSplineByIndex] 切换巡逻样条", (ReadOnlySpan<(string, object)>)buffer2);
+		NewPatrolConfig.SplineEntityId = splineId;
+		IsInitializedInternal = false;
+		int id = ((ObjectBase)((EntityComponent)ActorComp).Entity).Id;
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolIndex", 0);
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolTimes", 0);
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolEnd", 0);
+		PatrolIndexInternal = 0;
+		PatrolTimes = 0;
+		InversePath = false;
+		EntityPatrolStopRequest val = EntityPatrolStopRequest.Create();
+		val.EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId());
+		Net.Instance.Call((ERequestMessageId)16723, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		{
+		}), 0);
+		return true;
+	}
+
+	public bool OverridePatrolSpline(int splineId)
+	{
+		RestorePatrolSpline();
+		IsPatrolSplineOverridden = true;
+		ResetPatrolSplineProgress();
+		if (NewPatrolConfig == null)
+		{
+			NewPatrolConfig = new AiPatrolConfig();
+		}
+		NewPatrolConfig.SplineEntityId = splineId;
+		GeneratePatrol(initSubPoints: true);
+		StartWithInversePath = null;
+		if (PatrolPoints.Count == 0)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("SplineId", splineId);
+			buffer[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
+			instance.Warn((ELogModule)97, (ELogAuthor)104, "[MonsterSpline] 无法生成巡逻点", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		return true;
+	}
+
+	public void RestorePatrolSpline()
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsPatrolSplineOverridden)
+		{
+			return;
+		}
+		IsPatrolSplineOverridden = false;
+		ResetPatrolSplineProgress();
+		if (!PatrolConfig.HasValue)
+		{
+			NewPatrolConfig = null;
+			return;
+		}
+		if (NewPatrolConfig == null)
+		{
+			NewPatrolConfig = new AiPatrolConfig();
+		}
+		NewPatrolConfig.Init(PatrolConfig.Value);
+		IEntityData? pbEntityInitData = ActorComp.CreatureData.GetPbEntityInitData();
+		Dictionary<EConfigComponent, IComponentBase> dictionary = ((pbEntityInitData != null) ? ((IEntityBase)pbEntityInitData).ComponentsData : null);
+		object obj;
+		if (dictionary != null)
+		{
+			AiComponent? component = TdUtils.GetComponent<AiComponent>(dictionary, (EConfigComponent)33);
+			obj = ((component != null) ? component.Patrol : null);
+		}
+		else
+		{
+			obj = null;
+		}
+		IPatrol val = (IPatrol)obj;
+		NewPatrolConfig.SplineEntityId = ((val != null) ? val.SplineEntityId : 0);
+		if (NewPatrolConfig.SplineEntityId == 0)
+		{
+			NewPatrolConfig.Id = 0;
+		}
+		NewPatrolConfig.CirclePatrol = val != null && val.IsCircle;
+		if (NewPatrolConfig.CirclePatrol)
+		{
+			NewPatrolConfig.Loop = true;
+		}
+	}
+
+	private void ResetPatrolSplineProgress()
+	{
+		ClearPatrolSpline();
+		PatrolPoints.Clear();
+		IsInitializedInternal = false;
+		PatrolIndexInternal = 0;
+		PatrolTimes = 0;
+		InversePath = false;
+		StartWithInversePath = null;
+		OnPatrolIndexChanged = null;
+		int id = ((ObjectBase)((EntityComponent)ActorComp).Entity).Id;
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolIndex", 0);
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolTimes", 0);
+		BlackboardController.Instance.SetIntValueByEntity(id, "PatrolEnd", 0);
+	}
+
 	public void GeneratePatrol(bool initSubPoints)
 	{
 		if (NewPatrolConfig == null)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "[AiPatrolController] NewPatrolConfig没有正确初始化", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "[AiPatrolController] NewPatrolConfig没有正确初始化", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 		}
 		else if (!IsInitializedInternal && NewPatrolConfig.SplineEntityId != 0)
 		{
@@ -267,20 +472,20 @@ public class AiPatrolController : IStaticVariableResetter
 		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
 		if (NewPatrolConfig == null || SplineComp == null)
 		{
 			return;
@@ -316,7 +521,7 @@ public class AiPatrolController : IStaticVariableResetter
 			SetKuroSplineInfo(splineAsset);
 			SetKuroSplineInfoBySplineEntity(i, patrolPoint, splineAsset);
 			patrolPoints.Add(patrolPoint);
-			if (val2 != null && ((IComponentBase)val2).Disabled != false)
+			if (IsPatrolSplineOverridden || (val2 != null && ((IComponentBase)val2).Disabled != false))
 			{
 				SetupMainPointExtraInfoNew(i, patrolPoint, splineAsset);
 			}
@@ -842,6 +1047,7 @@ public class AiPatrolController : IStaticVariableResetter
 
 	public void Clear()
 	{
+		IsPatrolSplineOverridden = false;
 		PatrolPoints.Clear();
 		PatrolConfig = null;
 		NewPatrolConfig = null;

@@ -11,7 +11,7 @@ public sealed class WeaponRemoveNotify : IMessage<WeaponRemoveNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 10;
+	public const int IncIdFieldNumber = 11;
 
 	private int incId_;
 
@@ -126,7 +126,7 @@ public sealed class WeaponRemoveNotify : IMessage<WeaponRemoveNotify>, IMessage,
 	{
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class WeaponRemoveNotify : IMessage<WeaponRemoveNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

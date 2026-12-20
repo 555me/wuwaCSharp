@@ -9,5 +9,6 @@ public enum IHitBulletType_Union : byte
 	IHitBulletTypeFixedBulletId,
 	IHitBulletTypePlayerAttack,
 	IHitBulletTypeAllCharacterAttack,
-	IHitBulletTypePlayerOrThrenodianAttack
+	IHitBulletTypePlayerOrThrenodianAttack,
+	IHitBulletTypeMechaAttack
 }

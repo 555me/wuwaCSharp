@@ -13,9 +13,9 @@ public sealed class PhantomBattleRoleInfoUpdateNotify : IMessage<PhantomBattleRo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleRoleInfosFieldNumber = 5;
+	public const int PhantomBattleRoleInfosFieldNumber = 14;
 
-	private static readonly FieldCodec<PhantomBattleRoleInfo> _repeated_phantomBattleRoleInfos_codec = FieldCodec.ForMessage<PhantomBattleRoleInfo>(42u, PhantomBattleRoleInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleRoleInfo> _repeated_phantomBattleRoleInfos_codec = FieldCodec.ForMessage<PhantomBattleRoleInfo>(114u, PhantomBattleRoleInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleRoleInfo> phantomBattleRoleInfos_ = new RepeatedField<PhantomBattleRoleInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleRoleInfoUpdateNotify : IMessage<PhantomBattleRo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

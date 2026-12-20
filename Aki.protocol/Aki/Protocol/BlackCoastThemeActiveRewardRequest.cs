@@ -13,13 +13,13 @@ public sealed class BlackCoastThemeActiveRewardRequest : IMessage<BlackCoastThem
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActiveRewardIdsFieldNumber = 5;
+	public const int ActiveRewardIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_activeRewardIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_activeRewardIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> activeRewardIds_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class BlackCoastThemeActiveRewardRequest : IMessage<BlackCoastThem
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		activeRewardIds_.WriteTo(ref output, _repeated_activeRewardIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActivityId);
 		}
+		activeRewardIds_.WriteTo(ref output, _repeated_activeRewardIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class BlackCoastThemeActiveRewardRequest : IMessage<BlackCoastThem
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				activeRewardIds_.AddEntriesFrom(ref input, _repeated_activeRewardIds_codec);
-				break;
-			case 80u:
+			case 56u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 64u:
+			case 66u:
+				activeRewardIds_.AddEntriesFrom(ref input, _repeated_activeRewardIds_codec);
 				break;
 			}
 		}

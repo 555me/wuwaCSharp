@@ -11,7 +11,7 @@ public sealed class ModifyNameRequest : IMessage<ModifyNameRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NameFieldNumber = 4;
+	public const int NameFieldNumber = 12;
 
 	private string name_ = "";
 
@@ -126,7 +126,7 @@ public sealed class ModifyNameRequest : IMessage<ModifyNameRequest>, IMessage, I
 	{
 		if (Name.Length != 0)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)98);
 			output.WriteString(Name);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ModifyNameRequest : IMessage<ModifyNameRequest>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

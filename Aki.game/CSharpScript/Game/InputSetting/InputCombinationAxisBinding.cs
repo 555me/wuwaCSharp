@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Aki.Config;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Module.KeySetting;
+using CSharpScript.Game.Module.Menu;
 
 namespace CSharpScript.Game.InputSetting;
 
@@ -45,117 +46,96 @@ public class InputCombinationAxisBinding
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0212: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
 		ConfigId = config.Id;
 		AxisName = config.AxisName;
 		Config = config;
 		CombinationAxis value = Config.Value;
 		AxisMappingType = (ECombinationAxisMappingType)value.AxisType;
-		value = Config.Value;
-		CurrentBindingType = (EInputBindingType)value.ExclusiveType;
-		value = Config.Value;
-		Dictionary<string, string> orCreateKeyMap = GetOrCreateKeyMap((EInputBindingType)value.ExclusiveType);
-		value = Config.Value;
-		Dictionary<string, string> orCreatePcKeyMap = GetOrCreatePcKeyMap((EInputBindingType)value.ExclusiveType);
-		value = Config.Value;
-		Dictionary<string, string> orCreateGamepadKeyMap = GetOrCreateGamepadKeyMap((EInputBindingType)value.ExclusiveType);
-		value = Config.Value;
-		Dictionary<string, float> orCreateSecondaryKeyScaleMap = GetOrCreateSecondaryKeyScaleMap((EInputBindingType)value.ExclusiveType);
-		DicStringString value2;
-		for (int i = 0; i < config.PcKeyMapLength; i++)
+		int[] exclusiveTypeListArray = config.GetExclusiveTypeListArray();
+		CurrentBindingType = (EInputBindingType)NoLinq.FirstOrDefault<int>((IEnumerable<int>)exclusiveTypeListArray);
+		DicIntInt value2;
+		for (int i = 0; i < config.KeyboardVersionMapLength; i++)
 		{
-			Nullable val = config.PcKeyMap(i);
+			Nullable val = config.KeyboardVersionMap(i);
+			Dictionary<EKeySettingExclusiveType, int> keyboardVersionMap = KeyboardVersionMap;
 			value2 = val.Value;
-			string key = value2.Key;
+			int key = value2.Key;
 			value2 = val.Value;
-			orCreatePcKeyMap[key] = value2.Value;
-			value2 = val.Value;
+			keyboardVersionMap[(EKeySettingExclusiveType)key] = value2.Value;
+		}
+		for (int j = 0; j < config.GamepadVersionMapLength; j++)
+		{
+			Nullable val2 = config.GamepadVersionMap(j);
+			Dictionary<EKeySettingExclusiveType, int> gamepadVersionMap = GamepadVersionMap;
+			value2 = val2.Value;
+			int key2 = value2.Key;
+			value2 = val2.Value;
+			gamepadVersionMap[(EKeySettingExclusiveType)key2] = value2.Value;
+		}
+		for (int k = 0; k < config.BlockInputLength; k++)
+		{
+			BlockInputKeySet.Add(config.BlockInput(k));
+		}
+	}
+
+	public void RestoreDefaultKeys()
+	{
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		Nullable config = Config;
+		if (!config.HasValue)
+		{
+			return;
+		}
+		CombinationAxis valueOrDefault = config.GetValueOrDefault();
+		PcKeyMap.Clear();
+		GamepadKeyMap.Clear();
+		KeyMap.Clear();
+		KeyMapToBindingTypeMap.Clear();
+		PcKeysMapToBindingTypeMap.Clear();
+		GamepadKeysMapToBindingTypeMap.Clear();
+		SecondaryKeyScaleMapToBindingTypeMap.Clear();
+		Dictionary<string, string> dictionary = InputSettingsManager.ReadCombinationAxisDefaultKeys(valueOrDefault, EInputControllerType.Keyboard);
+		Dictionary<string, string> dictionary2 = InputSettingsManager.ReadCombinationAxisDefaultKeys(valueOrDefault, EInputControllerType.Gamepad);
+		Dictionary<string, string> dictionary3 = new Dictionary<string, string>(dictionary);
+		Dictionary<string, float> dictionary4 = new Dictionary<string, float>();
+		foreach (var (key, value) in dictionary2)
+		{
+			dictionary3[key] = value;
+		}
+		for (int i = 0; i < valueOrDefault.SecondaryKeyScaleMapLength; i++)
+		{
+			Nullable val = valueOrDefault.SecondaryKeyScaleMap(i);
+			DicStringFloat value2 = val.Value;
 			string key2 = value2.Key;
 			value2 = val.Value;
-			orCreateKeyMap[key2] = value2.Value;
+			dictionary4[key2] = value2.Value;
 		}
-		for (int j = 0; j < config.GamepadKeyMapLength; j++)
+		int[] exclusiveTypeListArray = valueOrDefault.GetExclusiveTypeListArray();
+		for (int j = 0; j < exclusiveTypeListArray.Length; j++)
 		{
-			Nullable val2 = config.GamepadKeyMap(j);
-			value2 = val2.Value;
-			string key3 = value2.Key;
-			value2 = val2.Value;
-			orCreateGamepadKeyMap[key3] = value2.Value;
-			value2 = val2.Value;
-			string key4 = value2.Key;
-			value2 = val2.Value;
-			orCreateKeyMap[key4] = value2.Value;
+			EInputBindingType key3 = (EInputBindingType)exclusiveTypeListArray[j];
+			KeyMapToBindingTypeMap[key3] = new Dictionary<string, string>(dictionary3);
+			PcKeysMapToBindingTypeMap[key3] = new Dictionary<string, string>(dictionary);
+			GamepadKeysMapToBindingTypeMap[key3] = new Dictionary<string, string>(dictionary2);
+			SecondaryKeyScaleMapToBindingTypeMap[key3] = new Dictionary<string, float>(dictionary4);
 		}
-		for (int k = 0; k < config.SecondaryKeyScaleMapLength; k++)
-		{
-			Nullable val3 = config.SecondaryKeyScaleMap(k);
-			DicStringFloat value3 = val3.Value;
-			string key5 = value3.Key;
-			value3 = val3.Value;
-			orCreateSecondaryKeyScaleMap[key5] = value3.Value;
-		}
-		KeyMap = orCreateKeyMap;
-		SecondaryKeyScaleMap = orCreateSecondaryKeyScaleMap;
-		DicIntInt value4;
-		for (int l = 0; l < config.KeyboardVersionMapLength; l++)
-		{
-			Nullable val4 = config.KeyboardVersionMap(l);
-			Dictionary<EKeySettingExclusiveType, int> keyboardVersionMap = KeyboardVersionMap;
-			value4 = val4.Value;
-			int key6 = value4.Key;
-			value4 = val4.Value;
-			keyboardVersionMap[(EKeySettingExclusiveType)key6] = value4.Value;
-		}
-		for (int m = 0; m < config.GamepadVersionMapLength; m++)
-		{
-			Nullable val5 = config.GamepadVersionMap(m);
-			Dictionary<EKeySettingExclusiveType, int> gamepadVersionMap = GamepadVersionMap;
-			value4 = val5.Value;
-			int key7 = value4.Key;
-			value4 = val5.Value;
-			gamepadVersionMap[(EKeySettingExclusiveType)key7] = value4.Value;
-		}
-		for (int n = 0; n < config.BlockInputLength; n++)
-		{
-			BlockInputKeySet.Add(config.BlockInput(n));
-		}
+		KeyMap = GetOrCreateKeyMap(CurrentBindingType);
+		SecondaryKeyScaleMap = GetOrCreateSecondaryKeyScaleMap(CurrentBindingType);
 		RefreshKeyMap();
 	}
 
@@ -292,6 +272,7 @@ public class InputCombinationAxisBinding
 			SecondaryKeyScaleMapToBindingTypeMap[bindingType] = value5;
 		}
 		CurrentBindingType = bindingType;
+		KeyMap = GetOrCreateKeyMap(bindingType);
 		KeyMap.Clear();
 		PcKeyMap.Clear();
 		GamepadKeyMap.Clear();

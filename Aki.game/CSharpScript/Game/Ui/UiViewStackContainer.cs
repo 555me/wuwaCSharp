@@ -150,7 +150,7 @@ public class UiViewStackContainer : UiViewContainer
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("Name", view.GetType().Name);
 							buffer[1] = ("ComponentId", view.ComponentId);
-							instance.Info((ELogModule)193, (ELogAuthor)10, "[Clear] 清理缓存的界面数据", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)196, (ELogAuthor)10, "[Clear] 清理缓存的界面数据", (ReadOnlySpan<(string, object)>)buffer);
 						}
 					}
 					if (uiViewStackContainer.ResetToViewPromise == null)
@@ -305,7 +305,7 @@ public class UiViewStackContainer : UiViewContainer
 						{
 							uiViewStackContainer.PopView();
 							uiViewStackContainer.PushView(view);
-							Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "CloseAndOpenNewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+							Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "CloseAndOpenNewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 							EventSystem.Instance.Emit(EEventName.OpenView, view.ViewInfo.Name, view.GetViewId());
 							string text = closeView?.ViewInfo.SceneId;
 							if (!string.IsNullOrEmpty(text) && view.ViewInfo.SceneId == text)
@@ -396,7 +396,7 @@ public class UiViewStackContainer : UiViewContainer
 						}
 						goto IL_027b;
 					}
-					Log.Instance.Warn((ELogModule)193, (ELogAuthor)10, "[CloseAndOpenNewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+					Log.Instance.Warn((ELogModule)196, (ELogAuthor)10, "[CloseAndOpenNewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 					goto end_IL_000e;
 					IL_036f:
 					uiViewStackContainer.PushView(view);
@@ -412,7 +412,7 @@ public class UiViewStackContainer : UiViewContainer
 					goto IL_03dd;
 					IL_03dd:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "CloseAndOpenNewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+					Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "CloseAndOpenNewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 					break;
 					IL_0368:
 					val.GetResult();
@@ -776,7 +776,7 @@ public class UiViewStackContainer : UiViewContainer
 						}
 						goto IL_024b;
 					}
-					Log.Instance.Warn((ELogModule)193, (ELogAuthor)10, "[CloseViewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003CnextView_003E5__3.ViewInfo.Name)));
+					Log.Instance.Warn((ELogModule)196, (ELogAuthor)10, "[CloseViewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003CnextView_003E5__3.ViewInfo.Name)));
 					uiViewStackContainer.Unlock(StringUtils.Format("CloseViewAsync InNormalQueue{0}", new string[1] { view.ViewInfo.Name }));
 					goto end_IL_000e;
 				}
@@ -1047,17 +1047,17 @@ public class UiViewStackContainer : UiViewContainer
 					buffer[0] = ("ViewName", _003C_003E8__1.CS_0024_003C_003E8__locals1.view.ViewInfo?.Name);
 					buffer[1] = ("path", _003C_003E8__1.CS_0024_003C_003E8__locals1.view.ViewInfo.UiPath);
 					buffer[2] = ("NextViewName", _003C_003E8__1.CS_0024_003C_003E8__locals1.nextView?.ViewInfo?.Name);
-					instance.Info((ELogModule)193, (ELogAuthor)16, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)196, (ELogAuthor)16, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer);
 					_003C_003E8__1 = null;
 					break;
 					IL_092e:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "CloseViewImplement 界面Destroy", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003C_003E8__2.view.ViewInfo?.Name)));
+					Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "CloseViewImplement 界面Destroy", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003C_003E8__2.view.ViewInfo?.Name)));
 					instance2 = Log.Instance;
 					buffer2 = default;
 					buffer2[0] = ("ViewName", _003C_003E8__2.view.ViewInfo?.Name);
 					buffer2[1] = ("path", _003C_003E8__2.view.ViewInfo.UiPath);
-					instance2.Info((ELogModule)193, (ELogAuthor)16, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)196, (ELogAuthor)16, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer2);
 					break;
 					IL_03c9:
 					val2.GetResult();
@@ -1159,7 +1159,7 @@ public class UiViewStackContainer : UiViewContainer
 					goto IL_0684;
 					IL_087e:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "CloseViewImplement 界面Hide", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003C_003E8__2.view.ViewInfo.Name)));
+					Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "CloseViewImplement 界面Hide", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003C_003E8__2.view.ViewInfo.Name)));
 					goto IL_08c9;
 				}
 				EventSystem.Instance.Emit(EEventName.StackViewTransitionEnd, _003C_003E8__2.view, _003C_003E8__2.nextView);
@@ -1373,7 +1373,7 @@ public class UiViewStackContainer : UiViewContainer
 								}
 								goto IL_0187;
 							}
-							Log.Instance.Info((ELogModule)193, (ELogAuthor)10, "隐藏界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003CcurrentView_003E5__2.ViewInfo.Name)));
+							Log.Instance.Info((ELogModule)196, (ELogAuthor)10, "隐藏界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003CcurrentView_003E5__2.ViewInfo.Name)));
 							val = _003CcurrentView_003E5__2.HideAsync().GetAwaiter();
 							if (!val.IsCompleted)
 							{
@@ -1410,7 +1410,7 @@ public class UiViewStackContainer : UiViewContainer
 					}
 					IL_0187:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)193, (ELogAuthor)10, "隐藏界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003CcurrentView_003E5__2.ViewInfo.Name)));
+					Log.Instance.Info((ELogModule)196, (ELogAuthor)10, "隐藏界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003CcurrentView_003E5__2.ViewInfo.Name)));
 					val = _003CcurrentView_003E5__2.HideAsync().GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -1502,15 +1502,15 @@ public class UiViewStackContainer : UiViewContainer
 			//IL_0663: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0668: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0670: Unknown result type (might be due to invalid IL or missing references)
-			//IL_072d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0732: Unknown result type (might be due to invalid IL or missing references)
-			//IL_073a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_082e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0833: Unknown result type (might be due to invalid IL or missing references)
-			//IL_083b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0760: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0765: Unknown result type (might be due to invalid IL or missing references)
+			//IL_076d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0860: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0865: Unknown result type (might be due to invalid IL or missing references)
+			//IL_086d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09fb: Unknown result type (might be due to invalid IL or missing references)
 			//IL_035c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0361: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
@@ -1521,22 +1521,17 @@ public class UiViewStackContainer : UiViewContainer
 			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_037f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0381: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_07f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_07f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_07f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_07fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0822: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0827: Unknown result type (might be due to invalid IL or missing references)
+			//IL_082b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0830: Unknown result type (might be due to invalid IL or missing references)
 			//IL_045b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0460: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0464: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0469: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0712: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0714: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0813: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0815: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0845: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0847: Unknown result type (might be due to invalid IL or missing references)
 			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0480: Unknown result type (might be due to invalid IL or missing references)
 			//IL_04fd: Unknown result type (might be due to invalid IL or missing references)
@@ -1545,6 +1540,9 @@ public class UiViewStackContainer : UiViewContainer
 			//IL_026a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_051b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0520: Unknown result type (might be due to invalid IL or missing references)
+			//IL_071d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0722: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0714: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
@@ -1555,6 +1553,9 @@ public class UiViewStackContainer : UiViewContainer
 			//IL_062a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_062e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0633: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0727: Unknown result type (might be due to invalid IL or missing references)
+			//IL_072b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0730: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
@@ -1567,26 +1568,28 @@ public class UiViewStackContainer : UiViewContainer
 			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0648: Unknown result type (might be due to invalid IL or missing references)
 			//IL_064a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0745: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0747: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0318: Unknown result type (might be due to invalid IL or missing references)
 			//IL_031a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0550: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0555: Unknown result type (might be due to invalid IL or missing references)
 			//IL_056e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0573: Unknown result type (might be due to invalid IL or missing references)
-			//IL_093a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0958: Unknown result type (might be due to invalid IL or missing references)
-			//IL_095d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_094f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0962: Unknown result type (might be due to invalid IL or missing references)
-			//IL_096f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0974: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0979: Unknown result type (might be due to invalid IL or missing references)
-			//IL_097e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0983: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0987: Unknown result type (might be due to invalid IL or missing references)
-			//IL_098c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_096c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_098a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_098f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0981: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0994: Unknown result type (might be due to invalid IL or missing references)
 			//IL_09a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09d5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiViewStackContainer uiViewStackContainer = _003C_003E4__this;
 			try
@@ -1610,7 +1613,7 @@ public class UiViewStackContainer : UiViewContainer
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ViewName", view.ViewInfo?.Name);
 					buffer[1] = ("path", view.ViewInfo.UiPath);
-					instance.Info((ELogModule)193, (ELogAuthor)10, "OpenViewImplement 界面打开开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)196, (ELogAuthor)10, "OpenViewImplement 界面打开开始", (ReadOnlySpan<(string, object)>)buffer);
 					EventSystem.Instance.Emit(EEventName.OpenView, view.ViewInfo.Name, view.GetViewId());
 					string text = lastView?.ViewInfo.SceneId;
 					if (!string.IsNullOrEmpty(text) && view.ViewInfo.SceneId == text)
@@ -1662,21 +1665,21 @@ public class UiViewStackContainer : UiViewContainer
 					num = (_003C_003E1__state = -1);
 					goto IL_067f;
 				case 5:
-					val2 = _003C_003Eu__2;
-					_003C_003Eu__2 = default;
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0749;
+					goto IL_077c;
 				case 6:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_084a;
+					goto IL_087c;
 				case 7:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_09d8;
+						goto IL_0a0a;
 					}
 					IL_01fe:
 					val.GetResult();
@@ -1728,20 +1731,20 @@ public class UiViewStackContainer : UiViewContainer
 						}
 					}
 					goto IL_0356;
-					IL_09d8:
+					IL_0a0a:
 					val.GetResult();
 					break;
 					IL_034f:
 					val.GetResult();
 					goto IL_0356;
-					IL_084a:
+					IL_087c:
 					val2.GetResult();
 					break;
-					IL_0749:
-					val2.GetResult();
+					IL_077c:
+					val.GetResult();
 					BlackScreenController.Instance.RemoveBlackScreen("Close", view.ViewInfo.Name.ToString(), view.GetBlackScreenStyleOnOpen());
 					uiViewStackContainer.PushCameraHandleByOpenView(view, EUiCameraHandleOperationType.Activate);
-					Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "OpenViewImplement 界面Show", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
+					Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "OpenViewImplement 界面Show", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
 					val2 = view.ShowAsync().GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -1750,19 +1753,21 @@ public class UiViewStackContainer : UiViewContainer
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenStackViewAsync_003Ed__17>(ref val2, ref this);
 						return;
 					}
-					goto IL_084a;
+					goto IL_087c;
 					IL_067f:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "OpenViewImplement 上个界面Hide", new ReadOnlySpan<(string, object)>(("LastViewName", (object)lastView?.ViewInfo?.Name)));
-					val2 = lastView.HideAsync().GetAwaiter();
-					if (!val2.IsCompleted)
+					Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "OpenViewImplement 上个界面Hide", new ReadOnlySpan<(string, object)>(("LastViewName", (object)lastView?.ViewInfo?.Name)));
+					val6 = lastView?.HideAsync();
+					val3 = (val6.HasValue ? UniTask<bool>.op_Implicit(val6.GetValueOrDefault()) : UniTask.CompletedTask);
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 5);
-						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenStackViewAsync_003Ed__17>(ref val2, ref this);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenStackViewAsync_003Ed__17>(ref val, ref this);
 						return;
 					}
-					goto IL_0749;
+					goto IL_077c;
 					IL_04b5:
 					val2.GetResult();
 					reference3 = ref _003Cconfig_003E5__3;
@@ -1842,7 +1847,7 @@ public class UiViewStackContainer : UiViewContainer
 					buffer2 = default;
 					buffer2[0] = ("ViewName", view.ViewInfo?.Name);
 					buffer2[1] = ("LastViewName", lastView?.ViewInfo?.Name);
-					instance4.Info((ELogModule)193, (ELogAuthor)16, "OpenViewImplement 界面Show,上个界面Hide", (ReadOnlySpan<(string, object)>)buffer2);
+					instance4.Info((ELogModule)196, (ELogAuthor)16, "OpenViewImplement 界面Show,上个界面Hide", (ReadOnlySpan<(string, object)>)buffer2);
 					array = new UniTask[2];
 					val6 = lastView?.HideAsync();
 					array[0] = (val6.HasValue ? UniTask<bool>.op_Implicit(val6.GetValueOrDefault()) : UniTask.CompletedTask);
@@ -1856,11 +1861,11 @@ public class UiViewStackContainer : UiViewContainer
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenStackViewAsync_003Ed__17>(ref val, ref this);
 						return;
 					}
-					goto IL_09d8;
+					goto IL_0a0a;
 					IL_03b6:
 					if (val2.GetResult())
 					{
-						Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "OpenViewImplement 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
+						Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "OpenViewImplement 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
 						val2 = view.StartAsync().GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1871,7 +1876,7 @@ public class UiViewStackContainer : UiViewContainer
 						}
 						goto IL_04b5;
 					}
-					Log.Instance.Warn((ELogModule)193, (ELogAuthor)10, "[OpenStackViewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+					Log.Instance.Warn((ELogModule)196, (ELogAuthor)10, "[OpenStackViewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 					goto end_IL_000e;
 					IL_0356:
 					val2 = view.CreateAsync().GetAwaiter();
@@ -1885,7 +1890,7 @@ public class UiViewStackContainer : UiViewContainer
 					goto IL_03b6;
 				}
 				EventSystem.Instance.Emit(EEventName.StackViewTransitionEnd, lastView, view);
-				Log.Instance.Info((ELogModule)193, (ELogAuthor)10, "界面打开完成", new ReadOnlySpan<(string, object)>(("path", (object)view.ViewInfo.UiPath)));
+				Log.Instance.Info((ELogModule)196, (ELogAuthor)10, "界面打开完成", new ReadOnlySpan<(string, object)>(("path", (object)view.ViewInfo.UiPath)));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -2032,7 +2037,7 @@ public class UiViewStackContainer : UiViewContainer
 				}
 				view.OnOpenAfterPreOpened();
 				uiViewStackContainer.PushView(view);
-				Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "OpenViewAfterPreOpenedAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+				Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "OpenViewAfterPreOpenedAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 				EventSystem.Instance.Emit(EEventName.OpenView, view.ViewInfo.Name, view.GetViewId());
 				val = view.StartAsync().GetAwaiter();
 				if (!val.IsCompleted)
@@ -2157,7 +2162,7 @@ public class UiViewStackContainer : UiViewContainer
 				}
 				EventSystem.Instance.Emit(EEventName.StackPreOpenView, view.ViewInfo.Name);
 				uiViewStackContainer.PushView(view);
-				Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "OpenViewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+				Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "OpenViewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 				UniTask val2 = uiViewStackContainer.OpenStackViewAsync(view, _003ClastView_003E5__2);
 				val = val2.GetAwaiter();
 				if (!val.IsCompleted)
@@ -2256,7 +2261,7 @@ public class UiViewStackContainer : UiViewContainer
 				}
 				if (!val.GetResult())
 				{
-					Log.Instance.Warn((ELogModule)193, (ELogAuthor)16, "[PreOpenViewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+					Log.Instance.Warn((ELogModule)196, (ELogAuthor)16, "[PreOpenViewAsync] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 				}
 				if (view.WaitToDestroy)
 				{
@@ -2391,7 +2396,7 @@ public class UiViewStackContainer : UiViewContainer
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("界面", _003CfrontPending_003E5__2.View.ViewInfo.Name);
 						buffer[1] = ("操作类型", _003CfrontPending_003E5__2.PendingType);
-						instance.Info((ELogModule)193, (ELogAuthor)16, "[ProcessViewPending]执行已缓存的界面操作", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)196, (ELogAuthor)16, "[ProcessViewPending]执行已缓存的界面操作", (ReadOnlySpan<(string, object)>)buffer);
 						switch (_003CfrontPending_003E5__2.PendingType)
 						{
 						case EViewPendingType.PreOpen:
@@ -2720,7 +2725,7 @@ public class UiViewStackContainer : UiViewContainer
 								EventSystem.Instance.Emit(EEventName.ResetModuleByResetToBattleView);
 								EventSystem.Instance.Emit(EEventName.ResetModuleAfterResetToBattleView);
 							}
-							Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "重置回到界面成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)uiViewBase.ViewInfo.Name)));
+							Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "重置回到界面成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)uiViewBase.ViewInfo.Name)));
 							break;
 						}
 					}
@@ -2744,7 +2749,7 @@ public class UiViewStackContainer : UiViewContainer
 					}
 					IL_03dd:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "重置回到界面成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003ClastView_003E5__4.ViewInfo.Name)));
+					Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "重置回到界面成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003ClastView_003E5__4.ViewInfo.Name)));
 					if (_003ClastView_003E5__4.ViewInfo.Name == EUiViewName.BattleView)
 					{
 						EventSystem.Instance.Emit(EEventName.ResetModuleAfterResetToBattleView);
@@ -2863,58 +2868,67 @@ public class UiViewStackContainer : UiViewContainer
 
 		private void MoveNext()
 		{
-			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0127: Expected Obj, but got Unknown
-			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0137: Expected Obj, but got Unknown
-			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0214: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0236: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0245: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bd: Expected Obj, but got Unknown
+			//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cd: Expected Obj, but got Unknown
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0340: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0339: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0345: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0352: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0357: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0361: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0383: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0384: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiViewStackContainer uiViewStackContainer = _003C_003E4__this;
 			try
@@ -2937,12 +2951,12 @@ public class UiViewStackContainer : UiViewContainer
 							val = val2.GetAwaiter();
 							if (!val.IsCompleted)
 							{
-								num = (_003C_003E1__state = 0);
+								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val;
 								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowViewByPlot_003Ed__29>(ref val, ref this);
 								return;
 							}
-							goto IL_0110;
+							goto IL_01a6;
 						}
 						uiViewStackContainer.PushCameraHandleByOpenView(_003CcurrentView_003E5__2);
 						val2 = UniTask.WhenAll(new UniTask[2]
@@ -2953,37 +2967,63 @@ public class UiViewStackContainer : UiViewContainer
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 3);
+							num = (_003C_003E1__state = 4);
 							_003C_003Eu__1 = val;
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowViewByPlot_003Ed__29>(ref val, ref this);
 							return;
 						}
-						goto IL_031e;
+						goto IL_03b5;
+					}
+					if (destroyOtherView != null)
+					{
+						Log.Instance.Info((ELogModule)196, (ELogAuthor)75, "ShowViewByPlot Normal栈为空,仅销毁Plot层界面", default(ReadOnlySpan<(string, object)>));
+						val2 = destroyOtherView();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowViewByPlot_003Ed__29>(ref val, ref this);
+							return;
+						}
+						goto IL_00cb;
 					}
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0110;
+					goto IL_00cb;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01be;
+					goto IL_01a6;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_026b;
+					goto IL_0254;
 				case 3:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0302;
+				case 4:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_031e;
+						goto IL_03b5;
 					}
-					IL_0110:
+					IL_0302:
+					val.GetResult();
+					_003CcurrentView_003E5__2.ShowPromise = null;
+					break;
+					IL_03b5:
+					val.GetResult();
+					break;
+					IL_01a6:
 					val.GetResult();
 					_003CcurrentView_003E5__2.ShowPromise = new CustomPromise();
 					_003CcurrentView_003E5__2.LoadScenePromise = new CustomPromise();
@@ -2994,17 +3034,16 @@ public class UiViewStackContainer : UiViewContainer
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
-						num = (_003C_003E1__state = 1);
+						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowViewByPlot_003Ed__29>(ref val, ref this);
 						return;
 					}
-					goto IL_01be;
-					IL_026b:
+					goto IL_0254;
+					IL_00cb:
 					val.GetResult();
-					_003CcurrentView_003E5__2.ShowPromise = null;
-					break;
-					IL_01be:
+					goto end_IL_000e;
+					IL_0254:
 					val.GetResult();
 					_003CcurrentView_003E5__2.SkipRemoveBlackScreen = false;
 					BlackScreenController.Instance.RemoveBlackScreen("Close", _003CcurrentView_003E5__2.ViewInfo.Name.ToString(), _003CcurrentView_003E5__2.GetBlackScreenStyleOnOpen());
@@ -3012,15 +3051,12 @@ public class UiViewStackContainer : UiViewContainer
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
-						num = (_003C_003E1__state = 2);
+						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowViewByPlot_003Ed__29>(ref val, ref this);
 						return;
 					}
-					goto IL_026b;
-					IL_031e:
-					val.GetResult();
-					break;
+					goto IL_0302;
 				}
 				uiViewStackContainer.Unlock("ShowViewByPlot");
 				end_IL_000e:;
@@ -3206,7 +3242,7 @@ public class UiViewStackContainer : UiViewContainer
 		UiViewBase uiViewBase = Stack.Pop();
 		if (uiViewBase == null)
 		{
-			Log.Instance.Error((ELogModule)193, (ELogAuthor)16, "StackContainer_PopView 出栈失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)196, (ELogAuthor)16, "StackContainer_PopView 出栈失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EUiViewName name = uiViewBase.ViewInfo.Name;
@@ -3234,7 +3270,7 @@ public class UiViewStackContainer : UiViewContainer
 		bool flag = Stack.Delete(view);
 		if (!flag)
 		{
-			Log.Instance.Error((ELogModule)193, (ELogAuthor)16, "StackContainer_DeleteView删除界面不在栈内", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+			Log.Instance.Error((ELogModule)196, (ELogAuthor)16, "StackContainer_DeleteView删除界面不在栈内", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 		}
 		return flag;
 	}
@@ -3436,7 +3472,7 @@ public class UiViewStackContainer : UiViewContainer
 		{
 			DeleteView(item2);
 		}
-		Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "ClearContainer 清栈", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "ClearContainer 清栈", default(ReadOnlySpan<(string, object)>));
 	}
 
 	[AsyncStateMachine(typeof(_003CBeforeClearContainerAsync_003Ed__27))]
@@ -3514,7 +3550,7 @@ public class UiViewStackContainer : UiViewContainer
 			UiViewPending uiViewPending2 = viewPendingList[viewPendingList.Count - 1];
 			if (uiViewPending2.Equal(uiViewPending))
 			{
-				Log.Instance.Warn((ELogModule)193, (ELogAuthor)16, "界面缓存操做重复", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+				Log.Instance.Warn((ELogModule)196, (ELogAuthor)16, "界面缓存操做重复", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 				uiViewPending.ExecutePromise?.SetResult(true);
 				return uiViewPending;
 			}
@@ -3522,7 +3558,7 @@ public class UiViewStackContainer : UiViewContainer
 			{
 				ViewPendingList.RemoveAt(ViewPendingList.Count - 1);
 				UiManager.Instance.RemoveView(view.GetViewId());
-				Log.Instance.Warn((ELogModule)193, (ELogAuthor)16, "界面缓存操作成对, 自动移除上一个", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+				Log.Instance.Warn((ELogModule)196, (ELogAuthor)16, "界面缓存操作成对, 自动移除上一个", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 				uiViewPending.ExecutePromise?.SetResult(true);
 				return uiViewPending;
 			}
@@ -3532,7 +3568,7 @@ public class UiViewStackContainer : UiViewContainer
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("界面", view.ViewInfo.Name);
 		buffer[1] = ("操作类型", type);
-		instance.Info((ELogModule)193, (ELogAuthor)16, "缓存界面操作", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)196, (ELogAuthor)16, "缓存界面操作", (ReadOnlySpan<(string, object)>)buffer);
 		return uiViewPending;
 	}
 
@@ -3557,7 +3593,7 @@ public class UiViewStackContainer : UiViewContainer
 		val = ((val2.Pre == null) ? DoublyLinked.AddTail(view) : DoublyLinked.Insert(view, val2.Pre));
 		DoublyLinkNodeMap[view] = val;
 		UiModel.Instance.InNormalQueue = true;
-		Log.Instance.Info((ELogModule)193, (ELogAuthor)16, "缓存界面进入等待队列", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+		Log.Instance.Info((ELogModule)196, (ELogAuthor)16, "缓存界面进入等待队列", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 	}
 
 	public bool IsViewPendingListEmpty()

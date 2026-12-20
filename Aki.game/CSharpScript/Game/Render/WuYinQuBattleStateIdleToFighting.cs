@@ -1,7 +1,6 @@
 using System;
 using AkiClient.Game.Aki.Render.RuntimeBP.Battle;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Render;
 
@@ -35,7 +34,7 @@ public class WuYinQuBattleStateIdleToFighting(WuYinQuBattleActor Owner, EWuYinQu
 			OnEnterAsync();
 			return;
 		}
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)39, "进入Idle2Fighting的过度状态时没有Sequence资源，开始资源加载。", new ReadOnlySpan<(string, object)>(("WuYinQuBattleActor", (object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner)));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)39, "进入Idle2Fighting的过度状态时没有Sequence资源，开始资源加载。", new ReadOnlySpan<(string, object)>(("WuYinQuBattleActor", (object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner)));
 		string text = ((object)((ALevelSequenceActor)levelSequenceActor).LevelSequence.AssetPathName/*cast due to constrained. prefix*/).ToString();
 		SeqenceDataLoading = ResourceSystem.Instance.LoadAsync<ULevelSequence>(text, (Action<ULevelSequence, string>)((ULevelSequence? data, string _) =>
 		{
@@ -48,7 +47,7 @@ public class WuYinQuBattleStateIdleToFighting(WuYinQuBattleActor Owner, EWuYinQu
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)76, (ELogAuthor)39, "进入Idle2Fighting的过度状态时没有Sequence资源，资源加载失败。", new ReadOnlySpan<(string, object)>(("WuYinQuBattleActor", (object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner)));
+				Log.Instance.Error((ELogModule)78, (ELogAuthor)39, "进入Idle2Fighting的过度状态时没有Sequence资源，资源加载失败。", new ReadOnlySpan<(string, object)>(("WuYinQuBattleActor", (object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner)));
 			}
 		}), 100, "js_undefined");
 	}
@@ -68,7 +67,7 @@ public class WuYinQuBattleStateIdleToFighting(WuYinQuBattleActor Owner, EWuYinQu
 		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "进入Idle2Fighting的过度状态", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "进入Idle2Fighting的过度状态", default(ReadOnlySpan<(string, object)>));
 		((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.当前状态 = "静止状态到战斗阶段1";
 		PDA_WuYinQuBattleData_C wuYinQuFightingData = ((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.WuYinQuFightingData;
 		FVectorDouble val = ((AActor)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner).D_K2_GetActorLocation();
@@ -100,15 +99,15 @@ public class WuYinQuBattleStateIdleToFighting(WuYinQuBattleActor Owner, EWuYinQu
 				UMaterialParameterCollection globalMPC = ((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.WuYinQuFightingData.GlobalMPC;
 				if (globalMPC != null)
 				{
-					UWorld world = UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
+					UWorld world = UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
 					FName globalLandscapeCenterAndIntensity = WuYinQuBattleNameDefines.GlobalLandscapeCenterAndIntensity;
 					FLinearColor val2 = new FLinearColor((float)val.X, (float)val.Y, (float)val.Z, 1f);
 					UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world, globalMPC, globalLandscapeCenterAndIntensity, ref val2);
-					UWorld world2 = UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
+					UWorld world2 = UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
 					FName globalLandscapeRadiusAndHardness = WuYinQuBattleNameDefines.GlobalLandscapeRadiusAndHardness;
 					val2 = new FLinearColor(0f, 0.0001f, 0f, 0f);
 					UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world2, globalMPC, globalLandscapeRadiusAndHardness, ref val2);
-					UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner), globalMPC, WuYinQuBattleNameDefines.GlobalBlackStoneErosion, 0f);
+					UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner), globalMPC, WuYinQuBattleNameDefines.GlobalBlackStoneErosion, 0f);
 				}
 				return;
 			}
@@ -144,27 +143,27 @@ public class WuYinQuBattleStateIdleToFighting(WuYinQuBattleActor Owner, EWuYinQu
 		if (globalMPC != null)
 		{
 			FVectorDouble val = ((AActor)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner).D_K2_GetActorLocation();
-			UWorld world = UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
+			UWorld world = UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
 			FName globalLandscapeCenterAndIntensity = WuYinQuBattleNameDefines.GlobalLandscapeCenterAndIntensity;
 			FLinearColor val2 = new FLinearColor((float)val.X, (float)val.Y, (float)val.Z, 1f);
 			UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world, globalMPC, globalLandscapeCenterAndIntensity, ref val2);
-			UWorld world2 = UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
+			UWorld world2 = UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
 			FName globalLandscapeRadiusAndHardness = WuYinQuBattleNameDefines.GlobalLandscapeRadiusAndHardness;
 			val2 = new FLinearColor(floatValue, 0.0001f, 0f, 0f);
 			UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world2, globalMPC, globalLandscapeRadiusAndHardness, ref val2);
-			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner), globalMPC, WuYinQuBattleNameDefines.GlobalBlackStoneErosion, num2);
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner), globalMPC, WuYinQuBattleNameDefines.GlobalBlackStoneErosion, num2);
 		}
 	}
 
 	protected override void OnExit(EWuYinQuBattleState lastState)
 	{
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "退出Idle2Fighting的过度状态", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "退出Idle2Fighting的过度状态", default(ReadOnlySpan<(string, object)>));
 		SeqenceData = null;
 		if (SeqenceDataLoading != -1)
 		{
 			ResourceSystem.Instance.CancelAsyncLoad(SeqenceDataLoading);
 			SeqenceDataLoading = -1;
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)39, "退出Idle2Fighting的过度状态时还在加载资源，取消资源加载", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)39, "退出Idle2Fighting的过度状态时还在加载资源，取消资源加载", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 }

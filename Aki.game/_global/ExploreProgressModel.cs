@@ -98,7 +98,7 @@ public class ExploreProgressModel : ModelBase
 		if (SelectedCountryId <= 0)
 		{
 			SelectedCountryId = 1;
-			Log.Instance.Info((ELogModule)221, (ELogAuthor)87, "初始化所有探索度区域数据时，找不到所在国家则选中皇龙", new ReadOnlySpan<(string, object)>(("CountryId", (object)SelectedCountryId)));
+			Log.Instance.Info((ELogModule)224, (ELogAuthor)87, "初始化所有探索度区域数据时，找不到所在国家则选中皇龙", new ReadOnlySpan<(string, object)>(("CountryId", (object)SelectedCountryId)));
 		}
 		int worldMapLevelOneAreaId = MapUtil.GetWorldMapLevelOneAreaId();
 		if (GetExploreAreaData(worldMapLevelOneAreaId) != null)
@@ -108,7 +108,7 @@ public class ExploreProgressModel : ModelBase
 		}
 		List<ExploreAreaData> exploreAreaDataList = GetExploreCountryData(SelectedCountryId).GetExploreAreaDataList();
 		SelectedAreaId = exploreAreaDataList[0].AreaId;
-		Log.Instance.Info((ELogModule)221, (ELogAuthor)87, "初始化所有探索度区域数据时，若玩家当前所在区域没有在对应区域探索数据，则选中当前国家的第一个区域", new ReadOnlySpan<(string, object)>(("AreaId", (object)SelectedAreaId)));
+		Log.Instance.Info((ELogModule)224, (ELogAuthor)87, "初始化所有探索度区域数据时，若玩家当前所在区域没有在对应区域探索数据，则选中当前国家的第一个区域", new ReadOnlySpan<(string, object)>(("AreaId", (object)SelectedAreaId)));
 	}
 
 	public void ClearExploreAreaData()

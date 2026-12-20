@@ -11,15 +11,15 @@ public sealed class CalabashMsgResponse : IMessage<CalabashMsgResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 12;
+	public const int ErrCodeFieldNumber = 7;
 
 	private ErrorCode errCode_;
 
-	public const int CalabashMsgFieldNumber = 1;
+	public const int CalabashMsgFieldNumber = 15;
 
 	private CalabashMsg calabashMsg_;
 
-	public const int CalabashCfgFieldNumber = 6;
+	public const int CalabashCfgFieldNumber = 14;
 
 	private CalabashCfg calabashCfg_;
 
@@ -178,20 +178,20 @@ public sealed class CalabashMsgResponse : IMessage<CalabashMsgResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (calabashMsg_ != null)
+		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)CalabashMsg);
+			output.WriteRawTag((byte)56);
+			output.WriteEnum((int)ErrCode);
 		}
 		if (calabashCfg_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)CalabashCfg);
 		}
-		if (ErrCode != ErrorCode.Success)
+		if (calabashMsg_ != null)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteEnum((int)ErrCode);
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)CalabashMsg);
 		}
 		if (_unknownFields != null)
 		{
@@ -273,22 +273,22 @@ public sealed class CalabashMsgResponse : IMessage<CalabashMsgResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				if (calabashMsg_ == null)
-				{
-					CalabashMsg = new CalabashMsg();
-				}
-				input.ReadMessage((IMessage)(object)CalabashMsg);
+			case 56u:
+				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 50u:
+			case 114u:
 				if (calabashCfg_ == null)
 				{
 					CalabashCfg = new CalabashCfg();
 				}
 				input.ReadMessage((IMessage)(object)CalabashCfg);
 				break;
-			case 96u:
-				ErrCode = (ErrorCode)input.ReadEnum();
+			case 122u:
+				if (calabashMsg_ == null)
+				{
+					CalabashMsg = new CalabashMsg();
+				}
+				input.ReadMessage((IMessage)(object)CalabashMsg);
 				break;
 			}
 		}

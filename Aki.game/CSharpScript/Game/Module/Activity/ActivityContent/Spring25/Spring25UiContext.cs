@@ -29,7 +29,7 @@ public class Spring25UiContext
 		{
 			if (!CurrentLetterSignIdInternal.HasValue)
 			{
-				Log.Instance.Error((ELogModule)236, (ELogAuthor)65, "打开面板之前，未能获得TaskId，请确认Letter TaskId 是否已赋值", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)239, (ELogAuthor)65, "打开面板之前，未能获得TaskId，请确认Letter TaskId 是否已赋值", default(ReadOnlySpan<(string, object)>));
 			}
 			return CurrentLetterSignIdInternal;
 		}

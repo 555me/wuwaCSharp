@@ -11,19 +11,19 @@ public sealed class DollGrabStopResponse : IMessage<DollGrabStopResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int SessionScoreFieldNumber = 13;
+	public const int SessionScoreFieldNumber = 1;
 
 	private int sessionScore_;
 
-	public const int HighScoreFieldNumber = 2;
+	public const int HighScoreFieldNumber = 12;
 
 	private int highScore_;
 
-	public const int AccumulatedScoreFieldNumber = 5;
+	public const int AccumulatedScoreFieldNumber = 13;
 
 	private int accumulatedScore_;
 
@@ -205,25 +205,25 @@ public sealed class DollGrabStopResponse : IMessage<DollGrabStopResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (SessionScore != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(SessionScore);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (HighScore != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(HighScore);
 		}
 		if (AccumulatedScore != 0)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(AccumulatedScore);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
-		}
-		if (SessionScore != 0)
-		{
 			output.WriteRawTag((byte)104);
-			output.WriteInt32(SessionScore);
+			output.WriteInt32(AccumulatedScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class DollGrabStopResponse : IMessage<DollGrabStopResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				HighScore = input.ReadInt32();
+			case 8u:
+				SessionScore = input.ReadInt32();
 				break;
-			case 40u:
-				AccumulatedScore = input.ReadInt32();
-				break;
-			case 48u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
+			case 96u:
+				HighScore = input.ReadInt32();
+				break;
 			case 104u:
-				SessionScore = input.ReadInt32();
+				AccumulatedScore = input.ReadInt32();
 				break;
 			}
 		}

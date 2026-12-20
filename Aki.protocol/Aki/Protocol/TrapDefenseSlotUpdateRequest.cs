@@ -13,9 +13,9 @@ public sealed class TrapDefenseSlotUpdateRequest : IMessage<TrapDefenseSlotUpdat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotFieldNumber = 13;
+	public const int SlotFieldNumber = 2;
 
-	private static readonly FieldCodec<TrapDefenseSlot> _repeated_slot_codec = FieldCodec.ForMessage<TrapDefenseSlot>(106u, TrapDefenseSlot.Parser);
+	private static readonly FieldCodec<TrapDefenseSlot> _repeated_slot_codec = FieldCodec.ForMessage<TrapDefenseSlot>(18u, TrapDefenseSlot.Parser);
 
 	private readonly RepeatedField<TrapDefenseSlot> slot_ = new RepeatedField<TrapDefenseSlot>();
 
@@ -160,7 +160,7 @@ public sealed class TrapDefenseSlotUpdateRequest : IMessage<TrapDefenseSlotUpdat
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

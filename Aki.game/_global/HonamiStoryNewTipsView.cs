@@ -149,7 +149,7 @@ public class HonamiStoryNewTipsView : UiTickViewBase
 				HonamiStoryNewTipsView honamiStoryNewTipsView2 = _003C_003E4__this;
 				if (!(honamiStoryNewTipsView.OpenParam is HonamiStoryItemDataBase honamiStoryItemDataBase))
 				{
-					Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品数据!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品数据!", default(ReadOnlySpan<(string, object)>));
 					honamiStoryNewTipsView.CloseMe();
 				}
 				else
@@ -185,7 +185,7 @@ public class HonamiStoryNewTipsView : UiTickViewBase
 						}
 						goto IL_01b6;
 					}
-					Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+					Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 					honamiStoryNewTipsView.CloseMe();
 				}
 				goto end_IL_000e;
@@ -406,7 +406,7 @@ public class HonamiStoryNewTipsView : UiTickViewBase
 		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
 		if (!(OpenParam is HonamiStoryItemDataBase honamiStoryItemDataBase))
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品数据!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品数据!", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 			return;
 		}
@@ -414,7 +414,7 @@ public class HonamiStoryNewTipsView : UiTickViewBase
 		CSharpScript.Game.Module.Inventory.ItemConfig itemConfigData = InventoryConfig.Instance.GetItemConfigData(itemId);
 		if (itemConfigData == null)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			CloseMe();
 			return;
 		}
@@ -429,7 +429,7 @@ public class HonamiStoryNewTipsView : UiTickViewBase
 			{
 				if (!(honamiStoryItemDataBase is HonamiStoryEquipItemData honamiStoryEquipItemData))
 				{
-					Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 插件物品数据类型错误!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+					Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 插件物品数据类型错误!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 					CloseMe();
 					return;
 				}

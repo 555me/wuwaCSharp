@@ -13,13 +13,13 @@ public sealed class OnlineMotorSettleNotify : IMessage<OnlineMotorSettleNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 10;
+	public const int LevelIdFieldNumber = 8;
 
 	private int levelId_;
 
-	public const int SettleInfosFieldNumber = 13;
+	public const int SettleInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<OnlineMotorSettleInfo> _repeated_settleInfos_codec = FieldCodec.ForMessage<OnlineMotorSettleInfo>(106u, OnlineMotorSettleInfo.Parser);
+	private static readonly FieldCodec<OnlineMotorSettleInfo> _repeated_settleInfos_codec = FieldCodec.ForMessage<OnlineMotorSettleInfo>(50u, OnlineMotorSettleInfo.Parser);
 
 	private readonly RepeatedField<OnlineMotorSettleInfo> settleInfos_ = new RepeatedField<OnlineMotorSettleInfo>();
 
@@ -142,12 +142,12 @@ public sealed class OnlineMotorSettleNotify : IMessage<OnlineMotorSettleNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		settleInfos_.WriteTo(ref output, _repeated_settleInfos_codec);
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(LevelId);
 		}
-		settleInfos_.WriteTo(ref output, _repeated_settleInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class OnlineMotorSettleNotify : IMessage<OnlineMotorSettleNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				LevelId = input.ReadInt32();
-				break;
-			case 106u:
+			case 50u:
 				settleInfos_.AddEntriesFrom(ref input, _repeated_settleInfos_codec);
+				break;
+			case 64u:
+				LevelId = input.ReadInt32();
 				break;
 			}
 		}

@@ -400,6 +400,8 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 
 	public AiController? AiController;
 
+	private bool IsBTRunningStateDirty;
+
 	private const float DRAW_ARROW_SIZE = 100f;
 
 	private const float DRAW_LINE_THICKNESS = 3f;
@@ -487,14 +489,63 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 
 	public bool SetupBehaviorTree(UBehaviorTree? behaviorTree)
 	{
-		if (BehaviorTree == behaviorTree)
+		if (BehaviorTree == behaviorTree && !IsBTRunningStateDirty)
 		{
-			return false;
+			UBrainComponent brainComponent = ((AAIController)this).BrainComponent;
+			if (brainComponent != null && brainComponent.IsRunning())
+			{
+				return false;
+			}
 		}
 		CharAiDesignComp?.ClearBehaviorTreeBubble();
+		if (behaviorTree == null || !((UnrealObject)behaviorTree).IsValid() || !((AAIController)this).RunBehaviorTree(behaviorTree))
+		{
+			IsBTRunningStateDirty = true;
+			return false;
+		}
 		BehaviorTree = behaviorTree;
-		((AAIController)this).RunBehaviorTree(behaviorTree);
+		IsBTRunningStateDirty = false;
 		return true;
+	}
+
+	public bool IsBehaviorTreeRunning(UBehaviorTree behaviorTree)
+	{
+		if (BehaviorTree == behaviorTree && !IsBTRunningStateDirty)
+		{
+			UBrainComponent brainComponent = ((AAIController)this).BrainComponent;
+			if (brainComponent == null)
+			{
+				return false;
+			}
+			return brainComponent.IsRunning();
+		}
+		return false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public unsafe override void ReceiveUnPossess(APawn? UnpossessedPawn)
+	{
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		nint num = default;
+		int num2 = default;
+		if (((object)this).GetType() == typeof(TsAiController) || !UnrealReflectionUtils.GetUFunctionPtrAndSizeAndNeedVirtualChecked(((UnrealObject)this).NativePtr, new FName("ReceiveUnPossess"), StaticClass(), ref num, ref num2))
+		{
+			ReceiveUnPossess_Implementation(UnpossessedPawn);
+			return;
+		}
+		__ReceiveUnPossess_FunctionParams* ptr = (__ReceiveUnPossess_FunctionParams*)(((long)stackalloc byte[(int)(uint)(num2 + 15)] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(num), (void*)ptr, 1);
+		((__ReceiveUnPossess_FunctionParams)ptr).UnpossessedPawn = ((UnpossessedPawn != null) ? ((UnrealObject)UnpossessedPawn).NativePtr : 0);
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, num, (void*)ptr);
+		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(num), (void*)ptr, 1);
+	}
+
+	protected virtual void ReceiveUnPossess_Implementation(APawn? UnpossessedPawn)
+	{
+		IsBTRunningStateDirty = true;
 	}
 
 	public void InitAiController(CharacterAiComponent aiComp)
@@ -758,7 +809,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 	{
 		if (AiController == null)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "Error Call AddComplicatedEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "Error Call AddComplicatedEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
 		}
 		else
 		{
@@ -792,7 +843,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 	{
 		if (AiController == null)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "Error Call AddSceneItemDestroyEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "Error Call AddSceneItemDestroyEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
 		}
 		else
 		{
@@ -827,7 +878,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 	{
 		if (AiController == null)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)32, "Error Call AddLevelVarBoolEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)32, "Error Call AddLevelVarBoolEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
 		}
 		else
 		{
@@ -862,7 +913,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 	{
 		if (AiController == null)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)32, "Error Call AddLevelVarBoolEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)32, "Error Call AddLevelVarBoolEventBinder", new ReadOnlySpan<(string, object)>(("AIC", (object)this)));
 		}
 		else
 		{
@@ -1244,7 +1295,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 			Log instance = Log.Instance;
 			AiBase value = AiController.AiBase.Value;
 			(string, object) reference = ("AiBaseConfigId", value.Id);
-			instance.Error((ELogModule)95, (ELogAuthor)6, "没有配置战斗游荡，不能设置战斗游荡时长", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)97, (ELogAuthor)6, "没有配置战斗游荡，不能设置战斗游荡时长", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{
@@ -1285,7 +1336,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 			Log instance = Log.Instance;
 			value = AiController.AiBase.Value;
 			(string, object) reference = ("AiBaseConfigId", value.Id);
-			instance.Error((ELogModule)95, (ELogAuthor)6, "没有配置战斗游荡，不能设置战斗游荡组", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)97, (ELogAuthor)6, "没有配置战斗游荡，不能设置战斗游荡组", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else if (index < 0 || AiController.AiWanderInfos.AiBattleWanderGroups.Count <= index)
 		{
@@ -1295,7 +1346,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 			value = AiController.AiBase.Value;
 			reference2 = ("AiBaseConfigId", value.Id);
 			buffer[1] = ("TargetIndex", index);
-			instance2.Error((ELogModule)95, (ELogAuthor)6, "设置战斗游荡组不合法", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)97, (ELogAuthor)6, "设置战斗游荡组不合法", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -1333,7 +1384,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 			Log instance = Log.Instance;
 			AiBase value = AiController.AiBase.Value;
 			(string, object) reference = ("AiBaseConfigId", value.Id);
-			instance.Error((ELogModule)95, (ELogAuthor)6, "没有配置战斗游荡，不能增加游荡结束时间", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)97, (ELogAuthor)6, "没有配置战斗游荡，不能增加游荡结束时间", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{
@@ -1750,9 +1801,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 		nint num = default;
 		int num2 = default;
 		if (((object)this).GetType() == typeof(TsAiController) || !UnrealReflectionUtils.GetUFunctionPtrAndSizeAndNeedVirtualChecked(((UnrealObject)this).NativePtr, new FName("检查状态机状态"), StaticClass(), ref num, ref num2))
@@ -1764,7 +1813,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 		TArray<string> obj = states;
 		if (obj != null)
 		{
-			((UnrealProxyObject)obj).CopyTo((nint)(&ptr->states), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)obj).CopyTo((nint)(&ptr->states));
 		}
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, num, (void*)ptr);
 		states = new TArray<string>((nint)(&ptr->states), true, true);
@@ -1784,9 +1833,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		nint num = default;
 		int num2 = default;
 		if (((object)this).GetType() == typeof(TsAiController) || !UnrealReflectionUtils.GetUFunctionPtrAndSizeAndNeedVirtualChecked(((UnrealObject)this).NativePtr, new FName("切换状态机状态"), StaticClass(), ref num, ref num2))
@@ -1799,7 +1846,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 		TArray<string> obj = states;
 		if (obj != null)
 		{
-			((UnrealProxyObject)obj).CopyTo((nint)(&ptr->states), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)obj).CopyTo((nint)(&ptr->states));
 		}
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, num, (void*)ptr);
 		states = new TArray<string>((nint)(&ptr->states), true, true);
@@ -1953,9 +2000,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		nint num = default;
 		int num2 = default;
 		if (((object)this).GetType() == typeof(TsAiController) || !UnrealReflectionUtils.GetUFunctionPtrAndSizeAndNeedVirtualChecked(((UnrealObject)this).NativePtr, new FName("GetDebugStateMachine"), StaticClass(), ref num, ref num2))
@@ -1968,7 +2013,7 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 		TArray<FText> obj = output;
 		if (obj != null)
 		{
-			((UnrealProxyObject)obj).CopyTo((nint)(&ptr->output), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)obj).CopyTo((nint)(&ptr->output));
 		}
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, num, (void*)ptr);
 		output = new TArray<FText>((nint)(&ptr->output), true, true);
@@ -2132,6 +2177,12 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 	protected TsAiController(nint NativeObjectPtr)
 		: base(NativeObjectPtr)
 	{
+	}
+
+	protected unsafe virtual void __CPPCALL_ReceiveUnPossess_Implementation(__ReceiveUnPossess_FunctionParams* __Params)
+	{
+		APawn orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<APawn>(((__ReceiveUnPossess_FunctionParams)__Params).UnpossessedPawn);
+		ReceiveUnPossess_Implementation(orCreateUObjectByNativePointer);
 	}
 
 	protected virtual void __CPPCALL_OnStart_Implementation()
@@ -2335,25 +2386,21 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 
 	protected unsafe virtual void __CPPCALL_检查状态机状态_Implementation(__检查状态机状态_FunctionParams* __Params)
 	{
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> states = new TArray<string>((nint)(&__Params->states), true, true);
 		__Params->__Result = 检查状态机状态_Implementation(ref states);
 		if (states != null)
 		{
-			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states));
 		}
 	}
 
 	protected unsafe virtual void __CPPCALL_切换状态机状态_Implementation(__切换状态机状态_FunctionParams* __Params)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> states = new TArray<string>((nint)(&__Params->states), true, true);
 		切换状态机状态_Implementation(ref states);
 		if (states != null)
 		{
-			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)states).CopyTo((nint)(&__Params->states));
 		}
 	}
 
@@ -2385,13 +2432,11 @@ public class TsAiController : AKuroAIController, IUnrealUObject, IUnrealObject
 
 	protected unsafe virtual void __CPPCALL_GetDebugStateMachine_Implementation(__GetDebugStateMachine_FunctionParams* __Params)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FText> output = new TArray<FText>((nint)(&__Params->output), true, true);
 		GetDebugStateMachine_Implementation(ref output);
 		if (output != null)
 		{
-			((UnrealProxyObject)output).CopyTo((nint)(&__Params->output), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)output).CopyTo((nint)(&__Params->output));
 		}
 	}
 

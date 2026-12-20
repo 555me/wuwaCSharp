@@ -21,11 +21,24 @@ public struct IFishDestroyState : IFlatbufferObject
 		}
 	}
 
-	public float DissolveDuration
+	public int FishCount
 	{
 		get
 		{
 			int num = __p.__offset(6);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public float DissolveDuration
+	{
+		get
+		{
+			int num = __p.__offset(8);
 			if (num == 0)
 			{
 				return 0f;
@@ -34,9 +47,17 @@ public struct IFishDestroyState : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
+	public byte NullMask
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(10);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
 	}
 
 	public static IFishDestroyState GetRootAsIFishDestroyState(ByteBuffer _bb)
@@ -60,60 +81,5 @@ public struct IFishDestroyState : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFishDestroyState> CreateIFishDestroyState(FlatBufferBuilder builder, EFishState Type = EFishState.Idle, float DissolveDuration = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDissolveDuration(builder, DissolveDuration);
-		AddType(builder, Type);
-		return EndIFishDestroyState(builder);
-	}
-
-	public static void StartIFishDestroyState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EFishState type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDissolveDuration(FlatBufferBuilder builder, float dissolveDuration)
-	{
-		builder.AddFloat(1, dissolveDuration, 0.0);
-	}
-
-	public static Offset<IFishDestroyState> EndIFishDestroyState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFishDestroyState>(builder.EndTable());
-	}
-
-	public IFishDestroyStateT UnPack()
-	{
-		IFishDestroyStateT fishDestroyStateT = new IFishDestroyStateT();
-		UnPackTo(fishDestroyStateT);
-		return fishDestroyStateT;
-	}
-
-	public void UnPackTo(IFishDestroyStateT _o)
-	{
-		_o.Type = Type;
-		_o.DissolveDuration = DissolveDuration;
-	}
-
-	public static Offset<IFishDestroyState> Pack(FlatBufferBuilder builder, IFishDestroyStateT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFishDestroyState(builder, _o.Type, _o.DissolveDuration);
 	}
 }

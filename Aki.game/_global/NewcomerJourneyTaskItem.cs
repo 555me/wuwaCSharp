@@ -274,7 +274,7 @@ public class NewcomerJourneyTaskItem : GridProxyAbstract<NewcomerJourneyTaskData
 			break;
 		}
 		case 9:
-			ProcessDisposableChallengeTabOpen(int.Parse(text));
+			ProcessChallengeTabOpen(int.Parse(text));
 			break;
 		case 10:
 			JumpToExploreAreaDetailView(int.Parse(text));
@@ -391,12 +391,12 @@ public class NewcomerJourneyTaskItem : GridProxyAbstract<NewcomerJourneyTaskData
 		}
 	}
 
-	private void ProcessDisposableChallengeTabOpen(int jumpParam)
+	private void ProcessChallengeTabOpen(int jumpParam)
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		if (!AdventureGuideModel.Instance.CheckTargetDungeonTypeCanShow((EDungeonType)jumpParam))
 		{
 			Nullable secondaryGuideDataConf = AdventureGuideConfig.Instance.GetSecondaryGuideDataConf(jumpParam);
@@ -442,7 +442,8 @@ public class NewcomerJourneyTaskItem : GridProxyAbstract<NewcomerJourneyTaskData
 		}
 		else
 		{
-			AdventureGuideController.Instance.OpenGuideView(EUiTabViewName.DisposableChallengeView, jumpParam);
+			AdventureGuideViewOpenData openData = AdventureGuideController.Instance.CreateChallengeGuideViewOpenData(jumpParam);
+			AdventureGuideController.Instance.OpenGuideViewWithOpenData(openData);
 		}
 	}
 

@@ -11,11 +11,11 @@ public sealed class DangoBrawlItemEffectShowNotify : IMessage<DangoBrawlItemEffe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemUIdFieldNumber = 1;
+	public const int ItemUIdFieldNumber = 3;
 
 	private int itemUId_;
 
-	public const int EffectIdFieldNumber = 15;
+	public const int EffectIdFieldNumber = 9;
 
 	private int effectId_;
 
@@ -153,12 +153,12 @@ public sealed class DangoBrawlItemEffectShowNotify : IMessage<DangoBrawlItemEffe
 	{
 		if (ItemUId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ItemUId);
 		}
 		if (EffectId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(EffectId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class DangoBrawlItemEffectShowNotify : IMessage<DangoBrawlItemEffe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				ItemUId = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
 				EffectId = input.ReadInt32();
 				break;
 			}

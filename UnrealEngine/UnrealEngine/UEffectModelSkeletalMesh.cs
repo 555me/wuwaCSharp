@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGameplay.EffectModelSkeletalMesh")]
-[UnrealStructLayout(1632, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1632)]
+[UnrealStructLayout(1688, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1688)]
 public class UEffectModelSkeletalMesh : UEffectModelBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGameplay.EffectModelSkeletalMesh";
@@ -18,6 +18,8 @@ public class UEffectModelSkeletalMesh : UEffectModelBase, IUnrealUObject, IUnrea
 	internal static int __PropertyOffset_SkeletalMeshRef;
 
 	internal static int __PropertyOffset_AnimationRef;
+
+	internal static int __PropertyOffset_AnimBlueprintClass;
 
 	internal static int __PropertyOffset_LodBias;
 
@@ -63,6 +65,8 @@ public class UEffectModelSkeletalMesh : UEffectModelBase, IUnrealUObject, IUnrea
 
 	internal static int __PropertyOffset_bStopAnimWhenHidden;
 
+	internal static int __PropertyOffset_bDisableURO;
+
 	internal static int __PropertyOffset_bSyncOwnerMaterialController;
 
 	internal static int __PropertyOffset_bEnableKuroForceShears;
@@ -88,6 +92,18 @@ public class UEffectModelSkeletalMesh : UEffectModelBase, IUnrealUObject, IUnrea
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_AnimationRef), value);
+		}
+	}
+
+	public unsafe TSubclassOf<UAnimInstance> AnimBlueprintClass
+	{
+		get
+		{
+			return *(TSubclassOf<UAnimInstance>*)(NativePtr + __PropertyOffset_AnimBlueprintClass);
+		}
+		set
+		{
+			*(TSubclassOf<UAnimInstance>*)(NativePtr + __PropertyOffset_AnimBlueprintClass) = value;
 		}
 	}
 
@@ -286,6 +302,18 @@ public class UEffectModelSkeletalMesh : UEffectModelBase, IUnrealUObject, IUnrea
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_bStopAnimWhenHidden) = value;
+		}
+	}
+
+	public unsafe bool bDisableURO
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bDisableURO);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bDisableURO) = value;
 		}
 	}
 

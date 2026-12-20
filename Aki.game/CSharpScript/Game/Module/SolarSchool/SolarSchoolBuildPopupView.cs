@@ -60,7 +60,7 @@ public class SolarSchoolBuildPopupView : UiViewBase
 	{
 		if (!(OpenParam is SolarSchoolBuildPopupParam solarSchoolBuildPopupParam))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 建筑弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 建筑弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Param = solarSchoolBuildPopupParam;

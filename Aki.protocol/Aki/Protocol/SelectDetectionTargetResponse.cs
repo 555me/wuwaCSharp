@@ -11,11 +11,11 @@ public sealed class SelectDetectionTargetResponse : IMessage<SelectDetectionTarg
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 12;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
-	public const int SelectDetectionTargetFieldNumber = 5;
+	public const int SelectDetectionTargetFieldNumber = 6;
 
 	private SelectDetectionTarget selectDetectionTarget_;
 
@@ -153,12 +153,12 @@ public sealed class SelectDetectionTargetResponse : IMessage<SelectDetectionTarg
 	{
 		if (selectDetectionTarget_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)SelectDetectionTarget);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SelectDetectionTargetResponse : IMessage<SelectDetectionTarg
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 50u:
 				if (selectDetectionTarget_ == null)
 				{
 					SelectDetectionTarget = new SelectDetectionTarget();
 				}
 				input.ReadMessage((IMessage)(object)SelectDetectionTarget);
 				break;
-			case 96u:
+			case 120u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -47,11 +47,6 @@ public struct IBvbAiDiscardForEnergyAndActData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbAiDiscardForEnergyAndActData GetRootAsIBvbAiDiscardForEnergyAndActData(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbAiDiscardForEnergyAndActData(_bb, default);
@@ -93,85 +88,5 @@ public struct IBvbAiDiscardForEnergyAndActData : IFlatbufferObject
 	public IDiscardForEnergyToEvolutionType GoalActAsIDiscardForEnergyToEvolutionType()
 	{
 		return this.GoalAct<IDiscardForEnergyToEvolutionType>().Value;
-	}
-
-	public static Offset<IBvbAiDiscardForEnergyAndActData> CreateIBvbAiDiscardForEnergyAndActData(FlatBufferBuilder builder, EBvbEventName Type = EBvbEventName.AIEvolution, TGoalActData GoalAct_type = TGoalActData.NONE, int GoalActOffset = 0, EDiscardForEnergyAndActStrategy Strategy = EDiscardForEnergyAndActStrategy.Default)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddGoalAct(builder, GoalActOffset);
-		AddStrategy(builder, Strategy);
-		AddGoalActType(builder, GoalAct_type);
-		AddType(builder, Type);
-		return EndIBvbAiDiscardForEnergyAndActData(builder);
-	}
-
-	public static void StartIBvbAiDiscardForEnergyAndActData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbEventName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGoalActType(FlatBufferBuilder builder, TGoalActData goalActType)
-	{
-		builder.AddByte(1, (byte)goalActType, (byte)0);
-	}
-
-	public static void AddGoalAct(FlatBufferBuilder builder, int goalActOffset)
-	{
-		builder.AddOffset(2, goalActOffset, 0);
-	}
-
-	public static void AddStrategy(FlatBufferBuilder builder, EDiscardForEnergyAndActStrategy strategy)
-	{
-		builder.AddByte(3, (byte)strategy, (byte)0);
-	}
-
-	public static Offset<IBvbAiDiscardForEnergyAndActData> EndIBvbAiDiscardForEnergyAndActData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbAiDiscardForEnergyAndActData>(builder.EndTable());
-	}
-
-	public IBvbAiDiscardForEnergyAndActDataT UnPack()
-	{
-		IBvbAiDiscardForEnergyAndActDataT bvbAiDiscardForEnergyAndActDataT = new IBvbAiDiscardForEnergyAndActDataT();
-		UnPackTo(bvbAiDiscardForEnergyAndActDataT);
-		return bvbAiDiscardForEnergyAndActDataT;
-	}
-
-	public void UnPackTo(IBvbAiDiscardForEnergyAndActDataT _o)
-	{
-		_o.Type = Type;
-		_o.GoalAct = new TGoalActDataUnion();
-		_o.GoalAct.Type = GoalActType;
-		switch (GoalActType)
-		{
-		case TGoalActData.IDiscardForEnergyToDeployType:
-			_o.GoalAct.Value = (this.GoalAct<IDiscardForEnergyToDeployType>().HasValue ? this.GoalAct<IDiscardForEnergyToDeployType>().Value.UnPack() : null);
-			break;
-		case TGoalActData.IDiscardForEnergyToEvolutionType:
-			_o.GoalAct.Value = (this.GoalAct<IDiscardForEnergyToEvolutionType>().HasValue ? this.GoalAct<IDiscardForEnergyToEvolutionType>().Value.UnPack() : null);
-			break;
-		}
-		_o.Strategy = Strategy;
-	}
-
-	public static Offset<IBvbAiDiscardForEnergyAndActData> Pack(FlatBufferBuilder builder, IBvbAiDiscardForEnergyAndActDataT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TGoalActData goalAct_type = ((_o.GoalAct != null) ? _o.GoalAct.Type : TGoalActData.NONE);
-		int goalActOffset = ((_o.GoalAct != null) ? TGoalActDataUnion.Pack(builder, _o.GoalAct) : 0);
-		return CreateIBvbAiDiscardForEnergyAndActData(builder, _o.Type, goalAct_type, goalActOffset, _o.Strategy);
 	}
 }

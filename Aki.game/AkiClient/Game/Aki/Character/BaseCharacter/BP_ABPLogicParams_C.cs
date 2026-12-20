@@ -127,6 +127,8 @@ public class BP_ABPLogicParams_C : UObject, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_EnableAdditiveTurnRef;
 
+	internal static int __PropertyOffset_ExtraFaceBSRotator;
+
 	public unsafe bool AcceptedNewBeHitRef
 	{
 		get
@@ -824,6 +826,21 @@ public class BP_ABPLogicParams_C : UObject, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnableAdditiveTurnRef) = value;
+		}
+	}
+
+	public unsafe FRotator ExtraFaceBSRotator
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FRotator>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_ExtraFaceBSRotator));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_ExtraFaceBSRotator), value);
 		}
 	}
 

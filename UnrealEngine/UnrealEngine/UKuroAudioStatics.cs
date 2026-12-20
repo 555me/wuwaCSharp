@@ -67,6 +67,24 @@ public class UKuroAudioStatics : UBlueprintFunctionLibrary, IUnrealUObject, IUnr
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern void SetDualSenseSpeakerRouteEnabled(bool bEnabled);
 
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetDualSenseAudioHapticVolumeComp(float Comp);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetDualSenseAudioHapticSettingActive(bool bSettingActive);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetDualSenseAudioHapticSceneScale(float Scale);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetDualSenseAudioHapticScale(float Scale);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetDualSenseAudioHapticEnabled(bool bEnabled);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetDualSenseAudioHapticContextActive(bool bContextActive);
+
 	public unsafe static void SeekOnEventName(string EventName, int Position, AActor? Actor = null, int PlayingId = 0, bool bSnapToMarker = false)
 	{
 		FString EventName2 = FString.AllocTemp(EventName);
@@ -88,6 +106,12 @@ public class UKuroAudioStatics : UBlueprintFunctionLibrary, IUnrealUObject, IUnr
 	public static extern bool IsDualSenseSpeakerRouteActive();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern bool IsDualSenseAudioHapticRouting();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern bool IsDualSenseAudioHapticEnabled();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern bool IsDolbyAtmosGameSupported();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -95,6 +119,9 @@ public class UKuroAudioStatics : UBlueprintFunctionLibrary, IUnrealUObject, IUnr
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern int GetSourcePlayPosition(int PlayingId, bool bExtrapolate = false);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern float GetDualSenseAudioHapticScale();
 
 	public static UKuroAudioEnvironmentSubsystem? GetAudioEnvironmentSubsystem(UWorld? World)
 	{

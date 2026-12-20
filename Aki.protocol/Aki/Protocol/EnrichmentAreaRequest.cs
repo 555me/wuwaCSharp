@@ -11,7 +11,7 @@ public sealed class EnrichmentAreaRequest : IMessage<EnrichmentAreaRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 7;
+	public const int ItemIdFieldNumber = 2;
 
 	private int itemId_;
 
@@ -126,7 +126,7 @@ public sealed class EnrichmentAreaRequest : IMessage<EnrichmentAreaRequest>, IMe
 	{
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EnrichmentAreaRequest : IMessage<EnrichmentAreaRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

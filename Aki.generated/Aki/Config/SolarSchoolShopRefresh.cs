@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct SolarSchoolShopRefresh : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? GroupWeightsCache;
+	private Dictionary<int, int>? GroupWeightsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -135,13 +134,7 @@ public struct SolarSchoolShopRefresh : IFlatbufferObject
 	{
 		if (GroupWeightsCache == null)
 		{
-			GroupWeightsCache = GroupWeightsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			GroupWeightsCache = GroupWeightsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetGroupWeightsFrozenDict()
-	{
-		EnsureGroupWeightsCacheIfNeeded();
-		return GroupWeightsCache;
 	}
 }

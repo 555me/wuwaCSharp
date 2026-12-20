@@ -11,7 +11,7 @@ public sealed class QueryRecallItemBagRequest : IMessage<QueryRecallItemBagReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallIdFieldNumber = 9;
+	public const int RecallIdFieldNumber = 2;
 
 	private int recallId_;
 
@@ -126,7 +126,7 @@ public sealed class QueryRecallItemBagRequest : IMessage<QueryRecallItemBagReque
 	{
 		if (RecallId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RecallId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class QueryRecallItemBagRequest : IMessage<QueryRecallItemBagReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

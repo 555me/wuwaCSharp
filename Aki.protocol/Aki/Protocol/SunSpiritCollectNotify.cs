@@ -11,7 +11,7 @@ public sealed class SunSpiritCollectNotify : IMessage<SunSpiritCollectNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SpiritInfoFieldNumber = 11;
+	public const int SpiritInfoFieldNumber = 2;
 
 	private SunSpiritPb spiritInfo_;
 
@@ -126,7 +126,7 @@ public sealed class SunSpiritCollectNotify : IMessage<SunSpiritCollectNotify>, I
 	{
 		if (spiritInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)SpiritInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SunSpiritCollectNotify : IMessage<SunSpiritCollectNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

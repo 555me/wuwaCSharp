@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct ActionMapping : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? GamepadVersionMapCache;
+	private Dictionary<int, int>? GamepadVersionMapCache;
 
-	private FrozenDictionary<int, int>? KeyboardVersionMapCache;
+	private Dictionary<int, int>? KeyboardVersionMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -81,7 +80,7 @@ public struct ActionMapping : IFlatbufferObject
 		}
 	}
 
-	public int PcKeysLength
+	public int ExclusiveTypeListLength
 	{
 		get
 		{
@@ -94,7 +93,7 @@ public struct ActionMapping : IFlatbufferObject
 		}
 	}
 
-	public int FrancePcKeysLength
+	public int PcKeysLength
 	{
 		get
 		{
@@ -107,7 +106,7 @@ public struct ActionMapping : IFlatbufferObject
 		}
 	}
 
-	public int ThaiPcKeysLength
+	public int FrancePcKeysLength
 	{
 		get
 		{
@@ -120,7 +119,7 @@ public struct ActionMapping : IFlatbufferObject
 		}
 	}
 
-	public int GamepadKeysLength
+	public int ThaiPcKeysLength
 	{
 		get
 		{
@@ -133,20 +132,20 @@ public struct ActionMapping : IFlatbufferObject
 		}
 	}
 
-	public string MobileIconPath
+	public int GamepadKeysLength
 	{
 		get
 		{
 			int num = __p.__offset(22);
 			if (num == 0)
 			{
-				return null;
+				return 0;
 			}
-			return __p.__string(num + __p.bb_pos);
+			return __p.__vector_len(num);
 		}
 	}
 
-	public string DisplayName
+	public string MobileIconPath
 	{
 		get
 		{
@@ -159,11 +158,24 @@ public struct ActionMapping : IFlatbufferObject
 		}
 	}
 
-	public bool IsIdleAction
+	public string DisplayName
 	{
 		get
 		{
 			int num = __p.__offset(26);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public bool IsIdleAction
+	{
+		get
+		{
+			int num = __p.__offset(28);
 			if (num == 0)
 			{
 				return false;
@@ -176,7 +188,7 @@ public struct ActionMapping : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(28);
+			int num = __p.__offset(30);
 			if (num == 0)
 			{
 				return 0;
@@ -189,7 +201,7 @@ public struct ActionMapping : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(30);
+			int num = __p.__offset(32);
 			if (num == 0)
 			{
 				return 0;
@@ -246,17 +258,27 @@ public struct ActionMapping : IFlatbufferObject
 		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
 	}
 
-	public string PcKeys(int j)
+	public int ExclusiveTypeList(int j)
 	{
 		int num = __p.__offset(14);
 		if (num == 0)
 		{
-			return null;
+			return 0;
 		}
-		return __p.__string(__p.__vector(num) + j * 4);
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public string FrancePcKeys(int j)
+	public Span<int> GetExclusiveTypeListBytes()
+	{
+		return __p.__vector_as_span<int>(14, 4);
+	}
+
+	public int[] GetExclusiveTypeListArray()
+	{
+		return __p.__vector_as_array<int>(14) ?? Array.Empty<int>();
+	}
+
+	public string PcKeys(int j)
 	{
 		int num = __p.__offset(16);
 		if (num == 0)
@@ -266,7 +288,7 @@ public struct ActionMapping : IFlatbufferObject
 		return __p.__string(__p.__vector(num) + j * 4);
 	}
 
-	public string ThaiPcKeys(int j)
+	public string FrancePcKeys(int j)
 	{
 		int num = __p.__offset(18);
 		if (num == 0)
@@ -276,7 +298,7 @@ public struct ActionMapping : IFlatbufferObject
 		return __p.__string(__p.__vector(num) + j * 4);
 	}
 
-	public string GamepadKeys(int j)
+	public string ThaiPcKeys(int j)
 	{
 		int num = __p.__offset(20);
 		if (num == 0)
@@ -286,29 +308,39 @@ public struct ActionMapping : IFlatbufferObject
 		return __p.__string(__p.__vector(num) + j * 4);
 	}
 
+	public string GamepadKeys(int j)
+	{
+		int num = __p.__offset(22);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
 	public Span<byte> GetMobileIconPathBytes()
-	{
-		return __p.__vector_as_span<byte>(22, 1);
-	}
-
-	public byte[] GetMobileIconPathArray()
-	{
-		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
-	}
-
-	public Span<byte> GetDisplayNameBytes()
 	{
 		return __p.__vector_as_span<byte>(24, 1);
 	}
 
-	public byte[] GetDisplayNameArray()
+	public byte[] GetMobileIconPathArray()
 	{
 		return __p.__vector_as_array<byte>(24) ?? Array.Empty<byte>();
 	}
 
+	public Span<byte> GetDisplayNameBytes()
+	{
+		return __p.__vector_as_span<byte>(26, 1);
+	}
+
+	public byte[] GetDisplayNameArray()
+	{
+		return __p.__vector_as_array<byte>(26) ?? Array.Empty<byte>();
+	}
+
 	public DicIntInt? KeyboardVersionMap(int j)
 	{
-		int num = __p.__offset(28);
+		int num = __p.__offset(30);
 		if (num == 0)
 		{
 			return null;
@@ -318,12 +350,26 @@ public struct ActionMapping : IFlatbufferObject
 
 	public DicIntInt? GamepadVersionMap(int j)
 	{
-		int num = __p.__offset(30);
+		int num = __p.__offset(32);
 		if (num == 0)
 		{
 			return null;
 		}
 		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
+	public int[] ExclusiveTypeList()
+	{
+		return GetExclusiveTypeListArray();
+	}
+
+	public IEnumerable<int> ExclusiveTypeListIter()
+	{
+		int length = ExclusiveTypeListLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return ExclusiveTypeList(i);
+		}
 	}
 
 	public string[] FrancePcKeys()
@@ -458,7 +504,7 @@ public struct ActionMapping : IFlatbufferObject
 	{
 		if (GamepadVersionMapCache == null)
 		{
-			GamepadVersionMapCache = GamepadVersionMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			GamepadVersionMapCache = GamepadVersionMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -466,19 +512,7 @@ public struct ActionMapping : IFlatbufferObject
 	{
 		if (KeyboardVersionMapCache == null)
 		{
-			KeyboardVersionMapCache = KeyboardVersionMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			KeyboardVersionMapCache = KeyboardVersionMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetGamepadVersionMapFrozenDict()
-	{
-		EnsureGamepadVersionMapCacheIfNeeded();
-		return GamepadVersionMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetKeyboardVersionMapFrozenDict()
-	{
-		EnsureKeyboardVersionMapCacheIfNeeded();
-		return KeyboardVersionMapCache;
 	}
 }

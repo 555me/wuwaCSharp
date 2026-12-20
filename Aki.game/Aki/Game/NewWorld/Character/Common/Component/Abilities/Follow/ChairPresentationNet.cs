@@ -46,18 +46,18 @@ public class ChairPresentationNet : IStaticVariableResetter
 			val3.Roll = rotation.Roll;
 			val.Rotation = val3;
 		}
-		Net.Instance.Send((EPushMessageId)24462, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)29507, (IMessage)(object)val);
 	}
 
 	public static void Register()
 	{
-		Net.Instance.Register((ENotifyMessageId)29665, (Action<IMessage, CallbackStatus>)OnChairPresentationChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)24805, (Action<IMessage, CallbackStatus>)OnChairPresentationChangeNotify);
 		EventSystem.Instance.Add<int>(EEventName.ScenePlayerLeaveScene, RemovePlayerSnapshots);
 	}
 
 	public static void UnRegister()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29665);
+		Net.Instance.UnRegister((ENotifyMessageId)24805);
 		EventSystem.Instance.Remove<int>(EEventName.ScenePlayerLeaveScene, RemovePlayerSnapshots);
 		PresentationSnapshots?.Clear();
 		PresentationSnapshots = null;
@@ -147,7 +147,7 @@ public class ChairPresentationNet : IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PlayerId", playerId);
 				buffer[1] = ("ChairCreatureDataId", entityId);
-				instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairPresentationNet] 收到椅子表现 Notify 但找不到 ChairHandler", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairPresentationNet] 收到椅子表现 Notify 但找不到 ChairHandler", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (playerFollowHandler.GetChairCreatureDataId() == entityId)
 			{

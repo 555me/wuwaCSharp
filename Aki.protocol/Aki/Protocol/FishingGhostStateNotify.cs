@@ -11,7 +11,7 @@ public sealed class FishingGhostStateNotify : IMessage<FishingGhostStateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpenFieldNumber = 15;
+	public const int OpenFieldNumber = 5;
 
 	private bool open_;
 
@@ -126,7 +126,7 @@ public sealed class FishingGhostStateNotify : IMessage<FishingGhostStateNotify>,
 	{
 		if (Open)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(Open);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FishingGhostStateNotify : IMessage<FishingGhostStateNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

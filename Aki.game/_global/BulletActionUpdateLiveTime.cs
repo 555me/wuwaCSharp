@@ -31,13 +31,13 @@ public class BulletActionUpdateLiveTime : BulletActionBase
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
 			DestroyBullet();
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "子弹Actor被意外销毁", new ReadOnlySpan<(string, object)>(("子弹Id", (object)BulletInfo.BulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "子弹Actor被意外销毁", new ReadOnlySpan<(string, object)>(("子弹Id", (object)BulletInfo.BulletRowName)));
 			return;
 		}
 		if (actor.IsActorBeingDestroyed())
 		{
 			DestroyBullet();
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "子弹Actor.IsActorBeingDestroyed为true", new ReadOnlySpan<(string, object)>(("子弹Id", (object)BulletInfo.BulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "子弹Actor.IsActorBeingDestroyed为true", new ReadOnlySpan<(string, object)>(("子弹Id", (object)BulletInfo.BulletRowName)));
 			return;
 		}
 		float duration = BulletInfo.Duration;

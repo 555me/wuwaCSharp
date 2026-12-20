@@ -13,9 +13,9 @@ public sealed class InfrPhoneTaskRewardRequest : IMessage<InfrPhoneTaskRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetIdsFieldNumber = 4;
+	public const int TargetIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_targetIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_targetIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> targetIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class InfrPhoneTaskRewardRequest : IMessage<InfrPhoneTaskRewardReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32 && num != 34)
+			if (num != 48 && num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

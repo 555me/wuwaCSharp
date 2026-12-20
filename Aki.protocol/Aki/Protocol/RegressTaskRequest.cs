@@ -11,15 +11,15 @@ public sealed class RegressTaskRequest : IMessage<RegressTaskRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardTypeFieldNumber = 1;
+	public const int RewardTypeFieldNumber = 3;
 
 	private RegressTaskTypeEnum rewardType_;
 
-	public const int TaskIdFieldNumber = 7;
+	public const int TaskIdFieldNumber = 14;
 
 	private int taskId_;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
@@ -180,18 +180,18 @@ public sealed class RegressTaskRequest : IMessage<RegressTaskRequest>, IMessage,
 	{
 		if (RewardType != RegressTaskTypeEnum.TaskReward)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)RewardType);
-		}
-		if (TaskId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(TaskId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
+		}
+		if (TaskId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RegressTaskRequest : IMessage<RegressTaskRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				RewardType = (RegressTaskTypeEnum)input.ReadEnum();
 				break;
-			case 56u:
-				TaskId = input.ReadInt32();
-				break;
-			case 64u:
+			case 40u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 112u:
+				TaskId = input.ReadInt32();
 				break;
 			}
 		}

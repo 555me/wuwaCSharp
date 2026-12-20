@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.BakedBoneMeshComponent")]
-[UnrealStructLayout(1888, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1888)]
+[UnrealStructLayout(1968, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1968)]
 public class UBakedBoneMeshComponent : UPrimitiveComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.BakedBoneMeshComponent";

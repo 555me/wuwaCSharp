@@ -21,11 +21,6 @@ public struct IPasserbyNpcExitOrderBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPasserbyNpcExitOrderBase GetRootAsIPasserbyNpcExitOrderBase(ByteBuffer _bb)
 	{
 		return GetRootAsIPasserbyNpcExitOrderBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IPasserbyNpcExitOrderBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPasserbyNpcExitOrderBase> CreateIPasserbyNpcExitOrderBase(FlatBufferBuilder builder, EPasserbyNpcExitOrderType Type = EPasserbyNpcExitOrderType.NearSplineStartFirst)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPasserbyNpcExitOrderBase(builder);
-	}
-
-	public static void StartIPasserbyNpcExitOrderBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPasserbyNpcExitOrderType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPasserbyNpcExitOrderBase> EndIPasserbyNpcExitOrderBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPasserbyNpcExitOrderBase>(builder.EndTable());
-	}
-
-	public IPasserbyNpcExitOrderBaseT UnPack()
-	{
-		IPasserbyNpcExitOrderBaseT passerbyNpcExitOrderBaseT = new IPasserbyNpcExitOrderBaseT();
-		UnPackTo(passerbyNpcExitOrderBaseT);
-		return passerbyNpcExitOrderBaseT;
-	}
-
-	public void UnPackTo(IPasserbyNpcExitOrderBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPasserbyNpcExitOrderBase> Pack(FlatBufferBuilder builder, IPasserbyNpcExitOrderBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPasserbyNpcExitOrderBase(builder, _o.Type);
 	}
 }

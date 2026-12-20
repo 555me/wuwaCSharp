@@ -12,18 +12,18 @@ public sealed class TestCmdNotify : IMessage<TestCmdNotify>, IMessage, IEquatabl
 	public enum CmdOneofCase
 	{
 		None = 0,
-		Request = 5,
-		Gm = 15,
-		Complete = 4
+		Request = 10,
+		Gm = 9,
+		Complete = 7
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int RequestFieldNumber = 5;
+	public const int RequestFieldNumber = 10;
 
-	public const int GmFieldNumber = 15;
+	public const int GmFieldNumber = 9;
 
-	public const int CompleteFieldNumber = 4;
+	public const int CompleteFieldNumber = 7;
 
 	private object cmd_;
 
@@ -227,18 +227,18 @@ public sealed class TestCmdNotify : IMessage<TestCmdNotify>, IMessage, IEquatabl
 	{
 		if (cmdCase_ == CmdOneofCase.Complete)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Complete);
-		}
-		if (cmdCase_ == CmdOneofCase.Request)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)Request);
 		}
 		if (cmdCase_ == CmdOneofCase.Gm)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Gm);
+		}
+		if (cmdCase_ == CmdOneofCase.Request)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)Request);
 		}
 		if (_unknownFields != null)
 		{
@@ -324,7 +324,7 @@ public sealed class TestCmdNotify : IMessage<TestCmdNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 58u:
 			{
 				TestCmdCompleteParams testCmdCompleteParams = new TestCmdCompleteParams();
 				if (cmdCase_ == CmdOneofCase.Complete)
@@ -335,18 +335,7 @@ public sealed class TestCmdNotify : IMessage<TestCmdNotify>, IMessage, IEquatabl
 				Complete = testCmdCompleteParams;
 				break;
 			}
-			case 42u:
-			{
-				TestCmdRequestParams testCmdRequestParams = new TestCmdRequestParams();
-				if (cmdCase_ == CmdOneofCase.Request)
-				{
-					testCmdRequestParams.MergeFrom(Request);
-				}
-				input.ReadMessage((IMessage)(object)testCmdRequestParams);
-				Request = testCmdRequestParams;
-				break;
-			}
-			case 122u:
+			case 74u:
 			{
 				TestCmdGmParams testCmdGmParams = new TestCmdGmParams();
 				if (cmdCase_ == CmdOneofCase.Gm)
@@ -355,6 +344,17 @@ public sealed class TestCmdNotify : IMessage<TestCmdNotify>, IMessage, IEquatabl
 				}
 				input.ReadMessage((IMessage)(object)testCmdGmParams);
 				Gm = testCmdGmParams;
+				break;
+			}
+			case 82u:
+			{
+				TestCmdRequestParams testCmdRequestParams = new TestCmdRequestParams();
+				if (cmdCase_ == CmdOneofCase.Request)
+				{
+					testCmdRequestParams.MergeFrom(Request);
+				}
+				input.ReadMessage((IMessage)(object)testCmdRequestParams);
+				Request = testCmdRequestParams;
 				break;
 			}
 			}

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Common.Event;
@@ -98,7 +97,7 @@ public class RouletteListDataExplore : RouletteListDataBase
 
 	public override void UpdateData(ExploreSkillRoulette exploreList)
 	{
-		RouletteIdListServer = ((IEnumerable<int>)exploreList.SkillIds).ToList();
+		RouletteIdListServer = NoLinq.ToList<int>((IEnumerable<int>)exploreList.SkillIds);
 		bool flag = CheckIsSpecialItem();
 		ExtraItemIdServer = exploreList.ExtraItemId;
 		DefaultExtraItemIdProxy.ApplyServerSnapshot(ExtraItemIdServer);
@@ -246,7 +245,7 @@ public class RouletteListDataExplore : RouletteListDataBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ReplaceId", current.Id);
 					buffer[1] = ("tagName", text);
-					instance.Error((ELogModule)59, (ELogAuthor)38, "[ExploreRoulette] 探索工具轮盘替换配置Tag不存在,请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)61, (ELogAuthor)38, "[ExploreRoulette] 探索工具轮盘替换配置Tag不存在,请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -427,7 +426,7 @@ public class RouletteListDataExplore : RouletteListDataBase
 			buffer[1] = ("ReplaceSkillId", num4);
 			buffer[2] = ("ReplaceItemId", num3);
 			buffer[3] = ("RestoreSkillId", RecordEquipExploreSkillId);
-			instance.Info((ELogModule)59, (ELogAuthor)38, "[ExploreRoulette] 进入替换模式", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)61, (ELogAuthor)38, "[ExploreRoulette] 进入替换模式", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -442,7 +441,7 @@ public class RouletteListDataExplore : RouletteListDataBase
 				CharacterExploreModel.Instance.SetExploreSkillId(recordEquipExploreSkillId, EExploreSkillLayer.Roulette, "DisActiveReplaceConfig");
 				RouletteController.Instance.ExploreSkillSetRequest(recordEquipExploreSkillId, null, autoChange: true);
 			}
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "[ExploreRoulette] 退出替换模式", new ReadOnlySpan<(string, object)>(("RestoreSkillId", (object)recordEquipExploreSkillId)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "[ExploreRoulette] 退出替换模式", new ReadOnlySpan<(string, object)>(("RestoreSkillId", (object)recordEquipExploreSkillId)));
 			RecordEquipExploreSkillId = 0;
 		}
 	}
@@ -460,29 +459,41 @@ public class RouletteListDataExplore : RouletteListDataBase
 	{
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 		List<AssemblyExploreGridData> list = new List<AssemblyExploreGridData>();
 		foreach (KeyValuePair<int, ExploreTools> item in RouletteModel.Instance.UnlockExploreSkillDataMap)
 		{
 			int key = item.Key;
 			ExploreTools value = item.Value;
-			if (NoLinq.Contains<int>(value.GetRouletteTypeBytes(), (int)RouletteType) && value.CanAssemblyShow)
+			if (!NoLinq.Contains<int>(value.GetRouletteTypeBytes(), (int)RouletteType) || !value.CanAssemblyShow)
 			{
-				AssemblyExploreGridData assemblyExploreGridData = new AssemblyExploreGridData();
-				assemblyExploreGridData.GridType = ERouletteGridType.Explore;
-				assemblyExploreGridData.IconPath = value.BackGround;
-				assemblyExploreGridData.Name = value.Name;
-				assemblyExploreGridData.Id = key;
-				int? sort = value.GetSort((int)RouletteType);
-				if (sort.HasValue && sort.Value > 0)
-				{
-					assemblyExploreGridData.SortId = sort.Value;
-				}
-				else
-				{
-					assemblyExploreGridData.SortId = 0;
-				}
-				list.Add(assemblyExploreGridData);
+				continue;
 			}
+			AssemblyExploreGridData assemblyExploreGridData = new AssemblyExploreGridData();
+			assemblyExploreGridData.GridType = ERouletteGridType.Explore;
+			assemblyExploreGridData.IconPath = value.BackGround;
+			if (value.PhantomSkillId == 7013)
+			{
+				Nullable config = ConfigExploreToolsByPhantomSkillId.GetConfig(RouletteModel.Instance.GetCurrentAreaVehicleId(), true);
+				if (config.HasValue)
+				{
+					ExploreTools value2 = config.Value;
+					assemblyExploreGridData.IconPath = value2.BackGround;
+				}
+			}
+			assemblyExploreGridData.Name = value.Name;
+			assemblyExploreGridData.Id = key;
+			int? sort = value.GetSort((int)RouletteType);
+			if (sort.HasValue && sort.Value > 0)
+			{
+				assemblyExploreGridData.SortId = sort.Value;
+			}
+			else
+			{
+				assemblyExploreGridData.SortId = 0;
+			}
+			list.Add(assemblyExploreGridData);
 		}
 		list.Sort((AssemblyExploreGridData a, AssemblyExploreGridData b) => a.SortId - b.SortId);
 		return new List<AssemblyGridData>(list);
@@ -492,21 +503,29 @@ public class RouletteListDataExplore : RouletteListDataBase
 	{
 		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
 		List<AssemblyEquipItemGridData> list = new List<AssemblyEquipItemGridData>();
 		ItemInfo value2;
 		foreach (CommonItemData item in InventoryModel.Instance.GetCommonItemByItemType(InventoryDefine.EItemType.SpecialItem))
 		{
 			Nullable config = SpecialItemConfig.Instance.GetConfig(item.GetConfigId());
-			if (config.HasValue)
+			if (!config.HasValue)
 			{
-				SpecialItem value = config.Value;
-				if (value.SpecialItemType == 0)
+				continue;
+			}
+			SpecialItem value = config.Value;
+			if (value.SpecialItemType == 0)
+			{
+				SpecialItemController instance = SpecialItemController.Instance;
+				value = config.Value;
+				if (instance.IsSpecialItemCanShowOrEquipInRoulette(value.Id, ERouletteType.Explore))
 				{
 					AssemblyEquipItemGridData assemblyEquipItemGridData = new AssemblyEquipItemGridData();
 					assemblyEquipItemGridData.Id = item.GetConfigId();

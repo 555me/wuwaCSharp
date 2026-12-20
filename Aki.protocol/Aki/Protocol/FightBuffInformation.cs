@@ -72,6 +72,10 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 
 	private long confBuffId_;
 
+	public const int SourceStackKeyFieldNumber = 15;
+
+	private long sourceStackKey_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<FightBuffInformation> Parser => _parser;
@@ -270,6 +274,20 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public long SourceStackKey
+	{
+		get
+		{
+			return sourceStackKey_;
+		}
+		set
+		{
+			sourceStackKey_ = value;
+		}
+	}
+
 	public static FightBuffInformation Create()
 	{
 		return new FightBuffInformation();
@@ -300,6 +318,7 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 		serverId_ = other.serverId_;
 		messageId_ = other.messageId_;
 		confBuffId_ = other.confBuffId_;
+		sourceStackKey_ = other.sourceStackKey_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -385,6 +404,10 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 		{
 			return false;
 		}
+		if (SourceStackKey != other.SourceStackKey)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -445,6 +468,10 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 		if (ConfBuffId != 0L)
 		{
 			num ^= ConfBuffId.GetHashCode();
+		}
+		if (SourceStackKey != 0L)
+		{
+			num ^= SourceStackKey.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -537,6 +564,11 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 			output.WriteRawTag((byte)112);
 			output.WriteInt64(ConfBuffId);
 		}
+		if (SourceStackKey != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(SourceStackKey);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -600,6 +632,10 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 		if (ConfBuffId != 0L)
 		{
 			num += 1 + CodedOutputStream.ComputeInt64Size(ConfBuffId);
+		}
+		if (SourceStackKey != 0L)
+		{
+			num += 1 + CodedOutputStream.ComputeInt64Size(SourceStackKey);
 		}
 		if (_unknownFields != null)
 		{
@@ -667,6 +703,10 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 			{
 				ConfBuffId = other.ConfBuffId;
 			}
+			if (other.SourceStackKey != 0L)
+			{
+				SourceStackKey = other.SourceStackKey;
+			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -731,6 +771,9 @@ public sealed class FightBuffInformation : IMessage<FightBuffInformation>, IMess
 				break;
 			case 112u:
 				ConfBuffId = input.ReadInt64();
+				break;
+			case 120u:
+				SourceStackKey = input.ReadInt64();
 				break;
 			}
 		}

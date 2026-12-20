@@ -11,11 +11,11 @@ public sealed class ItemDisuseRequest : IMessage<ItemDisuseRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OperFieldNumber = 1;
+	public const int OperFieldNumber = 13;
 
 	private int oper_;
 
-	public const int IncrIdFieldNumber = 12;
+	public const int IncrIdFieldNumber = 2;
 
 	private int incrId_;
 
@@ -151,15 +151,15 @@ public sealed class ItemDisuseRequest : IMessage<ItemDisuseRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Oper != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Oper);
-		}
 		if (IncrId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(IncrId);
+		}
+		if (Oper != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(Oper);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ItemDisuseRequest : IMessage<ItemDisuseRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Oper = input.ReadInt32();
-				break;
-			case 96u:
+			case 16u:
 				IncrId = input.ReadInt32();
+				break;
+			case 104u:
+				Oper = input.ReadInt32();
 				break;
 			}
 		}

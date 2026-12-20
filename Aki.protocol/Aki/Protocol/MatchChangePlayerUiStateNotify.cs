@@ -11,7 +11,7 @@ public sealed class MatchChangePlayerUiStateNotify : IMessage<MatchChangePlayerU
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 9;
 
 	private int playerId_;
 
@@ -158,7 +158,7 @@ public sealed class MatchChangePlayerUiStateNotify : IMessage<MatchChangePlayerU
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class MatchChangePlayerUiStateNotify : IMessage<MatchChangePlayerU
 			case 16u:
 				MatchUiState = (EMatchPlayerUiState)input.ReadEnum();
 				break;
-			case 24u:
+			case 72u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

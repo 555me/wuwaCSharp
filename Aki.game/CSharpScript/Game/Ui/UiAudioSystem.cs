@@ -29,6 +29,8 @@ public class UiAudioSystem : ControllerBase
 
 	private readonly Dictionary<int, ViewBgm> ViewBgms = new Dictionary<int, ViewBgm>();
 
+	private readonly Dictionary<int, UUIItem> ViewRootItems = new Dictionary<int, UUIItem>();
+
 	private readonly Dictionary<int, string> ViewBgmOverrides = new Dictionary<int, string>();
 
 	private readonly HashSet<int> ActiveBgmViewIds = new HashSet<int>();
@@ -36,6 +38,8 @@ public class UiAudioSystem : ControllerBase
 	private readonly HashSet<UiAudioCoverState> AudioCovers = new HashSet<UiAudioCoverState>();
 
 	private bool BgmEnabledInternal = true;
+
+	private bool BgmDirty;
 
 	private ViewBgm? PlayingBgm;
 
@@ -56,7 +60,7 @@ public class UiAudioSystem : ControllerBase
 			if (BgmEnabledInternal != value)
 			{
 				BgmEnabledInternal = value;
-				RefreshPlayingBgm();
+				BgmDirty = true;
 			}
 		}
 	}
@@ -78,11 +82,20 @@ public class UiAudioSystem : ControllerBase
 		return true;
 	}
 
+	internal void AfterTick()
+	{
+		if (BgmDirty)
+		{
+			BgmDirty = false;
+			RefreshPlayingBgm();
+		}
+	}
+
 	internal void ActivateViewBgm(UiViewBase view)
 	{
 		ActiveBgmViewIds.Add(view.ComponentId);
 		RefreshViewBgm(view);
-		RefreshPlayingBgm();
+		BgmDirty = true;
 	}
 
 	internal void DeactivateViewBgm(UiViewBase view)
@@ -90,7 +103,7 @@ public class UiAudioSystem : ControllerBase
 		ActiveBgmViewIds.Remove(view.ComponentId);
 		if (RemoveViewBgm(view))
 		{
-			RefreshPlayingBgm();
+			BgmDirty = true;
 		}
 	}
 
@@ -106,7 +119,7 @@ public class UiAudioSystem : ControllerBase
 		if (ActiveBgmViewIds.Contains(view.ComponentId))
 		{
 			RefreshViewBgm(view);
-			RefreshPlayingBgm();
+			BgmDirty = true;
 		}
 	}
 
@@ -115,7 +128,7 @@ public class UiAudioSystem : ControllerBase
 		ViewBgmOverrides.Remove(view.ComponentId);
 		if (RemoveViewBgm(view))
 		{
-			RefreshPlayingBgm();
+			BgmDirty = true;
 		}
 	}
 
@@ -143,13 +156,14 @@ public class UiAudioSystem : ControllerBase
 		UUIItem rootItem = view.GetRootItem();
 		if (rootItem != null)
 		{
-			ViewBgm value = new ViewBgm(view.ComponentId, rootItem.GetFlattenHierarchyIndex(), eventName);
-			ViewBgms[view.ComponentId] = value;
+			ViewRootItems[view.ComponentId] = rootItem;
+			ViewBgms[view.ComponentId] = new ViewBgm(view.ComponentId, rootItem.GetFlattenHierarchyIndex(), eventName);
 		}
 	}
 
 	private bool RemoveViewBgm(UiViewBase view)
 	{
+		ViewRootItems.Remove(view.ComponentId);
 		return ViewBgms.Remove(view.ComponentId);
 	}
 
@@ -209,11 +223,19 @@ public class UiAudioSystem : ControllerBase
 			return null;
 		}
 		ViewBgm? result = null;
-		foreach (ViewBgm value in ViewBgms.Values)
+		foreach (ViewBgm value2 in ViewBgms.Values)
 		{
-			if (ActiveBgmViewIds.Contains(value.OwnerId) && (!result.HasValue || value.Depth >= result.Value.Depth))
+			if (ActiveBgmViewIds.Contains(value2.OwnerId) && ViewRootItems.TryGetValue(value2.OwnerId, out UUIItem value) && ObjectUtils.IsValid((UObject)(object)value))
 			{
-				result = value;
+				int flattenHierarchyIndex = value.GetFlattenHierarchyIndex();
+				if (flattenHierarchyIndex < 0)
+				{
+					BgmDirty = true;
+				}
+				else if (!result.HasValue || flattenHierarchyIndex >= result.Value.Depth)
+				{
+					result = new ViewBgm(value2.OwnerId, flattenHierarchyIndex, value2.EventName);
+				}
 			}
 		}
 		return result;
@@ -244,8 +266,10 @@ public class UiAudioSystem : ControllerBase
 	private void ClearBgmState()
 	{
 		ViewBgms.Clear();
+		ViewRootItems.Clear();
 		ViewBgmOverrides.Clear();
 		ActiveBgmViewIds.Clear();
+		BgmDirty = false;
 		PlayingBgm = null;
 		if (PlayingBgmHandle != 0)
 		{

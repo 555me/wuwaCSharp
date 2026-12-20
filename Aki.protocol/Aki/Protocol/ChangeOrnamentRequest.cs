@@ -11,15 +11,15 @@ public sealed class ChangeOrnamentRequest : IMessage<ChangeOrnamentRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleSkinIdFieldNumber = 14;
+	public const int RoleSkinIdFieldNumber = 3;
 
 	private int roleSkinId_;
 
-	public const int OrnamentIdFieldNumber = 4;
+	public const int OrnamentIdFieldNumber = 2;
 
 	private int ornamentId_;
 
-	public const int IsDressFieldNumber = 10;
+	public const int IsDressFieldNumber = 7;
 
 	private bool isDress_;
 
@@ -180,18 +180,18 @@ public sealed class ChangeOrnamentRequest : IMessage<ChangeOrnamentRequest>, IMe
 	{
 		if (OrnamentId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(OrnamentId);
-		}
-		if (IsDress)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(IsDress);
 		}
 		if (RoleSkinId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleSkinId);
+		}
+		if (IsDress)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteBool(IsDress);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ChangeOrnamentRequest : IMessage<ChangeOrnamentRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				OrnamentId = input.ReadInt32();
 				break;
-			case 80u:
-				IsDress = input.ReadBool();
-				break;
-			case 112u:
+			case 24u:
 				RoleSkinId = input.ReadInt32();
+				break;
+			case 56u:
+				IsDress = input.ReadBool();
 				break;
 			}
 		}

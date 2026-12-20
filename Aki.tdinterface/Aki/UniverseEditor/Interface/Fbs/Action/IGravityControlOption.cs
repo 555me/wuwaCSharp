@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -62,11 +60,6 @@ public struct IGravityControlOption : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGravityControlOption GetRootAsIGravityControlOption(ByteBuffer _bb)
 	{
 		return GetRootAsIGravityControlOption(_bb, default);
@@ -98,136 +91,5 @@ public struct IGravityControlOption : IFlatbufferObject
 			return null;
 		}
 		return default(ISystemOption).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IGravityControlOption> CreateIGravityControlOption(FlatBufferBuilder builder, ESystemOptionType Type = ESystemOptionType.RogueRandomEvent, VectorOffset SystemOptionsOffset = default(VectorOffset), bool KeepPreTalkItem = false, byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddSystemOptions(builder, SystemOptionsOffset);
-		AddNullMask(builder, NullMask);
-		AddKeepPreTalkItem(builder, KeepPreTalkItem);
-		AddType(builder, Type);
-		return EndIGravityControlOption(builder);
-	}
-
-	public static void StartIGravityControlOption(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemOptionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSystemOptions(FlatBufferBuilder builder, VectorOffset systemOptionsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, systemOptionsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateSystemOptionsVector(FlatBufferBuilder builder, Offset<ISystemOption>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateSystemOptionsVectorBlock(FlatBufferBuilder builder, Offset<ISystemOption>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<ISystemOption>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateSystemOptionsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<ISystemOption>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<ISystemOption>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateSystemOptionsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<ISystemOption>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartSystemOptionsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static void AddKeepPreTalkItem(FlatBufferBuilder builder, bool keepPreTalkItem)
-	{
-		builder.AddBool(2, keepPreTalkItem, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IGravityControlOption> EndIGravityControlOption(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGravityControlOption>(builder.EndTable());
-	}
-
-	public IGravityControlOptionT UnPack()
-	{
-		IGravityControlOptionT gravityControlOptionT = new IGravityControlOptionT();
-		UnPackTo(gravityControlOptionT);
-		return gravityControlOptionT;
-	}
-
-	public void UnPackTo(IGravityControlOptionT _o)
-	{
-		_o.Type = Type;
-		_o.SystemOptions = new List<ISystemOptionT>();
-		for (int i = 0; i < SystemOptionsLength; i++)
-		{
-			_o.SystemOptions.Add(SystemOptions(i).HasValue ? SystemOptions(i).Value.UnPack() : null);
-		}
-		_o.KeepPreTalkItem = KeepPreTalkItem;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IGravityControlOption> Pack(FlatBufferBuilder builder, IGravityControlOptionT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset systemOptionsOffset = default;
-		if (_o.SystemOptions != null)
-		{
-			Offset<ISystemOption>[] array = new Offset<ISystemOption>[_o.SystemOptions.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = ISystemOption.Pack(builder, _o.SystemOptions[i]);
-			}
-			systemOptionsOffset = CreateSystemOptionsVector(builder, array);
-		}
-		return CreateIGravityControlOption(builder, _o.Type, systemOptionsOffset, _o.KeepPreTalkItem, _o.NullMask);
 	}
 }

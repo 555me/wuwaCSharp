@@ -265,41 +265,28 @@ public class ActivityNewPlayerSupportActivityV2Data : ActivityBaseData
 
 	private void ParseTrialRoles(IEnumerable<NewTrialRoleInfo> roleList)
 	{
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		List<ITrialRoleCreateData> list = new List<ITrialRoleCreateData>();
-		HashSet<int> hashSet = new HashSet<int>();
-		foreach (NewTrialRoleInfo role in roleList)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		List<(int, int)> list = new List<(int, int)>();
+		foreach (NewPlayerSupV2Trial item in ConfigNewPlayerSupV2TrialByActivityId.GetConfigList(Id, true) ?? Array.Empty<NewPlayerSupV2Trial>())
 		{
-			list.Add(new TrialRoleCreateData
+			NewPlayerSupV2Trial current = item;
+			if (current.TrialRoleGroupId != 0)
 			{
-				TrialRoleId = role.TrialRoleId,
-				IsUnlocked = true
-			});
-			int? num = TrialRoleConfig.Instance?.GetTrialRoleGroupId(role.TrialRoleId);
-			if (num.HasValue)
-			{
-				hashSet.Add(num.Value);
+				list.Add((current.Id, current.TrialRoleGroupId));
 			}
 		}
-		Dictionary<int, List<TrialRoleInfo>> dictionary = TrialRoleConfig.Instance?.GetTrialRoleAllConfigByType(ETrialRoleType.NewbieSupportTrialV2);
-		if (dictionary != null)
+		list.Sort(((int Id, int GroupId) a, (int Id, int GroupId) b) => a.Id.CompareTo(b.Id));
+		List<int> list2 = new List<int>(list.Count);
+		foreach (var item2 in list)
 		{
-			foreach (KeyValuePair<int, List<TrialRoleInfo>> item in dictionary)
+			if (!list2.Contains(item2.Item2))
 			{
-				int key = item.Key;
-				List<TrialRoleInfo> value = item.Value;
-				if (!hashSet.Contains(key) && value.Count > 0)
-				{
-					TrialRoleCreateData trialRoleCreateData = new TrialRoleCreateData();
-					TrialRoleInfo val = value[0];
-					trialRoleCreateData.TrialRoleId = val.Id;
-					trialRoleCreateData.IsUnlocked = false;
-					list.Add(trialRoleCreateData);
-				}
+				list2.Add(item2.Item2);
 			}
 		}
-		TrialRoleModel.Instance.AddTrialRoles(list);
+		List<ITrialRoleCreateData> dataList = TrialRoleConfig.Instance.BuildTrialRoleCreateDataList(roleList, list2);
+		TrialRoleModel.Instance.AddTrialRoles(dataList);
 	}
 
 	private bool IsTrialRoleEntranceRedDot()

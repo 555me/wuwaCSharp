@@ -11,7 +11,7 @@ public sealed class FriendApplyReceivedNotify : IMessage<FriendApplyReceivedNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FriendApplyFieldNumber = 15;
+	public const int FriendApplyFieldNumber = 6;
 
 	private FriendApply friendApply_;
 
@@ -126,7 +126,7 @@ public sealed class FriendApplyReceivedNotify : IMessage<FriendApplyReceivedNoti
 	{
 		if (friendApply_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)FriendApply);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class FriendApplyReceivedNotify : IMessage<FriendApplyReceivedNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

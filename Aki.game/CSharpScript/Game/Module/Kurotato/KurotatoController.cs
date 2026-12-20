@@ -54,7 +54,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoChestRewardSelectRequest val = KurotatoChestRewardSelectRequest.Create();
 					val.WillSold = willSold;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16722, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16737, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -70,7 +70,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoChestRewardSelectResponse val3 = (KurotatoChestRewardSelectResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)22900);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)17343);
 			}
 			catch (Exception exception)
 			{
@@ -140,7 +140,7 @@ public class KurotatoController : UiControllerBase
 					ConditionGroupStateRequest val = ConditionGroupStateRequest.Create();
 					val.ConditionModule = 135;
 					val.ConditionGroupIds.Add(conditionGroupId);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25810, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25166, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -156,7 +156,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				ConditionGroupStateResponse val3 = (ConditionGroupStateResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16252))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24103))
 				{
 					result = _003CfinishedConditionIds_003E5__2;
 				}
@@ -271,7 +271,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoEndShopStepRequest val = KurotatoEndShopStepRequest.Create();
 					val.IsEndLess = isEndLess;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26067, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21674, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -287,7 +287,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoEndShopStepResponse val3 = (KurotatoEndShopStepResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)23609);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29795);
 			}
 			catch (Exception exception)
 			{
@@ -350,7 +350,7 @@ public class KurotatoController : UiControllerBase
 				if (num != 0)
 				{
 					KurotatoEndSpecialWaveCombatRequest val = KurotatoEndSpecialWaveCombatRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16538, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25540, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -366,7 +366,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoEndSpecialWaveCombatResponse val3 = (KurotatoEndSpecialWaveCombatResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)21746);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29565);
 			}
 			catch (Exception exception)
 			{
@@ -432,7 +432,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoGoldAddRequest val = KurotatoGoldAddRequest.Create();
 					val.GoldCount = goldCount;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18249, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20202, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -448,7 +448,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoGoldAddResponse val3 = (KurotatoGoldAddResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25569, isShowTip: false);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25387, isShowTip: false);
 			}
 			catch (Exception exception)
 			{
@@ -514,7 +514,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoLevelRecordDeleteRequest val = KurotatoLevelRecordDeleteRequest.Create();
 					val.LevelId = levelId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20893, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27518, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -530,7 +530,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoLevelRecordDeleteResponse val3 = (KurotatoLevelRecordDeleteResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27741);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29528);
 			}
 			catch (Exception exception)
 			{
@@ -596,7 +596,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoReChallengeRequest val = KurotatoReChallengeRequest.Create();
 					val.IsFromCurWave = isFromCurWave;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20651, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29257, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -612,7 +612,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoReChallengeResponse val3 = (KurotatoReChallengeResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)18670))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)18400))
 				{
 					result = false;
 				}
@@ -686,7 +686,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoRefineWeaponRequest val = KurotatoRefineWeaponRequest.Create();
 					val.WeaponIncId = weaponIncId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28420, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29894, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -702,7 +702,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoRefineWeaponResponse val3 = (KurotatoRefineWeaponResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)23434))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27586))
 				{
 					result = false;
 				}
@@ -774,7 +774,7 @@ public class KurotatoController : UiControllerBase
 				if (num != 0)
 				{
 					KurotatoRoleRecordRequest val = KurotatoRoleRecordRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25830, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17444, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -790,7 +790,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoRoleRecordResponse val3 = (KurotatoRoleRecordResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16983))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)28587))
 				{
 					result = false;
 				}
@@ -865,7 +865,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoSellWeaponRequest val = KurotatoSellWeaponRequest.Create();
 					val.WeaponIncId = weaponIncId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28213, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26310, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -881,7 +881,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoSellWeaponResponse val3 = (KurotatoSellWeaponResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24086))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)23900))
 				{
 					result = false;
 				}
@@ -952,7 +952,7 @@ public class KurotatoController : UiControllerBase
 				if (num != 0)
 				{
 					KurotatoSettlementRequest val = KurotatoSettlementRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29686, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22576, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -968,7 +968,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoSettlementResponse val3 = (KurotatoSettlementResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24003);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)23404);
 			}
 			catch (Exception exception)
 			{
@@ -1034,7 +1034,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoShopRewardSelectRequest val = KurotatoShopRewardSelectRequest.Create();
 					val.SelectionId = selectionId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25262, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16563, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1050,7 +1050,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoShopRewardSelectResponse val3 = (KurotatoShopRewardSelectResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)28684))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19872))
 				{
 					result = false;
 				}
@@ -1124,7 +1124,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoShopRewardLockRequest val = KurotatoShopRewardLockRequest.Create();
 					val.SelectionId = selectionId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27851, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24575, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1140,7 +1140,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoShopRewardLockResponse val3 = (KurotatoShopRewardLockResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15987))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15163))
 				{
 					result = false;
 				}
@@ -1211,7 +1211,7 @@ public class KurotatoController : UiControllerBase
 				if (num != 0)
 				{
 					KurotatoShopRewardRefreshRequest val = KurotatoShopRewardRefreshRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27770, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20283, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1227,7 +1227,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoShopRewardRefreshResponse val3 = (KurotatoShopRewardRefreshResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16518))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27703))
 				{
 					result = false;
 				}
@@ -1300,7 +1300,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoStepAdvanceRequest val = KurotatoStepAdvanceRequest.Create();
 					val.EndStepPbData = KurotatoEndStepPbData.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16129, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20531, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1322,7 +1322,7 @@ public class KurotatoController : UiControllerBase
 				}
 				else if ((int)val3.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)15011);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)15459);
 					result = false;
 				}
 				else
@@ -1391,7 +1391,7 @@ public class KurotatoController : UiControllerBase
 				if (num != 0)
 				{
 					KurotatoUpgradeRewardRefreshRequest val = KurotatoUpgradeRewardRefreshRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19521, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28100, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1407,7 +1407,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoUpgradeRewardRefreshResponse val3 = (KurotatoUpgradeRewardRefreshResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)21421))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)28519))
 				{
 					result = false;
 				}
@@ -1481,7 +1481,7 @@ public class KurotatoController : UiControllerBase
 				{
 					KurotatoUpgradeRewardSelectRequest val = KurotatoUpgradeRewardSelectRequest.Create();
 					val.SelectionId = selectionId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20748, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27663, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1497,7 +1497,7 @@ public class KurotatoController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				KurotatoUpgradeRewardSelectResponse val3 = (KurotatoUpgradeRewardSelectResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24364);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24706);
 			}
 			catch (Exception exception)
 			{
@@ -1545,40 +1545,40 @@ public class KurotatoController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21986, (Action<IMessage, CallbackStatus>)OnKurotatoStepUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24115, (Action<IMessage, CallbackStatus>)OnKurotatoChestRewardNotify);
-		Net.Instance.Register((ENotifyMessageId)18286, (Action<IMessage, CallbackStatus>)OnKurotatoUpgradeRewardNotify);
-		Net.Instance.Register((ENotifyMessageId)17800, (Action<IMessage, CallbackStatus>)OnKurotatoSystemInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)15439, (Action<IMessage, CallbackStatus>)OnKurotatoShopRewardNotify);
-		Net.Instance.Register((ENotifyMessageId)15702, (Action<IMessage, CallbackStatus>)OnKurotatoItemUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28952, (Action<IMessage, CallbackStatus>)OnKurotatoAllItemUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)22797, (Action<IMessage, CallbackStatus>)OnKurotatoWeaponUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24835, (Action<IMessage, CallbackStatus>)OnKurotatoSettlementNotify);
-		Net.Instance.Register((ENotifyMessageId)29827, (Action<IMessage, CallbackStatus>)OnKurotatoRoleRecordNotify);
-		Net.Instance.Register((ENotifyMessageId)22357, (Action<IMessage, CallbackStatus>)OnKurotatoPropertyUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26350, (Action<IMessage, CallbackStatus>)OnKurotatoRefineWeaponNotify);
-		Net.Instance.Register((ENotifyMessageId)24258, (Action<IMessage, CallbackStatus>)OnKurotatoDieNotify);
-		Net.Instance.Register((ENotifyMessageId)19047, (Action<IMessage, CallbackStatus>)OnKurotatoReChallengeCountNotify);
-		Net.Instance.Register((ENotifyMessageId)27025, (Action<IMessage, CallbackStatus>)OnKurotatoNextWaveTypeNotify);
+		Net.Instance.Register((ENotifyMessageId)21250, (Action<IMessage, CallbackStatus>)OnKurotatoStepUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22462, (Action<IMessage, CallbackStatus>)OnKurotatoChestRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)28212, (Action<IMessage, CallbackStatus>)OnKurotatoUpgradeRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)27388, (Action<IMessage, CallbackStatus>)OnKurotatoSystemInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)18658, (Action<IMessage, CallbackStatus>)OnKurotatoShopRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)19934, (Action<IMessage, CallbackStatus>)OnKurotatoItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29252, (Action<IMessage, CallbackStatus>)OnKurotatoAllItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22758, (Action<IMessage, CallbackStatus>)OnKurotatoWeaponUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22577, (Action<IMessage, CallbackStatus>)OnKurotatoSettlementNotify);
+		Net.Instance.Register((ENotifyMessageId)22095, (Action<IMessage, CallbackStatus>)OnKurotatoRoleRecordNotify);
+		Net.Instance.Register((ENotifyMessageId)16852, (Action<IMessage, CallbackStatus>)OnKurotatoPropertyUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18428, (Action<IMessage, CallbackStatus>)OnKurotatoRefineWeaponNotify);
+		Net.Instance.Register((ENotifyMessageId)22592, (Action<IMessage, CallbackStatus>)OnKurotatoDieNotify);
+		Net.Instance.Register((ENotifyMessageId)17705, (Action<IMessage, CallbackStatus>)OnKurotatoReChallengeCountNotify);
+		Net.Instance.Register((ENotifyMessageId)17879, (Action<IMessage, CallbackStatus>)OnKurotatoNextWaveTypeNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21986);
-		Net.Instance.UnRegister((ENotifyMessageId)24115);
-		Net.Instance.UnRegister((ENotifyMessageId)18286);
-		Net.Instance.UnRegister((ENotifyMessageId)17800);
-		Net.Instance.UnRegister((ENotifyMessageId)15439);
-		Net.Instance.UnRegister((ENotifyMessageId)15702);
-		Net.Instance.UnRegister((ENotifyMessageId)28952);
-		Net.Instance.UnRegister((ENotifyMessageId)22797);
-		Net.Instance.UnRegister((ENotifyMessageId)24835);
-		Net.Instance.UnRegister((ENotifyMessageId)29827);
-		Net.Instance.UnRegister((ENotifyMessageId)22357);
-		Net.Instance.UnRegister((ENotifyMessageId)26350);
-		Net.Instance.UnRegister((ENotifyMessageId)24258);
-		Net.Instance.UnRegister((ENotifyMessageId)19047);
-		Net.Instance.UnRegister((ENotifyMessageId)27025);
+		Net.Instance.UnRegister((ENotifyMessageId)21250);
+		Net.Instance.UnRegister((ENotifyMessageId)22462);
+		Net.Instance.UnRegister((ENotifyMessageId)28212);
+		Net.Instance.UnRegister((ENotifyMessageId)27388);
+		Net.Instance.UnRegister((ENotifyMessageId)18658);
+		Net.Instance.UnRegister((ENotifyMessageId)19934);
+		Net.Instance.UnRegister((ENotifyMessageId)29252);
+		Net.Instance.UnRegister((ENotifyMessageId)22758);
+		Net.Instance.UnRegister((ENotifyMessageId)22577);
+		Net.Instance.UnRegister((ENotifyMessageId)22095);
+		Net.Instance.UnRegister((ENotifyMessageId)16852);
+		Net.Instance.UnRegister((ENotifyMessageId)18428);
+		Net.Instance.UnRegister((ENotifyMessageId)22592);
+		Net.Instance.UnRegister((ENotifyMessageId)17705);
+		Net.Instance.UnRegister((ENotifyMessageId)17879);
 	}
 
 	protected override void OnAddEvents()
@@ -1620,7 +1620,7 @@ public class KurotatoController : UiControllerBase
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Expected Obj, but got Unknown
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		KurotatoCtx kurotatoCtx = new KurotatoCtx
 		{
 			Continue = isContinue,

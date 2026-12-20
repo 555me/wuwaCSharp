@@ -10,5 +10,7 @@ public class ChangePhantomFormation_SetValue
 
 	public int? TeleportEntityId;
 
+	public int? TeleportRuntimeEntityId;
+
 	public List<long>? AppendBuffIds;
 }

@@ -103,13 +103,13 @@ public class NodeTrackEffect : IStaticVariableResetter
 		string trackEffectPath = QuestNewConfig.Instance.GetTrackEffectPath(ETrackEffectExtensions.ToEnumString((ETrackEffect)0));
 		if (StringUtils.IsEmpty(trackEffectPath))
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "找不到追踪特效配置路径", new ReadOnlySpan<(string, object)>(("trackEffectType", (object)(ETrackEffect)0)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "找不到追踪特效配置路径", new ReadOnlySpan<(string, object)>(("trackEffectType", (object)(ETrackEffect)0)));
 			return;
 		}
 		string trackEffectPath2 = QuestNewConfig.Instance.GetTrackEffectPath(ETrackEffectExtensions.ToEnumString((ETrackEffect)1));
 		if (StringUtils.IsEmpty(trackEffectPath2))
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "找不到追踪特效配置路径", new ReadOnlySpan<(string, object)>(("trackEffectType", (object)(ETrackEffect)1)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "找不到追踪特效配置路径", new ReadOnlySpan<(string, object)>(("trackEffectType", (object)(ETrackEffect)1)));
 			return;
 		}
 		Vector nodeTrackPosition = Owner.GetNodeTrackPosition(NodeId);
@@ -119,7 +119,7 @@ public class NodeTrackEffect : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("trackEffectType", (object)(ETrackEffect)1);
 			buffer[1] = ("nodeId", NodeId);
-			instance.Info((ELogModule)154, (ELogAuthor)19, "找不到追踪位置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)157, (ELogAuthor)19, "找不到追踪位置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

@@ -35,19 +35,19 @@ public class ActivityRoleTrialController : ActivityControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0028: Expected Obj, but got Unknown
-			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			bool result;
 			try
@@ -123,12 +123,12 @@ public class ActivityRoleTrialController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22045, (Action<IMessage, CallbackStatus>)OnRoleTrialSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)29846, (Action<IMessage, CallbackStatus>)OnRoleTrialSettleNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22045);
+		Net.Instance.UnRegister((ENotifyMessageId)29846);
 	}
 
 	protected override void OnAddEvents()
@@ -308,7 +308,7 @@ public class ActivityRoleTrialController : ActivityControllerBase
 		RoleTrialSettleNotify val = (RoleTrialSettleNotify)msg;
 		if ((int)val.ErrorCode > 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 22045);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 29846);
 			Action<int> onClickedCallback = (int num) =>
 			{
 				//IL_0005: Unknown result type (might be due to invalid IL or missing references)
@@ -330,7 +330,7 @@ public class ActivityRoleTrialController : ActivityControllerBase
 	{
 		TrialRoleRewardRequest val = TrialRoleRewardRequest.Create();
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)22659, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20636, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -341,12 +341,12 @@ public class ActivityRoleTrialController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26824);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20491);
 				}
 				if (ActivityModel.Instance.GetActivityById(activityId) is ActivityRoleTrialData activityRoleTrialData)
 				{
 					activityRoleTrialData.SetRewardStateByRoleId(roleId, ERoleTrialRewardState.FinishedAndClaimed);
-					Log.Instance.Info((ELogModule)199, (ELogAuthor)38, "[角色试用活动]试用副本奖励领取成功", new ReadOnlySpan<(string, object)>(("RoleId", (object)roleId)));
+					Log.Instance.Info((ELogModule)202, (ELogAuthor)38, "[角色试用活动]试用副本奖励领取成功", new ReadOnlySpan<(string, object)>(("RoleId", (object)roleId)));
 					EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, activityId);
 				}
 			}
@@ -372,7 +372,7 @@ public class ActivityRoleTrialController : ActivityControllerBase
 	public void PushRoleIntroductionViewDone()
 	{
 		RoleTrialUiEndPush val = RoleTrialUiEndPush.Create();
-		Net.Instance.Send((EPushMessageId)29512, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)19728, (IMessage)(object)val);
 	}
 
 	public static ActivityRoleTrialController GetOrCreateInstance()

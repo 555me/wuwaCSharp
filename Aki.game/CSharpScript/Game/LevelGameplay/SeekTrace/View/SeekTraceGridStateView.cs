@@ -6,7 +6,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.LevelGamePlay.SeekTrace.View;
 
-public class SeekTraceGridStateView : UiPanelBase, IGridProxy<ESeekTraceGridStateViewType>
+public class SeekTraceGridStateView : UiPanelBase, IGridProxy<ESeekTraceGridStateViewType>, IGridProxy
 {
 	public enum EComponentType
 	{
@@ -14,7 +14,7 @@ public class SeekTraceGridStateView : UiPanelBase, IGridProxy<ESeekTraceGridStat
 		LightSprite
 	}
 
-	public IScrollViewDelegate<IGridProxy<ESeekTraceGridStateViewType>, ESeekTraceGridStateViewType>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

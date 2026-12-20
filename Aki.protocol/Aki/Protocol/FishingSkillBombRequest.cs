@@ -11,7 +11,7 @@ public sealed class FishingSkillBombRequest : IMessage<FishingSkillBombRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 5;
+	public const int ItemIdFieldNumber = 1;
 
 	private int itemId_;
 
@@ -126,7 +126,7 @@ public sealed class FishingSkillBombRequest : IMessage<FishingSkillBombRequest>,
 	{
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FishingSkillBombRequest : IMessage<FishingSkillBombRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

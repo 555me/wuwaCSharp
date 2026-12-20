@@ -13,9 +13,9 @@ public sealed class MotorFightLevelUpdateNotify : IMessage<MotorFightLevelUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorFightLevelPbFieldNumber = 3;
+	public const int MotorFightLevelPbFieldNumber = 12;
 
-	private static readonly FieldCodec<MotorFightLevelPb> _repeated_motorFightLevelPb_codec = FieldCodec.ForMessage<MotorFightLevelPb>(26u, Aki.Protocol.MotorFightLevelPb.Parser);
+	private static readonly FieldCodec<MotorFightLevelPb> _repeated_motorFightLevelPb_codec = FieldCodec.ForMessage<MotorFightLevelPb>(98u, Aki.Protocol.MotorFightLevelPb.Parser);
 
 	private readonly RepeatedField<MotorFightLevelPb> motorFightLevelPb_ = new RepeatedField<MotorFightLevelPb>();
 
@@ -160,7 +160,7 @@ public sealed class MotorFightLevelUpdateNotify : IMessage<MotorFightLevelUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -60,11 +60,6 @@ public struct IBuffProducerComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBuffProducerComponent GetRootAsIBuffProducerComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIBuffProducerComponent(_bb, default);
@@ -111,95 +106,5 @@ public struct IBuffProducerComponent : IFlatbufferObject
 	public IImmediateAddBuff AddBuffModeAsIImmediateAddBuff()
 	{
 		return this.AddBuffMode<IImmediateAddBuff>().Value;
-	}
-
-	public static Offset<IBuffProducerComponent> CreateIBuffProducerComponent(FlatBufferBuilder builder, bool Disabled = false, TAddBuffMode AddBuffMode_type = TAddBuffMode.NONE, int AddBuffModeOffset = 0, long BuffId = 0L, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddBuffId(builder, BuffId);
-		AddAddBuffMode(builder, AddBuffModeOffset);
-		AddNullMask(builder, NullMask);
-		AddAddBuffModeType(builder, AddBuffMode_type);
-		AddDisabled(builder, Disabled);
-		return EndIBuffProducerComponent(builder);
-	}
-
-	public static void StartIBuffProducerComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddAddBuffModeType(FlatBufferBuilder builder, TAddBuffMode addBuffModeType)
-	{
-		builder.AddByte(1, (byte)addBuffModeType, (byte)0);
-	}
-
-	public static void AddAddBuffMode(FlatBufferBuilder builder, int addBuffModeOffset)
-	{
-		builder.AddOffset(2, addBuffModeOffset, 0);
-	}
-
-	public static void AddBuffId(FlatBufferBuilder builder, long buffId)
-	{
-		builder.AddLong(3, buffId, 0L);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IBuffProducerComponent> EndIBuffProducerComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBuffProducerComponent>(builder.EndTable());
-	}
-
-	public IBuffProducerComponentT UnPack()
-	{
-		IBuffProducerComponentT buffProducerComponentT = new IBuffProducerComponentT();
-		UnPackTo(buffProducerComponentT);
-		return buffProducerComponentT;
-	}
-
-	public void UnPackTo(IBuffProducerComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.AddBuffMode = new TAddBuffModeUnion();
-		_o.AddBuffMode.Type = AddBuffModeType;
-		switch (AddBuffModeType)
-		{
-		case TAddBuffMode.IAdsorbAddBuff:
-			_o.AddBuffMode.Value = (this.AddBuffMode<IAdsorbAddBuff>().HasValue ? this.AddBuffMode<IAdsorbAddBuff>().Value.UnPack() : null);
-			break;
-		case TAddBuffMode.IFireBulletAddBuff:
-			_o.AddBuffMode.Value = (this.AddBuffMode<IFireBulletAddBuff>().HasValue ? this.AddBuffMode<IFireBulletAddBuff>().Value.UnPack() : null);
-			break;
-		case TAddBuffMode.IImmediateAddBuff:
-			_o.AddBuffMode.Value = (this.AddBuffMode<IImmediateAddBuff>().HasValue ? this.AddBuffMode<IImmediateAddBuff>().Value.UnPack() : null);
-			break;
-		}
-		_o.BuffId = BuffId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IBuffProducerComponent> Pack(FlatBufferBuilder builder, IBuffProducerComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TAddBuffMode addBuffMode_type = ((_o.AddBuffMode != null) ? _o.AddBuffMode.Type : TAddBuffMode.NONE);
-		int addBuffModeOffset = ((_o.AddBuffMode != null) ? TAddBuffModeUnion.Pack(builder, _o.AddBuffMode) : 0);
-		return CreateIBuffProducerComponent(builder, _o.Disabled, addBuffMode_type, addBuffModeOffset, _o.BuffId, _o.NullMask);
 	}
 }

@@ -11,15 +11,15 @@ public sealed class EntityInteractRequest : IMessage<EntityInteractRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 7;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int OptionIndexFieldNumber = 6;
+	public const int OptionIndexFieldNumber = 10;
 
 	private int optionIndex_;
 
-	public const int VisionEntityIdFieldNumber = 14;
+	public const int VisionEntityIdFieldNumber = 2;
 
 	private long visionEntityId_;
 
@@ -178,20 +178,20 @@ public sealed class EntityInteractRequest : IMessage<EntityInteractRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (OptionIndex != 0)
+		if (VisionEntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(OptionIndex);
+			output.WriteRawTag((byte)16);
+			output.WriteInt64(VisionEntityId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
 		}
-		if (VisionEntityId != 0L)
+		if (OptionIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(VisionEntityId);
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(OptionIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class EntityInteractRequest : IMessage<EntityInteractRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				OptionIndex = input.ReadInt32();
+			case 16u:
+				VisionEntityId = input.ReadInt64();
 				break;
-			case 56u:
+			case 72u:
 				EntityId = input.ReadInt64();
 				break;
-			case 112u:
-				VisionEntityId = input.ReadInt64();
+			case 80u:
+				OptionIndex = input.ReadInt32();
 				break;
 			}
 		}

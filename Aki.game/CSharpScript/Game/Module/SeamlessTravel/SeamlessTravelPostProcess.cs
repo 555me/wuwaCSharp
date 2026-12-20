@@ -44,7 +44,7 @@ public class SeamlessTravelPostProcess
 		ActorComp = Global.BaseCharacter?.CharacterActorComponent;
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)40, "[无缝传送PPV]初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)40, "[无缝传送PPV]初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
 			return;
 		}
 		CurrentBlendStatus = EPostProcessBlendStatus.FullHide;
@@ -73,7 +73,7 @@ public class SeamlessTravelPostProcess
 		PostProcessVolume = (AKuroPostProcessVolume?)(object)((val is AKuroPostProcessVolume) ? val : null);
 		if (!((UnrealObject)PostProcessVolume).IsValid())
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)40, "[无缝传送PPV] 创建PPV失败", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)40, "[无缝传送PPV] 创建PPV失败", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
 			callback(obj: false);
 			return;
 		}
@@ -95,7 +95,7 @@ public class SeamlessTravelPostProcess
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("path", path);
 				buffer[1] = ("ActorName", Global.BaseCharacter);
-				instance.Error((ELogModule)200, (ELogAuthor)40, "[无缝传送PPV] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)203, (ELogAuthor)40, "[无缝传送PPV] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
 				callback(obj: false);
 			}
 			else

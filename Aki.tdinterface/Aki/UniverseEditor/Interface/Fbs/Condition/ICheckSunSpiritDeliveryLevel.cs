@@ -34,11 +34,6 @@ public struct ICheckSunSpiritDeliveryLevel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckSunSpiritDeliveryLevel GetRootAsICheckSunSpiritDeliveryLevel(ByteBuffer _bb)
 	{
 		return GetRootAsICheckSunSpiritDeliveryLevel(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckSunSpiritDeliveryLevel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckSunSpiritDeliveryLevel> CreateICheckSunSpiritDeliveryLevel(FlatBufferBuilder builder, ECheckSystemStateType Type = ECheckSystemStateType.TrackMoonBuilding, int Level = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLevel(builder, Level);
-		AddType(builder, Type);
-		return EndICheckSunSpiritDeliveryLevel(builder);
-	}
-
-	public static void StartICheckSunSpiritDeliveryLevel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckSystemStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLevel(FlatBufferBuilder builder, int level)
-	{
-		builder.AddInt(1, level, 0);
-	}
-
-	public static Offset<ICheckSunSpiritDeliveryLevel> EndICheckSunSpiritDeliveryLevel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckSunSpiritDeliveryLevel>(builder.EndTable());
-	}
-
-	public ICheckSunSpiritDeliveryLevelT UnPack()
-	{
-		ICheckSunSpiritDeliveryLevelT checkSunSpiritDeliveryLevelT = new ICheckSunSpiritDeliveryLevelT();
-		UnPackTo(checkSunSpiritDeliveryLevelT);
-		return checkSunSpiritDeliveryLevelT;
-	}
-
-	public void UnPackTo(ICheckSunSpiritDeliveryLevelT _o)
-	{
-		_o.Type = Type;
-		_o.Level = Level;
-	}
-
-	public static Offset<ICheckSunSpiritDeliveryLevel> Pack(FlatBufferBuilder builder, ICheckSunSpiritDeliveryLevelT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckSunSpiritDeliveryLevel(builder, _o.Type, _o.Level);
 	}
 }

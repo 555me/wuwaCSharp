@@ -11,7 +11,7 @@ public sealed class TurntableTaskUpdateNotify : IMessage<TurntableTaskUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TurntableTaskFieldNumber = 13;
+	public const int TurntableTaskFieldNumber = 10;
 
 	private ActivityTask turntableTask_;
 
@@ -126,7 +126,7 @@ public sealed class TurntableTaskUpdateNotify : IMessage<TurntableTaskUpdateNoti
 	{
 		if (turntableTask_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)TurntableTask);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TurntableTaskUpdateNotify : IMessage<TurntableTaskUpdateNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

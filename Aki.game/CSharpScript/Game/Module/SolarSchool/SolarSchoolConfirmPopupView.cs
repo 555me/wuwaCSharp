@@ -349,7 +349,7 @@ public class SolarSchoolConfirmPopupView(UiViewInfo info) : UiViewBase(info)
 				solarSchoolConfirmPopupView.ConfirmBoxData = solarSchoolConfirmPopupView.OpenParam as ConfirmBoxDataNew;
 				if (solarSchoolConfirmPopupView.ConfirmBoxData == null)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 二次确认弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 二次确认弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -390,7 +390,7 @@ public class SolarSchoolConfirmPopupView(UiViewInfo info) : UiViewBase(info)
 						}
 						goto IL_019e;
 					}
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 二次确认弹窗缺少确认框配置", new ReadOnlySpan<(string, object)>(("configId", (object)solarSchoolConfirmPopupView.ConfirmBoxData.ConfigId)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 二次确认弹窗缺少确认框配置", new ReadOnlySpan<(string, object)>(("configId", (object)solarSchoolConfirmPopupView.ConfirmBoxData.ConfigId)));
 				}
 				goto end_IL_000e;
 				IL_019e:

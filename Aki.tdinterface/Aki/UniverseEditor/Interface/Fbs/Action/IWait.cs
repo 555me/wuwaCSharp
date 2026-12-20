@@ -74,11 +74,6 @@ public struct IWait : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWait GetRootAsIWait(ByteBuffer _bb)
 	{
 		return GetRootAsIWait(_bb, default);
@@ -100,89 +95,5 @@ public struct IWait : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWait> CreateIWait(FlatBufferBuilder builder, float Min = 0f, float Time = 0f, bool BanInput = false, Offset<IVarInterval> WaitIntervalOffset = default(Offset<IVarInterval>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddWaitInterval(builder, WaitIntervalOffset);
-		AddTime(builder, Time);
-		AddMin(builder, Min);
-		AddNullMask(builder, NullMask);
-		AddBanInput(builder, BanInput);
-		return EndIWait(builder);
-	}
-
-	public static void StartIWait(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddMin(FlatBufferBuilder builder, float min)
-	{
-		builder.AddFloat(0, min, 0.0);
-	}
-
-	public static void AddTime(FlatBufferBuilder builder, float time)
-	{
-		builder.AddFloat(1, time, 0.0);
-	}
-
-	public static void AddBanInput(FlatBufferBuilder builder, bool banInput)
-	{
-		builder.AddBool(2, banInput, false);
-	}
-
-	public static void AddWaitInterval(FlatBufferBuilder builder, Offset<IVarInterval> waitIntervalOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, waitIntervalOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IWait> EndIWait(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWait>(builder.EndTable());
-	}
-
-	public IWaitT UnPack()
-	{
-		IWaitT waitT = new IWaitT();
-		UnPackTo(waitT);
-		return waitT;
-	}
-
-	public void UnPackTo(IWaitT _o)
-	{
-		_o.Min = Min;
-		_o.Time = Time;
-		_o.BanInput = BanInput;
-		_o.WaitInterval = (WaitInterval.HasValue ? WaitInterval.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IWait> Pack(FlatBufferBuilder builder, IWaitT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVarInterval> waitIntervalOffset = ((_o.WaitInterval == null) ? default(Offset<IVarInterval>) : IVarInterval.Pack(builder, _o.WaitInterval));
-		return CreateIWait(builder, _o.Min, _o.Time, _o.BanInput, waitIntervalOffset, _o.NullMask);
 	}
 }

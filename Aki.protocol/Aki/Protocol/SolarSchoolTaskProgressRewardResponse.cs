@@ -11,11 +11,11 @@ public sealed class SolarSchoolTaskProgressRewardResponse : IMessage<SolarSchool
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityFieldNumber = 9;
+	public const int ActivityFieldNumber = 12;
 
 	private SolarSchoolActivityPb activity_;
 
@@ -153,12 +153,12 @@ public sealed class SolarSchoolTaskProgressRewardResponse : IMessage<SolarSchool
 	{
 		if (activity_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)Activity);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SolarSchoolTaskProgressRewardResponse : IMessage<SolarSchool
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 98u:
 				if (activity_ == null)
 				{
 					Activity = new SolarSchoolActivityPb();
 				}
 				input.ReadMessage((IMessage)(object)Activity);
 				break;
-			case 96u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

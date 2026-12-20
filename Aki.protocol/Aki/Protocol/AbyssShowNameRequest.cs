@@ -11,11 +11,11 @@ public sealed class AbyssShowNameRequest : IMessage<AbyssShowNameRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 14;
+	public const int ChallengeIdFieldNumber = 1;
 
 	private int challengeId_;
 
-	public const int ShowNameFieldNumber = 2;
+	public const int ShowNameFieldNumber = 15;
 
 	private bool showName_;
 
@@ -151,15 +151,15 @@ public sealed class AbyssShowNameRequest : IMessage<AbyssShowNameRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ShowName)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(ShowName);
-		}
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ChallengeId);
+		}
+		if (ShowName)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(ShowName);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AbyssShowNameRequest : IMessage<AbyssShowNameRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ShowName = input.ReadBool();
-				break;
-			case 112u:
+			case 8u:
 				ChallengeId = input.ReadInt32();
+				break;
+			case 120u:
+				ShowName = input.ReadBool();
 				break;
 			}
 		}

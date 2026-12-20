@@ -11,7 +11,7 @@ public sealed class InfrRoadUpdateNotify : IMessage<InfrRoadUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoadInfoFieldNumber = 13;
+	public const int RoadInfoFieldNumber = 9;
 
 	private InfrRoadPb roadInfo_;
 
@@ -126,7 +126,7 @@ public sealed class InfrRoadUpdateNotify : IMessage<InfrRoadUpdateNotify>, IMess
 	{
 		if (roadInfo_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)RoadInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class InfrRoadUpdateNotify : IMessage<InfrRoadUpdateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

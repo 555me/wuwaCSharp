@@ -87,7 +87,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 			buffer[1] = ("是否分帧", eEventName.HasValue && FrameSplittingEventType.Contains(eEventName.Value));
 			buffer[2] = ("普通分帧任务队列长度", ActionQueue.Count);
 			buffer[3] = ("低优先级分帧队列长度", LowPriorityActionQueue.Count);
-			instance.Info((ELogModule)119, (ELogAuthor)80, "LevelEvent行为是否分帧", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)122, (ELogAuthor)80, "LevelEvent行为是否分帧", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (!eEventName.HasValue || !FrameSplittingEventType.Contains(eEventName.Value))
 		{
@@ -101,7 +101,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 			buffer2[0] = ("InParams", inParams);
 			buffer2[1] = ("Context", context);
 			buffer2[2] = ("ActionId", actionId);
-			instance2.Error((ELogModule)119, (ELogAuthor)80, "CombinationContext不合法, 内部必须包含EntityContext", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)122, (ELogAuthor)80, "CombinationContext不合法, 内部必须包含EntityContext", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (entityContext.EntityId.HasValue)
@@ -110,13 +110,13 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 			if (component != null)
 			{
 				IBlueprintItem? pbModelConfig = component.GetPbModelConfig();
-				if ((int)((pbModelConfig != null) ? new Nullable(pbModelConfig.EntityType) : ((Nullable)null)).GetValueOrDefault() == 261)
+				if ((int)((pbModelConfig != null) ? new Nullable(pbModelConfig.EntityType) : ((Nullable)null)).GetValueOrDefault() == 263)
 				{
 					if (LowPriorityActionQueue.Count > MaxActionQueueLength)
 					{
 						if (FrameSchedulerLogEnabled)
 						{
-							Log.Instance.Warn((ELogModule)119, (ELogAuthor)80, "LevelEvent分帧任务超过最大容量, 需要关注", new ReadOnlySpan<(string, object)>(("EventName", (object)eEventName)));
+							Log.Instance.Warn((ELogModule)122, (ELogAuthor)80, "LevelEvent分帧任务超过最大容量, 需要关注", new ReadOnlySpan<(string, object)>(("EventName", (object)eEventName)));
 						}
 						return false;
 					}
@@ -130,7 +130,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("EventName", eEventName);
 						buffer3[1] = ("低优先级分帧队列长度", LowPriorityActionQueue.Count);
-						instance3.Info((ELogModule)119, (ELogAuthor)80, "LevelEvent行为进入低优先级分帧队列", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Info((ELogModule)122, (ELogAuthor)80, "LevelEvent行为进入低优先级分帧队列", (ReadOnlySpan<(string, object)>)buffer3);
 					}
 					return true;
 				}
@@ -140,7 +140,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 		{
 			if (FrameSchedulerLogEnabled)
 			{
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)80, "LevelEvent分帧任务超过最大容量, 需要关注", new ReadOnlySpan<(string, object)>(("EventName", (object)eEventName)));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)80, "LevelEvent分帧任务超过最大容量, 需要关注", new ReadOnlySpan<(string, object)>(("EventName", (object)eEventName)));
 			}
 			return false;
 		}
@@ -154,7 +154,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 			buffer4[0] = ("EventName", eEventName);
 			buffer4[1] = ("分帧队列长度", ActionQueue.Count);
-			instance4.Info((ELogModule)119, (ELogAuthor)80, "LevelEvent行为进入普通分帧队列", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Info((ELogModule)122, (ELogAuthor)80, "LevelEvent行为进入普通分帧队列", (ReadOnlySpan<(string, object)>)buffer4);
 		}
 		return true;
 	}
@@ -173,7 +173,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("当前帧已执行任务数", ActionCounter);
 				buffer[1] = ("每帧最大任务数", MaxActionPerFrame);
-				instance.Info((ELogModule)119, (ELogAuthor)80, "执行普通分帧队列任务LevelEvent行为", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)122, (ELogAuthor)80, "执行普通分帧队列任务LevelEvent行为", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		while (LowPriorityActionQueue.Count > 0 && ActionCounter < MaxActionPerFrame)
@@ -192,7 +192,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("行为入队帧", queuedLowPriorityAction.FrameEnqueued);
 					buffer2[1] = ("当前帧", Time.Instance.Frame);
-					instance2.Info((ELogModule)119, (ELogAuthor)80, "低优先级分帧队列任务超出生命周期, 直接丢弃", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)122, (ELogAuthor)80, "低优先级分帧队列任务超出生命周期, 直接丢弃", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				continue;
 			}
@@ -204,7 +204,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("当前帧已执行任务数", ActionCounter);
 				buffer3[1] = ("每帧最大任务数", MaxActionPerFrame);
-				instance3.Info((ELogModule)119, (ELogAuthor)80, "执行低优先级分帧队列任务LevelEvent行为", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)122, (ELogAuthor)80, "执行低优先级分帧队列任务LevelEvent行为", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 		}
 		ActionCounter = 0;
@@ -214,7 +214,7 @@ public class LevelGeneralBaseFrameScheduler : Singleton
 	{
 		if (FrameSchedulerLogEnabled)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)80, "离开场景前清理积压的LevelEvent分帧任务", new ReadOnlySpan<(string, object)>(("分帧任务队列长度", (object)ActionQueue.Count)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)80, "离开场景前清理积压的LevelEvent分帧任务", new ReadOnlySpan<(string, object)>(("分帧任务队列长度", (object)ActionQueue.Count)));
 		}
 		ActionCounter = 0;
 		ActionQueue.Clear();

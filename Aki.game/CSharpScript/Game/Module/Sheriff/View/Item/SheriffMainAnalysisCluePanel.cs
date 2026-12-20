@@ -258,7 +258,7 @@ public class SheriffMainAnalysisCluePanel : UiTabViewBase
 		TalkList.Clear();
 		foreach (ActionInfo flowStateAction in FlowConfig.Instance.GetFlowStateActions(stateIds[0], int.Parse(stateIds[1]), int.Parse(stateIds[2])))
 		{
-			if ((int)flowStateAction.Name != 85)
+			if ((int)flowStateAction.Name != 87)
 			{
 				continue;
 			}

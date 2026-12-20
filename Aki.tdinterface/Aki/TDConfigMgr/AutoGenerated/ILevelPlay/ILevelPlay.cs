@@ -289,22 +289,6 @@ public class ILevelPlay : IEditorObject
 		}
 	}
 
-	public virtual int? PrefabId
-	{
-		get
-		{
-			if (FbInstance != null)
-			{
-				return FbInstance.PrefabId;
-			}
-			return PocoInterface?.PrefabId;
-		}
-		set
-		{
-			GetOrCreatePoco().PrefabId = value;
-		}
-	}
-
 	public virtual List<ESystemModuleName>? BindSystems
 	{
 		get
@@ -1265,7 +1249,7 @@ public class ILevelPlay : IEditorObject
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ILevelPlay 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ILevelPlay_SetValue());
 	}
@@ -1310,7 +1294,6 @@ public class ILevelPlay : IEditorObject
 			Key = Key,
 			Type = Type,
 			DecisionBtType = DecisionBtType,
-			PrefabId = PrefabId,
 			BindSystems = BindSystems,
 			TidName = TidName,
 			LevelId = LevelId,

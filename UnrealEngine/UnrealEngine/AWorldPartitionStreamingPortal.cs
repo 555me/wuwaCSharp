@@ -11,25 +11,11 @@ namespace UnrealEngine;
 [UnrealStructLayout(1136, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1136)]
 public class AWorldPartitionStreamingPortal : ATriggerSphere, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 48)]
-	protected ref struct __SetTarget_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte InTarget;
-	}
-
 	[StructLayout(LayoutKind.Explicit, Size = 1)]
 	protected ref struct __IsStreamingAllowed_FunctionParams
 	{
 		[FieldOffset(0)]
 		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 48)]
-	protected ref struct __GetTarget_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
 	}
 
 	public new const string __ObjectPath = "/Script/Engine.WorldPartitionStreamingPortal";
@@ -41,10 +27,6 @@ public class AWorldPartitionStreamingPortal : ATriggerSphere, IUnrealUObject, IU
 	internal static int __PropertyOffset_StreamingSourceComponent;
 
 	internal static int __PropertyOffset_Target;
-
-	private static nint __SetTarget_NativeFunctionPtr;
-
-	private static nint __GetTarget_NativeFunctionPtr;
 
 	public unsafe UWorldPartitionStreamingSourceComponent? StreamingSourceComponent
 	{
@@ -90,17 +72,9 @@ public class AWorldPartitionStreamingPortal : ATriggerSphere, IUnrealUObject, IU
 		__SetTargetStreamingSourceComponent_Internal(NativePtr, InComponent?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetTarget(TSoftObjectPtr<AActor> InTarget)
+	public void SetTarget(TSoftObjectPtr<AActor> InTarget)
 	{
-		__SetTarget_FunctionParams* ptr = (__SetTarget_FunctionParams*)(((long)stackalloc byte[63] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetTarget_NativeFunctionPtr, ptr);
-		if (InTarget != null)
-		{
-			FSoftObjectPtr.NativeCopy((nint)(&ptr->InTarget), InTarget.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetTarget_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.DestroyStruct(__SetTarget_NativeFunctionPtr, ptr);
+		__SetTarget_Internal(NativePtr, (InTarget ?? new TSoftObjectPtr<AActor>()).NativePtr);
 	}
 
 	public virtual void OnStateChanged()
@@ -128,15 +102,9 @@ public class AWorldPartitionStreamingPortal : ATriggerSphere, IUnrealUObject, IU
 		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UWorldPartitionStreamingSourceComponent>(__GetTargetStreamingSourceComponent_Internal(NativePtr));
 	}
 
-	[SkipLocalsInit]
-	public unsafe TSoftObjectPtr<AActor> GetTarget()
+	public TSoftObjectPtr<AActor> GetTarget()
 	{
-		__GetTarget_FunctionParams* ptr = (__GetTarget_FunctionParams*)(((long)stackalloc byte[63] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetTarget_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetTarget_NativeFunctionPtr, ptr);
-		TSoftObjectPtr<AActor> result = new TSoftObjectPtr<AActor>((nint)(&ptr->__Result));
-		UnrealReflectionUtils.DestroyStruct(__GetTarget_NativeFunctionPtr, ptr);
-		return result;
+		return new TSoftObjectPtr<AActor>(__GetTarget_Internal(NativePtr), bWithMoveAssign: true);
 	}
 
 	public UWorldPartitionStreamingSourceComponent? GetStreamingSourceComponent()
@@ -146,6 +114,9 @@ public class AWorldPartitionStreamingPortal : ATriggerSphere, IUnrealUObject, IU
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetTargetStreamingSourceComponent_Internal(nint @this, nint InComponent);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetTarget_Internal(nint @this, nint InTarget);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __OnStateChanged_Internal(nint @this);
@@ -161,6 +132,9 @@ public class AWorldPartitionStreamingPortal : ATriggerSphere, IUnrealUObject, IU
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetTargetStreamingSourceComponent_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetTarget_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetStreamingSourceComponent_Internal(nint @this);

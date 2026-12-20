@@ -289,7 +289,7 @@ public class CharDecalShadow : CharRenderBase, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("castShadow", castShadow);
 			buffer[1] = ("name", GetRenderingComponent()?.GetCachedOwnerName());
-			instance.Info((ELogModule)75, (ELogAuthor)26, "CharDecalShadow SetShouldCastShadow", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)77, (ELogAuthor)26, "CharDecalShadow SetShouldCastShadow", (ReadOnlySpan<(string, object)>)buffer);
 			ShouldCastShadow = castShadow;
 			if (castShadow)
 			{

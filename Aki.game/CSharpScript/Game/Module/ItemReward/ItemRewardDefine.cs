@@ -102,6 +102,8 @@ public class ItemRewardDefine : IStaticVariableResetter
 
 	public const int SHERIFF_CRIMINAL_REASON = 54802;
 
+	public const int DART_LEVEL_REWARD_REASON = 59001;
+
 	private static int[]? _fillRoleDevelopStateTagReasonIdList;
 
 	private static int[]? _blockReasonIdList;
@@ -125,7 +127,7 @@ public class ItemRewardDefine : IStaticVariableResetter
 	{
 		_fillRoleDevelopStateTagReasonIdList = new int[3] { 15008, 15009, 150010 };
 		_blockReasonIdList = new int[8] { 25001, 49011, 49012, 19102, 19100, 19101, 51201, 52803 };
-		_blockObtainReasonIdList = new int[7] { 50600, 51201, 51705, 52803, 53512, 54801, 54802 };
+		_blockObtainReasonIdList = new int[8] { 50600, 51201, 51705, 52803, 53512, 54801, 54802, 59001 };
 	}
 
 	public static void ResetStaticDefaultValue()

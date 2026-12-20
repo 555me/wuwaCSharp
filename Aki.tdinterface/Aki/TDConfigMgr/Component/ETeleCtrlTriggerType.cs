@@ -6,5 +6,6 @@ namespace Aki.TDConfigMgr.Component;
 public enum ETeleCtrlTriggerType
 {
 	MechascoutJavelin,
-	MechascoutExplosiveBarrel
+	MechascoutExplosiveBarrel,
+	SpecialItemProjectile
 }

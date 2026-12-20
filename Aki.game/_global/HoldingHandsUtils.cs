@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using AkiClient.Game.Aki.Data.Entity.Enum;
 using CSharpScript.Game.Utils;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class HoldingHandsUtils : Singleton
 {
@@ -609,7 +608,7 @@ public class HoldingHandsUtils : Singleton
 		((UTraceBaseElement)traceElement).WorldContextObject = (UObject)(object)GlobalData.World;
 		Vector handPosTarget = binding.LeaderRuntime.HandPosTarget;
 		Vector handPosTarget2 = binding.FollowerRuntime.HandPosTarget;
-		WorldOrigin = UGameplayStatics.GetWorldOriginLocation((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.World));
+		WorldOrigin = UGameplayStatics.GetWorldOriginLocation((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.World));
 		FVector val = new FVector((float)WorldOrigin.X, (float)WorldOrigin.Y, (float)WorldOrigin.Z);
 		TempVector.FromUeVector(ref val);
 		TempVector.AdditionEqual(handPosTarget);

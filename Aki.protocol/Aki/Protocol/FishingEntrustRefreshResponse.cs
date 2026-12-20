@@ -11,11 +11,11 @@ public sealed class FishingEntrustRefreshResponse : IMessage<FishingEntrustRefre
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int EntrustIdFieldNumber = 12;
+	public const int EntrustIdFieldNumber = 6;
 
 	private int entrustId_;
 
@@ -151,15 +151,15 @@ public sealed class FishingEntrustRefreshResponse : IMessage<FishingEntrustRefre
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (EntrustId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(EntrustId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FishingEntrustRefreshResponse : IMessage<FishingEntrustRefre
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
+			case 48u:
 				EntrustId = input.ReadInt32();
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

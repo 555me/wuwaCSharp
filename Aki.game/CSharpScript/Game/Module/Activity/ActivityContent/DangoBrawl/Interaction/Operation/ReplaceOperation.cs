@@ -298,7 +298,7 @@ public sealed class ReplaceOperation : IInteractionOperation
 				DangoBrawlMigrateUtil.MoveItemsToBenchDataOnly(plan.AllItemsToMove);
 				if (!bag.CanPlaceItem(plan.LeftTopPos, plan.DraggingPos, visual.TemplateType, plan.PrimaryExclude))
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Replace] CanPlaceItem 二次校验失败，还原快照", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Replace] CanPlaceItem 二次校验失败，还原快照", default(ReadOnlySpan<(string, object)>));
 					_003Crollback_003E5__3.RestoreSnapshot(snapshot);
 					touch.CancelBlockingInAny();
 					result = false;
@@ -359,7 +359,7 @@ public sealed class ReplaceOperation : IInteractionOperation
 						}
 						goto IL_0410;
 					}
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Replace] GetBagSourceAdapter 返回 null，还原快照", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Replace] GetBagSourceAdapter 返回 null，还原快照", default(ReadOnlySpan<(string, object)>));
 					_003Crollback_003E5__3.RestoreSnapshot(snapshot);
 					touch.CancelBlockingInAny();
 					result = false;
@@ -369,7 +369,7 @@ public sealed class ReplaceOperation : IInteractionOperation
 				bool flag;
 				if (!flag)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Replace] Commit 失败，涉事道具还原至服务器锚点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Replace] Commit 失败，涉事道具还原至服务器锚点", default(ReadOnlySpan<(string, object)>));
 					_003Crollback_003E5__3.RestoreToServerAnchorWithVisualCancel(_003CinvolvedUids_003E5__4, entry);
 					_003Ccontext_003E5__2.ClearSelection();
 					result = false;
@@ -519,7 +519,7 @@ public sealed class ReplaceOperation : IInteractionOperation
 						DangoBrawlMigrateUtil.MoveItemsToBenchDataOnly(plan.AllItemsToMove);
 						if (!bag.CanPlaceItem(plan.LeftTopPos, plan.DraggingPos, entry.Visual.TemplateType, plan.PrimaryExclude))
 						{
-							Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[ReplaceLayered] CanPlaceItem 二次校验失败，还原快照", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[ReplaceLayered] CanPlaceItem 二次校验失败，还原快照", default(ReadOnlySpan<(string, object)>));
 							List<(DangoBrawlBackpackItemData, OpSnapshot)>.Enumerator enumerator2 = _003CbSnapshots_003E5__3.GetEnumerator();
 							try
 							{
@@ -554,7 +554,7 @@ public sealed class ReplaceOperation : IInteractionOperation
 								}
 								goto IL_02d0;
 							}
-							Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[ReplaceLayered] ExitBlocking 返回 null，还原快照", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[ReplaceLayered] ExitBlocking 返回 null，还原快照", default(ReadOnlySpan<(string, object)>));
 							List<(DangoBrawlBackpackItemData, OpSnapshot)>.Enumerator enumerator2 = _003CbSnapshots_003E5__3.GetEnumerator();
 							try
 							{
@@ -580,7 +580,7 @@ public sealed class ReplaceOperation : IInteractionOperation
 				EPlaceResult result2 = val.GetResult();
 				if (result2 != EPlaceResult.Success)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[ReplaceLayered] TryCommit 失败(result={result2})，还原快照", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[ReplaceLayered] TryCommit 失败(result={result2})，还原快照", default(ReadOnlySpan<(string, object)>));
 					List<OpSnapshot> list = new List<OpSnapshot>(_003CbSnapshots_003E5__3.Count);
 					List<(DangoBrawlBackpackItemData, OpSnapshot)>.Enumerator enumerator2 = _003CbSnapshots_003E5__3.GetEnumerator();
 					try
@@ -750,7 +750,7 @@ public sealed class ReplaceOperation : IInteractionOperation
 		}
 		if (interactive && !bench.HasCapacityFor(list.Count + visual.Followers.Length))
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[Replace] 备战席容量预估不足（主物品驱逐 {list.Count} + follower 最坏 {visual.Followers.Length} 个），将由 Sticky 手持兜底", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[Replace] 备战席容量预估不足（主物品驱逐 {list.Count} + follower 最坏 {visual.Followers.Length} 个），将由 Sticky 手持兜底", default(ReadOnlySpan<(string, object)>));
 		}
 		return new ReplacePlan
 		{

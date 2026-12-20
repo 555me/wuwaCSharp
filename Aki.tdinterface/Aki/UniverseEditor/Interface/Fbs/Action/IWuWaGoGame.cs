@@ -34,11 +34,6 @@ public struct IWuWaGoGame : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWuWaGoGame GetRootAsIWuWaGoGame(ByteBuffer _bb)
 	{
 		return GetRootAsIWuWaGoGame(_bb, default);
@@ -60,60 +55,5 @@ public struct IWuWaGoGame : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWuWaGoGame> CreateIWuWaGoGame(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher, int LevelCenterId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLevelCenterId(builder, LevelCenterId);
-		AddType(builder, Type);
-		return EndIWuWaGoGame(builder);
-	}
-
-	public static void StartIWuWaGoGame(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLevelCenterId(FlatBufferBuilder builder, int levelCenterId)
-	{
-		builder.AddInt(1, levelCenterId, 0);
-	}
-
-	public static Offset<IWuWaGoGame> EndIWuWaGoGame(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWuWaGoGame>(builder.EndTable());
-	}
-
-	public IWuWaGoGameT UnPack()
-	{
-		IWuWaGoGameT wuWaGoGameT = new IWuWaGoGameT();
-		UnPackTo(wuWaGoGameT);
-		return wuWaGoGameT;
-	}
-
-	public void UnPackTo(IWuWaGoGameT _o)
-	{
-		_o.Type = Type;
-		_o.LevelCenterId = LevelCenterId;
-	}
-
-	public static Offset<IWuWaGoGame> Pack(FlatBufferBuilder builder, IWuWaGoGameT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWuWaGoGame(builder, _o.Type, _o.LevelCenterId);
 	}
 }

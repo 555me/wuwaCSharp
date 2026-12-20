@@ -6,6 +6,8 @@ public enum TDartSkillCondition : byte
 	IBehindScoreGeCondition,
 	IBehindScoreLeCondition,
 	IFirstRoundsCondition,
+	IPlayerLastRoundScoreCondition,
+	IPlayerRemainScoreCondition,
 	IRemainScoreCanWinCondition,
 	IRemainScoreGeCondition,
 	IRemainScoreLeCondition,

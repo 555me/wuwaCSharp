@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -35,11 +34,6 @@ public struct IMeshNpcModel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMeshNpcModel GetRootAsIMeshNpcModel(ByteBuffer _bb)
 	{
 		return GetRootAsIMeshNpcModel(_bb, default);
@@ -61,78 +55,5 @@ public struct IMeshNpcModel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetMeshBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetMeshArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IMeshNpcModel> CreateIMeshNpcModel(FlatBufferBuilder builder, ENpcModelType Type = ENpcModelType.Mesh, StringOffset MeshOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMesh(builder, MeshOffset);
-		AddType(builder, Type);
-		return EndIMeshNpcModel(builder);
-	}
-
-	public static void StartIMeshNpcModel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENpcModelType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMesh(FlatBufferBuilder builder, StringOffset meshOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, meshOffset.Value, 0);
-	}
-
-	public static Offset<IMeshNpcModel> EndIMeshNpcModel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMeshNpcModel>(builder.EndTable());
-	}
-
-	public IMeshNpcModelT UnPack()
-	{
-		IMeshNpcModelT meshNpcModelT = new IMeshNpcModelT();
-		UnPackTo(meshNpcModelT);
-		return meshNpcModelT;
-	}
-
-	public void UnPackTo(IMeshNpcModelT _o)
-	{
-		_o.Type = Type;
-		_o.Mesh = Mesh;
-	}
-
-	public static Offset<IMeshNpcModel> Pack(FlatBufferBuilder builder, IMeshNpcModelT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset meshOffset = ((_o.Mesh == null) ? default(StringOffset) : builder.CreateString(_o.Mesh));
-		return CreateIMeshNpcModel(builder, _o.Type, meshOffset);
 	}
 }

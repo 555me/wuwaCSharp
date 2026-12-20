@@ -11,7 +11,7 @@ public sealed class CommitBoardRequest : IMessage<CommitBoardRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BoardEntityIdFieldNumber = 2;
+	public const int BoardEntityIdFieldNumber = 10;
 
 	private long boardEntityId_;
 
@@ -126,7 +126,7 @@ public sealed class CommitBoardRequest : IMessage<CommitBoardRequest>, IMessage,
 	{
 		if (BoardEntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(BoardEntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CommitBoardRequest : IMessage<CommitBoardRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

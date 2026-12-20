@@ -15,13 +15,13 @@ public sealed class MonsterAttributeNotify : IMessage<MonsterAttributeNotify>, I
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 12;
+	public const int IdFieldNumber = 10;
 
 	private long id_;
 
-	public const int AttributesFieldNumber = 14;
+	public const int AttributesFieldNumber = 13;
 
-	private static readonly Codec<int, int> _map_attributes_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 114u);
+	private static readonly Codec<int, int> _map_attributes_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
 
 	private readonly MapField<int, int> attributes_ = new MapField<int, int>();
 
@@ -150,7 +150,7 @@ public sealed class MonsterAttributeNotify : IMessage<MonsterAttributeNotify>, I
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(Id);
 		}
 		attributes_.WriteTo(ref output, _map_attributes_codec);
@@ -211,10 +211,10 @@ public sealed class MonsterAttributeNotify : IMessage<MonsterAttributeNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 80u:
 				Id = input.ReadInt64();
 				break;
-			case 114u:
+			case 106u:
 				attributes_.AddEntriesFrom(ref input, _map_attributes_codec);
 				break;
 			}

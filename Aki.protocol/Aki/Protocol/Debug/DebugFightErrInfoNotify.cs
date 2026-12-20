@@ -11,11 +11,11 @@ public sealed class DebugFightErrInfoNotify : IMessage<DebugFightErrInfoNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int ExtraInfoFieldNumber = 10;
+	public const int ExtraInfoFieldNumber = 13;
 
 	private string extraInfo_ = "";
 
@@ -153,12 +153,12 @@ public sealed class DebugFightErrInfoNotify : IMessage<DebugFightErrInfoNotify>,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ExtraInfo.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)106);
 			output.WriteString(ExtraInfo);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class DebugFightErrInfoNotify : IMessage<DebugFightErrInfoNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 106u:
 				ExtraInfo = input.ReadString();
 				break;
 			}

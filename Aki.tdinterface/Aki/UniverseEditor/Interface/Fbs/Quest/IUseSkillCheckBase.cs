@@ -21,11 +21,6 @@ public struct IUseSkillCheckBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUseSkillCheckBase GetRootAsIUseSkillCheckBase(ByteBuffer _bb)
 	{
 		return GetRootAsIUseSkillCheckBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IUseSkillCheckBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUseSkillCheckBase> CreateIUseSkillCheckBase(FlatBufferBuilder builder, EUseSkillCheckType Type = EUseSkillCheckType.CheckSkillGenre)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIUseSkillCheckBase(builder);
-	}
-
-	public static void StartIUseSkillCheckBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EUseSkillCheckType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IUseSkillCheckBase> EndIUseSkillCheckBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUseSkillCheckBase>(builder.EndTable());
-	}
-
-	public IUseSkillCheckBaseT UnPack()
-	{
-		IUseSkillCheckBaseT useSkillCheckBaseT = new IUseSkillCheckBaseT();
-		UnPackTo(useSkillCheckBaseT);
-		return useSkillCheckBaseT;
-	}
-
-	public void UnPackTo(IUseSkillCheckBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IUseSkillCheckBase> Pack(FlatBufferBuilder builder, IUseSkillCheckBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUseSkillCheckBase(builder, _o.Type);
 	}
 }

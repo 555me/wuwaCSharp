@@ -11,11 +11,11 @@ public sealed class InfrFireAddNotify : IMessage<InfrFireAddNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FireInfoFieldNumber = 14;
+	public const int FireInfoFieldNumber = 7;
 
 	private InfrFirePb fireInfo_;
 
-	public const int AddFieldNumber = 12;
+	public const int AddFieldNumber = 5;
 
 	private int add_;
 
@@ -153,12 +153,12 @@ public sealed class InfrFireAddNotify : IMessage<InfrFireAddNotify>, IMessage, I
 	{
 		if (Add != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Add);
 		}
 		if (fireInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)FireInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class InfrFireAddNotify : IMessage<InfrFireAddNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 40u:
 				Add = input.ReadInt32();
 				break;
-			case 114u:
+			case 58u:
 				if (fireInfo_ == null)
 				{
 					FireInfo = new InfrFirePb();

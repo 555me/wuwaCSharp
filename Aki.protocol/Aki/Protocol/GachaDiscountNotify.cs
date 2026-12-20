@@ -13,13 +13,13 @@ public sealed class GachaDiscountNotify : IMessage<GachaDiscountNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GachaIdFieldNumber = 6;
+	public const int GachaIdFieldNumber = 13;
 
 	private int gachaId_;
 
-	public const int GachaDiscountInfosFieldNumber = 13;
+	public const int GachaDiscountInfosFieldNumber = 1;
 
-	private static readonly FieldCodec<GachaDiscountInfo> _repeated_gachaDiscountInfos_codec = FieldCodec.ForMessage<GachaDiscountInfo>(106u, GachaDiscountInfo.Parser);
+	private static readonly FieldCodec<GachaDiscountInfo> _repeated_gachaDiscountInfos_codec = FieldCodec.ForMessage<GachaDiscountInfo>(10u, GachaDiscountInfo.Parser);
 
 	private readonly RepeatedField<GachaDiscountInfo> gachaDiscountInfos_ = new RepeatedField<GachaDiscountInfo>();
 
@@ -142,12 +142,12 @@ public sealed class GachaDiscountNotify : IMessage<GachaDiscountNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		gachaDiscountInfos_.WriteTo(ref output, _repeated_gachaDiscountInfos_codec);
 		if (GachaId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(GachaId);
 		}
-		gachaDiscountInfos_.WriteTo(ref output, _repeated_gachaDiscountInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class GachaDiscountNotify : IMessage<GachaDiscountNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				GachaId = input.ReadInt32();
-				break;
-			case 106u:
+			case 10u:
 				gachaDiscountInfos_.AddEntriesFrom(ref input, _repeated_gachaDiscountInfos_codec);
+				break;
+			case 104u:
+				GachaId = input.ReadInt32();
 				break;
 			}
 		}

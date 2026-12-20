@@ -3,9 +3,9 @@ using Cysharp.Threading.Tasks;
 
 namespace CSharpScript.Game.Module.Activity.ActivityContent.Pinball.View.Item;
 
-public abstract class PinballItemGridView<TData> : PinballItemView, IGridProxy<TData>
+public abstract class PinballItemGridView<TData> : PinballItemView, IGridProxy<TData>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<TData>, TData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

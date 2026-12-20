@@ -208,6 +208,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 				val2.GetResult();
 				goto IL_0079;
 				IL_0079:
+				commonActivityView.RemoveAllBubbleTimer();
 				GameSettingsDeviceRender.Instance.CancelTemporaryDisableFrameGeneration("CommonActivityView");
 			}
 			catch (Exception exception)
@@ -322,7 +323,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshActivityContent_003Ed__77 : IAsyncStateMachine
+	private struct _003CRefreshActivityContent_003Ed__78 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -360,7 +361,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshActivityContent_003Ed__77>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshActivityContent_003Ed__78>(ref val2, ref this);
 						return;
 					}
 				}
@@ -403,7 +404,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshBg_003Ed__80 : IAsyncStateMachine
+	private struct _003CRefreshBg_003Ed__81 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -449,7 +450,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshBg_003Ed__80>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshBg_003Ed__81>(ref val, ref this);
 						return;
 					}
 				}
@@ -492,7 +493,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshCaptionDecorationTag_003Ed__79 : IAsyncStateMachine
+	private struct _003CRefreshCaptionDecorationTag_003Ed__80 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -579,7 +580,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCaptionDecorationTag_003Ed__79>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCaptionDecorationTag_003Ed__80>(ref val, ref this);
 								return;
 							}
 							goto IL_017e;
@@ -594,7 +595,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCaptionDecorationTag_003Ed__79>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCaptionDecorationTag_003Ed__80>(ref val, ref this);
 					return;
 				}
 				goto IL_01f6;
@@ -638,7 +639,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshSubView_003Ed__81 : IAsyncStateMachine
+	private struct _003CRefreshSubView_003Ed__82 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -721,7 +722,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshSubView_003Ed__81>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshSubView_003Ed__82>(ref val, ref this);
 							return;
 						}
 						goto IL_0120;
@@ -775,7 +776,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshSubView_003Ed__81>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshSubView_003Ed__82>(ref val, ref this);
 						return;
 					}
 					break;
@@ -788,7 +789,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshSubView_003Ed__81>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshSubView_003Ed__82>(ref val, ref this);
 							return;
 						}
 						goto IL_01a0;
@@ -848,7 +849,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshTabPageItem_003Ed__74 : IAsyncStateMachine
+	private struct _003CRefreshTabPageItem_003Ed__75 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -864,29 +865,29 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 
 		private void MoveNext()
 		{
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0261: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0266: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0284: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0286: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0270: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0275: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0140: Expected I4, but got Unknown
-			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			CommonActivityView commonActivityView = _003C_003E4__this;
 			try
@@ -900,7 +901,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_02b8;
+						goto IL_02be;
 					}
 					List<ActivityBaseData> currentShowingActivities = ActivityModel.Instance.GetCurrentShowingActivities();
 					commonActivityView.ActivityDataList = commonActivityView.FilterActivitiesByTabId(currentShowingActivities, tabId);
@@ -964,13 +965,14 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 						}
 					}
 					LogReportController.Instance.LogReport(onClickActivityCategorytab);
+					commonActivityView.RemoveAllBubbleTimer();
 					val2 = commonActivityView.SubViewTabLayout.RefreshByDataAsync(commonActivityView.ActivityDataList);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabPageItem_003Ed__74>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabPageItem_003Ed__75>(ref val, ref this);
 						return;
 					}
 				}
@@ -1001,13 +1003,13 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabPageItem_003Ed__74>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabPageItem_003Ed__75>(ref val, ref this);
 						return;
 					}
-					goto IL_02b8;
+					goto IL_02be;
 				}
 				goto end_IL_000e;
-				IL_02b8:
+				IL_02be:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -1277,6 +1279,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 		EventSystem.Instance.Add(EEventName.ActivityViewRefreshCurrent, (Delegate)new Action<int>(OnActivityViewRefresh));
 		EventSystem.Instance.Add<IReadOnlySet<int>>(EEventName.OnActivityClose, OnActivityUpdate);
 		EventSystem.Instance.Add<IReadOnlySet<int>>(EEventName.OnActivityOpen, OnActivityUpdate);
+		EventSystem.Instance.Add<IReadOnlySet<int>>(EEventName.OnActivityLimitTimeEnd, OnActivityUpdate);
 		EventSystem.Instance.Add(EEventName.PlaySequenceEventByStringParam, (Delegate)new Action<string>(OnPlaySequenceEventByStringParam));
 		EventSystem.Instance.Add<bool, EActivityViewState, bool?>(EEventName.SetActivityViewState, UpdateListShowState);
 		EventSystem.Instance.Add<IReadOnlyList<int>>(EEventName.SetActivityViewCurrency, OnSetActivityViewCurrency);
@@ -1293,6 +1296,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 		EventSystem.Instance.Remove(EEventName.ActivityViewRefreshCurrent, (Delegate)new Action<int>(OnActivityViewRefresh));
 		EventSystem.Instance.Remove<IReadOnlySet<int>>(EEventName.OnActivityClose, OnActivityUpdate);
 		EventSystem.Instance.Remove<IReadOnlySet<int>>(EEventName.OnActivityOpen, OnActivityUpdate);
+		EventSystem.Instance.Remove<IReadOnlySet<int>>(EEventName.OnActivityLimitTimeEnd, OnActivityUpdate);
 		EventSystem.Instance.Remove(EEventName.PlaySequenceEventByStringParam, (Delegate)new Action<string>(OnPlaySequenceEventByStringParam));
 		EventSystem.Instance.Remove<bool, EActivityViewState, bool?>(EEventName.SetActivityViewState, UpdateListShowState);
 		EventSystem.Instance.Remove<IReadOnlyList<int>>(EEventName.SetActivityViewCurrency, OnSetActivityViewCurrency);
@@ -1521,6 +1525,7 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 			RefreshAllBubbleAndCheckTimer();
 		}
 		SubViewTabLayout?.BindScrollValueChange(OnScrollUpdateRedDot);
+		CurrentShowingActivitySubView?.StartTimer();
 		CurrentShowingActivitySubView?.RefreshView();
 		GameSettingsDeviceRender.Instance.TemporaryDisableFrameGeneration("CommonActivityView");
 		IsViewFirstShow = false;
@@ -1860,6 +1865,19 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 		}
 	}
 
+	private void RemoveAllBubbleTimer()
+	{
+		List<ActivityPageSelectContent> list = SubViewTabLayout?.GetGenericLayout()?.GetLayoutItemList();
+		if (list == null)
+		{
+			return;
+		}
+		foreach (ActivityPageSelectContent item in list)
+		{
+			item.RemoveBubbleTimer();
+		}
+	}
+
 	private void OnScrollUpdateRedDot(FVector2D _)
 	{
 		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
@@ -1927,19 +1945,19 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 		UiBlurBehaviour?.ChangeNeedBlurState(state);
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshTabPageItem_003Ed__74))]
+	[AsyncStateMachine(typeof(_003CRefreshTabPageItem_003Ed__75))]
 	private UniTask RefreshTabPageItem(int tabId, bool playSwitchAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshTabPageItem_003Ed__74 obj = default;
+		_003CRefreshTabPageItem_003Ed__75 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.tabId = tabId;
 		obj.playSwitchAnim = playSwitchAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshTabPageItem_003Ed__74>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshTabPageItem_003Ed__75>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1985,18 +2003,18 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshActivityContent_003Ed__77))]
+	[AsyncStateMachine(typeof(_003CRefreshActivityContent_003Ed__78))]
 	private UniTask RefreshActivityContent(bool playSwitchAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshActivityContent_003Ed__77 obj = default;
+		_003CRefreshActivityContent_003Ed__78 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.playSwitchAnim = playSwitchAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshActivityContent_003Ed__77>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshActivityContent_003Ed__78>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2029,49 +2047,49 @@ public class CommonActivityView(UiViewInfo info) : UiViewBase(info)
 		RefreshTabIcon();
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshCaptionDecorationTag_003Ed__79))]
+	[AsyncStateMachine(typeof(_003CRefreshCaptionDecorationTag_003Ed__80))]
 	private UniTask RefreshCaptionDecorationTag(int activityId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshCaptionDecorationTag_003Ed__79 obj = default;
+		_003CRefreshCaptionDecorationTag_003Ed__80 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.activityId = activityId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshCaptionDecorationTag_003Ed__79>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshCaptionDecorationTag_003Ed__80>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshBg_003Ed__80))]
+	[AsyncStateMachine(typeof(_003CRefreshBg_003Ed__81))]
 	private UniTask RefreshBg(ActivityBaseData activityData)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshBg_003Ed__80 obj = default;
+		_003CRefreshBg_003Ed__81 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.activityData = activityData;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshBg_003Ed__80>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshBg_003Ed__81>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshSubView_003Ed__81))]
+	[AsyncStateMachine(typeof(_003CRefreshSubView_003Ed__82))]
 	private UniTask RefreshSubView(ActivityBaseData activityData, bool playSwitchAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshSubView_003Ed__81 obj = default;
+		_003CRefreshSubView_003Ed__82 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.activityData = activityData;
 		obj.playSwitchAnim = playSwitchAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshSubView_003Ed__81>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshSubView_003Ed__82>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

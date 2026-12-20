@@ -180,7 +180,7 @@ public class TsAnimNotifyStateHideMesh : TsAnimNotifyStateBase, IStaticVariableR
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Mesh", meshComp);
 			buffer[1] = ("Anim", animation);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "TsAnimNotifyStateHideMesh Error.", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)6, "TsAnimNotifyStateHideMesh Error.", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		HideMeshParams hideMeshParams = (value[this] = new HideMeshParams(val));

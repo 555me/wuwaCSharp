@@ -51,11 +51,11 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		EffectActor = ActorSystem.Instance.Spawn<BP_CameraEffect_C>(BP_CameraEffect_C.StaticClass(), new FTransformDouble(), (AActor)null);
 		if (EffectActor == null)
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:BP_CameraEffect 创建失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:BP_CameraEffect 创建失败", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:BP_CameraEffect 创建完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:BP_CameraEffect 创建完成", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -78,7 +78,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		CurrentLightId = 0;
 		UserSelectedLightId = 0;
 		CurrentLight = null;
-		Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:已销毁 BP_CameraEffect", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:已销毁 BP_CameraEffect", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public int SelectWind(int windId, int direction, int defaultStrength, bool isDefault)
@@ -86,7 +86,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		CurrentWindId = windId;
 		if (isDefault)
 		{
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:选中默认风向,风力归零", new ReadOnlySpan<(string, object)>(("windId", (object)windId)));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:选中默认风向,风力归零", new ReadOnlySpan<(string, object)>(("windId", (object)windId)));
 			ApplyWind(direction, 0f);
 			return 0;
 		}
@@ -100,7 +100,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		buffer[0] = ("windId", windId);
 		buffer[1] = ("direction", direction);
 		buffer[2] = ("strength", value);
-		instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:选中风向", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:选中风向", (ReadOnlySpan<(string, object)>)buffer);
 		ApplyWind(direction, value);
 		return (int)value;
 	}
@@ -121,7 +121,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 	{
 		if (EffectActor == null || !((UnrealObject)EffectActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:风向写入失败,BP_CameraEffect 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:风向写入失败,BP_CameraEffect 无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (direction.HasValue)
@@ -144,7 +144,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("atmosphereId", atmosphereId);
 			buffer[1] = ("effectType", effectType.ToString());
-			instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:选中无氛围,关闭集群特效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:选中无氛围,关闭集群特效", (ReadOnlySpan<(string, object)>)buffer);
 			CloseClusterEffect();
 			return 0;
 		}
@@ -158,7 +158,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		buffer2[0] = ("atmosphereId", atmosphereId);
 		buffer2[1] = ("effectType", effectType.ToString());
 		buffer2[2] = ("strength", value);
-		instance2.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:选中氛围", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:选中氛围", (ReadOnlySpan<(string, object)>)buffer2);
 		SetClusterEffectDensity(value / 100f);
 		OpenClusterEffect(effectType);
 		return (int)value;
@@ -174,7 +174,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 	{
 		if (EffectActor == null || !((UnrealObject)EffectActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:集群特效开启失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("effectType", (object)effectType.ToString())));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:集群特效开启失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("effectType", (object)effectType.ToString())));
 			return;
 		}
 		if (!Enum.IsDefined(typeof(EPhotoClusterEffectType), effectType))
@@ -183,13 +183,13 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("atmosphereId", CurrentAtmosphereId);
 			buffer[1] = ("effectType", (int)effectType);
-			instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:氛围配表集群特效类型非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:氛围配表集群特效类型非法", (ReadOnlySpan<(string, object)>)buffer);
 			CurrentClusterEffectType = EPhotoClusterEffectType.None;
 			return;
 		}
 		if (CurrentClusterEffectType != EPhotoClusterEffectType.None)
 		{
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:切换前关闭旧集群特效", new ReadOnlySpan<(string, object)>(("oldEffectType", (object)CurrentClusterEffectType.ToString())));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:切换前关闭旧集群特效", new ReadOnlySpan<(string, object)>(("oldEffectType", (object)CurrentClusterEffectType.ToString())));
 			EffectActor.SetNiagaraEffect(0);
 		}
 		EffectActor.SetNiagaraEffect((int)effectType);
@@ -198,7 +198,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("effectType", effectType.ToString());
 		buffer2[1] = ("index", (int)effectType);
-		instance2.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:集群特效已开启", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:集群特效已开启", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private void CloseClusterEffect()
@@ -209,11 +209,11 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 			CurrentClusterEffectType = EPhotoClusterEffectType.None;
 			if (EffectActor == null || !((UnrealObject)EffectActor).IsValid())
 			{
-				Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:集群特效关闭失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("effectType", (object)currentClusterEffectType.ToString())));
+				Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:集群特效关闭失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("effectType", (object)currentClusterEffectType.ToString())));
 				return;
 			}
 			EffectActor.SetNiagaraEffect(0);
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:集群特效已关闭", new ReadOnlySpan<(string, object)>(("effectType", (object)currentClusterEffectType.ToString())));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:集群特效已关闭", new ReadOnlySpan<(string, object)>(("effectType", (object)currentClusterEffectType.ToString())));
 		}
 	}
 
@@ -221,7 +221,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 	{
 		if (EffectActor == null || !((UnrealObject)EffectActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:集群特效密度写入失败,BP_CameraEffect 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:集群特效密度写入失败,BP_CameraEffect 无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -236,7 +236,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		CurrentWeatherId = ((!isDefault) ? weatherId : 0);
 		if (isDefault)
 		{
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:选中默认天气,清空PPV天气DA", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:选中默认天气,清空PPV天气DA", default(ReadOnlySpan<(string, object)>));
 			CancelWeatherLoadTask();
 			ApplyWeatherDA(null);
 			return;
@@ -244,7 +244,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		Nullable config = ConfigWeatherById.GetConfig(weatherId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:天气配表缺失", new ReadOnlySpan<(string, object)>(("weatherId", (object)weatherId)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:天气配表缺失", new ReadOnlySpan<(string, object)>(("weatherId", (object)weatherId)));
 			return;
 		}
 		Weather value = config.Value;
@@ -253,7 +253,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("weatherId", weatherId);
 		buffer[1] = ("daPath", daPath);
-		instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:选中天气", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:选中天气", (ReadOnlySpan<(string, object)>)buffer);
 		CancelWeatherLoadTask();
 		WeatherLoadTask = ResourceSystem.Instance.LoadAsync<UKuroWeatherDataAsset>(daPath, (Action<UKuroWeatherDataAsset, string>)((UKuroWeatherDataAsset? dataAsset, string _) =>
 		{
@@ -264,7 +264,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("weatherId", weatherId);
 				buffer2[1] = ("daPath", daPath);
-				instance2.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:天气DA加载失败", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:天气DA加载失败", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else if (CurrentWeatherId != weatherId)
 			{
@@ -272,7 +272,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("loadedWeatherId", weatherId);
 				buffer3[1] = ("currentWeatherId", CurrentWeatherId);
-				instance3.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:天气DA加载完成但已切走,丢弃", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:天气DA加载完成但已切走,丢弃", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			else
 			{
@@ -294,7 +294,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		}
 		if (EffectActor == null || !((UnrealObject)EffectActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:天气写入失败,BP_CameraEffect 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:天气写入失败,BP_CameraEffect 无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EffectActor.SetPPVWeatherDA(dataAsset);
@@ -306,7 +306,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		{
 			EffectActor.SetPPVPriority(9999999f);
 			IsPPVPriorityApplied = true;
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:PPV优先级已设置", new ReadOnlySpan<(string, object)>(("priority", (object)9999999f)));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:PPV优先级已设置", new ReadOnlySpan<(string, object)>(("priority", (object)9999999f)));
 		}
 	}
 
@@ -325,7 +325,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		CurrentWeatherId = 0;
 		ApplyWeatherDA(null);
 		IsPPVPriorityApplied = false;
-		Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:天气已复位,PPV天气DA已清空", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:天气已复位,PPV天气DA已清空", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void EnterTimeControl()
@@ -335,14 +335,14 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 			BP_GlobalGI_C globalGIActor = GetGlobalGIActor();
 			if (globalGIActor == null)
 			{
-				Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:时间接管失败,BP_GlobalGI 取不到", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:时间接管失败,BP_GlobalGI 取不到", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			PhotoTimeHour = (float)TodDayTime.ConvertToHour(TimeOfDayModel.Instance.GameTime.Second);
 			globalGIActor.bEnableUpdateTimeTick = false;
 			globalGIActor.UpdateTimeOnce(PhotoTimeHour);
 			IsTimeControlEntered = true;
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:已接管时间,关闭GI时间Tick", new ReadOnlySpan<(string, object)>(("hour", (object)PhotoTimeHour)));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:已接管时间,关闭GI时间Tick", new ReadOnlySpan<(string, object)>(("hour", (object)PhotoTimeHour)));
 		}
 	}
 
@@ -351,7 +351,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		BP_GlobalGI_C globalGIActor = GetGlobalGIActor();
 		if (globalGIActor == null)
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:时间写入失败,BP_GlobalGI 取不到", new ReadOnlySpan<(string, object)>(("hour", (object)hour)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:时间写入失败,BP_GlobalGI 取不到", new ReadOnlySpan<(string, object)>(("hour", (object)hour)));
 			return;
 		}
 		PhotoTimeHour = hour;
@@ -376,11 +376,11 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 			BP_GlobalGI_C globalGIActor = GetGlobalGIActor();
 			if (globalGIActor == null)
 			{
-				Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:时间还原失败,BP_GlobalGI 取不到", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:时间还原失败,BP_GlobalGI 取不到", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			globalGIActor.bEnableUpdateTimeTick = true;
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:已交回时间控制权,恢复GI时间Tick", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:已交回时间控制权,恢复GI时间Tick", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -414,7 +414,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		buffer[1] = ("isDefault", data.IsDefault);
 		buffer[2] = ("direction", value);
 		buffer[3] = ("userSelectedLightId", UserSelectedLightId);
-		instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:应用灯光", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:应用灯光", (ReadOnlySpan<(string, object)>)buffer);
 		ApplyCharacterLight(data, value);
 		return (int)value;
 	}
@@ -444,7 +444,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		LightDirectionMap[CurrentLightId] = direction;
 		if (!CurrentLight.HasValue)
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:灯光方向变更失败,尚未选中灯光", new ReadOnlySpan<(string, object)>(("direction", (object)direction)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:灯光方向变更失败,尚未选中灯光", new ReadOnlySpan<(string, object)>(("direction", (object)direction)));
 		}
 		else
 		{
@@ -456,7 +456,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 	{
 		if (EffectActor == null || !((UnrealObject)EffectActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:角色光照写入失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("lightId", (object)data.Id)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:角色光照写入失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("lightId", (object)data.Id)));
 			return;
 		}
 		EffectActor.角色光照方向_水平_ = direction;
@@ -479,7 +479,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
 		if (EffectActor == null || !((UnrealObject)EffectActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:画幅写入失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("frameId", (object)config.Id)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:画幅写入失败,BP_CameraEffect 无效", new ReadOnlySpan<(string, object)>(("frameId", (object)config.Id)));
 			return;
 		}
 		switch ((EPhotoFrameMode)config.Mode)
@@ -508,7 +508,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("frameId", config.Id);
 			buffer[1] = ("mode", config.Mode);
-			instance.Error((ELogModule)228, (ELogAuthor)72, "拍照效果组件:画幅配表 Mode 非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)231, (ELogAuthor)72, "拍照效果组件:画幅配表 Mode 非法", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		}
@@ -542,7 +542,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		buffer2[0] = ("frameId", config.Id);
 		buffer2[1] = ("mode", config.Mode);
 		buffer2[2] = ("usePreviewBlur", usePreviewBlur);
-		instance2.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:画幅已应用", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:画幅已应用", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	public void ResetFrame()
@@ -551,7 +551,7 @@ public class PhotoCameraEffectComponent : PhotoCameraComponentBase
 		{
 			EffectActor.默认();
 			EffectActor.SetParameter();
-			Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照效果组件:画幅已复位", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照效果组件:画幅已复位", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

@@ -9,6 +9,21 @@ public class UeMovementTickController : IStaticVariableResetter
 
 	protected static EMovementManageMode ManageMode;
 
+	private static bool EnabledMovementParallelInternal;
+
+	[StaticVariableRuleIgnore]
+	public static bool EnabledMovementParallel
+	{
+		get
+		{
+			return EnabledMovementParallelInternal;
+		}
+		set
+		{
+			EnabledMovementParallelInternal = value;
+		}
+	}
+
 	static UeMovementTickController()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -57,7 +72,7 @@ public class UeMovementTickController : IStaticVariableResetter
 			return;
 		}
 		PreTickedManagers.Clear();
-		if (!UeTickManageDefine.EnabledNewSkelTickTiming)
+		if (!UeSkeletalTickController.EnabledNewSkelTickTiming)
 		{
 			for (int num = Managers.Count - 1; num >= 0; num--)
 			{
@@ -134,6 +149,7 @@ public class UeMovementTickController : IStaticVariableResetter
 
 	public static void CreateStaticDefaultValue()
 	{
+		EnabledMovementParallelInternal = true;
 		Managers = new List<HashSet<IUeMovementComp>>();
 		PreTickedManagers = new List<IUeMovementComp>();
 		ManageMode = EMovementManageMode.Default;
@@ -141,6 +157,7 @@ public class UeMovementTickController : IStaticVariableResetter
 
 	public static void ResetStaticDefaultValue()
 	{
+		EnabledMovementParallelInternal = false;
 		Managers = null;
 		PreTickedManagers = null;
 		ManageMode = EMovementManageMode.Default;

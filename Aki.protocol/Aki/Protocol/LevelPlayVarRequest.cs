@@ -11,11 +11,11 @@ public sealed class LevelPlayVarRequest : IMessage<LevelPlayVarRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 3;
+	public const int InstIdFieldNumber = 7;
 
 	private int instId_;
 
-	public const int LevelPlayIdFieldNumber = 12;
+	public const int LevelPlayIdFieldNumber = 4;
 
 	private int levelPlayId_;
 
@@ -151,15 +151,15 @@ public sealed class LevelPlayVarRequest : IMessage<LevelPlayVarRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InstId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(InstId);
-		}
 		if (LevelPlayId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(LevelPlayId);
+		}
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class LevelPlayVarRequest : IMessage<LevelPlayVarRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				InstId = input.ReadInt32();
-				break;
-			case 96u:
+			case 32u:
 				LevelPlayId = input.ReadInt32();
+				break;
+			case 56u:
+				InstId = input.ReadInt32();
 				break;
 			}
 		}

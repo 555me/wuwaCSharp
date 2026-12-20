@@ -13,9 +13,9 @@ public sealed class SceneItemStopRequest : IMessage<SceneItemStopRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StopInfosFieldNumber = 6;
+	public const int StopInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<SceneItemStopInfo> _repeated_stopInfos_codec = FieldCodec.ForMessage<SceneItemStopInfo>(50u, SceneItemStopInfo.Parser);
+	private static readonly FieldCodec<SceneItemStopInfo> _repeated_stopInfos_codec = FieldCodec.ForMessage<SceneItemStopInfo>(42u, SceneItemStopInfo.Parser);
 
 	private readonly RepeatedField<SceneItemStopInfo> stopInfos_ = new RepeatedField<SceneItemStopInfo>();
 
@@ -205,7 +205,7 @@ public sealed class SceneItemStopRequest : IMessage<SceneItemStopRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 42u:
 				stopInfos_.AddEntriesFrom(ref input, _repeated_stopInfos_codec);
 				break;
 			case 56u:

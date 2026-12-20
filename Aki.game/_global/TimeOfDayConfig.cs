@@ -79,7 +79,7 @@ public class TimeOfDayConfig : ConfigBase
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		if (!GetConfig().HasValue)
 		{
-			Log.Instance.Error((ELogModule)92, (ELogAuthor)16, "时间流速比未配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)94, (ELogAuthor)16, "时间流速比未配置", default(ReadOnlySpan<(string, object)>));
 			return 0.0;
 		}
 		TimeOfDay value = GetConfig().Value;
@@ -132,7 +132,7 @@ public class TimeOfDayConfig : ConfigBase
 	{
 		if (DayStateMinuteSpanList.Count == 0 && !InitDayStateTimeSpanList())
 		{
-			Log.Instance.Error((ELogModule)92, (ELogAuthor)16, "时间区间配置错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)94, (ELogAuthor)16, "时间区间配置错误", default(ReadOnlySpan<(string, object)>));
 			return ETodDayState.One;
 		}
 		ETodDayState eTodDayState = ETodDayState.One;
@@ -146,7 +146,7 @@ public class TimeOfDayConfig : ConfigBase
 		}
 		if (eTodDayState >= ETodDayState.Count)
 		{
-			Log.Instance.Error((ELogModule)92, (ELogAuthor)16, "时间区间配置超出范围", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)94, (ELogAuthor)16, "时间区间配置超出范围", default(ReadOnlySpan<(string, object)>));
 			return ETodDayState.One;
 		}
 		return eTodDayState;

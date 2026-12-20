@@ -13,9 +13,9 @@ public sealed class FuncOpenNotify : IMessage<FuncOpenNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FuncFieldNumber = 3;
+	public const int FuncFieldNumber = 13;
 
-	private static readonly FieldCodec<Function> _repeated_func_codec = FieldCodec.ForMessage<Function>(26u, Function.Parser);
+	private static readonly FieldCodec<Function> _repeated_func_codec = FieldCodec.ForMessage<Function>(106u, Function.Parser);
 
 	private readonly RepeatedField<Function> func_ = new RepeatedField<Function>();
 
@@ -160,7 +160,7 @@ public sealed class FuncOpenNotify : IMessage<FuncOpenNotify>, IMessage, IEquata
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

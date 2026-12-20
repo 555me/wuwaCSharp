@@ -13,9 +13,9 @@ public sealed class RoleShowListUpdateNotify : IMessage<RoleShowListUpdateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleShowListFieldNumber = 7;
+	public const int RoleShowListFieldNumber = 9;
 
-	private static readonly FieldCodec<RoleShowEntry> _repeated_roleShowList_codec = FieldCodec.ForMessage<RoleShowEntry>(58u, RoleShowEntry.Parser);
+	private static readonly FieldCodec<RoleShowEntry> _repeated_roleShowList_codec = FieldCodec.ForMessage<RoleShowEntry>(74u, RoleShowEntry.Parser);
 
 	private readonly RepeatedField<RoleShowEntry> roleShowList_ = new RepeatedField<RoleShowEntry>();
 
@@ -160,7 +160,7 @@ public sealed class RoleShowListUpdateNotify : IMessage<RoleShowListUpdateNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

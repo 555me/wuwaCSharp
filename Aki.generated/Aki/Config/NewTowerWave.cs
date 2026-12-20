@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct NewTowerWave : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? HandBookBuffCache;
+	private Dictionary<int, IntArray>? HandBookBuffCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -619,13 +618,7 @@ public struct NewTowerWave : IFlatbufferObject
 	{
 		if (HandBookBuffCache == null)
 		{
-			HandBookBuffCache = HandBookBuffIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			HandBookBuffCache = HandBookBuffIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetHandBookBuffFrozenDict()
-	{
-		EnsureHandBookBuffCacheIfNeeded();
-		return HandBookBuffCache;
 	}
 }

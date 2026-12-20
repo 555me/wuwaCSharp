@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.TDConfigMgr.Action;
+using CSharpScript.Game.Camera;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.BattleUi;
 using CSharpScript.Game.Module.LevelLoading;
@@ -20,7 +21,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAwaitEnterRideShare_003Ed__55 : IAsyncStateMachine
+	private struct _003CAwaitEnterRideShare_003Ed__83 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -32,24 +33,24 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 		private void MoveNext()
 		{
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -59,7 +60,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00b0;
+					goto IL_0089;
 				}
 				Awaiter val2;
 				if (num == 1)
@@ -67,25 +68,23 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0123;
+					goto IL_00fc;
 				}
 				ShipTogetherModel instance = ShipTogetherModel.Instance;
 				if (instance != null && instance.RiderSharingState)
 				{
-					AutoPilotModel.Instance.EnterRideSharePromise = new CustomPromise<bool>();
-					EventSystem.Instance.Emit(EEventName.OnMovieMotorRideSharingModeChangeRequest, p1: true, p2: false);
-					val = AutoPilotModel.Instance.EnterRideSharePromise.Promise.GetAwaiter();
+					val = ShipTogetherModel.Instance.RequestMovieRideSharingModeChangeForMotorcycle(enable: true, blackScreen: false).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAwaitEnterRideShare_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAwaitEnterRideShare_003Ed__83>(ref val, ref this);
 						return;
 					}
-					goto IL_00b0;
+					goto IL_0089;
 				}
 				goto end_IL_0007;
-				IL_00b0:
+				IL_0089:
 				if (val.GetResult())
 				{
 					UniTask val3 = TimerSystem.GameplayTimeInstance.Wait(ShipTogetherModel.Instance.MotorSharingRideBlackScreenQuit * 1000f, (Stat)null);
@@ -94,13 +93,13 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAwaitEnterRideShare_003Ed__55>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAwaitEnterRideShare_003Ed__83>(ref val2, ref this);
 						return;
 					}
-					goto IL_0123;
+					goto IL_00fc;
 				}
 				goto end_IL_0007;
-				IL_0123:
+				IL_00fc:
 				val2.GetResult();
 				end_IL_0007:;
 			}
@@ -135,7 +134,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAwaitExitRideShare_003Ed__56 : IAsyncStateMachine
+	private struct _003CAwaitExitRideShare_003Ed__84 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -147,24 +146,24 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 		private void MoveNext()
 		{
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -174,7 +173,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00b0;
+					goto IL_0089;
 				}
 				Awaiter val2;
 				if (num == 1)
@@ -182,25 +181,23 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0123;
+					goto IL_00fc;
 				}
 				ShipTogetherModel instance = ShipTogetherModel.Instance;
 				if (instance != null && instance.RiderSharingState)
 				{
-					AutoPilotModel.Instance.ExitMovieModeWithRideShareQuitPromise = new CustomPromise<bool>();
-					EventSystem.Instance.Emit(EEventName.OnMovieMotorRideSharingModeChangeRequest, p1: false, p2: false);
-					val = AutoPilotModel.Instance.ExitMovieModeWithRideShareQuitPromise.Promise.GetAwaiter();
+					val = ShipTogetherModel.Instance.RequestMovieRideSharingModeChangeForMotorcycle(enable: false, blackScreen: false).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAwaitExitRideShare_003Ed__56>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAwaitExitRideShare_003Ed__84>(ref val, ref this);
 						return;
 					}
-					goto IL_00b0;
+					goto IL_0089;
 				}
 				goto end_IL_0007;
-				IL_00b0:
+				IL_0089:
 				if (val.GetResult())
 				{
 					UniTask val3 = TimerSystem.GameplayTimeInstance.Wait(ShipTogetherModel.Instance.MotorSharingRideBlackScreenQuit * 1000f, (Stat)null);
@@ -209,13 +206,13 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAwaitExitRideShare_003Ed__56>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAwaitExitRideShare_003Ed__84>(ref val2, ref this);
 						return;
 					}
-					goto IL_0123;
+					goto IL_00fc;
 				}
 				goto end_IL_0007;
-				IL_0123:
+				IL_00fc:
 				val2.GetResult();
 				end_IL_0007:;
 			}
@@ -250,7 +247,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAwaitRideShareCamera_003Ed__54 : IAsyncStateMachine
+	private struct _003CAwaitRideShareCamera_003Ed__82 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -260,29 +257,29 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 		private void MoveNext()
 		{
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "播放共乘镜头（开始）", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "播放共乘镜头（开始）", default(ReadOnlySpan<(string, object)>));
 					UniTask val = MovieModeController.Instance.PlaySpecialMovieCamera(ShipTogetherModel.Instance.MotorSharingMovieCameraConfig);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAwaitRideShareCamera_003Ed__54>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAwaitRideShareCamera_003Ed__82>(ref val2, ref this);
 						return;
 					}
 				}
@@ -293,7 +290,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "播放共乘镜头（结束）", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "播放共乘镜头（结束）", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -326,7 +323,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExitMovieMode_003Ed__59 : IAsyncStateMachine
+	private struct _003CExitMovieMode_003Ed__87 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -340,17 +337,17 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 		private void MoveNext()
 		{
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			AutoPilotView CS_0024_003C_003E8__locals5 = _003C_003E4__this;
+			AutoPilotView CS_0024_003C_003E8__locals9 = _003C_003E4__this;
 			try
 			{
 				Awaiter val2;
@@ -358,24 +355,30 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 				{
 					ExitMovieModeParams exitMovieModeParams = new ExitMovieModeParams
 					{
-						BlendTime = (blendTime ?? CS_0024_003C_003E8__locals5.ExitMovieModeConfigTime),
-						BlackFadeInTime = CS_0024_003C_003E8__locals5.ExitMovieModeConfigTime
+						BlendTime = (blendTime ?? CS_0024_003C_003E8__locals9.ExitMovieModeConfigTime)
 					};
-					exitMovieModeParams.AfterBlackFadeInCallbackAsync = CS_0024_003C_003E8__locals5.AwaitExitRideShare;
+					if (!CS_0024_003C_003E8__locals9.IsEscortFly)
+					{
+						exitMovieModeParams.BlackFadeInTime = CS_0024_003C_003E8__locals9.ExitMovieModeConfigTime;
+						exitMovieModeParams.AfterBlackFadeInCallbackAsync = CS_0024_003C_003E8__locals9.AwaitExitRideShare;
+					}
 					UniTask val = MovieModeController.Instance.ExitMovieMode(exitMovieModeParams, (bool success) =>
 					{
-						if (success)
+						if (CS_0024_003C_003E8__locals9.CanUpdateMovieModeUi() && success)
 						{
-							CS_0024_003C_003E8__locals5.UpdateMovieBtnProgress(0f);
-							BattleUiModel.Instance?.ChildViewData?.SetChildrenVisible(EBattleUiVisibleReason.AutoPilot, new List<EBattleUiChild>
+							CS_0024_003C_003E8__locals9.UpdateMovieBtnProgress(0f);
+							if (!CS_0024_003C_003E8__locals9.IsEscortFly & success)
 							{
-								EBattleUiChild.MiniMap,
-								EBattleUiChild.MotorcycleControlTop,
-								EBattleUiChild.MotorcycleControlHud
-							}, bVisible: true);
-							EventSystem.Instance.Emit(EEventName.OnAutoPilotTrackMarkVisibleChanged, p1: true);
-							AutoPilotModel.Instance?.SetIsInMovieMode(value: false);
-							CS_0024_003C_003E8__locals5.RefreshUiByIsInMovieMode();
+								BattleUiModel.Instance?.ChildViewData?.SetChildrenVisible(EBattleUiVisibleReason.AutoPilot, new List<EBattleUiChild>
+								{
+									EBattleUiChild.MiniMap,
+									EBattleUiChild.MotorcycleControlTop,
+									EBattleUiChild.MotorcycleControlHud
+								}, bVisible: true);
+								EventSystem.Instance.Emit(EEventName.OnAutoPilotTrackMarkVisibleChanged, p1: true);
+							}
+							CS_0024_003C_003E8__locals9.IsInMovieMode = false;
+							CS_0024_003C_003E8__locals9.RefreshUiByIsInMovieMode();
 							EventSystem.Instance.Emit(EEventName.RefreshCursor);
 						}
 					});
@@ -384,7 +387,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitMovieMode_003Ed__59>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitMovieMode_003Ed__87>(ref val2, ref this);
 						return;
 					}
 				}
@@ -427,7 +430,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHandleClickExitBtn_003Ed__45 : IAsyncStateMachine
+	private struct _003CHandleClickExitBtn_003Ed__73 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -442,13 +445,13 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AutoPilotView autoPilotView = _003C_003E4__this;
 			try
@@ -461,8 +464,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					num = (_003C_003E1__state = -1);
 					goto IL_0082;
 				}
-				AutoPilotModel instance = AutoPilotModel.Instance;
-				if (instance != null && instance.GetIsInMovieMode())
+				if (autoPilotView.IsInMovieMode || autoPilotView.EscortFlyMovieRequested)
 				{
 					UniTask val2 = autoPilotView.ExitMovieMode();
 					val = val2.GetAwaiter();
@@ -470,12 +472,19 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleClickExitBtn_003Ed__45>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleClickExitBtn_003Ed__73>(ref val, ref this);
 						return;
 					}
 					goto IL_0082;
 				}
-				UniTaskExtensions.Forget(AutoPilotController.Instance.ExitAutoPilot("OnClickExitBtn"));
+				if (autoPilotView.IsEscortFly)
+				{
+					autoPilotView.EscortFlyRequestExit?.Invoke();
+				}
+				else
+				{
+					UniTaskExtensions.Forget(AutoPilotController.Instance.ExitAutoPilot("OnClickExitBtn"));
+				}
 				goto end_IL_000e;
 				IL_0082:
 				val.GetResult();
@@ -512,7 +521,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHandleMovieModeHideUiChange_003Ed__75 : IAsyncStateMachine
+	private struct _003CHandleMovieModeHideUiChange_003Ed__103 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -526,15 +535,15 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 		private void MoveNext()
 		{
-			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AutoPilotView autoPilotView = _003C_003E4__this;
 			try
@@ -545,58 +554,54 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_013d;
+					goto IL_0147;
 				}
-				if (autoPilotView.IsMovieModeHideUi != isHide)
+				if (autoPilotView.CanUpdateMovieModeUi() && (autoPilotView.IsMovieModeHideUi != isHide || !autoPilotView.IsInMovieMode))
 				{
-					goto IL_003a;
-				}
-				AutoPilotModel instance = AutoPilotModel.Instance;
-				if (instance == null || !instance.GetIsInMovieMode())
-				{
-					goto IL_003a;
-				}
-				goto end_IL_000e;
-				IL_003a:
-				autoPilotView.IsMovieModeHideUi = isHide;
-				EventSystem.Instance.Emit(EEventName.RefreshCursor);
-				BattleUiModel.Instance?.ChildViewData?.SetChildrenVisible(EBattleUiVisibleReason.AutoPilot, new List<EBattleUiChild> { EBattleUiChild.MotorcycleControlTop }, !isHide);
-				UUIItem? rootItem = autoPilotView.RootItem;
-				float num2 = ((rootItem != null) ? rootItem.GetAlpha() : 0f);
-				if (isHide)
-				{
-					if (num2 > 0f)
+					autoPilotView.IsMovieModeHideUi = isHide;
+					EventSystem.Instance.Emit(EEventName.RefreshCursor);
+					if (!autoPilotView.IsEscortFly)
 					{
-						UUIItem? rootItem2 = autoPilotView.RootItem;
-						if (rootItem2 != null)
-						{
-							rootItem2.PlayUIItemAlphaTween(1f, 0f, AutoPilotDefine.MOVIEMODE_UIVISIBLE_ANIM_TIME);
-						}
-						UniTask val2 = TimerSystem.GameplayTimeInstance.Wait(AutoPilotDefine.MOVIEMODE_UIVISIBLE_ANIM_TIME * 1000f, (Stat)null);
-						val = val2.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleMovieModeHideUiChange_003Ed__75>(ref val, ref this);
-							return;
-						}
-						goto IL_013d;
+						BattleUiModel.Instance?.ChildViewData?.SetChildrenVisible(EBattleUiVisibleReason.AutoPilot, new List<EBattleUiChild> { EBattleUiChild.MotorcycleControlTop }, !isHide);
 					}
-					goto IL_0144;
-				}
-				autoPilotView.RefreshUiByIsMovieModeHideUi();
-				UUIItem? rootItem3 = autoPilotView.RootItem;
-				if (rootItem3 != null)
-				{
-					rootItem3.PlayUIItemAlphaTween(0f, 1f, AutoPilotDefine.MOVIEMODE_UIVISIBLE_ANIM_TIME);
+					UUIItem? rootItem = autoPilotView.RootItem;
+					float num2 = ((rootItem != null) ? rootItem.GetAlpha() : 0f);
+					if (isHide)
+					{
+						if (num2 > 0f)
+						{
+							UUIItem? rootItem2 = autoPilotView.RootItem;
+							if (rootItem2 != null)
+							{
+								rootItem2.PlayUIItemAlphaTween(1f, 0f, AutoPilotDefine.MOVIEMODE_UIVISIBLE_ANIM_TIME);
+							}
+							UniTask val2 = TimerSystem.GameplayTimeInstance.Wait(AutoPilotDefine.MOVIEMODE_UIVISIBLE_ANIM_TIME * 1000f, (Stat)null);
+							val = val2.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleMovieModeHideUiChange_003Ed__103>(ref val, ref this);
+								return;
+							}
+							goto IL_0147;
+						}
+						goto IL_014e;
+					}
+					autoPilotView.RefreshUiByIsMovieModeHideUi();
+					UUIItem? rootItem3 = autoPilotView.RootItem;
+					if (rootItem3 != null)
+					{
+						rootItem3.PlayUIItemAlphaTween(0f, 1f, AutoPilotDefine.MOVIEMODE_UIVISIBLE_ANIM_TIME);
+					}
 				}
 				goto end_IL_000e;
-				IL_013d:
-				val.GetResult();
-				goto IL_0144;
-				IL_0144:
+				IL_014e:
 				autoPilotView.RefreshUiByIsMovieModeHideUi();
+				goto end_IL_000e;
+				IL_0147:
+				val.GetResult();
+				goto IL_014e;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -630,7 +635,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__22 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__50 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -642,41 +647,46 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 		private void MoveNext()
 		{
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AutoPilotView autoPilotView = _003C_003E4__this;
 			try
 			{
-				Awaiter val2;
-				if (num != 0)
+				Awaiter val;
+				if (num == 0)
 				{
-					autoPilotView.AutoPilotStateView = new AutoPilotStateView();
-					UniTask val = autoPilotView.AutoPilotStateView.CreateByResourceIdAsync(AutoPilotDefine.EAutoPilotResourceId.AutoPilotState.ToEnumString(), autoPilotView.RootItem);
-					val2 = val.GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__22>(ref val2, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val2 = _003C_003Eu__1;
+					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
+					goto IL_008f;
 				}
-				val2.GetResult();
+				if (!autoPilotView.IsEscortFly)
+				{
+					autoPilotView.AutoPilotStateView = new AutoPilotStateView();
+					UniTask val2 = autoPilotView.AutoPilotStateView.CreateByResourceIdAsync(AutoPilotDefine.EAutoPilotResourceId.AutoPilotState.ToEnumString(), autoPilotView.RootItem);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__50>(ref val, ref this);
+						return;
+					}
+					goto IL_008f;
+				}
+				goto end_IL_000e;
+				IL_008f:
+				val.GetResult();
 				autoPilotView.AddChild(autoPilotView.AutoPilotStateView);
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -709,7 +719,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenRideShareView_003Ed__52 : IAsyncStateMachine
+	private struct _003COpenRideShareView_003Ed__80 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -767,7 +777,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareView_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareView_003Ed__80>(ref val, ref this);
 						return;
 					}
 					goto IL_00c8;
@@ -796,7 +806,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareView_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareView_003Ed__80>(ref val, ref this);
 						return;
 					}
 					goto IL_0196;
@@ -808,7 +818,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareView_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareView_003Ed__80>(ref val, ref this);
 						return;
 					}
 					goto IL_0127;
@@ -849,7 +859,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenRideShareViewWithRequest_003Ed__51 : IAsyncStateMachine
+	private struct _003COpenRideShareViewWithRequest_003Ed__79 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -912,7 +922,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__79>(ref val, ref this);
 						return;
 					}
 					goto IL_00b3;
@@ -946,7 +956,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__79>(ref val, ref this);
 						return;
 					}
 					goto IL_0112;
@@ -958,7 +968,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__79>(ref val, ref this);
 						return;
 					}
 					break;
@@ -970,7 +980,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenRideShareViewWithRequest_003Ed__79>(ref val, ref this);
 						return;
 					}
 					goto IL_0171;
@@ -1007,6 +1017,24 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 		}
 	}
 
+	private bool EscortFlyClosed;
+
+	private bool EscortFlyEventsRegistered;
+
+	private string EscortFlyInputKey = string.Empty;
+
+	private Action? EscortFlyRequestExit;
+
+	private Action? EscortFlyDestroyed;
+
+	private EntityHandle? EscortFlyMovieTarget;
+
+	private IReadOnlyList<string> EscortFlyMovieRowNames = Array.Empty<string>();
+
+	public bool EscortFlyMovieRequested;
+
+	public bool EscortFlyMovieActive;
+
 	private AutoPilotStateView? AutoPilotStateView;
 
 	private int TickId = -1;
@@ -1038,6 +1066,57 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 	private bool IsCanShowMovieBtnInner;
 
 	private bool IsCanShowSkipBtnInner;
+
+	protected bool IsEscortFly { get; private set; }
+
+	protected bool IsInMovieMode
+	{
+		get
+		{
+			if (!IsEscortFly)
+			{
+				return AutoPilotModel.Instance?.GetIsInMovieMode() ?? false;
+			}
+			return EscortFlyMovieActive;
+		}
+		private set
+		{
+			if (IsEscortFly)
+			{
+				EscortFlyMovieActive = value;
+				EscortFlyMovieRequested = value;
+			}
+			else
+			{
+				AutoPilotModel.Instance?.SetIsInMovieMode(value);
+			}
+		}
+	}
+
+	private IReadOnlyList<string> MovieCameraRowNames
+	{
+		get
+		{
+			if (!IsEscortFly)
+			{
+				return AutoPilotModel.Instance.MovieModeCameraRowNameArray;
+			}
+			return EscortFlyMovieRowNames;
+		}
+	}
+
+	public bool HasEscortFlyExitButton
+	{
+		get
+		{
+			UUIButtonComponent? exitBtn = ExitBtn;
+			if (exitBtn == null)
+			{
+				return false;
+			}
+			return ((UnrealObject)exitBtn).IsValid();
+		}
+	}
 
 	private bool IsCanShowMovieBtn
 	{
@@ -1075,40 +1154,203 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__22))]
+	private bool CanUpdateMovieModeUi()
+	{
+		if (!EscortFlyClosed && !IsDestroyOrDestroying)
+		{
+			return !IsPendingDestroy;
+		}
+		return false;
+	}
+
+	public void ConfigureEscortFly(string inputKey, EntityHandle movieTarget, IReadOnlyList<string> movieRowNames, Action requestExit, Action onDestroyed)
+	{
+		IsEscortFly = true;
+		EscortFlyInputKey = inputKey;
+		EscortFlyMovieTarget = movieTarget;
+		EscortFlyMovieRowNames = movieRowNames;
+		EscortFlyRequestExit = requestExit;
+		EscortFlyDestroyed = onDestroyed;
+	}
+
+	public void PlayEscortFlyNodeMovieCamera(IEnterMovieCameraType movieCamera)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Expected I4, but got Unknown
+		if (!IsEscortFly || EscortFlyClosed || !IsInMovieMode)
+		{
+			return;
+		}
+		EMovieCameraType type = movieCamera.Type;
+		switch ((int)type)
+		{
+		case 0:
+		{
+			IEnterCommonMovieCamera val3 = (IEnterCommonMovieCamera)(object)((movieCamera is IEnterCommonMovieCamera) ? movieCamera : null);
+			if (val3 != null)
+			{
+				CameraModel.Instance.MainModel.PlayMovieCamera(val3.RowName, val3.SpecElementIndex ?? (-1), null, EscortFlyMovieTarget);
+			}
+			break;
+		}
+		case 1:
+		{
+			IEnterSpecMovieCamera val2 = (IEnterSpecMovieCamera)(object)((movieCamera is IEnterSpecMovieCamera) ? movieCamera : null);
+			if (val2 != null)
+			{
+				CameraModel.Instance.MainModel.PlaySpecialMovieCamera(val2.RowName, null, EscortFlyMovieTarget);
+			}
+			break;
+		}
+		case 2:
+		{
+			IEnterRandomMovieCamera val = (IEnterRandomMovieCamera)(object)((movieCamera is IEnterRandomMovieCamera) ? movieCamera : null);
+			if (val != null)
+			{
+				string randomItem = MathUtils.Instance.GetRandomItem<string>((IReadOnlyList<string>)val.RowNames);
+				if (!string.IsNullOrWhiteSpace(randomItem))
+				{
+					CameraModel.Instance.MainModel.PlayMovieCamera(randomItem, -1, null, EscortFlyMovieTarget);
+				}
+			}
+			break;
+		}
+		}
+	}
+
+	public void CloseEscortFly()
+	{
+		BattleUiModel.Instance?.SetBattleUiAlpha(1f);
+		EscortFlyClosed = true;
+		ClearEscortFlyMovieState();
+		EscortFlyRequestExit = null;
+		EscortFlyDestroyed = null;
+		RemoveEscortFlyEvents();
+		SetUiActive(visibility: false);
+		if (!IsDestroyOrDestroying && !IsPendingDestroy)
+		{
+			Destroy();
+		}
+	}
+
+	private void RemoveEscortFlyEvents()
+	{
+		if (EscortFlyEventsRegistered)
+		{
+			EscortFlyEventsRegistered = false;
+			EventSystem.Instance.Remove<IMovieModeAspectOffset>(EEventName.MovieModeAspectOffsetUpdate, OnAspectOffsetUpdate);
+			EventSystem.Instance.Remove<bool>(EEventName.MovieModeHideUiChange, OnMovieModeHideUiChange);
+			InputManager.Instance.RemoveLockShortcutKeyReason(EscortFlyInputKey);
+			InputExtraShowCursorCenter.Instance.UnRegisterExtraRefreshData(EscortFlyInputKey);
+			EventSystem.Instance.Emit(EEventName.RefreshCursor);
+		}
+	}
+
+	private void AddEscortFlyEvents()
+	{
+		EscortFlyEventsRegistered = true;
+		EventSystem.Instance.Add<IMovieModeAspectOffset>(EEventName.MovieModeAspectOffsetUpdate, OnAspectOffsetUpdate);
+		EventSystem.Instance.Add<bool>(EEventName.MovieModeHideUiChange, OnMovieModeHideUiChange);
+		InputManager.Instance.RegisterLockShortcutKeyReason(EscortFlyInputKey, LockShortCutKeyDelegate);
+		InputExtraShowCursorCenter.Instance.RegisterExtraRefreshData(EscortFlyInputKey, this);
+		EventSystem.Instance.Emit(EEventName.RefreshCursor);
+	}
+
+	private void OnEscortFlyDestroyed()
+	{
+		Action? escortFlyDestroyed = EscortFlyDestroyed;
+		EscortFlyDestroyed = null;
+		EscortFlyRequestExit = null;
+		escortFlyDestroyed?.Invoke();
+		EscortFlyClosed = true;
+		ClearEscortFlyMovieState();
+		RemoveEscortFlyEvents();
+		BattleUiModel.Instance?.SetBattleUiAlpha(1f);
+	}
+
+	private void ClearEscortFlyMovieState()
+	{
+		EscortFlyMovieTarget = null;
+		EscortFlyMovieRowNames = Array.Empty<string>();
+		EscortFlyMovieRequested = false;
+		EscortFlyMovieActive = false;
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__50))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__22 obj = default;
+		_003COnBeforeStartAsync_003Ed__50 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__50>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnStart()
 	{
-		AddTick();
-		InitUi();
-		RefreshUiVisible();
-		AddEvents();
+		if (!EscortFlyClosed)
+		{
+			if (!IsEscortFly)
+			{
+				AddTick();
+			}
+			InitUi();
+			RefreshUiVisible();
+			AddEvents();
+		}
 	}
 
 	protected virtual void InitUi()
 	{
-		InitSkipBtn();
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		InitExitBtn();
 		InitMovieBtn();
-		InitRideShareBtn();
 		InitPhotoBtn();
-		EventSystem.Instance.Emit(EEventName.OnAutoPilotTrackMarkVisibleChanged, p1: true);
+		if (IsEscortFly)
+		{
+			UUIButtonComponent? button = GetButton(GetSkipBtnCompId());
+			if (button != null)
+			{
+				UUIItem val = ((ULGUIBehaviour)button).RootUIComp.Get();
+				if (val != null)
+				{
+					val.SetUIActive(false);
+				}
+			}
+			UUIButtonComponent? button2 = GetButton(GetRideShareBtnCompId());
+			if (button2 != null)
+			{
+				UUIItem val2 = ((ULGUIBehaviour)button2).RootUIComp.Get();
+				if (val2 != null)
+				{
+					val2.SetUIActive(false);
+				}
+			}
+		}
+		else
+		{
+			InitSkipBtn();
+			InitRideShareBtn();
+			EventSystem.Instance.Emit(EEventName.OnAutoPilotTrackMarkVisibleChanged, p1: true);
+		}
 	}
 
 	private void AddEvents()
 	{
+		if (IsEscortFly)
+		{
+			AddEscortFlyEvents();
+			return;
+		}
 		InputManager.Instance.RegisterLockShortcutKeyReason("AutoPilotView", LockShortCutKeyDelegate);
 		if (AutoPilotModel.Instance.IsAllowExitByMove)
 		{
@@ -1237,16 +1479,23 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	protected override void OnBeforeShow()
 	{
-		if (TickId != -1)
+		if (!IsEscortFly)
 		{
-			TickSystem.Instance.Resume(TickId);
+			if (TickId != -1)
+			{
+				TickSystem.Instance.Resume(TickId);
+			}
+			UpdateRideShareProgress(0f);
 		}
-		UpdateRideShareProgress(0f);
 	}
 
 	protected override void OnAfterHide()
 	{
-		if (TickId != -1)
+		if (IsEscortFly)
+		{
+			EventSystem.Instance.Emit(EEventName.RefreshCursor);
+		}
+		else if (TickId != -1)
 		{
 			TickSystem.Instance.Pause(TickId);
 		}
@@ -1276,17 +1525,17 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 		UniTaskExtensions.Forget(HandleClickExitBtn());
 	}
 
-	[AsyncStateMachine(typeof(_003CHandleClickExitBtn_003Ed__45))]
+	[AsyncStateMachine(typeof(_003CHandleClickExitBtn_003Ed__73))]
 	private UniTask HandleClickExitBtn()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHandleClickExitBtn_003Ed__45 obj = default;
+		_003CHandleClickExitBtn_003Ed__73 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHandleClickExitBtn_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHandleClickExitBtn_003Ed__73>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1297,9 +1546,8 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	private void OnPointUpMovieBtn()
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		AutoPilotModel instance = AutoPilotModel.Instance;
-		if (instance == null || !instance.GetIsInMovieMode())
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsInMovieMode)
 		{
 			UniTaskExtensions.Forget(ExitMovieMode());
 		}
@@ -1331,31 +1579,31 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COpenRideShareViewWithRequest_003Ed__51))]
+	[AsyncStateMachine(typeof(_003COpenRideShareViewWithRequest_003Ed__79))]
 	private UniTask OpenRideShareViewWithRequest()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenRideShareViewWithRequest_003Ed__51 obj = default;
+		_003COpenRideShareViewWithRequest_003Ed__79 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenRideShareViewWithRequest_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenRideShareViewWithRequest_003Ed__79>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenRideShareView_003Ed__52))]
+	[AsyncStateMachine(typeof(_003COpenRideShareView_003Ed__80))]
 	private UniTask OpenRideShareView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenRideShareView_003Ed__52 obj = default;
+		_003COpenRideShareView_003Ed__80 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenRideShareView_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenRideShareView_003Ed__80>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1371,42 +1619,42 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CAwaitRideShareCamera_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CAwaitRideShareCamera_003Ed__82))]
 	private UniTask AwaitRideShareCamera()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CAwaitRideShareCamera_003Ed__54 obj = default;
+		_003CAwaitRideShareCamera_003Ed__82 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAwaitRideShareCamera_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAwaitRideShareCamera_003Ed__82>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CAwaitEnterRideShare_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CAwaitEnterRideShare_003Ed__83))]
 	private UniTask AwaitEnterRideShare()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CAwaitEnterRideShare_003Ed__55 obj = default;
+		_003CAwaitEnterRideShare_003Ed__83 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAwaitEnterRideShare_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAwaitEnterRideShare_003Ed__83>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CAwaitExitRideShare_003Ed__56))]
+	[AsyncStateMachine(typeof(_003CAwaitExitRideShare_003Ed__84))]
 	private UniTask AwaitExitRideShare()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CAwaitExitRideShare_003Ed__56 obj = default;
+		_003CAwaitExitRideShare_003Ed__84 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAwaitExitRideShare_003Ed__56>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAwaitExitRideShare_003Ed__84>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1427,24 +1675,25 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	public void EnterMovieMode()
 	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Expected Obj, but got Unknown
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Expected Obj, but got Unknown
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		string randomItem = MathUtils.Instance.GetRandomItem<string>((IReadOnlyList<string>)AutoPilotModel.Instance.MovieModeCameraRowNameArray);
-		if (randomItem == null)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Expected Obj, but got Unknown
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Expected Obj, but got Unknown
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		IReadOnlyList<string> movieCameraRowNames = MovieCameraRowNames;
+		string text = ((movieCameraRowNames.Count > 0) ? MathUtils.Instance.GetRandomItem<string>(movieCameraRowNames) : null);
+		if (string.IsNullOrWhiteSpace(text))
 		{
-			Log.Instance.Error((ELogModule)305, (ELogAuthor)88, "EnterMovieMode: rowName is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)308, (ELogAuthor)88, "EnterMovieMode: rowName is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IEnterCommonMovieCamera movieCameraType = new IEnterCommonMovieCamera
 		{
 			Type = (EMovieCameraType)0,
-			RowName = randomItem
+			RowName = text
 		};
 		IMovieCameraConfig movieCameraConfig = new IMovieCameraConfig
 		{
@@ -1453,42 +1702,54 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 		EnterMovieModeParams enterMovieModeParams = new EnterMovieModeParams();
 		enterMovieModeParams.BlendTime = EnterMovieModeConfigTime;
 		enterMovieModeParams.MovieCameraConfig = movieCameraConfig;
+		enterMovieModeParams.FollowTarget = (IsEscortFly ? EscortFlyMovieTarget : null);
 		enterMovieModeParams.Parent = this;
 		enterMovieModeParams.UiLayer = ELayerType.Pop;
 		enterMovieModeParams.AdaptUiLayers = new ELayerType[1] { ELayerType.Normal };
 		enterMovieModeParams.IsIgnoreUiLayerVisible = true;
 		enterMovieModeParams.IsNeedMovieModeUi = true;
 		EnterMovieModeParams param = enterMovieModeParams;
+		if (IsEscortFly)
+		{
+			EscortFlyMovieRequested = true;
+		}
 		UniTaskExtensions.Forget(MovieModeController.Instance.EnterMovieMode(param, (bool success) =>
 		{
+			if (IsEscortFly && !success)
+			{
+				IsInMovieMode = false;
+			}
 			if (success)
 			{
 				BattleUiModel.Instance?.SetBattleUiAlpha(1f);
-				BattleUiModel.Instance?.ChildViewData?.SetChildrenVisible(EBattleUiVisibleReason.AutoPilot, new List<EBattleUiChild>
+				if (!IsEscortFly)
 				{
-					EBattleUiChild.MiniMap,
-					EBattleUiChild.MotorcycleControlHud
-				}, bVisible: false);
-				EventSystem.Instance.Emit(EEventName.OnAutoPilotTrackMarkVisibleChanged, p1: false);
-				AutoPilotModel.Instance?.SetIsInMovieMode(value: true);
+					BattleUiModel.Instance?.ChildViewData?.SetChildrenVisible(EBattleUiVisibleReason.AutoPilot, new List<EBattleUiChild>
+					{
+						EBattleUiChild.MiniMap,
+						EBattleUiChild.MotorcycleControlHud
+					}, bVisible: false);
+					EventSystem.Instance.Emit(EEventName.OnAutoPilotTrackMarkVisibleChanged, p1: false);
+				}
+				IsInMovieMode = true;
 				RefreshUiByIsInMovieMode();
 				EventSystem.Instance.Emit(EEventName.RefreshCursor);
 			}
 		}));
 	}
 
-	[AsyncStateMachine(typeof(_003CExitMovieMode_003Ed__59))]
+	[AsyncStateMachine(typeof(_003CExitMovieMode_003Ed__87))]
 	public UniTask ExitMovieMode(float? blendTime = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CExitMovieMode_003Ed__59 obj = default;
+		_003CExitMovieMode_003Ed__87 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.blendTime = blendTime;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExitMovieMode_003Ed__59>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExitMovieMode_003Ed__87>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1536,16 +1797,15 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	private void RefreshMovieBtnVisible()
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		bool isInMovieMode = AutoPilotModel.Instance.GetIsInMovieMode();
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		UUIButtonComponent? movieBtn = MovieBtn;
 		if (movieBtn != null)
 		{
 			UUIItem val = ((ULGUIBehaviour)movieBtn).RootUIComp.Get();
 			if (val != null)
 			{
-				val.SetUIActive(IsCanShowMovieBtn && !isInMovieMode);
+				val.SetUIActive((IsEscortFly ? (!EscortFlyClosed) : IsCanShowMovieBtn) && !IsInMovieMode);
 			}
 		}
 	}
@@ -1597,9 +1857,9 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	private void RefreshRideShareBtnVisible()
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		bool uIActive = AutoPilotModel.Instance.GetIsInMovieMode() && !IsMovieModeHideUi;
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		bool uIActive = !IsEscortFly && IsInMovieMode && !IsMovieModeHideUi;
 		UUIButtonComponent? rideShareBtn = RideShareBtn;
 		if (rideShareBtn != null)
 		{
@@ -1613,8 +1873,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	private void RefreshAutoPilotStateViewVisible()
 	{
-		bool isInMovieMode = AutoPilotModel.Instance.GetIsInMovieMode();
-		AutoPilotStateView?.SetUiActive(!isInMovieMode);
+		AutoPilotStateView?.SetUiActive(!IsInMovieMode);
 	}
 
 	protected virtual void RefreshUiVisible()
@@ -1643,7 +1902,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	private bool LockShortCutKeyDelegate(string actionName, InputDistributeDefine.EActionType actionType)
 	{
-		if (AutoPilotModel.Instance.GetIsInMovieMode())
+		if (IsInMovieMode)
 		{
 			return true;
 		}
@@ -1661,7 +1920,7 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	private void OnAspectOffsetUpdate(IMovieModeAspectOffset aspectOffset)
 	{
-		if (!AutoPilotModel.Instance.GetIsInMovieMode())
+		if (!IsInMovieMode)
 		{
 			UpdateMovieBtnProgress(aspectOffset.Progress);
 			UUIItem? rootItem = RootItem;
@@ -1679,18 +1938,18 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 		UniTaskExtensions.Forget(HandleMovieModeHideUiChange(isHide));
 	}
 
-	[AsyncStateMachine(typeof(_003CHandleMovieModeHideUiChange_003Ed__75))]
+	[AsyncStateMachine(typeof(_003CHandleMovieModeHideUiChange_003Ed__103))]
 	private UniTask HandleMovieModeHideUiChange(bool isHide)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CHandleMovieModeHideUiChange_003Ed__75 obj = default;
+		_003CHandleMovieModeHideUiChange_003Ed__103 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isHide = isHide;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHandleMovieModeHideUiChange_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHandleMovieModeHideUiChange_003Ed__103>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1743,9 +2002,17 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	public bool IsShowCursor()
 	{
+		if (IsEscortFly && EscortFlyClosed)
+		{
+			return false;
+		}
 		if (InputDistributeModel.Instance.GetNotAllowFightInputViewNameSet().Count > 0)
 		{
 			return true;
+		}
+		if (IsEscortFly)
+		{
+			return false;
 		}
 		if (AutoPilotModel.Instance.GetIsInMovieMode())
 		{
@@ -1774,6 +2041,11 @@ public abstract class AutoPilotView : UiPanelBase, IExtraShowCursor
 
 	protected override void OnBeforeDestroy()
 	{
+		if (IsEscortFly)
+		{
+			OnEscortFlyDestroyed();
+			return;
+		}
 		BattleUiModel.Instance.SetBattleUiAlpha(1f);
 		MovieModeModel.Instance?.UnFreezeUi("EnterRideShareMode");
 		RemoveTick();

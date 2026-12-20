@@ -11,7 +11,7 @@ public sealed class H5CircumFluenceActivityDataNotify : IMessage<H5CircumFluence
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityDataFieldNumber = 4;
+	public const int ActivityDataFieldNumber = 11;
 
 	private H5CircumFluenceActivityData activityData_;
 
@@ -126,7 +126,7 @@ public sealed class H5CircumFluenceActivityDataNotify : IMessage<H5CircumFluence
 	{
 		if (activityData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)ActivityData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class H5CircumFluenceActivityDataNotify : IMessage<H5CircumFluence
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

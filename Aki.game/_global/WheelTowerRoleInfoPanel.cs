@@ -15,7 +15,7 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__7 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -64,7 +64,7 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__7>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__11>(ref val2, ref this);
 						return;
 					}
 				}
@@ -117,9 +117,11 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 
 	private int RoleId;
 
+	public bool IsBurnMode { get; set; }
+
 	protected override void OnRegisterComponent()
 	{
-		int num = 22;
+		int num = 24;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -167,6 +169,10 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 		span[num2] = (20, typeof(UUIItem));
 		num2++;
 		span[num2] = (21, typeof(UUIItem));
+		num2++;
+		span[num2] = (22, typeof(UUIItem));
+		num2++;
+		span[num2] = (23, typeof(UUIText));
 		ComponentRegisterInfos = list;
 		num2 = 2;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -182,17 +188,17 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__7))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__11))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__7 obj = default;
+		_003COnBeforeStartAsync_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__7>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -207,16 +213,19 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 
 	public void Refresh(int roleId)
 	{
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 		if (roleId == 0)
 		{
 			return;
 		}
 		RoleId = roleId;
-		WheelTowerModel.Instance.TmpSelectRoleId = roleId;
+		if (!IsBurnMode)
+		{
+			WheelTowerModel.Instance.TmpSelectRoleId = roleId;
+		}
 		int id = WheelTowerModel.Instance.TryGetRealRoleId(roleId);
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(id);
 		if (roleConfig.HasValue)
@@ -230,6 +239,7 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 			RefreshTag(roleConfig.Value);
 			RefreshSkill(roleConfig.Value);
 			RefreshTemplate(roleId);
+			RefreshSpecialBuffUsed(roleId);
 			RefreshConflict(roleId);
 			RefreshLeftBtn();
 			RefreshSkillBranch();
@@ -246,14 +256,24 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 			UUIItem val = ((ULGUIBehaviour)button).RootUIComp.Get();
 			if (val != null)
 			{
-				val.SetUIActive(WheelTowerModel.Instance.TmpSelectedRoleMap.Count != 0);
+				val.SetUIActive(!IsBurnMode && WheelTowerModel.Instance.TmpSelectedRoleMap.Count != 0);
 			}
+		}
+	}
+
+	public void SetConfirmInteractive(bool interactive)
+	{
+		UUIButtonComponent? button = GetButton(17);
+		if (button != null)
+		{
+			((UUISelectableComponent)button).SetSelfInteractive(interactive);
 		}
 	}
 
 	private RoleSkillItem CreateRoleSkillItem()
 	{
 		RoleSkillItem roleSkillItem = new RoleSkillItem();
+		roleSkillItem.RoleIdGetter = () => RoleId;
 		roleSkillItem.SetToggleCallback(OnSkillItemClick);
 		return roleSkillItem;
 	}
@@ -361,9 +381,26 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 		}
 	}
 
+	private void RefreshSpecialBuffUsed(int roleId)
+	{
+		bool flag = !IsBurnMode && WheelTowerModel.Instance.IsRoleUsedBySpecialBuff(roleId);
+		UUIItem? item = GetItem(22);
+		if (item != null)
+		{
+			item.SetUIActive(flag);
+		}
+		if (flag)
+		{
+			WheelTowerModel instance = WheelTowerModel.Instance;
+			int roleBurnedRound = instance.GetRoleBurnedRound(roleId);
+			int num = ((roleBurnedRound >= 0) ? roleBurnedRound : instance.SelectedRound) + 1;
+			LguiUtil.Instance.SetLocalTextNew(GetText(23), "NewTower_RoleUsedbySP", new _003C_003Ez__ReadOnlySingleElementList<object>(num));
+		}
+	}
+
 	private void RefreshConflict(int roleId)
 	{
-		if (WheelTowerModel.Instance.IsTemplateRole(roleId) || WheelTowerModel.Instance.SelectedEnergyInfo.GetRoleEnergy(roleId) <= 0)
+		if (IsBurnMode || WheelTowerModel.Instance.IsTemplateRole(roleId) || WheelTowerModel.Instance.SelectedEnergyInfo.GetRoleEnergy(roleId) <= 0)
 		{
 			WarningTipsPanel?.SetUiActive(visibility: false);
 			return;
@@ -483,7 +520,7 @@ public class WheelTowerRoleInfoPanel : UiPanelBase
 
 	private void RefreshSkillBranch()
 	{
-		bool flag = RoleModel.Instance.IsRoleHasBranch(RoleId);
+		bool flag = !IsBurnMode && RoleModel.Instance.IsRoleHasBranch(RoleId);
 		SkillBranchSwitchItem?.SetUiActive(flag);
 		UUIItem? item = GetItem(20);
 		if (item != null)

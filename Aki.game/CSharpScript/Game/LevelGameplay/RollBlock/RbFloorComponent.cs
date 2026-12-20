@@ -16,7 +16,7 @@ public class RbFloorComponent : RbBaseComponent
 		CreatureDataComp = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
 		if (CreatureDataComp == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[RbItemComp] CreatureDataComp is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[RbItemComp] CreatureDataComp is null", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CreatureDataComponent? creatureDataComp = CreatureDataComp;

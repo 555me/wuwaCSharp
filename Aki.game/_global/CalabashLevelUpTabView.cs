@@ -498,14 +498,14 @@ public class CalabashLevelUpTabView : UiTabViewBase
 		Nullable val = CalabashConfig.Instance?.GetCalabashConfigByLevel(calabashLevel);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("curLevel", (object)calabashLevel)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("curLevel", (object)calabashLevel)));
 			return;
 		}
 		Nullable val2 = CalabashConfig.Instance?.GetCalabashConfigByLevel(CurrentSelectedLevel);
 		bool flag = calabashLevel >= CurrentSelectedLevel;
 		if (!val2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
 			return;
 		}
 		CalabashAttributeData attributeData = GetAttributeData();
@@ -538,7 +538,7 @@ public class CalabashLevelUpTabView : UiTabViewBase
 		Nullable val = CalabashConfig.Instance?.GetCalabashConfigByLevel(CurrentSelectedLevel);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
 			return;
 		}
 		CalabashLevel value = val.Value;
@@ -565,14 +565,14 @@ public class CalabashLevelUpTabView : UiTabViewBase
 		Nullable val = CalabashConfig.Instance?.GetCalabashConfigByLevel(calabashLevel);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("curLevel", (object)calabashLevel)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("curLevel", (object)calabashLevel)));
 			return;
 		}
 		Nullable val2 = CalabashConfig.Instance?.GetCalabashConfigByLevel(CurrentSelectedLevel);
 		bool flag = calabashLevel >= CurrentSelectedLevel;
 		if (!val2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
 			return;
 		}
 		CalabashAttributeData attributeData = GetAttributeData();
@@ -602,14 +602,14 @@ public class CalabashLevelUpTabView : UiTabViewBase
 		Nullable val = CalabashConfig.Instance?.GetCalabashConfigByLevel(calabashLevel);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("curLevel", (object)calabashLevel)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("curLevel", (object)calabashLevel)));
 			return;
 		}
 		Nullable val2 = CalabashConfig.Instance?.GetCalabashConfigByLevel(CurrentSelectedLevel);
 		bool flag = calabashLevel >= CurrentSelectedLevel;
 		if (!val2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "找不到对应等级的配置信息", new ReadOnlySpan<(string, object)>(("CurrentSelectedLevel", (object)CurrentSelectedLevel)));
 			return;
 		}
 		CalabashAttributeData attributeData = GetAttributeData();
@@ -670,7 +670,7 @@ public class CalabashLevelUpTabView : UiTabViewBase
 	{
 		if (configParams.Length != 1 && int.TryParse(configParams[0], out var _))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		UUIItem val = AttributeLayout?.GetItemByIndex(int.Parse(configParams[0]));

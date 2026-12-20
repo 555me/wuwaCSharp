@@ -48,11 +48,6 @@ public struct ICircleRange : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICircleRange GetRootAsICircleRange(ByteBuffer _bb)
 	{
 		return GetRootAsICircleRange(_bb, default);
@@ -74,75 +69,5 @@ public struct ICircleRange : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICircleRange> CreateICircleRange(FlatBufferBuilder builder, ERangeType Type = ERangeType.CircleRange, Offset<IVectorInfo> PosOffset = default(Offset<IVectorInfo>), int Radius = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddRadius(builder, Radius);
-		AddPos(builder, PosOffset);
-		AddType(builder, Type);
-		return EndICircleRange(builder);
-	}
-
-	public static void StartICircleRange(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPos(FlatBufferBuilder builder, Offset<IVectorInfo> posOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, posOffset.Value, 0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, int radius)
-	{
-		builder.AddInt(2, radius, 0);
-	}
-
-	public static Offset<ICircleRange> EndICircleRange(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICircleRange>(builder.EndTable());
-	}
-
-	public ICircleRangeT UnPack()
-	{
-		ICircleRangeT circleRangeT = new ICircleRangeT();
-		UnPackTo(circleRangeT);
-		return circleRangeT;
-	}
-
-	public void UnPackTo(ICircleRangeT _o)
-	{
-		_o.Type = Type;
-		_o.Pos = (Pos.HasValue ? Pos.Value.UnPack() : null);
-		_o.Radius = Radius;
-	}
-
-	public static Offset<ICircleRange> Pack(FlatBufferBuilder builder, ICircleRangeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> posOffset = ((_o.Pos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Pos));
-		return CreateICircleRange(builder, _o.Type, posOffset, _o.Radius);
 	}
 }

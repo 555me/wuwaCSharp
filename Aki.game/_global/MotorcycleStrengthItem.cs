@@ -75,7 +75,7 @@ public class MotorcycleStrengthItem : StrengthItemBase
 					}
 					goto IL_00d8;
 				}
-				Log.Instance.Warn((ELogModule)170, (ELogAuthor)17, "重复隐藏摩托车体力条", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)173, (ELogAuthor)17, "重复隐藏摩托车体力条", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00d8:
 				val.GetResult();

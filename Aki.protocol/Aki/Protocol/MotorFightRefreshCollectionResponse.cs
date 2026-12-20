@@ -13,17 +13,17 @@ public sealed class MotorFightRefreshCollectionResponse : IMessage<MotorFightRef
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 10;
+	public const int ErrCodeFieldNumber = 8;
 
 	private ErrorCode errCode_;
 
-	public const int DropsFieldNumber = 1;
+	public const int DropsFieldNumber = 5;
 
-	private static readonly FieldCodec<MotorFightCollectionDrop> _repeated_drops_codec = FieldCodec.ForMessage<MotorFightCollectionDrop>(10u, MotorFightCollectionDrop.Parser);
+	private static readonly FieldCodec<MotorFightCollectionDrop> _repeated_drops_codec = FieldCodec.ForMessage<MotorFightCollectionDrop>(42u, MotorFightCollectionDrop.Parser);
 
 	private readonly RepeatedField<MotorFightCollectionDrop> drops_ = new RepeatedField<MotorFightCollectionDrop>();
 
-	public const int RefreshCollectionTimesFieldNumber = 8;
+	public const int RefreshCollectionTimesFieldNumber = 10;
 
 	private int refreshCollectionTimes_;
 
@@ -170,15 +170,15 @@ public sealed class MotorFightRefreshCollectionResponse : IMessage<MotorFightRef
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		drops_.WriteTo(ref output, _repeated_drops_codec);
-		if (RefreshCollectionTimes != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(RefreshCollectionTimes);
-		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrCode);
+		}
+		if (RefreshCollectionTimes != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(RefreshCollectionTimes);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class MotorFightRefreshCollectionResponse : IMessage<MotorFightRef
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 42u:
 				drops_.AddEntriesFrom(ref input, _repeated_drops_codec);
 				break;
 			case 64u:
-				RefreshCollectionTimes = input.ReadInt32();
+				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 80u:
-				ErrCode = (ErrorCode)input.ReadEnum();
+				RefreshCollectionTimes = input.ReadInt32();
 				break;
 			}
 		}

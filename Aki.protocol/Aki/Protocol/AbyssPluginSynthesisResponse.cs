@@ -13,13 +13,13 @@ public sealed class AbyssPluginSynthesisResponse : IMessage<AbyssPluginSynthesis
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int OutputItemsFieldNumber = 13;
+	public const int OutputItemsFieldNumber = 11;
 
-	private static readonly FieldCodec<AddCountItemInfo> _repeated_outputItems_codec = FieldCodec.ForMessage<AddCountItemInfo>(106u, AddCountItemInfo.Parser);
+	private static readonly FieldCodec<AddCountItemInfo> _repeated_outputItems_codec = FieldCodec.ForMessage<AddCountItemInfo>(90u, AddCountItemInfo.Parser);
 
 	private readonly RepeatedField<AddCountItemInfo> outputItems_ = new RepeatedField<AddCountItemInfo>();
 
@@ -144,7 +144,7 @@ public sealed class AbyssPluginSynthesisResponse : IMessage<AbyssPluginSynthesis
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		outputItems_.WriteTo(ref output, _repeated_outputItems_codec);
@@ -205,10 +205,10 @@ public sealed class AbyssPluginSynthesisResponse : IMessage<AbyssPluginSynthesis
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 106u:
+			case 90u:
 				outputItems_.AddEntriesFrom(ref input, _repeated_outputItems_codec);
 				break;
 			}

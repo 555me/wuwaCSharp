@@ -30,14 +30,14 @@ public class BuffItemControl : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19426, (Action<IMessage, CallbackStatus>)NotifyBuffItem);
-		Net.Instance.Register((ENotifyMessageId)15200, (Action<IMessage, CallbackStatus>)BuffItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24700, (Action<IMessage, CallbackStatus>)NotifyBuffItem);
+		Net.Instance.Register((ENotifyMessageId)27882, (Action<IMessage, CallbackStatus>)BuffItemUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19426);
-		Net.Instance.UnRegister((ENotifyMessageId)15200);
+		Net.Instance.UnRegister((ENotifyMessageId)24700);
+		Net.Instance.UnRegister((ENotifyMessageId)27882);
 	}
 
 	public void RequestUseBuffItem(int itemConfigId, int useCount, int useRoleConfigId)
@@ -46,8 +46,8 @@ public class BuffItemControl : UiControllerBase
 		val.ItemId = itemConfigId;
 		val.Num = useCount;
 		val.RoleId = useRoleConfigId;
-		Log.Instance.Info((ELogModule)110, (ELogAuthor)38, "[Inventory]客户端请求使用Buff道具", new ReadOnlySpan<(string, object)>(("massage", (object)val)));
-		Net.Instance.Call((ERequestMessageId)17824, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)responseBuffItem, 0);
+		Log.Instance.Info((ELogModule)113, (ELogAuthor)38, "[Inventory]客户端请求使用Buff道具", new ReadOnlySpan<(string, object)>(("massage", (object)val)));
+		Net.Instance.Call((ERequestMessageId)16971, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)responseBuffItem, 0);
 		void responseBuffItem(IMessage? msg, CallbackStatus? status)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -78,7 +78,7 @@ public class BuffItemControl : UiControllerBase
 					buffer[1] = ("nowTimeStamp", serverTime);
 					buffer[2] = ("remainingTime", (double)cdTime - serverTime);
 					buffer[3] = ("massage", val2);
-					instance.Info((ELogModule)110, (ELogAuthor)38, "[Inventory]服务端返回Buff道具数据", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)113, (ELogAuthor)38, "[Inventory]服务端返回Buff道具数据", (ReadOnlySpan<(string, object)>)buffer);
 					string textById = TextConfig.Instance.GetTextById("UseBuffItemText");
 					ItemInfo value = InventoryConfig.Instance.GetItemConfig(itemId).Value;
 					string localTextNew = ConfigMultiTextLang.GetLocalTextNew(value.Name, (string)null);
@@ -90,7 +90,7 @@ public class BuffItemControl : UiControllerBase
 					Nullable buffItemConfig = instance3.GetBuffItemConfig(itemId);
 					if (!buffItemConfig.HasValue)
 					{
-						Log.Instance.Info((ELogModule)110, (ELogAuthor)38, "[Inventory]服务端返回Buff道具数据时，s.属性奖励表中找不到对应Buff道具", new ReadOnlySpan<(string, object)>(("massage", (object)val2)));
+						Log.Instance.Info((ELogModule)113, (ELogAuthor)38, "[Inventory]服务端返回Buff道具数据时，s.属性奖励表中找不到对应Buff道具", new ReadOnlySpan<(string, object)>(("massage", (object)val2)));
 					}
 					else
 					{
@@ -128,7 +128,7 @@ public class BuffItemControl : UiControllerBase
 		RepeatedField<BuffItem> itemBuffList = val.ItemBuffList;
 		if (itemBuffList != null)
 		{
-			Log.Instance.Info((ELogModule)110, (ELogAuthor)38, "[Inventory]服务端通知Buff道具数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)113, (ELogAuthor)38, "[Inventory]服务端通知Buff道具数据", default(ReadOnlySpan<(string, object)>));
 			foreach (BuffItem item in itemBuffList)
 			{
 				RefreshBuffItem(item);
@@ -156,7 +156,7 @@ public class BuffItemControl : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ItemId", val.BuffItem.ItemId);
 			buffer[1] = ("Cd", val.BuffItem.CdTime);
-			instance.Info((ELogModule)110, (ELogAuthor)38, "[Inventory]服务端通知Buff道具进入CD", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)113, (ELogAuthor)38, "[Inventory]服务端通知Buff道具进入CD", (ReadOnlySpan<(string, object)>)buffer);
 			RefreshBuffItem(val.BuffItem);
 		}
 		RepeatedField<EquipBuffItem> equipItemList = val.EquipItemList;
@@ -191,7 +191,7 @@ public class BuffItemControl : UiControllerBase
 		Nullable buffItemConfig = instance.GetBuffItemConfig(itemId);
 		if (!buffItemConfig.HasValue)
 		{
-			Log.Instance.Info((ELogModule)110, (ELogAuthor)38, "[Inventory]服务端通知Buff道具进入CD时，s.属性奖励表中找不到对应Buff道具", new ReadOnlySpan<(string, object)>(("ItemId", (object)buffInfo.ItemId)));
+			Log.Instance.Info((ELogModule)113, (ELogAuthor)38, "[Inventory]服务端通知Buff道具进入CD时，s.属性奖励表中找不到对应Buff道具", new ReadOnlySpan<(string, object)>(("ItemId", (object)buffInfo.ItemId)));
 			return;
 		}
 		BuffItem value = buffItemConfig.Value;
@@ -260,10 +260,10 @@ public class BuffItemControl : UiControllerBase
 	public void InitializeAllUseBuffItemRoleFromPlayerFormationInstance(int useItemConfigId)
 	{
 		BuffItemModel instance = BuffItemModel.Instance;
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
-		for (int i = 0; i < teamItems.Count; i++)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
+		for (int i = 0; i < teamNormalRoleItems.Count; i++)
 		{
-			SceneTeamItem sceneTeamItem = teamItems[i];
+			SceneTeamItem sceneTeamItem = teamNormalRoleItems[i];
 			if (sceneTeamItem.GetConfigId <= 10000)
 			{
 				int position = i + 1;

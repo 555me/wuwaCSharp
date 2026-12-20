@@ -13,25 +13,25 @@ public sealed class VacuumCleanerRequest : IMessage<VacuumCleanerRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 14;
+	public const int TypeFieldNumber = 8;
 
 	private AdsorbType type_;
 
-	public const int SceneOwnerIdFieldNumber = 6;
+	public const int SceneOwnerIdFieldNumber = 3;
 
 	private int sceneOwnerId_;
 
-	public const int SkillIdFieldNumber = 5;
+	public const int SkillIdFieldNumber = 14;
 
 	private int skillId_;
 
-	public const int AdsorbEntityIncIdFieldNumber = 9;
+	public const int AdsorbEntityIncIdFieldNumber = 13;
 
 	private long adsorbEntityIncId_;
 
-	public const int EntityIncIdsFieldNumber = 13;
+	public const int EntityIncIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<long> _repeated_entityIncIds_codec = FieldCodec.ForInt64(106u);
+	private static readonly FieldCodec<long> _repeated_entityIncIds_codec = FieldCodec.ForInt64(90u);
 
 	private readonly RepeatedField<long> entityIncIds_ = new RepeatedField<long>();
 
@@ -223,26 +223,26 @@ public sealed class VacuumCleanerRequest : IMessage<VacuumCleanerRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkillId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(SkillId);
-		}
 		if (SceneOwnerId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(SceneOwnerId);
 		}
-		if (AdsorbEntityIncId != 0L)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(AdsorbEntityIncId);
-		}
-		entityIncIds_.WriteTo(ref output, _repeated_entityIncIds_codec);
 		if (Type != AdsorbType.SceneAdsorb)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)Type);
+		}
+		entityIncIds_.WriteTo(ref output, _repeated_entityIncIds_codec);
+		if (AdsorbEntityIncId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(AdsorbEntityIncId);
+		}
+		if (SkillId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
 		{
@@ -325,21 +325,21 @@ public sealed class VacuumCleanerRequest : IMessage<VacuumCleanerRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				SkillId = input.ReadInt32();
-				break;
-			case 48u:
+			case 24u:
 				SceneOwnerId = input.ReadInt32();
 				break;
-			case 72u:
-				AdsorbEntityIncId = input.ReadInt64();
+			case 64u:
+				Type = (AdsorbType)input.ReadEnum();
 				break;
-			case 104u:
-			case 106u:
+			case 88u:
+			case 90u:
 				entityIncIds_.AddEntriesFrom(ref input, _repeated_entityIncIds_codec);
 				break;
+			case 104u:
+				AdsorbEntityIncId = input.ReadInt64();
+				break;
 			case 112u:
-				Type = (AdsorbType)input.ReadEnum();
+				SkillId = input.ReadInt32();
 				break;
 			}
 		}

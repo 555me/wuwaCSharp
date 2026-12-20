@@ -59,5 +59,7 @@ public enum ELeisureInteract
 	FoxReversePush,
 	FoxAutoJump,
 	MechStunt,
-	MechEscortFly
+	MechEscortFly,
+	PickUpPhoto,
+	BezierMove
 }

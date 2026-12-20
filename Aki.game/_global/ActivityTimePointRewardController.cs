@@ -87,12 +87,12 @@ public class ActivityTimePointRewardController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21826, (Action<IMessage, CallbackStatus>)OnTimePointRewardUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18904, (Action<IMessage, CallbackStatus>)OnTimePointRewardUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21826);
+		Net.Instance.UnRegister((ENotifyMessageId)18904);
 	}
 
 	private void OnTimePointRewardUpdateNotify(IMessage? msg, CallbackStatus? status)
@@ -111,7 +111,7 @@ public class ActivityTimePointRewardController : ActivityControllerBase
 	{
 		TimePointActivityRewardRequest val = TimePointActivityRewardRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)25635, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22030, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -120,7 +120,7 @@ public class ActivityTimePointRewardController : ActivityControllerBase
 			TimePointActivityRewardResponse val2 = (TimePointActivityRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18317);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21553);
 			}
 			else
 			{
@@ -134,7 +134,7 @@ public class ActivityTimePointRewardController : ActivityControllerBase
 		TimePointActivityBatchRewardRequest val = TimePointActivityBatchRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.Ids.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)28173, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18439, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -143,7 +143,7 @@ public class ActivityTimePointRewardController : ActivityControllerBase
 			TimePointActivityBatchRewardResponse val2 = (TimePointActivityBatchRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18317);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21553);
 				return;
 			}
 			ActivityTimePointRewardData activityTimePointRewardData = ActivityModel.Instance.GetActivityById(activityId) as ActivityTimePointRewardData;

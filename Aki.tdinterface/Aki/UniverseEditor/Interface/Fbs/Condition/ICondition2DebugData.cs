@@ -34,11 +34,6 @@ public struct ICondition2DebugData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICondition2DebugData GetRootAsICondition2DebugData(ByteBuffer _bb)
 	{
 		return GetRootAsICondition2DebugData(_bb, default);
@@ -60,68 +55,5 @@ public struct ICondition2DebugData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICondition2DebugData> CreateICondition2DebugData(FlatBufferBuilder builder, EConditionLogicType Type = EConditionLogicType.BaseAccessQuest, Offset<IConditionGroup> Condition2GroupOffset = default(Offset<IConditionGroup>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCondition2Group(builder, Condition2GroupOffset);
-		AddType(builder, Type);
-		return EndICondition2DebugData(builder);
-	}
-
-	public static void StartICondition2DebugData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EConditionLogicType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCondition2Group(FlatBufferBuilder builder, Offset<IConditionGroup> condition2GroupOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, condition2GroupOffset.Value, 0);
-	}
-
-	public static Offset<ICondition2DebugData> EndICondition2DebugData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICondition2DebugData>(builder.EndTable());
-	}
-
-	public ICondition2DebugDataT UnPack()
-	{
-		ICondition2DebugDataT condition2DebugDataT = new ICondition2DebugDataT();
-		UnPackTo(condition2DebugDataT);
-		return condition2DebugDataT;
-	}
-
-	public void UnPackTo(ICondition2DebugDataT _o)
-	{
-		_o.Type = Type;
-		_o.Condition2Group = (Condition2Group.HasValue ? Condition2Group.Value.UnPack() : null);
-	}
-
-	public static Offset<ICondition2DebugData> Pack(FlatBufferBuilder builder, ICondition2DebugDataT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> condition2GroupOffset = ((_o.Condition2Group == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.Condition2Group));
-		return CreateICondition2DebugData(builder, _o.Type, condition2GroupOffset);
 	}
 }

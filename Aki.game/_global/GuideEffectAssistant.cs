@@ -81,7 +81,7 @@ public class GuideEffectAssistant : ControllerAssistantBase, IStaticVariableRese
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)50, (ELogAuthor)32, "[GuideEffectAssistant] 生成新的特效", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)52, (ELogAuthor)32, "[GuideEffectAssistant] 生成新的特效", default(ReadOnlySpan<(string, object)>));
 		FTransformDouble defaultTransformDouble = MathUtils.Instance.DefaultTransformDouble;
 		return EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, new Nullable(defaultTransformDouble), effectPath, "[GuideEffectAssistant.GenerateEffectHandle]", new EffectContext(null, (UObject?)(object)effectOwner));
 	}

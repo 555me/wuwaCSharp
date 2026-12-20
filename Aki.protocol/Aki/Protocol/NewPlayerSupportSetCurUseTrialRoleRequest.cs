@@ -11,7 +11,7 @@ public sealed class NewPlayerSupportSetCurUseTrialRoleRequest : IMessage<NewPlay
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrialRoleIdFieldNumber = 4;
+	public const int TrialRoleIdFieldNumber = 11;
 
 	private int trialRoleId_;
 
@@ -126,7 +126,7 @@ public sealed class NewPlayerSupportSetCurUseTrialRoleRequest : IMessage<NewPlay
 	{
 		if (TrialRoleId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(TrialRoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NewPlayerSupportSetCurUseTrialRoleRequest : IMessage<NewPlay
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

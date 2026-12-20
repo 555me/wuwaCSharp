@@ -13,13 +13,13 @@ public sealed class FloroRanchExecuteSkillPlayResponse : IMessage<FloroRanchExec
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int TaskFieldNumber = 12;
+	public const int TaskFieldNumber = 2;
 
-	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(98u, FloroRanchPlayTask.Parser);
+	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(18u, FloroRanchPlayTask.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayTask> task_ = new RepeatedField<FloroRanchPlayTask>();
 
@@ -144,7 +144,7 @@ public sealed class FloroRanchExecuteSkillPlayResponse : IMessage<FloroRanchExec
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		task_.WriteTo(ref output, _repeated_task_codec);
@@ -205,10 +205,10 @@ public sealed class FloroRanchExecuteSkillPlayResponse : IMessage<FloroRanchExec
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 18u:
 				task_.AddEntriesFrom(ref input, _repeated_task_codec);
 				break;
 			}

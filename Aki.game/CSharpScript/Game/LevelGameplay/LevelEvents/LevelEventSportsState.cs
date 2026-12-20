@@ -1,5 +1,7 @@
 using System;
+using Aki.Game.NewWorld.Character.Common.Component.Move;
 using Aki.TDConfigMgr.Action;
+using CSharpScript.Game.NewWorld.SceneItem.Common.Component;
 using UnrealEngine;
 
 namespace CSharpScript.Game.LevelGamePlay.LevelEvents;
@@ -65,7 +67,55 @@ public class LevelEventSportsState : LevelEventBase
 			break;
 		}
 		case 2:
+			EnterBudClimbing((IPetalGrabConfig)(object)((config is IPetalGrabConfig) ? config : null), context);
 			break;
+		}
+	}
+
+	private void EnterBudClimbing(IPetalGrabConfig config, GeneralContext context)
+	{
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("FirstGrabEntityId", config.FirstGrabEntityId);
+		buffer[1] = ("ContextSource", ParseSource(context));
+		instance.Info((ELogModule)122, (ELogAuthor)58, "[LevelEventSportsState] 进入花苞抓握", (ReadOnlySpan<(string, object)>)buffer);
+		Entity val = Global.BaseCharacter?.GetEntityNoBlueprint();
+		if (val == null)
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("ContextType", context.Type);
+			buffer2[1] = ("ContextSource", ParseSource(context));
+			instance2.Error((ELogModule)122, (ELogAuthor)58, "[LevelEventSportsState][花苞抓握] 花苞抓握目前仅支持主角触发", (ReadOnlySpan<(string, object)>)buffer2);
+			return;
+		}
+		EntityHandle? entityHandle = CreatureModel.Instance?.GetEntityByPbDataId(config.FirstGrabEntityId);
+		object obj;
+		if (entityHandle == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = entityHandle.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<SceneItemRoleMotionInteractComponent>() : null);
+		}
+		SceneItemRoleMotionInteractComponent sceneItemRoleMotionInteractComponent = (SceneItemRoleMotionInteractComponent)obj;
+		if (sceneItemRoleMotionInteractComponent == null)
+		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("FirstGrabEntityId", config.FirstGrabEntityId);
+			buffer3[1] = ("ContextSource", ParseSource(context));
+			instance3.Error((ELogModule)122, (ELogAuthor)58, "[LevelEventSportsState][花苞抓握] 首个抓握点实体或运动交互组件不可用", (ReadOnlySpan<(string, object)>)buffer3);
+		}
+		else
+		{
+			CharacterBudClimbingComponent component = val.GetComponent<CharacterBudClimbingComponent>();
+			if (component == null || !component.EnterBudClimbing(sceneItemRoleMotionInteractComponent))
+			{
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)58, "[LevelEventSportsState] 进入花苞抓握失败", new ReadOnlySpan<(string, object)>(("FirstGrabEntityId", (object)config.FirstGrabEntityId)));
+			}
 		}
 	}
 
@@ -76,7 +126,7 @@ public class LevelEventSportsState : LevelEventBase
 		switch (context.Type)
 		{
 		default:
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)6, "LevelEventSportsState Ski: 类型必须对应GeneralLogicTreeContext | Entity | Trigger", new ReadOnlySpan<(string, object)>(("ContextType", (object)context.Type)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)6, "LevelEventSportsState Ski: 类型必须对应GeneralLogicTreeContext | Entity | Trigger", new ReadOnlySpan<(string, object)>(("ContextType", (object)context.Type)));
 			break;
 		case EGeneralContextType.Entity:
 		case EGeneralContextType.Trigger:
@@ -94,7 +144,7 @@ public class LevelEventSportsState : LevelEventBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ContextType", context.Type);
 				buffer[1] = ("ContextSource", text);
-				instance.Error((ELogModule)119, (ELogAuthor)51, "目前仅Role支持触发滑雪模式", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)51, "目前仅Role支持触发滑雪模式", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -104,7 +154,7 @@ public class LevelEventSportsState : LevelEventBase
 				buffer2[0] = ("Type", context.Type);
 				buffer2[1] = ("ContextSource", text);
 				buffer2[2] = ("NeedSetBase", flag);
-				instance2.Info((ELogModule)119, (ELogAuthor)51, "进入滑雪模式", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)122, (ELogAuthor)51, "进入滑雪模式", (ReadOnlySpan<(string, object)>)buffer2);
 				val.GetComponent<CharacterSlideComponent>()?.EnterSkiMode(config, flag);
 			}
 			break;
@@ -119,7 +169,7 @@ public class LevelEventSportsState : LevelEventBase
 		switch (context.Type)
 		{
 		default:
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)6, "LevelEventSportsState Ski: 类型必须对应GeneralLogicTreeContext | Entity | LevelPlay | Trigger", new ReadOnlySpan<(string, object)>(("ContextType", (object)context.Type)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)6, "LevelEventSportsState Ski: 类型必须对应GeneralLogicTreeContext | Entity | LevelPlay | Trigger", new ReadOnlySpan<(string, object)>(("ContextType", (object)context.Type)));
 			break;
 		case EGeneralContextType.Entity:
 		case EGeneralContextType.LevelPlay:
@@ -138,7 +188,7 @@ public class LevelEventSportsState : LevelEventBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ContextType", context.Type);
 				buffer[1] = ("ContextSource", item);
-				instance.Error((ELogModule)119, (ELogAuthor)51, "目前仅Role支持关闭滑雪模式", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)51, "目前仅Role支持关闭滑雪模式", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -146,7 +196,7 @@ public class LevelEventSportsState : LevelEventBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Type", context.Type);
 				buffer2[1] = ("ContextSource", item);
-				instance2.Info((ELogModule)119, (ELogAuthor)51, "退出滑雪模式", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)122, (ELogAuthor)51, "退出滑雪模式", (ReadOnlySpan<(string, object)>)buffer2);
 				val.GetComponent<CharacterSlideComponent>()?.ExitSkiMode();
 			}
 			break;
@@ -162,13 +212,13 @@ public class LevelEventSportsState : LevelEventBase
 		Entity val = Global.BaseCharacter?.GetEntityNoBlueprint();
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)58, "[LevelEventSportsState][SetMovementState] 目前仅支持主角触发", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)58, "[LevelEventSportsState][SetMovementState] 目前仅支持主角触发", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CharacterActorComponent component = val.GetComponent<CharacterActorComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)58, "[LevelEventSportsState][SetMovementState] 角色运动组件不可用", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)58, "[LevelEventSportsState][SetMovementState] 角色运动组件不可用", default(ReadOnlySpan<(string, object)>));
 		}
 		else if ((int)type == 3)
 		{
@@ -185,7 +235,7 @@ public class LevelEventSportsState : LevelEventBase
 	{
 		if (!(context is TriggerContext))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)6, "LevelEventSportsState Ski: Triggered类型必须对应TriggerContext", new ReadOnlySpan<(string, object)>(("ContextType", (object)context.Type)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)6, "LevelEventSportsState Ski: Triggered类型必须对应TriggerContext", new ReadOnlySpan<(string, object)>(("ContextType", (object)context.Type)));
 			return;
 		}
 		TriggerContext triggerContext = context as TriggerContext;

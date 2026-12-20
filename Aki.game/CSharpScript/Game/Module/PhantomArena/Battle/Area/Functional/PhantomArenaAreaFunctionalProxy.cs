@@ -57,7 +57,7 @@ public class PhantomArenaAreaFunctionalProxy : PhantomArenaAreaProxyBase, IAreaC
 				ISkillTriggerInfo cardSkillTriggerInfo = PhantomArenaBattleModel.Instance.BuffEffectData.CardSkillTriggerInfo;
 				if (cardSkillTriggerInfo != null)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行卡牌技能", new ReadOnlySpan<(string, object)>(("卡牌配置id", (object)phantomArenaAreaFunctionalProxy.Card.Data.ConfigId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行卡牌技能", new ReadOnlySpan<(string, object)>(("卡牌配置id", (object)phantomArenaAreaFunctionalProxy.Card.Data.ConfigId)));
 					val = PhantomArenaSkillInteractFactory.GetSkillInteract((int)cardSkillTriggerInfo.InteractType).Execute(phantomArenaAreaFunctionalProxy.ParentArea.ParentArea.ViewProxy, phantomArenaAreaFunctionalProxy).GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -68,7 +68,7 @@ public class PhantomArenaAreaFunctionalProxy : PhantomArenaAreaProxyBase, IAreaC
 					}
 					goto IL_00ff;
 				}
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "卡牌技能触发信息不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "卡牌技能触发信息不存在", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_00ff:

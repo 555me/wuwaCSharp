@@ -11,27 +11,27 @@ public sealed class BattleAntiCheatingLogNotify : IMessage<BattleAntiCheatingLog
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogTypeFieldNumber = 4;
+	public const int LogTypeFieldNumber = 2;
 
 	private int logType_;
 
-	public const int LogIdFieldNumber = 7;
+	public const int LogIdFieldNumber = 4;
 
 	private long logId_;
 
-	public const int RoomIdFieldNumber = 6;
+	public const int RoomIdFieldNumber = 5;
 
 	private long roomId_;
 
-	public const int BattleIdFieldNumber = 11;
+	public const int BattleIdFieldNumber = 12;
 
 	private long battleId_;
 
-	public const int InstIdFieldNumber = 15;
+	public const int InstIdFieldNumber = 14;
 
 	private int instId_;
 
-	public const int TimoutSpanFieldNumber = 13;
+	public const int TimoutSpanFieldNumber = 6;
 
 	private int timoutSpan_;
 
@@ -261,32 +261,32 @@ public sealed class BattleAntiCheatingLogNotify : IMessage<BattleAntiCheatingLog
 	{
 		if (LogType != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(LogType);
-		}
-		if (RoomId != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(RoomId);
 		}
 		if (LogId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(LogId);
 		}
-		if (BattleId != 0L)
+		if (RoomId != 0L)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt64(BattleId);
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(RoomId);
 		}
 		if (TimoutSpan != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TimoutSpan);
+		}
+		if (BattleId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(BattleId);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -384,22 +384,22 @@ public sealed class BattleAntiCheatingLogNotify : IMessage<BattleAntiCheatingLog
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				LogType = input.ReadInt32();
 				break;
-			case 48u:
-				RoomId = input.ReadInt64();
-				break;
-			case 56u:
+			case 32u:
 				LogId = input.ReadInt64();
 				break;
-			case 88u:
-				BattleId = input.ReadInt64();
+			case 40u:
+				RoomId = input.ReadInt64();
 				break;
-			case 104u:
+			case 48u:
 				TimoutSpan = input.ReadInt32();
 				break;
-			case 120u:
+			case 96u:
+				BattleId = input.ReadInt64();
+				break;
+			case 112u:
 				InstId = input.ReadInt32();
 				break;
 			}

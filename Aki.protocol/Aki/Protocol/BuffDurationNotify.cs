@@ -14,7 +14,7 @@ public sealed class BuffDurationNotify : IMessage<BuffDurationNotify>, IMessage,
 
 	private int _hasBits0;
 
-	public const int HandleIdFieldNumber = 8;
+	public const int HandleIdFieldNumber = 6;
 
 	private int handleId_;
 
@@ -24,7 +24,7 @@ public sealed class BuffDurationNotify : IMessage<BuffDurationNotify>, IMessage,
 
 	private float duration_;
 
-	public const int LeftDurationFieldNumber = 6;
+	public const int LeftDurationFieldNumber = 1;
 
 	private static readonly float LeftDurationDefaultValue;
 
@@ -220,12 +220,12 @@ public sealed class BuffDurationNotify : IMessage<BuffDurationNotify>, IMessage,
 	{
 		if (HasLeftDuration)
 		{
-			output.WriteRawTag((byte)53);
+			output.WriteRawTag((byte)13);
 			output.WriteFloat(LeftDuration);
 		}
 		if (HandleId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(HandleId);
 		}
 		if (HasDuration)
@@ -304,10 +304,10 @@ public sealed class BuffDurationNotify : IMessage<BuffDurationNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 53u:
+			case 13u:
 				LeftDuration = input.ReadFloat();
 				break;
-			case 64u:
+			case 48u:
 				HandleId = input.ReadInt32();
 				break;
 			case 109u:

@@ -11,11 +11,11 @@ public sealed class ItemUseRequest : IMessage<ItemUseRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CountFieldNumber = 14;
+	public const int CountFieldNumber = 8;
 
 	private int count_;
 
-	public const int ItemIdFieldNumber = 11;
+	public const int ItemIdFieldNumber = 13;
 
 	private int itemId_;
 
@@ -151,15 +151,15 @@ public sealed class ItemUseRequest : IMessage<ItemUseRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(ItemId);
-		}
 		if (Count != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Count);
+		}
+		if (ItemId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ItemUseRequest : IMessage<ItemUseRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				ItemId = input.ReadInt32();
-				break;
-			case 112u:
+			case 64u:
 				Count = input.ReadInt32();
+				break;
+			case 104u:
+				ItemId = input.ReadInt32();
 				break;
 			}
 		}

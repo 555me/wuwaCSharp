@@ -11,11 +11,11 @@ public sealed class DollGrabTimeBallRequest : IMessage<DollGrabTimeBallRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIncIdFieldNumber = 5;
+	public const int EntityIncIdFieldNumber = 7;
 
 	private long entityIncId_;
 
-	public const int ItemUniIdFieldNumber = 3;
+	public const int ItemUniIdFieldNumber = 11;
 
 	private int itemUniId_;
 
@@ -151,15 +151,15 @@ public sealed class DollGrabTimeBallRequest : IMessage<DollGrabTimeBallRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemUniId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(ItemUniId);
-		}
 		if (EntityIncId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityIncId);
+		}
+		if (ItemUniId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ItemUniId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DollGrabTimeBallRequest : IMessage<DollGrabTimeBallRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ItemUniId = input.ReadInt32();
-				break;
-			case 40u:
+			case 56u:
 				EntityIncId = input.ReadInt64();
+				break;
+			case 88u:
+				ItemUniId = input.ReadInt32();
 				break;
 			}
 		}

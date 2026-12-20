@@ -11,23 +11,23 @@ public sealed class ActionOperationScreenNotify : IMessage<ActionOperationScreen
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 13;
+	public const int PlayerIdFieldNumber = 7;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 4;
+	public const int IncIdFieldNumber = 10;
 
 	private int incId_;
 
-	public const int TypeFieldNumber = 6;
+	public const int TypeFieldNumber = 8;
 
 	private ActionScreenOperationType type_;
 
-	public const int ParamsFieldNumber = 12;
+	public const int ParamsFieldNumber = 2;
 
 	private string params_ = "";
 
-	public const int GameCtxFieldNumber = 3;
+	public const int GameCtxFieldNumber = 11;
 
 	private GameCtxPb gameCtx_;
 
@@ -232,30 +232,30 @@ public sealed class ActionOperationScreenNotify : IMessage<ActionOperationScreen
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (gameCtx_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)GameCtx);
-		}
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(IncId);
-		}
-		if (Type != ActionScreenOperationType.Close)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)Type);
-		}
 		if (Params.Length != 0)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)18);
 			output.WriteString(Params);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(PlayerId);
+		}
+		if (Type != ActionScreenOperationType.Close)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)Type);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(IncId);
+		}
+		if (gameCtx_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)GameCtx);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,24 +349,24 @@ public sealed class ActionOperationScreenNotify : IMessage<ActionOperationScreen
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 18u:
+				Params = input.ReadString();
+				break;
+			case 56u:
+				PlayerId = input.ReadInt32();
+				break;
+			case 64u:
+				Type = (ActionScreenOperationType)input.ReadEnum();
+				break;
+			case 80u:
+				IncId = input.ReadInt32();
+				break;
+			case 90u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
 				}
 				input.ReadMessage((IMessage)(object)GameCtx);
-				break;
-			case 32u:
-				IncId = input.ReadInt32();
-				break;
-			case 48u:
-				Type = (ActionScreenOperationType)input.ReadEnum();
-				break;
-			case 98u:
-				Params = input.ReadString();
-				break;
-			case 104u:
-				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

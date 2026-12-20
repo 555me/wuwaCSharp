@@ -10,13 +10,13 @@ public class LevelConditionCheckExploreSkill : LevelConditionBase
 	{
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		int num = int.Parse(inConditionInfo.GetLimitParams("探索技能Id"));
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的探索技能Id应该是数字", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的探索技能Id应该是数字", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return num == RouletteModel.Instance.CurrentExploreSkillId;

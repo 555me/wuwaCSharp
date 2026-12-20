@@ -15,7 +15,7 @@ public sealed class ScratchCardRewardRequest : IMessage<ScratchCardRewardRequest
 
 	private int roundId_;
 
-	public const int IndexFieldNumber = 4;
+	public const int IndexFieldNumber = 8;
 
 	private int index_;
 
@@ -151,15 +151,15 @@ public sealed class ScratchCardRewardRequest : IMessage<ScratchCardRewardRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Index);
-		}
 		if (RoundId != 0)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteInt32(RoundId);
+		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ScratchCardRewardRequest : IMessage<ScratchCardRewardRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Index = input.ReadInt32();
-				break;
 			case 40u:
 				RoundId = input.ReadInt32();
+				break;
+			case 64u:
+				Index = input.ReadInt32();
 				break;
 			}
 		}

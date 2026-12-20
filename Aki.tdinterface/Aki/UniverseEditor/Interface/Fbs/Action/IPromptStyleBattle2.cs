@@ -21,11 +21,6 @@ public struct IPromptStyleBattle2 : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPromptStyleBattle2 GetRootAsIPromptStyleBattle2(ByteBuffer _bb)
 	{
 		return GetRootAsIPromptStyleBattle2(_bb, default);
@@ -47,53 +42,5 @@ public struct IPromptStyleBattle2 : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPromptStyleBattle2> CreateIPromptStyleBattle2(FlatBufferBuilder builder, EPromptStyle Type = EPromptStyle.Default)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPromptStyleBattle2(builder);
-	}
-
-	public static void StartIPromptStyleBattle2(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPromptStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPromptStyleBattle2> EndIPromptStyleBattle2(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPromptStyleBattle2>(builder.EndTable());
-	}
-
-	public IPromptStyleBattle2T UnPack()
-	{
-		IPromptStyleBattle2T promptStyleBattle2T = new IPromptStyleBattle2T();
-		UnPackTo(promptStyleBattle2T);
-		return promptStyleBattle2T;
-	}
-
-	public void UnPackTo(IPromptStyleBattle2T _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPromptStyleBattle2> Pack(FlatBufferBuilder builder, IPromptStyleBattle2T _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPromptStyleBattle2(builder, _o.Type);
 	}
 }

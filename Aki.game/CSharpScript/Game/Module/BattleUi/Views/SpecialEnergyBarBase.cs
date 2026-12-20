@@ -943,9 +943,15 @@ public class SpecialEnergyBarBase : UiPanelBase
 
 	protected float GetTargetAttributePercent()
 	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		if (AttributeComponent == null)
+		{
+			return 0f;
+		}
+		if ((int)AttributeId == 0 || (int)MaxAttributeId == 0)
 		{
 			return 0f;
 		}

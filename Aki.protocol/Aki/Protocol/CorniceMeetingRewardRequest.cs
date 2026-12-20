@@ -11,11 +11,11 @@ public sealed class CorniceMeetingRewardRequest : IMessage<CorniceMeetingRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelPlayIdFieldNumber = 9;
+	public const int LevelPlayIdFieldNumber = 3;
 
 	private int levelPlayId_;
 
-	public const int ScoreIndexFieldNumber = 2;
+	public const int ScoreIndexFieldNumber = 8;
 
 	private int scoreIndex_;
 
@@ -151,15 +151,15 @@ public sealed class CorniceMeetingRewardRequest : IMessage<CorniceMeetingRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ScoreIndex != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ScoreIndex);
-		}
 		if (LevelPlayId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(LevelPlayId);
+		}
+		if (ScoreIndex != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(ScoreIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class CorniceMeetingRewardRequest : IMessage<CorniceMeetingRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ScoreIndex = input.ReadInt32();
-				break;
-			case 72u:
+			case 24u:
 				LevelPlayId = input.ReadInt32();
+				break;
+			case 64u:
+				ScoreIndex = input.ReadInt32();
 				break;
 			}
 		}

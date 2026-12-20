@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Module.Util;
-using CSharpScript.Game.Module.Util.Layout;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
 public class TipsGetWayPanel : UiPanelBase
 {
-	private class ETipsGetWayNode
+	private static class ETipsGetWayNode
 	{
 		public const int PanelLink = 0;
 
@@ -17,11 +16,16 @@ public class TipsGetWayPanel : UiPanelBase
 
 	private IGetWayItemData[]? GetWayData;
 
-	private GenericLayoutNew<TipsGetWayItem>? GetWayLayout;
+	private GenericLayout<TipsGetWayItem, IGetWayItemData> GetWayLayout;
 
-	public TipsGetWayPanel(UUIItem uiItem)
+	private UUIVerticalLayout PanelLink => GetVerticalLayout(0);
+
+	public TipsGetWayPanel(UUIItem? uiItem = null)
 	{
-		CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
+		if (uiItem != null)
+		{
+			CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
+		}
 	}
 
 	protected override void OnRegisterComponent()
@@ -39,38 +43,24 @@ public class TipsGetWayPanel : UiPanelBase
 
 	protected override void OnStart()
 	{
-		GetWayLayout = new GenericLayoutNew<TipsGetWayItem>((UUILayoutBase)(object)GetVerticalLayout(0), RefreshGetWayInfo);
+		GetWayLayout = new GenericLayout<TipsGetWayItem, IGetWayItemData>((UUILayoutBase)(object)PanelLink, CreateGetWayGridProxy);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
-		GetWayData = new IGetWayItemData[0];
+		GetWayData = Array.Empty<IGetWayItemData>();
 	}
 
 	public void Refresh(IGetWayItemData[] data)
 	{
-		IGetWayItemData[] array = new IGetWayItemData[data.Length];
-		for (int i = 0; i < array.Length; i++)
-		{
-			array[i] = data[i];
-		}
-		Array.Sort(array, (IGetWayItemData left, IGetWayItemData right) =>
-		{
-			int num = right.SortIndex.CompareTo(left.SortIndex);
-			return (num == 0) ? right.Id.CompareTo(left.Id) : num;
-		});
-		GetWayData = array;
-		GetWayLayout.RebuildLayoutByDataNew(GetWayData);
+		IGetWayItemData[] getWayData = NoLinq.OrderByDescendingThenByDescendingToList<IGetWayItemData, int, int>((IEnumerable<IGetWayItemData>)data, (Func<IGetWayItemData, int>)((IGetWayItemData getWayItemData) => getWayItemData.SortIndex), (Func<IGetWayItemData, int>)((IGetWayItemData getWayItemData) => getWayItemData.Id)).ToArray();
+		GetWayData = getWayData;
+		GetWayLayout.RefreshByData(GetWayData);
 		SetActive(GetWayData.Length != 0);
 	}
 
-	private ILayoutItem<TipsGetWayItem> RefreshGetWayInfo(object data, UUIItem uiItem, int index)
+	private static TipsGetWayItem CreateGetWayGridProxy()
 	{
-		TipsGetWayItem value = new TipsGetWayItem(uiItem, (IGetWayItemData)data);
-		return new LayoutItem<TipsGetWayItem>
-		{
-			Key = index,
-			Value = value
-		};
+		return new TipsGetWayItem();
 	}
 }

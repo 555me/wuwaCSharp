@@ -35,7 +35,7 @@ public class CharPropertyModifier : CharRenderBase
 		}
 		if (MaterialContainer == null && MaterialContainerV2 == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "材质属性编辑器初始化失败，不存在CharMaterialContainer", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)GetRenderingComponent()).GetOwner())));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "材质属性编辑器初始化失败，不存在CharMaterialContainer", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)GetRenderingComponent()).GetOwner())));
 		}
 		else
 		{
@@ -96,7 +96,7 @@ public class CharPropertyModifier : CharRenderBase
 		}
 		if (sectionIndex >= 0)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "SetColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "SetColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
 		}
 		if (MaterialContainer != null)
 		{
@@ -122,7 +122,7 @@ public class CharPropertyModifier : CharRenderBase
 		}
 		if (sectionIndex >= 0)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "SetColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "SetColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
 		}
 		if (MaterialContainer != null)
 		{
@@ -148,7 +148,7 @@ public class CharPropertyModifier : CharRenderBase
 			{
 				if (sectionIndex >= 0)
 				{
-					Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "SetPropertyLinearFloat: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "SetPropertyLinearFloat: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
 				}
 				float value2 = RenderUtil.GetFloat(value.FloatData, factor);
 				if (MaterialContainer != null)
@@ -186,7 +186,7 @@ public class CharPropertyModifier : CharRenderBase
 			{
 				if (sectionIndex >= 0)
 				{
-					Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "SetPropertyLinearColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "SetPropertyLinearColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
 				}
 				FLinearColor color = RenderUtil.GetColor(value.LinearColor, factor);
 				if (MaterialContainer != null)

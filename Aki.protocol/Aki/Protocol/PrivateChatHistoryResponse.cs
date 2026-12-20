@@ -11,11 +11,11 @@ public sealed class PrivateChatHistoryResponse : IMessage<PrivateChatHistoryResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int DataFieldNumber = 8;
+	public const int DataFieldNumber = 15;
 
 	private PrivateChatHistoryContentProto data_;
 
@@ -151,15 +151,15 @@ public sealed class PrivateChatHistoryResponse : IMessage<PrivateChatHistoryResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (data_ != null)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)Data);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (data_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)Data);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PrivateChatHistoryResponse : IMessage<PrivateChatHistoryResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 122u:
 				if (data_ == null)
 				{
 					Data = new PrivateChatHistoryContentProto();
 				}
 				input.ReadMessage((IMessage)(object)Data);
-				break;
-			case 72u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

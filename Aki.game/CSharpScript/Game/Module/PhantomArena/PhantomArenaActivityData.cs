@@ -214,7 +214,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 		if (!ChallengeInfoMap.ContainsKey(challengeId))
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)76, "挑战进度更新失败，此挑战未初始化", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)76, "挑战进度更新失败，此挑战未初始化", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
 			return;
 		}
 		PhantomBattleChallengeInfo val = ChallengeInfoMap[challengeId];
@@ -276,7 +276,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 	{
 		if (!ChallengeInfoMap.ContainsKey(challengeId))
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)88, "挑战进度更新失败，此挑战未初始化", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)88, "挑战进度更新失败，此挑战未初始化", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
 		}
 		else
 		{
@@ -378,7 +378,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 			};
 			if (deckInfo2.AddCard(context) != EAddCardResult.Success)
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "服务器同步的卡组数据不合规", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "服务器同步的卡组数据不合规", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		deckInfo2.SetDeckServerId(deckInfo.Index);
@@ -778,7 +778,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 	{
 		if (!CardRewardMap.ContainsKey(rewardId))
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)76, "获取卡牌奖励失败，奖励信息未初始化", new ReadOnlySpan<(string, object)>(("奖励ID", (object)rewardId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)76, "获取卡牌奖励失败，奖励信息未初始化", new ReadOnlySpan<(string, object)>(("奖励ID", (object)rewardId)));
 		}
 		if (!CardRewardMap.ContainsKey(rewardId))
 		{
@@ -804,7 +804,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 	{
 		if (!BadgeRewardMap.ContainsKey(rewardId))
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)76, "获取徽章奖励失败，奖励信息未初始化", new ReadOnlySpan<(string, object)>(("奖励ID", (object)rewardId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)76, "获取徽章奖励失败，奖励信息未初始化", new ReadOnlySpan<(string, object)>(("奖励ID", (object)rewardId)));
 		}
 		if (!BadgeRewardMap.ContainsKey(rewardId))
 		{
@@ -896,7 +896,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 	{
 		if (MasterInfo == null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)44, "设置召唤师上次使用的卡组失败，召唤师信息未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)44, "设置召唤师上次使用的卡组失败，召唤师信息未初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -908,7 +908,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 	{
 		if (MasterInfo == null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)44, "获取召唤师上次使用的卡组失败，召唤师信息未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)44, "获取召唤师上次使用的卡组失败，召唤师信息未初始化", default(ReadOnlySpan<(string, object)>));
 			return -1;
 		}
 		return MasterInfo.LastUseCardGroupIndex;
@@ -918,7 +918,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 	{
 		if (MasterInfo == null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)44, "获取召唤师上次使用的角色失败，召唤师信息未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)44, "获取召唤师上次使用的角色失败，召唤师信息未初始化", default(ReadOnlySpan<(string, object)>));
 			return -1;
 		}
 		return MasterInfo.LastUseCardRoleId;
@@ -1040,7 +1040,7 @@ public class PhantomArenaActivityData : ActivityBaseData
 	{
 		if (!TaskMap.ContainsKey(SpecialTaskId))
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)72, "特殊任务不存在", new ReadOnlySpan<(string, object)>(("SpecialTaskId", (object)SpecialTaskId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)72, "特殊任务不存在", new ReadOnlySpan<(string, object)>(("SpecialTaskId", (object)SpecialTaskId)));
 			return null;
 		}
 		return TaskMap[SpecialTaskId];

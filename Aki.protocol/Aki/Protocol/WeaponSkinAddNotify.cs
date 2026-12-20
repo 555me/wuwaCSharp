@@ -13,13 +13,13 @@ public sealed class WeaponSkinAddNotify : IMessage<WeaponSkinAddNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdsFieldNumber = 1;
+	public const int SkinIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> skinIds_ = new RepeatedField<int>();
 
-	public const int IsLoginFieldNumber = 11;
+	public const int IsLoginFieldNumber = 2;
 
 	private bool isLogin_;
 
@@ -142,12 +142,12 @@ public sealed class WeaponSkinAddNotify : IMessage<WeaponSkinAddNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		skinIds_.WriteTo(ref output, _repeated_skinIds_codec);
 		if (IsLogin)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(IsLogin);
 		}
+		skinIds_.WriteTo(ref output, _repeated_skinIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class WeaponSkinAddNotify : IMessage<WeaponSkinAddNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
-				skinIds_.AddEntriesFrom(ref input, _repeated_skinIds_codec);
-				break;
-			case 88u:
+			case 16u:
 				IsLogin = input.ReadBool();
+				break;
+			case 80u:
+			case 82u:
+				skinIds_.AddEntriesFrom(ref input, _repeated_skinIds_codec);
 				break;
 			}
 		}

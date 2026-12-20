@@ -17,49 +17,49 @@ public sealed class PlayerReviveNotify : IMessage<PlayerReviveNotify>, IMessage,
 
 	private int playerId_;
 
-	public const int ReviveTypeFieldNumber = 11;
+	public const int ReviveTypeFieldNumber = 2;
 
 	private int reviveType_;
 
-	public const int LocationFieldNumber = 1;
+	public const int LocationFieldNumber = 4;
 
 	private Vector location_;
 
-	public const int RotatorFieldNumber = 10;
+	public const int RotatorFieldNumber = 7;
 
 	private Rotator rotator_;
 
-	public const int ReviveRoleInfosFieldNumber = 5;
+	public const int ReviveRoleInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<ReviveRoleInformation> _repeated_reviveRoleInfos_codec = FieldCodec.ForMessage<ReviveRoleInformation>(42u, ReviveRoleInformation.Parser);
+	private static readonly FieldCodec<ReviveRoleInformation> _repeated_reviveRoleInfos_codec = FieldCodec.ForMessage<ReviveRoleInformation>(50u, ReviveRoleInformation.Parser);
 
 	private readonly RepeatedField<ReviveRoleInformation> reviveRoleInfos_ = new RepeatedField<ReviveRoleInformation>();
 
-	public const int NeedRollbackSubLevelFieldNumber = 7;
+	public const int NeedRollbackSubLevelFieldNumber = 14;
 
 	private bool needRollbackSubLevel_;
 
-	public const int RollbackSubLevelFieldNumber = 2;
+	public const int RollbackSubLevelFieldNumber = 10;
 
-	private static readonly FieldCodec<string> _repeated_rollbackSubLevel_codec = FieldCodec.ForString(18u);
+	private static readonly FieldCodec<string> _repeated_rollbackSubLevel_codec = FieldCodec.ForString(82u);
 
 	private readonly RepeatedField<string> rollbackSubLevel_ = new RepeatedField<string>();
 
-	public const int TeleportIdFieldNumber = 15;
+	public const int TeleportIdFieldNumber = 3;
 
 	private int teleportId_;
 
-	public const int NeedLoadingFieldNumber = 3;
+	public const int NeedLoadingFieldNumber = 13;
 
 	private bool needLoading_;
 
-	public const int RollbackHideSubLevelFieldNumber = 6;
+	public const int RollbackHideSubLevelFieldNumber = 9;
 
-	private static readonly FieldCodec<string> _repeated_rollbackHideSubLevel_codec = FieldCodec.ForString(50u);
+	private static readonly FieldCodec<string> _repeated_rollbackHideSubLevel_codec = FieldCodec.ForString(74u);
 
 	private readonly RepeatedField<string> rollbackHideSubLevel_ = new RepeatedField<string>();
 
-	public const int GravityFieldNumber = 14;
+	public const int GravityFieldNumber = 12;
 
 	private Vector gravity_;
 
@@ -363,48 +363,48 @@ public sealed class PlayerReviveNotify : IMessage<PlayerReviveNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (location_ != null)
+		if (ReviveType != 0)
 		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)Location);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(ReviveType);
 		}
-		rollbackSubLevel_.WriteTo(ref output, _repeated_rollbackSubLevel_codec);
-		if (NeedLoading)
+		if (TeleportId != 0)
 		{
 			output.WriteRawTag((byte)24);
-			output.WriteBool(NeedLoading);
+			output.WriteInt32(TeleportId);
+		}
+		if (location_ != null)
+		{
+			output.WriteRawTag((byte)34);
+			output.WriteMessage((IMessage)(object)Location);
 		}
 		reviveRoleInfos_.WriteTo(ref output, _repeated_reviveRoleInfos_codec);
-		rollbackHideSubLevel_.WriteTo(ref output, _repeated_rollbackHideSubLevel_codec);
-		if (NeedRollbackSubLevel)
+		if (rotator_ != null)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(NeedRollbackSubLevel);
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)Rotator);
 		}
 		if (PlayerId != 0)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt32(PlayerId);
 		}
-		if (rotator_ != null)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)Rotator);
-		}
-		if (ReviveType != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(ReviveType);
-		}
+		rollbackHideSubLevel_.WriteTo(ref output, _repeated_rollbackHideSubLevel_codec);
+		rollbackSubLevel_.WriteTo(ref output, _repeated_rollbackSubLevel_codec);
 		if (gravity_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)Gravity);
 		}
-		if (TeleportId != 0)
+		if (NeedLoading)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(TeleportId);
+			output.WriteRawTag((byte)104);
+			output.WriteBool(NeedLoading);
+		}
+		if (NeedRollbackSubLevel)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(NeedRollbackSubLevel);
 		}
 		if (_unknownFields != null)
 		{
@@ -536,50 +536,50 @@ public sealed class PlayerReviveNotify : IMessage<PlayerReviveNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 16u:
+				ReviveType = input.ReadInt32();
+				break;
+			case 24u:
+				TeleportId = input.ReadInt32();
+				break;
+			case 34u:
 				if (location_ == null)
 				{
 					Location = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Location);
 				break;
-			case 18u:
-				rollbackSubLevel_.AddEntriesFrom(ref input, _repeated_rollbackSubLevel_codec);
-				break;
-			case 24u:
-				NeedLoading = input.ReadBool();
-				break;
-			case 42u:
+			case 50u:
 				reviveRoleInfos_.AddEntriesFrom(ref input, _repeated_reviveRoleInfos_codec);
 				break;
-			case 50u:
-				rollbackHideSubLevel_.AddEntriesFrom(ref input, _repeated_rollbackHideSubLevel_codec);
-				break;
-			case 56u:
-				NeedRollbackSubLevel = input.ReadBool();
-				break;
-			case 64u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 82u:
+			case 58u:
 				if (rotator_ == null)
 				{
 					Rotator = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rotator);
 				break;
-			case 88u:
-				ReviveType = input.ReadInt32();
+			case 64u:
+				PlayerId = input.ReadInt32();
 				break;
-			case 114u:
+			case 74u:
+				rollbackHideSubLevel_.AddEntriesFrom(ref input, _repeated_rollbackHideSubLevel_codec);
+				break;
+			case 82u:
+				rollbackSubLevel_.AddEntriesFrom(ref input, _repeated_rollbackSubLevel_codec);
+				break;
+			case 98u:
 				if (gravity_ == null)
 				{
 					Gravity = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Gravity);
 				break;
-			case 120u:
-				TeleportId = input.ReadInt32();
+			case 104u:
+				NeedLoading = input.ReadBool();
+				break;
+			case 112u:
+				NeedRollbackSubLevel = input.ReadBool();
 				break;
 			}
 		}

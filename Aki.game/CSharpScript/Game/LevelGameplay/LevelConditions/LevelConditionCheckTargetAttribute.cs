@@ -56,7 +56,7 @@ public class LevelConditionCheckTargetAttribute : LevelConditionBase
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)120, (ELogAuthor)94, "检测目标战斗属性 队伍任意角色属性检查", new ReadOnlySpan<(string, object)>(("不支持的属性类型", (object)attrCondition.Type)));
+					Log.Instance.Error((ELogModule)123, (ELogAuthor)94, "检测目标战斗属性 队伍任意角色属性检查", new ReadOnlySpan<(string, object)>(("不支持的属性类型", (object)attrCondition.Type)));
 				}
 				if (!flag2)
 				{
@@ -86,7 +86,7 @@ public class LevelConditionCheckTargetAttribute : LevelConditionBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)94, "检测目标战斗属性 队伍属性检查", new ReadOnlySpan<(string, object)>(("不支持的属性类型", (object)attrCondition.Type)));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)94, "检测目标战斗属性 队伍属性检查", new ReadOnlySpan<(string, object)>(("不支持的属性类型", (object)attrCondition.Type)));
 				flag = false;
 			}
 			if (!flag)

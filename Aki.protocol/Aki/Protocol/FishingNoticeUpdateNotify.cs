@@ -13,15 +13,15 @@ public sealed class FishingNoticeUpdateNotify : IMessage<FishingNoticeUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NoticeIdsFieldNumber = 9;
+	public const int NoticeIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_noticeIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_noticeIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> noticeIds_ = new RepeatedField<int>();
 
-	public const int CompleteNoticeIdsFieldNumber = 7;
+	public const int CompleteNoticeIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_completeNoticeIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_completeNoticeIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> completeNoticeIds_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class FishingNoticeUpdateNotify : IMessage<FishingNoticeUpdateNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		completeNoticeIds_.WriteTo(ref output, _repeated_completeNoticeIds_codec);
 		noticeIds_.WriteTo(ref output, _repeated_noticeIds_codec);
+		completeNoticeIds_.WriteTo(ref output, _repeated_completeNoticeIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,13 +184,13 @@ public sealed class FishingNoticeUpdateNotify : IMessage<FishingNoticeUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
-				completeNoticeIds_.AddEntriesFrom(ref input, _repeated_completeNoticeIds_codec);
-				break;
-			case 72u:
-			case 74u:
+			case 8u:
+			case 10u:
 				noticeIds_.AddEntriesFrom(ref input, _repeated_noticeIds_codec);
+				break;
+			case 32u:
+			case 34u:
+				completeNoticeIds_.AddEntriesFrom(ref input, _repeated_completeNoticeIds_codec);
 				break;
 			}
 		}

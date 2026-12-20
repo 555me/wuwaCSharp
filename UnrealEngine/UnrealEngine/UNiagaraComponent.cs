@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Niagara.NiagaraComponent")]
-[UnrealStructLayout(2512, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2512)]
+[UnrealStructLayout(2624, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2624)]
 public class UNiagaraComponent : UFXSystemComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Niagara.NiagaraComponent";

@@ -11,11 +11,11 @@ public sealed class PhantomIdentifyResponse : IMessage<PhantomIdentifyResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int UpdateInfoFieldNumber = 11;
+	public const int UpdateInfoFieldNumber = 14;
 
 	private PhantomItem updateInfo_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomIdentifyResponse : IMessage<PhantomIdentifyResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (updateInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)UpdateInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PhantomIdentifyResponse : IMessage<PhantomIdentifyResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 114u:
 				if (updateInfo_ == null)
 				{
 					UpdateInfo = new PhantomItem();
 				}
 				input.ReadMessage((IMessage)(object)UpdateInfo);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

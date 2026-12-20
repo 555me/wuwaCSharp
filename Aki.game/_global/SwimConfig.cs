@@ -52,7 +52,7 @@ public class SwimConfig : ConfigBase
 		Nullable config = ConfigSwimById.GetConfig(roleBodyId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)58, "以下身高没有配置游泳", new ReadOnlySpan<(string, object)>(("RoleBody", (object)roleBodyId)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "以下身高没有配置游泳", new ReadOnlySpan<(string, object)>(("RoleBody", (object)roleBodyId)));
 		}
 		CacheConfig.Add(roleBodyId, config.Value);
 		return config;
@@ -82,7 +82,7 @@ public class SwimConfig : ConfigBase
 		Nullable config = ConfigSwimBuffById.GetConfig(0, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)58, "游泳Buff表没有配置Id为0的基础配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "游泳Buff表没有配置Id为0的基础配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SwimBuff value = config.Value;
@@ -90,7 +90,7 @@ public class SwimConfig : ConfigBase
 		Nullable config2 = ConfigSwimBuffById.GetConfig(1, true);
 		if (!config2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)58, "游泳Buff表没有配置Id为1的基础配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "游泳Buff表没有配置Id为1的基础配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		value = config2.Value;
@@ -98,7 +98,7 @@ public class SwimConfig : ConfigBase
 		Nullable config3 = ConfigSwimBuffById.GetConfig(3, true);
 		if (!config3.HasValue)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)58, "游泳Buff表没有配置Id为3的基础配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "游泳Buff表没有配置Id为3的基础配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		value = config3.Value;

@@ -35,11 +35,6 @@ public struct ICommonEventVarValueChange : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICommonEventVarValueChange GetRootAsICommonEventVarValueChange(ByteBuffer _bb)
 	{
 		return GetRootAsICommonEventVarValueChange(_bb, default);
@@ -96,87 +91,5 @@ public struct ICommonEventVarValueChange : IFlatbufferObject
 	public ISystemVarRef VarAsISystemVarRef()
 	{
 		return this.Var<ISystemVarRef>().Value;
-	}
-
-	public static Offset<ICommonEventVarValueChange> CreateICommonEventVarValueChange(FlatBufferBuilder builder, ECommonEventType Type = ECommonEventType.VarValueChange, TVarRef Var_type = TVarRef.NONE, int VarOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddVar(builder, VarOffset);
-		AddVarType(builder, Var_type);
-		AddType(builder, Type);
-		return EndICommonEventVarValueChange(builder);
-	}
-
-	public static void StartICommonEventVarValueChange(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonEventType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddVarType(FlatBufferBuilder builder, TVarRef varType)
-	{
-		builder.AddByte(1, (byte)varType, (byte)0);
-	}
-
-	public static void AddVar(FlatBufferBuilder builder, int varOffset)
-	{
-		builder.AddOffset(2, varOffset, 0);
-	}
-
-	public static Offset<ICommonEventVarValueChange> EndICommonEventVarValueChange(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICommonEventVarValueChange>(builder.EndTable());
-	}
-
-	public ICommonEventVarValueChangeT UnPack()
-	{
-		ICommonEventVarValueChangeT commonEventVarValueChangeT = new ICommonEventVarValueChangeT();
-		UnPackTo(commonEventVarValueChangeT);
-		return commonEventVarValueChangeT;
-	}
-
-	public void UnPackTo(ICommonEventVarValueChangeT _o)
-	{
-		_o.Type = Type;
-		_o.Var = new TVarRefUnion();
-		_o.Var.Type = VarType;
-		switch (VarType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.Var.Value = (this.Var<IConstVarRef>().HasValue ? this.Var<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.Var.Value = (this.Var<IGlobalVarRef>().HasValue ? this.Var<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.Var.Value = (this.Var<IOtherVarRef>().HasValue ? this.Var<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.Var.Value = (this.Var<ISelfVarRef>().HasValue ? this.Var<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.Var.Value = (this.Var<ISystemVarRef>().HasValue ? this.Var<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ICommonEventVarValueChange> Pack(FlatBufferBuilder builder, ICommonEventVarValueChangeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef var_type = ((_o.Var != null) ? _o.Var.Type : TVarRef.NONE);
-		int varOffset = ((_o.Var != null) ? TVarRefUnion.Pack(builder, _o.Var) : 0);
-		return CreateICommonEventVarValueChange(builder, _o.Type, var_type, varOffset);
 	}
 }

@@ -11,11 +11,11 @@ public sealed class RoverRogueTalentUnlockRequest : IMessage<RoverRogueTalentUnl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
-	public const int TalentIdFieldNumber = 8;
+	public const int TalentIdFieldNumber = 14;
 
 	private int talentId_;
 
@@ -151,15 +151,15 @@ public sealed class RoverRogueTalentUnlockRequest : IMessage<RoverRogueTalentUnl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TalentId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(TalentId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ActivityId);
+		}
+		if (TalentId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(TalentId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoverRogueTalentUnlockRequest : IMessage<RoverRogueTalentUnl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				TalentId = input.ReadInt32();
-				break;
-			case 88u:
+			case 80u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 112u:
+				TalentId = input.ReadInt32();
 				break;
 			}
 		}

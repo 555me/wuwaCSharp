@@ -60,11 +60,6 @@ public struct IVehicleNewSplineMoveTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleNewSplineMoveTarget GetRootAsIVehicleNewSplineMoveTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleNewSplineMoveTarget(_bb, default);
@@ -131,107 +126,5 @@ public struct IVehicleNewSplineMoveTarget : IFlatbufferObject
 	public IVehicleTeam TargetVehicleAsIVehicleTeam()
 	{
 		return this.TargetVehicle<IVehicleTeam>().Value;
-	}
-
-	public static Offset<IVehicleNewSplineMoveTarget> CreateIVehicleNewSplineMoveTarget(FlatBufferBuilder builder, ENewSplineMoveTargetType Type = ENewSplineMoveTargetType.Player, TTargetVehicle TargetVehicle_type = TTargetVehicle.NONE, int TargetVehicleOffset = 0, bool IsLookDir = false, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddTargetVehicle(builder, TargetVehicleOffset);
-		AddNullMask(builder, NullMask);
-		AddIsLookDir(builder, IsLookDir);
-		AddTargetVehicleType(builder, TargetVehicle_type);
-		AddType(builder, Type);
-		return EndIVehicleNewSplineMoveTarget(builder);
-	}
-
-	public static void StartIVehicleNewSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENewSplineMoveTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetVehicleType(FlatBufferBuilder builder, TTargetVehicle targetVehicleType)
-	{
-		builder.AddByte(1, (byte)targetVehicleType, (byte)0);
-	}
-
-	public static void AddTargetVehicle(FlatBufferBuilder builder, int targetVehicleOffset)
-	{
-		builder.AddOffset(2, targetVehicleOffset, 0);
-	}
-
-	public static void AddIsLookDir(FlatBufferBuilder builder, bool isLookDir)
-	{
-		builder.AddBool(3, isLookDir, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IVehicleNewSplineMoveTarget> EndIVehicleNewSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleNewSplineMoveTarget>(builder.EndTable());
-	}
-
-	public IVehicleNewSplineMoveTargetT UnPack()
-	{
-		IVehicleNewSplineMoveTargetT vehicleNewSplineMoveTargetT = new IVehicleNewSplineMoveTargetT();
-		UnPackTo(vehicleNewSplineMoveTargetT);
-		return vehicleNewSplineMoveTargetT;
-	}
-
-	public void UnPackTo(IVehicleNewSplineMoveTargetT _o)
-	{
-		_o.Type = Type;
-		_o.TargetVehicle = new TTargetVehicleUnion();
-		_o.TargetVehicle.Type = TargetVehicleType;
-		switch (TargetVehicleType)
-		{
-		case TTargetVehicle.IAppointedVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IAppointedVehicle>().HasValue ? this.TargetVehicle<IAppointedVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.ICurrentVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<ICurrentVehicle>().HasValue ? this.TargetVehicle<ICurrentVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.IFishingBoatVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IFishingBoatVehicle>().HasValue ? this.TargetVehicle<IFishingBoatVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.ISelfVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<ISelfVehicle>().HasValue ? this.TargetVehicle<ISelfVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.ITriggeredVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<ITriggeredVehicle>().HasValue ? this.TargetVehicle<ITriggeredVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.IVehiclePlayerMotor:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IVehiclePlayerMotor>().HasValue ? this.TargetVehicle<IVehiclePlayerMotor>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.IVehicleTeam:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IVehicleTeam>().HasValue ? this.TargetVehicle<IVehicleTeam>().Value.UnPack() : null);
-			break;
-		}
-		_o.IsLookDir = IsLookDir;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVehicleNewSplineMoveTarget> Pack(FlatBufferBuilder builder, IVehicleNewSplineMoveTargetT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TTargetVehicle targetVehicle_type = ((_o.TargetVehicle != null) ? _o.TargetVehicle.Type : TTargetVehicle.NONE);
-		int targetVehicleOffset = ((_o.TargetVehicle != null) ? TTargetVehicleUnion.Pack(builder, _o.TargetVehicle) : 0);
-		return CreateIVehicleNewSplineMoveTarget(builder, _o.Type, targetVehicle_type, targetVehicleOffset, _o.IsLookDir, _o.NullMask);
 	}
 }

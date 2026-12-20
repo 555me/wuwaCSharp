@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIDynamicSpriteAtlasMgr")]
-[UnrealStructLayout(1056, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1056)]
+[UnrealStructLayout(1136, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1136)]
 public class UUIDynamicSpriteAtlasMgr : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIDynamicSpriteAtlasMgr";
@@ -87,6 +87,11 @@ public class UUIDynamicSpriteAtlasMgr : UObject, IUnrealUObject, IUnrealObject
 		__TestRebuildAtlas_Internal(NativePtr);
 	}
 
+	public void ReleaseExtraSpriteReference(in FSoftObjectPath? TexturePath)
+	{
+		__ReleaseExtraSpriteReference_Internal(NativePtr, (TexturePath ?? new FSoftObjectPath()).NativePtr);
+	}
+
 	public unsafe UUIDynSpriteData? GetSpriteData(string SpritePath)
 	{
 		FString SpritePath2 = FString.AllocTemp(SpritePath);
@@ -97,6 +102,9 @@ public class UUIDynamicSpriteAtlasMgr : UObject, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __TestRebuildAtlas_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ReleaseExtraSpriteReference_Internal(nint @this, nint TexturePath);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetSpriteData_Internal(nint @this, in FString SpritePath);

@@ -161,7 +161,7 @@ public class PayShopSkinView : UiTabViewBase, IUiTabViewRefresh
 		GetItem(0).SetUIActive(false);
 		GetItem(6).SetUIActive(false);
 		TabViewComponent = new TabViewComponent<int>(GetItem(7));
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	private PayShopSwitchItem TabItemProxyCreate(UUIItem? uiItem, int? index)
@@ -211,7 +211,7 @@ public class PayShopSkinView : UiTabViewBase, IUiTabViewRefresh
 
 	protected override void OnAfterShow()
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:TabView 界面AfterShow", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:TabView 界面AfterShow", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	protected override void OnBeforeHide()
@@ -280,7 +280,7 @@ public class PayShopSkinView : UiTabViewBase, IUiTabViewRefresh
 		if (list2.Count > 0 || list.Count > 0)
 		{
 			AllowTick = false;
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:Skin 请求刷新商品", new ReadOnlySpan<(string, object)>(("goodsList", (object)list2)));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:Skin 请求刷新商品", new ReadOnlySpan<(string, object)>(("goodsList", (object)list2)));
 			if (list2.Count > 0)
 			{
 				PayShopController.Instance.SendRequestPayShopItemUpdate(list2.ToArray());
@@ -295,12 +295,13 @@ public class PayShopSkinView : UiTabViewBase, IUiTabViewRefresh
 	private void UpdateGoodsList()
 	{
 		List<PayShopGoods> payShopGoodsByTabType = PayShopModel.Instance.GetPayShopGoodsByTabType(PayShopDefine.EPayShopTabType.SkinShop, 3);
+		payShopGoodsByTabType.AddRange(PayShopModel.Instance.GetPayShopGoodsByTabType(PayShopDefine.EPayShopTabType.SkinShop, 5));
 		List<PayShopGoods> list = new List<PayShopGoods>();
 		int count = payShopGoodsByTabType.Count;
 		for (int i = 0; i < count; i++)
 		{
 			PayShopGoods payShopGoods = payShopGoodsByTabType[i];
-			if (payShopGoods.IsShowInShop() && (payShopGoods.InUpdateTime() || payShopGoods.InUnPermanentSellTime() || payShopGoods.WillSell()))
+			if (payShopGoods.IsShowInShop() && !list.Contains(payShopGoods) && (payShopGoods.InUpdateTime() || payShopGoods.InUnPermanentSellTime() || payShopGoods.WillSell()))
 			{
 				list.Add(payShopGoods);
 			}
@@ -312,8 +313,8 @@ public class PayShopSkinView : UiTabViewBase, IUiTabViewRefresh
 
 	private void RefreshSkinTabs()
 	{
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
 		List<int> payShopTableList = PayShopModel.Instance.GetPayShopTableList(6);
 		UpdateGoodsList();
 		TabList.Clear();
@@ -321,7 +322,7 @@ public class PayShopSkinView : UiTabViewBase, IUiTabViewRefresh
 		for (int i = 0; i < count; i++)
 		{
 			int num = payShopTableList[i];
-			if (num != 3)
+			if (num != 3 && num != 5)
 			{
 				TabList.Add(num);
 			}

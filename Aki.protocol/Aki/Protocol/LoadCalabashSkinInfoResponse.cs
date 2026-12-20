@@ -13,17 +13,17 @@ public sealed class LoadCalabashSkinInfoResponse : IMessage<LoadCalabashSkinInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int EquipSkinIdFieldNumber = 10;
+	public const int EquipSkinIdFieldNumber = 12;
 
 	private int equipSkinId_;
 
-	public const int SkinItemIdsFieldNumber = 9;
+	public const int SkinItemIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_skinItemIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_skinItemIds_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> skinItemIds_ = new RepeatedField<int>();
 
@@ -171,13 +171,13 @@ public sealed class LoadCalabashSkinInfoResponse : IMessage<LoadCalabashSkinInfo
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		skinItemIds_.WriteTo(ref output, _repeated_skinItemIds_codec);
 		if (EquipSkinId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(EquipSkinId);
 		}
 		if (_unknownFields != null)
@@ -245,14 +245,14 @@ public sealed class LoadCalabashSkinInfoResponse : IMessage<LoadCalabashSkinInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-			case 74u:
+			case 40u:
+			case 42u:
 				skinItemIds_.AddEntriesFrom(ref input, _repeated_skinItemIds_codec);
 				break;
-			case 80u:
+			case 96u:
 				EquipSkinId = input.ReadInt32();
 				break;
 			}

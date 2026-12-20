@@ -240,6 +240,8 @@ public class RenderConfig : IStaticVariableResetter
 
 	public const int IdEnviInteractionEffect = 15;
 
+	public const int IdJaegerParameterModify = 16;
+
 	public const string EmptyMaterialPath = "/Game/Aki/Render/Shaders/Character/MI_Empty";
 
 	public static readonly FName E_Action_UseBaseColorScale;

@@ -1,8 +1,10 @@
 using System;
+using Aki.Game.Module.Eavesdrop;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Quest;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.Area;
+using CSharpScript.Game.Module.Audio;
 using CSharpScript.Game.Module.FirstPersonTurret;
 using CSharpScript.Game.World.Controller;
 using UnrealEngine;
@@ -105,18 +107,24 @@ public abstract class LogicNodeBase : BehaviorNodeBase
 
 	protected override void OnNodeActive()
 	{
-		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0191: Invalid comparison between Unknown and I4
-		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Invalid comparison between Unknown and I4
-		//IL_025a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0261: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0274: Expected I4, but got Unknown
-		//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b4: Invalid comparison between Unknown and I4
+		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bd: Invalid comparison between Unknown and I4
+		//IL_0280: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029e: Expected I4, but got Unknown
+		//IL_02da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e4: Expected Obj, but got Unknown
+		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
 		ILogicBtNode config = Config;
+		if (config.DisableSceneMusic != null)
+		{
+			GameAudioController.Instance.AddSceneMusicMuteReason(GetSceneMusicMuteReason(TreeIncId, NodeId));
+		}
 		int valueOrDefault = config.DungeonId.GetValueOrDefault();
 		if (valueOrDefault != 0)
 		{
@@ -195,8 +203,11 @@ public abstract class LogicNodeBase : BehaviorNodeBase
 			case 2:
 				FirstPersonTurretController.Instance.Start(Context);
 				break;
+			case 3:
+				EavesdropController.Instance.StartEavesdrop((IEavesdropGamePlayConfig)Config.SpecialGamePlayConfig);
+				break;
 			default:
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)32, "未知特殊玩法类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)32, "未知特殊玩法类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 				break;
 			}
 		}
@@ -224,12 +235,12 @@ public abstract class LogicNodeBase : BehaviorNodeBase
 		//IL_0072: Invalid comparison between Unknown and I4
 		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007b: Invalid comparison between Unknown and I4
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d3: Expected I4, but got Unknown
-		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01de: Expected I4, but got Unknown
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
 		RemoveTag(EBehaviorTreeTag.CanShow);
 		Blackboard?.RemoveTag(EBehaviorTreeTag.SkipMissionPanelAnim, NodeId.ToString());
 		if (SilentAreaInfoViewConfig != null)
@@ -291,8 +302,11 @@ public abstract class LogicNodeBase : BehaviorNodeBase
 			case 2:
 				FirstPersonTurretController.Instance.End();
 				break;
+			case 3:
+				EavesdropController.Instance.EndEavesdrop();
+				break;
 			default:
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)32, "未知特殊玩法类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)32, "未知特殊玩法类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 				break;
 			}
 		}
@@ -323,7 +337,17 @@ public abstract class LogicNodeBase : BehaviorNodeBase
 		{
 			Blackboard?.RemoveTag(EBehaviorTreeTag.ForceClosedRestriction, NodeId.ToString());
 		}
+		IDisableSceneMusic disableSceneMusic = Config.DisableSceneMusic;
+		if (disableSceneMusic != null)
+		{
+			GameAudioController.Instance.RemoveSceneMusicMuteReason(GetSceneMusicMuteReason(TreeIncId, NodeId), disableSceneMusic.EndDelayTime.GetValueOrDefault() * 1000f);
+		}
 		base.OnNodeDeActive(success);
+	}
+
+	public static string GetSceneMusicMuteReason(long treeIncId, int nodeId)
+	{
+		return $"LogicNode:{treeIncId}:{nodeId}";
 	}
 
 	private void ClientSpecialProcess(bool isFromActive)

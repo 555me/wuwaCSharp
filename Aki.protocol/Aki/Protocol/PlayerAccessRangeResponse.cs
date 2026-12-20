@@ -11,15 +11,15 @@ public sealed class PlayerAccessRangeResponse : IMessage<PlayerAccessRangeRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int RangeEntityIdFieldNumber = 7;
+	public const int RangeEntityIdFieldNumber = 15;
 
 	private long rangeEntityId_;
 
-	public const int AccessRangeResultFieldNumber = 1;
+	public const int AccessRangeResultFieldNumber = 10;
 
 	private AccessRangeResultMessage accessRangeResult_;
 
@@ -180,18 +180,18 @@ public sealed class PlayerAccessRangeResponse : IMessage<PlayerAccessRangeRespon
 	{
 		if (accessRangeResult_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)AccessRangeResult);
-		}
-		if (RangeEntityId != 0L)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt64(RangeEntityId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (RangeEntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(RangeEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class PlayerAccessRangeResponse : IMessage<PlayerAccessRangeRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 82u:
 				if (accessRangeResult_ == null)
 				{
 					AccessRangeResult = new AccessRangeResultMessage();
 				}
 				input.ReadMessage((IMessage)(object)AccessRangeResult);
 				break;
-			case 56u:
-				RangeEntityId = input.ReadInt64();
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+				RangeEntityId = input.ReadInt64();
 				break;
 			}
 		}

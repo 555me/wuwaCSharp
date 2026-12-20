@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 using CSharpScript.Launcher.Util;
 using CSharpScript.Typing;
 using Cysharp.Threading.Tasks;
@@ -2986,7 +2987,8 @@ public class PlayStation5Sdk : PlatformSdkNew
 			string language = GetLanguage();
 			string currentAccessToken = CurrentAccessToken;
 			string gameId = GetGameId();
-			string text = $"{customServiceUrl}?channel_id={channelId}&language={language}&game_id={gameId}&token={currentAccessToken}&islogin=1&source=psn";
+			string value = Uri.EscapeDataString(JsonSerializer.Serialize(HotPatchLogReport.GetCustomerServiceDeviceInfo()));
+			string text = $"{customServiceUrl}?channel_id={channelId}&language={language}&game_id={gameId}&token={currentAccessToken}&islogin=1&source=psn&extends_info={value}";
 			LauncherLog.Instance.Info("打开客服", ("url", (object)text));
 			OpenWebView(text);
 		}

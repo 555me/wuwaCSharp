@@ -22,5 +22,6 @@ public enum ECheckSystemStateType
 	VillageInfrTreeState,
 	VillageInfrLevel,
 	DangoBrawlChallengeComplete,
-	HandBookPageComplete
+	HandBookPageComplete,
+	PoolPartyMemoryLevel
 }

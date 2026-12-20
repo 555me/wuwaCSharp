@@ -38,7 +38,7 @@ public class LevelEventVehicleSprint : LevelEventBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)Params.TargetVehicle.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)Params.TargetVehicle.Type)));
 			}
 		}
 		else
@@ -71,7 +71,7 @@ public class LevelEventVehicleSprint : LevelEventBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Type)));
 			}
 		}
 		else

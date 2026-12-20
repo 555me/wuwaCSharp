@@ -21,11 +21,6 @@ public struct IPhoneSystemInteractBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhoneSystemInteractBase GetRootAsIPhoneSystemInteractBase(ByteBuffer _bb)
 	{
 		return GetRootAsIPhoneSystemInteractBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IPhoneSystemInteractBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhoneSystemInteractBase> CreateIPhoneSystemInteractBase(FlatBufferBuilder builder, EPhoneSystemInteractType Type = EPhoneSystemInteractType.SendPhoneMessage)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPhoneSystemInteractBase(builder);
-	}
-
-	public static void StartIPhoneSystemInteractBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhoneSystemInteractType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPhoneSystemInteractBase> EndIPhoneSystemInteractBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhoneSystemInteractBase>(builder.EndTable());
-	}
-
-	public IPhoneSystemInteractBaseT UnPack()
-	{
-		IPhoneSystemInteractBaseT phoneSystemInteractBaseT = new IPhoneSystemInteractBaseT();
-		UnPackTo(phoneSystemInteractBaseT);
-		return phoneSystemInteractBaseT;
-	}
-
-	public void UnPackTo(IPhoneSystemInteractBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPhoneSystemInteractBase> Pack(FlatBufferBuilder builder, IPhoneSystemInteractBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhoneSystemInteractBase(builder, _o.Type);
 	}
 }

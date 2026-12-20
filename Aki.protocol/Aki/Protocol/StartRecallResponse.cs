@@ -11,15 +11,15 @@ public sealed class StartRecallResponse : IMessage<StartRecallResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int CanContinueFieldNumber = 2;
+	public const int CanContinueFieldNumber = 6;
 
 	private bool canContinue_;
 
-	public const int EnterInstIdFieldNumber = 12;
+	public const int EnterInstIdFieldNumber = 4;
 
 	private int enterInstId_;
 
@@ -178,20 +178,20 @@ public sealed class StartRecallResponse : IMessage<StartRecallResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (EnterInstId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(EnterInstId);
+		}
 		if (CanContinue)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(CanContinue);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (EnterInstId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(EnterInstId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class StartRecallResponse : IMessage<StartRecallResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 32u:
+				EnterInstId = input.ReadInt32();
+				break;
+			case 48u:
 				CanContinue = input.ReadBool();
 				break;
-			case 56u:
+			case 104u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
-				EnterInstId = input.ReadInt32();
 				break;
 			}
 		}

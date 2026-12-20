@@ -6,5 +6,6 @@ public enum EPreloadObjectType : byte
 	PreloadPhantomCharacterForSkill,
 	PreloadFlows,
 	PreloadMp4s,
-	PreloadLinkResource
+	PreloadLinkResource,
+	PreloadFightDataTable
 }

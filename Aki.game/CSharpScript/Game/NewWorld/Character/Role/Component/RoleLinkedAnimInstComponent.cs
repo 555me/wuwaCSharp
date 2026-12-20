@@ -78,7 +78,7 @@ public class RoleLinkedAnimInstComponent : CharacterLinkedAnimInstComponent
 						item2 = ((actor2 != null) ? ((UnrealUObject)actor2).GetName() : null);
 					}
 					reference2 = ("Actor", item2);
-					instance2.Error((ELogModule)63, (ELogAuthor)58, "Invalid LinkedAnim", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)65, (ELogAuthor)58, "Invalid LinkedAnim", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else if (CurrentActivate == EGameplayABPType.None && NextValidPreload == gameplayABPType)
 				{
@@ -123,7 +123,7 @@ public class RoleLinkedAnimInstComponent : CharacterLinkedAnimInstComponent
 				item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
 			}
 			reference = ("Actor", item);
-			instance.Warn((ELogModule)63, (ELogAuthor)6, "LinkedAnim: OnPrevTagChanged 与当前激活不同", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)65, (ELogAuthor)6, "LinkedAnim: OnPrevTagChanged 与当前激活不同", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -166,7 +166,7 @@ public class RoleLinkedAnimInstComponent : CharacterLinkedAnimInstComponent
 				item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
 			}
 			reference = ("Actor", item);
-			instance.Warn((ELogModule)63, (ELogAuthor)6, "LinkedAnim: OnActivateTagChanged 没有预加载就使用", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)65, (ELogAuthor)6, "LinkedAnim: OnActivateTagChanged 没有预加载就使用", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		CurrentActivate = eGameplayABPType;
 		CurrentPreload = eGameplayABPType;
@@ -191,7 +191,7 @@ public class RoleLinkedAnimInstComponent : CharacterLinkedAnimInstComponent
 				item2 = ((actor2 != null) ? ((UnrealUObject)actor2).GetName() : null);
 			}
 			reference2 = ("Actor", item2);
-			instance2.Warn((ELogModule)63, (ELogAuthor)6, "LinkedAnim: OnActivateTagChanged 没有预加载", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)65, (ELogAuthor)6, "LinkedAnim: OnActivateTagChanged 没有预加载", (ReadOnlySpan<(string, object)>)buffer2);
 			CharacterAnimationComponent? animComp3 = AnimComp;
 			object obj;
 			if (animComp3 == null)

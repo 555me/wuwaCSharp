@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,9 +8,9 @@ public struct TimeOfDay : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? StateSpanCache;
+	private Dictionary<int, int>? StateSpanCache;
 
-	private FrozenDictionary<int, string>? TimePresetCache;
+	private Dictionary<int, string>? TimePresetCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -255,7 +254,7 @@ public struct TimeOfDay : IFlatbufferObject
 	{
 		if (StateSpanCache == null)
 		{
-			StateSpanCache = StateSpanIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			StateSpanCache = StateSpanIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -263,19 +262,7 @@ public struct TimeOfDay : IFlatbufferObject
 	{
 		if (TimePresetCache == null)
 		{
-			TimePresetCache = TimePresetIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TimePresetCache = TimePresetIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetStateSpanFrozenDict()
-	{
-		EnsureStateSpanCacheIfNeeded();
-		return StateSpanCache;
-	}
-
-	public FrozenDictionary<int, string> GetTimePresetFrozenDict()
-	{
-		EnsureTimePresetCacheIfNeeded();
-		return TimePresetCache;
 	}
 }

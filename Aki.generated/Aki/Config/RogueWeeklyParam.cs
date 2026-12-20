@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct RogueWeeklyParam : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DungeonRoleOpenTimeMapCache;
+	private Dictionary<int, int>? DungeonRoleOpenTimeMapCache;
 
-	private FrozenDictionary<int, int>? ValidRoleOpenTimeMapCache;
+	private Dictionary<int, int>? ValidRoleOpenTimeMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -419,7 +418,7 @@ public struct RogueWeeklyParam : IFlatbufferObject
 	{
 		if (DungeonRoleOpenTimeMapCache == null)
 		{
-			DungeonRoleOpenTimeMapCache = DungeonRoleOpenTimeMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DungeonRoleOpenTimeMapCache = DungeonRoleOpenTimeMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -427,19 +426,7 @@ public struct RogueWeeklyParam : IFlatbufferObject
 	{
 		if (ValidRoleOpenTimeMapCache == null)
 		{
-			ValidRoleOpenTimeMapCache = ValidRoleOpenTimeMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ValidRoleOpenTimeMapCache = ValidRoleOpenTimeMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDungeonRoleOpenTimeMapFrozenDict()
-	{
-		EnsureDungeonRoleOpenTimeMapCacheIfNeeded();
-		return DungeonRoleOpenTimeMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetValidRoleOpenTimeMapFrozenDict()
-	{
-		EnsureValidRoleOpenTimeMapCacheIfNeeded();
-		return ValidRoleOpenTimeMapCache;
 	}
 }

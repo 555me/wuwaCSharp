@@ -101,25 +101,25 @@ public class ItemGridBase : UiPanelBase
 
 	protected virtual UUIItem? OnSetUnderTextAdditionItem()
 	{
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)76, "没有实现OnSetUnderTextAdditionItem", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)76, "没有实现OnSetUnderTextAdditionItem", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
 	protected virtual UUIItem? OnSetBottomAdditionItem()
 	{
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "没有实现OnSetBottomAdditionItem", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "没有实现OnSetBottomAdditionItem", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
 	protected virtual UUIItem? OnSetTopAdditionItem()
 	{
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "没有实现OnSetBottomAdditionItem", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "没有实现OnSetBottomAdditionItem", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
 	public virtual UUIExtendToggle? GetItemGridExtendToggle()
 	{
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "没有实现GetItemGridExtendToggle", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "没有实现GetItemGridExtendToggle", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -128,7 +128,7 @@ public class ItemGridBase : UiPanelBase
 		UUIExtendToggle itemGridExtendToggle = GetItemGridExtendToggle();
 		if (itemGridExtendToggle == null)
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)64, GetType().Name + "::GetItemGridExtendToggle return empty UUIExtendToggle!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)64, GetType().Name + "::GetItemGridExtendToggle return empty UUIExtendToggle!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		itemGridExtendToggle.OnStateChange.Add((Action<EToggleState>)ExtendToggleStateChanged);
@@ -143,7 +143,7 @@ public class ItemGridBase : UiPanelBase
 		UUIExtendToggle itemGridExtendToggle = GetItemGridExtendToggle();
 		if (itemGridExtendToggle == null)
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)64, GetType().Name + "::GetItemGridExtendToggle return empty UUIExtendToggle!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)64, GetType().Name + "::GetItemGridExtendToggle return empty UUIExtendToggle!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		itemGridExtendToggle.OnStateChange.Remove((Action<EToggleState>)ExtendToggleStateChanged);

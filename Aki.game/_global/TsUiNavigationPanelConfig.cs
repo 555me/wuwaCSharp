@@ -486,18 +486,18 @@ public class TsUiNavigationPanelConfig : ULGUIBehaviour, IUnrealUObject, IUnreal
 		int i = 0;
 		for (int num = NormalGroup.Num(); i < num; i++)
 		{
-			SNavigationGroup sNavigationGroup = NormalGroup.Get(i);
-			sNavigationGroup.GroupType = 0;
-			NavigationGroup value = new NavigationGroup(sNavigationGroup);
-			dictionary[sNavigationGroup.GroupName] = value;
+			SNavigationGroup ref_Unsafe = TArrayExtensions.GetRef_Unsafe<SNavigationGroup>(NormalGroup, i);
+			ref_Unsafe.GroupType = 0;
+			NavigationGroup value = new NavigationGroup(ref_Unsafe);
+			dictionary[ref_Unsafe.GroupName] = value;
 		}
 		int j = 0;
 		for (int num2 = BookmarkGroup.Num(); j < num2; j++)
 		{
-			SNavigationGroup sNavigationGroup2 = BookmarkGroup.Get(j);
-			sNavigationGroup2.GroupType = 1;
-			NavigationGroup value2 = new NavigationGroup(sNavigationGroup2);
-			dictionary[sNavigationGroup2.GroupName] = value2;
+			SNavigationGroup ref_Unsafe2 = TArrayExtensions.GetRef_Unsafe<SNavigationGroup>(BookmarkGroup, j);
+			ref_Unsafe2.GroupType = 1;
+			NavigationGroup value2 = new NavigationGroup(ref_Unsafe2);
+			dictionary[ref_Unsafe2.GroupName] = value2;
 		}
 		if ((UnrealScriptStructProxy)(object)ScrollBarGroup != (UnrealScriptStructProxy)null)
 		{
@@ -592,7 +592,7 @@ public class TsUiNavigationPanelConfig : ULGUIBehaviour, IUnrealUObject, IUnreal
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("导航组名字", listener.GroupName);
 			buffer[1] = ("ViewName", ViewName);
-			instance.Warn((ELogModule)149, (ELogAuthor)10, "导航监听组件找不到对应的动态配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)152, (ELogAuthor)10, "导航监听组件找不到对应的动态配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (valueOrDefault.LayoutActor != null)
@@ -664,7 +664,7 @@ public class TsUiNavigationPanelConfig : ULGUIBehaviour, IUnrealUObject, IUnreal
 			FindAction.FindNavigation(result);
 			if (result.IsFinishFind())
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "结束导航行为", new ReadOnlySpan<(string, object)>(("动作", (object)FindAction.GetType().Name)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "结束导航行为", new ReadOnlySpan<(string, object)>(("动作", (object)FindAction.GetType().Name)));
 				FindAction = null;
 			}
 			return;
@@ -816,7 +816,7 @@ public class TsUiNavigationPanelConfig : ULGUIBehaviour, IUnrealUObject, IUnreal
 	public void SetFindNavigationAction(FindActionBase findAction)
 	{
 		FindAction = findAction;
-		Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "新增导航行为", new ReadOnlySpan<(string, object)>(("动作", (object)findAction.GetType().Name)));
+		Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "新增导航行为", new ReadOnlySpan<(string, object)>(("动作", (object)findAction.GetType().Name)));
 	}
 
 	private bool CheckReFindCondition()
@@ -827,12 +827,12 @@ public class TsUiNavigationPanelConfig : ULGUIBehaviour, IUnrealUObject, IUnreal
 		}
 		if (!IsInActive && Independent)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[ReFindNavigation]独立界面刚刚隐藏,触发导航对象取消不做通知处理", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[ReFindNavigation]独立界面刚刚隐藏,触发导航对象取消不做通知处理", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (ViewHandle.HasNavigationButDisActive())
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[ReFindNavigation]界面已经处于HasNavigationButDisActive状态,触发导航对象取消不做通知处理", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[ReFindNavigation]界面已经处于HasNavigationButDisActive状态,触发导航对象取消不做通知处理", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!Independent && !ViewHandle.GetIsActive())

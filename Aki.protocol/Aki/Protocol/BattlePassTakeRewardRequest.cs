@@ -15,11 +15,11 @@ public sealed class BattlePassTakeRewardRequest : IMessage<BattlePassTakeRewardR
 
 	private BattlePassType type_;
 
-	public const int LevelFieldNumber = 15;
+	public const int LevelFieldNumber = 12;
 
 	private int level_;
 
-	public const int ItemIdFieldNumber = 7;
+	public const int ItemIdFieldNumber = 14;
 
 	private int itemId_;
 
@@ -178,11 +178,6 @@ public sealed class BattlePassTakeRewardRequest : IMessage<BattlePassTakeRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(ItemId);
-		}
 		if (Type != BattlePassType.Free)
 		{
 			output.WriteRawTag((byte)80);
@@ -190,8 +185,13 @@ public sealed class BattlePassTakeRewardRequest : IMessage<BattlePassTakeRewardR
 		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Level);
+		}
+		if (ItemId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class BattlePassTakeRewardRequest : IMessage<BattlePassTakeRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				ItemId = input.ReadInt32();
-				break;
 			case 80u:
 				Type = (BattlePassType)input.ReadEnum();
 				break;
-			case 120u:
+			case 96u:
 				Level = input.ReadInt32();
+				break;
+			case 112u:
+				ItemId = input.ReadInt32();
 				break;
 			}
 		}

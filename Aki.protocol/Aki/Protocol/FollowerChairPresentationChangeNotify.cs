@@ -11,23 +11,23 @@ public sealed class FollowerChairPresentationChangeNotify : IMessage<FollowerCha
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 5;
+	public const int PlayerIdFieldNumber = 3;
 
 	private int playerId_;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int IsShowFieldNumber = 1;
+	public const int IsShowFieldNumber = 5;
 
 	private bool isShow_;
 
-	public const int LocationFieldNumber = 15;
+	public const int LocationFieldNumber = 2;
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 6;
+	public const int RotationFieldNumber = 4;
 
 	private Rotator rotation_;
 
@@ -232,30 +232,30 @@ public sealed class FollowerChairPresentationChangeNotify : IMessage<FollowerCha
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsShow)
+		if (location_ != null)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(IsShow);
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(PlayerId);
 		}
 		if (rotation_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Rotation);
+		}
+		if (IsShow)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteBool(IsShow);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(EntityId);
-		}
-		if (location_ != null)
-		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (_unknownFields != null)
 		{
@@ -353,28 +353,28 @@ public sealed class FollowerChairPresentationChangeNotify : IMessage<FollowerCha
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				IsShow = input.ReadBool();
+			case 18u:
+				if (location_ == null)
+				{
+					Location = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)Location);
 				break;
-			case 40u:
+			case 24u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 50u:
+			case 34u:
 				if (rotation_ == null)
 				{
 					Rotation = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rotation);
 				break;
-			case 112u:
-				EntityId = input.ReadInt64();
+			case 40u:
+				IsShow = input.ReadBool();
 				break;
-			case 122u:
-				if (location_ == null)
-				{
-					Location = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)Location);
+			case 120u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class RiskHarvestArtifactNotify : IMessage<RiskHarvestArtifactNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ArtifactInfoFieldNumber = 11;
+	public const int ArtifactInfoFieldNumber = 3;
 
 	private RiskHarvestInstArtifactInfo artifactInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RiskHarvestArtifactNotify : IMessage<RiskHarvestArtifactNoti
 	{
 		if (artifactInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)ArtifactInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RiskHarvestArtifactNotify : IMessage<RiskHarvestArtifactNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

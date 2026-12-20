@@ -11,7 +11,7 @@ public sealed class JokerGuessRewardRequest : IMessage<JokerGuessRewardRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 6;
+	public const int LevelIdFieldNumber = 12;
 
 	private int levelId_;
 
@@ -126,7 +126,7 @@ public sealed class JokerGuessRewardRequest : IMessage<JokerGuessRewardRequest>,
 	{
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(LevelId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class JokerGuessRewardRequest : IMessage<JokerGuessRewardRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

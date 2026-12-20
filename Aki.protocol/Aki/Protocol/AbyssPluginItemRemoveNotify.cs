@@ -13,9 +13,9 @@ public sealed class AbyssPluginItemRemoveNotify : IMessage<AbyssPluginItemRemove
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdsFieldNumber = 6;
+	public const int IncrIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_incrIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_incrIds_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> incrIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class AbyssPluginItemRemoveNotify : IMessage<AbyssPluginItemRemove
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48 && num != 50)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,9 +13,9 @@ public sealed class SolarSchoolReachEndingRequest : IMessage<SolarSchoolReachEnd
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_id_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_id_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> id_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class SolarSchoolReachEndingRequest : IMessage<SolarSchoolReachEnd
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104 && num != 106)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

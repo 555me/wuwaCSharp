@@ -13,9 +13,9 @@ public sealed class BabelActivityBuffInfoNotify : IMessage<BabelActivityBuffInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BabelActivityBuffInfosFieldNumber = 9;
+	public const int BabelActivityBuffInfosFieldNumber = 1;
 
-	private static readonly FieldCodec<BabelActivityBuffInfo> _repeated_babelActivityBuffInfos_codec = FieldCodec.ForMessage<BabelActivityBuffInfo>(74u, BabelActivityBuffInfo.Parser);
+	private static readonly FieldCodec<BabelActivityBuffInfo> _repeated_babelActivityBuffInfos_codec = FieldCodec.ForMessage<BabelActivityBuffInfo>(10u, BabelActivityBuffInfo.Parser);
 
 	private readonly RepeatedField<BabelActivityBuffInfo> babelActivityBuffInfos_ = new RepeatedField<BabelActivityBuffInfo>();
 
@@ -160,7 +160,7 @@ public sealed class BabelActivityBuffInfoNotify : IMessage<BabelActivityBuffInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

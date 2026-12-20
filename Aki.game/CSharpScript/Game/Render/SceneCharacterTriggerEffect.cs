@@ -10,6 +10,12 @@ public class SceneCharacterTriggerEffect
 {
 	private const float DELAY_OUT_BUSH_EFFECT = 1000f;
 
+	private const double MECH_SPRINT_TREE_SIZE_SCALE = 1.2;
+
+	private const double MECH_SPRINT_TREE_COUNT_SCALE = 1.2;
+
+	private const double MECH_SPRINT_TREE_SPEED_SCALE = 1.2;
+
 	private const string BUSH_WALK_EFFCT = "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_HideOnBush_Loop.DA_Fx_HideOnBush_Loop";
 
 	private const string BUSH_OUT_EFFCT = "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_HideOnBush_Out.DA_Fx_HideOnBush_Out";
@@ -55,7 +61,7 @@ public class SceneCharacterTriggerEffect
 			Owner = owner;
 			IsReady = true;
 			VelocityHistory.Initialize(12);
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)84, "TriggerEffect Start", new ReadOnlySpan<(string, object)>(("Owner", (object)owner)));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)84, "TriggerEffect Start", new ReadOnlySpan<(string, object)>(("Owner", (object)owner)));
 		}
 	}
 
@@ -76,7 +82,7 @@ public class SceneCharacterTriggerEffect
 			}
 			OwnerStateComponent = (CharacterUnifiedStateComponent?)ownerStateComponent;
 			IsEnabled = true;
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)84, "TriggerEffect Enabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)84, "TriggerEffect Enabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
 		}
 	}
 
@@ -90,7 +96,7 @@ public class SceneCharacterTriggerEffect
 				BushEffectHandle = 0;
 			}
 			IsEnabled = false;
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)84, "TriggerEffect Disabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)84, "TriggerEffect Disabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
 		}
 	}
 
@@ -143,6 +149,19 @@ public class SceneCharacterTriggerEffect
 		return UKismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.InteractionEffect.EnableBushInteractionEffect") > 0;
 	}
 
+	private FVector GetTreeOutEffectSpawnBoxOffset(FVector spawnBoxOffset)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		FIntVector worldOriginLocation = UGameplayStatics.GetWorldOriginLocation((UObject)(object)Owner);
+		return new FVector(spawnBoxOffset.X, spawnBoxOffset.Y, spawnBoxOffset.Z - (float)worldOriginLocation.Z);
+	}
+
 	private void PlayBushEffect()
 	{
 		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
@@ -188,11 +207,11 @@ public class SceneCharacterTriggerEffect
 		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_070c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0711: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0768: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0792: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0797: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07ad: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
@@ -204,24 +223,28 @@ public class SceneCharacterTriggerEffect
 		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
 		//IL_053c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0571: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_071e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0726: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0742: Unknown result type (might be due to invalid IL or missing references)
-		//IL_063a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0651: Expected Obj, but got Unknown
-		//IL_07e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0827: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0860: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0894: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_090e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0932: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0942: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0642: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0652: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0676: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0686: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06ed: Expected Obj, but got Unknown
+		//IL_087e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0930: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0965: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a36: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a46: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a6a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a7a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09f3: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsReady || !IsBushInteractionEffectEnabled() || (UnrealScriptStructProxy)(object)Data == (UnrealScriptStructProxy)null || (UnrealScriptStructProxy)(object)CacheData == (UnrealScriptStructProxy)null)
 		{
 			return;
@@ -320,6 +343,11 @@ public class SceneCharacterTriggerEffect
 			effectParameterNiagara2.UserParameterFloat.Add((FNameUtil.GetDynamicFName("BushScale").Value, CacheData.BushIEParam.SpawnSizeScale));
 			effectParameterNiagara2.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexBegin").Value, CacheData.BushIEParam.UVIndexBegin));
 			effectParameterNiagara2.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexEnd").Value, CacheData.BushIEParam.UVIndexEnd));
+			if (CacheData.BushIEParam.BushEffectTypeIndex != 1)
+			{
+				effectParameterNiagara2.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LeafTextureIndex").Value, (CacheData.BushIEParam.LeafTextureIndex == 1) ? 1f : 0f));
+				effectParameterNiagara2.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LUTTextureIndex").Value, (CacheData.BushIEParam.LUTTextureIndex == 1) ? 1f : 0f));
+			}
 			effectParameterNiagara2.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxExtent").Value, CacheData.BushIEParam.SpawnBoxExtent));
 			effectParameterNiagara2.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxOffset").Value, CacheData.BushIEParam.SpawnBoxOffset));
 			EffectSystem.Instance.SetEffectParameterNiagara(id, effectParameterNiagara2);
@@ -336,8 +364,12 @@ public class SceneCharacterTriggerEffect
 			}
 			BushEffectHandle = 0;
 		}
-		else if (Data.bHideOnBush && !CacheData.bHideOnBush && Data.BushIEParam.BushEffectTypeIndex >= 0 && CheckPlayInBushEffect())
+		else
 		{
+			if (!Data.bHideOnBush || CacheData.bHideOnBush || Data.BushIEParam.BushEffectTypeIndex < 0 || !CheckPlayInBushEffect())
+			{
+				return;
+			}
 			string path2 = "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_HideOnBush_RushIn.DA_Fx_HideOnBush_RushIn";
 			if (Data.BushIEParam.BushEffectTypeIndex == 1)
 			{
@@ -377,6 +409,11 @@ public class SceneCharacterTriggerEffect
 				effectParameterNiagara3.UserParameterFloat.Add((FNameUtil.GetDynamicFName("BushScale").Value, Data.BushIEParam.SpawnSizeScale));
 				effectParameterNiagara3.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexBegin").Value, Data.BushIEParam.UVIndexBegin));
 				effectParameterNiagara3.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexEnd").Value, Data.BushIEParam.UVIndexEnd));
+				if (Data.BushIEParam.BushEffectTypeIndex != 1)
+				{
+					effectParameterNiagara3.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LeafTextureIndex").Value, (Data.BushIEParam.LeafTextureIndex == 1) ? 1f : 0f));
+					effectParameterNiagara3.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LUTTextureIndex").Value, (Data.BushIEParam.LUTTextureIndex == 1) ? 1f : 0f));
+				}
 				effectParameterNiagara3.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxExtent").Value, Data.BushIEParam.SpawnBoxExtent));
 				effectParameterNiagara3.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxOffset").Value, Data.BushIEParam.SpawnBoxOffset));
 			}
@@ -395,21 +432,28 @@ public class SceneCharacterTriggerEffect
 		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0300: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0419: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0440: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0475: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0302: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0350: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0355: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0243: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_044e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0491: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0520: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0547: Unknown result type (might be due to invalid IL or missing references)
+		//IL_057c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ea: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsReady || !IsBushInteractionEffectEnabled() || (UnrealScriptStructProxy)(object)Data == (UnrealScriptStructProxy)null || (UnrealScriptStructProxy)(object)CacheData == (UnrealScriptStructProxy)null || Data.OverlapTriggerMesh || !CacheData.OverlapTriggerMesh || CacheData.BushIEParam.TreeEffectTypeIndex < 0 || CacheData.OverlapTriggerParam0.X != 2f)
 		{
 			return;
@@ -431,65 +475,104 @@ public class SceneCharacterTriggerEffect
 			Entity entity = ((EntityComponent)characterActorComponent).Entity;
 			obj = ((entity != null) ? entity.GetComponent<CharacterMoveComponent>() : null);
 		}
-		if (obj != null)
+		if (obj == null)
 		{
-			ECharMoveState? eCharMoveState = OwnerStateComponent?.MoveState;
-			CharacterActorComponent? characterActorComponent2 = Owner.CharacterActorComponent;
-			object obj2;
-			if (characterActorComponent2 == null)
-			{
-				obj2 = null;
-			}
-			else
-			{
-				Entity entity2 = ((EntityComponent)characterActorComponent2).Entity;
-				obj2 = ((entity2 != null) ? entity2.GetComponent<BaseTagComponent>() : null);
-			}
-			BaseTagComponent baseTagComponent = (BaseTagComponent)obj2;
-			string path = "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_SoaringTreeOut.DA_Fx_SoaringTreeOut";
-			if (CacheData.BushIEParam.TreeEffectTypeIndex == 1)
-			{
-				path = "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_SoaringTreeOutSpecialFoliage.DA_Fx_SoaringTreeOutSpecialFoliage";
-			}
-			int num = 0;
-			double num2 = 0.0;
-			double num3 = 1.0;
-			double num4 = 1.0;
-			if (eCharMoveState == ECharMoveState.Soar || (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托"])) || (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.悬浮.冲刺移动"]) && baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.AimisiMd10011.状态.主控机甲"])))
-			{
-				num = EffectSystem.Instance.SpawnUnloopedEffect((UObject?)(object)Owner, new Nullable(EmptyUeTransform), path, "[SceneEffect.SpawnTriggerSoaringTreeEffect]");
-				num2 = Math.Max(CurrentVelocity.Size() / 500.0, 1.0) * (double)CacheData.BushIEParam.SoaringSpeedScale;
-				num3 = CacheData.BushIEParam.SoaringSpawnSizeScale;
-				num4 = CacheData.BushIEParam.SoaringSpawnCountScale;
-			}
-			else
-			{
-				num = EffectSystem.Instance.SpawnUnloopedEffect((UObject?)(object)Owner, new Nullable(EmptyUeTransform), "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_HideOnBush_Out.DA_Fx_HideOnBush_Out", "[SceneEffect.SpawnTriggerBushEffect]");
-				num2 = Math.Max(CurrentVelocity.Size() / 500.0, 0.3);
-			}
-			EffectParameterNiagara effectParameterNiagara = new EffectParameterNiagara();
-			effectParameterNiagara.UserParameterFloat = new List<(FName, float)>();
-			effectParameterNiagara.UserParameterVector = new List<(FName, FVector)>();
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("VelocityStrength").Value, (float)num2));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LifeTimeScale").Value, CacheData.BushIEParam.SoaringLifeTimeScale));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LUTIndex").Value, CacheData.HitBushLUTIndex));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("SpawnCountScale").Value, CacheData.BushIEParam.SpawnCountScale));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("BushScale").Value, CacheData.BushIEParam.SpawnSizeScale));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("SoaringScale").Value, (float)num3));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("SoaringCountScale").Value, (float)num4));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexBegin").Value, CacheData.BushIEParam.UVIndexBegin));
-			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexEnd").Value, CacheData.BushIEParam.UVIndexEnd));
-			effectParameterNiagara.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxExtent").Value, CacheData.BushIEParam.SpawnBoxExtent));
-			effectParameterNiagara.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxOffset").Value, CacheData.BushIEParam.SpawnBoxOffset));
-			EffectSystem.Instance.SetEffectParameterNiagara(num, effectParameterNiagara);
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
-			buffer[0] = ("UVIndexBegin", CacheData.BushIEParam.UVIndexBegin);
-			buffer[1] = ("UVIndexEnd", CacheData.BushIEParam.UVIndexEnd);
-			buffer[2] = ("SoaringScale", CacheData.BushIEParam.SoaringSpawnSizeScale);
-			buffer[3] = ("SoaringCountScale", CacheData.BushIEParam.SoaringSpawnCountScale);
-			instance.Info((ELogModule)77, (ELogAuthor)84, "SoarEffect DebugMessage", (ReadOnlySpan<(string, object)>)buffer);
+			return;
 		}
+		ECharMoveState? eCharMoveState = OwnerStateComponent?.MoveState;
+		CharacterActorComponent? characterActorComponent2 = Owner.CharacterActorComponent;
+		object obj2;
+		if (characterActorComponent2 == null)
+		{
+			obj2 = null;
+		}
+		else
+		{
+			Entity entity2 = ((EntityComponent)characterActorComponent2).Entity;
+			obj2 = ((entity2 != null) ? entity2.GetComponent<BaseTagComponent>() : null);
+		}
+		BaseTagComponent baseTagComponent = (BaseTagComponent)obj2;
+		string path = "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_SoaringTreeOut.DA_Fx_SoaringTreeOut";
+		if (CacheData.BushIEParam.TreeEffectTypeIndex == 1)
+		{
+			path = "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_SoaringTreeOutSpecialFoliage.DA_Fx_SoaringTreeOutSpecialFoliage";
+		}
+		bool flag = SceneCharacterInteractionState.IsAdditionalMechFlying(baseTagComponent);
+		bool flag2 = flag && SceneCharacterInteractionState.IsAdditionalMechSprinting(baseTagComponent);
+		int num = 0;
+		double num2 = 0.0;
+		double num3 = 1.0;
+		double num4 = 1.0;
+		FVector val4 = CacheData.BushIEParam.SpawnBoxOffset;
+		EffectParameterNiagara effectParameterNiagara = new EffectParameterNiagara();
+		effectParameterNiagara.UserParameterFloat = new List<(FName, float)>();
+		effectParameterNiagara.UserParameterVector = new List<(FName, FVector)>();
+		int num5;
+		if (!((eCharMoveState == ECharMoveState.Soar) | flag) && (baseTagComponent == null || !baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托"])))
+		{
+			if (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.悬浮.冲刺移动"]))
+			{
+				if (baseTagComponent == null)
+				{
+					num5 = 0;
+				}
+				else
+				{
+					num5 = (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.AimisiMd10011.状态.主控机甲"]) ? 1 : 0);
+					if (num5 != 0)
+					{
+						goto IL_0237;
+					}
+				}
+			}
+			else
+			{
+				num5 = 0;
+			}
+			num = EffectSystem.Instance.SpawnUnloopedEffect((UObject?)(object)Owner, new Nullable(EmptyUeTransform), "/Game/Aki/Effect/DataAsset/Niagara/Common/Interaction/DA_Fx_HideOnBush_Out.DA_Fx_HideOnBush_Out", "[SceneEffect.SpawnTriggerBushEffect]");
+			num2 = Math.Max(CurrentVelocity.Size() / 500.0, 0.3);
+			val4 = GetTreeOutEffectSpawnBoxOffset(val4);
+			goto IL_0357;
+		}
+		num5 = 1;
+		goto IL_0237;
+		IL_0237:
+		num = EffectSystem.Instance.SpawnUnloopedEffect((UObject?)(object)Owner, new Nullable(EmptyUeTransform), path, "[SceneEffect.SpawnTriggerSoaringTreeEffect]");
+		num2 = Math.Max(CurrentVelocity.Size() / 500.0, 1.0) * (double)CacheData.BushIEParam.SoaringSpeedScale;
+		num3 = CacheData.BushIEParam.SoaringSpawnSizeScale;
+		num4 = CacheData.BushIEParam.SoaringSpawnCountScale;
+		if (flag2)
+		{
+			num2 *= 1.2;
+			num3 *= 1.2;
+			num4 *= 1.2;
+		}
+		goto IL_0357;
+		IL_0357:
+		if (num5 == 0 || CacheData.BushIEParam.TreeEffectTypeIndex != 1)
+		{
+			effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LeafTextureIndex").Value, (CacheData.BushIEParam.LeafTextureIndex == 1) ? 1f : 0f));
+		}
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("VelocityStrength").Value, (float)num2));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LifeTimeScale").Value, CacheData.BushIEParam.SoaringLifeTimeScale));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LUTIndex").Value, CacheData.HitBushLUTIndex));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("LUTTextureIndex").Value, (CacheData.BushIEParam.LUTTextureIndex == 1) ? 1f : 0f));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("SpawnCountScale").Value, CacheData.BushIEParam.SpawnCountScale));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("BushScale").Value, CacheData.BushIEParam.SpawnSizeScale));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("SoaringScale").Value, (float)num3));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("SoaringCountScale").Value, (float)num4));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexBegin").Value, CacheData.BushIEParam.UVIndexBegin));
+		effectParameterNiagara.UserParameterFloat.Add((FNameUtil.GetDynamicFName("UVIndexEnd").Value, CacheData.BushIEParam.UVIndexEnd));
+		effectParameterNiagara.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxExtent").Value, CacheData.BushIEParam.SpawnBoxExtent));
+		effectParameterNiagara.UserParameterVector.Add((FNameUtil.GetDynamicFName("SpawnBoxOffset").Value, val4));
+		EffectSystem.Instance.SetEffectParameterNiagara(num, effectParameterNiagara);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+		buffer[0] = ("UVIndexBegin", CacheData.BushIEParam.UVIndexBegin);
+		buffer[1] = ("UVIndexEnd", CacheData.BushIEParam.UVIndexEnd);
+		buffer[2] = ("SoaringScale", num3);
+		buffer[3] = ("SoaringCountScale", num4);
+		instance.Info((ELogModule)79, (ELogAuthor)84, "SoarEffect DebugMessage", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public SceneCharacterTriggerEffect()

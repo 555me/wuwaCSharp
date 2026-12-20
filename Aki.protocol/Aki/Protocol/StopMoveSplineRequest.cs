@@ -11,15 +11,15 @@ public sealed class StopMoveSplineRequest : IMessage<StopMoveSplineRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int SplineEntityIdFieldNumber = 13;
+	public const int SplineEntityIdFieldNumber = 3;
 
 	private int splineEntityId_;
 
-	public const int IsInterruptFieldNumber = 10;
+	public const int IsInterruptFieldNumber = 2;
 
 	private bool isInterrupt_;
 
@@ -178,20 +178,20 @@ public sealed class StopMoveSplineRequest : IMessage<StopMoveSplineRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt64(EntityId);
-		}
 		if (IsInterrupt)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(IsInterrupt);
 		}
 		if (SplineEntityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(SplineEntityId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class StopMoveSplineRequest : IMessage<StopMoveSplineRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				EntityId = input.ReadInt64();
-				break;
-			case 80u:
+			case 16u:
 				IsInterrupt = input.ReadBool();
 				break;
-			case 104u:
+			case 24u:
 				SplineEntityId = input.ReadInt32();
+				break;
+			case 32u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

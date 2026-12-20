@@ -11,15 +11,15 @@ public sealed class ClientCurrentRoleReportResponse : IMessage<ClientCurrentRole
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 11;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
-	public const int CurrentEntityIdFieldNumber = 9;
+	public const int CurrentEntityIdFieldNumber = 7;
 
 	private long currentEntityId_;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
@@ -178,20 +178,20 @@ public sealed class ClientCurrentRoleReportResponse : IMessage<ClientCurrentRole
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(PlayerId);
 		}
 		if (CurrentEntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(CurrentEntityId);
 		}
-		if (PlayerId != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(PlayerId);
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ClientCurrentRoleReportResponse : IMessage<ClientCurrentRole
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 40u:
+				PlayerId = input.ReadInt32();
 				break;
-			case 72u:
+			case 56u:
 				CurrentEntityId = input.ReadInt64();
 				break;
-			case 88u:
-				PlayerId = input.ReadInt32();
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

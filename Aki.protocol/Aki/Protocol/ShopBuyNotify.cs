@@ -11,11 +11,11 @@ public sealed class ShopBuyNotify : IMessage<ShopBuyNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 3;
 
 	private int entityId_;
 
@@ -151,15 +151,15 @@ public sealed class ShopBuyNotify : IMessage<ShopBuyNotify>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (EntityId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(EntityId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ShopBuyNotify : IMessage<ShopBuyNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
+			case 24u:
 				EntityId = input.ReadInt32();
+				break;
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

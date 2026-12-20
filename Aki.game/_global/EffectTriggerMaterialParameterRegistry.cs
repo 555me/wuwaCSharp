@@ -437,7 +437,7 @@ public class EffectTriggerMaterialParameterRegistry
 	{
 		if (index < 0 || index > 4)
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)104, $"EffectTriggerMaterialParameterRegistry ResolveSlot index无效 index={index}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)104, $"EffectTriggerMaterialParameterRegistry ResolveSlot index无效 index={index}", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return index;

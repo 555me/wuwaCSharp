@@ -58,7 +58,7 @@ public class VehicleModel : ModelBase
 		PlayerVehicleInfo.Clear();
 		VehiclePlayerInfo.Clear();
 		PostUpdateAllVehicleEntityData();
-		Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "[VehicleModel.UpdateAllPlayerVehicleData] 开始刷新全量载具数据", new ReadOnlySpan<(string, object)>(("PlayerNum", (object)playerInfoList.Count)));
+		Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "[VehicleModel.UpdateAllPlayerVehicleData] 开始刷新全量载具数据", new ReadOnlySpan<(string, object)>(("PlayerNum", (object)playerInfoList.Count)));
 		foreach (ScenePlayerInformation playerInfo in playerInfoList)
 		{
 			ScenePlayerVehicleInfo scenePlayerVehicleInfo = new ScenePlayerVehicleInfo();
@@ -74,7 +74,7 @@ public class VehicleModel : ModelBase
 					buffer[0] = ("PlayerId", playerInfo.PlayerId);
 					buffer[1] = ("VehicleId", MathUtils.Instance.LongToNumber(playerInfo.VehicleInfoPb.EntityId));
 					buffer[2] = ("Seat", playerInfo.VehicleInfoPb.SeatId);
-					instance.Error((ELogModule)243, (ELogAuthor)51, "[VehicleModel.UpdateAllPlayerVehicleData] 刷新载具全量数据时无法获取对应PlayerId的CreatureId", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)246, (ELogAuthor)51, "[VehicleModel.UpdateAllPlayerVehicleData] 刷新载具全量数据时无法获取对应PlayerId的CreatureId", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -92,7 +92,7 @@ public class VehicleModel : ModelBase
 		ScenePlayerVehicleInfo scenePlayerVehicleInfo = new ScenePlayerVehicleInfo();
 		scenePlayerVehicleInfo.PlayerId = playerId;
 		PlayerVehicleInfo[playerId] = scenePlayerVehicleInfo;
-		Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "[VehicleModel.AddOtherPlayerVehicleData] 添加玩家载具信息", new ReadOnlySpan<(string, object)>(("PlayerId", (object)playerId)));
+		Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "[VehicleModel.AddOtherPlayerVehicleData] 添加玩家载具信息", new ReadOnlySpan<(string, object)>(("PlayerId", (object)playerId)));
 	}
 
 	public void RemoveOtherPlayerVehicleData(int playerId)
@@ -105,7 +105,7 @@ public class VehicleModel : ModelBase
 		buffer[1] = ("PlayerCreatureId", value?.EntityCreatureId);
 		buffer[2] = ("VehicleCreatureId", value?.VehicleCreatureId);
 		buffer[3] = ("Seat", value?.Seat);
-		instance.Info((ELogModule)243, (ELogAuthor)51, "[VehicleModel.RemoveOtherPlayerVehicleData] 移除玩家载具信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)246, (ELogAuthor)51, "[VehicleModel.RemoveOtherPlayerVehicleData] 移除玩家载具信息", (ReadOnlySpan<(string, object)>)buffer);
 		if (value != null && value.VehicleCreatureId != 0L)
 		{
 			new ScenePlayerVehicleInfo
@@ -129,7 +129,7 @@ public class VehicleModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PlayerId", context.PlayerId);
 			buffer[1] = ("Seat", context.Seat);
-			instance.Info((ELogModule)243, (ELogAuthor)51, "[VehicleModel] 没有数据默认不在船上", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)246, (ELogAuthor)51, "[VehicleModel] 没有数据默认不在船上", (ReadOnlySpan<(string, object)>)buffer);
 			scenePlayerVehicleInfo = new ScenePlayerVehicleInfo();
 			scenePlayerVehicleInfo.PlayerId = context.PlayerId;
 			scenePlayerVehicleInfo.EntityCreatureId = context.EntityCreatureId;
@@ -151,7 +151,7 @@ public class VehicleModel : ModelBase
 			buffer2[1] = ("PlayerCreatureId", context.EntityCreatureId);
 			buffer2[2] = ("VehicleCreatureId", context.VehicleCreatureId);
 			buffer2[3] = ("Seat", context.Seat);
-			instance2.Info((ELogModule)243, (ELogAuthor)51, "[VehicleModel.UpdateVehicleData] 更新载具数据", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)246, (ELogAuthor)51, "[VehicleModel.UpdateVehicleData] 更新载具数据", (ReadOnlySpan<(string, object)>)buffer2);
 			UpdateVehiclePlayerInfo(context);
 			UpdatePlayerVehicleInfo(context);
 			UpdateEntityVehicleData(context);
@@ -178,7 +178,7 @@ public class VehicleModel : ModelBase
 			buffer[0] = ("PlayerId", context.PlayerId);
 			buffer[1] = ("PlayerCreatureId", context.EntityCreatureId);
 			buffer[2] = ("VehicleCreatureId", context.VehicleCreatureId);
-			instance.Error((ELogModule)243, (ELogAuthor)51, "[VehicleModel.UpdateVehiclePlayerInfo] 更新载具数据失败，重复退出载具", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)51, "[VehicleModel.UpdateVehiclePlayerInfo] 更新载具数据失败，重复退出载具", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -270,7 +270,7 @@ public class VehicleModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityCreatureId", context.EntityCreatureId);
 			buffer[1] = ("VehicleCreatureId", context.VehicleCreatureId);
-			instance.Error((ELogModule)243, (ELogAuthor)51, "[VehicleModel.UpdateVehicleEntityInfo] 更新载具数据失败，重复退出载具", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)51, "[VehicleModel.UpdateVehicleEntityInfo] 更新载具数据失败，重复退出载具", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

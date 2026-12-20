@@ -13,13 +13,13 @@ public sealed class TestDamageRecordNotify : IMessage<TestDamageRecordNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimestampMsFieldNumber = 1;
+	public const int TimestampMsFieldNumber = 5;
 
 	private long timestampMs_;
 
-	public const int EntitiesFieldNumber = 4;
+	public const int EntitiesFieldNumber = 14;
 
-	private static readonly FieldCodec<TestDamageRecordEntity> _repeated_entities_codec = FieldCodec.ForMessage<TestDamageRecordEntity>(34u, TestDamageRecordEntity.Parser);
+	private static readonly FieldCodec<TestDamageRecordEntity> _repeated_entities_codec = FieldCodec.ForMessage<TestDamageRecordEntity>(114u, TestDamageRecordEntity.Parser);
 
 	private readonly RepeatedField<TestDamageRecordEntity> entities_ = new RepeatedField<TestDamageRecordEntity>();
 
@@ -144,7 +144,7 @@ public sealed class TestDamageRecordNotify : IMessage<TestDamageRecordNotify>, I
 	{
 		if (TimestampMs != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TimestampMs);
 		}
 		entities_.WriteTo(ref output, _repeated_entities_codec);
@@ -205,10 +205,10 @@ public sealed class TestDamageRecordNotify : IMessage<TestDamageRecordNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 40u:
 				TimestampMs = input.ReadInt64();
 				break;
-			case 34u:
+			case 114u:
 				entities_.AddEntriesFrom(ref input, _repeated_entities_codec);
 				break;
 			}

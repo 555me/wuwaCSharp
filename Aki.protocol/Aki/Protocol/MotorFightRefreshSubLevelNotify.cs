@@ -13,13 +13,13 @@ public sealed class MotorFightRefreshSubLevelNotify : IMessage<MotorFightRefresh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 3;
+	public const int SubLevelIndexFieldNumber = 5;
 
 	private int subLevelIndex_;
 
-	public const int WaveGroupsFieldNumber = 6;
+	public const int WaveGroupsFieldNumber = 14;
 
-	private static readonly FieldCodec<MotorFightWaveGroupPb> _repeated_waveGroups_codec = FieldCodec.ForMessage<MotorFightWaveGroupPb>(50u, MotorFightWaveGroupPb.Parser);
+	private static readonly FieldCodec<MotorFightWaveGroupPb> _repeated_waveGroups_codec = FieldCodec.ForMessage<MotorFightWaveGroupPb>(114u, MotorFightWaveGroupPb.Parser);
 
 	private readonly RepeatedField<MotorFightWaveGroupPb> waveGroups_ = new RepeatedField<MotorFightWaveGroupPb>();
 
@@ -144,7 +144,7 @@ public sealed class MotorFightRefreshSubLevelNotify : IMessage<MotorFightRefresh
 	{
 		if (SubLevelIndex != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SubLevelIndex);
 		}
 		waveGroups_.WriteTo(ref output, _repeated_waveGroups_codec);
@@ -205,10 +205,10 @@ public sealed class MotorFightRefreshSubLevelNotify : IMessage<MotorFightRefresh
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				SubLevelIndex = input.ReadInt32();
 				break;
-			case 50u:
+			case 114u:
 				waveGroups_.AddEntriesFrom(ref input, _repeated_waveGroups_codec);
 				break;
 			}

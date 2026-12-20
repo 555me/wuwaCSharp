@@ -24,13 +24,13 @@ public class AiTaunt
 		{
 			if (CurrentInstigatorEntityId != -1)
 			{
-				HateList.RemoveHateListForTaunt(CurrentInstigatorEntityId.Value);
+				HateList.RemoveHateListForTaunt(CurrentInstigatorEntityId.Value, 1E+09f);
 			}
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("被嘲讽者", ((ObjectBase)((EntityComponent)AiController.CharAiDesignComp).Entity).Id);
 			buffer[1] = ("嘲讽者", instigatorEntityId);
-			instance.Info((ELogModule)95, (ELogAuthor)58, "[AiTaunt]设置新的嘲讽对象：", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)97, (ELogAuthor)58, "[AiTaunt]设置新的嘲讽对象：", (ReadOnlySpan<(string, object)>)buffer);
 			HateList.AddNewHateListForTaunt(instigatorEntityId, 1E+09f);
 			CurrentInstigatorEntityId = instigatorEntityId;
 			ActiveHandleId = handleId;
@@ -42,7 +42,7 @@ public class AiTaunt
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("被嘲讽者", ((ObjectBase)((EntityComponent)AiController.CharAiDesignComp).Entity).Id);
 			buffer2[1] = ("嘲讽者", instigatorEntityId);
-			instance2.Info((ELogModule)95, (ELogAuthor)58, "[AiTaunt]嘲讽时效结束：", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)97, (ELogAuthor)58, "[AiTaunt]嘲讽时效结束：", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -51,7 +51,7 @@ public class AiTaunt
 		if (CurrentInstigatorEntityId != -1 && newId != CurrentInstigatorEntityId)
 		{
 			ClearCurrentTauntAndGe();
-			Log.Instance.Info((ELogModule)95, (ELogAuthor)58, "[AiTaunt]更高机制使之仇恨目标更改，嘲讽结束：", new ReadOnlySpan<(string, object)>(("被嘲讽者", (object)((ObjectBase)((EntityComponent)AiController.CharAiDesignComp).Entity).Id)));
+			Log.Instance.Info((ELogModule)97, (ELogAuthor)58, "[AiTaunt]更高机制使之仇恨目标更改，嘲讽结束：", new ReadOnlySpan<(string, object)>(("被嘲讽者", (object)((ObjectBase)((EntityComponent)AiController.CharAiDesignComp).Entity).Id)));
 		}
 	}
 
@@ -98,7 +98,7 @@ public class AiTaunt
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("被嘲讽者", ((ObjectBase)((EntityComponent)AiController.CharAiDesignComp).Entity).Id);
 			buffer[1] = ("嘲讽者", CurrentInstigatorEntityId);
-			instance.Info((ELogModule)95, (ELogAuthor)58, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)97, (ELogAuthor)58, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", (ReadOnlySpan<(string, object)>)buffer);
 			ClearCurrentTauntAndGe();
 		}
 	}
@@ -116,7 +116,7 @@ public class AiTaunt
 	{
 		if (CurrentInstigatorEntityId.HasValue && HateList != null)
 		{
-			HateList.RemoveHateListForTaunt(CurrentInstigatorEntityId.Value);
+			HateList.RemoveHateListForTaunt(CurrentInstigatorEntityId.Value, 1E+09f);
 		}
 		CurrentInstigatorEntityId = -1;
 		ActiveHandleId = null;

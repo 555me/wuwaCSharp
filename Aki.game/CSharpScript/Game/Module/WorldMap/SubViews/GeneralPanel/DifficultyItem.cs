@@ -10,9 +10,9 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.WorldMap.SubViews.GeneralPanel;
 
-public class DifficultyItem : UiPanelBase, IGridProxy<DarkCoastDeliveryLevelData>
+public class DifficultyItem : UiPanelBase, IGridProxy<DarkCoastDeliveryLevelData>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<DarkCoastDeliveryLevelData>, DarkCoastDeliveryLevelData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

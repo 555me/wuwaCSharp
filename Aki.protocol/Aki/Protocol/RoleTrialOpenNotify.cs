@@ -13,13 +13,13 @@ public sealed class RoleTrialOpenNotify : IMessage<RoleTrialOpenNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdsFieldNumber = 4;
+	public const int RoleIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
-	public const int EnableMapAndTeleportFieldNumber = 15;
+	public const int EnableMapAndTeleportFieldNumber = 11;
 
 	private bool enableMapAndTeleport_;
 
@@ -29,13 +29,13 @@ public sealed class RoleTrialOpenNotify : IMessage<RoleTrialOpenNotify>, IMessag
 
 	private readonly RepeatedField<int> canEnterDungeonList_ = new RepeatedField<int>();
 
-	public const int ShowTipsFieldNumber = 1;
+	public const int ShowTipsFieldNumber = 7;
 
 	private bool showTips_;
 
-	public const int TrialRoleItemsFieldNumber = 6;
+	public const int TrialRoleItemsFieldNumber = 14;
 
-	private static readonly FieldCodec<TrialRoleItem> _repeated_trialRoleItems_codec = FieldCodec.ForMessage<TrialRoleItem>(50u, TrialRoleItem.Parser);
+	private static readonly FieldCodec<TrialRoleItem> _repeated_trialRoleItems_codec = FieldCodec.ForMessage<TrialRoleItem>(114u, TrialRoleItem.Parser);
 
 	private readonly RepeatedField<TrialRoleItem> trialRoleItems_ = new RepeatedField<TrialRoleItem>();
 
@@ -201,19 +201,19 @@ public sealed class RoleTrialOpenNotify : IMessage<RoleTrialOpenNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		canEnterDungeonList_.WriteTo(ref output, _repeated_canEnterDungeonList_codec);
 		if (ShowTips)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(ShowTips);
 		}
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
-		canEnterDungeonList_.WriteTo(ref output, _repeated_canEnterDungeonList_codec);
-		trialRoleItems_.WriteTo(ref output, _repeated_trialRoleItems_codec);
 		if (EnableMapAndTeleport)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(EnableMapAndTeleport);
 		}
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
+		trialRoleItems_.WriteTo(ref output, _repeated_trialRoleItems_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -283,22 +283,22 @@ public sealed class RoleTrialOpenNotify : IMessage<RoleTrialOpenNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ShowTips = input.ReadBool();
-				break;
-			case 32u:
-			case 34u:
-				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
-				break;
 			case 40u:
 			case 42u:
 				canEnterDungeonList_.AddEntriesFrom(ref input, _repeated_canEnterDungeonList_codec);
 				break;
-			case 50u:
-				trialRoleItems_.AddEntriesFrom(ref input, _repeated_trialRoleItems_codec);
+			case 56u:
+				ShowTips = input.ReadBool();
 				break;
-			case 120u:
+			case 88u:
 				EnableMapAndTeleport = input.ReadBool();
+				break;
+			case 96u:
+			case 98u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				break;
+			case 114u:
+				trialRoleItems_.AddEntriesFrom(ref input, _repeated_trialRoleItems_codec);
 				break;
 			}
 		}

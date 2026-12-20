@@ -26,6 +26,32 @@ public class BoxRangeEntityInfo : RangeEntityInfo
 		}
 	}
 
+	public BoxRangeEntityInfo(IBoxTriggerShape config, in FTransformDouble rootTransform)
+		: this(config, (ITransform?)null)
+	{
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		Vector location = Transform.GetLocation();
+		location.X += rootTransform.Translation.X;
+		location.Y += rootTransform.Translation.Y;
+		location.Z += rootTransform.Translation.Z;
+		FQuat val = Transform.GetRotation().ToUeQuat();
+		FRotator val2 = val.Rotator();
+		FRotator val3 = rootTransform.Rotation.Rotator();
+		FRotator val4 = (ref val2) + (ref val3);
+		Transform.GetRotation().FromUeQuat(val4.Quaternion());
+		NoRotation = val4 == FRotator.ZeroRotator;
+	}
+
 	public override bool IsInRange(Vector sample)
 	{
 		InverseTransformNoScale(sample, RangeEntityInfo.TmpVector3);

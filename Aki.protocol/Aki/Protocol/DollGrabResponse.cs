@@ -13,13 +13,13 @@ public sealed class DollGrabResponse : IMessage<DollGrabResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int GrabItemInfosFieldNumber = 10;
+	public const int GrabItemInfosFieldNumber = 8;
 
-	private static readonly FieldCodec<DollGrabItemInfo> _repeated_grabItemInfos_codec = FieldCodec.ForMessage<DollGrabItemInfo>(82u, DollGrabItemInfo.Parser);
+	private static readonly FieldCodec<DollGrabItemInfo> _repeated_grabItemInfos_codec = FieldCodec.ForMessage<DollGrabItemInfo>(66u, DollGrabItemInfo.Parser);
 
 	private readonly RepeatedField<DollGrabItemInfo> grabItemInfos_ = new RepeatedField<DollGrabItemInfo>();
 
@@ -142,12 +142,12 @@ public sealed class DollGrabResponse : IMessage<DollGrabResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		grabItemInfos_.WriteTo(ref output, _repeated_grabItemInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
-		grabItemInfos_.WriteTo(ref output, _repeated_grabItemInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class DollGrabResponse : IMessage<DollGrabResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 82u:
+			case 66u:
 				grabItemInfos_.AddEntriesFrom(ref input, _repeated_grabItemInfos_codec);
+				break;
+			case 88u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

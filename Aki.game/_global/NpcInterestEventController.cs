@@ -179,7 +179,7 @@ public class NpcInterestEventController
 			buffer[1] = ("EventId", eventObj.Id);
 			buffer[2] = ("Target", eventObj.Target?.GetDebugInfo());
 			buffer[3] = ("ActionType", eventObj.Action?.Type);
-			instance.Error((ELogModule)186, (ELogAuthor)51, "[NpcInterestEventController] 重复注册活跃事件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)51, "[NpcInterestEventController] 重复注册活跃事件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -201,7 +201,7 @@ public class NpcInterestEventController
 			buffer[1] = ("EventId", eventObj.Id);
 			buffer[2] = ("Target", eventObj.Target?.GetDebugInfo());
 			buffer[3] = ("ActionType", eventObj.Action?.Type);
-			instance.Error((ELogModule)186, (ELogAuthor)51, "[NpcInterestEventController] 重复注册独占事件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)51, "[NpcInterestEventController] 重复注册独占事件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -219,7 +219,7 @@ public class NpcInterestEventController
 			buffer[1] = ("EventId", eventObj.Id);
 			buffer[2] = ("Target", eventObj.Target?.GetDebugInfo());
 			buffer[3] = ("ActionType", eventObj.Action?.Type);
-			instance.Error((ELogModule)186, (ELogAuthor)51, "[NpcInterestEventController] 尝试注销活跃事件失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)51, "[NpcInterestEventController] 尝试注销活跃事件失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -244,7 +244,7 @@ public class NpcInterestEventController
 			buffer[2] = ("ActionType", eventObj.Action?.Type);
 			buffer[3] = ("OtherTarget", valueOrDefault?.Target?.GetDebugInfo());
 			buffer[4] = ("OtherActionType", valueOrDefault?.Action?.Type);
-			instance.Error((ELogModule)186, (ELogAuthor)51, "[NpcInterestEventController] 尝试注销其他独占事件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)51, "[NpcInterestEventController] 尝试注销其他独占事件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

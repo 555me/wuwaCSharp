@@ -11,7 +11,7 @@ public sealed class PlayerSkillInfoPbNotify : IMessage<PlayerSkillInfoPbNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerSkillInfoPbFieldNumber = 12;
+	public const int PlayerSkillInfoPbFieldNumber = 5;
 
 	private PlayerSkillInfoPb playerSkillInfoPb_;
 
@@ -126,7 +126,7 @@ public sealed class PlayerSkillInfoPbNotify : IMessage<PlayerSkillInfoPbNotify>,
 	{
 		if (playerSkillInfoPb_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)PlayerSkillInfoPb);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PlayerSkillInfoPbNotify : IMessage<PlayerSkillInfoPbNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

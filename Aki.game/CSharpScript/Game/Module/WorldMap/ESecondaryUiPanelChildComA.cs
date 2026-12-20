@@ -56,5 +56,7 @@ public enum ESecondaryUiPanelChildComA
 	TextListDes = 51,
 	PnlUp = 53,
 	PnlDown = 54,
-	ScrollView = 55
+	ScrollView = 55,
+	PnlItemContent = 56,
+	PnlContent = 57
 }

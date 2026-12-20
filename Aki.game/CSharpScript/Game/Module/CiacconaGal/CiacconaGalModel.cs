@@ -92,7 +92,7 @@ public class CiacconaGalModel : ModelBase
 		CiacconaActivityPbData ciacconaActivityPbData = data.CiacconaActivityPbData;
 		if (ciacconaActivityPbData == null)
 		{
-			Log.Instance.Error((ELogModule)265, (ELogAuthor)75, "夏空活动服务器数据异常", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)268, (ELogAuthor)75, "夏空活动服务器数据异常", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UpdateAllChapterData((IReadOnlyList<CiacconaChapterPbData>)ciacconaActivityPbData.ChapterDatas);

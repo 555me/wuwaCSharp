@@ -47,11 +47,6 @@ public struct ICheckDungeonHasSaveConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckDungeonHasSaveConfig GetRootAsICheckDungeonHasSaveConfig(ByteBuffer _bb)
 	{
 		return GetRootAsICheckDungeonHasSaveConfig(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckDungeonHasSaveConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckDungeonHasSaveConfig> CreateICheckDungeonHasSaveConfig(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int DungeonId = 0, bool IsHasSaveConfig = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDungeonId(builder, DungeonId);
-		AddIsHasSaveConfig(builder, IsHasSaveConfig);
-		AddType(builder, Type);
-		return EndICheckDungeonHasSaveConfig(builder);
-	}
-
-	public static void StartICheckDungeonHasSaveConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDungeonId(FlatBufferBuilder builder, int dungeonId)
-	{
-		builder.AddInt(1, dungeonId, 0);
-	}
-
-	public static void AddIsHasSaveConfig(FlatBufferBuilder builder, bool isHasSaveConfig)
-	{
-		builder.AddBool(2, isHasSaveConfig, false);
-	}
-
-	public static Offset<ICheckDungeonHasSaveConfig> EndICheckDungeonHasSaveConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckDungeonHasSaveConfig>(builder.EndTable());
-	}
-
-	public ICheckDungeonHasSaveConfigT UnPack()
-	{
-		ICheckDungeonHasSaveConfigT checkDungeonHasSaveConfigT = new ICheckDungeonHasSaveConfigT();
-		UnPackTo(checkDungeonHasSaveConfigT);
-		return checkDungeonHasSaveConfigT;
-	}
-
-	public void UnPackTo(ICheckDungeonHasSaveConfigT _o)
-	{
-		_o.Type = Type;
-		_o.DungeonId = DungeonId;
-		_o.IsHasSaveConfig = IsHasSaveConfig;
-	}
-
-	public static Offset<ICheckDungeonHasSaveConfig> Pack(FlatBufferBuilder builder, ICheckDungeonHasSaveConfigT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckDungeonHasSaveConfig(builder, _o.Type, _o.DungeonId, _o.IsHasSaveConfig);
 	}
 }

@@ -11,7 +11,7 @@ public sealed class RemoveTemporaryTeleportRequest : IMessage<RemoveTemporaryTel
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TemporaryTeleportIdFieldNumber = 4;
+	public const int TemporaryTeleportIdFieldNumber = 6;
 
 	private long temporaryTeleportId_;
 
@@ -126,7 +126,7 @@ public sealed class RemoveTemporaryTeleportRequest : IMessage<RemoveTemporaryTel
 	{
 		if (TemporaryTeleportId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(TemporaryTeleportId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RemoveTemporaryTeleportRequest : IMessage<RemoveTemporaryTel
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

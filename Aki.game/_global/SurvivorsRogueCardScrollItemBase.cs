@@ -1,9 +1,9 @@
 using CSharpScript.Game.Module.Util;
 using Cysharp.Threading.Tasks;
 
-public abstract class SurvivorsRogueCardScrollItemBase<TData> : SurvivorsRogueCardBase, IGridProxy<TData>
+public abstract class SurvivorsRogueCardScrollItemBase<TData> : SurvivorsRogueCardBase, IGridProxy<TData>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<TData>, TData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

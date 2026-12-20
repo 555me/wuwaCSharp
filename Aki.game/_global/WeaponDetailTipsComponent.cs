@@ -378,13 +378,13 @@ public class WeaponDetailTipsComponent : UiPanelBase
 	{
 		if (configParams.Length < 1)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "武器详情界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "武器详情界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		UUIItem guideUiItem = GetGuideUiItem(configParams[1]);
 		if (guideUiItem == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "武器详情界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "武器详情界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		return new UUIItem[2] { guideUiItem, guideUiItem };

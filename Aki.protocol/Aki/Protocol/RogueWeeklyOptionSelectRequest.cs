@@ -11,11 +11,11 @@ public sealed class RogueWeeklyOptionSelectRequest : IMessage<RogueWeeklyOptionS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BindIdFieldNumber = 15;
+	public const int BindIdFieldNumber = 8;
 
 	private int bindId_;
 
-	public const int IndexFieldNumber = 6;
+	public const int IndexFieldNumber = 14;
 
 	private int index_;
 
@@ -151,15 +151,15 @@ public sealed class RogueWeeklyOptionSelectRequest : IMessage<RogueWeeklyOptionS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(Index);
-		}
 		if (BindId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(BindId);
+		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueWeeklyOptionSelectRequest : IMessage<RogueWeeklyOptionS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				Index = input.ReadInt32();
-				break;
-			case 120u:
+			case 64u:
 				BindId = input.ReadInt32();
+				break;
+			case 112u:
+				Index = input.ReadInt32();
 				break;
 			}
 		}

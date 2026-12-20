@@ -13,9 +13,9 @@ public sealed class UDPMovePackageNotify : IMessage<UDPMovePackageNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MovingEntitiesFieldNumber = 6;
+	public const int MovingEntitiesFieldNumber = 5;
 
-	private static readonly FieldCodec<MovingEntityData> _repeated_movingEntities_codec = FieldCodec.ForMessage<MovingEntityData>(50u, MovingEntityData.Parser);
+	private static readonly FieldCodec<MovingEntityData> _repeated_movingEntities_codec = FieldCodec.ForMessage<MovingEntityData>(42u, MovingEntityData.Parser);
 
 	private readonly RepeatedField<MovingEntityData> movingEntities_ = new RepeatedField<MovingEntityData>();
 
@@ -160,7 +160,7 @@ public sealed class UDPMovePackageNotify : IMessage<UDPMovePackageNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

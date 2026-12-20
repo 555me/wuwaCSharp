@@ -11,11 +11,11 @@ public sealed class SceneItemSetPosSenderRequest : IMessage<SceneItemSetPosSende
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 2;
 
 	private long entityId_;
 
-	public const int IsControlFieldNumber = 15;
+	public const int IsControlFieldNumber = 1;
 
 	private bool isControl_;
 
@@ -151,15 +151,15 @@ public sealed class SceneItemSetPosSenderRequest : IMessage<SceneItemSetPosSende
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(EntityId);
-		}
 		if (IsControl)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsControl);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SceneItemSetPosSenderRequest : IMessage<SceneItemSetPosSende
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
-				EntityId = input.ReadInt64();
-				break;
-			case 120u:
+			case 8u:
 				IsControl = input.ReadBool();
+				break;
+			case 16u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class SwitchBattleModeRequest : IMessage<SwitchBattleModeRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ClientFieldNumber = 5;
+	public const int ClientFieldNumber = 3;
 
 	private bool client_;
 
-	public const int ClientControllerModuleFieldNumber = 15;
+	public const int ClientControllerModuleFieldNumber = 8;
 
 	private BattleModule clientControllerModule_;
 
@@ -153,12 +153,12 @@ public sealed class SwitchBattleModeRequest : IMessage<SwitchBattleModeRequest>,
 	{
 		if (Client)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(Client);
 		}
 		if (ClientControllerModule != BattleModule.Damage)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ClientControllerModule);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SwitchBattleModeRequest : IMessage<SwitchBattleModeRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 24u:
 				Client = input.ReadBool();
 				break;
-			case 120u:
+			case 64u:
 				ClientControllerModule = (BattleModule)input.ReadEnum();
 				break;
 			}

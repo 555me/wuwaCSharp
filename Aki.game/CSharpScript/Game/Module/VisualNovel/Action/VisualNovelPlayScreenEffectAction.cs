@@ -36,7 +36,7 @@ public sealed class VisualNovelPlayScreenEffectAction : VisualNovelAction
 				{
 					return Context.View.PlayCustomScreenEffectAsync(val3.CustomType);
 				}
-				Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说 PlayScreenEffect 缺少有效的 EffectConfig", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说 PlayScreenEffect 缺少有效的 EffectConfig", default(ReadOnlySpan<(string, object)>));
 				return UniTask.CompletedTask;
 			}
 			EffectPath = val2.PersistentEffectPath;

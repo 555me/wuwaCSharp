@@ -112,7 +112,7 @@ public class MatchThreeGame
 					buffer[1] = ("B", $"({b.Row},{b.Col})");
 					buffer[2] = ("State", matchThreeGame.State);
 					buffer[3] = ("Exception", ex.ToString());
-					instance.Error((ELogModule)346, (ELogAuthor)88, "[OnPlayerSwapInput] 解算异常", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)349, (ELogAuthor)88, "[OnPlayerSwapInput] 解算异常", (ReadOnlySpan<(string, object)>)buffer);
 					if (matchThreeGame.State == EMatchThreeGameState.Resolving || matchThreeGame.State == EMatchThreeGameState.Settling)
 					{
 						matchThreeGame.State = EMatchThreeGameState.WaitingInput;
@@ -267,7 +267,7 @@ public class MatchThreeGame
 					buffer[0] = ("Seed", _003Cseed_003E5__3);
 					buffer[1] = ("目标回合数", _003Ctarget_003E5__2);
 					buffer[2] = ("实到回合数", matchThreeGame.AcceptedSwaps.Count);
-					instance.Error((ELogModule)346, (ELogAuthor)88, "[RewindAsync] 重放分叉，盘面与原局不一致", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)349, (ELogAuthor)88, "[RewindAsync] 重放分叉，盘面与原局不一致", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				result = true;
 				end_IL_000e:;
@@ -416,7 +416,7 @@ public class MatchThreeGame
 		Nullable gameplayConfig = MatchThreeConfig.Instance.GetGameplayConfig(level);
 		if (!gameplayConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "局内配置缺失: MatchThreeGameplay", new ReadOnlySpan<(string, object)>(("Id", (object)level)));
+			Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "局内配置缺失: MatchThreeGameplay", new ReadOnlySpan<(string, object)>(("Id", (object)level)));
 			return null;
 		}
 		Board board = new Board();
@@ -461,7 +461,7 @@ public class MatchThreeGame
 		Nullable roleConfig = MatchThreeConfig.Instance.GetRoleConfig(roleId);
 		if (!roleConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "角色配置缺失: MatchThreeRole", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
+			Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "角色配置缺失: MatchThreeRole", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
 			return list;
 		}
 		MatchThreeRole value = roleConfig.Value;
@@ -480,7 +480,7 @@ public class MatchThreeGame
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Id", num);
 				buffer[1] = ("RoleId", roleId);
-				instance.Error((ELogModule)346, (ELogAuthor)88, "技能配置缺失: MatchThreeSkill", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)88, "技能配置缺失: MatchThreeSkill", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -518,7 +518,7 @@ public class MatchThreeGame
 	{
 		if (InputLocked)
 		{
-			Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "[Reset] 解算未结束，拒绝重开", new ReadOnlySpan<(string, object)>(("State", (object)State)));
+			Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "[Reset] 解算未结束，拒绝重开", new ReadOnlySpan<(string, object)>(("State", (object)State)));
 			return false;
 		}
 		Rng.Reseed((seed != 0) ? seed : Environment.TickCount);

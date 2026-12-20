@@ -31,7 +31,7 @@ public class GuessJokerDialogLogic
 		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
 		if (Data == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerDialogLogic未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerDialogLogic未初始化", default(ReadOnlySpan<(string, object)>));
 			finishCallback?.Invoke();
 			return;
 		}

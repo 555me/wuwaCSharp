@@ -11,7 +11,7 @@ public sealed class RacingBetsTaskRewardRequest : IMessage<RacingBetsTaskRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 13;
+	public const int TaskIdFieldNumber = 1;
 
 	private int taskId_;
 
@@ -126,7 +126,7 @@ public sealed class RacingBetsTaskRewardRequest : IMessage<RacingBetsTaskRewardR
 	{
 		if (TaskId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RacingBetsTaskRewardRequest : IMessage<RacingBetsTaskRewardR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

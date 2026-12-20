@@ -11,15 +11,15 @@ public sealed class MotorIsEnablePush : IMessage<MotorIsEnablePush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 8;
+	public const int IdFieldNumber = 10;
 
 	private long id_;
 
-	public const int IsEnableFieldNumber = 14;
+	public const int IsEnableFieldNumber = 9;
 
 	private bool isEnable_;
 
-	public const int CombatCommonFieldNumber = 9;
+	public const int CombatCommonFieldNumber = 15;
 
 	private CombatCommon combatCommon_;
 
@@ -178,20 +178,20 @@ public sealed class MotorIsEnablePush : IMessage<MotorIsEnablePush>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (IsEnable)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(IsEnable);
+		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(Id);
 		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)CombatCommon);
-		}
-		if (IsEnable)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(IsEnable);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class MotorIsEnablePush : IMessage<MotorIsEnablePush>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 72u:
+				IsEnable = input.ReadBool();
+				break;
+			case 80u:
 				Id = input.ReadInt64();
 				break;
-			case 74u:
+			case 122u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
-				break;
-			case 112u:
-				IsEnable = input.ReadBool();
 				break;
 			}
 		}

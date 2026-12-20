@@ -13,9 +13,9 @@ public sealed class PrivateChatHistoryNotify : IMessage<PrivateChatHistoryNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AllChatsFieldNumber = 13;
+	public const int AllChatsFieldNumber = 9;
 
-	private static readonly FieldCodec<PrivateChatHistoryContentProto> _repeated_allChats_codec = FieldCodec.ForMessage<PrivateChatHistoryContentProto>(106u, PrivateChatHistoryContentProto.Parser);
+	private static readonly FieldCodec<PrivateChatHistoryContentProto> _repeated_allChats_codec = FieldCodec.ForMessage<PrivateChatHistoryContentProto>(74u, PrivateChatHistoryContentProto.Parser);
 
 	private readonly RepeatedField<PrivateChatHistoryContentProto> allChats_ = new RepeatedField<PrivateChatHistoryContentProto>();
 
@@ -160,7 +160,7 @@ public sealed class PrivateChatHistoryNotify : IMessage<PrivateChatHistoryNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

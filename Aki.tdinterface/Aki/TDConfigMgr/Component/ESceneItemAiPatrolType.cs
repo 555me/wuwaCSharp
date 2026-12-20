@@ -5,5 +5,6 @@ namespace Aki.TDConfigMgr.Component;
 [EnumExtensions]
 public enum ESceneItemAiPatrolType
 {
-	ByGameTime
+	ByGameTime,
+	BySpline
 }

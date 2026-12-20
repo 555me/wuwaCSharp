@@ -31,6 +31,50 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 
 	private readonly float HideEffectDither = 0.5f;
 
+	private Formation3DEffectMipPreparation? FormationMipPreparation;
+
+	private int EffectGeneration;
+
+	private bool UseFormationEffectFade
+	{
+		get
+		{
+			if (UiModelLoadComponent is UiFormationRoleLoadComponent uiFormationRoleLoadComponent)
+			{
+				return uiFormationRoleLoadComponent.UseFormation3DMipRequest;
+			}
+			return false;
+		}
+	}
+
+	private Formation3DEffectMipPreparation CreateFormationMipPreparation()
+	{
+		return new Formation3DEffectMipPreparation((int handle) => new Formation3DEffectFade(handle), (int handle) =>
+		{
+			Owner.CheckGetComponent<UiModelActorComponent>()?.CharRenderingComponent?.UnregisterBodyEffect(handle);
+		});
+	}
+
+	private bool ShouldHideEffect(int handle, bool ditherHidden)
+	{
+		if (!UseFormationEffectFade)
+		{
+			return ditherHidden;
+		}
+		UiModelDataComponent? uiModelDataComponent = UiModelDataComponent;
+		bool ownerHidden = uiModelDataComponent == null || !uiModelDataComponent.GetVisible();
+		bool flag = false;
+		foreach (UiEffectAnsContext item in PreHiddenAnsSet)
+		{
+			if (item.Handle == handle)
+			{
+				flag = true;
+				break;
+			}
+		}
+		return FormationMipPreparation?.ShouldHide(handle, ownerHidden, ditherHidden, flag) ?? (ditherHidden | flag);
+	}
+
 	protected override void OnInit()
 	{
 		AnsControllerComponent = Owner.CheckGetComponent<UiModelAnsControllerComponent>();
@@ -40,7 +84,8 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 
 	protected override void OnTick(float deltaTime)
 	{
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		FormationMipPreparation?.Tick(deltaTime);
 		if (!NeedSetUiScale || UiScaleEffectMap.Count == 0)
 		{
 			return;
@@ -94,6 +139,10 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 			EffectShowState = false;
 			SetAllEffectShowState(EffectShowState);
 		}
+		if (UseFormationEffectFade && FormationMipPreparation != null)
+		{
+			SetAllEffectShowState(EffectShowState);
+		}
 		if (visible)
 		{
 			ResumeAllEffectTime();
@@ -102,6 +151,7 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 		{
 			PauseAllEffectTime();
 		}
+		FormationMipPreparation?.UpdateInitialEffectTime();
 	}
 
 	public void OnModelDitherEffectChange(float value)
@@ -251,7 +301,10 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		Formation3DEffectMipPreparation preparation = ((UiModelLoadComponent is UiFormationRoleLoadComponent { UseFormation3DMipRequest: not false }) ? (FormationMipPreparation ?? (FormationMipPreparation = CreateFormationMipPreparation())) : null);
+		Formation3DEffectMipPreparation.InitialSpawn initialSpawn = preparation?.RegisterInitialSpawn(effectPath);
+		int generation = EffectGeneration;
 		int num = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, new Nullable(MathUtils.Instance.DefaultTransformDouble), effectPath, "[RoleAnimStateEffectManager.PlayEffect]", (effectContext != null) ? effectContext : new EffectContext(null, (UObject?)(object)sceneComponent), EEffectType.UiScene3D, (int handle) =>
 		{
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -314,18 +367,88 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 			}
 		}, (ELoadEffectResult result, int handle) =>
 		{
-			if (result == ELoadEffectResult.Success)
+			if (preparation == null || !CompletePreparedEffectSpawn(preparation, generation, initialSpawn, result, handle, callback))
 			{
-				ExcludeEffectFromReflectionIfNeeded(handle, effectPath);
-				ApplyPlanarReflectionRenderOffset(handle);
+				if (result == ELoadEffectResult.Success)
+				{
+					ExcludeEffectFromReflectionIfNeeded(handle, effectPath);
+					ApplyPlanarReflectionRenderOffset(handle);
+				}
+				callback?.Invoke(result, handle);
 			}
-			callback?.Invoke(result, handle);
-		});
+		}, (preparation == null) ? null : ((Action<int>)((int handle) =>
+		{
+			PrepareEffectBeforePlay(preparation, generation, initialSpawn, handle, effectPath, sceneComponent, isForceShow);
+		})));
+		preparation?.OnSpawnReturned(initialSpawn, num);
 		if (EffectSystem.Instance.IsValid(num))
 		{
 			EffectHandleSet.Add(num);
 		}
 		return num;
+	}
+
+	private bool CompletePreparedEffectSpawn(Formation3DEffectMipPreparation preparation, int generation, Formation3DEffectMipPreparation.InitialSpawn? initialSpawn, ELoadEffectResult result, int handle, Action<ELoadEffectResult, int>? callback)
+	{
+		if (generation != EffectGeneration || (initialSpawn != null && initialSpawn.Cancelled) || !(UiModelLoadComponent is UiFormationRoleLoadComponent { IsFormation3DOptimizationActive: not false }))
+		{
+			preparation.Cancel(handle);
+			if (EffectSystem.Instance.IsValid(handle))
+			{
+				EffectSystem.Instance.StopEffectById(handle, "[FormationMipEffect] StaleSpawn", immediately: true);
+			}
+			callback?.Invoke(ELoadEffectResult.Cancel, handle);
+			return true;
+		}
+		preparation.OnSpawnComplete(result, handle, initialSpawn);
+		return false;
+	}
+
+	private void PrepareEffectBeforePlay(Formation3DEffectMipPreparation preparation, int generation, Formation3DEffectMipPreparation.InitialSpawn? initialSpawn, int handle, string effectPath, USceneComponent sceneComponent, bool isForceShow)
+	{
+		if (generation == EffectGeneration)
+		{
+			Formation3DEffectMipPreparation.InitialSpawn? initialSpawn2 = initialSpawn;
+			if ((initialSpawn2 == null || !initialSpawn2.Cancelled) && UiModelLoadComponent is UiFormationRoleLoadComponent { IsFormation3DOptimizationActive: not false })
+			{
+				bool flag = preparation.Begin(handle, effectPath, $"UiModel={Owner.Id};Generation={generation}", () =>
+				{
+					if (generation == EffectGeneration)
+					{
+						Formation3DEffectMipPreparation.InitialSpawn? initialSpawn3 = initialSpawn;
+						if ((initialSpawn3 == null || !initialSpawn3.Cancelled) && ((UnrealObject)sceneComponent).IsValid())
+						{
+							if (UiModelLoadComponent is UiFormationRoleLoadComponent uiFormationRoleLoadComponent2)
+							{
+								return uiFormationRoleLoadComponent2.IsFormation3DOptimizationActive;
+							}
+							return false;
+						}
+					}
+					return false;
+				}, () => ShouldHideEffect(handle, !EffectShowState && !isForceShow), initialSpawn, IsOwnerVisible, () => !ShouldHideEffect(handle, ditherHidden: false));
+				if (initialSpawn != null && !flag)
+				{
+					EffectSystem.Instance.SetAdditionTimeScale(ETimeScaleSourceType.UiModel, handle, IsOwnerVisible() ? 1 : 0);
+				}
+				return;
+			}
+		}
+		EffectSystem.Instance.SetEffectHidden(handle, bHidden: true, "FormationMip.StaleSpawn", isLogic: true);
+		bool IsOwnerVisible()
+		{
+			UiModelDataComponent? uiModelDataComponent = UiModelDataComponent;
+			if (uiModelDataComponent != null && uiModelDataComponent.GetVisible())
+			{
+				return UiModelDataComponent.GetModelLoadState() == EUiModelLoadState.LoadComplete;
+			}
+			return false;
+		}
+	}
+
+	public Formation3DEffectMipPreparation GetFormationMipPreparation()
+	{
+		return FormationMipPreparation ?? (FormationMipPreparation = CreateFormationMipPreparation());
 	}
 
 	public int PlayEffectByContext(UiModelEffectPlayContext context)
@@ -447,7 +570,11 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 		}
 		if (AnsEffectMap.TryGetValue(context, out var value2))
 		{
-			StopEffect(value2, context.FasterStop);
+			if (context.ForceImmediateStop)
+			{
+				EffectSystem.Instance.SetEffectHidden(value2, bHidden: true);
+			}
+			StopEffect(value2, context.FasterStop || context.ForceImmediateStop);
 			AnsEffectMap.Remove(context);
 		}
 		PreHiddenAnsSet.Remove(context);
@@ -463,6 +590,8 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 
 	public void DestroyAllEffect()
 	{
+		EffectGeneration++;
+		FormationMipPreparation?.Clear();
 		RevertAllEffectReflectionExclusion();
 		if (EffectHandleSet == null || EffectHandleSet.Count == 0)
 		{
@@ -486,7 +615,7 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 	{
 		foreach (int item in EffectHandleSet)
 		{
-			EffectSystem.Instance.SetEffectHidden(item, !state);
+			EffectSystem.Instance.SetEffectHidden(item, ShouldHideEffect(item, !state));
 		}
 	}
 
@@ -508,6 +637,7 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 
 	public void StopEffect(int effectHandle, bool bFastStop = true)
 	{
+		FormationMipPreparation?.Cancel(effectHandle);
 		if (EffectSystem.Instance.IsValid(effectHandle))
 		{
 			EffectSystem.Instance.StopEffectById(effectHandle, "[RoleAnimStateEffectManager.StopEffect]", bFastStop);
@@ -543,18 +673,18 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 	{
 		if (ansContext is UiEffectAnsContext uiEffectAnsContext && PreHiddenAnsSet.Remove(uiEffectAnsContext) && AnsEffectMap.TryGetValue(uiEffectAnsContext, out var value))
 		{
-			EffectSystem.Instance.SetEffectHidden(value, !EffectShowState);
+			EffectSystem.Instance.SetEffectHidden(value, ShouldHideEffect(value, !EffectShowState));
 		}
 	}
 
 	public void OnAnsEnd(UiAnsContextBase ansContext)
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		UiEffectAnsContext uiEffectAnsContext = ansContext as UiEffectAnsContext;
 		Nullable ansSlotName = uiEffectAnsContext.EffectContext.AnsSlotName;
-		if (ansSlotName.HasValue)
+		if (!uiEffectAnsContext.AllowDelayedEnd && ansSlotName.HasValue)
 		{
 			FName value = ansSlotName.Value;
 			if (!value.Equals(FNameUtil.NONE) && !CheckHasOtherSameSlotAns(uiEffectAnsContext))

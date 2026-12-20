@@ -11,11 +11,11 @@ public sealed class RemoveCombineRelationNotify : IMessage<RemoveCombineRelation
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombinerEntityFieldNumber = 8;
+	public const int CombinerEntityFieldNumber = 10;
 
 	private long combinerEntity_;
 
-	public const int TargetEntityFieldNumber = 14;
+	public const int TargetEntityFieldNumber = 6;
 
 	private long targetEntity_;
 
@@ -151,15 +151,15 @@ public sealed class RemoveCombineRelationNotify : IMessage<RemoveCombineRelation
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CombinerEntity != 0L)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt64(CombinerEntity);
-		}
 		if (TargetEntity != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(TargetEntity);
+		}
+		if (CombinerEntity != 0L)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(CombinerEntity);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RemoveCombineRelationNotify : IMessage<RemoveCombineRelation
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				CombinerEntity = input.ReadInt64();
-				break;
-			case 112u:
+			case 48u:
 				TargetEntity = input.ReadInt64();
+				break;
+			case 80u:
+				CombinerEntity = input.ReadInt64();
 				break;
 			}
 		}

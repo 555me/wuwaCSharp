@@ -12,22 +12,22 @@ public sealed class RoleTowerStepAdvanceRequest : IMessage<RoleTowerStepAdvanceR
 	public enum StepPbDataOneofCase
 	{
 		None = 0,
-		PrepareStepPbData = 13,
-		BattleStepPbData = 7,
-		SettleStepPbData = 4,
-		TeamUpgradeStepPbData = 6,
+		PrepareStepPbData = 5,
+		BattleStepPbData = 9,
+		SettleStepPbData = 13,
+		TeamUpgradeStepPbData = 14,
 		LoadSubLevelStepPbData = 10
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int PrepareStepPbDataFieldNumber = 13;
+	public const int PrepareStepPbDataFieldNumber = 5;
 
-	public const int BattleStepPbDataFieldNumber = 7;
+	public const int BattleStepPbDataFieldNumber = 9;
 
-	public const int SettleStepPbDataFieldNumber = 4;
+	public const int SettleStepPbDataFieldNumber = 13;
 
-	public const int TeamUpgradeStepPbDataFieldNumber = 6;
+	public const int TeamUpgradeStepPbDataFieldNumber = 14;
 
 	public const int LoadSubLevelStepPbDataFieldNumber = 10;
 
@@ -291,19 +291,14 @@ public sealed class RoleTowerStepAdvanceRequest : IMessage<RoleTowerStepAdvanceR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (stepPbDataCase_ == StepPbDataOneofCase.SettleStepPbData)
+		if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
 		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)SettleStepPbData);
-		}
-		if (stepPbDataCase_ == StepPbDataOneofCase.TeamUpgradeStepPbData)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)TeamUpgradeStepPbData);
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)PrepareStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.BattleStepPbData)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)BattleStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.LoadSubLevelStepPbData)
@@ -311,10 +306,15 @@ public sealed class RoleTowerStepAdvanceRequest : IMessage<RoleTowerStepAdvanceR
 			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)LoadSubLevelStepPbData);
 		}
-		if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
+		if (stepPbDataCase_ == StepPbDataOneofCase.SettleStepPbData)
 		{
 			output.WriteRawTag((byte)106);
-			output.WriteMessage((IMessage)(object)PrepareStepPbData);
+			output.WriteMessage((IMessage)(object)SettleStepPbData);
+		}
+		if (stepPbDataCase_ == StepPbDataOneofCase.TeamUpgradeStepPbData)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)TeamUpgradeStepPbData);
 		}
 		if (_unknownFields != null)
 		{
@@ -422,29 +422,18 @@ public sealed class RoleTowerStepAdvanceRequest : IMessage<RoleTowerStepAdvanceR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 42u:
 			{
-				RoleTowerSettleStepPbData roleTowerSettleStepPbData = new RoleTowerSettleStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.SettleStepPbData)
+				RoleTowerPrepareStepPbData roleTowerPrepareStepPbData = new RoleTowerPrepareStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
 				{
-					roleTowerSettleStepPbData.MergeFrom(SettleStepPbData);
+					roleTowerPrepareStepPbData.MergeFrom(PrepareStepPbData);
 				}
-				input.ReadMessage((IMessage)(object)roleTowerSettleStepPbData);
-				SettleStepPbData = roleTowerSettleStepPbData;
+				input.ReadMessage((IMessage)(object)roleTowerPrepareStepPbData);
+				PrepareStepPbData = roleTowerPrepareStepPbData;
 				break;
 			}
-			case 50u:
-			{
-				RoleTowerTeamUpgradeStepPbData roleTowerTeamUpgradeStepPbData = new RoleTowerTeamUpgradeStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.TeamUpgradeStepPbData)
-				{
-					roleTowerTeamUpgradeStepPbData.MergeFrom(TeamUpgradeStepPbData);
-				}
-				input.ReadMessage((IMessage)(object)roleTowerTeamUpgradeStepPbData);
-				TeamUpgradeStepPbData = roleTowerTeamUpgradeStepPbData;
-				break;
-			}
-			case 58u:
+			case 74u:
 			{
 				RoleTowerBattleStepPbData roleTowerBattleStepPbData = new RoleTowerBattleStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.BattleStepPbData)
@@ -468,13 +457,24 @@ public sealed class RoleTowerStepAdvanceRequest : IMessage<RoleTowerStepAdvanceR
 			}
 			case 106u:
 			{
-				RoleTowerPrepareStepPbData roleTowerPrepareStepPbData = new RoleTowerPrepareStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
+				RoleTowerSettleStepPbData roleTowerSettleStepPbData = new RoleTowerSettleStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.SettleStepPbData)
 				{
-					roleTowerPrepareStepPbData.MergeFrom(PrepareStepPbData);
+					roleTowerSettleStepPbData.MergeFrom(SettleStepPbData);
 				}
-				input.ReadMessage((IMessage)(object)roleTowerPrepareStepPbData);
-				PrepareStepPbData = roleTowerPrepareStepPbData;
+				input.ReadMessage((IMessage)(object)roleTowerSettleStepPbData);
+				SettleStepPbData = roleTowerSettleStepPbData;
+				break;
+			}
+			case 114u:
+			{
+				RoleTowerTeamUpgradeStepPbData roleTowerTeamUpgradeStepPbData = new RoleTowerTeamUpgradeStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.TeamUpgradeStepPbData)
+				{
+					roleTowerTeamUpgradeStepPbData.MergeFrom(TeamUpgradeStepPbData);
+				}
+				input.ReadMessage((IMessage)(object)roleTowerTeamUpgradeStepPbData);
+				TeamUpgradeStepPbData = roleTowerTeamUpgradeStepPbData;
 				break;
 			}
 			}

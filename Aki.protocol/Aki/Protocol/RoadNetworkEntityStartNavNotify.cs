@@ -11,23 +11,23 @@ public sealed class RoadNetworkEntityStartNavNotify : IMessage<RoadNetworkEntity
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 5;
 
 	private long entityId_;
 
-	public const int DestRoadIdFieldNumber = 9;
+	public const int DestRoadIdFieldNumber = 3;
 
 	private int destRoadId_;
 
-	public const int DestIndexFieldNumber = 13;
+	public const int DestIndexFieldNumber = 14;
 
 	private int destIndex_;
 
-	public const int StartRoadIdFieldNumber = 12;
+	public const int StartRoadIdFieldNumber = 10;
 
 	private int startRoadId_;
 
-	public const int StartRoadIndexFieldNumber = 10;
+	public const int StartRoadIndexFieldNumber = 9;
 
 	private int startRoadIndex_;
 
@@ -232,29 +232,29 @@ public sealed class RoadNetworkEntityStartNavNotify : IMessage<RoadNetworkEntity
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(EntityId);
-		}
 		if (DestRoadId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(DestRoadId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(EntityId);
 		}
 		if (StartRoadIndex != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(StartRoadIndex);
 		}
 		if (StartRoadId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(StartRoadId);
 		}
 		if (DestIndex != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(DestIndex);
 		}
 		if (_unknownFields != null)
@@ -344,19 +344,19 @@ public sealed class RoadNetworkEntityStartNavNotify : IMessage<RoadNetworkEntity
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 24u:
+				DestRoadId = input.ReadInt32();
+				break;
+			case 40u:
 				EntityId = input.ReadInt64();
 				break;
 			case 72u:
-				DestRoadId = input.ReadInt32();
-				break;
-			case 80u:
 				StartRoadIndex = input.ReadInt32();
 				break;
-			case 96u:
+			case 80u:
 				StartRoadId = input.ReadInt32();
 				break;
-			case 104u:
+			case 112u:
 				DestIndex = input.ReadInt32();
 				break;
 			}

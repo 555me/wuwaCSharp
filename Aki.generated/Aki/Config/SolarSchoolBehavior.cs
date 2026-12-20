@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,17 +9,17 @@ public struct SolarSchoolBehavior : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? AttrLowerCache;
+	private Dictionary<int, int>? AttrLowerCache;
 
-	private FrozenDictionary<int, int>? AttrRequireCache;
+	private Dictionary<int, int>? AttrRequireCache;
 
-	private FrozenDictionary<int, int>? AttrUpperCache;
+	private Dictionary<int, int>? AttrUpperCache;
 
-	private FrozenDictionary<int, int>? AttrWeightCache;
+	private Dictionary<int, int>? AttrWeightCache;
 
-	private FrozenDictionary<int, int>? FailAttrChangeCache;
+	private Dictionary<int, int>? FailAttrChangeCache;
 
-	private FrozenDictionary<int, int>? SucAttrChangeCache;
+	private Dictionary<int, int>? SucAttrChangeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -1159,7 +1158,7 @@ public struct SolarSchoolBehavior : IFlatbufferObject
 	{
 		if (AttrLowerCache == null)
 		{
-			AttrLowerCache = AttrLowerIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AttrLowerCache = AttrLowerIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1167,7 +1166,7 @@ public struct SolarSchoolBehavior : IFlatbufferObject
 	{
 		if (AttrRequireCache == null)
 		{
-			AttrRequireCache = AttrRequireIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AttrRequireCache = AttrRequireIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1175,7 +1174,7 @@ public struct SolarSchoolBehavior : IFlatbufferObject
 	{
 		if (AttrUpperCache == null)
 		{
-			AttrUpperCache = AttrUpperIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AttrUpperCache = AttrUpperIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1183,7 +1182,7 @@ public struct SolarSchoolBehavior : IFlatbufferObject
 	{
 		if (AttrWeightCache == null)
 		{
-			AttrWeightCache = AttrWeightIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AttrWeightCache = AttrWeightIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1191,7 +1190,7 @@ public struct SolarSchoolBehavior : IFlatbufferObject
 	{
 		if (FailAttrChangeCache == null)
 		{
-			FailAttrChangeCache = FailAttrChangeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FailAttrChangeCache = FailAttrChangeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1199,43 +1198,7 @@ public struct SolarSchoolBehavior : IFlatbufferObject
 	{
 		if (SucAttrChangeCache == null)
 		{
-			SucAttrChangeCache = SucAttrChangeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SucAttrChangeCache = SucAttrChangeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetAttrLowerFrozenDict()
-	{
-		EnsureAttrLowerCacheIfNeeded();
-		return AttrLowerCache;
-	}
-
-	public FrozenDictionary<int, int> GetAttrRequireFrozenDict()
-	{
-		EnsureAttrRequireCacheIfNeeded();
-		return AttrRequireCache;
-	}
-
-	public FrozenDictionary<int, int> GetAttrUpperFrozenDict()
-	{
-		EnsureAttrUpperCacheIfNeeded();
-		return AttrUpperCache;
-	}
-
-	public FrozenDictionary<int, int> GetAttrWeightFrozenDict()
-	{
-		EnsureAttrWeightCacheIfNeeded();
-		return AttrWeightCache;
-	}
-
-	public FrozenDictionary<int, int> GetFailAttrChangeFrozenDict()
-	{
-		EnsureFailAttrChangeCacheIfNeeded();
-		return FailAttrChangeCache;
-	}
-
-	public FrozenDictionary<int, int> GetSucAttrChangeFrozenDict()
-	{
-		EnsureSucAttrChangeCacheIfNeeded();
-		return SucAttrChangeCache;
 	}
 }

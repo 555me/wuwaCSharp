@@ -101,6 +101,11 @@ public abstract class InputLayer : IStaticVariableResetter
 		return DispatchReleaseEvent(action, time);
 	}
 
+	public virtual bool BlockAxis(EInputAxis axis)
+	{
+		return false;
+	}
+
 	public virtual bool IsCheckHoldConfigTime(EInputAction action)
 	{
 		return true;

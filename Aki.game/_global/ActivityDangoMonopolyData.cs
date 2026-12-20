@@ -2350,7 +2350,7 @@ public class ActivityDangoMonopolyData : ActivityBaseData
 			buffer[0] = ("client", num3);
 			buffer[1] = ("server", response.MoveGridNum);
 			buffer[2] = ("response", response);
-			instance.Error((ELogModule)266, (ELogAuthor)70, "掷骰子结果不一致", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)269, (ELogAuthor)70, "掷骰子结果不一致", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2806,7 +2806,7 @@ public class ActivityDangoMonopolyData : ActivityBaseData
 
 	public void RequestEnterDangoMonopoly()
 	{
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 		DangoMonopolyCtx val = DangoMonopolyCtx.Create();
 		val.ActivityId = Id;
 		InstanceDungeonModel.Instance.InstanceEnterContentText.DangoMonopolyCtx = val;

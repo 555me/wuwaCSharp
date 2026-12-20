@@ -39,7 +39,7 @@ public class PhotoSnapshotController : ControllerBase
 	public void ClearSession()
 	{
 		ModeSnapShot.Clear();
-		Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "相机快照:拍照界面缓存已清空", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "相机快照:拍照界面缓存已清空", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected override bool OnClear()

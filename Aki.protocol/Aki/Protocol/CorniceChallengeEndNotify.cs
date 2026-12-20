@@ -11,23 +11,23 @@ public sealed class CorniceChallengeEndNotify : IMessage<CorniceChallengeEndNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelPlayIdFieldNumber = 15;
+	public const int LevelPlayIdFieldNumber = 11;
 
 	private int levelPlayId_;
 
-	public const int ScoreFieldNumber = 12;
+	public const int ScoreFieldNumber = 10;
 
 	private int score_;
 
-	public const int RemainingTimeFieldNumber = 8;
+	public const int RemainingTimeFieldNumber = 4;
 
 	private int remainingTime_;
 
-	public const int NewScoreRecordFieldNumber = 2;
+	public const int NewScoreRecordFieldNumber = 1;
 
 	private bool newScoreRecord_;
 
-	public const int NewRemainingTimeRecordFieldNumber = 13;
+	public const int NewRemainingTimeRecordFieldNumber = 9;
 
 	private bool newRemainingTimeRecord_;
 
@@ -234,27 +234,27 @@ public sealed class CorniceChallengeEndNotify : IMessage<CorniceChallengeEndNoti
 	{
 		if (NewScoreRecord)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(NewScoreRecord);
 		}
 		if (RemainingTime != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(RemainingTime);
-		}
-		if (Score != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(Score);
 		}
 		if (NewRemainingTimeRecord)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(NewRemainingTimeRecord);
+		}
+		if (Score != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(Score);
 		}
 		if (LevelPlayId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(LevelPlayId);
 		}
 		if (_unknownFields != null)
@@ -344,19 +344,19 @@ public sealed class CorniceChallengeEndNotify : IMessage<CorniceChallengeEndNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				NewScoreRecord = input.ReadBool();
 				break;
-			case 64u:
+			case 32u:
 				RemainingTime = input.ReadInt32();
 				break;
-			case 96u:
-				Score = input.ReadInt32();
-				break;
-			case 104u:
+			case 72u:
 				NewRemainingTimeRecord = input.ReadBool();
 				break;
-			case 120u:
+			case 80u:
+				Score = input.ReadInt32();
+				break;
+			case 88u:
 				LevelPlayId = input.ReadInt32();
 				break;
 			}

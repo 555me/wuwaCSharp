@@ -11,7 +11,7 @@ public sealed class GiantModelEnableNotify : IMessage<GiantModelEnableNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EnableFieldNumber = 4;
+	public const int EnableFieldNumber = 9;
 
 	private bool enable_;
 
@@ -126,7 +126,7 @@ public sealed class GiantModelEnableNotify : IMessage<GiantModelEnableNotify>, I
 	{
 		if (Enable)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(Enable);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GiantModelEnableNotify : IMessage<GiantModelEnableNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

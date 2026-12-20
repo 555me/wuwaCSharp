@@ -11,11 +11,11 @@ public sealed class ClientVersionNoMatchNotify : IMessage<ClientVersionNoMatchNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TeamTypeFieldNumber = 1;
+	public const int TeamTypeFieldNumber = 15;
 
 	private TeamType teamType_;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 4;
 
 	private int playerId_;
 
@@ -151,15 +151,15 @@ public sealed class ClientVersionNoMatchNotify : IMessage<ClientVersionNoMatchNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TeamType != TeamType.WorldTeam)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)TeamType);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PlayerId);
+		}
+		if (TeamType != TeamType.WorldTeam)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)TeamType);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ClientVersionNoMatchNotify : IMessage<ClientVersionNoMatchNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				TeamType = (TeamType)input.ReadEnum();
-				break;
-			case 24u:
+			case 32u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 120u:
+				TeamType = (TeamType)input.ReadEnum();
 				break;
 			}
 		}

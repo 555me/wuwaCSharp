@@ -11,11 +11,11 @@ public sealed class BulletPatternNotify : IMessage<BulletPatternNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BulletPatternHandleIdFieldNumber = 9;
+	public const int BulletPatternHandleIdFieldNumber = 6;
 
 	private long bulletPatternHandleId_;
 
-	public const int BulletPatternIdFieldNumber = 6;
+	public const int BulletPatternIdFieldNumber = 2;
 
 	private int bulletPatternId_;
 
@@ -153,12 +153,12 @@ public sealed class BulletPatternNotify : IMessage<BulletPatternNotify>, IMessag
 	{
 		if (BulletPatternId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(BulletPatternId);
 		}
 		if (BulletPatternHandleId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(BulletPatternHandleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BulletPatternNotify : IMessage<BulletPatternNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 16u:
 				BulletPatternId = input.ReadInt32();
 				break;
-			case 72u:
+			case 48u:
 				BulletPatternHandleId = input.ReadInt64();
 				break;
 			}

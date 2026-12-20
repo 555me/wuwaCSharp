@@ -60,7 +60,7 @@ public class PlotCleanRange
 		{
 			list.Add((item.Key.PbDataId, (int)item.Key.CreatureDataId));
 		}
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotCleanRange] 剧情清场隐藏范围内实体", new ReadOnlySpan<(string, object)>(("list", (object)list)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotCleanRange] 剧情清场隐藏范围内实体", new ReadOnlySpan<(string, object)>(("list", (object)list)));
 	}
 
 	public void Close()
@@ -84,7 +84,7 @@ public class PlotCleanRange
 		IgnorePasserBy = false;
 		DisableEntityMap.Clear();
 		IsCleaned = false;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotCleanRange] 恢复清场", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotCleanRange] 恢复清场", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void CleanSimpleNpc(bool isSimpleNpcCleaned)
@@ -92,7 +92,7 @@ public class PlotCleanRange
 		if (!IsSimpleNpcCleaned && isSimpleNpcCleaned)
 		{
 			IsSimpleNpcCleaned = true;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotCleanRange] 演出清理SimpleNPC", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotCleanRange] 演出清理SimpleNPC", default(ReadOnlySpan<(string, object)>));
 			SimpleNpcController.Instance.SetClearOutState(ESimpleNpcClearOutModuleDefine.Plot, isClearOut: true);
 		}
 	}
@@ -101,7 +101,7 @@ public class PlotCleanRange
 	{
 		if (IsSimpleNpcCleaned)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotCleanRange] 演出恢复SimpleNPC", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotCleanRange] 演出恢复SimpleNPC", default(ReadOnlySpan<(string, object)>));
 			SimpleNpcController.Instance.SetClearOutState(ESimpleNpcClearOutModuleDefine.Plot, isClearOut: false);
 			IsSimpleNpcCleaned = false;
 		}
@@ -121,7 +121,7 @@ public class PlotCleanRange
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("pb", handle.PbDataId);
 			buffer[1] = ("cd", handle.CreatureDataId);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotCleanRange] 剧情清场持续隐藏实体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotCleanRange] 剧情清场持续隐藏实体", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

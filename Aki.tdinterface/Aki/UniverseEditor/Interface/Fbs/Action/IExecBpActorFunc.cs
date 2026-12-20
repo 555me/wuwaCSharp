@@ -21,11 +21,6 @@ public struct IExecBpActorFunc : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExecBpActorFunc GetRootAsIExecBpActorFunc(ByteBuffer _bb)
 	{
 		return GetRootAsIExecBpActorFunc(_bb, default);
@@ -67,71 +62,5 @@ public struct IExecBpActorFunc : IFlatbufferObject
 	public ICarPaintChangeBpActorFunc ExecFuncTypeAsICarPaintChangeBpActorFunc()
 	{
 		return this.ExecFuncType<ICarPaintChangeBpActorFunc>().Value;
-	}
-
-	public static Offset<IExecBpActorFunc> CreateIExecBpActorFunc(FlatBufferBuilder builder, TBpActorFuncType ExecFuncType_type = TBpActorFuncType.NONE, int ExecFuncTypeOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddExecFuncType(builder, ExecFuncTypeOffset);
-		AddExecFuncTypeType(builder, ExecFuncType_type);
-		return EndIExecBpActorFunc(builder);
-	}
-
-	public static void StartIExecBpActorFunc(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddExecFuncTypeType(FlatBufferBuilder builder, TBpActorFuncType execFuncTypeType)
-	{
-		builder.AddByte(0, (byte)execFuncTypeType, (byte)0);
-	}
-
-	public static void AddExecFuncType(FlatBufferBuilder builder, int execFuncTypeOffset)
-	{
-		builder.AddOffset(1, execFuncTypeOffset, 0);
-	}
-
-	public static Offset<IExecBpActorFunc> EndIExecBpActorFunc(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExecBpActorFunc>(builder.EndTable());
-	}
-
-	public IExecBpActorFuncT UnPack()
-	{
-		IExecBpActorFuncT execBpActorFuncT = new IExecBpActorFuncT();
-		UnPackTo(execBpActorFuncT);
-		return execBpActorFuncT;
-	}
-
-	public void UnPackTo(IExecBpActorFuncT _o)
-	{
-		_o.ExecFuncType = new TBpActorFuncTypeUnion();
-		_o.ExecFuncType.Type = ExecFuncTypeType;
-		switch (ExecFuncTypeType)
-		{
-		case TBpActorFuncType.IBrokenBridgeEffectInMobileBpActorFunc:
-			_o.ExecFuncType.Value = (this.ExecFuncType<IBrokenBridgeEffectInMobileBpActorFunc>().HasValue ? this.ExecFuncType<IBrokenBridgeEffectInMobileBpActorFunc>().Value.UnPack() : null);
-			break;
-		case TBpActorFuncType.ICarPaintChangeBpActorFunc:
-			_o.ExecFuncType.Value = (this.ExecFuncType<ICarPaintChangeBpActorFunc>().HasValue ? this.ExecFuncType<ICarPaintChangeBpActorFunc>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IExecBpActorFunc> Pack(FlatBufferBuilder builder, IExecBpActorFuncT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TBpActorFuncType execFuncType_type = ((_o.ExecFuncType != null) ? _o.ExecFuncType.Type : TBpActorFuncType.NONE);
-		int execFuncTypeOffset = ((_o.ExecFuncType != null) ? TBpActorFuncTypeUnion.Pack(builder, _o.ExecFuncType) : 0);
-		return CreateIExecBpActorFunc(builder, execFuncType_type, execFuncTypeOffset);
 	}
 }

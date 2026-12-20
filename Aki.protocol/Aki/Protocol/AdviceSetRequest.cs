@@ -11,7 +11,7 @@ public sealed class AdviceSetRequest : IMessage<AdviceSetRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsShowFieldNumber = 10;
+	public const int IsShowFieldNumber = 11;
 
 	private bool isShow_;
 
@@ -126,7 +126,7 @@ public sealed class AdviceSetRequest : IMessage<AdviceSetRequest>, IMessage, IEq
 	{
 		if (IsShow)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(IsShow);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AdviceSetRequest : IMessage<AdviceSetRequest>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

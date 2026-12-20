@@ -131,11 +131,14 @@ public class InputCombinationActionMapping
 		return MainKeySet.Contains(keyName);
 	}
 
-	public void SwitchKeysByBindingType(EInputBindingType bindingType)
+	public void SwitchKeysByBindingType(EInputBindingType bindingType, HashSet<string> changedActionNames)
 	{
-		foreach (InputCombinationActionBinding value in CombinationActionBindingMap.Values)
+		foreach (KeyValuePair<string, InputCombinationActionBinding> item in CombinationActionBindingMap)
 		{
-			value.SwitchKeysByBindingType(bindingType);
+			if (item.Value.SwitchKeysByBindingType(bindingType))
+			{
+				changedActionNames.Add(item.Key);
+			}
 		}
 	}
 }

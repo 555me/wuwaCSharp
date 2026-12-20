@@ -109,7 +109,7 @@ public class RhythmShipGameView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_017d;
 				}
-				Log.Instance.Error((ELogModule)325, (ELogAuthor)59, "RhythmShipGameView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)328, (ELogAuthor)59, "RhythmShipGameView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_017d:
 				val.GetResult();
@@ -398,7 +398,7 @@ public class RhythmShipGameView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		Nullable value = result;
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, $"OnRhythmGameNoteResultUpdate: result: {value}, statistics: {statistics}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, $"OnRhythmGameNoteResultUpdate: result: {value}, statistics: {statistics}", default(ReadOnlySpan<(string, object)>));
 		if (value.HasValue)
 		{
 			HitResultPanel?.SetHitResult(value.Value);
@@ -442,14 +442,14 @@ public class RhythmShipGameView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		buffer[0] = ("newScore", newScore);
 		buffer[1] = ("oldScore", oldScore);
 		buffer[2] = ("width", (float)DefaultProgessWidth * num);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "OnRhythmGameFeverScoreChanged:", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "OnRhythmGameFeverScoreChanged:", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void OnBtnPauseClick()
 	{
 		if (RhythmGameController.Instance.PlayerCanInput)
 		{
-			Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----OnBtnPauseClick----", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----OnBtnPauseClick----", default(ReadOnlySpan<(string, object)>));
 			UiManager.Instance.OpenView(EUiViewName.RhythmShipPauseView);
 		}
 	}

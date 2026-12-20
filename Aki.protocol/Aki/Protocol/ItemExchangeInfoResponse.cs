@@ -13,9 +13,9 @@ public sealed class ItemExchangeInfoResponse : IMessage<ItemExchangeInfoResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemExchangeInfosFieldNumber = 7;
+	public const int ItemExchangeInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<ItemExchangeInfo> _repeated_itemExchangeInfos_codec = FieldCodec.ForMessage<ItemExchangeInfo>(58u, ItemExchangeInfo.Parser);
+	private static readonly FieldCodec<ItemExchangeInfo> _repeated_itemExchangeInfos_codec = FieldCodec.ForMessage<ItemExchangeInfo>(122u, ItemExchangeInfo.Parser);
 
 	private readonly RepeatedField<ItemExchangeInfo> itemExchangeInfos_ = new RepeatedField<ItemExchangeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class ItemExchangeInfoResponse : IMessage<ItemExchangeInfoResponse
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

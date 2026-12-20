@@ -37,7 +37,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage number type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage number type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageNumber serverStorageNumber = (ServerStorageNumber)serverStorageEntryBase;
@@ -70,7 +70,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage long type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage long type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageLong serverStorageLong = (ServerStorageLong)serverStorageEntryBase;
@@ -103,7 +103,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage long type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage long type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageLong serverStorageLong = (ServerStorageLong)serverStorageEntryBase;
@@ -136,7 +136,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage string type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage string type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageString serverStorageString = (ServerStorageString)serverStorageEntryBase;
@@ -169,7 +169,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage boolean type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage boolean type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageBoolean serverStorageBoolean = (ServerStorageBoolean)serverStorageEntryBase;
@@ -212,7 +212,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageSet serverStorageSet = (ServerStorageSet)serverStorageEntryBase;
@@ -252,7 +252,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageSet serverStorageSet = (ServerStorageSet)serverStorageEntryBase;
@@ -287,7 +287,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage map type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage map type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageMap serverStorageMap = (ServerStorageMap)serverStorageEntryBase;
@@ -322,7 +322,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage map type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage map type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageMap serverStorageMap = (ServerStorageMap)serverStorageEntryBase;
@@ -357,7 +357,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageSet serverStorageSet = (ServerStorageSet)serverStorageEntryBase;
@@ -392,7 +392,7 @@ public class ServerStorageUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("serverKey", serverKey);
 			buffer[1] = ("value", serverStorageEntryBase);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorage map-set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorage map-set type mismatch", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ServerStorageMapSet serverStorageMapSet = (ServerStorageMapSet)serverStorageEntryBase;

@@ -11,11 +11,11 @@ public sealed class RhythmShipStartNotify : IMessage<RhythmShipStartNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIdFieldNumber = 6;
+	public const int SubLevelIdFieldNumber = 2;
 
 	private int subLevelId_;
 
-	public const int RhythmRoleIdFieldNumber = 5;
+	public const int RhythmRoleIdFieldNumber = 15;
 
 	private int rhythmRoleId_;
 
@@ -151,15 +151,15 @@ public sealed class RhythmShipStartNotify : IMessage<RhythmShipStartNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RhythmRoleId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(RhythmRoleId);
-		}
 		if (SubLevelId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SubLevelId);
+		}
+		if (RhythmRoleId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(RhythmRoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RhythmShipStartNotify : IMessage<RhythmShipStartNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				RhythmRoleId = input.ReadInt32();
-				break;
-			case 48u:
+			case 16u:
 				SubLevelId = input.ReadInt32();
+				break;
+			case 120u:
+				RhythmRoleId = input.ReadInt32();
 				break;
 			}
 		}

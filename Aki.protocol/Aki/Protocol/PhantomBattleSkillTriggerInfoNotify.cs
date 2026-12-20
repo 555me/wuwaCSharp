@@ -13,9 +13,9 @@ public sealed class PhantomBattleSkillTriggerInfoNotify : IMessage<PhantomBattle
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleSkillTriggerInfosFieldNumber = 11;
+	public const int PhantomBattleSkillTriggerInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<PhantomBattleSkillTriggerInfo> _repeated_phantomBattleSkillTriggerInfos_codec = FieldCodec.ForMessage<PhantomBattleSkillTriggerInfo>(90u, PhantomBattleSkillTriggerInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleSkillTriggerInfo> _repeated_phantomBattleSkillTriggerInfos_codec = FieldCodec.ForMessage<PhantomBattleSkillTriggerInfo>(50u, PhantomBattleSkillTriggerInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleSkillTriggerInfo> phantomBattleSkillTriggerInfos_ = new RepeatedField<PhantomBattleSkillTriggerInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleSkillTriggerInfoNotify : IMessage<PhantomBattle
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,198 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(928, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 928)]
 public class UKuroRhythmGameManager : UWorldSubsystem, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __Tick_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float DeltaTime;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SwitchTrackInfinity_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bGoLeft;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 2)]
-	protected ref struct __SwitchTrack_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bGoLeft;
-
-		[FieldOffset(1)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __StopGame_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bSuccess;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetShipMovementSpeed_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InSpeed;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 72)]
-	protected ref struct __SendChartDataToNiagara_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte InChartData;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 96)]
-	protected ref struct __ParseChartDataFromJson_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FString JsonString;
-
-		[FieldOffset(16)]
-		public byte OutChartData;
-
-		[FieldOffset(88)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __OnPlayerInputUp_FunctionParams
-	{
-		[FieldOffset(0)]
-		public EKuroRhythmGameInputType InputType;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __OnPlayerInputDown_FunctionParams
-	{
-		[FieldOffset(0)]
-		public EKuroRhythmGameInputType InputType;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __OnNoteMissed_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int NoteIndex;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsGameRunning_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsGameInitialized_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsFeverActive_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 312)]
-	protected ref struct __InitializeGame_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte InConfig;
-
-		[FieldOffset(272)]
-		public byte InSkillEffectParams;
-
-		[FieldOffset(288)]
-		public nint InShipActor;
-
-		[FieldOffset(296)]
-		public nint InSpline;
-
-		[FieldOffset(304)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __HandleHoldScoreUpdated_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int ScoreGained;
-
-		[FieldOffset(4)]
-		public int CurrentBeat;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 44)]
-	protected ref struct __GetStatistics_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __GetShipController_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 120)]
-	protected ref struct __GetHiddenScore_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetGameplayTime_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetGameplayDuration_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 272)]
-	protected ref struct __GetGameConfig_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetFeverScore_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetCurrentTrackIndex_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __GetCurrentPhase_FunctionParams
-	{
-		[FieldOffset(0)]
-		public EKuroRhythmGamePhase __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroRhythmGame.KuroRhythmGameManager";
 
 	private static nint _ClassPtr;
@@ -309,68 +116,6 @@ public class UKuroRhythmGameManager : UWorldSubsystem, IUnrealUObject, IUnrealOb
 	internal static int __PropertyOffset_CachedInputEvents;
 
 	private TMap<EKuroRhythmGameInputType, FCachedInputState>? _CachedInputEvents;
-
-	private static nint __Tick_NativeFunctionPtr;
-
-	private static nint __SwitchTrackInfinity_NativeFunctionPtr;
-
-	private static nint __SwitchTrack_NativeFunctionPtr;
-
-	private static nint __StopGame_NativeFunctionPtr;
-
-	private static nint __StartGame_NativeFunctionPtr;
-
-	private static nint __SetShipMovementSpeed_NativeFunctionPtr;
-
-	private static nint __SendChartDataToNiagara_NativeFunctionPtr;
-
-	private static nint __ResumeGame_NativeFunctionPtr;
-
-	private static nint __RestartGame_NativeFunctionPtr;
-
-	private static nint __PauseGame_NativeFunctionPtr;
-
-	private static nint __ParseChartDataFromJson_NativeFunctionPtr;
-
-	private static nint __OnPlayerInputUp_NativeFunctionPtr;
-
-	private static nint __OnPlayerInputDown_NativeFunctionPtr;
-
-	private static nint __OnNoteMissed_NativeFunctionPtr;
-
-	private static nint __IsGameRunning_NativeFunctionPtr;
-
-	private static nint __IsGameInitialized_NativeFunctionPtr;
-
-	private static nint __IsFeverActive_NativeFunctionPtr;
-
-	private static nint __InitializeGame_NativeFunctionPtr;
-
-	private static nint __HandleHoldScoreUpdated_NativeFunctionPtr;
-
-	private static nint __HandleHoldNoteTimeout_NativeFunctionPtr;
-
-	private static nint __HandleHoldNoteInputReleased_NativeFunctionPtr;
-
-	private static nint __GetStatistics_NativeFunctionPtr;
-
-	private static nint __GetShipController_NativeFunctionPtr;
-
-	private static nint __GetHiddenScore_NativeFunctionPtr;
-
-	private static nint __GetGameplayTime_NativeFunctionPtr;
-
-	private static nint __GetGameplayDuration_NativeFunctionPtr;
-
-	private static nint __GetGameConfig_NativeFunctionPtr;
-
-	private static nint __GetFeverScore_NativeFunctionPtr;
-
-	private static nint __GetCurrentTrackIndex_NativeFunctionPtr;
-
-	private static nint __GetCurrentPhase_NativeFunctionPtr;
-
-	private static nint __Cleanup_NativeFunctionPtr;
 
 	public FOnNoteResult OnNoteResult
 	{
@@ -822,294 +567,256 @@ public class UKuroRhythmGameManager : UWorldSubsystem, IUnrealUObject, IUnrealOb
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void Tick(float DeltaTime)
+	public void Tick(float DeltaTime)
 	{
-		__Tick_FunctionParams* ptr = (__Tick_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Tick_NativeFunctionPtr, ptr);
-		ptr->DeltaTime = DeltaTime;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Tick_NativeFunctionPtr, ptr);
+		__Tick_Internal(NativePtr, DeltaTime);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SwitchTrackInfinity(bool bGoLeft)
+	public void SwitchTrackInfinity(bool bGoLeft)
 	{
-		__SwitchTrackInfinity_FunctionParams* ptr = (__SwitchTrackInfinity_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SwitchTrackInfinity_NativeFunctionPtr, ptr);
-		ptr->bGoLeft = bGoLeft;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SwitchTrackInfinity_NativeFunctionPtr, ptr);
+		__SwitchTrackInfinity_Internal(NativePtr, bGoLeft);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool SwitchTrack(bool bGoLeft)
+	public bool SwitchTrack(bool bGoLeft)
 	{
-		__SwitchTrack_FunctionParams* ptr = (__SwitchTrack_FunctionParams*)(((long)stackalloc byte[17] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SwitchTrack_NativeFunctionPtr, ptr);
-		ptr->bGoLeft = bGoLeft;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SwitchTrack_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __SwitchTrack_Internal(NativePtr, bGoLeft);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StopGame(bool bSuccess)
+	public void StopGame(bool bSuccess)
 	{
-		__StopGame_FunctionParams* ptr = (__StopGame_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StopGame_NativeFunctionPtr, ptr);
-		ptr->bSuccess = bSuccess;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StopGame_NativeFunctionPtr, ptr);
+		__StopGame_Internal(NativePtr, bSuccess);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StartGame()
+	public void StartGame()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartGame_NativeFunctionPtr, null);
+		__StartGame_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetShipMovementSpeed(float InSpeed)
+	public void SetShipMovementSpeed(float InSpeed)
 	{
-		__SetShipMovementSpeed_FunctionParams* ptr = (__SetShipMovementSpeed_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetShipMovementSpeed_NativeFunctionPtr, ptr);
-		ptr->InSpeed = InSpeed;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetShipMovementSpeed_NativeFunctionPtr, ptr);
+		__SetShipMovementSpeed_Internal(NativePtr, InSpeed);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SendChartDataToNiagara(in FKuroRhythmChartData? InChartData)
+	public void SendChartDataToNiagara(in FKuroRhythmChartData? InChartData)
 	{
-		__SendChartDataToNiagara_FunctionParams* ptr = (__SendChartDataToNiagara_FunctionParams*)(((long)stackalloc byte[87] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SendChartDataToNiagara_NativeFunctionPtr, ptr);
-		if (InChartData != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FKuroRhythmChartData.StaticStruct(), (nint)(&ptr->InChartData), InChartData.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SendChartDataToNiagara_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.DestroyStruct(__SendChartDataToNiagara_NativeFunctionPtr, ptr);
+		__SendChartDataToNiagara_Internal(NativePtr, (InChartData ?? new FKuroRhythmChartData()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ResumeGame()
+	public void ResumeGame()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ResumeGame_NativeFunctionPtr, null);
+		__ResumeGame_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void RestartGame()
+	public void RestartGame()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __RestartGame_NativeFunctionPtr, null);
+		__RestartGame_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void PauseGame()
+	public void PauseGame()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __PauseGame_NativeFunctionPtr, null);
+		__PauseGame_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
 	public unsafe bool ParseChartDataFromJson(string JsonString, ref FKuroRhythmChartData? OutChartData)
 	{
-		__ParseChartDataFromJson_FunctionParams* ptr = (__ParseChartDataFromJson_FunctionParams*)(((long)stackalloc byte[111] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ParseChartDataFromJson_NativeFunctionPtr, ptr);
-		FString.CopyFrom(&ptr->JsonString, JsonString);
-		if (OutChartData != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FKuroRhythmChartData.StaticStruct(), (nint)(&ptr->OutChartData), OutChartData.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ParseChartDataFromJson_NativeFunctionPtr, ptr);
-		if (OutChartData != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FKuroRhythmChartData.StaticStruct(), OutChartData.NativePtr, (nint)(&ptr->OutChartData));
-		}
-		bool _Result = ptr->__Result;
-		UnrealReflectionUtils.DestroyStruct(__ParseChartDataFromJson_NativeFunctionPtr, ptr);
-		return _Result;
+		FString JsonString2 = FString.AllocTemp(JsonString);
+		bool result = __ParseChartDataFromJson_Internal(NativePtr, in JsonString2, (OutChartData ?? new FKuroRhythmChartData()).NativePtr);
+		FString.NativeDestruct(&JsonString2);
+		return result;
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnPlayerInputUp(EKuroRhythmGameInputType InputType)
+	public void OnPlayerInputUp(EKuroRhythmGameInputType InputType)
 	{
-		__OnPlayerInputUp_FunctionParams* ptr = (__OnPlayerInputUp_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__OnPlayerInputUp_NativeFunctionPtr, ptr);
-		ptr->InputType = InputType;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnPlayerInputUp_NativeFunctionPtr, ptr);
+		__OnPlayerInputUp_Internal(NativePtr, InputType);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnPlayerInputDown(EKuroRhythmGameInputType InputType)
+	public void OnPlayerInputDown(EKuroRhythmGameInputType InputType)
 	{
-		__OnPlayerInputDown_FunctionParams* ptr = (__OnPlayerInputDown_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__OnPlayerInputDown_NativeFunctionPtr, ptr);
-		ptr->InputType = InputType;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnPlayerInputDown_NativeFunctionPtr, ptr);
+		__OnPlayerInputDown_Internal(NativePtr, InputType);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnNoteMissed(int NoteIndex)
+	public void OnNoteMissed(int NoteIndex)
 	{
-		__OnNoteMissed_FunctionParams* ptr = (__OnNoteMissed_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__OnNoteMissed_NativeFunctionPtr, ptr);
-		ptr->NoteIndex = NoteIndex;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnNoteMissed_NativeFunctionPtr, ptr);
+		__OnNoteMissed_Internal(NativePtr, NoteIndex);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsGameRunning()
+	public bool IsGameRunning()
 	{
-		__IsGameRunning_FunctionParams* ptr = (__IsGameRunning_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsGameRunning_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsGameRunning_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsGameRunning_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsGameInitialized()
+	public bool IsGameInitialized()
 	{
-		__IsGameInitialized_FunctionParams* ptr = (__IsGameInitialized_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsGameInitialized_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsGameInitialized_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsGameInitialized_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsFeverActive()
+	public bool IsFeverActive()
 	{
-		__IsFeverActive_FunctionParams* ptr = (__IsFeverActive_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsFeverActive_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsFeverActive_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsFeverActive_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool InitializeGame(in FKuroRhythmGameConfig? InConfig, ref TArray<FKuroRhythmSkillEffectParam>? InSkillEffectParams, AActor? InShipActor = null, USplineComponent? InSpline = null)
+	public bool InitializeGame(in FKuroRhythmGameConfig? InConfig, ref TArray<FKuroRhythmSkillEffectParam>? InSkillEffectParams, AActor? InShipActor = null, USplineComponent? InSpline = null)
 	{
-		__InitializeGame_FunctionParams* ptr = (__InitializeGame_FunctionParams*)(((long)stackalloc byte[327] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__InitializeGame_NativeFunctionPtr, ptr);
-		if (InConfig != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FKuroRhythmGameConfig.StaticStruct(), (nint)(&ptr->InConfig), InConfig.NativePtr);
-		}
-		TArray<FKuroRhythmSkillEffectParam>? obj = InSkillEffectParams;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->InSkillEffectParams));
-		}
-		ptr->InShipActor = InShipActor?.NativePtr ?? IntPtr.Zero;
-		ptr->InSpline = InSpline?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __InitializeGame_NativeFunctionPtr, ptr);
-		InSkillEffectParams?.MoveAssign((nint)(&ptr->InSkillEffectParams));
-		bool _Result = ptr->__Result;
-		UnrealReflectionUtils.DestroyStruct(__InitializeGame_NativeFunctionPtr, ptr);
-		return _Result;
+		return __InitializeGame_Internal(NativePtr, (InConfig ?? new FKuroRhythmGameConfig()).NativePtr, (InSkillEffectParams ?? new TArray<FKuroRhythmSkillEffectParam>()).NativePtr, InShipActor?.NativePtr ?? IntPtr.Zero, InSpline?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void HandleHoldScoreUpdated(int ScoreGained, int CurrentBeat)
+	public void HandleHoldScoreUpdated(int ScoreGained, int CurrentBeat)
 	{
-		__HandleHoldScoreUpdated_FunctionParams* ptr = (__HandleHoldScoreUpdated_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__HandleHoldScoreUpdated_NativeFunctionPtr, ptr);
-		ptr->ScoreGained = ScoreGained;
-		ptr->CurrentBeat = CurrentBeat;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __HandleHoldScoreUpdated_NativeFunctionPtr, ptr);
+		__HandleHoldScoreUpdated_Internal(NativePtr, ScoreGained, CurrentBeat);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void HandleHoldNoteTimeout()
+	public void HandleHoldNoteTimeout()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __HandleHoldNoteTimeout_NativeFunctionPtr, null);
+		__HandleHoldNoteTimeout_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void HandleHoldNoteInputReleased()
+	public void HandleHoldNoteInputReleased()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __HandleHoldNoteInputReleased_NativeFunctionPtr, null);
+		__HandleHoldNoteInputReleased_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FKuroRhythmGameStatistics GetStatistics()
+	public FKuroRhythmGameStatistics GetStatistics()
 	{
-		__GetStatistics_FunctionParams* ptr = (__GetStatistics_FunctionParams*)(((long)stackalloc byte[59] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetStatistics_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetStatistics_NativeFunctionPtr, ptr);
-		return new FKuroRhythmGameStatistics((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
+		return new FKuroRhythmGameStatistics(__GetStatistics_Internal(NativePtr), null);
 	}
 
-	[SkipLocalsInit]
-	public unsafe UKuroRhythmGameShipController? GetShipController()
+	public UKuroRhythmGameShipController? GetShipController()
 	{
-		__GetShipController_FunctionParams* ptr = (__GetShipController_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetShipController_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetShipController_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRhythmGameShipController>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRhythmGameShipController>(__GetShipController_Internal(NativePtr));
 	}
 
-	[SkipLocalsInit]
-	public unsafe FKuroRhythmGameHiddenScore GetHiddenScore()
+	public FKuroRhythmGameHiddenScore GetHiddenScore()
 	{
-		__GetHiddenScore_FunctionParams* ptr = (__GetHiddenScore_FunctionParams*)(((long)stackalloc byte[135] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetHiddenScore_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetHiddenScore_NativeFunctionPtr, ptr);
-		return new FKuroRhythmGameHiddenScore((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
+		return new FKuroRhythmGameHiddenScore(__GetHiddenScore_Internal(NativePtr), null);
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetGameplayTime()
+	public float GetGameplayTime()
 	{
-		__GetGameplayTime_FunctionParams* ptr = (__GetGameplayTime_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetGameplayTime_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetGameplayTime_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetGameplayTime_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetGameplayDuration()
+	public float GetGameplayDuration()
 	{
-		__GetGameplayDuration_FunctionParams* ptr = (__GetGameplayDuration_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetGameplayDuration_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetGameplayDuration_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetGameplayDuration_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FKuroRhythmGameConfig GetGameConfig()
+	public FKuroRhythmGameConfig GetGameConfig()
 	{
-		__GetGameConfig_FunctionParams* ptr = (__GetGameConfig_FunctionParams*)(((long)stackalloc byte[287] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetGameConfig_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetGameConfig_NativeFunctionPtr, ptr);
-		return new FKuroRhythmGameConfig((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
+		return new FKuroRhythmGameConfig(__GetGameConfig_Internal(NativePtr), null);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetFeverScore()
+	public int GetFeverScore()
 	{
-		__GetFeverScore_FunctionParams* ptr = (__GetFeverScore_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetFeverScore_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetFeverScore_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetFeverScore_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetCurrentTrackIndex()
+	public int GetCurrentTrackIndex()
 	{
-		__GetCurrentTrackIndex_FunctionParams* ptr = (__GetCurrentTrackIndex_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetCurrentTrackIndex_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetCurrentTrackIndex_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetCurrentTrackIndex_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe EKuroRhythmGamePhase GetCurrentPhase()
+	public EKuroRhythmGamePhase GetCurrentPhase()
 	{
-		__GetCurrentPhase_FunctionParams* ptr = (__GetCurrentPhase_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetCurrentPhase_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetCurrentPhase_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetCurrentPhase_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void Cleanup()
+	public void Cleanup()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Cleanup_NativeFunctionPtr, null);
+		__Cleanup_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Tick_Internal(nint @this, float DeltaTime);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SwitchTrackInfinity_Internal(nint @this, bool bGoLeft);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __SwitchTrack_Internal(nint @this, bool bGoLeft);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StopGame_Internal(nint @this, bool bSuccess);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StartGame_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetShipMovementSpeed_Internal(nint @this, float InSpeed);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SendChartDataToNiagara_Internal(nint @this, nint InChartData);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ResumeGame_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __RestartGame_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __PauseGame_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __ParseChartDataFromJson_Internal(nint @this, in FString JsonString, nint OutChartData);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnPlayerInputUp_Internal(nint @this, EKuroRhythmGameInputType InputType);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnPlayerInputDown_Internal(nint @this, EKuroRhythmGameInputType InputType);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnNoteMissed_Internal(nint @this, int NoteIndex);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsGameRunning_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsGameInitialized_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsFeverActive_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __InitializeGame_Internal(nint @this, nint InConfig, nint InSkillEffectParams, nint InShipActor, nint InSpline);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __HandleHoldScoreUpdated_Internal(nint @this, int ScoreGained, int CurrentBeat);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __HandleHoldNoteTimeout_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __HandleHoldNoteInputReleased_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetStatistics_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetShipController_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetHiddenScore_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetGameplayTime_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetGameplayDuration_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetGameConfig_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetFeverScore_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetCurrentTrackIndex_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern EKuroRhythmGamePhase __GetCurrentPhase_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Cleanup_Internal(nint @this);
 
 	static UKuroRhythmGameManager()
 	{

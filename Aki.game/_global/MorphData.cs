@@ -16,11 +16,15 @@ public class MorphData : IMorphData
 
 	public FSoftClassPath? InputComponentClass { get; set; }
 
+	public FSoftClassPath? ExtraInputComponentClass { get; set; }
+
 	public UDataTable? BaseMovementSetting { get; set; }
 
 	public UDataTable? CameraConfig { get; set; }
 
 	public BP_InputBase_C? InputComponent { get; set; }
+
+	public BP_InputBase_C? ExtraInputComponent { get; set; }
 
 	public Dictionary<string, Dictionary<string, float>>? ComponentFloatParams { get; set; }
 

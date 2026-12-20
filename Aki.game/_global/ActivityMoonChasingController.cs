@@ -91,7 +91,7 @@ public class ActivityMoonChasingController : ActivityControllerBase
 		TrackMoonActivityRewardRequest val = TrackMoonActivityRewardRequest.Create();
 		val.Id = id;
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)28834, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20716, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -102,7 +102,7 @@ public class ActivityMoonChasingController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24303);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15417);
 				}
 				else if (ActivityModel.Instance.GetActivityById(activityId) is ActivityMoonChasingData activityMoonChasingData)
 				{

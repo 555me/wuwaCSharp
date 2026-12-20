@@ -38,7 +38,7 @@ public class CollectItemConfig : ConfigBase
 		IReadOnlyList<CompositeRewardDisplay> configList = ConfigCompositeRewardDisplayAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)58, (ELogAuthor)59, "CompositeRewardDisplay表无配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)60, (ELogAuthor)59, "CompositeRewardDisplay表无配置", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		List<int> list = new List<int>();
@@ -58,7 +58,7 @@ public class CollectItemConfig : ConfigBase
 		Nullable config = ConfigDarkCoastDeliveryById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)58, (ELogAuthor)59, "DarkCoastDelivery表无当前id", new ReadOnlySpan<(string, object)>(("id", (object)id.ToString())));
+			Log.Instance.Error((ELogModule)60, (ELogAuthor)59, "DarkCoastDelivery表无当前id", new ReadOnlySpan<(string, object)>(("id", (object)id.ToString())));
 			return null;
 		}
 		return config;

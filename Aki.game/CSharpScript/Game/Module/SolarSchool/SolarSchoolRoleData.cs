@@ -270,7 +270,7 @@ public class SolarSchoolRoleData
 			buffer[0] = ("roleId", RoleId);
 			buffer[1] = ("favorLevel", num);
 			buffer[2] = ("upgradeFavorValue", num3);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 好感升级值为负数，按默认值兜底", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 好感升级值为负数，按默认值兜底", (ReadOnlySpan<(string, object)>)buffer);
 			return 100;
 		}
 		return num3;

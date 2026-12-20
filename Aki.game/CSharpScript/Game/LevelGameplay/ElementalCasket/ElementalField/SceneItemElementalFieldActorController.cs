@@ -42,7 +42,7 @@ public class SceneItemElementalFieldActorController : IElementalFieldCameraBlock
 		UStaticMeshComponent val = (UStaticMeshComponent)(object)((componentByClass is UStaticMeshComponent) ? componentByClass : null);
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SceneItemElementalFieldActorController]Actor缺少StaticMeshComponent", new ReadOnlySpan<(string, object)>(("actorKey", (object)ActorKey)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SceneItemElementalFieldActorController]Actor缺少StaticMeshComponent", new ReadOnlySpan<(string, object)>(("actorKey", (object)ActorKey)));
 			return;
 		}
 		MeshComponent = val;
@@ -100,7 +100,7 @@ public class SceneItemElementalFieldActorController : IElementalFieldCameraBlock
 				SceneItemElementalFieldComponent sceneItemElementalFieldComponent = ((Entity)worldEntity).CheckGetComponent<SceneItemElementalFieldComponent>();
 				if (sceneItemElementalFieldComponent == null)
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SceneItemElementalFieldActorController]Entity缺少SceneItemElementalFieldComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)entityPbDataId)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SceneItemElementalFieldActorController]Entity缺少SceneItemElementalFieldComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)entityPbDataId)));
 				}
 				else if (!SubscribedComponents.Contains(sceneItemElementalFieldComponent))
 				{
@@ -146,7 +146,7 @@ public class SceneItemElementalFieldActorController : IElementalFieldCameraBlock
 			buffer[0] = ("actorKey", ActorKey);
 			buffer[1] = ("paramName", paramName);
 			buffer[2] = ("value", value);
-			instance.Error((ELogModule)107, (ELogAuthor)73, "[SceneItemElementalFieldActorController]MeshComponent无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)73, "[SceneItemElementalFieldActorController]MeshComponent无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;

@@ -15,15 +15,15 @@ public sealed class SwitchRoleRequest : IMessage<SwitchRoleRequest>, IMessage, I
 
 	private int roleId_;
 
-	public const int SwitchTypeFieldNumber = 8;
+	public const int SwitchTypeFieldNumber = 11;
 
 	private SwitchRoleType switchType_;
 
-	public const int OnStageWithoutControlFieldNumber = 14;
+	public const int OnStageWithoutControlFieldNumber = 15;
 
 	private bool onStageWithoutControl_;
 
-	public const int TransformFieldNumber = 7;
+	public const int TransformFieldNumber = 2;
 
 	private Transform transform_;
 
@@ -205,24 +205,24 @@ public sealed class SwitchRoleRequest : IMessage<SwitchRoleRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (transform_ != null)
+		{
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)Transform);
+		}
 		if (RoleId != 0)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleId);
 		}
-		if (transform_ != null)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)Transform);
-		}
 		if (SwitchType != SwitchRoleType.SignleWorld)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)SwitchType);
 		}
 		if (OnStageWithoutControl)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(OnStageWithoutControl);
 		}
 		if (_unknownFields != null)
@@ -309,20 +309,20 @@ public sealed class SwitchRoleRequest : IMessage<SwitchRoleRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				RoleId = input.ReadInt32();
-				break;
-			case 58u:
+			case 18u:
 				if (transform_ == null)
 				{
 					Transform = new Transform();
 				}
 				input.ReadMessage((IMessage)(object)Transform);
 				break;
-			case 64u:
+			case 24u:
+				RoleId = input.ReadInt32();
+				break;
+			case 88u:
 				SwitchType = (SwitchRoleType)input.ReadEnum();
 				break;
-			case 112u:
+			case 120u:
 				OnStageWithoutControl = input.ReadBool();
 				break;
 			}

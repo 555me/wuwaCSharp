@@ -21,11 +21,6 @@ public struct IDetectBattleMonsterOnGround : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDetectBattleMonsterOnGround GetRootAsIDetectBattleMonsterOnGround(ByteBuffer _bb)
 	{
 		return GetRootAsIDetectBattleMonsterOnGround(_bb, default);
@@ -47,53 +42,5 @@ public struct IDetectBattleMonsterOnGround : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDetectBattleMonsterOnGround> CreateIDetectBattleMonsterOnGround(FlatBufferBuilder builder, EDetectBattleTagType Type = EDetectBattleTagType.MonsterOnTheGround)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIDetectBattleMonsterOnGround(builder);
-	}
-
-	public static void StartIDetectBattleMonsterOnGround(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDetectBattleTagType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IDetectBattleMonsterOnGround> EndIDetectBattleMonsterOnGround(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDetectBattleMonsterOnGround>(builder.EndTable());
-	}
-
-	public IDetectBattleMonsterOnGroundT UnPack()
-	{
-		IDetectBattleMonsterOnGroundT detectBattleMonsterOnGroundT = new IDetectBattleMonsterOnGroundT();
-		UnPackTo(detectBattleMonsterOnGroundT);
-		return detectBattleMonsterOnGroundT;
-	}
-
-	public void UnPackTo(IDetectBattleMonsterOnGroundT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IDetectBattleMonsterOnGround> Pack(FlatBufferBuilder builder, IDetectBattleMonsterOnGroundT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDetectBattleMonsterOnGround(builder, _o.Type);
 	}
 }

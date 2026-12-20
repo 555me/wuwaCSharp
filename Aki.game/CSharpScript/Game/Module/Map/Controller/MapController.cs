@@ -378,7 +378,7 @@ public class MapController : ControllerWithAssistantBase
 		}
 		if (!flag)
 		{
-			Log.Instance.Warn((ELogModule)57, (ELogAuthor)87, "MapController.GetNewCustomMarkPosition()", new ReadOnlySpan<(string, object)>(("自定义地图标记不在有效范围 Z轴坐标:", (object)markPosition.Z)));
+			Log.Instance.Warn((ELogModule)59, (ELogAuthor)87, "MapController.GetNewCustomMarkPosition()", new ReadOnlySpan<(string, object)>(("自定义地图标记不在有效范围 Z轴坐标:", (object)markPosition.Z)));
 		}
 		return OneOf<Vector, Vector2D>.op_Implicit(markPosition);
 	}

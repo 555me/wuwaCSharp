@@ -11,11 +11,11 @@ public sealed class VehicleEnterSharingRequest : IMessage<VehicleEnterSharingReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsEnterFieldNumber = 4;
+	public const int IsEnterFieldNumber = 1;
 
 	private bool isEnter_;
 
-	public const int RideModeFieldNumber = 9;
+	public const int RideModeFieldNumber = 7;
 
 	private ShareRideMode rideMode_;
 
@@ -153,12 +153,12 @@ public sealed class VehicleEnterSharingRequest : IMessage<VehicleEnterSharingReq
 	{
 		if (IsEnter)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsEnter);
 		}
 		if (RideMode != ShareRideMode.MovieMotor)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)RideMode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class VehicleEnterSharingRequest : IMessage<VehicleEnterSharingReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				IsEnter = input.ReadBool();
 				break;
-			case 72u:
+			case 56u:
 				RideMode = (ShareRideMode)input.ReadEnum();
 				break;
 			}

@@ -52,6 +52,9 @@ public class UKuroLauncherLibrary : UBlueprintFunctionLibrary, IUnrealUObject, I
 	public static extern void WillClearPatchPaks();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern bool ShouldDestroyCSharpEnvOnClearPatch();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern void SetRestartApp(byte RestartType);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -66,6 +69,9 @@ public class UKuroLauncherLibrary : UBlueprintFunctionLibrary, IUnrealUObject, I
 		__RestartApplication_Internal(in ScriptContent2);
 		FString.NativeDestruct(&ScriptContent2);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern bool RestartAfterClearPatch();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern void ResetLauncher();

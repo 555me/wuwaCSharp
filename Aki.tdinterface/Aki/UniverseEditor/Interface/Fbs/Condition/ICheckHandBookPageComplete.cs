@@ -47,11 +47,6 @@ public struct ICheckHandBookPageComplete : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckHandBookPageComplete GetRootAsICheckHandBookPageComplete(ByteBuffer _bb)
 	{
 		return GetRootAsICheckHandBookPageComplete(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckHandBookPageComplete : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckHandBookPageComplete> CreateICheckHandBookPageComplete(FlatBufferBuilder builder, ECheckSystemStateType Type = ECheckSystemStateType.TrackMoonBuilding, int Id = 0, bool IsComplete = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddId(builder, Id);
-		AddIsComplete(builder, IsComplete);
-		AddType(builder, Type);
-		return EndICheckHandBookPageComplete(builder);
-	}
-
-	public static void StartICheckHandBookPageComplete(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckSystemStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static void AddIsComplete(FlatBufferBuilder builder, bool isComplete)
-	{
-		builder.AddBool(2, isComplete, false);
-	}
-
-	public static Offset<ICheckHandBookPageComplete> EndICheckHandBookPageComplete(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckHandBookPageComplete>(builder.EndTable());
-	}
-
-	public ICheckHandBookPageCompleteT UnPack()
-	{
-		ICheckHandBookPageCompleteT checkHandBookPageCompleteT = new ICheckHandBookPageCompleteT();
-		UnPackTo(checkHandBookPageCompleteT);
-		return checkHandBookPageCompleteT;
-	}
-
-	public void UnPackTo(ICheckHandBookPageCompleteT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-		_o.IsComplete = IsComplete;
-	}
-
-	public static Offset<ICheckHandBookPageComplete> Pack(FlatBufferBuilder builder, ICheckHandBookPageCompleteT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckHandBookPageComplete(builder, _o.Type, _o.Id, _o.IsComplete);
 	}
 }

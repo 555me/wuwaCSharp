@@ -13,15 +13,15 @@ public sealed class AlertAreaNotify : IMessage<AlertAreaNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AlertAreasFieldNumber = 12;
+	public const int AlertAreasFieldNumber = 8;
 
-	private static readonly FieldCodec<AlertArea> _repeated_alertAreas_codec = FieldCodec.ForMessage<AlertArea>(98u, AlertArea.Parser);
+	private static readonly FieldCodec<AlertArea> _repeated_alertAreas_codec = FieldCodec.ForMessage<AlertArea>(66u, AlertArea.Parser);
 
 	private readonly RepeatedField<AlertArea> alertAreas_ = new RepeatedField<AlertArea>();
 
-	public const int RemoveAreaIdsFieldNumber = 14;
+	public const int RemoveAreaIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_removeAreaIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_removeAreaIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> removeAreaIds_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class AlertAreaNotify : IMessage<AlertAreaNotify>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		alertAreas_.WriteTo(ref output, _repeated_alertAreas_codec);
 		removeAreaIds_.WriteTo(ref output, _repeated_removeAreaIds_codec);
+		alertAreas_.WriteTo(ref output, _repeated_alertAreas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,12 +184,12 @@ public sealed class AlertAreaNotify : IMessage<AlertAreaNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
-				alertAreas_.AddEntriesFrom(ref input, _repeated_alertAreas_codec);
-				break;
-			case 112u:
-			case 114u:
+			case 16u:
+			case 18u:
 				removeAreaIds_.AddEntriesFrom(ref input, _repeated_removeAreaIds_codec);
+				break;
+			case 66u:
+				alertAreas_.AddEntriesFrom(ref input, _repeated_alertAreas_codec);
 				break;
 			}
 		}

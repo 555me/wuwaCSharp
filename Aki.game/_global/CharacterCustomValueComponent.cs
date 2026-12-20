@@ -420,7 +420,7 @@ public class CharacterCustomValueComponent : EntityComponent, IStaticVariableRes
 		{
 			return defaultValue;
 		}
-		Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "[自定义值]Blackboard值获取不到", new ReadOnlySpan<(string, object)>(("Key", (object)key)));
+		Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "[自定义值]Blackboard值获取不到", new ReadOnlySpan<(string, object)>(("Key", (object)key)));
 		return value2;
 	}
 

@@ -25,6 +25,8 @@ public class BP_Miaozhunxian_C : AActor, IUnrealUObject, IUnrealObject
 
 	private static nint _ClassDefaultObjectPtr;
 
+	internal static int __PropertyOffset_InstancedStaticMesh;
+
 	internal static int __PropertyOffset_Spline;
 
 	internal static int __PropertyOffset_DefaultSceneRoot;
@@ -50,6 +52,18 @@ public class BP_Miaozhunxian_C : AActor, IUnrealUObject, IUnrealObject
 	private static nint __ReceiveBeginPlay_NativeFunctionPtr;
 
 	private static nint __ReceiveTick_NativeFunctionPtr;
+
+	public unsafe UInstancedStaticMeshComponent? InstancedStaticMesh
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UInstancedStaticMeshComponent>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_InstancedStaticMesh));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_InstancedStaticMesh), (IUnrealUObject)(object)value);
+		}
+	}
 
 	public unsafe USplineComponent? Spline
 	{

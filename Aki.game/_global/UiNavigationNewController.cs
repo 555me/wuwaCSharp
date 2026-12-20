@@ -13,6 +13,8 @@ public class UiNavigationNewController : UiControllerBase
 {
 	protected Vector2D DefaultPivot = Vector2D.Create(0.5, 0.5);
 
+	private UiNavigationViewHandle? GuideNavigationViewHandle;
+
 	private static UiNavigationNewController? _Instance;
 
 	protected override bool IsTickEvenPausedInternal => true;
@@ -24,7 +26,7 @@ public class UiNavigationNewController : UiControllerBase
 		UiNavigationViewHandle currentViewHandle = UiNavigationViewManager.Instance.GetCurrentViewHandle();
 		if (currentViewHandle == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[GetCurrentNavigationScrollbarData]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[GetCurrentNavigationScrollbarData]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return currentViewHandle.GetScrollbarData();
@@ -35,7 +37,7 @@ public class UiNavigationNewController : UiControllerBase
 		UiNavigationViewHandle currentViewHandle = UiNavigationViewManager.Instance.GetCurrentViewHandle();
 		if (currentViewHandle == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[GetCurrentNavigationActiveListenerByTag]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[GetCurrentNavigationActiveListenerByTag]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (!currentViewHandle.GetIsActive())
@@ -44,7 +46,7 @@ public class UiNavigationNewController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Tag", tag);
 			buffer[1] = ("ViewName", currentViewHandle.ViewName);
-			instance.Info((ELogModule)149, (ELogAuthor)10, "[GetCurrentNavigationActiveListenerByTag]当前的导航句柄不在显示中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)152, (ELogAuthor)10, "[GetCurrentNavigationActiveListenerByTag]当前的导航句柄不在显示中", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		TsUiNavigationBehaviorListener activeListenerByTag = currentViewHandle.GetActiveListenerByTag(tag);
@@ -54,7 +56,7 @@ public class UiNavigationNewController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Tag", tag);
 			buffer2[1] = ("ViewName", currentViewHandle.ViewName);
-			instance2.Error((ELogModule)149, (ELogAuthor)10, "[GetCurrentNavigationActiveListenerByTag]查找不到对应的按钮", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)152, (ELogAuthor)10, "[GetCurrentNavigationActiveListenerByTag]查找不到对应的按钮", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		return activeListenerByTag;
@@ -65,7 +67,7 @@ public class UiNavigationNewController : UiControllerBase
 		UiNavigationViewHandle currentViewHandle = UiNavigationViewManager.Instance.GetCurrentViewHandle();
 		if (currentViewHandle == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[GetCurrentNavigationFocusListener]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[GetCurrentNavigationFocusListener]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		TsUiNavigationBehaviorListener focusListener = currentViewHandle.GetFocusListener();
@@ -87,7 +89,7 @@ public class UiNavigationNewController : UiControllerBase
 		NavigationGroup navigationGroup = currentNavigationFocusListener.GetNavigationGroup();
 		if (navigationGroup == null)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[GetCurrentNavigationListenerGroup]查找不到当前导航的导航组,逻辑上有问题", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[GetCurrentNavigationListenerGroup]查找不到当前导航的导航组,逻辑上有问题", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return navigationGroup;
@@ -164,7 +166,7 @@ public class UiNavigationNewController : UiControllerBase
 	{
 		if (!tagExist)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "导航的输入分发被删除,需要抬起持续输入的按钮", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "导航的输入分发被删除,需要抬起持续输入的按钮", default(ReadOnlySpan<(string, object)>));
 			UiNavigationJoystickInput.ResetJoystickActionInput();
 		}
 	}
@@ -177,7 +179,7 @@ public class UiNavigationNewController : UiControllerBase
 		//IL_0006: Invalid comparison between Unknown and I4
 		if ((int)last == 2 || (int)last == 1)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "输入总类型发生变更,需要抬起持续输入的按钮", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "输入总类型发生变更,需要抬起持续输入的按钮", default(ReadOnlySpan<(string, object)>));
 			UiNavigationJoystickInput.ResetJoystickActionInput();
 		}
 	}
@@ -190,7 +192,7 @@ public class UiNavigationNewController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("last", last);
 		buffer[1] = ("now", now);
-		instance.Info((ELogModule)149, (ELogAuthor)10, "[InputChange]输入类型改变!", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)152, (ELogAuthor)10, "[InputChange]输入类型改变!", (ReadOnlySpan<(string, object)>)buffer);
 		UiNavigationModel.Instance.InputControllerModeChange();
 		UiNavigationLogic.HandleInputControllerTypeChange();
 		UiNavigationLogic.ForceChangeInputType();
@@ -202,7 +204,7 @@ public class UiNavigationNewController : UiControllerBase
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		if (!Info.Instance.IsInGamepad())
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[InputChange]输入类型改变!", new ReadOnlySpan<(string, object)>(("InputType", (object)type)));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[InputChange]输入类型改变!", new ReadOnlySpan<(string, object)>(("InputType", (object)type)));
 			UiNavigationLogic.HandleInputControllerTypeChange();
 		}
 	}
@@ -291,7 +293,7 @@ public class UiNavigationNewController : UiControllerBase
 			}
 			if (tsUiNavigationBehaviorListener == null)
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[ClickButtonInside]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[ClickButtonInside]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			}
 			else
 			{
@@ -425,7 +427,7 @@ public class UiNavigationNewController : UiControllerBase
 		NavigationGroup navigationGroup = currentNavigationActiveListenerByTag.GetNavigationGroup();
 		if (navigationGroup == null)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[BookMarkNavigation]查找不到对应的导航组", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[BookMarkNavigation]查找不到对应的导航组", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			return;
 		}
 		UUIExtendToggle val = null;
@@ -624,7 +626,7 @@ public class UiNavigationNewController : UiControllerBase
 				}
 				return flag;
 			}
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "导航组跳转方向错误", new ReadOnlySpan<(string, object)>(("direction", (object)direction)));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "导航组跳转方向错误", new ReadOnlySpan<(string, object)>(("direction", (object)direction)));
 			return false;
 		}
 		return ChangeFocusListenerByGroupName(currentViewHandle, currentNavigationListenerGroup.NextGroupName);
@@ -644,7 +646,7 @@ public class UiNavigationNewController : UiControllerBase
 		TsUiNavigationBehaviorListener canNavigationListenerInGroup = GetCanNavigationListenerInGroup(activeNavigationGroupByNameCheckAll);
 		if (canNavigationListenerInGroup == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[ChangeFocusListenerByGroupName]找不到可跳转的导航对象", new ReadOnlySpan<(string, object)>(("GroupName", (object)groupName)));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[ChangeFocusListenerByGroupName]找不到可跳转的导航对象", new ReadOnlySpan<(string, object)>(("GroupName", (object)groupName)));
 			return false;
 		}
 		NavigateScrollTo(canNavigationListenerInGroup);
@@ -668,7 +670,7 @@ public class UiNavigationNewController : UiControllerBase
 	{
 		if (groupConfig == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[GetActiveListenerInGroup]找不到导航组", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[GetActiveListenerInGroup]找不到导航组", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (groupConfig.SelectableMemory && groupConfig.LastSelectListener != null)
@@ -686,7 +688,7 @@ public class UiNavigationNewController : UiControllerBase
 	{
 		if (groupConfig == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[GetLastCanNavigationListenerInGroup]找不到导航组", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[GetLastCanNavigationListenerInGroup]找不到导航组", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		List<TsUiNavigationBehaviorListener> listenerList = groupConfig.ListenerList;
@@ -708,7 +710,7 @@ public class UiNavigationNewController : UiControllerBase
 			TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = list[num];
 			if (tsUiNavigationBehaviorListener.IsCanFocus())
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[GetLastCanNavigationListenerInGroup]找到最后一个可导航对象", new ReadOnlySpan<(string, object)>(("i", (object)num)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[GetLastCanNavigationListenerInGroup]找到最后一个可导航对象", new ReadOnlySpan<(string, object)>(("i", (object)num)));
 				return tsUiNavigationBehaviorListener;
 			}
 		}
@@ -756,17 +758,18 @@ public class UiNavigationNewController : UiControllerBase
 
 	private TsUiNavigationBehaviorListener? FindDynListenerWithoutDefault(NavigationGroup groupConfig, TsUiNavigationBehaviorListener defaultListener)
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = null;
 		UUIScrollViewWithScrollbarComponent? obj = defaultListener.ScrollProxy?.ScrollView;
-		TArray<TWeakObjectPtr<AUIBaseActor>> displayItemArray = ((UUIDynScrollViewComponent)((obj is UUIDynScrollViewComponent) ? obj : null)).DisplayItemArray;
+		UUIDynScrollViewComponent val = (UUIDynScrollViewComponent)(object)((obj is UUIDynScrollViewComponent) ? obj : null);
+		TArray<TWeakObjectPtr<AUIBaseActor>> displayItemArray = val.DisplayItemArray;
 		int i = 0;
 		for (int num = displayItemArray.Num(); i < num; i++)
 		{
-			TWeakObjectPtr<AUIBaseActor> val = displayItemArray.Get(i);
-			List<TsUiNavigationBehaviorListener> dynListenerListInGroup = GetDynListenerListInGroup(TWeakObjectPtr<AUIBaseActor>.op_Implicit(val), groupConfig);
+			TWeakObjectPtr<AUIBaseActor> val2 = displayItemArray.Get(i);
+			List<TsUiNavigationBehaviorListener> dynListenerListInGroup = GetDynListenerListInGroup(TWeakObjectPtr<AUIBaseActor>.op_Implicit(val2), groupConfig, val);
 			if (dynListenerListInGroup.Count == 0)
 			{
 				continue;
@@ -859,15 +862,20 @@ public class UiNavigationNewController : UiControllerBase
 		return FindLoopListenerWithDefault(groupConfig, defaultListener);
 	}
 
-	private List<TsUiNavigationBehaviorListener> GetDynListenerListInGroup(AUIBaseActor baseActor, NavigationGroup groupConfig)
+	private List<TsUiNavigationBehaviorListener> GetDynListenerListInGroup(AUIBaseActor baseActor, NavigationGroup groupConfig, UUIDynScrollViewComponent dynScroll)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		TArray<UActorComponent> componentsInChildren = ULGUIBPLibrary.GetComponentsInChildren((AActor)(object)baseActor, TSubclassOf<UActorComponent>.op_Implicit(TsUiNavigationBehaviorListener.StaticClass()), true);
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		bool isNavigateByHierarchyOrder = dynScroll.IsNavigateByHierarchyOrder;
+		TArray<UActorComponent> val = (isNavigateByHierarchyOrder ? ULGUIBPLibrary.GetComponentsInChildrenWithHirerarchyIndex(baseActor, TSubclassOf<UActorComponent>.op_Implicit(TsUiNavigationBehaviorListener.StaticClass()), true) : ULGUIBPLibrary.GetComponentsInChildren((AActor)(object)baseActor, TSubclassOf<UActorComponent>.op_Implicit(TsUiNavigationBehaviorListener.StaticClass()), true));
 		List<TsUiNavigationBehaviorListener> list = new List<TsUiNavigationBehaviorListener>();
-		for (int num = componentsInChildren.Num() - 1; num >= 0; num--)
+		int i = 0;
+		for (int num = val.Num(); i < num; i++)
 		{
-			TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = componentsInChildren.Get(num) as TsUiNavigationBehaviorListener;
+			int num2 = (isNavigateByHierarchyOrder ? i : (num - 1 - i));
+			TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = val.Get(num2) as TsUiNavigationBehaviorListener;
 			if (tsUiNavigationBehaviorListener.GroupName == groupConfig.GroupName && tsUiNavigationBehaviorListener.IsCanFocus())
 			{
 				list.Add(tsUiNavigationBehaviorListener);
@@ -878,15 +886,16 @@ public class UiNavigationNewController : UiControllerBase
 
 	private TsUiNavigationBehaviorListener? FindDynListenerWithDefault(NavigationGroup groupConfig, TsUiNavigationBehaviorListener defaultListener)
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = null;
 		UUIScrollViewWithScrollbarComponent? obj = defaultListener.ScrollProxy?.ScrollView;
-		TArray<TWeakObjectPtr<AUIBaseActor>> displayItemArray = ((UUIDynScrollViewComponent)((obj is UUIDynScrollViewComponent) ? obj : null)).DisplayItemArray;
+		UUIDynScrollViewComponent val = (UUIDynScrollViewComponent)(object)((obj is UUIDynScrollViewComponent) ? obj : null);
+		TArray<TWeakObjectPtr<AUIBaseActor>> displayItemArray = val.DisplayItemArray;
 		int i = 0;
 		for (int num = displayItemArray.Num(); i < num; i++)
 		{
-			List<TsUiNavigationBehaviorListener> dynListenerListInGroup = GetDynListenerListInGroup(displayItemArray.Get(i).Get(), groupConfig);
+			List<TsUiNavigationBehaviorListener> dynListenerListInGroup = GetDynListenerListInGroup(displayItemArray.Get(i).Get(), groupConfig, val);
 			if (dynListenerListInGroup.Count == 0)
 			{
 				continue;
@@ -1062,7 +1071,7 @@ public class UiNavigationNewController : UiControllerBase
 			{
 				list.Add(item);
 			}
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[JumpInsideNavigationGroup]查找不到内部有可导航对象", new ReadOnlySpan<(string, object)>(("InsideGroupName", (object)list.ToArray())));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[JumpInsideNavigationGroup]查找不到内部有可导航对象", new ReadOnlySpan<(string, object)>(("InsideGroupName", (object)list.ToArray())));
 		}
 		else
 		{
@@ -1107,7 +1116,7 @@ public class UiNavigationNewController : UiControllerBase
 			TsUiNavigationBehaviorListener childListenerByTag = currentNavigationFocusListener.GetChildListenerByTag(tag);
 			if (childListenerByTag == null)
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[SimulationPointUpInside]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[SimulationPointUpInside]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			}
 			else
 			{
@@ -1171,7 +1180,7 @@ public class UiNavigationNewController : UiControllerBase
 		TsUiNavigationBehaviorListener childListenerByTag = currentNavigationFocusListener.GetChildListenerByTag(tag);
 		if (childListenerByTag == null)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[SimulationPointDownInside]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[SimulationPointDownInside]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			return null;
 		}
 		PointDownUpInternal(childListenerByTag, isPress: true, configId, DefaultPivot);
@@ -1215,7 +1224,7 @@ public class UiNavigationNewController : UiControllerBase
 			TsUiNavigationBehaviorListener focusListenerInsideListenerByTag = GetFocusListenerInsideListenerByTag(currentNavigationFocusListener, tag);
 			if (focusListenerInsideListenerByTag == null)
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[SliderInsideComponentSetValue]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[SliderInsideComponentSetValue]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			}
 			else
 			{
@@ -1232,7 +1241,7 @@ public class UiNavigationNewController : UiControllerBase
 			TsUiNavigationBehaviorListener focusListenerInsideListenerByTag = GetFocusListenerInsideListenerByTag(currentNavigationFocusListener, tag);
 			if (focusListenerInsideListenerByTag == null)
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[ScrollbarInsideComponentSetValue]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[ScrollbarInsideComponentSetValue]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			}
 			else
 			{
@@ -1314,7 +1323,7 @@ public class UiNavigationNewController : UiControllerBase
 			TsUiNavigationBehaviorListener focusListenerInsideListenerByTag = GetFocusListenerInsideListenerByTag(currentNavigationFocusListener, tag);
 			if (focusListenerInsideListenerByTag == null)
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "[ScrollbarInsideComponentSetValue]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "[ScrollbarInsideComponentSetValue]查找不到对应的热键按钮", new ReadOnlySpan<(string, object)>(("Tag", (object)tag)));
 			}
 			else
 			{
@@ -1371,7 +1380,7 @@ public class UiNavigationNewController : UiControllerBase
 		UiNavigationViewHandle uiNavigationViewHandle = listener?.PanelConfig?.ViewHandle;
 		if (uiNavigationViewHandle == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[SwitchNavigationFocusWithDirtyCheck]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[SwitchNavigationFocusWithDirtyCheck]查找不到当前的导航句柄", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		uiNavigationViewHandle?.MarkSwitchNavigationFocusDirty(listener);
@@ -1416,7 +1425,7 @@ public class UiNavigationNewController : UiControllerBase
 			{
 				return false;
 			}
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "业务设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "业务设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
 			if (checkDirty)
 			{
 				return SwitchNavigationFocusWithDirtyCheck(tsUiNavigationBehaviorListener);
@@ -1451,7 +1460,7 @@ public class UiNavigationNewController : UiControllerBase
 			NavigationGroup navigationGroup = tsUiNavigationBehaviorListener.GetNavigationGroup();
 			if (navigationGroup != null && navigationGroup.GroupType != 2)
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "业务设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "业务设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
 				if (checkDirty)
 				{
 					SwitchNavigationFocusWithDirtyCheck(tsUiNavigationBehaviorListener);
@@ -1469,7 +1478,7 @@ public class UiNavigationNewController : UiControllerBase
 	{
 		if (!Info.Instance.IsInTouch())
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "业务重置了导航对象", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "业务重置了导航对象", default(ReadOnlySpan<(string, object)>));
 			SwitchNavigationFocus(null);
 		}
 	}
@@ -1502,7 +1511,7 @@ public class UiNavigationNewController : UiControllerBase
 			TsUiNavigationBehaviorListener currentNavigationFocusListener = GetCurrentNavigationFocusListener();
 			if (currentNavigationFocusListener == null || !(currentNavigationFocusListener.GroupName != tsUiNavigationBehaviorListener.GroupName))
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "业务设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "业务设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
 				SwitchNavigationFocus(tsUiNavigationBehaviorListener);
 			}
 		}
@@ -1513,7 +1522,8 @@ public class UiNavigationNewController : UiControllerBase
 		UiNavigationViewHandle currentViewHandle = UiNavigationViewManager.Instance.GetCurrentViewHandle();
 		if (currentViewHandle != null && currentViewHandle.HasGamepadControlMouse())
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "引导设置了光标位置", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "引导设置了光标位置", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+			GuideNavigationViewHandle = currentViewHandle;
 			currentViewHandle.UpdateMousePositionForGuide(uiItem);
 		}
 	}
@@ -1567,12 +1577,12 @@ public class UiNavigationNewController : UiControllerBase
 		{
 			if (navigationGroup.GroupType == 0)
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "引导设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "引导设置了导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
 				SwitchNavigationFocus(tsUiNavigationBehaviorListener);
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "引导设置了非导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "引导设置了非导航对象", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
 				UiNavigationModel.Instance.SetGuideFocusListener(tsUiNavigationBehaviorListener);
 			}
 		}
@@ -1585,7 +1595,7 @@ public class UiNavigationNewController : UiControllerBase
 			UiNavigationViewHandle currentViewHandle = UiNavigationViewManager.Instance.GetCurrentViewHandle();
 			if (currentViewHandle != null && currentViewHandle.HasGamepadControlMouse())
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "业务设置了模拟光标位置", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "业务设置了模拟光标位置", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
 				currentViewHandle.UpdateMousePositionByItem(uiItem);
 			}
 		}
@@ -1614,7 +1624,7 @@ public class UiNavigationNewController : UiControllerBase
 			NavigationGroup navigationGroup = tsUiNavigationBehaviorListener.GetNavigationGroup();
 			if (navigationGroup != null && navigationGroup.GroupType != 2)
 			{
-				Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "业务刷新界面导航对象查找", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
+				Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "业务刷新界面导航对象查找", new ReadOnlySpan<(string, object)>(("名字", (object)uiItem.displayName)));
 				tsUiNavigationBehaviorListener.PanelConfig?.ViewHandle?.MarkRefreshNavigationDirty();
 			}
 		}
@@ -1630,11 +1640,9 @@ public class UiNavigationNewController : UiControllerBase
 
 	public void ResetNavigationFocusForGuide()
 	{
-		if (Info.Instance.IsInGamepad())
-		{
-			UiNavigationViewManager.Instance.GetCurrentViewHandle()?.ResetNavigationFocusForGuide();
-			UiNavigationModel.Instance.ResetGuideFocusListener();
-		}
+		GuideNavigationViewHandle?.ResetNavigationFocusForGuide();
+		GuideNavigationViewHandle = null;
+		UiNavigationModel.Instance.ResetGuideFocusListener();
 	}
 
 	public UUIItem? GetNoneTagNavigateItemByUiItem(UUIItem uiItem)
@@ -1875,22 +1883,23 @@ public class UiNavigationNewController : UiControllerBase
 
 	public List<TsUiNavigationBehaviorListener> GetDynamicScrollListenerListByListener(TsUiNavigationBehaviorListener listener)
 	{
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		NavigationGroup navigationGroup = listener.GetNavigationGroup();
 		if (navigationGroup == null)
 		{
 			return new List<TsUiNavigationBehaviorListener>();
 		}
 		UUIScrollViewWithScrollbarComponent? obj = listener.ScrollProxy?.ScrollView;
-		TArray<TWeakObjectPtr<AUIBaseActor>> displayItemArray = ((UUIDynScrollViewComponent)((obj is UUIDynScrollViewComponent) ? obj : null)).DisplayItemArray;
+		UUIDynScrollViewComponent val = (UUIDynScrollViewComponent)(object)((obj is UUIDynScrollViewComponent) ? obj : null);
+		TArray<TWeakObjectPtr<AUIBaseActor>> displayItemArray = val.DisplayItemArray;
 		List<TsUiNavigationBehaviorListener> list = new List<TsUiNavigationBehaviorListener>();
 		int i = 0;
 		for (int num = displayItemArray.Num(); i < num; i++)
 		{
-			TWeakObjectPtr<AUIBaseActor> val = displayItemArray.Get(i);
-			List<TsUiNavigationBehaviorListener> dynListenerListInGroup = GetDynListenerListInGroup(TWeakObjectPtr<AUIBaseActor>.op_Implicit(val), navigationGroup);
+			TWeakObjectPtr<AUIBaseActor> val2 = displayItemArray.Get(i);
+			List<TsUiNavigationBehaviorListener> dynListenerListInGroup = GetDynListenerListInGroup(TWeakObjectPtr<AUIBaseActor>.op_Implicit(val2), navigationGroup, val);
 			list.AddRange(dynListenerListInGroup);
 		}
 		return list;

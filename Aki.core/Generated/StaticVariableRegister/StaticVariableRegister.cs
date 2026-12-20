@@ -1,3 +1,4 @@
+using Aki.Core.Net;
 using CSharpScript.Core.Common;
 using CSharpScript.Core.Config;
 using CSharpScript.Core.Container;
@@ -11,57 +12,59 @@ public static class StaticVariableRegister
 {
 	public static bool CreateAllStaticDefaultValue()
 	{
-		FNameUtil.CreateStaticDefaultValue();
 		EventConstant.CreateStaticDefaultValue();
+		FNameUtil.CreateStaticDefaultValue();
+		NetChannelSwitch.CreateStaticDefaultValue();
+		JsonSettings.CreateStaticDefaultValue();
+		CommonDbConnectManager.CreateStaticDefaultValue();
+		ConfigReloadHub.CreateStaticDefaultValue();
+		ConnectDbObject.CreateStaticDefaultValue();
+		GraphDefine.CreateStaticDefaultValue();
+		Stcp.CreateStaticDefaultValue();
+		RomanNumeralUtils.CreateStaticDefaultValue();
+		ClassDefine.CreateStaticDefaultValue();
+		ConfigCommon.CreateStaticDefaultValue();
+		EntityComponentConstant.CreateStaticDefaultValue();
 		Entry.CreateStaticDefaultValue();
 		GameplayTagUtils.CreateStaticDefaultValue();
-		TimerSystem.CreateStaticDefaultValue();
-		TimerHandle.CreateStaticDefaultValue();
-		TickProcess.CreateStaticDefaultValue();
-		GameplayTagCache.CreateStaticDefaultValue();
-		StatSecondsAccumulator.CreateStaticDefaultValue();
-		NumberEvent.CreateStaticDefaultValue();
-		RomanNumeralUtils.CreateStaticDefaultValue();
-		EntityComponentConstant.CreateStaticDefaultValue();
-		ClassDefine.CreateStaticDefaultValue();
-		ProxyLruConstants.CreateStaticDefaultValue();
 		LruConstants.CreateStaticDefaultValue();
-		GraphDefine.CreateStaticDefaultValue();
-		ConnectDbObject.CreateStaticDefaultValue();
-		ConfigReloadHub.CreateStaticDefaultValue();
-		ConfigCommon.CreateStaticDefaultValue();
-		CommonDbConnectManager.CreateStaticDefaultValue();
-		JsonSettings.CreateStaticDefaultValue();
-		Stcp.CreateStaticDefaultValue();
+		NumberEvent.CreateStaticDefaultValue();
+		ProxyLruConstants.CreateStaticDefaultValue();
+		StatSecondsAccumulator.CreateStaticDefaultValue();
+		TickProcess.CreateStaticDefaultValue();
+		TimerHandle.CreateStaticDefaultValue();
+		TimerSystem.CreateStaticDefaultValue();
 		UiTextTranslationUtils.CreateStaticDefaultValue();
+		GameplayTagCache.CreateStaticDefaultValue();
 		return true;
 	}
 
 	public static bool ResetAllStaticDefaultValue()
 	{
-		UiTextTranslationUtils.ResetStaticDefaultValue();
-		Stcp.ResetStaticDefaultValue();
-		JsonSettings.ResetStaticDefaultValue();
-		CommonDbConnectManager.ResetStaticDefaultValue();
-		ConfigCommon.ResetStaticDefaultValue();
-		ConfigReloadHub.ResetStaticDefaultValue();
-		ConnectDbObject.ResetStaticDefaultValue();
-		GraphDefine.ResetStaticDefaultValue();
-		LruConstants.ResetStaticDefaultValue();
-		ProxyLruConstants.ResetStaticDefaultValue();
-		ClassDefine.ResetStaticDefaultValue();
-		EntityComponentConstant.ResetStaticDefaultValue();
-		RomanNumeralUtils.ResetStaticDefaultValue();
-		NumberEvent.ResetStaticDefaultValue();
-		StatSecondsAccumulator.ResetStaticDefaultValue();
 		GameplayTagCache.ResetStaticDefaultValue();
-		TickProcess.ResetStaticDefaultValue();
-		TimerHandle.ResetStaticDefaultValue();
+		UiTextTranslationUtils.ResetStaticDefaultValue();
 		TimerSystem.ResetStaticDefaultValue();
+		TimerHandle.ResetStaticDefaultValue();
+		TickProcess.ResetStaticDefaultValue();
+		StatSecondsAccumulator.ResetStaticDefaultValue();
+		ProxyLruConstants.ResetStaticDefaultValue();
+		NumberEvent.ResetStaticDefaultValue();
+		LruConstants.ResetStaticDefaultValue();
 		GameplayTagUtils.ResetStaticDefaultValue();
 		Entry.ResetStaticDefaultValue();
-		EventConstant.ResetStaticDefaultValue();
+		EntityComponentConstant.ResetStaticDefaultValue();
+		ConfigCommon.ResetStaticDefaultValue();
+		ClassDefine.ResetStaticDefaultValue();
+		RomanNumeralUtils.ResetStaticDefaultValue();
+		Stcp.ResetStaticDefaultValue();
+		GraphDefine.ResetStaticDefaultValue();
+		ConnectDbObject.ResetStaticDefaultValue();
+		ConfigReloadHub.ResetStaticDefaultValue();
+		CommonDbConnectManager.ResetStaticDefaultValue();
+		JsonSettings.ResetStaticDefaultValue();
+		NetChannelSwitch.ResetStaticDefaultValue();
 		FNameUtil.ResetStaticDefaultValue();
+		EventConstant.ResetStaticDefaultValue();
 		return true;
 	}
 }

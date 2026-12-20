@@ -1,3 +1,4 @@
+using Aki.Game.Module.GeneralLogicTree.BehaviorNode.ChildQuestNode;
 using Aki.TDConfigMgr.Quest;
 using CSharpScript.Game.Module.GeneralLogicTree.BehaviorNode.ChildQuestNode;
 
@@ -73,8 +74,8 @@ public class NodeTypeDefine
 			51 => new ServerAchieveChildQuestNode(nodeId), 
 			61 => new KuroSimpleCombatKillMonsterNode(nodeId), 
 			62 => new ServerAchieveChildQuestNode(nodeId), 
-			63 => new ServerAchieveChildQuestNode(nodeId), 
-			64 => new ServerAchieveChildQuestNode(nodeId), 
+			63 => new PlaybackShowTimelineBehaviorNode(nodeId), 
+			64 => new FinishJellyfishReturnNode(nodeId), 
 			57 => new ServerAchieveChildQuestNode(nodeId), 
 			_ => null, 
 		};

@@ -9,5 +9,7 @@ public enum LiftMoveType
 	[OriginalName("Teleport")]
 	Teleport,
 	[OriginalName("CustomSpeed")]
-	CustomSpeed
+	CustomSpeed,
+	[OriginalName("Circular")]
+	Circular
 }

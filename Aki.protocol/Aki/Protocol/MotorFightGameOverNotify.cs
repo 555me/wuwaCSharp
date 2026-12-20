@@ -11,11 +11,11 @@ public sealed class MotorFightGameOverNotify : IMessage<MotorFightGameOverNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WinFieldNumber = 14;
+	public const int WinFieldNumber = 13;
 
 	private bool win_;
 
-	public const int ResultFieldNumber = 2;
+	public const int ResultFieldNumber = 11;
 
 	private MotorFightResult result_;
 
@@ -153,12 +153,12 @@ public sealed class MotorFightGameOverNotify : IMessage<MotorFightGameOverNotify
 	{
 		if (result_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Result);
 		}
 		if (Win)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(Win);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class MotorFightGameOverNotify : IMessage<MotorFightGameOverNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 90u:
 				if (result_ == null)
 				{
 					Result = new MotorFightResult();
 				}
 				input.ReadMessage((IMessage)(object)Result);
 				break;
-			case 112u:
+			case 104u:
 				Win = input.ReadBool();
 				break;
 			}

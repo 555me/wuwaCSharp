@@ -11,7 +11,7 @@ public sealed class CalabashLevelRewardRequest : IMessage<CalabashLevelRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelFieldNumber = 13;
+	public const int LevelFieldNumber = 15;
 
 	private int level_;
 
@@ -126,7 +126,7 @@ public sealed class CalabashLevelRewardRequest : IMessage<CalabashLevelRewardReq
 	{
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Level);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CalabashLevelRewardRequest : IMessage<CalabashLevelRewardReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

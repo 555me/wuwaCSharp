@@ -15,19 +15,19 @@ public sealed class EntityAddDynamicInteractNotify : IMessage<EntityAddDynamicIn
 
 	private long entityId_;
 
-	public const int OptionGuidFieldNumber = 14;
+	public const int OptionGuidFieldNumber = 9;
 
 	private string optionGuid_ = "";
 
-	public const int GameCtxFieldNumber = 1;
+	public const int GameCtxFieldNumber = 5;
 
 	private GameCtxPb gameCtx_;
 
-	public const int TextFieldNumber = 6;
+	public const int TextFieldNumber = 11;
 
 	private string text_ = "";
 
-	public const int DelayRemoveFieldNumber = 5;
+	public const int DelayRemoveFieldNumber = 4;
 
 	private bool delayRemove_;
 
@@ -232,11 +232,6 @@ public sealed class EntityAddDynamicInteractNotify : IMessage<EntityAddDynamicIn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (gameCtx_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)GameCtx);
-		}
 		if (EntityId != 0L)
 		{
 			output.WriteRawTag((byte)24);
@@ -244,18 +239,23 @@ public sealed class EntityAddDynamicInteractNotify : IMessage<EntityAddDynamicIn
 		}
 		if (DelayRemove)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(DelayRemove);
 		}
-		if (Text.Length != 0)
+		if (gameCtx_ != null)
 		{
-			output.WriteRawTag((byte)50);
-			output.WriteString(Text);
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)GameCtx);
 		}
 		if (OptionGuid.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)74);
 			output.WriteString(OptionGuid);
+		}
+		if (Text.Length != 0)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteString(Text);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,24 +349,24 @@ public sealed class EntityAddDynamicInteractNotify : IMessage<EntityAddDynamicIn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 24u:
+				EntityId = input.ReadInt64();
+				break;
+			case 32u:
+				DelayRemove = input.ReadBool();
+				break;
+			case 42u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
 				}
 				input.ReadMessage((IMessage)(object)GameCtx);
 				break;
-			case 24u:
-				EntityId = input.ReadInt64();
-				break;
-			case 40u:
-				DelayRemove = input.ReadBool();
-				break;
-			case 50u:
-				Text = input.ReadString();
-				break;
-			case 114u:
+			case 74u:
 				OptionGuid = input.ReadString();
+				break;
+			case 90u:
+				Text = input.ReadString();
 				break;
 			}
 		}

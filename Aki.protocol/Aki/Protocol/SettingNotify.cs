@@ -13,9 +13,9 @@ public sealed class SettingNotify : IMessage<SettingNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MobileButtonSettingsFieldNumber = 2;
+	public const int MobileButtonSettingsFieldNumber = 14;
 
-	private static readonly FieldCodec<MobileButtonSetting> _repeated_mobileButtonSettings_codec = FieldCodec.ForMessage<MobileButtonSetting>(18u, MobileButtonSetting.Parser);
+	private static readonly FieldCodec<MobileButtonSetting> _repeated_mobileButtonSettings_codec = FieldCodec.ForMessage<MobileButtonSetting>(114u, MobileButtonSetting.Parser);
 
 	private readonly RepeatedField<MobileButtonSetting> mobileButtonSettings_ = new RepeatedField<MobileButtonSetting>();
 
@@ -160,7 +160,7 @@ public sealed class SettingNotify : IMessage<SettingNotify>, IMessage, IEquatabl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

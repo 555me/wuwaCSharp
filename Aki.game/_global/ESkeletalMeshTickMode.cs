@@ -5,5 +5,6 @@ public enum ESkeletalMeshTickMode
 	TsProxyMainMeshNotParallel,
 	TsTakeOver,
 	UeUpdate,
-	TsProxyEvaluateOnTick
+	TsProxyEvaluateOnTick,
+	TsAfterMovement
 }

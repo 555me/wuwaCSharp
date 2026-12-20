@@ -375,6 +375,22 @@ public class TsMeshAnimBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __UpdateAnimInfoByAbp_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint abp;
+
+		[FieldOffset(8)]
+		public int entityId;
+
+		[FieldOffset(12)]
+		public float deltaTime;
+
+		[FieldOffset(16)]
+		public nint __WorldContext;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 216)]
 	protected ref struct __UpdateFootstepAudioEvent_FunctionParams
 	{
@@ -891,6 +907,12 @@ public class TsMeshAnimBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static void UpdateAnimInfoByAbp(UAnimInstance abp, int entityId, float deltaTime)
+	{
+		AnimController.Instance.UpdateAnimInfoByAbp(abp, entityId, deltaTime);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static void UpdateFootstepAudioEvent(int entityId, int roleEntityId, SFootstepAudioEventParam parameters)
 	{
 		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
@@ -1026,7 +1048,7 @@ public class TsMeshAnimBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 			buffer[0] = ("EntityId", entityId);
 			buffer[1] = ("CurrentFacing", component.ActorRotationProxy);
 			buffer[2] = ("InputFace", component.InputRotatorProxy);
-			instance.Info((ELogModule)84, (ELogAuthor)6, "AnimTurn 1058338", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)86, (ELogAuthor)6, "AnimTurn 1058338", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -1190,20 +1212,16 @@ public class TsMeshAnimBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 
 	protected unsafe static void __CPPCALL_ChangeWeaponHangState_Implementation(__ChangeWeaponHangState_FunctionParams* __Params)
 	{
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FName> sockets = new TArray<FName>((nint)(&__Params->sockets), true, true);
 		TArray<FTransform> transforms = new TArray<FTransform>((nint)(&__Params->transforms), true, true);
 		ChangeWeaponHangState(__Params->entityId, __Params->weaponState, __Params->lerpTime, ref sockets, ref transforms);
 		if (sockets != null)
 		{
-			((UnrealProxyObject)sockets).CopyTo((nint)(&__Params->sockets), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)sockets).CopyTo((nint)(&__Params->sockets));
 		}
 		if (transforms != null)
 		{
-			((UnrealProxyObject)transforms).CopyTo((nint)(&__Params->transforms), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)transforms).CopyTo((nint)(&__Params->transforms));
 		}
 	}
 
@@ -1276,6 +1294,11 @@ public class TsMeshAnimBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 		UpdateAnimInfoHoldingHandsRoleNpc(__Params->entityId, orCreateUObjectByNativePointer);
 	}
 
+	protected unsafe static void __CPPCALL_UpdateAnimInfoByAbp_Implementation(__UpdateAnimInfoByAbp_FunctionParams* __Params)
+	{
+		UpdateAnimInfoByAbp(BuiltinUtils.GetOrCreateUObjectByNativePointer<UAnimInstance>(__Params->abp), __Params->entityId, __Params->deltaTime);
+	}
+
 	protected unsafe static void __CPPCALL_UpdateFootstepAudioEvent_Implementation(__UpdateFootstepAudioEvent_FunctionParams* __Params)
 	{
 		SFootstepAudioEventParam parameters = new SFootstepAudioEventParam((nint)(&__Params->parameters), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
@@ -1304,13 +1327,11 @@ public class TsMeshAnimBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 
 	protected unsafe static void __CPPCALL_UpdateAndGetRotateBonesMap_Implementation(__UpdateAndGetRotateBonesMap_FunctionParams* __Params)
 	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		TMap<string, float> outMap = new TMap<string, float>((nint)(&__Params->outMap), true, true);
 		UpdateAndGetRotateBonesMap(__Params->entityId, __Params->deltaSeconds, ref outMap, ref __Params->outOffset);
 		if (outMap != null)
 		{
-			((UnrealProxyObject)outMap).CopyTo((nint)(&__Params->outMap), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)outMap).CopyTo((nint)(&__Params->outMap));
 		}
 	}
 
@@ -1327,13 +1348,11 @@ public class TsMeshAnimBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 
 	protected unsafe static void __CPPCALL_SetRotateBonesToTagertWithTime_Implementation(__SetRotateBonesToTagertWithTime_FunctionParams* __Params)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> boneNames = new TArray<string>((nint)(&__Params->boneNames), true, true);
 		SetRotateBonesToTagertWithTime(__Params->entityId, ref boneNames, __Params->timeLength);
 		if (boneNames != null)
 		{
-			((UnrealProxyObject)boneNames).CopyTo((nint)(&__Params->boneNames), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)boneNames).CopyTo((nint)(&__Params->boneNames));
 		}
 	}
 }

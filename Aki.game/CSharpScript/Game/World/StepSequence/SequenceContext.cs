@@ -17,7 +17,7 @@ public class SequenceContext
 
 	public void Stop()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:请求提前结束(Stop)", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:请求提前结束(Stop)", default(ReadOnlySpan<(string, object)>));
 		StopRequested = true;
 	}
 

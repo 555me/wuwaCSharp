@@ -130,7 +130,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		HonamiStoryActivityInfo honamiStoryActivityInfo = data.HonamiStoryActivityInfo;
 		if (honamiStoryActivityInfo == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryActivityData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryActivityData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		HonamiStoryModel.Instance.InitActivityInfo(Id, honamiStoryActivityInfo);
@@ -156,7 +156,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		HonamiStoryActivityInfo honamiStoryActivityInfo = data.HonamiStoryActivityInfo;
 		if (honamiStoryActivityInfo == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryActivityDataPhrase 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryActivityDataPhrase 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		HonamiStoryModel.Instance.UpdateActivityInfo(Id, honamiStoryActivityInfo);
@@ -281,7 +281,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryAreaData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryAreaData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -289,7 +289,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 	{
 		if (AreaDataList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryAreaDataList为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryAreaDataList为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return AreaDataList;
 	}
@@ -404,7 +404,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryMascotData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryMascotData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -476,7 +476,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryPermanentTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryPermanentTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -552,7 +552,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLimitTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLimitTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -716,7 +716,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryAreaTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryAreaTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -752,7 +752,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryItemCollectionData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryItemCollectionData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 

@@ -13,6 +13,18 @@ public class WorldMapScaleComponent : MapComponent
 
 	private bool _mapScaleDirty;
 
+	private ULTweener? ScaleTweener;
+
+	private FLTweenFloatSetterDynamic? ScaleTweenerDelegate;
+
+	private float ScaleTweenFrom;
+
+	private float ScaleTweenTo;
+
+	private Action<float, float>? ScaleTweenUpdateCallback;
+
+	private Action? ScaleTweenCompleteCallback;
+
 	private const float BOX_THRESHOLD_RATIO = 0.2f;
 
 	public override EMapComponent ComponentType => EMapComponent.WorldMapScale;
@@ -49,6 +61,8 @@ public class WorldMapScaleComponent : MapComponent
 			return result;
 		}
 	}
+
+	public bool IsTweeningScale { get; private set; }
 
 	public TScaleChangeEvent? ScaleChangeEvent { get; set; }
 
@@ -108,6 +122,22 @@ public class WorldMapScaleComponent : MapComponent
 			return value < WorldMapModel.Instance.MapScaleMin;
 		}
 		return false;
+	}
+
+	protected override void OnAdd()
+	{
+		ScaleTweenerDelegate = DelegateUtils.ToManualReleaseDelegate<FLTweenFloatSetterDynamic>((Delegate)new Action<float>(OnScaleTweenUpdate));
+	}
+
+	protected override void OnRemove()
+	{
+		KillScaleTween();
+		FLTweenFloatSetterDynamic? scaleTweenerDelegate = ScaleTweenerDelegate;
+		if (scaleTweenerDelegate != null && ((FScriptDelegate)scaleTweenerDelegate).IsBound())
+		{
+			DelegateUtils.ReleaseManualReleaseDelegate((Delegate)new Action<float>(OnScaleTweenUpdate));
+		}
+		ScaleTweenerDelegate = null;
 	}
 
 	public void Initialize()
@@ -235,6 +265,77 @@ public class WorldMapScaleComponent : MapComponent
 	public void SetMapScale(float value, EMapScaleSetType type, bool sendEvent = true, bool reAssign = true)
 	{
 		ApplyTierAndScale(WorldMapModel.Instance.ScaleTier, value, type, sendEvent, reAssign);
+	}
+
+	public bool TweenMapScale(float targetScale, float duration, LTweenEase ease, Action<float, float>? onUpdate, Action? onComplete)
+	{
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		WorldMapModel instance = WorldMapModel.Instance;
+		float num = MathCommon.Clamp(targetScale, instance.MapScaleMin, instance.MapScaleMax);
+		if (ScaleTweenerDelegate == null || Math.Abs(MapScale - num) < 1E-08f)
+		{
+			return false;
+		}
+		KillScaleTween();
+		ScaleTweenFrom = MapScale;
+		ScaleTweenTo = num;
+		ScaleTweenUpdateCallback = onUpdate;
+		ScaleTweenCompleteCallback = onComplete;
+		IsTweeningScale = true;
+		ScaleTweener = ULTweenBPLibrary.FloatTo((UObject)(object)GlobalData.World, ScaleTweenerDelegate, 0f, 1f, duration, 0f, ease);
+		ScaleTweener.OnCompleteCallBack.Bind((Action)OnScaleTweenComplete);
+		return true;
+	}
+
+	public void KillScaleTween(bool snapToEnd = false)
+	{
+		ULTweener? scaleTweener = ScaleTweener;
+		if (scaleTweener != null && ((UnrealObject)scaleTweener).IsValid())
+		{
+			ScaleTweener.Kill(false);
+		}
+		ScaleTweener = null;
+		if (IsTweeningScale)
+		{
+			if (snapToEnd)
+			{
+				OnScaleTweenUpdate(1f);
+				FinishScaleTween(invokeComplete: true);
+			}
+			else
+			{
+				FinishScaleTween(invokeComplete: false);
+			}
+		}
+	}
+
+	private void OnScaleTweenUpdate(float progress)
+	{
+		if (IsTweeningScale)
+		{
+			float num = ScaleTweenFrom + (ScaleTweenTo - ScaleTweenFrom) * progress;
+			SetMapScale(num, EMapScaleSetType.Other, sendEvent: false);
+			ScaleTweenUpdateCallback?.Invoke(progress, num);
+		}
+	}
+
+	private void OnScaleTweenComplete()
+	{
+		ScaleTweener = null;
+		OnScaleTweenUpdate(1f);
+		FinishScaleTween(invokeComplete: true);
+	}
+
+	private void FinishScaleTween(bool invokeComplete)
+	{
+		Action scaleTweenCompleteCallback = ScaleTweenCompleteCallback;
+		IsTweeningScale = false;
+		ScaleTweenUpdateCallback = null;
+		ScaleTweenCompleteCallback = null;
+		if (invokeComplete)
+		{
+			scaleTweenCompleteCallback?.Invoke();
+		}
 	}
 
 	public void ApplyMapScaleToView()

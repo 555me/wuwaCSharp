@@ -103,17 +103,15 @@ public class AiSkill
 	{
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		PreconditionTagMap.Clear();
 		foreach (KeyValuePair<int, AiSkillPrecondition> item in SkillPreconditionMap)
 		{
 			AiSkillPrecondition value = item.Value;
-			if (!string.IsNullOrEmpty(value.NeedTag))
+			string needTag = value.NeedTag;
+			if (!string.IsNullOrEmpty(needTag))
 			{
-				value = item.Value;
-				Nullable gameplayTagByName = GameplayTagUtils.GetGameplayTagByName(value.NeedTag);
+				Nullable gameplayTagByName = GameplayTagUtils.GetGameplayTagByName(needTag);
 				if (gameplayTagByName.HasValue)
 				{
 					PreconditionTagMap[item.Key] = gameplayTagByName.Value;

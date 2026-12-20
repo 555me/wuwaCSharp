@@ -11,7 +11,7 @@ public sealed class OpenSystemBoardResultResponse : IMessage<OpenSystemBoardResu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 6;
+	public const int CodeFieldNumber = 7;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class OpenSystemBoardResultResponse : IMessage<OpenSystemBoardResu
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class OpenSystemBoardResultResponse : IMessage<OpenSystemBoardResu
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

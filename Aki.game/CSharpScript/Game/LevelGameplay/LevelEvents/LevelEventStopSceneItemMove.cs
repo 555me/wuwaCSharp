@@ -95,7 +95,7 @@ public class LevelEventStopSceneItemMove : LevelEventBase
 			(WorldEntity, Vector, Nullable) tuple3 = tuple2;
 			list.Add(((Entity)(object)tuple3.Item1, tuple3.Item2, tuple3.Item3));
 		}
-		Net.Instance.Call((ERequestMessageId)29926, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22140, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -104,7 +104,7 @@ public class LevelEventStopSceneItemMove : LevelEventBase
 			SceneItemStopResponse val4 = (SceneItemStopResponse)msg;
 			if ((int)val4.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)20130);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)24487);
 			}
 		}), 0);
 		foreach (var item2 in list)

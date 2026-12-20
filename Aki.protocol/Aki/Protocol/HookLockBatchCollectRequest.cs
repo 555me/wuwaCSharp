@@ -13,17 +13,17 @@ public sealed class HookLockBatchCollectRequest : IMessage<HookLockBatchCollectR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 4;
+	public const int InstIdFieldNumber = 8;
 
 	private int instId_;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int BatchIdsFieldNumber = 15;
+	public const int BatchIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<long> _repeated_batchIds_codec = FieldCodec.ForInt64(122u);
+	private static readonly FieldCodec<long> _repeated_batchIds_codec = FieldCodec.ForInt64(114u);
 
 	private readonly RepeatedField<long> batchIds_ = new RepeatedField<long>();
 
@@ -169,17 +169,17 @@ public sealed class HookLockBatchCollectRequest : IMessage<HookLockBatchCollectR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(EntityId);
-		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(InstId);
 		}
 		batchIds_.WriteTo(ref output, _repeated_batchIds_codec);
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(EntityId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class HookLockBatchCollectRequest : IMessage<HookLockBatchCollectR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				EntityId = input.ReadInt64();
-				break;
-			case 32u:
+			case 64u:
 				InstId = input.ReadInt32();
 				break;
-			case 120u:
-			case 122u:
+			case 112u:
+			case 114u:
 				batchIds_.AddEntriesFrom(ref input, _repeated_batchIds_codec);
+				break;
+			case 120u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

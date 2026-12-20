@@ -11,11 +11,11 @@ public sealed class UseSoundBoxSkillResponse : IMessage<UseSoundBoxSkillResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 2;
+	public const int CodeFieldNumber = 10;
 
 	private ErrorCode code_;
 
-	public const int DetectionEntityPosInfoFieldNumber = 14;
+	public const int DetectionEntityPosInfoFieldNumber = 4;
 
 	private DetectionEntityPosInfo detectionEntityPosInfo_;
 
@@ -151,15 +151,15 @@ public sealed class UseSoundBoxSkillResponse : IMessage<UseSoundBoxSkillResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)Code);
-		}
 		if (detectionEntityPosInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)DetectionEntityPosInfo);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class UseSoundBoxSkillResponse : IMessage<UseSoundBoxSkillResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 114u:
+			case 34u:
 				if (detectionEntityPosInfo_ == null)
 				{
 					DetectionEntityPosInfo = new DetectionEntityPosInfo();
 				}
 				input.ReadMessage((IMessage)(object)DetectionEntityPosInfo);
+				break;
+			case 80u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

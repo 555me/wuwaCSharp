@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,28 +9,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(288, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 288)]
 public class UKuroSceneItemGuidePathComponent : UActorComponent, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 68)]
-	protected ref struct __StartTick_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FLinearColor Normal;
-
-		[FieldOffset(16)]
-		public FLinearColor ChangeCoefficient;
-
-		[FieldOffset(32)]
-		public FLinearColor Finish;
-
-		[FieldOffset(48)]
-		public FName ParameterName;
-
-		[FieldOffset(60)]
-		public float TotalCountDown;
-
-		[FieldOffset(64)]
-		public float CurCountDown;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroComponent.KuroSceneItemGuidePathComponent";
 
 	private static nint _ClassPtr;
@@ -43,8 +20,6 @@ public class UKuroSceneItemGuidePathComponent : UActorComponent, IUnrealUObject,
 	internal static int __PropertyOffset_HasActiveTag;
 
 	internal static int __PropertyOffset_NiagaraComponent;
-
-	private static nint __StartTick_NativeFunctionPtr;
 
 	public unsafe bool HasFinishTag
 	{
@@ -97,19 +72,13 @@ public class UKuroSceneItemGuidePathComponent : UActorComponent, IUnrealUObject,
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StartTick(FLinearColor Normal, FLinearColor ChangeCoefficient, FLinearColor Finish, FName ParameterName, float TotalCountDown, float CurCountDown)
+	public void StartTick(FLinearColor Normal, FLinearColor ChangeCoefficient, FLinearColor Finish, FName ParameterName, float TotalCountDown, float CurCountDown)
 	{
-		__StartTick_FunctionParams* ptr = (__StartTick_FunctionParams*)(((long)stackalloc byte[83] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartTick_NativeFunctionPtr, ptr);
-		ptr->Normal = Normal;
-		ptr->ChangeCoefficient = ChangeCoefficient;
-		ptr->Finish = Finish;
-		ptr->ParameterName = ParameterName;
-		ptr->TotalCountDown = TotalCountDown;
-		ptr->CurCountDown = CurCountDown;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartTick_NativeFunctionPtr, ptr);
+		__StartTick_Internal(NativePtr, Normal, ChangeCoefficient, Finish, ParameterName, TotalCountDown, CurCountDown);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StartTick_Internal(nint @this, FLinearColor Normal, FLinearColor ChangeCoefficient, FLinearColor Finish, FName ParameterName, float TotalCountDown, float CurCountDown);
 
 	static UKuroSceneItemGuidePathComponent()
 	{

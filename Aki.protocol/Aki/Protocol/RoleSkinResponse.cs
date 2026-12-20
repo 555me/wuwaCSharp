@@ -13,9 +13,9 @@ public sealed class RoleSkinResponse : IMessage<RoleSkinResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdsFieldNumber = 11;
+	public const int SkinIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> skinIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleSkinResponse : IMessage<RoleSkinResponse>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88 && num != 90)
+			if (num != 72 && num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

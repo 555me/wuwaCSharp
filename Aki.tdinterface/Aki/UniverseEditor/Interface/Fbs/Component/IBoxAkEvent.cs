@@ -47,11 +47,6 @@ public struct IBoxAkEvent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBoxAkEvent GetRootAsIBoxAkEvent(ByteBuffer _bb)
 	{
 		return GetRootAsIBoxAkEvent(_bb, default);
@@ -73,67 +68,5 @@ public struct IBoxAkEvent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBoxAkEvent> CreateIBoxAkEvent(FlatBufferBuilder builder, EAkEventType Type = EAkEventType.Point, EAudioType AudioType = EAudioType.AudioAMB, int Priority = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddPriority(builder, Priority);
-		AddAudioType(builder, AudioType);
-		AddType(builder, Type);
-		return EndIBoxAkEvent(builder);
-	}
-
-	public static void StartIBoxAkEvent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAkEventType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddAudioType(FlatBufferBuilder builder, EAudioType audioType)
-	{
-		builder.AddByte(1, (byte)audioType, (byte)0);
-	}
-
-	public static void AddPriority(FlatBufferBuilder builder, int priority)
-	{
-		builder.AddInt(2, priority, 0);
-	}
-
-	public static Offset<IBoxAkEvent> EndIBoxAkEvent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBoxAkEvent>(builder.EndTable());
-	}
-
-	public IBoxAkEventT UnPack()
-	{
-		IBoxAkEventT boxAkEventT = new IBoxAkEventT();
-		UnPackTo(boxAkEventT);
-		return boxAkEventT;
-	}
-
-	public void UnPackTo(IBoxAkEventT _o)
-	{
-		_o.Type = Type;
-		_o.AudioType = AudioType;
-		_o.Priority = Priority;
-	}
-
-	public static Offset<IBoxAkEvent> Pack(FlatBufferBuilder builder, IBoxAkEventT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBoxAkEvent(builder, _o.Type, _o.AudioType, _o.Priority);
 	}
 }

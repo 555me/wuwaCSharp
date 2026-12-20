@@ -18,6 +18,7 @@ public static class DungeonExitHandlerDefine
 		[EDungeonSubType.NewLoopTower] = new TowerExitHandler(),
 		[EDungeonSubType.FightPhoto] = new FightPhotoExitHandler(),
 		[EDungeonSubType.RoleTrial] = new RoleTrialExitHandler(),
+		[EDungeonSubType.RoleTeach] = new RoleTeachingExitHandler(),
 		[EDungeonSubType.LordInInstance] = new LordInInstanceExitHandler(),
 		[EDungeonSubType.HonamiStory] = new HonamiStoryExitHandler(),
 		[EDungeonSubType.Boss] = new LordInInstanceExitHandler(),

@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct ExploreScore : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ScoreCache;
+	private Dictionary<int, int>? ScoreCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -109,13 +108,7 @@ public struct ExploreScore : IFlatbufferObject
 	{
 		if (ScoreCache == null)
 		{
-			ScoreCache = ScoreIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ScoreCache = ScoreIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetScoreFrozenDict()
-	{
-		EnsureScoreCacheIfNeeded();
-		return ScoreCache;
 	}
 }

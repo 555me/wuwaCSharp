@@ -40,7 +40,7 @@ public class GongduolaSummonController : ControllerBase
 			//IL_0223: Expected Obj, but got Unknown
 			if (am == null)
 			{
-				Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 加载召唤动画失败", new ReadOnlySpan<(string, object)>(("Path", (object)GongduolaSummonModel.Instance.SummonAmPath)));
+				Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 加载召唤动画失败", new ReadOnlySpan<(string, object)>(("Path", (object)GongduolaSummonModel.Instance.SummonAmPath)));
 			}
 			else
 			{
@@ -49,35 +49,35 @@ public class GongduolaSummonController : ControllerBase
 				CacheVehicleAnimationComponent = entity.GetComponent<VehicleAnimationComponent>();
 				if (CacheVehicleAnimationComponent == null)
 				{
-					Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleAnimationComponent", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleAnimationComponent", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
 					CacheVehicleMoveComponent = entity.GetComponent<VehicleMoveComponent>();
 					if (CacheVehicleMoveComponent == null)
 					{
-						Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleMoveComponent", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleMoveComponent", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
 						CacheUeSkeletalTickManagerComp = entity.GetComponent<UeSkeletalTickManageComponent>();
 						if (CacheUeSkeletalTickManagerComp == null)
 						{
-							Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到UeSkeletalTickManageComponent", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到UeSkeletalTickManageComponent", default(ReadOnlySpan<(string, object)>));
 						}
 						else
 						{
 							CacheVehicleTagComp = entity.GetComponent<BaseTagComponent>();
 							if (CacheVehicleTagComp == null)
 							{
-								Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到BaseTagComponent", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到BaseTagComponent", default(ReadOnlySpan<(string, object)>));
 							}
 							else
 							{
 								CacheVehicleAnimationComponent.StartForceDisableAnimOptimization(EForceDisableAnimOptimization.SpecialAction, enableAutoCancel: false);
 								CacheUeSkeletalTickManagerComp.StartForceDisableAnimDelay(EForceDisableAnimDelayReason.GongduolaSummon);
 								CacheVehicleAnimationComponent.Play(CacheSummonAm, OnSummonAnimEnd);
-								Log.Instance.Info((ELogModule)264, (ELogAuthor)32, "[CHTest] PlaySummonAnim", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)267, (ELogAuthor)32, "[CHTest] PlaySummonAnim", default(ReadOnlySpan<(string, object)>));
 								if (!CacheVehicleTagComp.HasTag(GameplayTagDefine.EGameplayTagId["载具.贡多拉.逻辑.禁止交互"]))
 								{
 									CacheVehicleTagComp.AddTag(GameplayTagDefine.EGameplayTagId["载具.贡多拉.逻辑.禁止交互"]);
@@ -111,7 +111,7 @@ public class GongduolaSummonController : ControllerBase
 		{
 			if (am == null)
 			{
-				Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 加载召唤动画失败", new ReadOnlySpan<(string, object)>(("Path", (object)GongduolaSummonModel.Instance.SummonAmPath)));
+				Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 加载召唤动画失败", new ReadOnlySpan<(string, object)>(("Path", (object)GongduolaSummonModel.Instance.SummonAmPath)));
 			}
 			else
 			{
@@ -122,35 +122,35 @@ public class GongduolaSummonController : ControllerBase
 				CacheVehicleAnimationComponent = entity.GetComponent<VehicleAnimationComponent>();
 				if (CacheVehicleAnimationComponent == null)
 				{
-					Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleAnimationComponent", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleAnimationComponent", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
 					CacheVehicleMoveComponent = entity.GetComponent<VehicleMoveComponent>();
 					if (CacheVehicleMoveComponent == null)
 					{
-						Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleMoveComponent", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleMoveComponent", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
 						CacheActorComponent = entity.GetComponent<BaseActorComponent>();
 						if (CacheActorComponent == null)
 						{
-							Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到BaseActorComponent", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到BaseActorComponent", default(ReadOnlySpan<(string, object)>));
 						}
 						else
 						{
 							CacheUeSkeletalTickManagerComp = entity.GetComponent<UeSkeletalTickManageComponent>();
 							if (CacheUeSkeletalTickManagerComp == null)
 							{
-								Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到UeSkeletalTickManageComponent", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到UeSkeletalTickManageComponent", default(ReadOnlySpan<(string, object)>));
 							}
 							else
 							{
 								CacheVehicleTagComp = entity.GetComponent<BaseTagComponent>();
 								if (CacheVehicleTagComp == null)
 								{
-									Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到BaseTagComponent", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到BaseTagComponent", default(ReadOnlySpan<(string, object)>));
 								}
 								else
 								{
@@ -163,7 +163,7 @@ public class GongduolaSummonController : ControllerBase
 									{
 										CacheVehicleTagComp.AddTag(GameplayTagDefine.EGameplayTagId["载具.贡多拉.逻辑.禁止交互"]);
 									}
-									Log.Instance.Info((ELogModule)264, (ELogAuthor)32, "[CHTest] PlayCancelSummonAnim", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Info((ELogModule)267, (ELogAuthor)32, "[CHTest] PlayCancelSummonAnim", default(ReadOnlySpan<(string, object)>));
 								}
 							}
 						}
@@ -178,7 +178,7 @@ public class GongduolaSummonController : ControllerBase
 		VehicleAnimationComponent component = entity.GetComponent<VehicleAnimationComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleAnimationComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)32, "[GongduolaSummonController.PlaySummonAnim] 未找到VehicleAnimationComponent", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		component.StopMontage();
@@ -232,13 +232,13 @@ public class GongduolaSummonController : ControllerBase
 		BP_SummonGongduolaConfig_C config = GongduolaSummonModel.Instance.SummonConfig;
 		if (config == null)
 		{
-			Log.Instance.Error((ELogModule)264, (ELogAuthor)32, "[GongduolaSummonController.StartLookAtGongduola] 未找到召唤配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)267, (ELogAuthor)32, "[GongduolaSummonController.StartLookAtGongduola] 未找到召唤配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BaseActorComponent summonedActorComp = GongduolaSummonModel.Instance.SummonedActorComp;
 		if (summonedActorComp == null || !((EntityComponent)summonedActorComp).Valid)
 		{
-			Log.Instance.Error((ELogModule)264, (ELogAuthor)32, "[GongduolaSummonController.StartLookAtGongduola] 未找到GongduolaActorComp", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)267, (ELogAuthor)32, "[GongduolaSummonController.StartLookAtGongduola] 未找到GongduolaActorComp", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (config.BanInput)
@@ -246,7 +246,7 @@ public class GongduolaSummonController : ControllerBase
 			GeneralLogicTreeModel.Instance.DisableInput = true;
 			EventSystem.Instance.Emit(EEventName.ForceReleaseInput, GongduolaSummonModel.Instance.BanInputReason);
 			InputDistributeController.Instance.RefreshInputTag();
-			Log.Instance.Info((ELogModule)264, (ELogAuthor)32, "[StartLookAtGongduola] StartLookAtGongduola BanInput", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)267, (ELogAuthor)32, "[StartLookAtGongduola] StartLookAtGongduola BanInput", default(ReadOnlySpan<(string, object)>));
 		}
 		Vector val = Vector.Create((IVector)(object)summonedActorComp.ActorLocationProxy);
 		val.Set(val.X, val.Y, val.Z + (double)config.OffsetZ);
@@ -258,7 +258,7 @@ public class GongduolaSummonController : ControllerBase
 			{
 				GeneralLogicTreeModel.Instance.DisableInput = false;
 				InputDistributeController.Instance.RefreshInputTag();
-				Log.Instance.Info((ELogModule)264, (ELogAuthor)32, "[StartLookAtGongduola] StartLookAtGongduola StopBanInput", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)267, (ELogAuthor)32, "[StartLookAtGongduola] StartLookAtGongduola StopBanInput", default(ReadOnlySpan<(string, object)>));
 			}
 		}), (float)(int)(num * 1000f), (Stat)null, (string)null, true, 1f);
 	}

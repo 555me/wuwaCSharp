@@ -5,5 +5,6 @@ public enum TTeleControlDestroyCondition : byte
 	NONE,
 	ICreateBulletDestroyCondition,
 	ILetGoDestroyCondition,
-	IThrowDestroyCondition
+	IThrowDestroyCondition,
+	IThrowNotMatchedDestroyCondition
 }

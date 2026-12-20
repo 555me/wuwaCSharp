@@ -115,7 +115,7 @@ public class AssistedWalkUtils : Singleton
 		buffer[1] = ("Leader", ((ObjectBase)(((EntityComponent)leader).Entity?)).Id);
 		buffer[2] = ("Follower", ((ObjectBase)(((EntityComponent)followerActor).Entity?)).Id);
 		buffer[3] = ("Reason", reason);
-		instance.Info((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk] RequestStart", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk] RequestStart", (ReadOnlySpan<(string, object)>)buffer);
 		int leaderId = ((ObjectBase)(((EntityComponent)leader).Entity?)).Id ?? 0;
 		int followerId = ((ObjectBase)(((EntityComponent)followerActor).Entity?)).Id ?? 0;
 		AttachMoveUtils.Instance.DeduplicateRelations(key, leaderId, followerId, "[AttachMove][AssistedWalk]");
@@ -160,7 +160,7 @@ public class AssistedWalkUtils : Singleton
 		val.HandType = (int)leaderHandType;
 		val.IsHold = isHold;
 		val.ActionType = 1;
-		Net.Instance.Call((ERequestMessageId)15637, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -173,21 +173,21 @@ public class AssistedWalkUtils : Singleton
 		CharacterCustomActionComponent leaderActComp = ((entity != null) ? entity.GetComponent<CharacterCustomActionComponent>() : null);
 		if (leader.MoveComp?.MoveController == null || leaderActComp == null)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk] 前置编排缺少 Leader Move/Action 组件", new ReadOnlySpan<(string, object)>(("DaPath", (object)daPath)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk] 前置编排缺少 Leader Move/Action 组件", new ReadOnlySpan<(string, object)>(("DaPath", (object)daPath)));
 			return;
 		}
 		BP_AssistedWalkConfig_C data = ResourceSystem.Instance.Load<BP_AssistedWalkConfig_C>(daPath, "js_undefined");
 		BP_AssistedWalkConfig_C bP_AssistedWalkConfig_C = data;
 		if (bP_AssistedWalkConfig_C == null || !((UnrealObject)bP_AssistedWalkConfig_C).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk] 获取搀扶配置DA失败", new ReadOnlySpan<(string, object)>(("DaPath", (object)daPath)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk] 获取搀扶配置DA失败", new ReadOnlySpan<(string, object)>(("DaPath", (object)daPath)));
 			return;
 		}
 		AssistedWalkParams @params = new AssistedWalkParams(data);
 		(Transform, float)? tuple = AttachMoveUtils.Instance.PreviewLeaderTransform(leader, followerActor, @params.AttachSocket, @params.StartTransform);
 		if (!tuple.HasValue)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk] 反推 Leader 站位失败，跳过预移动直接启动", new ReadOnlySpan<(string, object)>(("DaPath", (object)daPath)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk] 反推 Leader 站位失败，跳过预移动直接启动", new ReadOnlySpan<(string, object)>(("DaPath", (object)daPath)));
 			bool exited = false;
 			StartAssistedWalkBoth(leader, followerMoveComp, data, waitAnim, (bool isLeader) =>
 			{

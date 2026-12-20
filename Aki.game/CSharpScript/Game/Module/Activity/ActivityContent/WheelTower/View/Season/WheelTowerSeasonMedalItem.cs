@@ -220,7 +220,7 @@ public class WheelTowerSeasonMedalItem : GridProxyAbstract<IWheelTowerMedalItemD
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 10;
+		int num = 12;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -244,6 +244,10 @@ public class WheelTowerSeasonMedalItem : GridProxyAbstract<IWheelTowerMedalItemD
 		span[num2] = (8, typeof(UUISprite));
 		num2++;
 		span[num2] = (9, typeof(UUIItem));
+		num2++;
+		span[num2] = (10, typeof(UUITexture));
+		num2++;
+		span[num2] = (11, typeof(UUITexture));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -377,16 +381,27 @@ public class WheelTowerSeasonMedalItem : GridProxyAbstract<IWheelTowerMedalItemD
 
 	private void RefreshAppearance(IWheelTowerMedalGroupData groupData)
 	{
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
 		CurrentMedalId = groupData.CurrentMedalId;
 		int num = ((groupData.CurrentMedalId != 0) ? groupData.CurrentMedalId : groupData.NextMedalId);
-		int id = ((PreviewMedalId != 0) ? PreviewMedalId : num);
-		Nullable medalConfigById = WheelTowerConfig.Instance.GetMedalConfigById(id);
+		int num2 = ((PreviewMedalId != 0) ? PreviewMedalId : num);
+		bool flag = WheelTowerDefine.IsXinyuehuMedal(num2);
+		UUITexture? texture = GetTexture(10);
+		if (texture != null)
+		{
+			((UUIItem)texture).SetUIActive(!flag);
+		}
+		UUITexture? texture2 = GetTexture(11);
+		if (texture2 != null)
+		{
+			((UUIItem)texture2).SetUIActive(flag);
+		}
+		Nullable medalConfigById = WheelTowerConfig.Instance.GetMedalConfigById(num2);
 		if (medalConfigById.HasValue)
 		{
 			LguiUtil instance = LguiUtil.Instance;

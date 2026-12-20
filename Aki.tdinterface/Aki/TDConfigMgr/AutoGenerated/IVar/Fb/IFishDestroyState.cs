@@ -8,6 +8,18 @@ public class IFishDestroyState : IFishState
 
 	public override EFishState Type => (EFishState)Instance.Type;
 
+	public override int? FishCount
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.FishCount;
+		}
+	}
+
 	public virtual float DissolveDuration => Instance.DissolveDuration;
 
 	public static IFishDestroyState Create(Aki.UniverseEditor.Interface.Fbs.Var.IFishDestroyState? instance)

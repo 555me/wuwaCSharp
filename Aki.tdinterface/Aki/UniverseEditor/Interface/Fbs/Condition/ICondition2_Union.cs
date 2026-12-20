@@ -68,6 +68,7 @@ public enum ICondition2_Union : byte
 	ICheckInRangeCondition,
 	ICheckInRangeProperlyCondition,
 	ICheckEntityLockedCondition,
+	ICheckTargetLockedCondition,
 	ICompareTeammateDieCondition,
 	IListenEntitySelfEventCondition,
 	ICheckEntityDistanceCondition,
@@ -146,7 +147,9 @@ public enum ICondition2_Union : byte
 	ICheckIsInDragActorPlay,
 	ICheckIsInDollGrabGamePlay,
 	ICheckIsInDartGameplay,
+	ICheckIsInFrequencyPaint,
 	ICheckIsInRideFlyingCarGameplay,
+	ICheckIsSurfingActivityGameplayFinished,
 	ICheckEntityPrefabPerformanceType,
 	ICheckIsSupportedWalking,
 	ICheckGiantStableValue,
@@ -159,5 +162,6 @@ public enum ICondition2_Union : byte
 	ICheckElementalWaterBoxStagnationSeq,
 	ICompareSeasonAndWeather,
 	ICheckIsSpecialWeatherUnlocked,
-	ICheckCollectiblesDetectionAllowed
+	ICheckCollectiblesDetectionAllowed,
+	ICheckIsInFrequencyManifest
 }

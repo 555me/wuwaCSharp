@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,20 +9,11 @@ namespace UnrealEngine;
 [UnrealStructLayout(320, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 320)]
 public class UUISelectableStateHolder : UUISelectableTransitionComponent, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetAllTransitionsEnable_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bEnable;
-	}
-
 	public new const string __ObjectPath = "/Script/LGUI.UISelectableStateHolder";
 
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
-
-	private static nint __SetAllTransitionsEnable_NativeFunctionPtr;
 
 	public new static UClassStackOnlyPtr StaticClass()
 	{
@@ -40,14 +30,13 @@ public class UUISelectableStateHolder : UUISelectableTransitionComponent, IUnrea
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetAllTransitionsEnable(bool bEnable)
+	public void SetAllTransitionsEnable(bool bEnable)
 	{
-		__SetAllTransitionsEnable_FunctionParams* ptr = (__SetAllTransitionsEnable_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetAllTransitionsEnable_NativeFunctionPtr, ptr);
-		ptr->bEnable = bEnable;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetAllTransitionsEnable_NativeFunctionPtr, ptr);
+		__SetAllTransitionsEnable_Internal(NativePtr, bEnable);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetAllTransitionsEnable_Internal(nint @this, bool bEnable);
 
 	static UUISelectableStateHolder()
 	{

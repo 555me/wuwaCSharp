@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
@@ -31,7 +30,7 @@ public class RoverlikeTalentTreeLevelDescItem : UiPanelBase
 
 	public void SetContent(int level, string descTextId, IReadOnlyList<string> descParams)
 	{
-		LguiUtil.Instance.SetLocalTextNew(GetText(0), descTextId, descParams.ToArray());
+		LguiUtil.Instance.SetLocalTextNew(GetText(0), descTextId, NoLinq.ToArray<string>((IEnumerable<string>)descParams));
 	}
 
 	public void SetTitle(string titleTextId)

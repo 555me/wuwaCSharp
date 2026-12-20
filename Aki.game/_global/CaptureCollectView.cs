@@ -1043,7 +1043,7 @@ public class CaptureCollectView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IQt
 
 	private void OnPhotographButtonClicked()
 	{
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		if (!PhotographStart && IsShowOrShowing)
 		{
 			PhotographStart = true;

@@ -21,11 +21,6 @@ public struct ITargetGearGroupSuccessContdion : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITargetGearGroupSuccessContdion GetRootAsITargetGearGroupSuccessContdion(ByteBuffer _bb)
 	{
 		return GetRootAsITargetGearGroupSuccessContdion(_bb, default);
@@ -47,53 +42,5 @@ public struct ITargetGearGroupSuccessContdion : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITargetGearGroupSuccessContdion> CreateITargetGearGroupSuccessContdion(FlatBufferBuilder builder, ETargetGearGroupSuccessCondition Type = ETargetGearGroupSuccessCondition.SameSpecificState)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITargetGearGroupSuccessContdion(builder);
-	}
-
-	public static void StartITargetGearGroupSuccessContdion(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetGearGroupSuccessCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITargetGearGroupSuccessContdion> EndITargetGearGroupSuccessContdion(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITargetGearGroupSuccessContdion>(builder.EndTable());
-	}
-
-	public ITargetGearGroupSuccessContdionT UnPack()
-	{
-		ITargetGearGroupSuccessContdionT targetGearGroupSuccessContdionT = new ITargetGearGroupSuccessContdionT();
-		UnPackTo(targetGearGroupSuccessContdionT);
-		return targetGearGroupSuccessContdionT;
-	}
-
-	public void UnPackTo(ITargetGearGroupSuccessContdionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITargetGearGroupSuccessContdion> Pack(FlatBufferBuilder builder, ITargetGearGroupSuccessContdionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITargetGearGroupSuccessContdion(builder, _o.Type);
 	}
 }

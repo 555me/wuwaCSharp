@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Module.Util.Layout;
@@ -22,7 +23,7 @@ public class TrainingView
 				val.SetUIActive(false);
 			}
 			GenericLayout = new GenericLayoutNew<TrainingItem>(layout, InitTrainingItem);
-			GenericLayout.RebuildLayoutByDataNew(readOnlyList);
+			GenericLayout.RebuildLayoutByDataNew(readOnlyList as IList);
 			if (val != null)
 			{
 				val.SetUIActive(true);

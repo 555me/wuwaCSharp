@@ -11,7 +11,7 @@ public sealed class PlayerMotionRequest : IMessage<PlayerMotionRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotionFieldNumber = 5;
+	public const int MotionFieldNumber = 7;
 
 	private MotionType motion_;
 
@@ -126,7 +126,7 @@ public sealed class PlayerMotionRequest : IMessage<PlayerMotionRequest>, IMessag
 	{
 		if (Motion != MotionType.Spurt)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)Motion);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerMotionRequest : IMessage<PlayerMotionRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

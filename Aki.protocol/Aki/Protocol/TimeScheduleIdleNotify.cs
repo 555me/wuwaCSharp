@@ -13,9 +13,9 @@ public sealed class TimeScheduleIdleNotify : IMessage<TimeScheduleIdleNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdsFieldNumber = 12;
+	public const int EntityIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(98u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(114u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class TimeScheduleIdleNotify : IMessage<TimeScheduleIdleNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96 && num != 98)
+			if (num != 112 && num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -47,11 +47,6 @@ public struct ILockConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILockConfig GetRootAsILockConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILockConfig(_bb, default);
@@ -73,67 +68,5 @@ public struct ILockConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILockConfig> CreateILockConfig(FlatBufferBuilder builder, bool IsInitLock = false, ELockType LockType = ELockType.Default, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddLockType(builder, LockType);
-		AddIsInitLock(builder, IsInitLock);
-		return EndILockConfig(builder);
-	}
-
-	public static void StartILockConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddIsInitLock(FlatBufferBuilder builder, bool isInitLock)
-	{
-		builder.AddBool(0, isInitLock, false);
-	}
-
-	public static void AddLockType(FlatBufferBuilder builder, ELockType lockType)
-	{
-		builder.AddByte(1, (byte)lockType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ILockConfig> EndILockConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILockConfig>(builder.EndTable());
-	}
-
-	public ILockConfigT UnPack()
-	{
-		ILockConfigT lockConfigT = new ILockConfigT();
-		UnPackTo(lockConfigT);
-		return lockConfigT;
-	}
-
-	public void UnPackTo(ILockConfigT _o)
-	{
-		_o.IsInitLock = IsInitLock;
-		_o.LockType = LockType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILockConfig> Pack(FlatBufferBuilder builder, ILockConfigT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILockConfig(builder, _o.IsInitLock, _o.LockType, _o.NullMask);
 	}
 }

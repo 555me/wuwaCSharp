@@ -13,13 +13,13 @@ public sealed class RemoveSysBuffNotify : IMessage<RemoveSysBuffNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int IdsFieldNumber = 6;
+	public const int IdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class RemoveSysBuffNotify : IMessage<RemoveSysBuffNotify>, IMessag
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
 		}
 		ids_.WriteTo(ref output, _repeated_ids_codec);
@@ -205,11 +205,11 @@ public sealed class RemoveSysBuffNotify : IMessage<RemoveSysBuffNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				EntityId = input.ReadInt64();
 				break;
-			case 48u:
-			case 50u:
+			case 120u:
+			case 122u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}
