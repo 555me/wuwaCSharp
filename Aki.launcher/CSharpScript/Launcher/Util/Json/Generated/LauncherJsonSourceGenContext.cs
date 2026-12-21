@@ -84,7 +84,7 @@ namespace CSharpScript.Launcher.Util.Json.Generated;
 [JsonSerializable(typeof(SdkResourceDownloadStart))]
 [JsonSerializable(typeof(SdkResourceDownloadEnd))]
 [JsonSerializable(typeof(SdkResourceDownloadFail))]
-[GeneratedCode("System.Text.Json.SourceGeneration", "9.0.12.26613")]
+[GeneratedCode("System.Text.Json.SourceGeneration", "9.0.15.2216")]
 internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeInfoResolver
 {
 	private JsonTypeInfo<bool>? _Boolean;

@@ -258,7 +258,7 @@ public struct GuideFocusNew : IFlatbufferObject
 		}
 	}
 
-	public bool BlockUICallback
+	public bool TickGamepadNavigation
 	{
 		get
 		{
@@ -271,11 +271,24 @@ public struct GuideFocusNew : IFlatbufferObject
 		}
 	}
 
-	public bool UseClick
+	public bool BlockUICallback
 	{
 		get
 		{
 			int num = __p.__offset(44);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public bool UseClick
+	{
+		get
+		{
+			int num = __p.__offset(46);
 			if (num == 0)
 			{
 				return true;
@@ -288,7 +301,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(46);
+			int num = __p.__offset(48);
 			if (num == 0)
 			{
 				return false;
@@ -301,7 +314,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(48);
+			int num = __p.__offset(50);
 			if (num == 0)
 			{
 				return 0;
@@ -314,7 +327,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(50);
+			int num = __p.__offset(52);
 			if (num == 0)
 			{
 				return false;
@@ -327,7 +340,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(52);
+			int num = __p.__offset(54);
 			if (num == 0)
 			{
 				return false;
@@ -340,7 +353,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(54);
+			int num = __p.__offset(56);
 			if (num == 0)
 			{
 				return false;
@@ -353,7 +366,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(56);
+			int num = __p.__offset(58);
 			if (num == 0)
 			{
 				return false;
@@ -366,7 +379,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(58);
+			int num = __p.__offset(60);
 			if (num == 0)
 			{
 				return false;
@@ -379,7 +392,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(60);
+			int num = __p.__offset(62);
 			if (num == 0)
 			{
 				return 0;
@@ -392,7 +405,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(62);
+			int num = __p.__offset(64);
 			if (num == 0)
 			{
 				return null;
@@ -405,7 +418,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(64);
+			int num = __p.__offset(66);
 			if (num == 0)
 			{
 				return 0;
@@ -418,7 +431,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(66);
+			int num = __p.__offset(68);
 			if (num == 0)
 			{
 				return true;
@@ -431,7 +444,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(68);
+			int num = __p.__offset(70);
 			if (num == 0)
 			{
 				return false;
@@ -444,7 +457,7 @@ public struct GuideFocusNew : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(70);
+			int num = __p.__offset(72);
 			if (num == 0)
 			{
 				return false;
@@ -633,17 +646,17 @@ public struct GuideFocusNew : IFlatbufferObject
 
 	public Span<byte> GetHeadImgPathBytes()
 	{
-		return __p.__vector_as_span<byte>(62, 1);
+		return __p.__vector_as_span<byte>(64, 1);
 	}
 
 	public byte[] GetHeadImgPathArray()
 	{
-		return __p.__vector_as_array<byte>(62) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(64) ?? Array.Empty<byte>();
 	}
 
 	public float TextOffset(int j)
 	{
-		int num = __p.__offset(64);
+		int num = __p.__offset(66);
 		if (num == 0)
 		{
 			return 0f;
@@ -653,12 +666,12 @@ public struct GuideFocusNew : IFlatbufferObject
 
 	public Span<float> GetTextOffsetBytes()
 	{
-		return __p.__vector_as_span<float>(64, 4);
+		return __p.__vector_as_span<float>(66, 4);
 	}
 
 	public float[] GetTextOffsetArray()
 	{
-		return __p.__vector_as_array<float>(64) ?? Array.Empty<float>();
+		return __p.__vector_as_array<float>(66) ?? Array.Empty<float>();
 	}
 
 	public string[] Button()

@@ -47,6 +47,19 @@ public class TsBaseCharacter : ABaseCharacter, IBPI_CreatureInterface_C, IUnreal
 		public bool isInAir;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __KuroSetMovementModeInBlueprint_FunctionParams
+	{
+		[FieldOffset(0)]
+		public TEnumAsByte<EMovementMode> newMovementMode;
+
+		[FieldOffset(1)]
+		public byte newCustomMode;
+
+		[FieldOffset(8)]
+		public FString context;
+	}
+
 	public bool OnMovementModeChanged;
 
 	public bool? AbpGameplayEnableState;
@@ -1000,6 +1013,20 @@ public class TsBaseCharacter : ABaseCharacter, IBPI_CreatureInterface_C, IUnreal
 		CurrentMovementParam = null;
 	}
 
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public void KuroSetMovementModeInBlueprint(TEnumAsByte<EMovementMode> newMovementMode, byte newCustomMode, string context)
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		KuroSetMovementMode(new SetMovementModeInfo
+		{
+			Mode = TEnumAsByte<EMovementMode>.op_Implicit(newMovementMode),
+			CustomMode = newCustomMode,
+			Context = context
+		});
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -1094,5 +1121,12 @@ public class TsBaseCharacter : ABaseCharacter, IBPI_CreatureInterface_C, IUnreal
 	protected virtual void __CPPCALL_ReceiveDestroyed_Implementation()
 	{
 		ReceiveDestroyed_Implementation();
+	}
+
+	protected unsafe virtual void __CPPCALL_KuroSetMovementModeInBlueprint_Implementation(__KuroSetMovementModeInBlueprint_FunctionParams* __Params)
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		string context = FString.ToString((void*)(&__Params->context));
+		KuroSetMovementModeInBlueprint(__Params->newMovementMode, __Params->newCustomMode, context);
 	}
 }

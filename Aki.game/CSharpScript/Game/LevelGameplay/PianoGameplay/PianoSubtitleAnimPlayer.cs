@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.BattleUi.Views;
 using UnrealEngine;
 
@@ -30,26 +31,77 @@ public class PianoSubtitleAnimPlayer
 
 	private UUIEffectTextAnimation? TextAnimComp;
 
+	private bool UseThaiFade;
+
 	private ETweenSlot? PlayingSlot;
 
 	private Action? CompleteCallback;
 
 	public void Init(UUIText? textComp, UUIItem? fadeIn, UUIItem? fadeOut, UUIItem? rotateIn, UUIItem? rotateOut)
 	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		Clear();
-		TextComp = textComp;
-		UUIText? textComp2 = TextComp;
-		if (textComp2 != null && ((UnrealObject)textComp2).IsValid())
+		if (textComp != null && ((UnrealObject)textComp).IsValid())
 		{
-			AActor owner = ((UActorComponent)TextComp).GetOwner();
+			TextComp = textComp;
+			ApplyTextLanguage();
+			EventSystem.Instance.Add<string, string>(EEventName.TextLanguageChange, OnTextLanguageChange);
+			AActor owner = ((UActorComponent)textComp).GetOwner();
 			UActorComponent obj = ((owner != null) ? owner.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIEffectTextAnimation.StaticClass())) : null);
 			TextAnimComp = (UUIEffectTextAnimation?)(object)((obj is UUIEffectTextAnimation) ? obj : null);
 			InitSlot(ETweenSlot.FadeIn, fadeIn);
 			InitSlot(ETweenSlot.FadeOut, fadeOut);
 			InitSlot(ETweenSlot.RotateIn, rotateIn);
 			InitSlot(ETweenSlot.RotateOut, rotateOut);
+		}
+	}
+
+	private void OnTextLanguageChange(string oldLanguage, string newLanguage)
+	{
+		ApplyTextLanguage();
+	}
+
+	private void ApplyTextLanguage()
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Invalid comparison between Unknown and I4
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		UseThaiFade = (int)LanguageSystem.Instance.PackageLanguageType.GetValueOrDefault() == 12;
+		UUIText? textComp = TextComp;
+		AActor val = ((textComp != null && ((UnrealObject)textComp).IsValid()) ? ((UActorComponent)TextComp).GetOwner() : null);
+		if (val == null)
+		{
+			return;
+		}
+		TArray<UActorComponent> val2 = val.K2_GetComponentsByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIEffectTextAnimation.StaticClass()));
+		int num = val2.Num();
+		for (int i = 0; i < num; i++)
+		{
+			UActorComponent val3 = val2.Get(i);
+			UUIEffectTextAnimation val4 = (UUIEffectTextAnimation)(object)((val3 is UUIEffectTextAnimation) ? val3 : null);
+			bool flag = val4 != null;
+			if (flag)
+			{
+				bool flag2;
+				switch (((UnrealUObject)val4).GetName())
+				{
+				case "UIEffectTextAnimationRotPosIn":
+				case "UIEffectTextAnimationRotPosOut":
+				case "UIEffectTextAnimationLoop":
+					flag2 = true;
+					break;
+				default:
+					flag2 = false;
+					break;
+				}
+				flag = flag2;
+			}
+			if (flag)
+			{
+				((UUIGeometryModifierBase)val4).SetModifierEnable(!UseThaiFade);
+			}
 		}
 	}
 
@@ -152,6 +204,10 @@ public class PianoSubtitleAnimPlayer
 
 	public void Clear()
 	{
+		if (TextComp != null)
+		{
+			EventSystem.Instance.Remove<string, string>(EEventName.TextLanguageChange, OnTextLanguageChange);
+		}
 		Stop();
 		TweenPlayer.Clear(stopAll: true);
 		ValidSlots.Clear();
@@ -180,11 +236,15 @@ public class PianoSubtitleAnimPlayer
 		{
 		case 0:
 			return null;
+		case 2:
+			if (!UseThaiFade)
+			{
+				eTweenSlot = (isIn ? ETweenSlot.RotateIn : ETweenSlot.RotateOut);
+				break;
+			}
+			goto case 1;
 		case 1:
 			eTweenSlot = ((!isIn) ? ETweenSlot.FadeOut : ETweenSlot.FadeIn);
-			break;
-		case 2:
-			eTweenSlot = (isIn ? ETweenSlot.RotateIn : ETweenSlot.RotateOut);
 			break;
 		default:
 			Log.Instance.Warn((ELogModule)46, (ELogAuthor)117, "字幕入退场效果配置无效，按无动画处理", new ReadOnlySpan<(string, object)>(("Effect", (object)effect)));

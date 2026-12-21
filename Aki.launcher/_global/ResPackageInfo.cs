@@ -1783,6 +1783,11 @@ public class ResPackageInfo : IStaticVariableResetter
 			string text4 = directories.Get(num5);
 			if (!string.Equals(text4, "Base", StringComparison.OrdinalIgnoreCase) && !(text4 == VersionInfo.LatestVersion))
 			{
+				if (VersionInfo is LauncherVersionInfo)
+				{
+					LauncherLog.Instance.Info("保留 Launcher 旧目录，待热更流程完成后清理", ("version", (object)text4));
+					continue;
+				}
 				UKuroLauncherLibrary.DeleteDirectory(text3 + text4);
 				HadDeletion = true;
 			}

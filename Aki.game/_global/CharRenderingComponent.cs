@@ -2929,6 +2929,24 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 		}
 	}
 
+	public bool IsRealTimeShadowEnabled()
+	{
+		if (GetComponent(10) is CharDecalShadow charDecalShadow)
+		{
+			return charDecalShadow.IsRealTimeShadowEnabled;
+		}
+		return false;
+	}
+
+	public bool IsDecalShadowEnabled()
+	{
+		if (GetComponent(10) is CharDecalShadow charDecalShadow)
+		{
+			return charDecalShadow.IsDecalShadowEnabled;
+		}
+		return false;
+	}
+
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public unsafe virtual void DisableAllShadowByDecalShadowComponent()
 	{

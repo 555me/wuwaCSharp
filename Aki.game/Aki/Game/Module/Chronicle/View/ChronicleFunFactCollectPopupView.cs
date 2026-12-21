@@ -226,8 +226,8 @@ public class ChronicleFunFactCollectPopupView(UiViewInfo viewInfo) : UiViewBase(
 
 	private void OnClickBtnConfirm()
 	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		if (FunFactData == null)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		if (FunFactData == null || ChronicleController.CheckMultiDisabled())
 		{
 			return;
 		}

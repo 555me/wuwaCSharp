@@ -98,22 +98,22 @@ public class ItemRewardController : UiControllerBase
 		MapField<int, RewardItemInfoList> val = ((notify != null) ? notify.RewardItems : null);
 		if (val != null)
 		{
-			foreach (KeyValuePair<int, RewardItemInfoList> item in val)
+			foreach (KeyValuePair<int, RewardItemInfoList> item2 in val)
 			{
-				if (item.Key == 0)
+				if (item2.Key == 0)
 				{
 					continue;
 				}
-				RewardItemInfoList value = item.Value;
+				RewardItemInfoList value = item2.Value;
 				RepeatedField<RewardItemInfo> val2 = ((value != null) ? value.ItemList : null);
 				if (val2 == null || val2.Count == 0)
 				{
 					continue;
 				}
 				bool flag = false;
-				foreach (RewardItemInfo item2 in val2)
+				foreach (RewardItemInfo item3 in val2)
 				{
-					if (item2.ItemId == 1)
+					if (item3.ItemId == 1)
 					{
 						flag = true;
 						break;
@@ -160,29 +160,30 @@ public class ItemRewardController : UiControllerBase
 			if (num3 > 0 && num2 > 0)
 			{
 				rewardItemData2.Count = num2;
-				rewardItemDataList.Add(new RewardItemData(1, num3, rewardItemData2.UniqueId, EDropItemType.Activity));
+				RewardItemData item = new RewardItemData(1, num3, rewardItemData2.UniqueId, EDropItemType.Activity, isDailyActivityReward: true);
+				rewardItemDataList.Add(item);
 			}
 		}
 	}
 
 	private void OnItemRewardNotify(ItemRewardNotify notify)
 	{
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0498: Unknown result type (might be due to invalid IL or missing references)
-		//IL_049d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0370: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0372: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0375: Invalid comparison between Unknown and I4
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037a: Invalid comparison between Unknown and I4
-		//IL_0503: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0381: Invalid comparison between Unknown and I4
+		//IL_0383: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0386: Invalid comparison between Unknown and I4
+		//IL_050f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0514: Unknown result type (might be due to invalid IL or missing references)
 		MapField<int, RewardItemInfoList> rewardItems = notify.RewardItems;
 		ICollection<int> keys = rewardItems.Keys;
 		if (rewardItems == null || keys == null)
@@ -190,6 +191,7 @@ public class ItemRewardController : UiControllerBase
 			return;
 		}
 		int reason = notify.Reason;
+		bool isDailyActivityReward = reason == 19600;
 		Nullable val = ((Array.IndexOf(GetRewardViewReasonArray(), reason) >= 0) ? ItemRewardConfig.Instance.GetRewardViewFromSourceConfig(reason) : ((Nullable)null));
 		RewardViewFromSource value;
 		if (val.HasValue)
@@ -220,7 +222,7 @@ public class ItemRewardController : UiControllerBase
 			foreach (RewardItemInfo item4 in val3)
 			{
 				InventoryDefine.EItemDataType itemDataTypeByConfigId = InventoryConfig.Instance.GetItemDataTypeByConfigId(item4.ItemId);
-				RewardItemData item = new RewardItemData(item4.ItemId, item4.Count, item4.IncrId, (EDropItemType)dropItemType);
+				RewardItemData item = new RewardItemData(item4.ItemId, item4.Count, item4.IncrId, (EDropItemType)dropItemType, isDailyActivityReward);
 				if (item4.ItemId == SoarStrengthItemId)
 				{
 					soarStrengthItemCount += item4.Count;
@@ -384,8 +386,8 @@ public class ItemRewardController : UiControllerBase
 
 	public void OnItemObtainNotify(ItemObtainNotify notify, Action<bool?>? callback)
 	{
-		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
 		RepeatedField<RewardItemPackage> rewardItemPackages = notify.RewardItemPackages;
 		if (rewardItemPackages.Count <= 0 || TryShowConsoleExtraPayGiftPreview(notify.Reason, () =>
 		{

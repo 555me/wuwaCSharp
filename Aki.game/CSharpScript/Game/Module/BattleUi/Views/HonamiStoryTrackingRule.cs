@@ -58,7 +58,20 @@ internal class HonamiStoryTrackingRule : TrackingDisplayRuleBase
 			{
 				return a.DataSource - b.DataSource;
 			}
-			return ((a is BehaviorTreeViewShowData { TreeConfigId: var treeConfigId } && treeConfigId == configId) || (b is BehaviorTreeViewShowData { TreeConfigId: var treeConfigId2 } && treeConfigId2 == configId)) ? 1 : (a.ShowPriority - b.ShowPriority);
+			if (configId.HasValue)
+			{
+				bool flag = a is BehaviorTreeViewShowData behaviorTreeViewShowData && behaviorTreeViewShowData.TreeConfigId == configId.Value;
+				bool flag2 = b is BehaviorTreeViewShowData behaviorTreeViewShowData2 && behaviorTreeViewShowData2.TreeConfigId == configId.Value;
+				if (flag != flag2)
+				{
+					if (!flag)
+					{
+						return -1;
+					}
+					return 1;
+				}
+			}
+			return a.ShowPriority - b.ShowPriority;
 		});
 	}
 }

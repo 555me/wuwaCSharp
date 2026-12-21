@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Module.Battle;
+using CSharpScript.Game.Module.SkillButtonUi;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -19,6 +20,19 @@ public class TsBattleUiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 
 		[FieldOffset(8)]
 		public FString __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __IsGamePadPressCombineButton_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int dataType;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public bool __Result;
 	}
 
 	public const string __ObjectPath = "/Game/Aki/TypeScript/Game/NewWorld/Character/Common/Blueprint/Utils/TsBattleUiBlueprintFunctionLibrary.TsBattleUiBlueprintFunctionLibrary_C";
@@ -47,6 +61,12 @@ public class TsBattleUiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 			}
 		}
 		return text;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool IsGamePadPressCombineButton(int dataType)
+	{
+		return SkillButtonUiModel.Instance.GetGamepadDataByType((ESkillButtonGamepadDataType)dataType)?.GetIsPressCombineButton() ?? false;
 	}
 
 	public static UClassStackOnlyPtr StaticClass()
@@ -85,5 +105,10 @@ public class TsBattleUiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 	protected unsafe static void __CPPCALL_GetBattleScoreStr_Implementation(__GetBattleScoreStr_FunctionParams* __Params)
 	{
 		FString.CopyFrom((void*)(&__Params->__Result), GetBattleScoreStr());
+	}
+
+	protected unsafe static void __CPPCALL_IsGamePadPressCombineButton_Implementation(__IsGamePadPressCombineButton_FunctionParams* __Params)
+	{
+		__Params->__Result = IsGamePadPressCombineButton(__Params->dataType);
 	}
 }

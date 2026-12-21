@@ -22,7 +22,196 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__47 : IAsyncStateMachine
+	private struct _003CCloseMeInternalAsync_003Ed__85 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public VideoView _003C_003E4__this;
+
+		private bool? _003CbRemain_003E5__2;
+
+		private bool _003CneedWaitNextFrame_003E5__3;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0271: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0203: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020d: Expected Obj, but got Unknown
+			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0226: Expected Obj, but got Unknown
+			//IL_022e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0233: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0251: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			VideoView videoView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_01e8;
+				}
+				if (num == 1)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0288;
+				}
+				UniTask val2;
+				if (!videoView.IsClosingInternal)
+				{
+					videoView.IsClosingInternal = true;
+					IVideoParamHub videoParamHub = videoView.OpenParam as IVideoParamHub;
+					_003CbRemain_003E5__2 = videoParamHub?.RemainViewWhenEnd;
+					Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "开始关闭VideoView", new ReadOnlySpan<(string, object)>(("bRemain", (object)_003CbRemain_003E5__2)));
+					if (videoView.PlayStateTimeCheckHandle != null)
+					{
+						Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除TimeTimer", default(ReadOnlySpan<(string, object)>));
+						videoView.PlayStateTimeCheckHandle.Remove();
+						videoView.PlayStateTimeCheckHandle = null;
+					}
+					if (videoView.PlayStateFrameCheckHandle != null)
+					{
+						Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除FrameTimer", default(ReadOnlySpan<(string, object)>));
+						videoView.PlayStateFrameCheckHandle.Remove();
+						videoView.PlayStateFrameCheckHandle = null;
+					}
+					if (videoView.PlayLerpHandle != null)
+					{
+						videoView.PlayLerpHandle.Remove();
+						videoView.PlayLerpHandle = null;
+					}
+					if (_003CbRemain_003E5__2 != true && videoView.TryGetEndFadeInScreenType(videoParamHub, out var screenType))
+					{
+						videoView.RunningState = false;
+						PlotModel.Instance.IsFadeIn = true;
+						PlotModel.Instance.BlackScreenType = EBlackScreenType.Ui;
+						_003CneedWaitNextFrame_003E5__3 = !videoView.HasSeamlessReleasedTimeDilation;
+						val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.Common, ELoadingPerform.CameraFade, "VideoView_OpenBlackScreen", 0, screenType);
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseMeInternalAsync_003Ed__85>(ref val, ref this);
+							return;
+						}
+						goto IL_01e8;
+					}
+					goto IL_02a4;
+				}
+				goto end_IL_000e;
+				IL_0288:
+				val.GetResult();
+				goto IL_028f;
+				IL_01e8:
+				val.GetResult();
+				if (_003CneedWaitNextFrame_003E5__3)
+				{
+					UniTaskCompletionSource nextFrameTcs = new UniTaskCompletionSource();
+					TimerSystem.RealTimeInstance.Next((TTimerAction)((float _) =>
+					{
+						nextFrameTcs.TrySetResult();
+					}), (Stat)null, (string)null);
+					val2 = nextFrameTcs.Task;
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseMeInternalAsync_003Ed__85>(ref val, ref this);
+						return;
+					}
+					goto IL_0288;
+				}
+				goto IL_028f;
+				IL_02a4:
+				if (!videoView.HasTriggerBlendOut)
+				{
+					videoView.RenderSetup(isApply: false);
+					videoView.TryExecuteBlendAnim();
+				}
+				videoView.SetBackgroundColorOut();
+				if (_003CbRemain_003E5__2 == true)
+				{
+					videoView.CleanVideo();
+					videoView.IsNoPauseSeqTransition = false;
+					VideoLauncher.RemoveNoPauseSeqWaitTag();
+					videoView.ReleaseSeamlessEndTimeDilationTag();
+					((videoView.OpenParam as IVideoParamHub)?.VideoCloseCb)?.Invoke();
+				}
+				else
+				{
+					if (!videoView.IsViewClosed)
+					{
+						videoView.CloseMe();
+					}
+					videoView.IsViewClosed = true;
+					LevelLoadingController.Instance.CloseLoading(ELoadingReason.CG);
+				}
+				goto end_IL_000e;
+				IL_028f:
+				if (!videoView.IsDestroyOrDestroying && !videoView.IsViewClosed)
+				{
+					goto IL_02a4;
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnBeforeStartAsync_003Ed__48 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -66,7 +255,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__48>(ref val, ref this);
 						return;
 					}
 					goto IL_008d;
@@ -116,7 +305,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingCloseSequenceAsync_003Ed__55 : IAsyncStateMachine
+	private struct _003COnPlayingCloseSequenceAsync_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -164,7 +353,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__56>(ref val, ref this);
 						return;
 					}
 					goto IL_00c1;
@@ -205,7 +394,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingStartSequenceAsync_003Ed__51 : IAsyncStateMachine
+	private struct _003COnPlayingStartSequenceAsync_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -258,7 +447,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__52>(ref val, ref this);
 						return;
 					}
 					goto IL_00c1;
@@ -299,7 +488,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrepareVisualResourcesAsync_003Ed__60 : IAsyncStateMachine
+	private struct _003CPrepareVisualResourcesAsync_003Ed__61 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -362,7 +551,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__60>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__61>(ref val, ref this);
 						return;
 					}
 				}
@@ -383,7 +572,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__60>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__61>(ref val, ref this);
 					return;
 				}
 				goto IL_0147;
@@ -451,6 +640,8 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private bool HasHandledVideoEnd;
 
 	private bool IsViewClosed = true;
+
+	private bool IsClosingInternal;
 
 	private List<VideoSubtitle>? CaptionDataList;
 
@@ -541,17 +732,17 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__47))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__48))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__47 obj = default;
+		_003COnBeforeStartAsync_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -592,17 +783,17 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__51))]
+	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__52))]
 	protected override UniTask OnPlayingStartSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingStartSequenceAsync_003Ed__51 obj = default;
+		_003COnPlayingStartSequenceAsync_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -639,17 +830,17 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		BackgroundColor = null;
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__55))]
+	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__56))]
 	protected override UniTask OnPlayingCloseSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingCloseSequenceAsync_003Ed__55 obj = default;
+		_003COnPlayingCloseSequenceAsync_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -699,18 +890,18 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrepareVisualResourcesAsync_003Ed__60))]
+	[AsyncStateMachine(typeof(_003CPrepareVisualResourcesAsync_003Ed__61))]
 	private UniTask PrepareVisualResourcesAsync(IVideoParamHub? param)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrepareVisualResourcesAsync_003Ed__60 obj = default;
+		_003CPrepareVisualResourcesAsync_003Ed__61 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.param = param;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrepareVisualResourcesAsync_003Ed__60>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrepareVisualResourcesAsync_003Ed__61>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -890,6 +1081,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		CurrentQte.Clear();
 		HasTriggerBlendOut = false;
 		HasHandledVideoEnd = false;
+		IsClosingInternal = false;
 		RemoveSeamlessEndDelayHandle();
 	}
 
@@ -1128,48 +1320,61 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void CloseMeInternal()
 	{
-		bool? remainViewWhenEnd = (OpenParam as IVideoParamHub).RemainViewWhenEnd;
-		Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "开始关闭VideoView", new ReadOnlySpan<(string, object)>(("bRemain", (object)remainViewWhenEnd)));
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		UniTaskExtensions.Forget(CloseMeInternalAsync());
+	}
+
+	[AsyncStateMachine(typeof(_003CCloseMeInternalAsync_003Ed__85))]
+	private UniTask CloseMeInternalAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CCloseMeInternalAsync_003Ed__85 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCloseMeInternalAsync_003Ed__85>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private bool TryGetEndFadeInScreenType(IVideoParamHub? param, out EFadeInScreenShowType screenType)
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Expected I4, but got Unknown
+		screenType = (EFadeInScreenShowType)1;
 		if (!HasTriggerBlendOut)
 		{
-			RenderSetup(isApply: false);
-			TryExecuteBlendAnim();
-		}
-		if (PlayStateTimeCheckHandle != null)
-		{
-			Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除TimeTimer", default(ReadOnlySpan<(string, object)>));
-			PlayStateTimeCheckHandle.Remove();
-			PlayStateTimeCheckHandle = null;
-		}
-		if (PlayStateFrameCheckHandle != null)
-		{
-			Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除FrameTimer", default(ReadOnlySpan<(string, object)>));
-			PlayStateFrameCheckHandle.Remove();
-			PlayStateFrameCheckHandle = null;
-		}
-		if (PlayLerpHandle != null)
-		{
-			PlayLerpHandle.Remove();
-			PlayLerpHandle = null;
-		}
-		SetBackgroundColorOut();
-		if (remainViewWhenEnd == true)
-		{
-			CleanVideo();
-			IsNoPauseSeqTransition = false;
-			VideoLauncher.RemoveNoPauseSeqWaitTag();
-			ReleaseSeamlessEndTimeDilationTag();
-			((OpenParam as IVideoParamHub)?.VideoCloseCb)?.Invoke();
-		}
-		else
-		{
-			if (!IsViewClosed)
+			FlowContext? currentContext = FlowController.Instance.GetCurrentContext();
+			if (currentContext == null || !currentContext.IsBackground)
 			{
-				CloseMe();
+				object obj;
+				if (param == null)
+				{
+					obj = null;
+				}
+				else
+				{
+					IPlayMovieEndFadeInScreen? endFadeInScreen = param.EndFadeInScreen;
+					obj = ((endFadeInScreen != null) ? endFadeInScreen.FadeInConfig : null);
+				}
+				IPlayMovieEndFadeInScreenBlack val = (IPlayMovieEndFadeInScreenBlack)obj;
+				if (val == null)
+				{
+					return false;
+				}
+				if ((int)((IPlayMovieEndFadeInScreenBase)val).Type == 0)
+				{
+					screenType = (EFadeInScreenShowType)(int)val.ScreenType;
+					return true;
+				}
+				Log.Instance.Error((ELogModule)136, (ELogAuthor)119, "PlayMovie EndFadeInScreen 配置类型不支持", new ReadOnlySpan<(string, object)>(("type", (object)((IPlayMovieEndFadeInScreenBase)val).Type)));
+				return false;
 			}
-			IsViewClosed = true;
-			LevelLoadingController.Instance.CloseLoading(ELoadingReason.CG);
 		}
+		return false;
 	}
 
 	private void HandleVideoEnd(string source, float? playTime = null)

@@ -9,13 +9,32 @@ namespace CSharpScript.Game.Module.Area;
 
 public class AreaFunctionDispatcher
 {
-	private IReadOnlyList<int> CurFunctionIds = new List<int>();
+	private sealed class ActiveFunctionEntry
+	{
+		public int FunctionId;
 
-	private readonly List<IAreaFunctionInstance> Instances = new List<IAreaFunctionInstance>();
+		public EAreaFunctionType Type;
+
+		public required IAreaFunctionInstance Instance;
+	}
+
+	private readonly List<int> CurFunctionIds = new List<int>();
+
+	private readonly List<ActiveFunctionEntry> ActiveEntries = new List<ActiveFunctionEntry>();
+
+	private readonly Dictionary<int, ActiveFunctionEntry> ActiveEntryMap = new Dictionary<int, ActiveFunctionEntry>();
+
+	private readonly List<int> TempExpandedAreaIds = new List<int>();
 
 	private bool Enabled = true;
 
+	private bool IsWorldActive;
+
+	private bool HasSyncedActiveInstances;
+
 	private int PendingAreaRequests;
+
+	private int RequestGeneration;
 
 	public void Init()
 	{
@@ -25,24 +44,20 @@ public class AreaFunctionDispatcher
 	public void Destroy()
 	{
 		RemoveEventListener();
+		IsWorldActive = false;
 		DisableForAreaInternal("Destroy");
-		CurFunctionIds = new List<int>();
-		if (PendingAreaRequests > 0)
-		{
-			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AreaFunctionDispatcher.Destroy] 销毁时仍有未完成的 EnterArea 请求,可能是断线或场景切换导致,强制清零", new ReadOnlySpan<(string, object)>(("count", (object)PendingAreaRequests)));
-		}
-		PendingAreaRequests = 0;
+		CurFunctionIds.Clear();
+		ResetPendingAreaRequests("Destroy");
 	}
 
 	public void OnTick(double delta)
 	{
-		if (PendingAreaRequests > 0)
+		if (PendingAreaRequests <= 0)
 		{
-			return;
-		}
-		foreach (IAreaFunctionInstance instance in Instances)
-		{
-			instance.OnTick(delta);
+			for (int i = 0; i < ActiveEntries.Count; i++)
+			{
+				ActiveEntries[i].Instance.OnTick(delta);
+			}
 		}
 	}
 
@@ -55,10 +70,28 @@ public class AreaFunctionDispatcher
 			{
 				DisableForAreaInternal(reason);
 			}
-			else if (CurFunctionIds.Count > 0)
+			else if (IsWorldActive && CurFunctionIds.Count > 0)
 			{
-				EnableForArea(CurFunctionIds);
+				SyncInstancesWithFunctionIds(CurFunctionIds, reason);
 			}
+		}
+	}
+
+	public int BeginPendingAreaRequest()
+	{
+		if (!IsWorldActive)
+		{
+			return -1;
+		}
+		PendingAreaRequests++;
+		return RequestGeneration;
+	}
+
+	public void EndPendingAreaRequest(int generation)
+	{
+		if (generation >= 0 && generation == RequestGeneration)
+		{
+			DecrementPendingAreaRequest();
 		}
 	}
 
@@ -79,6 +112,20 @@ public class AreaFunctionDispatcher
 		}
 	}
 
+	private void ResetPendingAreaRequests(string reason)
+	{
+		if (PendingAreaRequests > 0)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("reason", reason);
+			buffer[1] = ("count", PendingAreaRequests);
+			instance.Warn((ELogModule)137, (ELogAuthor)101, "[AreaFunctionDispatcher.ResetPendingAreaRequests] 存在未完成的 EnterArea 请求，强制清零并推进代次", (ReadOnlySpan<(string, object)>)buffer);
+		}
+		PendingAreaRequests = 0;
+		RequestGeneration++;
+	}
+
 	private void AddEventListener()
 	{
 		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
@@ -91,186 +138,236 @@ public class AreaFunctionDispatcher
 		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Remove(EEventName.ClearWorld, (Action)OnClearWorld);
 		EventSystem.Instance.Remove(EEventName.ChangeModeFinish, (Action)OnChangeModeFinish);
-	}
-
-	private void OnWorldDone()
-	{
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		if (!EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeArea))
-		{
-			EventSystem.Instance.Add<int?, int>(EEventName.ChangeArea, OnChangeArea);
-		}
-		Nullable val = AreaModel.Instance?.AreaInfo;
-		if (val.HasValue)
-		{
-			Area value = val.Value;
-			OnChangeArea(null, value.AreaId);
-		}
-	}
-
-	private void OnClearWorld()
-	{
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		if (EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeArea))
 		{
 			EventSystem.Instance.Remove<int?, int>(EEventName.ChangeArea, OnChangeArea);
 		}
-		Nullable val = AreaModel.Instance?.AreaInfo;
-		if (val.HasValue)
+	}
+
+	private void OnWorldDone()
+	{
+		IsWorldActive = true;
+		if (!EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeArea))
 		{
-			Area value = val.Value;
-			OnChangeArea(value.AreaId, 0);
+			EventSystem.Instance.Add<int?, int>(EEventName.ChangeArea, OnChangeArea);
 		}
+		RefreshActiveAreas("WorldDone");
+	}
+
+	private void OnClearWorld()
+	{
+		if (EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeArea))
+		{
+			EventSystem.Instance.Remove<int?, int>(EEventName.ChangeArea, OnChangeArea);
+		}
+		IsWorldActive = false;
+		ResetPendingAreaRequests("ClearWorld");
+		CurFunctionIds.Clear();
+		DisableForAreaInternal("ClearWorld");
 	}
 
 	private void OnChangeModeFinish()
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		Nullable val = AreaModel.Instance?.AreaInfo;
-		if (val.HasValue)
+		if (IsWorldActive)
 		{
-			Area value = val.Value;
-			OnChangeArea(null, value.AreaId);
+			RefreshActiveAreas("ChangeModeFinish");
 		}
 	}
 
 	private void OnChangeArea(int? preAreaId, int curAreaId)
 	{
-		IReadOnlyList<int> readOnlyList = PickFunctionIdsByAreaChain(curAreaId);
-		if (IdsEqual(readOnlyList, CurFunctionIds))
+		RefreshActiveAreas("ChangeArea");
+	}
+
+	public void RefreshActiveAreas(string reason)
+	{
+		if (!IsWorldActive || AreaModel.Instance == null)
 		{
 			return;
 		}
-		CurFunctionIds = readOnlyList;
+		AreaModel.Instance.GetExpandedActiveAreaIds(TempExpandedAreaIds);
+		List<int> list = PickFunctionIdsByExpandedAreas(TempExpandedAreaIds);
+		if (IdsEqualOrdered(list, CurFunctionIds) && (!Enabled || HasSyncedActiveInstances || list.Count == 0))
+		{
+			return;
+		}
+		CurFunctionIds.Clear();
+		CurFunctionIds.AddRange(list);
 		if (Enabled)
 		{
-			if (readOnlyList.Count == 0)
+			if (list.Count == 0)
 			{
 				DisableForAreaInternal("LeaveArea");
 			}
 			else
 			{
-				EnableForArea(readOnlyList);
+				SyncInstancesWithFunctionIds(list, reason);
 			}
 		}
 	}
 
-	private void EnableForArea(IReadOnlyList<int> functionIds)
+	private void SyncInstancesWithFunctionIds(IReadOnlyList<int> functionIds, string reason)
 	{
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		DisableForAreaInternal("EnableForArea.Reset");
-		HashSet<EAreaFunctionType> hashSet = new HashSet<EAreaFunctionType>();
-		foreach (int functionId in functionIds)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0292: Unknown result type (might be due to invalid IL or missing references)
+		List<(int, IAreaFunction)> list = new List<(int, IAreaFunction)>();
+		HashSet<int> hashSet = new HashSet<int>();
+		HashSet<EAreaFunctionType> hashSet2 = new HashSet<EAreaFunctionType>();
+		for (int i = 0; i < functionIds.Count; i++)
 		{
-			IAreaFunction val = AreaConfig.Instance?.GetAreaFunction(functionId);
+			int num = functionIds[i];
+			IAreaFunction val = AreaConfig.Instance?.GetAreaFunction(num);
 			if (val == null)
 			{
-				Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "区域功能配置缺失", new ReadOnlySpan<(string, object)>(("id", (object)functionId)));
+				Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "区域功能配置缺失", new ReadOnlySpan<(string, object)>(("id", (object)num)));
 				continue;
 			}
 			EAreaFunctionType type = val.Data.Type;
-			if (hashSet.Contains(type))
+			if (!hashSet2.Add(type))
 			{
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("type", ((object)type/*cast due to constrained. prefix*/).ToString());
-				buffer[1] = ("skipped", functionId);
+				buffer[1] = ("skipped", num);
 				instance.Warn((ELogModule)137, (ELogAuthor)101, "同 Type 多份功能,只保留首个", (ReadOnlySpan<(string, object)>)buffer);
+			}
+			else
+			{
+				list.Add((num, val));
+				hashSet.Add(num);
+			}
+		}
+		List<ActiveFunctionEntry> list2 = null;
+		for (int num2 = ActiveEntries.Count - 1; num2 >= 0; num2--)
+		{
+			ActiveFunctionEntry activeFunctionEntry = ActiveEntries[num2];
+			if (!hashSet.Contains(activeFunctionEntry.FunctionId))
+			{
+				ActiveEntryMap.Remove(activeFunctionEntry.FunctionId);
+				ActiveEntries.RemoveAt(num2);
+				if (list2 == null)
+				{
+					list2 = new List<ActiveFunctionEntry>();
+				}
+				list2.Add(activeFunctionEntry);
+			}
+		}
+		if (list2 != null)
+		{
+			for (int j = 0; j < list2.Count; j++)
+			{
+				list2[j].Instance.OnLeave(reason);
+			}
+		}
+		for (int k = 0; k < list.Count; k++)
+		{
+			var (num3, val2) = list[k];
+			if (ActiveEntryMap.ContainsKey(num3))
+			{
 				continue;
 			}
-			IAreaFunctionHandler functionHandler = AreaFunctionRegistry.GetFunctionHandler(type);
+			EAreaFunctionType type2 = val2.Data.Type;
+			IAreaFunctionHandler functionHandler = AreaFunctionRegistry.GetFunctionHandler(type2);
 			if (functionHandler == null)
 			{
 				Log instance2 = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-				buffer2[0] = ("type", type);
-				buffer2[1] = ("id", functionId);
+				buffer2[0] = ("type", type2);
+				buffer2[1] = ("id", num3);
 				instance2.Warn((ELogModule)137, (ELogAuthor)101, "未注册的 Type,跳过", (ReadOnlySpan<(string, object)>)buffer2);
 				continue;
 			}
-			IAreaFunctionInstance areaFunctionInstance = functionHandler.Create(val.Data, val.Id);
+			IAreaFunctionInstance areaFunctionInstance = functionHandler.Create(val2.Data, val2.Id);
 			if (areaFunctionInstance != null)
 			{
+				ActiveFunctionEntry activeFunctionEntry2 = new ActiveFunctionEntry
+				{
+					FunctionId = num3,
+					Type = type2,
+					Instance = areaFunctionInstance
+				};
+				ActiveEntries.Add(activeFunctionEntry2);
+				ActiveEntryMap[num3] = activeFunctionEntry2;
 				areaFunctionInstance.OnEnter();
-				hashSet.Add(type);
-				Instances.Add(areaFunctionInstance);
 			}
 		}
+		HasSyncedActiveInstances = true;
 	}
 
 	private void DisableForAreaInternal(string reason)
 	{
-		for (int num = Instances.Count - 1; num >= 0; num--)
+		HasSyncedActiveInstances = false;
+		if (ActiveEntries.Count == 0)
 		{
-			Instances[num].OnLeave(reason);
+			ActiveEntryMap.Clear();
+			return;
 		}
-		Instances.Clear();
+		List<ActiveFunctionEntry> list = new List<ActiveFunctionEntry>(ActiveEntries);
+		ActiveEntries.Clear();
+		ActiveEntryMap.Clear();
+		for (int num = list.Count - 1; num >= 0; num--)
+		{
+			list[num].Instance.OnLeave(reason);
+		}
 	}
 
-	private IReadOnlyList<int> PickFunctionIdsByAreaChain(int curAreaId)
+	private List<int> PickFunctionIdsByExpandedAreas(IReadOnlyList<int> expandedAreaIds)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 		Dictionary<int, int> dictionary = new Dictionary<int, int>();
-		int num = curAreaId;
-		while (num != 0)
+		List<int> list = new List<int>();
+		AreaConfig instance = AreaConfig.Instance;
+		if (instance != null)
 		{
-			Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(num);
-			Area val;
-			if (areaInfo.HasValue)
+			for (int i = 0; i < expandedAreaIds.Count; i++)
 			{
-				val = areaInfo.GetValueOrDefault();
-				if (val.FunctionIDsLength > 0)
+				Nullable areaInfo = instance.GetAreaInfo(expandedAreaIds[i]);
+				if (!areaInfo.HasValue)
 				{
-					val = areaInfo.Value;
-					foreach (DicIntInt item in val.FunctionIDsIter())
+					continue;
+				}
+				Area val = areaInfo.GetValueOrDefault();
+				if (val.FunctionIDsLength <= 0)
+				{
+					continue;
+				}
+				val = areaInfo.Value;
+				foreach (DicIntInt item in val.FunctionIDsIter())
+				{
+					DicIntInt current = item;
+					if (!dictionary.ContainsKey(current.Key))
 					{
-						DicIntInt current = item;
-						if (!dictionary.ContainsKey(current.Key))
-						{
-							dictionary.Add(current.Key, current.Value);
-						}
+						dictionary.Add(current.Key, current.Value);
+						list.Add(current.Key);
 					}
 				}
 			}
-			int num2;
-			if (!areaInfo.HasValue)
-			{
-				num2 = 0;
-			}
-			else
-			{
-				val = areaInfo.GetValueOrDefault();
-				num2 = val.Father;
-			}
-			num = num2;
 		}
-		List<int> list = new List<int>();
-		foreach (KeyValuePair<int, int> item2 in dictionary)
+		List<int> list2 = new List<int>();
+		for (int j = 0; j < list.Count; j++)
 		{
-			if (item2.Value == 1)
+			int num = list[j];
+			if (dictionary[num] == 1)
 			{
-				list.Add(item2.Key);
+				list2.Add(num);
 			}
 		}
-		return list;
+		return list2;
 	}
 
-	private bool IdsEqual(IReadOnlyList<int> a, IReadOnlyList<int> b)
+	private bool IdsEqualOrdered(IReadOnlyList<int> a, IReadOnlyList<int> b)
 	{
 		if (a.Count != b.Count)
 		{

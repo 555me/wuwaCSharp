@@ -56,4 +56,6 @@ public class MarkDefine
 	};
 
 	public const int HONAMI_SCAN_MARK_ITEM_ID = 157012;
+
+	public const float MARK_HIDE_ANCHOR_OFFSET_X = 500000f;
 }

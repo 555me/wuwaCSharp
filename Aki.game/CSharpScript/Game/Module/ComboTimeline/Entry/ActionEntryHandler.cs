@@ -56,7 +56,7 @@ public class ActionEntryHandler : IComboTimelineEntryHandler, IComboTimelineRepl
 		IShowTimelineActionOptionBase actionData = val.ActionData;
 		if (actionData == null)
 		{
-			return EComboTimelineApplyResult.Invalid;
+			return EComboTimelineApplyResult.NoOp;
 		}
 		ComboTimelineActionDefinition action = ComboTimelineDefinitionRegistry.GetAction(actionData.Type);
 		if (action == null)
@@ -83,31 +83,30 @@ public class ActionEntryHandler : IComboTimelineEntryHandler, IComboTimelineRepl
 		Nullable value = ((actionData != null) ? new Nullable(actionData.Type) : ((Nullable)null));
 		if (!value.HasValue)
 		{
-			return "未知操作(缺少 ActionData)";
+			return "空操作";
 		}
 		return ComboTimelineDefinitionRegistry.GetAction(value.Value)?.Handler.Describe(val) ?? $"未知操作(ActionType={value})";
 	}
 
 	public void PrepareReplayOperation(IShowTimelineBase entry, ComboTimelineReplayOperation operation)
 	{
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		IShowTimelineAction val = (IShowTimelineAction)(object)((entry is IShowTimelineAction) ? entry : null);
 		if (val == null)
 		{
 			throw new InvalidOperationException("操作条目的物理类型非法");
 		}
 		IShowTimelineActionOptionBase actionData = val.ActionData;
-		if (actionData == null)
+		if (actionData != null)
 		{
-			throw new InvalidOperationException("时间线操作缺少 ActionData");
+			ComboTimelineActionDefinition? comboTimelineActionDefinition = ComboTimelineDefinitionRegistry.GetAction(actionData.Type) ?? throw new InvalidOperationException($"时间线操作没有注册定义:{actionData.Type}");
+			if (!comboTimelineActionDefinition.DataType.IsInstanceOfType(actionData))
+			{
+				throw new InvalidOperationException($"时间线操作类型不匹配:Type={actionData.Type},Actual={((object)actionData).GetType()}");
+			}
+			comboTimelineActionDefinition.Handler.PrepareReplayOperation(val, operation);
 		}
-		ComboTimelineActionDefinition? comboTimelineActionDefinition = ComboTimelineDefinitionRegistry.GetAction(actionData.Type) ?? throw new InvalidOperationException($"时间线操作没有注册定义:{actionData.Type}");
-		if (!comboTimelineActionDefinition.DataType.IsInstanceOfType(actionData))
-		{
-			throw new InvalidOperationException($"时间线操作类型不匹配:Type={actionData.Type},Actual={((object)actionData).GetType()}");
-		}
-		comboTimelineActionDefinition.Handler.PrepareReplayOperation(val, operation);
 	}
 }

@@ -17,6 +17,8 @@ public class QuestTreeChangeRegionItem : UiPanelBase
 
 	public Action? OnClick;
 
+	private UUITextureTransitionComponent? IconTextureTransition;
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 3;
@@ -39,14 +41,33 @@ public class QuestTreeChangeRegionItem : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
+	protected override void OnStart()
+	{
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		UActorComponent componentByClass = ((UActorComponent)GetTexture(1)).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUITextureTransitionComponent.StaticClass()));
+		IconTextureTransition = (UUITextureTransitionComponent?)(object)((componentByClass is UUITextureTransitionComponent) ? componentByClass : null);
+	}
+
 	public void Refresh(ChronicleZoneData zoneData)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		UUITexture iconTexture = GetTexture(1);
 		WanderingTrailsZone zoneConfig = zoneData.ZoneConfig;
-		SetTextureByPath(zoneConfig.ZoneIcon, GetTexture(1));
+		SetTextureByPath(zoneConfig.ZoneIcon, iconTexture, null, (bool success) =>
+		{
+			if (success)
+			{
+				UUITextureTransitionComponent? iconTextureTransition = IconTextureTransition;
+				if (iconTextureTransition != null)
+				{
+					iconTextureTransition.SetAllStateTexture(((UUITextureBase)iconTexture).GetTexture());
+				}
+			}
+		});
 		LguiUtil instance = LguiUtil.Instance;
 		UUIText? text = GetText(2);
 		zoneConfig = zoneData.ZoneConfig;

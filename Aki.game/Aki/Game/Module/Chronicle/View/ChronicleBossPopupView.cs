@@ -285,9 +285,9 @@ public class ChronicleBossPopupView : UiViewBase
 
 	private void OnClickBtnConfirm()
 	{
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		if (BossData == null)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		if (BossData == null || ChronicleController.CheckMultiDisabled())
 		{
 			return;
 		}

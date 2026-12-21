@@ -372,17 +372,28 @@ public class FishingRoleTechView : UiTabViewBase
 					uiAnimController.Play("", -1, false);
 				}
 			}
-			foreach (FishingRoleTechItem item in RoleTechNodeLayout?.GetLayoutItemList())
-			{
-				if ((TargetNodeId != 0 && item.Node == CurrentNode) || item.Node?.ConfigId == TargetNodeId)
-				{
-					TargetNodeId = 0;
-					item.SelectToggle();
-					return;
-				}
-			}
-			RoleTechNodeLayout?.GetLayoutItemByIndex(0)?.SelectToggle();
+			RefreshRoleTechSelect();
 		});
+	}
+
+	private void RefreshRoleTechSelect()
+	{
+		List<FishingRoleTechItem> list = RoleTechNodeLayout?.GetLayoutItemList();
+		if (list == null || list.Count == 0)
+		{
+			return;
+		}
+		FishingRoleTechItem fishingRoleTechItem = null;
+		foreach (FishingRoleTechItem item in list)
+		{
+			item.SetSelectState(isSelect: false);
+			if (fishingRoleTechItem == null && item.Node != null && (item.Node == CurrentNode || (TargetNodeId != 0 && item.Node.ConfigId == TargetNodeId)))
+			{
+				fishingRoleTechItem = item;
+				TargetNodeId = 0;
+			}
+		}
+		(fishingRoleTechItem ?? list[0]).SelectToggle();
 	}
 
 	private void OnClickRightToggle(UUIExtendToggle toggle)

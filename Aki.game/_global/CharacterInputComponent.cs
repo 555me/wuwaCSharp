@@ -1073,6 +1073,14 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			{
 				num = gamepadData.GetInputAxis(in EInputAxis.MoveRight) * gamepadData.ControlCameraByMoveAxisScale;
 				num2 = (0f - gamepadData.GetInputAxis(in EInputAxis.MoveForward)) * gamepadData.ControlCameraByMoveAxisScale;
+				if (gamepadData.ControlCameraByMoveAxisXUseRevert)
+				{
+					num *= -1f;
+				}
+				if (gamepadData.ControlCameraByMoveAxisYUseRevert)
+				{
+					num2 *= -1f;
+				}
 			}
 		}
 		return (num, num2);

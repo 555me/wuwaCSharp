@@ -363,7 +363,7 @@ public class ActivityMechaSyncSubView : ActivitySubViewBase
 
 	private void RefreshEnterButtonRedDot()
 	{
-		GeneralActivityInfo?.SetFunctionRedDotVisible(ActivityData?.HasAnyNewLevelRedDot() ?? false);
+		GeneralActivityInfo?.SetFunctionRedDotVisible(ActivityData?.HasUnseenLevelRedDot() ?? false);
 	}
 
 	private void OnRedDotRefresh(int activityId)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using Aki.Config;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -13,8 +14,6 @@ public class MechaDiyPresetMechaAvatarItem : UiPanelBase
 		BannerTexture,
 		MechaAvatarTexture
 	}
-
-	private const string PLACE_MECHA_AVATAR_PATH = "/Game/Aki/UI/UIEditor/UiMecha/Image/MechaDIY/MechaAvatar/T_MechaAvatar_01.T_MechaAvatar_01";
 
 	protected override void OnRegisterComponent()
 	{
@@ -40,6 +39,20 @@ public class MechaDiyPresetMechaAvatarItem : UiPanelBase
 
 	public void Refresh(int modelId)
 	{
-		TrySetTextureByPath("/Game/Aki/UI/UIEditor/UiMecha/Image/MechaDIY/MechaAvatar/T_MechaAvatar_01.T_MechaAvatar_01", GetTexture(3));
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		Nullable mechaModelConfig = MechaSystemConfig.Instance.GetMechaModelConfig(modelId);
+		object obj;
+		if (!mechaModelConfig.HasValue)
+		{
+			obj = null;
+		}
+		else
+		{
+			MechaModel valueOrDefault = mechaModelConfig.GetValueOrDefault();
+			obj = valueOrDefault.ModelSprite;
+		}
+		string path = (string)obj;
+		TrySetTextureByPath(path, GetTexture(3));
 	}
 }

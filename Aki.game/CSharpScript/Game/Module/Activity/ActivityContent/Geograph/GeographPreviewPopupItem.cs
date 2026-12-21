@@ -20,35 +20,35 @@ public sealed class GeographPreviewPopupItem : UiPanelBase
 
 	protected override void OnStart()
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		UUIItem? blurHost = BlurHost;
-		object obj;
-		if (blurHost == null)
-		{
-			obj = null;
-		}
-		else
-		{
-			AActor owner = ((UActorComponent)blurHost).GetOwner();
-			obj = ((owner != null) ? owner.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null);
-		}
-		UiBlur = obj as TsUiBlur;
+		AActor val = ((blurHost != null) ? ((UActorComponent)blurHost).GetOwner() : null);
+		UiBlur = ((val != null) ? val.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
 		if (UiBlur != null)
 		{
-			UiBlur.ApplyItem = BlurHost;
+			UiBlur.OverrideItem = val;
 		}
 	}
 
 	protected override void OnAfterShow()
 	{
-		UiBlur?.SetEnableUiBlur(value: true);
+		SetUiBlurEnabled(enabled: true);
 		OnVisibleChanged?.Invoke(obj: true);
 	}
 
 	protected override void OnAfterHide()
 	{
-		UiBlur?.SetEnableUiBlur(value: false);
+		SetUiBlurEnabled(enabled: false);
 		OnVisibleChanged?.Invoke(obj: false);
+	}
+
+	private void SetUiBlurEnabled(bool enabled)
+	{
+		if (UiBlur != null)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			UiBlurLogic.Instance.RefreshUiBlur();
+		}
 	}
 }

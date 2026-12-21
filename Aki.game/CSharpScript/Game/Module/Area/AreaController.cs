@@ -30,6 +30,8 @@ public class AreaController : UiControllerBase
 
 	private bool IsTeleporting;
 
+	private int OverlapGeneration;
+
 	private static AreaController? _Instance;
 
 	public bool IsEnterAreaFunctionEnabled => EnterAreaFunctionEnabled;
@@ -119,20 +121,43 @@ public class AreaController : UiControllerBase
 	protected override void OnAddEvents()
 	{
 		EventSystem.Instance.Add<IReadOnlyList<SceneAreaState>>(EEventName.InitArea, AreaInitNotify);
+		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Add<bool>(EEventName.TeleportStart, OnTeleportStart);
 		EventSystem.Instance.Add<TeleportContext>(EEventName.TeleportComplete, OnTeleportComplete);
+		EventSystem.Instance.Add(EEventName.ClearWorld, (Action)OnClearWorld);
 	}
 
 	protected override void OnRemoveEvents()
 	{
 		EventSystem.Instance.Remove(EEventName.InitArea, (Delegate)new Action<IReadOnlyList<SceneAreaState>>(AreaInitNotify));
+		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Remove(EEventName.TeleportStart, (Delegate)new Action<bool>(OnTeleportStart));
 		EventSystem.Instance.Remove(EEventName.TeleportComplete, (Delegate)new Action<TeleportContext>(OnTeleportComplete));
+		EventSystem.Instance.Remove(EEventName.ClearWorld, (Action)OnClearWorld);
+	}
+
+	private void OnWorldDone()
+	{
+		AreaModel.Instance?.OnWorldDoneRealTimeLoadEntity();
+	}
+
+	private void OnClearWorld()
+	{
+		OverlapGeneration++;
+		AreaModel.Instance?.ClearOverlappingAreas();
+		AreaModel.Instance?.ResetRealTimeLoadEntityState();
+	}
+
+	private void RefreshAreaTagAndFunction(string reason)
+	{
+		AreaTags?.RefreshActiveAreas();
+		AreaFunctionDispatcher?.RefreshActiveAreas(reason);
 	}
 
 	public void EnterAreaRequest(int? preAreaId, int areaId, bool ensureChange, string reason)
 	{
-		AreaFunctionDispatcher?.IncrementPendingAreaRequest();
+		int enterGen = OverlapGeneration;
+		int pendingGen = AreaFunctionDispatcher?.BeginPendingAreaRequest() ?? 0;
 		EnterAreaRequest val = EnterAreaRequest.Create();
 		val.Id = areaId;
 		val.LeaveId = 0;
@@ -140,16 +165,16 @@ public class AreaController : UiControllerBase
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
-			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Invalid comparison between Unknown and I4
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Invalid comparison between Unknown and I4
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 			EnterAreaResponse val2 = (EnterAreaResponse)msg;
 			try
 			{
-				if (val2 != null)
+				if (enterGen == OverlapGeneration && val2 != null)
 				{
 					if ((int)val2.ErrorCode != 0 && (int)val2.ErrorCode != 61)
 					{
@@ -157,6 +182,10 @@ public class AreaController : UiControllerBase
 					}
 					else
 					{
+						if (val2.Id != 0)
+						{
+							AreaModel.Instance.MarkCurrentWorldPrimaryAreaReady();
+						}
 						if (ensureChange)
 						{
 							Nullable areaInfo = AreaModel.Instance.AreaInfo;
@@ -172,6 +201,8 @@ public class AreaController : UiControllerBase
 							}
 							if (num == val2.Id)
 							{
+								RefreshAreaTagAndFunction("EnterAreaRequest.SamePrimary");
+								AreaModel.Instance.TryRefreshRealTimeLoadEntity();
 								return;
 							}
 						}
@@ -187,18 +218,29 @@ public class AreaController : UiControllerBase
 			}
 			finally
 			{
-				AreaFunctionDispatcher?.DecrementPendingAreaRequest();
+				AreaFunctionDispatcher?.EndPendingAreaRequest(pendingGen);
 			}
 		}), 0);
 	}
 
-	public void EndOverlap(int areaId)
+	public void EndOverlap(int areaId, bool forceLeaveLocalOverlap = true)
 	{
 		if (areaId == 0 || areaId == 1)
 		{
 			return;
 		}
-		AreaFunctionDispatcher?.IncrementPendingAreaRequest();
+		if (forceLeaveLocalOverlap)
+		{
+			AreaModel.Instance.ForceLeaveOverlappingArea(areaId);
+		}
+		int leaveGen = OverlapGeneration;
+		GameModeModel instance = GameModeModel.Instance;
+		bool markedPendingLeave = instance != null && instance.WorldDone && !AreaModel.Instance.IsInOverlappingArea(areaId);
+		if (markedPendingLeave)
+		{
+			AreaModel.Instance.MarkPendingLeavingArea(areaId);
+		}
+		int pendingGen = AreaFunctionDispatcher?.BeginPendingAreaRequest() ?? (-1);
 		EnterAreaRequest val = EnterAreaRequest.Create();
 		val.Id = 0;
 		val.LeaveId = areaId;
@@ -206,34 +248,45 @@ public class AreaController : UiControllerBase
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
-			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Invalid comparison between Unknown and I4
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004f: Invalid comparison between Unknown and I4
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 			EnterAreaResponse val2 = (EnterAreaResponse)msg;
 			try
 			{
-				if (val2 != null)
+				if (leaveGen == OverlapGeneration)
 				{
-					if ((int)val2.ErrorCode != 0 && (int)val2.ErrorCode != 61)
+					if (markedPendingLeave)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20736);
+						AreaModel.Instance.ClearPendingLeavingArea(areaId);
 					}
-					else
+					if (val2 != null)
 					{
-						AreaModel.Instance.SetAreaInfo(val2.Id);
-						EventSystem.Instance.Emit(EEventName.ChangeArea, (int?)areaId, val2.Id);
-						Log instance = Log.Instance;
-						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-						buffer[0] = ("LeaveArea", areaId);
-						buffer[1] = ("EnterArea", val2.Id);
-						instance.Info((ELogModule)137, (ELogAuthor)7, "[AreaController.EndOverlap] 离开区域", (ReadOnlySpan<(string, object)>)buffer);
+						if ((int)val2.ErrorCode != 0 && (int)val2.ErrorCode != 61)
+						{
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20736);
+						}
+						else
+						{
+							if (val2.Id != 0)
+							{
+								AreaModel.Instance.MarkCurrentWorldPrimaryAreaReady();
+							}
+							AreaModel.Instance.SetAreaInfo(val2.Id);
+							EventSystem.Instance.Emit(EEventName.ChangeArea, (int?)areaId, val2.Id);
+							Log instance2 = Log.Instance;
+							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+							buffer[0] = ("LeaveArea", areaId);
+							buffer[1] = ("EnterArea", val2.Id);
+							instance2.Info((ELogModule)137, (ELogAuthor)7, "[AreaController.EndOverlap] 离开区域", (ReadOnlySpan<(string, object)>)buffer);
+						}
 					}
 				}
 			}
 			finally
 			{
-				AreaFunctionDispatcher?.DecrementPendingAreaRequest();
+				AreaFunctionDispatcher?.EndPendingAreaRequest(pendingGen);
 			}
 		}), 0);
 	}

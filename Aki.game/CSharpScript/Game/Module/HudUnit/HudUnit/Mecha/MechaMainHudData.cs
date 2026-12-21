@@ -12,6 +12,8 @@ public class MechaMainHudData : MechaHudUnitDataBase
 
 	public bool HideSprintBar;
 
+	public bool HideSprintBarByFrontTag;
+
 	public bool HideState;
 
 	public bool HideDriverInfo;

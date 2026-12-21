@@ -86,26 +86,26 @@ public class GameplayCueHookCommonItem
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		AActor actor = ActorSystem.Instance.Get(AActor.StaticClass(), ((AActor)Owner).D_GetTransform(), (AActor)null, true);
-		TTimerAction val5 = default;
+		TTimerAction val6 = default;
 		ResourceSystem.Instance.LoadAsync<UNiagaraSystem>(Paths[0], (Action<UNiagaraSystem, string>)((UNiagaraSystem? effectObject, string _) =>
 		{
 			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dd: Expected Obj, but got Unknown
-			//IL_00e2: Expected Obj, but got Unknown
-			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017d: Expected Obj, but got Unknown
+			//IL_0182: Expected Obj, but got Unknown
 			if (IsActive && effectObject != null && ((UnrealObject)effectObject).IsValid())
 			{
 				AActor val = actor;
@@ -114,23 +114,6 @@ public class GameplayCueHookCommonItem
 					GameplayCueHookCommonItem gameplayCueHookCommonItem = this;
 					UActorComponent val2 = actor.AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UNiagaraComponent.StaticClass()), false, ref MathUtils.Instance.DefaultTransform, false, default(FName));
 					gameplayCueHookCommonItem.NiagaraComp = (UNiagaraComponent?)(object)((val2 is UNiagaraComponent) ? val2 : null);
-					NiagaraComp.SetAsset(effectObject, true);
-					((UPrimitiveComponent)NiagaraComp).SetRenderInBurst(true);
-					FVector val3 = UKismetMathLibrary.WD_WorldToLocal((UObject)(object)GlobalData.World, TargetPosition);
-					NiagaraComp.SetNiagaraVariableVec3("end", val3);
-					TimerSystemInstance instance = TimerSystem.Instance;
-					TTimerAction val4 = val5;
-					if (val4 == null)
-					{
-						val5 = (float num) =>
-						{
-							UKuroEffectLibrary.SetNiagaraSimulationMinDeltaTime(NiagaraComp, -1f);
-						};
-						TTimerAction val6 = val5;
-						val5 = val5;
-						val4 = val6;
-					}
-					instance.Next(val4, (Stat)null, (string)null);
 					if (needAttach)
 					{
 						actor.K2_AttachToComponent((USceneComponent)(object)((ACharacter)Owner).Mesh, Socket, (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, false, true);
@@ -138,9 +121,28 @@ public class GameplayCueHookCommonItem
 					else
 					{
 						USkeletalMeshComponent mesh = ((ACharacter)Owner).Mesh;
-						FTransformDouble val7 = ((mesh != null) ? ((USceneComponent)mesh).D_GetSocketTransform(Socket, (ERelativeTransformSpace)0) : ((AActor)Owner).D_GetTransform());
-						ActorExtensions.D_K2_SetActorTransform(actor, ref val7, false, (FHitResult)null, false);
+						FTransformDouble val3 = ((mesh != null) ? ((USceneComponent)mesh).D_GetSocketTransform(Socket, (ERelativeTransformSpace)0) : ((AActor)Owner).D_GetTransform());
+						ActorExtensions.D_K2_SetActorTransform(actor, ref val3, false, (FHitResult)null, false);
 					}
+					((UActorComponent)NiagaraComp).SetAutoActivate(false);
+					NiagaraComp.SetAsset(effectObject, true);
+					((UPrimitiveComponent)NiagaraComp).SetRenderInBurst(true);
+					FVector val4 = UKismetMathLibrary.WD_WorldToLocal((UObject)(object)GlobalData.World, TargetPosition);
+					NiagaraComp.SetNiagaraVariableVec3("end", val4);
+					((UActorComponent)NiagaraComp).Activate(true);
+					TimerSystemInstance instance = TimerSystem.Instance;
+					TTimerAction val5 = val6;
+					if (val5 == null)
+					{
+						val6 = (float num) =>
+						{
+							UKuroEffectLibrary.SetNiagaraSimulationMinDeltaTime(NiagaraComp, -1f);
+						};
+						TTimerAction val7 = val6;
+						val6 = val6;
+						val5 = val7;
+					}
+					instance.Next(val5, (Stat)null, (string)null);
 				}
 			}
 		}), 100, "js_undefined");

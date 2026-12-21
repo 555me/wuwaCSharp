@@ -668,12 +668,24 @@ internal sealed class DiceGameAssemblyScene
 
 	private long HitPreviewSlot()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000c: Expected Obj, but got Unknown
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Expected Obj, but got Unknown
 		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		(int, FVector2D)? tuple = LguiEventSystemManager.Instance.LguiEventSystemActor?.DispatchingTouch;
+		if (tuple.HasValue)
+		{
+			(int, FVector2D) valueOrDefault = tuple.GetValueOrDefault();
+			long num = -1L;
+			if (!((ADiceGameDiceBoardActor)Preview).TryHitDieAtScreenPosition(valueOrDefault.Item2, ref num) || num > DiceIds.Count)
+			{
+				return -1L;
+			}
+			return num;
+		}
 		APlayerController playerController = Global.PlayerController;
 		FHitResult val = new FHitResult();
 		if (playerController == null || !((UnrealObject)playerController).IsValid() || !playerController.GetHitResultUnderCursorByChannel(TEnumAsByte<ETraceTypeQuery>.op_Implicit(UKuroStaticLibrary.ConvertToTraceType((ECollisionChannel)3)), false, ref val))

@@ -4,6 +4,7 @@ using Aki.Config;
 using AkiClient.Game.Aki.Character.MobilityKit.Mech.uiABP;
 using AkiClient.Game.Aki.Data.Entity.Struct;
 using CSharpScript.Game;
+using CSharpScript.Game.Module.RoleUi;
 using CSharpScript.Game.Module.Util;
 using UnrealEngine;
 
@@ -331,6 +332,66 @@ public static class MechaSystemUtil
 			return eTeamState2 != ETeamState.UnderStage;
 		}
 		return false;
+	}
+
+	public static bool IsTrialMechaEntity(EntityHandle? entityHandle)
+	{
+		object obj;
+		if (entityHandle == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = entityHandle.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
+		}
+		CreatureDataComponent creatureDataComponent = (CreatureDataComponent)obj;
+		if (creatureDataComponent != null && creatureDataComponent.IsMecha())
+		{
+			return RoleUtils.IsTrialRole(creatureDataComponent.GetRoleId());
+		}
+		return false;
+	}
+
+	public static bool IsTrialMechaTeamItem(SceneTeamItem? teamItem)
+	{
+		if (teamItem != null && teamItem.IsMecha())
+		{
+			return RoleUtils.IsTrialRole(teamItem.GetConfigId);
+		}
+		return false;
+	}
+
+	public static bool IsCurrentOnTrialMecha()
+	{
+		return IsTrialMechaTeamItem(SceneTeamModel.Instance?.GetCurrentTeamItem);
+	}
+
+	public static bool IsPlayerMechaTrial()
+	{
+		return IsTrialMechaEntity(CharacterUtils.GetPlayerMecha());
+	}
+
+	public static bool TryGetMechaIdByEntity(EntityHandle? entityHandle, out int mechaId)
+	{
+		mechaId = 0;
+		object obj;
+		if (entityHandle == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = entityHandle.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
+		}
+		CreatureDataComponent creatureDataComponent = (CreatureDataComponent)obj;
+		if (creatureDataComponent == null || !creatureDataComponent.IsMecha())
+		{
+			return false;
+		}
+		return TryGetMechaIdByEntityRoleId(creatureDataComponent.GetRoleId(), out mechaId);
 	}
 
 	public static bool IsMechaDiyForbidden()
@@ -1255,6 +1316,85 @@ public static class MechaSystemUtil
 			return mechaId < 10000000;
 		}
 		return false;
+	}
+
+	public static bool TryGetMechaIdByEntityRoleId(int entityRoleId, out int mechaId)
+	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		mechaId = 0;
+		if (entityRoleId <= 0)
+		{
+			return false;
+		}
+		if (RoleUtils.IsTrialRole(entityRoleId))
+		{
+			Nullable trialMechaConfigByRoleId = MechaSystemConfig.Instance.GetTrialMechaConfigByRoleId(entityRoleId);
+			if (!trialMechaConfigByRoleId.HasValue)
+			{
+				return false;
+			}
+			TrialMecha value = trialMechaConfigByRoleId.Value;
+			mechaId = value.Id;
+			return mechaId > 0;
+		}
+		mechaId = MechaSystemConfig.Instance.GetModelIdByBindRoleId(entityRoleId);
+		return mechaId > 0;
+	}
+
+	public static int GetEntityRoleIdByMechaId(int mechaId)
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		if (mechaId <= 0)
+		{
+			return 0;
+		}
+		if (IsTrialMechaId(mechaId))
+		{
+			Nullable trialMechaConfig = MechaSystemConfig.Instance.GetTrialMechaConfig(mechaId);
+			if (!trialMechaConfig.HasValue)
+			{
+				return 0;
+			}
+			TrialMecha valueOrDefault = trialMechaConfig.GetValueOrDefault();
+			return valueOrDefault.BindToTrialRole;
+		}
+		return MechaSystemConfig.Instance.GetBindRoleId(mechaId);
+	}
+
+	public static int GetTrialMechaIdByTrialRoleId(int trialRoleId)
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		Nullable trialMechaConfigByRoleId = MechaSystemConfig.Instance.GetTrialMechaConfigByRoleId(trialRoleId);
+		if (!trialMechaConfigByRoleId.HasValue)
+		{
+			return 0;
+		}
+		TrialMecha valueOrDefault = trialMechaConfigByRoleId.GetValueOrDefault();
+		return valueOrDefault.Id;
+	}
+
+	public static int GetModelIdByMechaId(int mechaId)
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		if (mechaId <= 0)
+		{
+			return 0;
+		}
+		if (IsTrialMechaId(mechaId))
+		{
+			Nullable trialMechaConfig = MechaSystemConfig.Instance.GetTrialMechaConfig(mechaId);
+			if (!trialMechaConfig.HasValue)
+			{
+				return 0;
+			}
+			TrialMecha valueOrDefault = trialMechaConfig.GetValueOrDefault();
+			return valueOrDefault.ModelId;
+		}
+		return mechaId;
 	}
 
 	public static int GetMaxLevel(int modelId)

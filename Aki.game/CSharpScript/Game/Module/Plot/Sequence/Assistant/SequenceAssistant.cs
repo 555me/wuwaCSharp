@@ -171,7 +171,7 @@ public class SequenceAssistant : SeqBaseAssistant
 
 	private void PlaySequence(Action endCallback)
 	{
-		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0205: Unknown result type (might be due to invalid IL or missing references)
 		Model.NeedsQueueLatentAction = true;
 		HashSet<int> hashSet = new HashSet<int>();
 		foreach (int curSubtitleStartFrame in Model.CurSubtitleStartFrames)
@@ -196,11 +196,16 @@ public class SequenceAssistant : SeqBaseAssistant
 			val.Add(item);
 		}
 		((UMovieSceneSequencePlayer)Model.CurLevelSeqActor.SequencePlayer).SetKeyFrames(ref val);
+		ForceUpdateBindingMeshesBeforeFirstFrame();
 		if (Model.TwiceAnimFlag)
 		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Animation.ForbiddenEvaluateTwice 0", (APlayerController)null);
+			int consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue("a.ParallelAnimEvaluation");
+			int consoleVariableIntValue2 = UKismetSystemLibrary.GetConsoleVariableIntValue("Animation.ForbiddenEvaluateTwice");
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("a.ParallelAnimEvaluation", 0);
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("Animation.ForbiddenEvaluateTwice", 0);
 			((UMovieSceneSequencePlayer)Model.CurLevelSeqActor.SequencePlayer).Play();
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Animation.ForbiddenEvaluateTwice 1", (APlayerController)null);
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("Animation.ForbiddenEvaluateTwice", consoleVariableIntValue2);
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("a.ParallelAnimEvaluation", consoleVariableIntValue);
 		}
 		else
 		{
@@ -215,6 +220,37 @@ public class SequenceAssistant : SeqBaseAssistant
 		Model.IsPaused = false;
 		OnStopCallBack = endCallback;
 		((UMovieSceneSequencePlayer)Model.CurLevelSeqActor.SequencePlayer).OnStop.Add(endCallback);
+	}
+
+	private void ForceUpdateBindingMeshesBeforeFirstFrame()
+	{
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		if (!FlowLaunchResCheckHardCodingList.TempForceUpdateBindingMeshBeforeFirstFrame.Contains(FlowController.Instance.GetFlowName()) || Model.BindingActorMap == null || Model.BindingActorMap.Count == 0)
+		{
+			return;
+		}
+		foreach (AActor value in Model.BindingActorMap.Values)
+		{
+			if (!ObjectUtils.IsValid((UObject)(object)value))
+			{
+				continue;
+			}
+			TArray<UActorComponent> val = value.K2_GetComponentsByClass(TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass()));
+			for (int i = 0; i < val.Num(); i++)
+			{
+				UActorComponent val2 = val.Get(i);
+				USkeletalMeshComponent val3 = (USkeletalMeshComponent)(object)((val2 is USkeletalMeshComponent) ? val2 : null);
+				if (val3 != null)
+				{
+					UAnimInstance animInstance = val3.GetAnimInstance();
+					if (animInstance != null && ((UnrealObject)animInstance).IsValid() && !val3.AnimPoseTickedThisFrame())
+					{
+						val3.ForceUpdateAnimation(0f, false);
+					}
+				}
+			}
+		}
 	}
 
 	public override void EachStop()

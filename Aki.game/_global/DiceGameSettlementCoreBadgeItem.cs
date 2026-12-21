@@ -34,12 +34,12 @@ internal sealed class DiceGameSettlementCoreBadgeItem : UiPanelBase
 		GetItem(2).SetUIActive(false);
 	}
 
-	internal void Refresh(int coreBadgeId)
+	internal void Refresh(int coreBadgeId, int level = 0)
 	{
 		SetUiActive(coreBadgeId > 0);
 		if (coreBadgeId > 0)
 		{
-			string itemIcon = DiceGamePresentationConfig.GetItemIcon(coreBadgeId);
+			string itemIcon = DiceGamePresentationConfig.GetItemIcon(coreBadgeId, level);
 			UUITexture texture = GetTexture(1);
 			bool flag = DiceGamePresentationConfig.IsValidAssetPath(itemIcon);
 			((UUIItem)texture).SetUIActive(flag);

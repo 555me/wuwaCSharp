@@ -29,7 +29,7 @@ public class LevelLoadingController : ControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseLoadingImp_003Ed__42 : IAsyncStateMachine
+	private struct _003CCloseLoadingImp_003Ed__43 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -86,7 +86,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseLoadingImp_003Ed__42>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseLoadingImp_003Ed__43>(ref val, ref this);
 						return;
 					}
 					goto IL_0126;
@@ -140,7 +140,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseViewInternal_003Ed__43 : IAsyncStateMachine
+	private struct _003CCloseViewInternal_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -244,7 +244,7 @@ public class LevelLoadingController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__43>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__44>(ref val, ref this);
 							return;
 						}
 						goto IL_00f5;
@@ -295,7 +295,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__43>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_03c2;
@@ -315,7 +315,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__43>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_02e9;
@@ -327,7 +327,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__43>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_0194;
@@ -343,7 +343,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__43>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseViewInternal_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_0239;
@@ -384,7 +384,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenLoadingImp_003Ed__34 : IAsyncStateMachine
+	private struct _003COpenLoadingImp_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -526,7 +526,7 @@ public class LevelLoadingController : ControllerBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__34>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__35>(ref val, ref this);
 								return;
 							}
 							goto IL_0255;
@@ -551,7 +551,7 @@ public class LevelLoadingController : ControllerBase
 						{
 							num = (_003C_003E1__state = 6);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__34>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__35>(ref val, ref this);
 							return;
 						}
 						goto IL_0736;
@@ -613,7 +613,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_02bc;
@@ -647,7 +647,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_0476;
@@ -664,7 +664,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_0593;
@@ -675,7 +675,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 5);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_0607;
@@ -690,7 +690,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenLoadingImp_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_0505;
@@ -744,7 +744,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPostPerformCameraFadeMode_003Ed__46 : IAsyncStateMachine
+	private struct _003CPostPerformCameraFadeMode_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -784,7 +784,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformCameraFadeMode_003Ed__46>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformCameraFadeMode_003Ed__47>(ref val, ref this);
 						return;
 					}
 				}
@@ -827,7 +827,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPostPerformFadeLoadingMode_003Ed__45 : IAsyncStateMachine
+	private struct _003CPostPerformFadeLoadingMode_003Ed__46 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -862,7 +862,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformFadeLoadingMode_003Ed__45>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformFadeLoadingMode_003Ed__46>(ref val, ref this);
 						return;
 					}
 				}
@@ -905,7 +905,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPostPerformLoadingMode_003Ed__44 : IAsyncStateMachine
+	private struct _003CPostPerformLoadingMode_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -936,7 +936,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPostPerformLoadingMode_003Ed__44>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPostPerformLoadingMode_003Ed__45>(ref val2, ref this);
 						return;
 					}
 				}
@@ -979,7 +979,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPostPerformSpecialTransitionMode_003Ed__48 : IAsyncStateMachine
+	private struct _003CPostPerformSpecialTransitionMode_003Ed__49 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1014,7 +1014,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformSpecialTransitionMode_003Ed__48>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformSpecialTransitionMode_003Ed__49>(ref val, ref this);
 						return;
 					}
 				}
@@ -1057,7 +1057,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPostPerformVideoCenterLoadingMode_003Ed__47 : IAsyncStateMachine
+	private struct _003CPostPerformVideoCenterLoadingMode_003Ed__48 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1092,7 +1092,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformVideoCenterLoadingMode_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPostPerformVideoCenterLoadingMode_003Ed__48>(ref val, ref this);
 						return;
 					}
 				}
@@ -1135,7 +1135,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrePerformCameraFadeMode_003Ed__37 : IAsyncStateMachine
+	private struct _003CPrePerformCameraFadeMode_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1184,7 +1184,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformCameraFadeMode_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformCameraFadeMode_003Ed__38>(ref val, ref this);
 						return;
 					}
 				}
@@ -1227,7 +1227,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrePerformCgMode_003Ed__39 : IAsyncStateMachine
+	private struct _003CPrePerformCgMode_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1289,7 +1289,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrePerformCgMode_003Ed__39>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrePerformCgMode_003Ed__40>(ref val3, ref this);
 						return;
 					}
 				}
@@ -1306,7 +1306,7 @@ public class LevelLoadingController : ControllerBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformCgMode_003Ed__39>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformCgMode_003Ed__40>(ref val, ref this);
 					return;
 				}
 				goto IL_0102;
@@ -1346,7 +1346,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrePerformFadeLoadingMode_003Ed__36 : IAsyncStateMachine
+	private struct _003CPrePerformFadeLoadingMode_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1382,7 +1382,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformFadeLoadingMode_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformFadeLoadingMode_003Ed__37>(ref val, ref this);
 						return;
 					}
 				}
@@ -1425,7 +1425,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrePerformLoadingMode_003Ed__35 : IAsyncStateMachine
+	private struct _003CPrePerformLoadingMode_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1461,7 +1461,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformLoadingMode_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformLoadingMode_003Ed__36>(ref val, ref this);
 						return;
 					}
 				}
@@ -1504,7 +1504,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrePerformSpecialTransitionMode_003Ed__40 : IAsyncStateMachine
+	private struct _003CPrePerformSpecialTransitionMode_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1542,7 +1542,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformSpecialTransitionMode_003Ed__40>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformSpecialTransitionMode_003Ed__41>(ref val, ref this);
 						return;
 					}
 				}
@@ -1585,7 +1585,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrePerformVideoCenterLoadingMode_003Ed__38 : IAsyncStateMachine
+	private struct _003CPrePerformVideoCenterLoadingMode_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1623,7 +1623,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformVideoCenterLoadingMode_003Ed__38>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrePerformVideoCenterLoadingMode_003Ed__39>(ref val, ref this);
 						return;
 					}
 				}
@@ -1666,7 +1666,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitCloseLoading_003Ed__33 : IAsyncStateMachine
+	private struct _003CWaitCloseLoading_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1713,7 +1713,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CWaitCloseLoading_003Ed__33>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CWaitCloseLoading_003Ed__34>(ref val, ref this);
 						return;
 					}
 				}
@@ -1756,7 +1756,7 @@ public class LevelLoadingController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitOpenLoading_003Ed__32<T> : IAsyncStateMachine where T : notnull
+	private struct _003CWaitOpenLoading_003Ed__33<T> : IAsyncStateMachine where T : notnull
 	{
 		public int _003C_003E1__state;
 
@@ -1805,7 +1805,7 @@ public class LevelLoadingController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CWaitOpenLoading_003Ed__32<T>>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CWaitOpenLoading_003Ed__33<T>>(ref val, ref this);
 						return;
 					}
 				}
@@ -1877,6 +1877,23 @@ public class LevelLoadingController : ControllerBase
 	protected override bool IsTickEvenPausedInternal => true;
 
 	public static LevelLoadingController Instance => _Instance;
+
+	internal bool HasLoadingOrPendingTransition(ELoadingReason reason)
+	{
+		LevelLoadingModel instance = LevelLoadingModel.Instance;
+		if (instance == null || !instance.GetPerformByReason(reason).HasValue)
+		{
+			return ProcessList?.Exists((object process) =>
+			{
+				if (process is OpenLoadingProcess<ELoadingPerform> openLoadingProcess)
+				{
+					return openLoadingProcess.Reason == reason;
+				}
+				return process is CloseLoadingProcess closeLoadingProcess && closeLoadingProcess.Reason == reason;
+			}) ?? false;
+		}
+		return true;
+	}
 
 	protected override bool OnInit()
 	{
@@ -2293,13 +2310,13 @@ public class LevelLoadingController : ControllerBase
 		}), keepTime, (Stat)null, context, true, 1f);
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitOpenLoading_003Ed__32<>))]
+	[AsyncStateMachine(typeof(_003CWaitOpenLoading_003Ed__33<>))]
 	public UniTask WaitOpenLoading<T>(ELoadingReason reason, T perform, string? context = null, params object[] parameters)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitOpenLoading_003Ed__32<T> obj = default;
+		_003CWaitOpenLoading_003Ed__33<T> obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.reason = reason;
@@ -2307,34 +2324,34 @@ public class LevelLoadingController : ControllerBase
 		obj.context = context;
 		obj.parameters = parameters;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitOpenLoading_003Ed__32<T>>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitOpenLoading_003Ed__33<T>>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitCloseLoading_003Ed__33))]
+	[AsyncStateMachine(typeof(_003CWaitCloseLoading_003Ed__34))]
 	public UniTask WaitCloseLoading(ELoadingReason reason, string? context = null, float? duration = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitCloseLoading_003Ed__33 obj = default;
+		_003CWaitCloseLoading_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.reason = reason;
 		obj.context = context;
 		obj.duration = duration;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitCloseLoading_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitCloseLoading_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenLoadingImp_003Ed__34))]
+	[AsyncStateMachine(typeof(_003COpenLoadingImp_003Ed__35))]
 	private UniTask<bool> OpenLoadingImp(ELoadingReason reason, ELoadingPerform perform, string? context, params object[] parameters)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenLoadingImp_003Ed__34 obj = default;
+		_003COpenLoadingImp_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.reason = reason;
@@ -2342,37 +2359,37 @@ public class LevelLoadingController : ControllerBase
 		obj.context = context;
 		obj.parameters = parameters;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenLoadingImp_003Ed__34>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenLoadingImp_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrePerformLoadingMode_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CPrePerformLoadingMode_003Ed__36))]
 	private UniTask PrePerformLoadingMode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrePerformLoadingMode_003Ed__35 obj = default;
+		_003CPrePerformLoadingMode_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrePerformLoadingMode_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrePerformLoadingMode_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrePerformFadeLoadingMode_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CPrePerformFadeLoadingMode_003Ed__37))]
 	private UniTask PrePerformFadeLoadingMode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrePerformFadeLoadingMode_003Ed__36 obj = default;
+		_003CPrePerformFadeLoadingMode_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrePerformFadeLoadingMode_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrePerformFadeLoadingMode_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrePerformCameraFadeMode_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CPrePerformCameraFadeMode_003Ed__38))]
 	private UniTask PrePerformCameraFadeMode(float? duration, EFadeInScreenShowType screenType, bool needBackToFight, bool? needCheckOpenView, int? treeId, bool stillNeedChangeColor)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2380,7 +2397,7 @@ public class LevelLoadingController : ControllerBase
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrePerformCameraFadeMode_003Ed__37 obj = default;
+		_003CPrePerformCameraFadeMode_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.duration = duration;
@@ -2389,51 +2406,51 @@ public class LevelLoadingController : ControllerBase
 		obj.needCheckOpenView = needCheckOpenView;
 		obj.treeId = treeId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrePerformCameraFadeMode_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrePerformCameraFadeMode_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrePerformVideoCenterLoadingMode_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CPrePerformVideoCenterLoadingMode_003Ed__39))]
 	private UniTask PrePerformVideoCenterLoadingMode(string? textKey)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrePerformVideoCenterLoadingMode_003Ed__38 obj = default;
+		_003CPrePerformVideoCenterLoadingMode_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.textKey = textKey;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrePerformVideoCenterLoadingMode_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrePerformVideoCenterLoadingMode_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrePerformCgMode_003Ed__39))]
+	[AsyncStateMachine(typeof(_003CPrePerformCgMode_003Ed__40))]
 	private UniTask PrePerformCgMode(string movieName, Action callback, bool inPlot = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrePerformCgMode_003Ed__39 obj = default;
+		_003CPrePerformCgMode_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.movieName = movieName;
 		obj.callback = callback;
 		obj.inPlot = inPlot;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrePerformCgMode_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrePerformCgMode_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrePerformSpecialTransitionMode_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CPrePerformSpecialTransitionMode_003Ed__41))]
 	private UniTask PrePerformSpecialTransitionMode(ISpecialTransitionParams parameters)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrePerformSpecialTransitionMode_003Ed__40 obj = default;
+		_003CPrePerformSpecialTransitionMode_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.parameters = parameters;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrePerformSpecialTransitionMode_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrePerformSpecialTransitionMode_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2464,104 +2481,104 @@ public class LevelLoadingController : ControllerBase
 		return result;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseLoadingImp_003Ed__42))]
+	[AsyncStateMachine(typeof(_003CCloseLoadingImp_003Ed__43))]
 	private UniTask CloseLoadingImp(ELoadingReason reason, float duration, string? context = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseLoadingImp_003Ed__42 obj = default;
+		_003CCloseLoadingImp_003Ed__43 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.reason = reason;
 		obj.duration = duration;
 		obj.context = context;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseLoadingImp_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseLoadingImp_003Ed__43>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseViewInternal_003Ed__43))]
+	[AsyncStateMachine(typeof(_003CCloseViewInternal_003Ed__44))]
 	private UniTask CloseViewInternal(ELoadingPerform? perform, float duration, string? context = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseViewInternal_003Ed__43 obj = default;
+		_003CCloseViewInternal_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.perform = perform;
 		obj.duration = duration;
 		obj.context = context;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseViewInternal_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseViewInternal_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPostPerformLoadingMode_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CPostPerformLoadingMode_003Ed__45))]
 	private UniTask PostPerformLoadingMode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CPostPerformLoadingMode_003Ed__44 obj = default;
+		_003CPostPerformLoadingMode_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPostPerformLoadingMode_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPostPerformLoadingMode_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPostPerformFadeLoadingMode_003Ed__45))]
+	[AsyncStateMachine(typeof(_003CPostPerformFadeLoadingMode_003Ed__46))]
 	private UniTask PostPerformFadeLoadingMode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CPostPerformFadeLoadingMode_003Ed__45 obj = default;
+		_003CPostPerformFadeLoadingMode_003Ed__46 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPostPerformFadeLoadingMode_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPostPerformFadeLoadingMode_003Ed__46>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPostPerformCameraFadeMode_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CPostPerformCameraFadeMode_003Ed__47))]
 	private UniTask PostPerformCameraFadeMode(float duration)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPostPerformCameraFadeMode_003Ed__46 obj = default;
+		_003CPostPerformCameraFadeMode_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.duration = duration;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPostPerformCameraFadeMode_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPostPerformCameraFadeMode_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPostPerformVideoCenterLoadingMode_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CPostPerformVideoCenterLoadingMode_003Ed__48))]
 	private UniTask PostPerformVideoCenterLoadingMode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CPostPerformVideoCenterLoadingMode_003Ed__47 obj = default;
+		_003CPostPerformVideoCenterLoadingMode_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPostPerformVideoCenterLoadingMode_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPostPerformVideoCenterLoadingMode_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPostPerformSpecialTransitionMode_003Ed__48))]
+	[AsyncStateMachine(typeof(_003CPostPerformSpecialTransitionMode_003Ed__49))]
 	private UniTask PostPerformSpecialTransitionMode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CPostPerformSpecialTransitionMode_003Ed__48 obj = default;
+		_003CPostPerformSpecialTransitionMode_003Ed__49 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPostPerformSpecialTransitionMode_003Ed__48>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPostPerformSpecialTransitionMode_003Ed__49>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

@@ -51,8 +51,6 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 
 	private bool WasBestPoint;
 
-	private string? LastResetReason;
-
 	private double AlignStartTimestamp;
 
 	private int ViewportWidth;
@@ -122,7 +120,7 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 		}
 		if (!IsConfigValid)
 		{
-			ResetAlignment("配置无效", isError: true);
+			ResetAlignment("配置无效");
 			return;
 		}
 		if (State == EInteractState.Eligible && !context.IsBestInteractPoint)
@@ -137,7 +135,7 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 		}
 		if (!context.IsContextValid || !context.IsCameraContextValid)
 		{
-			ResetAlignment("玩家或相机上下文无效", isError: true);
+			ResetAlignment("玩家或相机上下文无效");
 			return;
 		}
 		if (GetLockWeight(context.PlayerLocation) <= -3.402823466E+38)
@@ -145,31 +143,24 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 			ResetAlignment("交互权重无效");
 			return;
 		}
-		EGraffitiAlignmentCheckResult eGraffitiAlignmentCheckResult = CheckAlignment(out var failedPairIndex);
-		switch (eGraffitiAlignmentCheckResult)
+		int failedPairIndex;
+		switch (CheckAlignment(out failedPairIndex))
 		{
 		case EGraffitiAlignmentCheckResult.NotAligned:
 			ResetAlignment("视差未对齐");
 			break;
 		default:
-		{
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("AlignmentResult", eGraffitiAlignmentCheckResult);
-			buffer[1] = ("PairIndex", failedPairIndex);
-			LogError("视差对齐检测异常", buffer);
-			ResetAlignment("视差检测异常", isError: true);
+			ResetAlignment("视差检测异常");
 			break;
-		}
 		case EGraffitiAlignmentCheckResult.Aligned:
 			if (State == EInteractState.Unaligned)
 			{
 				if (!ApplySceneHighlight())
 				{
-					ResetAlignment("添加场景高亮失败", isError: true);
+					ResetAlignment("添加场景高亮失败");
 					break;
 				}
 				AlignStartTimestamp = TimerSystem.GameplayTimeInstance.Now;
-				LastResetReason = null;
 				ChangeState(EInteractState.Waiting, "视差对齐，开始等待");
 			}
 			if (State == EInteractState.Waiting && !(TimerSystem.GameplayTimeInstance.Now - AlignStartTimestamp < (double)GetAlignDurationMilliseconds()))
@@ -214,7 +205,7 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 	{
 		if (State != EInteractState.Eligible)
 		{
-			LogError("进入请求状态时点位不是Eligible", default(ReadOnlySpan<(string, object)>));
+			LogInfo("忽略非Eligible点位的请求状态切换", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RemoveSceneHighlight();
@@ -226,11 +217,11 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 	{
 		if (State == EInteractState.Completed)
 		{
-			LogError("已完成点位收到请求失败", ("Reason", (object)reason));
+			LogInfo("忽略已完成点位的请求失败", ("Reason", (object)reason));
 		}
 		else
 		{
-			ResetAlignment(reason, isError: true);
+			ResetAlignment(reason);
 		}
 	}
 
@@ -244,7 +235,7 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 	public void HandleControllerReset(string reason)
 	{
 		IsRegistered = false;
-		ResetAlignment(reason, isError: true);
+		ResetAlignment(reason);
 	}
 
 	private float GetAlignDurationMilliseconds()
@@ -334,7 +325,7 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 			int num = ((SceneItemActorComponent)obj)?.GetSceneInteractionLevelHandleId() ?? (-1);
 			if (entityByPbDataId == null || !entityByPbDataId.Valid || num == -1)
 			{
-				LogError("场景高亮目标实体或场景交互Handle不存在", ("TargetPbDataId", (object)item));
+				LogDebug("场景高亮目标实体或场景交互Handle不存在", ("TargetPbDataId", (object)item));
 				RemoveSceneHighlight();
 				return false;
 			}
@@ -355,7 +346,7 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 		Nullable gameplayTagById = GameplayTagUtils.GetGameplayTagById(GraffitiConfig.HighlightTag);
 		if (!gameplayTagById.HasValue)
 		{
-			LogError("停止场景高亮时Tag不存在", ("HighlightTagId", (object)GraffitiConfig.HighlightTag));
+			LogInfo("停止场景高亮时Tag不存在", ("HighlightTagId", (object)GraffitiConfig.HighlightTag));
 			HighlightedSceneInteractionHandleIds.Clear();
 			return;
 		}
@@ -385,21 +376,14 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 		}
 	}
 
-	private void ResetAlignment(string reason, bool isError = false)
+	private void ResetAlignment(string reason)
 	{
 		if (State != EInteractState.Completed)
 		{
-			bool flag = State != EInteractState.Unaligned || HighlightedSceneInteractionHandleIds.Count > 0 || IsRegistered;
-			bool num = isError && LastResetReason != reason;
 			RemoveSceneHighlight();
 			UnregisterCandidate();
 			AlignStartTimestamp = 0.0;
 			ChangeState(EInteractState.Unaligned, reason);
-			LastResetReason = reason;
-			if (num && !flag)
-			{
-				LogError("重置对齐流程", ("Reason", (object)reason));
-			}
 		}
 	}
 
@@ -493,5 +477,14 @@ public class GraffitiPuzzleInteractPoint : ExploreInteractPoint, IScenePointInte
 			((List<(string, object)>)(object)val).Add(item);
 		}
 		Log.Instance.ErrorWithLogList((ELogModule)103, (ELogAuthor)105, "[GraffitiPuzzle] " + message, val);
+	}
+
+	private void LogInfo(string message, params ReadOnlySpan<(string, object?)> extraFields)
+	{
+		(string, object)[] array = new (string, object)[extraFields.Length + 2];
+		array[0] = ("State", State);
+		array[1] = ("PointEntityId", GetEntityHandle().PbDataId);
+		extraFields.CopyTo(array.AsSpan(2));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "[GraffitiPuzzle] " + message, (ReadOnlySpan<(string, object)>)array);
 	}
 }

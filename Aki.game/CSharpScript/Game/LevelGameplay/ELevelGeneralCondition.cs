@@ -55,6 +55,8 @@ public enum ELevelGeneralCondition
 	CheckClientUseSkill,
 	CheckClientUseVisionSkill,
 	CheckBattleRole,
+	OnQteStart,
+	CheckInQte,
 	CheckEquippedPhantom,
 	CheckEnemyBuff,
 	CheckEnemyTag,

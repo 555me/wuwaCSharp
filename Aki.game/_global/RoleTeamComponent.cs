@@ -871,15 +871,20 @@ public class RoleTeamComponent : EntityComponent
 		{
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "角色下场，立即隐藏", default(ReadOnlySpan<(string, object)>));
 			SetTeamTag(ETeamState.UnderStage);
+			if (!useEffect)
+			{
+				((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
+			}
 			ActorComp.RestoreDefaultController();
 			MoveComp?.StopAllAddMove();
 			if (useEffect)
 			{
 				DisableRoleWithEffect();
-				return;
 			}
-			((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
-			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish);
+			else
+			{
+				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish);
+			}
 			return;
 		}
 		AiIsStiffTagTask?.EndTask();

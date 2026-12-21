@@ -38,7 +38,7 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__21 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -93,7 +93,7 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__21>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__23>(ref val, ref this);
 						return;
 					}
 					goto IL_014f;
@@ -114,7 +114,7 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 				});
 				CS_0024_003C_003E8__locals20.ConfirmButton.SetFunction((int _) =>
 				{
-					CS_0024_003C_003E8__locals20.OnConfirm?.Invoke();
+					CS_0024_003C_003E8__locals20.OnConfirmClicked();
 				});
 				LguiUtil.Instance.SetLocalTextNew(CS_0024_003C_003E8__locals20.GetText(5), "Text_Confirmation_Box_Prompt");
 				CS_0024_003C_003E8__locals20.NameInput = CS_0024_003C_003E8__locals20.GetInputText(6);
@@ -180,6 +180,10 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 	private bool Submitting;
 
 	private int MaxNameLength;
+
+	private float ConfirmButtonCdMs;
+
+	private float ConfirmCdTimer = -1f;
 
 	internal string InputName
 	{
@@ -256,17 +260,17 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__21))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__23))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__21 obj = default;
+		_003COnBeforeStartAsync_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -283,8 +287,21 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 		}
 	}
 
+	internal void OnHostTick(float delta)
+	{
+		if (ConfirmCdTimer != -1f)
+		{
+			ConfirmCdTimer += delta;
+			if (ConfirmCdTimer >= ConfirmButtonCdMs)
+			{
+				ConfirmCdTimer = -1f;
+			}
+		}
+	}
+
 	internal void OnHostHidden()
 	{
+		ConfirmCdTimer = -1f;
 		UUITextInputComponent? nameInput = NameInput;
 		if (nameInput != null)
 		{
@@ -294,11 +311,25 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 
 	internal void OnHostDestroy()
 	{
+		ConfirmCdTimer = -1f;
 		UUITextInputComponent? nameInput = NameInput;
 		if (nameInput != null)
 		{
 			((FScriptDelegate)nameInput.OnTextChange).Unbind();
 		}
+	}
+
+	private void OnConfirmClicked()
+	{
+		if (ConfirmButtonCdMs > 0f)
+		{
+			if (ConfirmCdTimer != -1f)
+			{
+				return;
+			}
+			ConfirmCdTimer = 0f;
+		}
+		OnConfirm?.Invoke();
 	}
 
 	private void ApplyContentVisibility()
@@ -333,9 +364,11 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 
 	internal void Refresh(DiceGameConfirmData data)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		RenameMode = false;
 		NotShowAgainEnabled = data.NotShowAgainId != EDiceGameConfirmId.None;
+		ConfirmButtonCdMs = 0f;
+		ConfirmCdTimer = -1f;
 		UUIExtendToggle? extendToggle = GetExtendToggle(4);
 		if (extendToggle != null)
 		{
@@ -361,6 +394,8 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 		NotShowAgainEnabled = false;
 		Submitting = false;
 		MaxNameLength = data.MaxLength;
+		ConfirmButtonCdMs = MathF.Max(0f, data.ConfirmCdMs);
+		ConfirmCdTimer = -1f;
 		UUIText? text = GetText(0);
 		if (text != null)
 		{
@@ -406,10 +441,26 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 	internal void ShowRenameError(ErrorCode error)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0003: Invalid comparison between Unknown and I4
-		if ((int)error == 14)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Invalid comparison between Unknown and I4
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Invalid comparison between Unknown and I4
+		if ((int)error != 0)
 		{
-			ShowNameTips("PrefabTextItem_Textillegality_Text");
+			string textByErrorId = ErrorCodeConfig.Instance.GetTextByErrorId(error);
+			if (!string.IsNullOrEmpty(textByErrorId))
+			{
+				ShowNameTipsText(textByErrorId);
+			}
+			else if ((int)error == 14)
+			{
+				ShowNameTips("PrefabTextItem_Textillegality_Text");
+			}
+			else if ((int)error == 2700364)
+			{
+				ShowNameTips("PrefabTextItem_Textoverlength_Text");
+			}
 		}
 	}
 
@@ -421,5 +472,19 @@ internal sealed class DiceGameConfirmPanel : UiPanelBase
 			item.SetUIActive(true);
 		}
 		LguiUtil.Instance.SetLocalTextNew(GetText(10), textId);
+	}
+
+	private void ShowNameTipsText(string text)
+	{
+		UUIItem? item = GetItem(9);
+		if (item != null)
+		{
+			item.SetUIActive(true);
+		}
+		UUIText? text2 = GetText(10);
+		if (text2 != null)
+		{
+			text2.SetText(text, true);
+		}
 	}
 }

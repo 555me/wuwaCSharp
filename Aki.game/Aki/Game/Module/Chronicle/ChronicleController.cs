@@ -27,7 +27,7 @@ namespace Aki.Game.Module.Chronicle;
 public class ChronicleController : UiControllerBase
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass24_0
+	private sealed class _003C_003Ec__DisplayClass28_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CGetBranchQuestNavigation_003Eb__3_003Ed : IAsyncStateMachine
@@ -36,7 +36,7 @@ public class ChronicleController : UiControllerBase
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass24_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass28_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -52,7 +52,7 @@ public class ChronicleController : UiControllerBase
 				//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass24_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass28_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val;
@@ -160,7 +160,7 @@ public class ChronicleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseQuestNavigationPopupsAsync_003Ed__29 : IAsyncStateMachine
+	private struct _003CCloseQuestNavigationPopupsAsync_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -219,7 +219,7 @@ public class ChronicleController : UiControllerBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseQuestNavigationPopupsAsync_003Ed__29>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseQuestNavigationPopupsAsync_003Ed__33>(ref val, ref this);
 								return;
 							}
 							goto IL_00b2;
@@ -265,7 +265,7 @@ public class ChronicleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseQuestNavigationPopupsAsync_003Ed__29>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseQuestNavigationPopupsAsync_003Ed__33>(ref val, ref this);
 						return;
 					}
 					goto IL_01af;
@@ -280,7 +280,7 @@ public class ChronicleController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseQuestNavigationPopupsAsync_003Ed__29>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseQuestNavigationPopupsAsync_003Ed__33>(ref val, ref this);
 							return;
 						}
 						goto IL_0129;
@@ -324,7 +324,7 @@ public class ChronicleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNavigateBranchQuestAsync_003Ed__28 : IAsyncStateMachine
+	private struct _003CNavigateBranchQuestAsync_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -344,22 +344,22 @@ public class ChronicleController : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ChronicleController chronicleController = _003C_003E4__this;
 			try
 			{
 				if (num == 0)
 				{
-					goto IL_006f;
+					goto IL_00b0;
 				}
 				(EChronicleConditionState, Func<UniTask>) branchQuestNavigation = default;
 				if (!chronicleController.IsNavigatingBranchQuest)
@@ -368,15 +368,17 @@ public class ChronicleController : UiControllerBase
 					if (branchQuestNavigation.Item2 != null)
 					{
 						chronicleController.IsNavigatingBranchQuest = true;
-						goto IL_006f;
+						goto IL_00b0;
 					}
 					if (branchQuestNavigation.Item1 == EChronicleConditionState.Tips)
 					{
-						ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
+						Quest quest = QuestNewModel.Instance.GetQuest(questId);
+						string textId = ((quest != null && quest.IsSuspend() && quest.GetSuspendType() == EBehaviorTreeSuspendType.Online && !quest.CanShowInUiPanel()) ? "ErrorCode_200176_Text" : "Sheriff_CommonAccess");
+						ScrollingTipsController.Instance.ShowTipsByTextId(textId);
 					}
 				}
 				goto end_IL_000e;
-				IL_006f:
+				IL_00b0:
 				try
 				{
 					Awaiter val2;
@@ -388,7 +390,7 @@ public class ChronicleController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNavigateBranchQuestAsync_003Ed__28>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNavigateBranchQuestAsync_003Ed__32>(ref val2, ref this);
 							return;
 						}
 					}
@@ -440,7 +442,7 @@ public class ChronicleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenBranchQuestLocationAsync_003Ed__33 : IAsyncStateMachine
+	private struct _003COpenBranchQuestLocationAsync_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -521,7 +523,7 @@ public class ChronicleController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBranchQuestLocationAsync_003Ed__33>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBranchQuestLocationAsync_003Ed__37>(ref val2, ref this);
 							return;
 						}
 						goto IL_00ad;
@@ -564,7 +566,7 @@ public class ChronicleController : UiControllerBase
 								{
 									num = (_003C_003E1__state = 1);
 									_003C_003Eu__1 = val2;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBranchQuestLocationAsync_003Ed__33>(ref val2, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBranchQuestLocationAsync_003Ed__37>(ref val2, ref this);
 									return;
 								}
 								goto IL_018b;
@@ -598,7 +600,7 @@ public class ChronicleController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenBranchQuestLocationAsync_003Ed__33>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenBranchQuestLocationAsync_003Ed__37>(ref val, ref this);
 							return;
 						}
 						goto IL_0233;
@@ -641,7 +643,7 @@ public class ChronicleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenQuestDispatchMapAsync_003Ed__32 : IAsyncStateMachine
+	private struct _003COpenQuestDispatchMapAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -659,33 +661,33 @@ public class ChronicleController : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0191: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -695,65 +697,60 @@ public class ChronicleController : UiControllerBase
 				switch (num)
 				{
 				default:
-				{
-					_003CmarkId_003E5__2 = QuestNewModel.Instance.GetQuest(questId)?.GetCanAcceptMapMarkId() ?? 0;
-					if (_003CmarkId_003E5__2 == 0)
+					if (!CheckMultiDisabled())
 					{
-						_003CmarkId_003E5__2 = QuestTreeController.Instance.TryAddMapMarkForQuestId(questId).GetValueOrDefault();
-					}
-					if (_003CmarkId_003E5__2 != 0)
-					{
-						val = CloseQuestNavigationPopupsAsync().GetAwaiter();
-						if (!val.IsCompleted)
+						_003CmarkId_003E5__2 = QuestNewModel.Instance.GetQuest(questId)?.GetCanAcceptMapMarkId() ?? 0;
+						if (_003CmarkId_003E5__2 == 0)
 						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestDispatchMapAsync_003Ed__32>(ref val, ref this);
-							return;
+							_003CmarkId_003E5__2 = QuestTreeController.Instance.TryAddMapMarkForQuestId(questId).GetValueOrDefault();
 						}
-						goto IL_015c;
-					}
-					(EChronicleConditionState, Func<UniTask>) branchAccessPathNavigation = GetBranchAccessPathNavigation(branch);
-					if (branchAccessPathNavigation.Item2 != null)
-					{
-						UniTask val3 = branchAccessPathNavigation.Item2();
-						val2 = val3.GetAwaiter();
-						if (!val2.IsCompleted)
+						if (_003CmarkId_003E5__2 != 0)
 						{
-							num = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenQuestDispatchMapAsync_003Ed__32>(ref val2, ref this);
-							return;
+							val = CloseQuestNavigationPopupsAsync().GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__2 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestDispatchMapAsync_003Ed__36>(ref val, ref this);
+								return;
+							}
+							goto IL_0168;
 						}
-						goto IL_00dd;
+						(EChronicleConditionState, Func<UniTask>) branchAccessPathNavigation = GetBranchAccessPathNavigation(branch);
+						if (branchAccessPathNavigation.Item2 != null)
+						{
+							UniTask val3 = branchAccessPathNavigation.Item2();
+							val2 = val3.GetAwaiter();
+							if (!val2.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val2;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenQuestDispatchMapAsync_003Ed__36>(ref val2, ref this);
+								return;
+							}
+							goto IL_00e9;
+						}
+						ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
 					}
-					ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
 					goto end_IL_0007;
-				}
 				case 0:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00dd;
+					goto IL_00e9;
 				case 1:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_015c;
+					goto IL_0168;
 				case 2:
 					{
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_01e6;
+						goto IL_01f2;
 					}
-					IL_01e6:
-					flag = !val.GetResult();
-					break;
-					IL_00dd:
-					val2.GetResult();
-					goto end_IL_0007;
-					IL_015c:
+					IL_0168:
 					if (val.GetResult())
 					{
 						flag = UiManager.Instance.GetViewByName(EUiViewName.WorldMapView) != null;
@@ -766,11 +763,17 @@ public class ChronicleController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestDispatchMapAsync_003Ed__32>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestDispatchMapAsync_003Ed__36>(ref val, ref this);
 							return;
 						}
-						goto IL_01e6;
+						goto IL_01f2;
 					}
+					goto end_IL_0007;
+					IL_01f2:
+					flag = !val.GetResult();
+					break;
+					IL_00e9:
+					val2.GetResult();
 					goto end_IL_0007;
 				}
 				if (!flag)
@@ -815,7 +818,7 @@ public class ChronicleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenQuestViewAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003COpenQuestViewAsync_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -870,7 +873,7 @@ public class ChronicleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestViewAsync_003Ed__31>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestViewAsync_003Ed__35>(ref val2, ref this);
 						return;
 					}
 					goto IL_006f;
@@ -905,7 +908,7 @@ public class ChronicleController : UiControllerBase
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestViewAsync_003Ed__31>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenQuestViewAsync_003Ed__35>(ref val2, ref this);
 								return;
 							}
 							goto IL_00f3;
@@ -921,7 +924,7 @@ public class ChronicleController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenQuestViewAsync_003Ed__31>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenQuestViewAsync_003Ed__35>(ref val, ref this);
 							return;
 						}
 						break;
@@ -962,7 +965,7 @@ public class ChronicleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestServerDataAsync_003Ed__6 : IAsyncStateMachine
+	private struct _003CRequestServerDataAsync_003Ed__10 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -996,7 +999,7 @@ public class ChronicleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestServerDataAsync_003Ed__6>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestServerDataAsync_003Ed__10>(ref val, ref this);
 						return;
 					}
 				}
@@ -1051,7 +1054,7 @@ public class ChronicleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRunBranchAccessPathAsync_003Ed__30 : IAsyncStateMachine
+	private struct _003CRunBranchAccessPathAsync_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1063,15 +1066,15 @@ public class ChronicleController : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -1081,40 +1084,46 @@ public class ChronicleController : UiControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00ac;
+					goto IL_00c0;
 				}
-				bool flag;
+				bool flag2;
 				if (TryGetBranchAccessPath(accessId, out var access))
 				{
-					if (access.Type != 1)
+					if (access.Type == 1)
 					{
-						flag = access.SkipName != 16;
-						if (flag)
-						{
-							val = CloseQuestNavigationPopupsAsync().GetAwaiter();
-							if (!val.IsCompleted)
-							{
-								num = (_003C_003E1__state = 0);
-								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRunBranchAccessPathAsync_003Ed__30>(ref val, ref this);
-								return;
-							}
-							goto IL_00ac;
-						}
-						goto IL_00b7;
+						ScrollingTipsController.Instance.ShowTipsByTextId(access.Description);
 					}
-					ScrollingTipsController.Instance.ShowTipsByTextId(access.Description);
+					else
+					{
+						bool flag = access.SkipName == 16;
+						if (flag || !CheckMultiDisabled())
+						{
+							flag2 = !flag;
+							if (flag2)
+							{
+								val = CloseQuestNavigationPopupsAsync().GetAwaiter();
+								if (!val.IsCompleted)
+								{
+									num = (_003C_003E1__state = 0);
+									_003C_003Eu__1 = val;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRunBranchAccessPathAsync_003Ed__34>(ref val, ref this);
+									return;
+								}
+								goto IL_00c0;
+							}
+							goto IL_00cb;
+						}
+					}
 				}
 				goto end_IL_0007;
-				IL_00b7:
-				if (!flag)
+				IL_00c0:
+				flag2 = !val.GetResult();
+				goto IL_00cb;
+				IL_00cb:
+				if (!flag2)
 				{
 					SkipTaskManager.RunByConfigId(accessId);
 				}
-				goto end_IL_0007;
-				IL_00ac:
-				flag = !val.GetResult();
-				goto IL_00b7;
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -1172,6 +1181,33 @@ public class ChronicleController : UiControllerBase
 		return true;
 	}
 
+	protected override void OnAddOpenViewCheckFunction()
+	{
+		UiManager.Instance.AddOpenViewCheckFunction(EUiViewName.ChronicleBossChallengeView, CanOpenBossView, "ChronicleController.CanOpenBossView");
+		UiManager.Instance.AddOpenViewCheckFunction(EUiViewName.ChronicleBossPopupView, CanOpenBossView, "ChronicleController.CanOpenBossView");
+	}
+
+	protected override void OnRemoveOpenViewCheckFunction()
+	{
+		UiManager.Instance.RemoveOpenViewCheckFunction(EUiViewName.ChronicleBossChallengeView, CanOpenBossView);
+		UiManager.Instance.RemoveOpenViewCheckFunction(EUiViewName.ChronicleBossPopupView, CanOpenBossView);
+	}
+
+	private static bool CanOpenBossView(EUiViewName viewName, object param)
+	{
+		return !CheckMultiDisabled();
+	}
+
+	public static bool CheckMultiDisabled()
+	{
+		if (!GameModeModel.Instance.IsMulti)
+		{
+			return false;
+		}
+		ScrollingTipsController.Instance.ShowTipsByTextId("ErrorCode_200176_Text");
+		return true;
+	}
+
 	protected override void OnAddEvents()
 	{
 		EventSystem.Instance.Add(EEventName.OnLoadingNetDataDone, (Action)OnLoadingNetDataDone);
@@ -1192,16 +1228,16 @@ public class ChronicleController : UiControllerBase
 		EventSystem.Instance.Remove(EEventName.OnLogicTreeNodeProgressServerUpdate, (Delegate)new Action<GeneralContext, ChildQuestNodeProgress>(OnQuestNodeProgressChange));
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestServerDataAsync_003Ed__6))]
+	[AsyncStateMachine(typeof(_003CRequestServerDataAsync_003Ed__10))]
 	private UniTask RequestServerDataAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestServerDataAsync_003Ed__6 obj = default;
+		_003CRequestServerDataAsync_003Ed__10 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestServerDataAsync_003Ed__6>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestServerDataAsync_003Ed__10>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1459,7 +1495,7 @@ public class ChronicleController : UiControllerBase
 		//IL_0338: Invalid comparison between Unknown and I4
 		//IL_0358: Unknown result type (might be due to invalid IL or missing references)
 		//IL_035d: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass24_0 CS_0024_003C_003E8__locals27 = new _003C_003Ec__DisplayClass24_0();
+		_003C_003Ec__DisplayClass28_0 CS_0024_003C_003E8__locals27 = new _003C_003Ec__DisplayClass28_0();
 		CS_0024_003C_003E8__locals27._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals27.conditionAccessId = conditionAccessId;
 		CS_0024_003C_003E8__locals27.questId = questId;
@@ -1479,7 +1515,7 @@ public class ChronicleController : UiControllerBase
 		}
 		if (TryGetBranchAccessPath(CS_0024_003C_003E8__locals27.conditionAccessId, out var access))
 		{
-			_003C_003Ec__DisplayClass24_0 obj = CS_0024_003C_003E8__locals27;
+			_003C_003Ec__DisplayClass28_0 obj = CS_0024_003C_003E8__locals27;
 			if (preferChronicleDetails && access.Type == 2 && access.SkipName == 7 && int.TryParse(access.Val1, out var result))
 			{
 				Nullable branchGroupByQuestId = instance.GetBranchGroupByQuestId(result, currentZoneId);
@@ -1569,16 +1605,16 @@ public class ChronicleController : UiControllerBase
 				if (shortMessageByQuestId.HasValue)
 				{
 					CS_0024_003C_003E8__locals27.message = shortMessageByQuestId.GetValueOrDefault();
-					return (State: EChronicleConditionState.Goto, Navigate: [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass24_0._003C_003CGetBranchQuestNavigation_003Eb__3_003Ed))] () =>
+					return (State: EChronicleConditionState.Goto, Navigate: [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass28_0._003C_003CGetBranchQuestNavigation_003Eb__3_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass24_0._003C_003CGetBranchQuestNavigation_003Eb__3_003Ed obj3 = default;
+						_003C_003Ec__DisplayClass28_0._003C_003CGetBranchQuestNavigation_003Eb__3_003Ed obj3 = default;
 						obj3._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 						obj3._003C_003E4__this = CS_0024_003C_003E8__locals27;
 						obj3._003C_003E1__state = -1;
-						obj3._003C_003Et__builder.Start<_003C_003Ec__DisplayClass24_0._003C_003CGetBranchQuestNavigation_003Eb__3_003Ed>(ref obj3);
+						obj3._003C_003Et__builder.Start<_003C_003Ec__DisplayClass28_0._003C_003CGetBranchQuestNavigation_003Eb__3_003Ed>(ref obj3);
 						return obj3._003C_003Et__builder.Task;
 					});
 				}
@@ -1587,7 +1623,7 @@ public class ChronicleController : UiControllerBase
 		}
 		goto IL_01e4;
 		IL_01e4:
-		_003C_003Ec__DisplayClass24_0 obj2 = CS_0024_003C_003E8__locals27;
+		_003C_003Ec__DisplayClass28_0 obj2 = CS_0024_003C_003E8__locals27;
 		if (hasValue)
 		{
 			Nullable branchGroupByQuestId = instance.GetBranchGroupByQuestId(obj2.questId, currentZoneId);
@@ -1680,13 +1716,13 @@ public class ChronicleController : UiControllerBase
 		return (State: EChronicleConditionState.Tips, Navigate: null);
 	}
 
-	[AsyncStateMachine(typeof(_003CNavigateBranchQuestAsync_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CNavigateBranchQuestAsync_003Ed__32))]
 	private UniTask NavigateBranchQuestAsync(int questId, int currentZoneId, bool preferChronicleDetails = false, int conditionAccessId = 0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CNavigateBranchQuestAsync_003Ed__28 obj = default;
+		_003CNavigateBranchQuestAsync_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.questId = questId;
@@ -1694,88 +1730,88 @@ public class ChronicleController : UiControllerBase
 		obj.preferChronicleDetails = preferChronicleDetails;
 		obj.conditionAccessId = conditionAccessId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNavigateBranchQuestAsync_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNavigateBranchQuestAsync_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseQuestNavigationPopupsAsync_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CCloseQuestNavigationPopupsAsync_003Ed__33))]
 	private static UniTask<bool> CloseQuestNavigationPopupsAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseQuestNavigationPopupsAsync_003Ed__29 obj = default;
+		_003CCloseQuestNavigationPopupsAsync_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseQuestNavigationPopupsAsync_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseQuestNavigationPopupsAsync_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRunBranchAccessPathAsync_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CRunBranchAccessPathAsync_003Ed__34))]
 	private static UniTask RunBranchAccessPathAsync(int accessId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRunBranchAccessPathAsync_003Ed__30 obj = default;
+		_003CRunBranchAccessPathAsync_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.accessId = accessId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRunBranchAccessPathAsync_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRunBranchAccessPathAsync_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenQuestViewAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(_003COpenQuestViewAsync_003Ed__35))]
 	public static UniTask OpenQuestViewAsync(int questId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenQuestViewAsync_003Ed__31 obj = default;
+		_003COpenQuestViewAsync_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.questId = questId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenQuestViewAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenQuestViewAsync_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenQuestDispatchMapAsync_003Ed__32))]
+	[AsyncStateMachine(typeof(_003COpenQuestDispatchMapAsync_003Ed__36))]
 	private static UniTask OpenQuestDispatchMapAsync(int questId, Nullable branch)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenQuestDispatchMapAsync_003Ed__32 obj = default;
+		_003COpenQuestDispatchMapAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.questId = questId;
 		obj.branch = branch;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenQuestDispatchMapAsync_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenQuestDispatchMapAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenBranchQuestLocationAsync_003Ed__33))]
+	[AsyncStateMachine(typeof(_003COpenBranchQuestLocationAsync_003Ed__37))]
 	private UniTask OpenBranchQuestLocationAsync(int groupId, bool keepCurrentView = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenBranchQuestLocationAsync_003Ed__33 obj = default;
+		_003COpenBranchQuestLocationAsync_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.groupId = groupId;
 		obj.keepCurrentView = keepCurrentView;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenBranchQuestLocationAsync_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenBranchQuestLocationAsync_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void GotoUnlockCondition(ChronicleUnlockConditionData condition)
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Invalid comparison between Unknown and I4
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Invalid comparison between Unknown and I4
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		if (condition.IsFinished || !condition.HasGoto)
 		{
 			return;
@@ -1783,28 +1819,36 @@ public class ChronicleController : UiControllerBase
 		int questId = condition.QuestId;
 		if (questId == 0)
 		{
-			Condition conditionConfig = condition.ConditionConfig;
-			SkipTaskManager.RunByConfigId(conditionConfig.AccessId);
-			return;
+			if (!CheckMultiDisabled())
+			{
+				Condition conditionConfig = condition.ConditionConfig;
+				SkipTaskManager.RunByConfigId(conditionConfig.AccessId);
+			}
 		}
-		if ((int)QuestNewModel.Instance.GetQuestState(questId) == 2)
+		else if ((int)QuestNewModel.Instance.GetQuestState(questId) == 2)
 		{
 			UiManager.Instance.OpenView(EUiViewName.QuestView, questId);
-			return;
-		}
-		DirectTrainSubActivityViewModel questDirectTrain = ChronicleModel.Instance.GetQuestDirectTrain(questId);
-		if (questDirectTrain == null)
-		{
-			ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
 		}
 		else
 		{
-			OpenDirectTrainConfirm(questDirectTrain);
+			DirectTrainSubActivityViewModel questDirectTrain = ChronicleModel.Instance.GetQuestDirectTrain(questId);
+			if (questDirectTrain == null)
+			{
+				ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
+			}
+			else
+			{
+				OpenDirectTrainConfirm(questDirectTrain);
+			}
 		}
 	}
 
 	private void OpenDirectTrainConfirm(DirectTrainSubActivityViewModel directTrain)
 	{
+		if (CheckMultiDisabled())
+		{
+			return;
+		}
 		if (!directTrain.IsUnLock)
 		{
 			directTrain.OpenConditionView();

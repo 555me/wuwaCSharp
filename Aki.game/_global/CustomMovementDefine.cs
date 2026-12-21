@@ -38,6 +38,8 @@ public static class CustomMovementDefine
 
 	public const int CUSTOM_MOVEMENTMODE_DIVING = 18;
 
+	public const int CUSTOM_MOVEMENTMODE_EXTERNALLY_DRIVEN = 50;
+
 	public const int CUSTOM_MOVEMENTMODE_FLOWER_FLYING = 19;
 
 	public const int CUSTOM_MOVEMENTMODE_BUD_CLIMBING = 20;

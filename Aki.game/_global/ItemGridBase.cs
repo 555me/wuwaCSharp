@@ -1,12 +1,260 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using CSharpScript.Game.Module.Common.MediumItemGrid;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
 public class ItemGridBase : UiPanelBase
 {
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CDestroyComponentAsync_003Ed__86 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public ItemGridComponent component;
+
+		private Awaiter<ItemGridComponent> _003C_003Eu__1;
+
+		private Awaiter<bool> _003C_003Eu__2;
+
+		private void MoveNext()
+		{
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			try
+			{
+				Awaiter<bool> val;
+				Awaiter<ItemGridComponent> val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00dc;
+					}
+					if (!component.IsCreating)
+					{
+						goto IL_0082;
+					}
+					val2 = component.GetAsync().GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ItemGridComponent>, _003CDestroyComponentAsync_003Ed__86>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+				goto IL_0082;
+				IL_00dc:
+				val.GetResult();
+				goto end_IL_0007;
+				IL_0082:
+				val = component.CloseMeAsync().GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 1);
+					_003C_003Eu__2 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDestroyComponentAsync_003Ed__86>(ref val, ref this);
+					return;
+				}
+				goto IL_00dc;
+				end_IL_0007:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__85 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public ItemGridBase _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ItemGridBase itemGridBase = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				UniTask val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0139;
+					}
+					if (itemGridBase.PendingDestroyComponents == null)
+					{
+						goto IL_00e1;
+					}
+					List<UniTask> list = new List<UniTask>(itemGridBase.PendingDestroyComponents.Count);
+					List<ItemGridComponent>.Enumerator enumerator = itemGridBase.PendingDestroyComponents.GetEnumerator();
+					try
+					{
+						while (enumerator.MoveNext())
+						{
+							ItemGridComponent current = enumerator.Current;
+							list.Add(DestroyComponentAsync(current));
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					itemGridBase.PendingDestroyComponents = null;
+					val2 = UniTask.WhenAll((IEnumerable<UniTask>)list);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__85>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val.GetResult();
+				goto IL_00e1;
+				IL_00e1:
+				val2 = ((UiPanelBase)itemGridBase).OnDestroyAsyncImplementImplement();
+				val = val2.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 1);
+					_003C_003Eu__1 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__85>(ref val, ref this);
+					return;
+				}
+				goto IL_0139;
+				IL_0139:
+				val.GetResult();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
 	protected object? Data;
 
 	private readonly Dictionary<Type, ItemGridComponent> ComponentMap = new Dictionary<Type, ItemGridComponent>();
@@ -56,6 +304,10 @@ public class ItemGridBase : UiPanelBase
 	private Action<bool, ItemGridBase, object?>? OnLongPressActiveCallback;
 
 	private Func<ItemGridBase, object?, bool>? CanItemLongPressCallback;
+
+	private List<ItemGridComponent>? PendingDestroyComponents;
+
+	public bool DestroyComponentsOnClear { get; set; }
 
 	public void Initialize(AActor? rootActor = null)
 	{
@@ -619,9 +871,54 @@ public class ItemGridBase : UiPanelBase
 
 	protected void ClearItemGridComponents()
 	{
+		if (DestroyComponentsOnClear && ComponentMap.Count > 0)
+		{
+			PendingDestroyComponents = new List<ItemGridComponent>(ComponentMap.Values);
+		}
 		ComponentMap.Clear();
 		LoadingComponentSet.Clear();
 		ClearComponentList();
+	}
+
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__85))]
+	protected override UniTask OnDestroyAsyncImplementImplement()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnDestroyAsyncImplementImplement_003Ed__85 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__85>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CDestroyComponentAsync_003Ed__86))]
+	private static UniTask DestroyComponentAsync(ItemGridComponent component)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CDestroyComponentAsync_003Ed__86 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj.component = component;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CDestroyComponentAsync_003Ed__86>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnDestroyAsyncImplementImplementCompatible()
+	{
+		if (PendingDestroyComponents != null)
+		{
+			foreach (ItemGridComponent pendingDestroyComponent in PendingDestroyComponents)
+			{
+				pendingDestroyComponent.DestroyCompatible();
+			}
+			PendingDestroyComponents = null;
+		}
+		base.OnDestroyAsyncImplementImplementCompatible();
 	}
 
 	public void SetToggleInteractive(bool state)

@@ -7,11 +7,14 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.BattleUi;
 using CSharpScript.Game.Module.HudUnit.HudUnit.Mecha;
 using CSharpScript.Game.Module.Plot;
+using CSharpScript.Game.Module.RoleUi;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
 public class MechaHudHandle : HudUnitHandleBase
 {
+	private const string HideSprintBarTagsConfigKey = "MechaHudHideSprintBarTags";
+
 	private readonly Dictionary<int, MechaHudLongPressBar> MainHudLongPressConfigMap = new Dictionary<int, MechaHudLongPressBar>();
 
 	private readonly Dictionary<int, int> MainHudLongPressFinishTagMap = new Dictionary<int, int>();
@@ -39,6 +42,8 @@ public class MechaHudHandle : HudUnitHandleBase
 
 	private BattleUiRoleData? RoleData;
 
+	private BaseTagComponent? FrontTagComp;
+
 	private BaseTagComponent? TagComp;
 
 	private CharacterBuffComponent? BuffComp;
@@ -50,6 +55,10 @@ public class MechaHudHandle : HudUnitHandleBase
 	private CharacterLockOnComponent? LockOnComp;
 
 	private readonly List<ITagTask> TagTaskList = new List<ITagTask>();
+
+	private readonly List<ITagTask> FrontSprintBarTagTaskList = new List<ITagTask>();
+
+	private readonly List<int> FrontSprintBarTagIds = new List<int>();
 
 	private bool IsPlotSubtitleShowing;
 
@@ -74,13 +83,16 @@ public class MechaHudHandle : HudUnitHandleBase
 
 	protected override void OnInitialize()
 	{
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 		base.OnInitialize();
+		RefreshFormationMechaHudConfig();
+		InitFrontTags();
 		InitLongPressBarConfig();
 		RefreshCurRole();
+		RefreshFrontSprintBarTags();
 		RefreshLevelDSubtitleShowingFromPlotModel();
 		UniTaskExtensions.ContinueWith<MechaMainHudUnit>(NewHudUnit<MechaMainHudUnit>(typeof(MechaMainHudUnit), "UiItem_MechHUDMain", showAfterCreate: false), (Action<MechaMainHudUnit>)((MechaMainHudUnit hudUnit) =>
 		{
@@ -106,6 +118,17 @@ public class MechaHudHandle : HudUnitHandleBase
 		EventSystem.Instance.Emit(EEventName.MechaHudHandleCreated);
 	}
 
+	protected void InitFrontTags()
+	{
+		foreach (string item in ConfigCommonParamById.GetStringArrayConfig("MechaHudHideSprintBarTags") ?? Array.Empty<string>())
+		{
+			if (!string.IsNullOrEmpty(item) && GameplayTagDefine.EGameplayTagId.TryGetValue(item, out var value))
+			{
+				FrontSprintBarTagIds.Add(value);
+			}
+		}
+	}
+
 	protected override void OnDestroyed()
 	{
 		foreach (KeyValuePair<EMechaHudType, (MechaHudUnitDataBase, MechaHudUnitBase)> item2 in HudUnitMap)
@@ -115,12 +138,15 @@ public class MechaHudHandle : HudUnitHandleBase
 		}
 		HudUnitMap.Clear();
 		ClearCurRoleData();
+		ClearFrontSprintBarTagListeners();
 		EventSystem.Instance.Emit(EEventName.MechaHudHandleDestroyed);
 	}
 
 	protected override void OnAddEvents()
 	{
 		EventSystem.Instance.Add<int, int>(EEventName.BattleUiCurRoleDataChanged, OnChangeRole);
+		EventSystem.Instance.Add(EEventName.BattleUiAllRoleDataChanged, (Action)OnAllRoleDataChanged);
+		EventSystem.Instance.Add<Entity>(EEventName.BattleUiRemoveRoleData, OnRemoveRoleData);
 		EventSystem.Instance.Add<long, long?, long?>(EEventName.OnMechaChangeDriver, OnMechaChangeDriver);
 		EventSystem.Instance.Add<ITalkItem>(EEventName.UpdatePlotSubtitle, OnUpdatePlotSubtitle);
 		EventSystem.Instance.Add(EEventName.ClearPlotSubtitle, (Action)OnClearPlotSubtitle);
@@ -132,6 +158,8 @@ public class MechaHudHandle : HudUnitHandleBase
 	protected override void OnRemoveEvents()
 	{
 		EventSystem.Instance.Remove<int, int>(EEventName.BattleUiCurRoleDataChanged, OnChangeRole);
+		EventSystem.Instance.Remove(EEventName.BattleUiAllRoleDataChanged, (Action)OnAllRoleDataChanged);
+		EventSystem.Instance.Remove<Entity>(EEventName.BattleUiRemoveRoleData, OnRemoveRoleData);
 		EventSystem.Instance.Remove<long, long?, long?>(EEventName.OnMechaChangeDriver, OnMechaChangeDriver);
 		EventSystem.Instance.Remove<ITalkItem>(EEventName.UpdatePlotSubtitle, OnUpdatePlotSubtitle);
 		EventSystem.Instance.Remove(EEventName.ClearPlotSubtitle, (Action)OnClearPlotSubtitle);
@@ -143,8 +171,20 @@ public class MechaHudHandle : HudUnitHandleBase
 	private void OnChangeRole(int newEntityId, int oldEntityId)
 	{
 		RefreshCurRole();
+		RefreshFrontSprintBarTags();
 		RefreshSprintAttribute();
 		RefreshHp();
+	}
+
+	private void OnAllRoleDataChanged()
+	{
+		RefreshFormationMechaHudConfig();
+		RefreshFrontSprintBarTags();
+	}
+
+	private void OnRemoveRoleData(Entity _)
+	{
+		RefreshFrontSprintBarTags();
 	}
 
 	private void OnMechaChangeDriver(long mechaId, long? newDriver, long? oldDriver)
@@ -152,6 +192,33 @@ public class MechaHudHandle : HudUnitHandleBase
 		if (mechaId == RoleData?.CreatureDataId)
 		{
 			NormalData.DriverRoleId = (MechaPerformComp?.GetDriverRoleId()).GetValueOrDefault();
+			MarkAllUnitDirty();
+		}
+	}
+
+	private void RefreshFormationMechaHudConfig()
+	{
+		EntityHandle? playerMecha = CharacterUtils.GetPlayerMecha();
+		object obj;
+		if (playerMecha == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = playerMecha.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
+		}
+		UpdateMechaHudConfig(((CreatureDataComponent)obj)?.GetRoleId() ?? 0);
+	}
+
+	private void UpdateMechaHudConfig(int roleId)
+	{
+		if (roleId != 0 && NormalData.HudConfigRoleId != roleId)
+		{
+			NormalData.HudConfigRoleId = roleId;
+			int baseRoleId = RoleConfig.Instance.GetBaseRoleId(roleId);
+			NormalData.HudConfig = ConfigMechaHudConfigById.GetConfig(baseRoleId, true);
 			MarkAllUnitDirty();
 		}
 	}
@@ -197,6 +264,7 @@ public class MechaHudHandle : HudUnitHandleBase
 				NormalData.DriverRoleId = (MechaPerformComp?.GetDriverRoleId()).GetValueOrDefault();
 				NormalData.RoleId = CreatureComp?.GetRoleId() ?? 0;
 				NormalData.EntityHandle = curRoleData.EntityHandle;
+				UpdateMechaHudConfig(CreatureComp?.GetRoleId() ?? 0);
 				MainData.ActorComponent = curRoleData.ActorComp;
 				if (TagComp != null)
 				{
@@ -348,6 +416,54 @@ public class MechaHudHandle : HudUnitHandleBase
 			MainData.HideSprintBar = tagExist;
 			GetUnit(EMechaHudType.Main)?.MarkDataDirty();
 		}
+	}
+
+	private void RefreshFrontSprintBarTags()
+	{
+		BaseTagComponent baseTagComponent = BattleUiModel.Instance.GetCurRoleData()?.GameplayTagComponent;
+		if (FrontTagComp == baseTagComponent)
+		{
+			return;
+		}
+		ClearFrontSprintBarTagListeners();
+		if (baseTagComponent != null)
+		{
+			FrontTagComp = baseTagComponent;
+			foreach (int frontSprintBarTagId in FrontSprintBarTagIds)
+			{
+				ITagTask tagTask = baseTagComponent.ListenForTagAddOrRemove(frontSprintBarTagId, OnFrontSprintBarTagChanged);
+				if (tagTask != null)
+				{
+					FrontSprintBarTagTaskList.Add(tagTask);
+				}
+			}
+		}
+		RefreshFrontSprintBarVisibility();
+	}
+
+	private void OnFrontSprintBarTagChanged(int tagId, bool tagExist)
+	{
+		RefreshFrontSprintBarVisibility();
+	}
+
+	private void RefreshFrontSprintBarVisibility()
+	{
+		bool flag = FrontTagComp?.HasAnyTag(FrontSprintBarTagIds) ?? false;
+		if (MainData.HideSprintBarByFrontTag != flag)
+		{
+			MainData.HideSprintBarByFrontTag = flag;
+			GetUnit(EMechaHudType.Main)?.MarkDataDirty();
+		}
+	}
+
+	private void ClearFrontSprintBarTagListeners()
+	{
+		foreach (ITagTask frontSprintBarTagTask in FrontSprintBarTagTaskList)
+		{
+			frontSprintBarTagTask.EndTask();
+		}
+		FrontSprintBarTagTaskList.Clear();
+		FrontTagComp = null;
 	}
 
 	private void RefreshLockLevel()

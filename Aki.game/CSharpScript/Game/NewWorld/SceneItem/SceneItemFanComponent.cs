@@ -1026,15 +1026,6 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 		RotateEndPoint = null;
 		SporeStruct = null;
 		SpecifyActor = null;
-		if (MultiSplineActors != null)
-		{
-			foreach (AActor multiSplineActor in MultiSplineActors)
-			{
-				ActorSystem.Instance.Put("SceneItemFanComponent.OnEnd2", multiSplineActor, (TClearFunction)null);
-			}
-		}
-		MultiSplineActors = null;
-		MultiSplineComponents = null;
 		if (MultiSplineEffectHandles != null)
 		{
 			foreach (int multiSplineEffectHandle in MultiSplineEffectHandles)
@@ -1051,6 +1042,15 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 			}
 			MultiHitEffectHandles = null;
 		}
+		if (MultiSplineActors != null)
+		{
+			foreach (AActor multiSplineActor in MultiSplineActors)
+			{
+				ActorSystem.Instance.Put("SceneItemFanComponent.OnEnd2", multiSplineActor, (TClearFunction)null);
+			}
+		}
+		MultiSplineActors = null;
+		MultiSplineComponents = null;
 		WaitResumeIgnoreEffects = null;
 		WaitResumeIgnoreTimes = null;
 		ActorComponent = null;

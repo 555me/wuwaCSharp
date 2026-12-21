@@ -34,12 +34,12 @@ public class RewardSmallItemGrid : LoopScrollSmallItemGrid<RewardItemData>
 
 	private void RefreshByData(RewardItemData data)
 	{
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
 		ItemData = data;
 		ItemConfig config = data.GetConfig();
 		int configId = data.ConfigId;
@@ -51,7 +51,7 @@ public class RewardSmallItemGrid : LoopScrollSmallItemGrid<RewardItemData>
 		switch (dropItemType)
 		{
 		case EDropItemType.Activity:
-			if (!DailyActivityModel.Instance.ShouldShowLivenessRewardDoubleTag(configId))
+			if (!data.IsDailyActivityReward || !DailyActivityModel.Instance.ShouldShowLivenessRewardDoubleTag(configId))
 			{
 				topRightTextId = "Reward_Tag_Extra";
 				topRightTextBgColor = ConfigCommonParamById.GetStringConfig("Reward_Tag_Extra_Bg_Color");

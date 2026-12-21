@@ -391,7 +391,8 @@ public class ExchangePopView : UiViewBase
 		CSharpScript.Game.Module.Inventory.ItemConfig itemConfigData2 = InventoryConfig.Instance.GetItemConfigData(goodsData.ItemId);
 		string text2 = StringUtils.Format("<texture={0}>", new string[1] { itemConfigData2.IconSmall });
 		string localTextNew2 = ConfigMultiTextLang.GetLocalTextNew(itemConfigData2.Name, (string)null);
-		confirmBoxDataNew.SetTextArgs(text + localTextNew, num.ToString(), text2 + localTextNew2, BuyCount.ToString());
+		int num2 = BuyCount * goodsData.ItemCount;
+		confirmBoxDataNew.SetTextArgs(text + localTextNew, num.ToString(), text2 + localTextNew2, num2.ToString());
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
 	}
 

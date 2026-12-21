@@ -41,6 +41,8 @@ public class VideoParamHub : IVideoParamHub
 
 	public SetBlendAnim? Mp4BlendAnim { get; set; }
 
+	public IPlayMovieEndFadeInScreen? EndFadeInScreen { get; set; }
+
 	public bool? SeamlessEndOnTick { get; set; }
 
 	public EVideoSkipType SkipType { get; set; }

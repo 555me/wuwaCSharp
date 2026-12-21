@@ -19,7 +19,7 @@ public class BattleBubbleComponent : EntityComponent
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CStartBottomCatapult_003Ed__122 : IAsyncStateMachine
+	private struct _003CStartBottomCatapult_003Ed__121 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -57,7 +57,7 @@ public class BattleBubbleComponent : EntityComponent
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartBottomCatapult_003Ed__122>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartBottomCatapult_003Ed__121>(ref val, ref this);
 						return;
 					}
 				}
@@ -148,6 +148,8 @@ public class BattleBubbleComponent : EntityComponent
 
 	private const int BIG_SENSE_OBJ_ID = 7;
 
+	private const long PLAYER_IN_BUBBLE_BUFF_ID = 1001010002L;
+
 	public BaseActorComponent? BaseActorComp;
 
 	private readonly List<EntityHandle> CheckInsideList = new List<EntityHandle>();
@@ -205,8 +207,6 @@ public class BattleBubbleComponent : EntityComponent
 	private static int AllowMonsterPassTagId => GameplayTagDefine.EGameplayTagId["角色.机甲.BattleBubble.允许怪物进出"];
 
 	private static int BubbleEnableTagId => GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.水下战斗区域开启.开启状态"];
-
-	private static int PlayerInBubbleTagId => GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.水下战斗区域开启.处于区域内部"];
 
 	private static int DisableBubbleTagId => GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.禁用空泡"];
 
@@ -446,19 +446,22 @@ public class BattleBubbleComponent : EntityComponent
 		}
 	}
 
-	private static void SetPlayerInBubbleTag(Entity player, bool inside)
+	private static void SetPlayerInBubbleBuff(Entity player, bool inside)
 	{
-		TagContainer tagContainer = player.GetComponent<BaseTagComponent>()?.TagContainer;
-		if (tagContainer != null)
+		BaseBuffComponent component = player.GetComponent<BaseBuffComponent>();
+		if (component != null && component.HasBuffAuthority() && inside != component.HasBuff(1001010002L))
 		{
-			int playerInBubbleTagId = PlayerInBubbleTagId;
 			if (inside)
 			{
-				tagContainer.AddExactTag(ETagChannel.Common, playerInBubbleTagId);
+				component.AddBuff(1001010002L, new AddBuffParam
+				{
+					InstigatorId = (player.GetComponent<CreatureDataComponent>()?.GetCreatureDataId() ?? 0),
+					Reason = "[BattleBubble] 进入水下战斗区域"
+				});
 			}
 			else
 			{
-				tagContainer.UpdateExactTag(ETagChannel.Common, playerInBubbleTagId, -1);
+				component.RemoveBuff(1001010002L, -1, "[BattleBubble] 离开水下战斗区域");
 			}
 		}
 	}
@@ -547,7 +550,7 @@ public class BattleBubbleComponent : EntityComponent
 				break;
 			}
 			case 0:
-				SetPlayerInBubbleTag((Entity)(object)entity, inside: true);
+				SetPlayerInBubbleBuff((Entity)(object)entity, inside: true);
 				break;
 			}
 		}
@@ -631,9 +634,9 @@ public class BattleBubbleComponent : EntityComponent
 			}
 			MonsterExitBubble(val);
 		}
-		else
+		else if (!BattleRegionController.Instance.IsEntityInRegionType(entityId, EBattleRegionType.BattleBubble))
 		{
-			SetPlayerInBubbleTag(val, inside: false);
+			SetPlayerInBubbleBuff(val, inside: false);
 		}
 	}
 
@@ -880,7 +883,7 @@ public class BattleBubbleComponent : EntityComponent
 			WorldEntity entity = newEntity.Entity;
 			if (entity != null && ((ObjectBase)entity).Valid && newEntity.Id != ((ObjectBase)((EntityComponent)this).Entity).Id && BattleRegionController.Instance.IsEntityInContainer(((ObjectBase)((EntityComponent)this).Entity).Id, oldEntity.Id) && BattleRegionController.Instance.AddEntityToContainerWithType(((ObjectBase)((EntityComponent)this).Entity).Id, newEntity.Id, EBattleRegionType.BattleBubble))
 			{
-				SetPlayerInBubbleTag((Entity)(object)newEntity.Entity, inside: true);
+				SetPlayerInBubbleBuff((Entity)(object)newEntity.Entity, inside: true);
 			}
 		}
 	}
@@ -953,8 +956,12 @@ public class BattleBubbleComponent : EntityComponent
 		CheckPlayerBelowBottomPlane();
 		RefreshBubbleCameraIgnoreState(delta);
 		CheckPlayerLeaveBubble(delta);
-		BindEntitiesToBattleBubble();
-		KickOutEntitiesFromBattleBubble();
+		BaseTagComponent? selfTagComp = SelfTagComp;
+		if (selfTagComp == null || !selfTagComp.HasTag(AllowMonsterPassTagId))
+		{
+			BindEntitiesToBattleBubble();
+			KickOutEntitiesFromBattleBubble();
+		}
 	}
 
 	private void CheckPlayerBelowBottomPlane()
@@ -1055,7 +1062,7 @@ public class BattleBubbleComponent : EntityComponent
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CStartBottomCatapult_003Ed__122))]
+	[AsyncStateMachine(typeof(_003CStartBottomCatapult_003Ed__121))]
 	private UniTask StartBottomCatapult(CharacterActionComponent actionComp, FVectorDouble target)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -1063,13 +1070,13 @@ public class BattleBubbleComponent : EntityComponent
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CStartBottomCatapult_003Ed__122 obj = default;
+		_003CStartBottomCatapult_003Ed__121 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.actionComp = actionComp;
 		obj.target = target;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CStartBottomCatapult_003Ed__122>(ref obj);
+		obj._003C_003Et__builder.Start<_003CStartBottomCatapult_003Ed__121>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

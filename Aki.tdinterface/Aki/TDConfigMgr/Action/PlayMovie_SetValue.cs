@@ -21,4 +21,6 @@ public class PlayMovie_SetValue
 	public List<IMp4FrameEvent>? Mp4FrameEvents;
 
 	public SetBlendAnim? Mp4BlendAnim;
+
+	public IPlayMovieEndFadeInScreen? EndFadeInScreen;
 }

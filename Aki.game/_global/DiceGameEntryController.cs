@@ -2781,52 +2781,53 @@ public sealed class DiceGameEntryController : IStaticVariableResetter
 
 	public static int GetSparringRankLevel(int npcId, DiceGameNpcDungeonSnapshot challenge, int playerRank)
 	{
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		int num = ((playerRank > 1) ? (playerRank - 1) : playerRank);
 		Nullable challengeGroup = GetChallengeGroup(npcId, challenge);
 		if (!challengeGroup.HasValue)
 		{
-			return playerRank;
+			return num;
 		}
-		int num = int.MaxValue;
-		int num2 = 0;
+		int num2 = int.MaxValue;
+		int num3 = 0;
 		while (true)
 		{
-			int num3 = num2;
+			int num4 = num3;
 			DiceGameDungeonGroup value = challengeGroup.Value;
-			if (num3 >= value.InsListLength)
+			if (num4 >= value.InsListLength)
 			{
 				break;
 			}
 			DiceGameConfig instance = DiceGameConfig.Instance;
 			value = challengeGroup.Value;
-			Nullable dungeon = instance.GetDungeon(value.InsList(num2));
-			int num4;
+			Nullable dungeon = instance.GetDungeon(value.InsList(num3));
+			int num5;
 			if (!dungeon.HasValue)
 			{
-				num4 = 0;
+				num5 = 0;
 			}
 			else
 			{
 				DiceGameDungeon valueOrDefault = dungeon.GetValueOrDefault();
-				num4 = valueOrDefault.Rank;
+				num5 = valueOrDefault.Rank;
 			}
-			int num5 = num4;
-			if (num5 > 0)
+			int num6 = num5;
+			if (num6 > 0)
 			{
-				num = Math.Min(num, num5);
+				num2 = Math.Min(num2, num6);
 			}
-			num2++;
+			num3++;
 		}
-		if (num != int.MaxValue)
+		if (num2 != int.MaxValue)
 		{
-			return Math.Max(num, playerRank);
+			return Math.Max(num2, num);
 		}
-		return playerRank;
+		return num;
 	}
 
 	public static int GetUnlockedBadgeSlots(int activityId, int rankLevel)

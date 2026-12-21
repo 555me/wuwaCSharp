@@ -31,28 +31,23 @@ public class InputTagModifyUtils : Singleton
 		TagChildrenInfoCache.Clear();
 		foreach (var item in InputDistributeDefine.InitializeInputDistributeTagDefine)
 		{
-			if (item.Tag == "BlockAllInputTag")
+			if (!(item.Tag == "BlockAllInputTag"))
 			{
-				continue;
-			}
-			TagParentInfoCache[item.Tag] = item.ParentTag;
-			if (item.ParentTag == null || !TagChildrenInfoCache.TryGetValue(item.ParentTag, out HashSet<string> value))
-			{
-				value = new HashSet<string>();
-				string text = item.ParentTag ?? "";
-				TagChildrenInfoCache[text] = value;
-				if (string.IsNullOrEmpty(text))
+				TagParentInfoCache[item.Tag] = item.ParentTag;
+				string key = item.ParentTag ?? "";
+				if (!TagChildrenInfoCache.TryGetValue(key, out HashSet<string> value))
 				{
-					Log.Instance.Warn((ELogModule)122, (ELogAuthor)64, "ParentTag of $" + item.Tag + " is NullOrEmpty, possible overwriting other NullOrEmpty TagChildrenInfoCache!", default(ReadOnlySpan<(string, object)>));
+					value = new HashSet<string>();
+					TagChildrenInfoCache[key] = value;
 				}
+				value.Add(item.Tag);
 			}
-			value.Add(item.Tag);
 		}
 	}
 
 	private void GetAllChildInputTag(string inputTag, HashSet<string> childrenTagsContainer, bool bIncludeChildOfChild = false)
 	{
-		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count > 0)
+		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count == 0)
 		{
 			InitTagInfoCache();
 		}
@@ -76,7 +71,7 @@ public class InputTagModifyUtils : Singleton
 
 	private void GetAllChildInputTag(string inputTag, List<string> childrenTagsContainer, bool bIncludeChildOfChild = false)
 	{
-		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count > 0)
+		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count == 0)
 		{
 			InitTagInfoCache();
 		}
@@ -97,7 +92,7 @@ public class InputTagModifyUtils : Singleton
 
 	private string GetParentInputTag(string inputTag)
 	{
-		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count > 0)
+		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count == 0)
 		{
 			InitTagInfoCache();
 		}
@@ -107,7 +102,7 @@ public class InputTagModifyUtils : Singleton
 
 	public bool GetIsInputTagEnable(IEnumerable<string> targetTagList, string tagToCheck, bool fullMatch = false)
 	{
-		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count > 0)
+		if (TagParentInfoCache.Count == 0 || TagChildrenInfoCache.Count == 0)
 		{
 			InitTagInfoCache();
 		}
@@ -178,7 +173,7 @@ public class InputTagModifyUtils : Singleton
 				num++;
 			}
 		}
-		if (num == hashSet.Count && parentInputTag != null)
+		if (num == hashSet.Count && !string.IsNullOrEmpty(parentInputTag))
 		{
 			EnableInputTag(targetTagList, parentInputTag);
 		}
@@ -206,7 +201,7 @@ public class InputTagModifyUtils : Singleton
 				list2.Add(item);
 			}
 		}
-		if (parentInputTag != null)
+		if (!string.IsNullOrEmpty(parentInputTag))
 		{
 			DisableInputTag(targetTagList, parentInputTag);
 		}

@@ -305,8 +305,8 @@ public class AiStateMachineGroup
 
 	protected bool InitFsmJson()
 	{
-		//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
@@ -392,27 +392,35 @@ public class AiStateMachineGroup
 		{
 			return false;
 		}
-		Nullable config = ConfigAiStateMachineConfigById.GetConfig(text, true);
-		object obj2;
-		if (!config.HasValue)
-		{
-			obj2 = null;
-		}
-		else
-		{
-			AiStateMachineConfig valueOrDefault3 = config.GetValueOrDefault();
-			obj2 = valueOrDefault3.StateMachineJson;
-		}
-		string text2 = (string)obj2;
-		if (string.IsNullOrEmpty(text2))
+		AiConfig instance = AiConfig.Instance;
+		if (instance.CommonStateMachineJsonObject == null)
 		{
 			return false;
 		}
-		if (AiConfig.Instance.CommonStateMachineJsonObject == null)
+		AiStateMachineGraphCache aiStateMachineGraphCache = null;
+		if (!flag)
 		{
-			return false;
+			aiStateMachineGraphCache = instance.GetCachedStateMachineGraph(text);
 		}
-		AiStateMachineGraphCache aiStateMachineGraphCache = (flag ? AiConfig.Instance.BuildStateMachineGraphCacheUncached(text2) : AiConfig.Instance.GetOrBuildStateMachineGraphCache(text, text2));
+		if (aiStateMachineGraphCache == null)
+		{
+			Nullable config = ConfigAiStateMachineConfigById.GetConfig(text, true);
+			if (!config.HasValue)
+			{
+				return false;
+			}
+			AiStateMachineConfig value2 = config.Value;
+			ReadOnlySpan<byte> stateMachineJson = value2.GetStateMachineJsonBytes();
+			if (stateMachineJson.IsEmpty)
+			{
+				return false;
+			}
+			aiStateMachineGraphCache = (flag ? instance.BuildStateMachineGraphCacheUncached(stateMachineJson) : instance.GetOrBuildStateMachineGraphCache(text, stateMachineJson));
+			if (aiStateMachineGraphCache == null)
+			{
+				return false;
+			}
+		}
 		CharacterStateMachineNewComponent component2 = Entity.GetComponent<CharacterStateMachineNewComponent>();
 		component2.StateMachineName = text;
 		component2.StateMachineJsonObject = aiStateMachineGraphCache.JsonObject;
@@ -1004,7 +1012,7 @@ public class AiStateMachineGroup
 		else if (!((StateMachineCommon<AiStateMachineGroup, string>)(object)nodeByUuid).Activated)
 		{
 			((StateMachineCommon<AiStateMachineGroup, string>)(object)nodeByUuid).Start(new object[2] { false, elapseTime });
-			if (ActorComp.IsAutonomousProxy)
+			if (!GetNodeByUuid(fsmId).IsAnimStateMachine && ActorComp.IsAutonomousProxy)
 			{
 				ChangeStateConfirmPush val = ChangeStateConfirmPush.Create();
 				val.FsmId = fsmId;

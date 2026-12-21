@@ -73,6 +73,10 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 
 	private readonly RepeatedField<int> showDropIdList_ = new RepeatedField<int>();
 
+	public const int NewPlayerPresetFieldNumber = 12;
+
+	private int newPlayerPreset_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageDescriptor Descriptor => null;
@@ -257,6 +261,20 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 	[GeneratedCode("protoc", null)]
 	public RepeatedField<int> ShowDropIdList => showDropIdList_;
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int NewPlayerPreset
+	{
+		get
+		{
+			return newPlayerPreset_;
+		}
+		set
+		{
+			newPlayerPreset_ = value;
+		}
+	}
+
 	public static DiceGameMatchSettleNotify Create()
 	{
 		return new DiceGameMatchSettleNotify();
@@ -287,6 +305,7 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 		curRank_ = other.curRank_;
 		damageInfo_ = ((other.damageInfo_ != null) ? other.damageInfo_.Clone() : null);
 		showDropIdList_ = other.showDropIdList_.Clone();
+		newPlayerPreset_ = other.newPlayerPreset_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -372,6 +391,10 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 		{
 			return false;
 		}
+		if (NewPlayerPreset != other.NewPlayerPreset)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -430,6 +453,10 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 			num ^= DamageInfo.GetHashCode();
 		}
 		num ^= ((object)showDropIdList_).GetHashCode();
+		if (NewPlayerPreset != 0)
+		{
+			num ^= NewPlayerPreset.GetHashCode();
+		}
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -501,6 +528,11 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 		{
 			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)DamageInfo);
+		}
+		if (NewPlayerPreset != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(NewPlayerPreset);
 		}
 		if (CurrencyDelta != 0)
 		{
@@ -578,6 +610,10 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)DamageInfo);
 		}
 		num += showDropIdList_.CalculateSize(_repeated_showDropIdList_codec);
+		if (NewPlayerPreset != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(NewPlayerPreset);
+		}
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -647,6 +683,10 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 			DamageInfo.MergeFrom(other.DamageInfo);
 		}
 		showDropIdList_.Add((IEnumerable<int>)other.showDropIdList_);
+		if (other.NewPlayerPreset != 0)
+		{
+			NewPlayerPreset = other.NewPlayerPreset;
+		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -707,6 +747,9 @@ public sealed class DiceGameMatchSettleNotify : IMessage<DiceGameMatchSettleNoti
 					DamageInfo = new DiceGameSettleDamageInfo();
 				}
 				input.ReadMessage((IMessage)(object)DamageInfo);
+				break;
+			case 96u:
+				NewPlayerPreset = input.ReadInt32();
 				break;
 			case 104u:
 				CurrencyDelta = input.ReadInt32();

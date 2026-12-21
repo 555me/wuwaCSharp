@@ -60,7 +60,7 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChangeZoneAsync_003Ed__67 : IAsyncStateMachine
+	private struct _003CChangeZoneAsync_003Ed__70 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -74,39 +74,47 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 
 		private QuestTreeChapterData _003CchapterData_003E5__3;
 
+		private ChronicleZoneData _003CdestinationZone_003E5__4;
+
+		private bool _003CshowUnavailableTips_003E5__5;
+
+		private QuestTreeChapterViewModel _003CviewModel_003E5__6;
+
+		private bool _003CisChapterChanged_003E5__7;
+
 		private Awaiter<bool> _003C_003Eu__1;
 
 		private Awaiter _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0232: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0243: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0248: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0250: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02da: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0217: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0298: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0205: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuestTreeChapterView questTreeChapterView = _003C_003E4__this;
 			try
@@ -140,56 +148,81 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeZoneAsync_003Ed__67>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeZoneAsync_003Ed__70>(ref val2, ref this);
 							return;
 						}
-						goto IL_0118;
+						goto IL_0114;
 					case 0:
 						val2 = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0118;
+						goto IL_0114;
 					case 1:
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_01cf;
+						goto IL_025f;
 					case 2:
 						{
 							val = _003C_003Eu__2;
 							_003C_003Eu__2 = default;
 							num = (_003C_003E1__state = -1);
-							break;
+							goto IL_02e9;
 						}
-						IL_01cf:
+						IL_025f:
 						val.GetResult();
 						if (!questTreeChapterView.IsDestroyOrDestroying)
 						{
-							goto IL_01e3;
+							goto IL_0273;
 						}
 						goto end_IL_0092;
-						IL_0118:
+						IL_0114:
 						val2.GetResult();
 						if (!questTreeChapterView.IsDestroyOrDestroying)
 						{
-							bool flag = questTreeChapterView.Data.Id != _003CchapterData_003E5__3.Id;
-							if (flag || !NoLinq.SequenceEqual<QuestTreeNodeData>((IEnumerable<QuestTreeNodeData>)questTreeChapterView.MainNodes, (IEnumerable<QuestTreeNodeData>)_003CchapterData_003E5__3.GetMainNodeList()))
+							_003CdestinationZone_003E5__4 = zoneData;
+							_003CshowUnavailableTips_003E5__5 = false;
+							if (zoneData.ZoneId == 102 && !ChronicleModel.Instance.IsZoneUnlocked(zoneData.ZoneId))
 							{
-								val3 = QuestTreeModel.Instance.ViewModelChapter.RefreshViewByData(_003CchapterData_003E5__3, flag);
+								_003CdestinationZone_003E5__4 = ChronicleModel.Instance.GetZoneData(101);
+								_003CshowUnavailableTips_003E5__5 = true;
+							}
+							_003CviewModel_003E5__6 = QuestTreeModel.Instance.ViewModelChapter;
+							_003CisChapterChanged_003E5__7 = questTreeChapterView.Data.Id != _003CchapterData_003E5__3.Id;
+							if (_003CisChapterChanged_003E5__7 || !NoLinq.SequenceEqual<QuestTreeNodeData>((IEnumerable<QuestTreeNodeData>)questTreeChapterView.MainNodes, (IEnumerable<QuestTreeNodeData>)_003CchapterData_003E5__3.GetMainNodeList()))
+							{
+								val3 = _003CviewModel_003E5__6.RefreshViewByData(_003CchapterData_003E5__3, _003CisChapterChanged_003E5__7, _003CisChapterChanged_003E5__7 ? new int?(_003CdestinationZone_003E5__4.ZoneId) : ((int?)null));
 								val = val3.GetAwaiter();
 								if (!val.IsCompleted)
 								{
 									num = (_003C_003E1__state = 1);
 									_003C_003Eu__2 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeZoneAsync_003Ed__67>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeZoneAsync_003Ed__70>(ref val, ref this);
 									return;
 								}
-								goto IL_01cf;
+								goto IL_025f;
 							}
-							goto IL_01e3;
+							goto IL_0273;
 						}
 						goto end_IL_0092;
-						IL_01e3:
+						IL_02e9:
+						val.GetResult();
+						if (!questTreeChapterView.IsDestroyOrDestroying)
+						{
+							QuestTreeNodeData questTreeNodeData = ((_003CdestinationZone_003E5__4.ZoneId == 102) ? _003CfirstNode_003E5__2 : questTreeChapterView.GetLastVisibleMainNodeInZone(_003CdestinationZone_003E5__4));
+							if (questTreeNodeData != null && questTreeChapterView.GetMainNodeUiItem(questTreeNodeData) != null)
+							{
+								_003CviewModel_003E5__6.LocateToNode(questTreeNodeData);
+								_003CviewModel_003E5__6.LastSelectedDataCache = questTreeNodeData;
+							}
+							break;
+						}
+						goto end_IL_0092;
+						IL_0273:
+						if (_003CisChapterChanged_003E5__7)
+						{
+							break;
+						}
 						questTreeChapterView.TickLayoutMargin(0f);
 						val3 = questTreeChapterView.ScrollQuests.WaitLateUpdate();
 						val = val3.GetAwaiter();
@@ -197,33 +230,18 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeZoneAsync_003Ed__67>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeZoneAsync_003Ed__70>(ref val, ref this);
 							return;
 						}
-						break;
+						goto IL_02e9;
 					}
-					val.GetResult();
-					if (!questTreeChapterView.IsDestroyOrDestroying)
+					questTreeChapterView.RefreshRegionByScrollPosition();
+					if (_003CshowUnavailableTips_003E5__5)
 					{
-						ChronicleZoneData chronicleZoneData = zoneData;
-						bool flag2 = false;
-						if (zoneData.ZoneId == 102 && !ChronicleModel.Instance.IsZoneUnlocked(zoneData.ZoneId))
-						{
-							chronicleZoneData = ChronicleModel.Instance.GetZoneData(101);
-							flag2 = true;
-						}
-						QuestTreeNodeData questTreeNodeData = ((chronicleZoneData.ZoneId == 102) ? _003CfirstNode_003E5__2 : questTreeChapterView.GetLastVisibleMainNodeInZone(chronicleZoneData));
-						if (((questTreeNodeData == null) ? null : questTreeChapterView.GetMainNodeUiItem(questTreeNodeData)) != null)
-						{
-							QuestTreeModel.Instance.ViewModelChapter.LocateToNode(questTreeNodeData);
-							QuestTreeModel.Instance.ViewModelChapter.LastSelectedDataCache = questTreeNodeData;
-						}
-						questTreeChapterView.RefreshRegionByScrollPosition();
-						if (flag2)
-						{
-							ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
-						}
+						ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
 					}
+					_003CdestinationZone_003E5__4 = null;
+					_003CviewModel_003E5__6 = null;
 					end_IL_0092:;
 				}
 				finally
@@ -271,7 +289,7 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__34 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -287,52 +305,54 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 
 		private void MoveNext()
 		{
-			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0201: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0206: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0338: Unknown result type (might be due to invalid IL or missing references)
-			//IL_033d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_033f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0345: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0357: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0362: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0392: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0416: Unknown result type (might be due to invalid IL or missing references)
-			//IL_041b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0446: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0326: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0333: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0350: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0355: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0358: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0374: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0435: Unknown result type (might be due to invalid IL or missing references)
+			//IL_043a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0465: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			QuestTreeChapterView CS_0024_003C_003E8__locals51 = _003C_003E4__this;
+			QuestTreeChapterView CS_0024_003C_003E8__locals52 = _003C_003E4__this;
 			try
 			{
 				Awaiter val;
@@ -341,102 +361,103 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0141;
+					goto IL_0159;
 				}
 				if (num == 1)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_032a;
+					goto IL_0342;
 				}
-				UUIScrollViewWithScrollbarComponent? scrollViewWithScrollbar = CS_0024_003C_003E8__locals51.GetScrollViewWithScrollbar(5);
+				UUIScrollViewWithScrollbarComponent scrollViewWithScrollbar = CS_0024_003C_003E8__locals52.GetScrollViewWithScrollbar(5);
+				CS_0024_003C_003E8__locals52.InitialContentOffset = ((UUIScrollViewComponent)scrollViewWithScrollbar).GetContent().GetUIItem().GetAnchorOffset();
 				((UUIScrollViewComponent)scrollViewWithScrollbar).SetVertical(true);
 				((UUIScrollViewComponent)scrollViewWithScrollbar).SetHorizontal(true);
-				int chapterId = (CS_0024_003C_003E8__locals51.OpenParam as QuestTreeChapterViewParam).ChapterId;
+				int chapterId = (CS_0024_003C_003E8__locals52.OpenParam as QuestTreeChapterViewParam).ChapterId;
 				_003CchapterData_003E5__2 = QuestTreeModel.Instance?.GetChapterDataById(chapterId);
 				UniTask val2;
 				if (_003CchapterData_003E5__2 != null)
 				{
-					CS_0024_003C_003E8__locals51.Data = _003CchapterData_003E5__2;
-					CS_0024_003C_003E8__locals51.ZoneDataList = ChronicleModel.Instance.GetZoneDataList();
+					CS_0024_003C_003E8__locals52.Data = _003CchapterData_003E5__2;
+					CS_0024_003C_003E8__locals52.ZoneDataList = ChronicleModel.Instance.GetZoneDataList();
 					_003Cpromises_003E5__3 = new List<UniTask>();
-					CS_0024_003C_003E8__locals51.Factory = QuestTreeNodeItemFactory.Instance;
-					UUIScrollViewWithScrollbarComponent? scrollViewWithScrollbar2 = CS_0024_003C_003E8__locals51.GetScrollViewWithScrollbar(5);
-					Func<QuestTreeNodeItemBase<QuestTreeNodeData>> gridProxyCreateFunction = () => CS_0024_003C_003E8__locals51.Factory.CreateLogicalNodeItem<QuestTreeNodeData>(EQuestTreeNodeType.Picture);
-					AActor owner = ((UActorComponent)CS_0024_003C_003E8__locals51.GetItem(7)).GetOwner();
-					CS_0024_003C_003E8__locals51.ScrollQuests = new GenericScrollViewNew<QuestTreeNodeItemBase<QuestTreeNodeData>, QuestTreeNodeData>(scrollViewWithScrollbar2, gridProxyCreateFunction, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null), isRefreshAsync: true);
-					CS_0024_003C_003E8__locals51.MainNodes = _003CchapterData_003E5__2.GetMainNodeList();
-					val2 = CS_0024_003C_003E8__locals51.ScrollQuests.RefreshByDataAsync(CS_0024_003C_003E8__locals51.MainNodes, playGridAnim: true);
+					CS_0024_003C_003E8__locals52.Factory = QuestTreeNodeItemFactory.Instance;
+					UUIScrollViewWithScrollbarComponent? scrollViewWithScrollbar2 = CS_0024_003C_003E8__locals52.GetScrollViewWithScrollbar(5);
+					Func<QuestTreeNodeItemBase<QuestTreeNodeData>> gridProxyCreateFunction = () => CS_0024_003C_003E8__locals52.Factory.CreateLogicalNodeItem<QuestTreeNodeData>(EQuestTreeNodeType.Picture);
+					AActor owner = ((UActorComponent)CS_0024_003C_003E8__locals52.GetItem(7)).GetOwner();
+					CS_0024_003C_003E8__locals52.ScrollQuests = new GenericScrollViewNew<QuestTreeNodeItemBase<QuestTreeNodeData>, QuestTreeNodeData>(scrollViewWithScrollbar2, gridProxyCreateFunction, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null), isRefreshAsync: true);
+					CS_0024_003C_003E8__locals52.MainNodes = _003CchapterData_003E5__2.GetMainNodeList();
+					val2 = CS_0024_003C_003E8__locals52.ScrollQuests.RefreshByDataAsync(CS_0024_003C_003E8__locals52.MainNodes, playGridAnim: true);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__35>(ref val, ref this);
 						return;
 					}
-					goto IL_0141;
+					goto IL_0159;
 				}
 				goto end_IL_000e;
-				IL_0141:
+				IL_0159:
 				val.GetResult();
-				CS_0024_003C_003E8__locals51.Caption = new PopupCaptionItem();
-				CS_0024_003C_003E8__locals51.Caption.SetCloseCallBack(() =>
+				CS_0024_003C_003E8__locals52.Caption = new PopupCaptionItem();
+				CS_0024_003C_003E8__locals52.Caption.SetCloseCallBack(() =>
 				{
-					CS_0024_003C_003E8__locals51.CloseMe();
+					CS_0024_003C_003E8__locals52.CloseMe();
 				});
-				CS_0024_003C_003E8__locals51.Caption.SetHelpCallBack(() =>
+				CS_0024_003C_003E8__locals52.Caption.SetHelpCallBack(() =>
 				{
 					HelpController.Instance.OpenHelpById(404);
 				});
-				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals51.Caption.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals51.GetItem(0)).GetOwner()));
-				CS_0024_003C_003E8__locals51.StartNode = new QuestTreeChapterStartNodeItem(_003CchapterData_003E5__2);
-				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals51.StartNode.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals51.GetItem(12)).GetOwner()));
+				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals52.Caption.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals52.GetItem(0)).GetOwner()));
+				CS_0024_003C_003E8__locals52.StartNode = new QuestTreeChapterStartNodeItem(_003CchapterData_003E5__2);
+				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals52.StartNode.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals52.GetItem(12)).GetOwner()));
 				List<UniTask> list = _003Cpromises_003E5__3;
-				QuestTreeChapter value = CS_0024_003C_003E8__locals51.Data.Config.Value;
-				list.Add(CS_0024_003C_003E8__locals51.SetTextureAsync(value.RegionImage, CS_0024_003C_003E8__locals51.GetTexture(8)));
-				CS_0024_003C_003E8__locals51.CollectBtn = new QuestTreeCollectBtnItem(_003CchapterData_003E5__2);
-				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals51.CollectBtn.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals51.GetItem(13)).GetOwner()));
-				CS_0024_003C_003E8__locals51.ChangeRegionItem = new QuestTreeChangeRegionItem
+				QuestTreeChapter value = CS_0024_003C_003E8__locals52.Data.Config.Value;
+				list.Add(CS_0024_003C_003E8__locals52.SetTextureAsync(value.RegionImage, CS_0024_003C_003E8__locals52.GetTexture(8)));
+				CS_0024_003C_003E8__locals52.CollectBtn = new QuestTreeCollectBtnItem(_003CchapterData_003E5__2);
+				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals52.CollectBtn.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals52.GetItem(13)).GetOwner()));
+				CS_0024_003C_003E8__locals52.ChangeRegionItem = new QuestTreeChangeRegionItem
 				{
-					OnClick = CS_0024_003C_003E8__locals51.OnClickChangeRegion
+					OnClick = CS_0024_003C_003E8__locals52.OnClickChangeRegion
 				};
-				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals51.ChangeRegionItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals51.GetItem(18)).GetOwner()));
+				_003Cpromises_003E5__3.Add(CS_0024_003C_003E8__locals52.ChangeRegionItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals52.GetItem(18)).GetOwner()));
 				List<UniTask> list2 = _003Cpromises_003E5__3;
-				value = CS_0024_003C_003E8__locals51.Data.Config.Value;
-				list2.Add(CS_0024_003C_003E8__locals51.SetTextureAsync(value.InnerBackgroundImage, CS_0024_003C_003E8__locals51.GetTexture(11)));
+				value = CS_0024_003C_003E8__locals52.Data.Config.Value;
+				list2.Add(CS_0024_003C_003E8__locals52.SetTextureAsync(value.InnerBackgroundImage, CS_0024_003C_003E8__locals52.GetTexture(11)));
 				val2 = UniTask.WhenAll((IEnumerable<UniTask>)_003Cpromises_003E5__3);
 				val = val2.GetAwaiter();
 				if (!val.IsCompleted)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__34>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__35>(ref val, ref this);
 					return;
 				}
-				goto IL_032a;
-				IL_032a:
+				goto IL_0342;
+				IL_0342:
 				val.GetResult();
-				FMargin padding = CS_0024_003C_003E8__locals51.GetHorizontalLayout(6).GetPadding();
-				CS_0024_003C_003E8__locals51.LayoutMargin = new FMargin(padding.Left, padding.Top, padding.Right, padding.Bottom);
-				CS_0024_003C_003E8__locals51.OriginalLeftPadding = padding.Left;
-				CS_0024_003C_003E8__locals51.OriginalRightPadding = padding.Right;
-				CS_0024_003C_003E8__locals51.TickLayoutMargin(0f);
-				CS_0024_003C_003E8__locals51.RefreshRegionForChapter();
-				CS_0024_003C_003E8__locals51.LongPressIncrease = new LongPressButtonItem(OneOf<UUIButtonComponent, UUIExtendToggle>.op_Implicit(CS_0024_003C_003E8__locals51.GetButton(2)), LongPressButtonItem.ELongPressConfigId.LongPressOne, CS_0024_003C_003E8__locals51.OnPressIncrease);
-				CS_0024_003C_003E8__locals51.LongPressReduce = new LongPressButtonItem(OneOf<UUIButtonComponent, UUIExtendToggle>.op_Implicit(CS_0024_003C_003E8__locals51.GetButton(3)), LongPressButtonItem.ELongPressConfigId.LongPressOne, CS_0024_003C_003E8__locals51.OnPressReduce);
-				CS_0024_003C_003E8__locals51.LongPressIncrease.ShouldPlayLongPressSound = true;
-				CS_0024_003C_003E8__locals51.LongPressReduce.ShouldPlayLongPressSound = true;
+				FMargin padding = CS_0024_003C_003E8__locals52.GetHorizontalLayout(6).GetPadding();
+				CS_0024_003C_003E8__locals52.LayoutMargin = new FMargin(padding.Left, padding.Top, padding.Right, padding.Bottom);
+				CS_0024_003C_003E8__locals52.OriginalLeftPadding = padding.Left;
+				CS_0024_003C_003E8__locals52.OriginalRightPadding = padding.Right;
+				CS_0024_003C_003E8__locals52.TickLayoutMargin(0f);
+				CS_0024_003C_003E8__locals52.RefreshRegionForChapter();
+				CS_0024_003C_003E8__locals52.LongPressIncrease = new LongPressButtonItem(OneOf<UUIButtonComponent, UUIExtendToggle>.op_Implicit(CS_0024_003C_003E8__locals52.GetButton(2)), LongPressButtonItem.ELongPressConfigId.LongPressOne, CS_0024_003C_003E8__locals52.OnPressIncrease);
+				CS_0024_003C_003E8__locals52.LongPressReduce = new LongPressButtonItem(OneOf<UUIButtonComponent, UUIExtendToggle>.op_Implicit(CS_0024_003C_003E8__locals52.GetButton(3)), LongPressButtonItem.ELongPressConfigId.LongPressOne, CS_0024_003C_003E8__locals52.OnPressReduce);
+				CS_0024_003C_003E8__locals52.LongPressIncrease.ShouldPlayLongPressSound = true;
+				CS_0024_003C_003E8__locals52.LongPressReduce.ShouldPlayLongPressSound = true;
 				LguiUtil instance = LguiUtil.Instance;
-				UUIText? text = CS_0024_003C_003E8__locals51.GetText(10);
+				UUIText? text = CS_0024_003C_003E8__locals52.GetText(10);
 				value = _003CchapterData_003E5__2.Config.Value;
 				instance.SetLocalTextNew(text, value.Name);
 				LguiUtil instance2 = LguiUtil.Instance;
-				UUIText? text2 = CS_0024_003C_003E8__locals51.GetText(9);
+				UUIText? text2 = CS_0024_003C_003E8__locals52.GetText(9);
 				value = _003CchapterData_003E5__2.Config.Value;
 				instance2.SetLocalTextNew(text2, value.TitleText);
-				CS_0024_003C_003E8__locals51.GetItem(7).SetUIActive(false);
+				CS_0024_003C_003E8__locals52.GetItem(7).SetUIActive(false);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -474,7 +495,7 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshByData_003Ed__50 : IAsyncStateMachine
+	private struct _003CRefreshByData_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -482,33 +503,36 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 
 		public QuestTreeChapterView _003C_003E4__this;
 
+		public int? entryZoneId;
+
 		public QuestTreeChapterData data;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0257: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0201: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuestTreeChapterView questTreeChapterView = _003C_003E4__this;
 			try
@@ -517,11 +541,21 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 				if (num != 0)
 				{
 					questTreeChapterView.ResetNodeSelection();
+					if (entryZoneId.HasValue)
+					{
+						questTreeChapterView.RestoreInitialScale();
+						questTreeChapterView.TickLayoutMargin(0f);
+						((UUIScrollViewComponent)questTreeChapterView.GetScrollView()).GetContent().GetUIItem().SetAnchorOffset(questTreeChapterView.InitialContentOffset);
+					}
 					QuestTreeModel.Instance.ViewModelChapter.NodeHeightDeltaMap.Clear();
 					questTreeChapterView.Data = data;
 					QuestTreeChapterViewParam questTreeChapterViewParam = (QuestTreeChapterViewParam)questTreeChapterView.OpenParam;
 					questTreeChapterViewParam.ChapterId = data.Id;
-					questTreeChapterViewParam.NodeId = null;
+					questTreeChapterViewParam.NodeId = ((!entryZoneId.HasValue) ? ((int?)null) : ChronicleModel.Instance.GetChapterDisplayData(entryZoneId.Value).Node?.Id);
+					if (entryZoneId.HasValue && questTreeChapterViewParam.ChronicleZoneId.HasValue)
+					{
+						questTreeChapterViewParam.ChronicleZoneId = entryZoneId;
+					}
 					List<UniTask> list = new List<UniTask>();
 					questTreeChapterView.MainNodes = data.GetMainNodeList();
 					list.Add(questTreeChapterView.ScrollQuests.RefreshByDataAsync(questTreeChapterView.MainNodes, playGridAnim: true));
@@ -545,7 +579,7 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshByData_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshByData_003Ed__53>(ref val2, ref this);
 						return;
 					}
 				}
@@ -556,9 +590,18 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				questTreeChapterView.GetItem(7).SetUIActive(false);
-				questTreeChapterView.RefreshRegionForChapter();
-				questTreeChapterView.OnDataUpdate(null);
+				if (!questTreeChapterView.IsDestroyOrDestroying)
+				{
+					questTreeChapterView.GetItem(7).SetUIActive(false);
+					questTreeChapterView.RefreshRegionForChapter();
+					questTreeChapterView.OnDataUpdate(null);
+					if (entryZoneId.HasValue)
+					{
+						questTreeChapterView.TickLayoutMargin(0f);
+						QuestTreeModel.Instance.ViewModelChapter.SetShouldLocateToDefaultNode(should: true);
+						questTreeChapterView.LocateDefaultNodeWhenReady(tween: false);
+					}
+				}
 			}
 			catch (Exception exception)
 			{
@@ -612,6 +655,8 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 	private FVector ScaleVector = new FVector(1f, 1f, 1f);
 
 	private float InitialScale;
+
+	private FVector2D InitialContentOffset;
 
 	private bool ScaleDirty;
 
@@ -717,17 +762,17 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__34))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__35))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__34 obj = default;
+		_003COnBeforeStartAsync_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__34>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -767,14 +812,27 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 		QuestTreeModel.Instance.ViewModelChapter.SetShouldLocateToDefaultNode(!IsChangingZone);
 		if (!IsChangingZone)
 		{
-			UUISliderComponent slider = GetSlider(4);
-			slider.SetValue(InitialScale, false);
-			OnValueChange(slider.GetValue());
+			RestoreInitialScale();
 		}
 		QuestTreeModel.Instance.ViewModelChapter.NotifyUpdateNode();
 		OnDataUpdate(null);
 		TickLayoutMargin(0f);
-		int? nodeId = (OpenParam as QuestTreeChapterViewParam).NodeId;
+		if (!IsChangingZone)
+		{
+			LocateDefaultNodeWhenReady();
+		}
+	}
+
+	private void RestoreInitialScale()
+	{
+		UUISliderComponent slider = GetSlider(4);
+		slider.SetValue(InitialScale, false);
+		OnValueChange(slider.GetValue());
+	}
+
+	private void LocateDefaultNodeWhenReady(bool tween = true)
+	{
+		int? nodeId = ((QuestTreeChapterViewParam)OpenParam).NodeId;
 		QuestTreeNodeData defaultNode = (nodeId.HasValue ? Data.NodeMap.GetValueOrDefault(nodeId.Value) : null);
 		QuestTreeNodeData lastSelectedDataCache = QuestTreeModel.Instance.ViewModelChapter.LastSelectedDataCache;
 		if (lastSelectedDataCache?.ChapterId == Data.Id)
@@ -795,9 +853,9 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 		IsDefaultNodeLocationPending = true;
 		ScrollQuests.BindLateUpdate((float _) =>
 		{
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018a: Expected Obj, but got Unknown
-			if (IsDestroyOrDestroying || IsChangingZone || !QuestTreeModel.Instance.ViewModelChapter.ShouldLocateToDefaultNode)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017d: Expected Obj, but got Unknown
+			if (IsDestroyOrDestroying || !QuestTreeModel.Instance.ViewModelChapter.ShouldLocateToDefaultNode)
 			{
 				CancelDefaultNodeLocation();
 			}
@@ -828,7 +886,7 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 						DefaultNodeLocationTimer = TimerSystem.GameplayTimeInstance.Next((TTimerAction)((float delta) =>
 						{
 							DefaultNodeLocationTimer = null;
-							if (IsDestroyOrDestroying || IsChangingZone || !QuestTreeModel.Instance.ViewModelChapter.ShouldLocateToDefaultNode)
+							if (IsDestroyOrDestroying || !QuestTreeModel.Instance.ViewModelChapter.ShouldLocateToDefaultNode)
 							{
 								CancelDefaultNodeLocation();
 							}
@@ -842,7 +900,7 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 									if (defaultNodeLayoutState.Item1 == tuple3.Item1 && defaultNodeLayoutState.Item2 == tuple3.Item2 && defaultNodeLayoutState.Item3 == tuple3.Item3 && defaultNodeLayoutState.Item4 == tuple3.Item4 && defaultNodeLayoutState.Item5 == tuple3.Item5 && defaultNodeLayoutState.Item6 == tuple3.Item6 && defaultNodeLayoutState.Item7 == tuple3.Item7 && defaultNodeLayoutState.Item8 == tuple3.Item8)
 									{
 										CancelDefaultNodeLocation();
-										QuestTreeModel.Instance.ViewModelChapter.LocateToNode(defaultNode);
+										QuestTreeModel.Instance.ViewModelChapter.LocateToNode(defaultNode, tween);
 										return;
 									}
 								}
@@ -1022,18 +1080,19 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshByData_003Ed__50))]
-	public UniTask RefreshByData(QuestTreeChapterData data)
+	[AsyncStateMachine(typeof(_003CRefreshByData_003Ed__53))]
+	public UniTask RefreshByData(QuestTreeChapterData data, int? entryZoneId = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshByData_003Ed__50 obj = default;
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CRefreshByData_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
+		obj.entryZoneId = entryZoneId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshByData_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshByData_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1249,23 +1308,24 @@ public class QuestTreeChapterView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CChangeZoneAsync_003Ed__67))]
+	[AsyncStateMachine(typeof(_003CChangeZoneAsync_003Ed__70))]
 	private UniTask ChangeZoneAsync(ChronicleZoneData zoneData)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CChangeZoneAsync_003Ed__67 obj = default;
+		_003CChangeZoneAsync_003Ed__70 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.zoneData = zoneData;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChangeZoneAsync_003Ed__67>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChangeZoneAsync_003Ed__70>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	private void ResetNodeSelection()
 	{
+		CancelDefaultNodeLocation();
 		GuideFocusNodeData = null;
 		QuestTreeChapterViewModel viewModelChapter = QuestTreeModel.Instance.ViewModelChapter;
 		viewModelChapter.LocatingHelper?.Clear();

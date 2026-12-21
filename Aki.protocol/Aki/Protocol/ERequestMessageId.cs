@@ -1388,5 +1388,6 @@ public enum ERequestMessageId
 	HardBattleSwitchRequest = 23386,
 	LevelPlayVarListRequest = 28710,
 	MechaSaveSuitRequest = 19700,
-	DiceGameMatchOutSideQuitRequest = 28578
+	DiceGameMatchOutSideQuitRequest = 28578,
+	DiceGameLoadoutNameCheckRequest = 17101
 }

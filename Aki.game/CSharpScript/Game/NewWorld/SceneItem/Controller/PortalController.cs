@@ -159,62 +159,121 @@ public class PortalController : ControllerBase
 	public void UnRegisterPair(long entityId, bool isDynamic = false, bool isRemoveFromCache = true, bool registerNewFromCache = false)
 	{
 		BP_Portal_C portal = PortalModel.Instance.GetPortal(entityId);
-		if (portal == null)
+		if (portal != null)
 		{
-			return;
+			EntityHandle? entity = CreatureModel.Instance.GetEntity(entityId);
+			object obj;
+			if (entity == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				WorldEntity? entity2 = entity.Entity;
+				obj = ((entity2 != null) ? ((Entity)entity2).GetComponent<SceneItemPortalComponent>() : null);
+			}
+			SceneItemPortalComponent sceneItemPortalComponent = (SceneItemPortalComponent)obj;
+			EntityHandle? entity3 = CreatureModel.Instance.GetEntity(sceneItemPortalComponent?.GetPairCreatureDataId() ?? 0);
+			object obj2;
+			if (entity3 == null)
+			{
+				obj2 = null;
+			}
+			else
+			{
+				WorldEntity? entity4 = entity3.Entity;
+				obj2 = ((entity4 != null) ? ((Entity)entity4).GetComponent<SceneItemPortalComponent>() : null);
+			}
+			portal.DisablePortal1Rendering();
+			portal.DisablePortal2Rendering();
+			TArray<AActor> HiddenActors = new TArray<AActor>();
+			portal.SetCaptureShowingActors(IsCapture1: true, ref HiddenActors, ref HiddenActors);
+			portal.SetCaptureShowingActors(IsCapture1: false, ref HiddenActors, ref HiddenActors);
+			portal.SetCaptureMaxViewDistance(IsCapture1: true, 0f);
+			portal.SetCaptureMaxViewDistance(IsCapture1: false, 0f);
+			PortalModel.Instance.RemovePortalPair(entityId);
+			sceneItemPortalComponent?.PortalCapture?.SetPair(null);
+			((SceneItemPortalComponent)obj2)?.PortalCapture?.SetPair(null);
+			sceneItemPortalComponent?.AfterUnRegisterPair();
+			((SceneItemPortalComponent)obj2)?.AfterUnRegisterPair();
+			if (isDynamic)
+			{
+				HasDynamicPortal = false;
+			}
+			CurrentActivatedPortalId = null;
+			if (isRemoveFromCache && !isDynamic)
+			{
+				RemoveStaticPortalCache(entityId);
+			}
+			if (registerNewFromCache)
+			{
+				TryRegisterStaticPortalFromCache();
+			}
 		}
-		EntityHandle? entity = CreatureModel.Instance.GetEntity(entityId);
-		object obj;
-		if (entity == null)
-		{
-			obj = null;
-		}
-		else
-		{
-			WorldEntity? entity2 = entity.Entity;
-			obj = ((entity2 != null) ? ((Entity)entity2).GetComponent<SceneItemPortalComponent>() : null);
-		}
-		SceneItemPortalComponent sceneItemPortalComponent = (SceneItemPortalComponent)obj;
-		EntityHandle? entity3 = CreatureModel.Instance.GetEntity(sceneItemPortalComponent?.GetPairCreatureDataId() ?? 0);
-		object obj2;
-		if (entity3 == null)
-		{
-			obj2 = null;
-		}
-		else
-		{
-			WorldEntity? entity4 = entity3.Entity;
-			obj2 = ((entity4 != null) ? ((Entity)entity4).GetComponent<SceneItemPortalComponent>() : null);
-		}
-		portal.DisablePortal1Rendering();
-		portal.DisablePortal2Rendering();
-		TArray<AActor> HiddenActors = new TArray<AActor>();
-		portal.SetCaptureShowingActors(IsCapture1: true, ref HiddenActors, ref HiddenActors);
-		portal.SetCaptureShowingActors(IsCapture1: false, ref HiddenActors, ref HiddenActors);
-		portal.SetCaptureMaxViewDistance(IsCapture1: true, 0f);
-		portal.SetCaptureMaxViewDistance(IsCapture1: false, 0f);
-		PortalModel.Instance.RemovePortalPair(entityId);
-		sceneItemPortalComponent?.PortalCapture?.SetPair(null);
-		((SceneItemPortalComponent)obj2)?.PortalCapture?.SetPair(null);
-		sceneItemPortalComponent?.AfterUnRegisterPair();
-		((SceneItemPortalComponent)obj2)?.AfterUnRegisterPair();
-		if (isDynamic)
-		{
-			HasDynamicPortal = false;
-		}
-		CurrentActivatedPortalId = null;
-		if (isRemoveFromCache && !isDynamic)
+	}
+
+	public void RemoveStaticPortalCache(long entityId)
+	{
+		if (entityId != 0L)
 		{
 			StaticPortalPairsCache.Remove(entityId);
 			StaticPortalPairsStack.Delete(entityId);
 		}
-		if (registerNewFromCache)
+	}
+
+	private void TryRegisterStaticPortalFromCache()
+	{
+		while (!StaticPortalPairsStack.Empty)
 		{
 			long num = StaticPortalPairsStack.Peek();
-			if (num != 0L && StaticPortalPairsCache.TryGetValue(num, out PortalPairParams value))
+			if (num == 0L)
 			{
-				RegisterPair(num, value, isDynamic: false, isAddToCache: false);
+				StaticPortalPairsStack.Pop();
+				continue;
 			}
+			if (!StaticPortalPairsCache.TryGetValue(num, out PortalPairParams value))
+			{
+				StaticPortalPairsStack.Delete(num);
+				continue;
+			}
+			EntityHandle? entity = CreatureModel.Instance.GetEntity(num);
+			object obj;
+			if (entity == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				WorldEntity? entity2 = entity.Entity;
+				obj = ((entity2 != null) ? ((Entity)entity2).GetComponent<SceneItemPortalComponent>() : null);
+			}
+			SceneItemPortalComponent sceneItemPortalComponent = (SceneItemPortalComponent)obj;
+			EntityHandle? entity3 = CreatureModel.Instance.GetEntity(sceneItemPortalComponent?.GetPairCreatureDataId() ?? 0);
+			object obj2;
+			if (entity3 == null)
+			{
+				obj2 = null;
+			}
+			else
+			{
+				WorldEntity? entity4 = entity3.Entity;
+				obj2 = ((entity4 != null) ? ((Entity)entity4).GetComponent<SceneItemPortalComponent>() : null);
+			}
+			SceneItemPortalComponent sceneItemPortalComponent2 = (SceneItemPortalComponent)obj2;
+			if (sceneItemPortalComponent != null && ((EntityComponent)sceneItemPortalComponent).Active && sceneItemPortalComponent2 != null && ((EntityComponent)sceneItemPortalComponent2).Active && sceneItemPortalComponent.CanRegisterPortal() && sceneItemPortalComponent2.CanRegisterPortal())
+			{
+				AActor owner = value.Owner;
+				if (owner != null && ((UnrealObject)owner).IsValid())
+				{
+					AActor pairOwner = value.PairOwner;
+					if (pairOwner != null && ((UnrealObject)pairOwner).IsValid())
+					{
+						RegisterPair(num, value, isDynamic: false, isAddToCache: false);
+						break;
+					}
+				}
+			}
+			RemoveStaticPortalCache(num);
 		}
 	}
 

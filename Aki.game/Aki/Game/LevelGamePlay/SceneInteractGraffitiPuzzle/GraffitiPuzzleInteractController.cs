@@ -95,7 +95,7 @@ public class GraffitiPuzzleInteractController : ControllerBase
 		}
 		if (RequestingPoint == point)
 		{
-			LogError("请求期间交互点被清理", point, default(ReadOnlySpan<(string, object)>));
+			LogInfo("请求期间交互点被清理", point, default(ReadOnlySpan<(string, object)>));
 			ClearCompletionTimer();
 			ClearInteractingPoint();
 			RequestingPoint = null;
@@ -160,13 +160,13 @@ public class GraffitiPuzzleInteractController : ControllerBase
 				}
 				if (CompletionTimer != null || RequestingPoint != null)
 				{
-					LogError("收到重复的完成技能事件", RequestingPoint, ("EventEntityId", (object)entityId));
+					LogInfo("忽略重复的完成技能事件", RequestingPoint, ("EventEntityId", (object)entityId));
 					return;
 				}
 				GraffitiPuzzleInteractPoint graffitiPuzzleInteractPoint = GetPlayerInteractComponent()?.GetBestInteractPoint() as GraffitiPuzzleInteractPoint;
 				if (graffitiPuzzleInteractPoint == null || !Candidates.Contains(graffitiPuzzleInteractPoint) || !graffitiPuzzleInteractPoint.IsEligible)
 				{
-					LogError("完成技能触发时BestPoint不是有效候选点", graffitiPuzzleInteractPoint, ("EventEntityId", (object)entityId));
+					LogInfo("完成技能触发时BestPoint已失效", graffitiPuzzleInteractPoint, ("EventEntityId", (object)entityId));
 					return;
 				}
 				LogDebug("命中完成技能，等待下一Tick复验", graffitiPuzzleInteractPoint, ("EventEntityId", (object)entityId));
@@ -188,11 +188,11 @@ public class GraffitiPuzzleInteractController : ControllerBase
 		GraffitiPuzzleInteractPoint graffitiPuzzleInteractPoint = playerInteractComponent?.GetBestInteractPoint() as GraffitiPuzzleInteractPoint;
 		if (playerInteractComponent == null || graffitiPuzzleInteractPoint == null)
 		{
-			LogError("完成复验时玩家交互组件或BestPoint不存在", graffitiPuzzleInteractPoint, default(ReadOnlySpan<(string, object)>));
+			LogInfo("完成复验时玩家交互组件或BestPoint已失效", graffitiPuzzleInteractPoint, default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!Candidates.Contains(graffitiPuzzleInteractPoint) || !graffitiPuzzleInteractPoint.IsEligible)
 		{
-			LogError("完成复验时BestPoint已不是有效候选点", graffitiPuzzleInteractPoint, default(ReadOnlySpan<(string, object)>));
+			LogInfo("完成复验时BestPoint已不是有效候选点", graffitiPuzzleInteractPoint, default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -387,7 +387,7 @@ public class GraffitiPuzzleInteractController : ControllerBase
 			PlayerSceneInteractComponent playerInteractComponent = GetPlayerInteractComponent();
 			if (playerInteractComponent == null)
 			{
-				LogError("清理InteractingPoint时玩家交互组件不存在", RequestingPoint, default(ReadOnlySpan<(string, object)>));
+				LogInfo("清理InteractingPoint时玩家交互组件已不存在", RequestingPoint, default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -435,6 +435,15 @@ public class GraffitiPuzzleInteractController : ControllerBase
 			((List<(string, object)>)(object)val).Add(item);
 		}
 		Log.Instance.ErrorWithLogList((ELogModule)103, (ELogAuthor)105, "[GraffitiPuzzle] " + message, val);
+	}
+
+	private static void LogInfo(string message, GraffitiPuzzleInteractPoint? point, params ReadOnlySpan<(string, object?)> extraFields)
+	{
+		(string, object)[] array = new (string, object)[extraFields.Length + 2];
+		array[0] = ("PointEntityId", point?.GetEntityHandle().PbDataId);
+		array[1] = ("CompletionSkillId", 210078);
+		extraFields.CopyTo(array.AsSpan(2));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "[GraffitiPuzzle] " + message, (ReadOnlySpan<(string, object)>)array);
 	}
 
 	public static GraffitiPuzzleInteractController GetOrCreateInstance()

@@ -29,6 +29,7 @@ public class FlowActionPlayMovie : FlowActionBase
 			Mp4FadeInTime = val2.Mp4FadeInTime,
 			BlackBorderFadeOutTime = val2.BlackBorderFadeOutTime,
 			Mp4BlendAnim = val2.Mp4BlendAnim,
+			EndFadeInScreen = val2.EndFadeInScreen,
 			SeamlessEndOnTick = (Context?.SeamlessPlot ?? false)
 		});
 		VideoLauncher.SetupFrameEvent(val2.Mp4FrameEvents);

@@ -1388,5 +1388,6 @@ public enum EResponseMessageId
 	HardBattleSwitchResponse = 25842,
 	LevelPlayVarListResponse = 20637,
 	MechaSaveSuitResponse = 18103,
-	DiceGameMatchOutSideQuitResponse = 20160
+	DiceGameMatchOutSideQuitResponse = 20160,
+	DiceGameLoadoutNameCheckResponse = 18933
 }

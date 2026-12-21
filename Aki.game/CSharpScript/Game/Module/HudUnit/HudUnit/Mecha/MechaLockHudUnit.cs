@@ -951,6 +951,8 @@ public class MechaLockHudUnit : MechaHudUnitBase
 			gamepadData.ControlCameraByMoveAxis = flag;
 			float num = ConfigCommonParamById.GetFloatConfig("MechaLockCameraControlScale") ?? 0.7f;
 			gamepadData.ControlCameraByMoveAxisScale = (flag ? num : 1f);
+			gamepadData.ControlCameraByMoveAxisXUseRevert = flag && GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.HorizontalViewRevert) == 1;
+			gamepadData.ControlCameraByMoveAxisYUseRevert = flag && GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.VerticalViewRevert) == 1;
 		}
 	}
 

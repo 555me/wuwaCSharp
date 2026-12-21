@@ -32,6 +32,8 @@ public class SceneItemPhysicalAttachComponent : EntityComponent
 
 	private int? EffectHandle;
 
+	private bool EffectStopRequested;
+
 	private bool CreatingAttachActor;
 
 	private readonly Vector OriginLocation = Vector.Create();
@@ -188,7 +190,17 @@ public class SceneItemPhysicalAttachComponent : EntityComponent
 
 	private void OnLevelTagChanged(IReadOnlyList<int> added, IReadOnlyList<int> removed)
 	{
-		if (!EffectHandle.HasValue || !EffectSystem.Instance.IsValid(EffectHandle.Value))
+		if (EffectStopRequested)
+		{
+			return;
+		}
+		int? effectHandle = EffectHandle;
+		if (!effectHandle.HasValue)
+		{
+			return;
+		}
+		int valueOrDefault = effectHandle.GetValueOrDefault();
+		if (!EffectSystem.Instance.IsValid(valueOrDefault))
 		{
 			return;
 		}
@@ -203,8 +215,8 @@ public class SceneItemPhysicalAttachComponent : EntityComponent
 		}
 		if (flag)
 		{
-			EffectSystem.Instance.StopEffectById(EffectHandle.Value, "[SceneItemPhysicalAttachComponent.StartHandleDestoryState]", immediately: false);
-			EffectHandle = null;
+			EffectStopRequested = true;
+			EffectSystem.Instance.StopEffectById(valueOrDefault, "[SceneItemPhysicalAttachComponent.StartHandleDestoryState]", immediately: false);
 		}
 	}
 
@@ -387,11 +399,17 @@ public class SceneItemPhysicalAttachComponent : EntityComponent
 			ActorSystem.Instance.Put("SceneItemPhysicalAttachComponent.ClearActors1", (AActor)(object)ConstrainActor, (TClearFunction)null);
 			ConstrainActor = null;
 		}
-		if (EffectHandle.HasValue)
+		int? effectHandle = EffectHandle;
+		if (effectHandle.HasValue)
 		{
-			EffectSystem.Instance.StopEffectById(EffectHandle.Value, "[SceneItemPhysicalAttachComponent.ClearActors3]", immediately: true);
-			EffectHandle = null;
+			int valueOrDefault = effectHandle.GetValueOrDefault();
+			if (EffectSystem.Instance.IsValid(valueOrDefault))
+			{
+				EffectSystem.Instance.StopEffectById(valueOrDefault, "[SceneItemPhysicalAttachComponent.ClearActors3]", immediately: true);
+			}
 		}
+		EffectHandle = null;
+		EffectStopRequested = false;
 		if (SplineActor != null)
 		{
 			SplineActor.K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
@@ -485,6 +503,7 @@ public class SceneItemPhysicalAttachComponent : EntityComponent
 			return false;
 		}
 		EffectHandle = sceneItemPhysicalAttachComponent.EffectHandle;
+		EffectStopRequested = sceneItemPhysicalAttachComponent.EffectStopRequested;
 		CreatingAttachActor = sceneItemPhysicalAttachComponent.CreatingAttachActor;
 		if (sceneItemPhysicalAttachComponent.OriginLocation != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)OriginLocation), "OriginLocation"))
 		{

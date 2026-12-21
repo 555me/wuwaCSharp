@@ -254,6 +254,12 @@ public class UeSkeletalTickManageComponent : EntityComponent
 		if (MainAnimInstance != null)
 		{
 			MainAnimInstance.SetDelayAnimTime(0f, 0f);
+			UAnimInstance? mainAnimInstance = MainAnimInstance;
+			UKuroAnimInstance val4 = (UKuroAnimInstance)(object)((mainAnimInstance is UKuroAnimInstance) ? mainAnimInstance : null);
+			if (val4 != null && val4.ExtraRibbonAnims.Num() > 0)
+			{
+				((EntityComponent)this).Entity.GetComponent<BaseAnimationComponent>()?.StartForceDisableAnimOptimization(EForceDisableAnimOptimization.ExtraRibbon, enableAutoCancel: false);
+			}
 		}
 		if (PerformanceController.Instance.IsEntityTickPerformanceTest && !RequiresAfterMovementTick())
 		{

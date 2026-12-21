@@ -171,7 +171,7 @@ public class InputController : ControllerBase
 			EInputAction? inputAction = inputIdentification.GetInputAction(currentInputData);
 			if (inputAction.HasValue)
 			{
-				InputAction(inputAction.Value, state);
+				ApplyInputAction(inputAction.Value, state);
 			}
 		}
 	}
@@ -473,6 +473,15 @@ public class InputController : ControllerBase
 	}
 
 	public void InputAction(EInputAction action, EInputState state)
+	{
+		InputDistributeModel instance = InputDistributeModel.Instance;
+		if (instance == null || instance.ProtectedHeldActions?.Contains(action.Name) != true)
+		{
+			ApplyInputAction(action, state);
+		}
+	}
+
+	private void ApplyInputAction(EInputAction action, EInputState state)
 	{
 		if ((EInputAction.锁定目标 == action && !FunctionModel.Instance.IsOpen(10031)) || (EInputAction.下降 == action && EInputState.Press == state && !AllowLeftThumbstick()))
 		{

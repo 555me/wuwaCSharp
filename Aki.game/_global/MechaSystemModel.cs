@@ -398,6 +398,15 @@ public class MechaSystemModel : ModelBase
 		return value3;
 	}
 
+	public MechaBaseData? GetMechaDataByEntityRoleId(int entityRoleId)
+	{
+		if (!MechaSystemUtil.TryGetMechaIdByEntityRoleId(entityRoleId, out var mechaId))
+		{
+			return null;
+		}
+		return GetMechaData(mechaId);
+	}
+
 	public bool IsMechaOwned(int modelId)
 	{
 		return MechaDataMap.ContainsKey(modelId);

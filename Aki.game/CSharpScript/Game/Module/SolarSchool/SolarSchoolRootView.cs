@@ -50,7 +50,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CHideLocationRoleForVisualNovelAsync_003Eb__150_0_003Ed : IAsyncStateMachine
+	private struct _003C_003CHideLocationRoleForVisualNovelAsync_003Eb__152_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -93,7 +93,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CHideLocationRoleForVisualNovelAsync_003Eb__150_0_003Ed>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CHideLocationRoleForVisualNovelAsync_003Eb__152_0_003Ed>(ref val, ref this);
 						return;
 					}
 					goto IL_007c;
@@ -133,7 +133,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass148_0
+	private sealed class _003C_003Ec__DisplayClass150_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CApplyLocationRole_003Eb__0_003Ed : IAsyncStateMachine
@@ -142,7 +142,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass148_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass150_0 _003C_003E4__this;
 
 			private bool _003CwasShown_003E5__2;
 
@@ -180,7 +180,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 				//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
 				//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass148_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass150_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val2;
@@ -308,7 +308,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass149_0
+	private sealed class _003C_003Ec__DisplayClass151_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CHideLocationRole_003Eb__0_003Ed : IAsyncStateMachine
@@ -317,7 +317,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass149_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass151_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -342,7 +342,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 				//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass149_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass151_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter val;
@@ -436,7 +436,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseVisualNovelViewAsync_003Ed__91 : IAsyncStateMachine
+	private struct _003CCloseVisualNovelViewAsync_003Ed__93 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -476,7 +476,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseVisualNovelViewAsync_003Ed__91>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseVisualNovelViewAsync_003Ed__93>(ref val, ref this);
 						return;
 					}
 					goto IL_0084;
@@ -517,7 +517,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateIdleCharacterItemAsync_003Ed__111 : IAsyncStateMachine
+	private struct _003CCreateIdleCharacterItemAsync_003Ed__113 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -575,7 +575,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateIdleCharacterItemAsync_003Ed__111>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateIdleCharacterItemAsync_003Ed__113>(ref val3, ref this);
 						return;
 					}
 				}
@@ -593,7 +593,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateIdleCharacterItemAsync_003Ed__111>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateIdleCharacterItemAsync_003Ed__113>(ref val, ref this);
 						return;
 					}
 					goto IL_011e;
@@ -638,7 +638,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateIdleTextureCharacterItemAsync_003Ed__112 : IAsyncStateMachine
+	private struct _003CCreateIdleTextureCharacterItemAsync_003Ed__114 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -697,7 +697,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val4;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateIdleTextureCharacterItemAsync_003Ed__112>(ref val4, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateIdleTextureCharacterItemAsync_003Ed__114>(ref val4, ref this);
 						return;
 					}
 				}
@@ -715,7 +715,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateIdleTextureCharacterItemAsync_003Ed__112>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateIdleTextureCharacterItemAsync_003Ed__114>(ref val, ref this);
 						return;
 					}
 					goto IL_0122;
@@ -760,7 +760,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEnterVisualNovelAsync_003Ed__89 : IAsyncStateMachine
+	private struct _003CEnterVisualNovelAsync_003Ed__91 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -884,7 +884,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__89>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__91>(ref val, ref this);
 						return;
 					}
 					goto IL_00d9;
@@ -947,7 +947,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 3);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__89>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__91>(ref val, ref this);
 							return;
 						}
 						goto IL_0462;
@@ -970,7 +970,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__89>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__91>(ref val, ref this);
 						return;
 					}
 					goto IL_055d;
@@ -989,7 +989,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CEnterVisualNovelAsync_003Ed__89>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CEnterVisualNovelAsync_003Ed__91>(ref val2, ref this);
 						return;
 					}
 					goto IL_02e9;
@@ -1015,7 +1015,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__89>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnterVisualNovelAsync_003Ed__91>(ref val, ref this);
 							return;
 						}
 						goto IL_028b;
@@ -1074,7 +1074,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExitVisualNovelAsync_003Ed__90 : IAsyncStateMachine
+	private struct _003CExitVisualNovelAsync_003Ed__92 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1158,7 +1158,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitVisualNovelAsync_003Ed__90>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitVisualNovelAsync_003Ed__92>(ref val, ref this);
 							return;
 						}
 						goto IL_00ec;
@@ -1182,7 +1182,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitVisualNovelAsync_003Ed__90>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitVisualNovelAsync_003Ed__92>(ref val, ref this);
 						return;
 					}
 					goto IL_0198;
@@ -1250,7 +1250,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHideLocationRoleForVisualNovelAsync_003Ed__150 : IAsyncStateMachine
+	private struct _003CHideLocationRoleForVisualNovelAsync_003Ed__152 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1284,16 +1284,16 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					CS_0024_003C_003E8__locals8.TaskManager?.CancelPendingByName("SolarSchoolLocationRole");
 					CS_0024_003C_003E8__locals8.UiViewSequence?.StopSequenceByKey("Role_Close");
 					CS_0024_003C_003E8__locals8.UiViewSequence?.StopSequenceByKey("Role_Start");
-					UniTask val = CS_0024_003C_003E8__locals8.RunAsyncTask(new UiAsyncTask("SolarSchoolLocationRole", [AsyncStateMachine(typeof(_003C_003CHideLocationRoleForVisualNovelAsync_003Eb__150_0_003Ed))] () =>
+					UniTask val = CS_0024_003C_003E8__locals8.RunAsyncTask(new UiAsyncTask("SolarSchoolLocationRole", [AsyncStateMachine(typeof(_003C_003CHideLocationRoleForVisualNovelAsync_003Eb__152_0_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003CHideLocationRoleForVisualNovelAsync_003Eb__150_0_003Ed obj = default;
+						_003C_003CHideLocationRoleForVisualNovelAsync_003Eb__152_0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 						obj._003C_003E4__this = CS_0024_003C_003E8__locals8;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003CHideLocationRoleForVisualNovelAsync_003Eb__150_0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003CHideLocationRoleForVisualNovelAsync_003Eb__152_0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					}));
 					val2 = val.GetAwaiter();
@@ -1301,7 +1301,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHideLocationRoleForVisualNovelAsync_003Ed__150>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHideLocationRoleForVisualNovelAsync_003Ed__152>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1344,7 +1344,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadBackgroundSpineAsync_003Ed__138 : IAsyncStateMachine
+	private struct _003CLoadBackgroundSpineAsync_003Ed__140 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1395,7 +1395,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(USpineAtlasAsset, USpineSkeletonDataAsset)>, _003CLoadBackgroundSpineAsync_003Ed__138>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(USpineAtlasAsset, USpineSkeletonDataAsset)>, _003CLoadBackgroundSpineAsync_003Ed__140>(ref val, ref this);
 							return;
 						}
 					}
@@ -1487,7 +1487,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadVisualNovelBackgroundAsync_003Ed__143 : IAsyncStateMachine
+	private struct _003CLoadVisualNovelBackgroundAsync_003Ed__145 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1536,7 +1536,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CLoadVisualNovelBackgroundAsync_003Ed__143>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CLoadVisualNovelBackgroundAsync_003Ed__145>(ref val, ref this);
 						return;
 					}
 				}
@@ -1589,7 +1589,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__86 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__88 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1656,7 +1656,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__86>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__88>(ref val, ref this);
 						return;
 					}
 				}
@@ -1689,7 +1689,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__86>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__88>(ref val, ref this);
 					return;
 				}
 				goto IL_01f4;
@@ -1776,7 +1776,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnDestroyAsyncImplementImplement_003Ed__109 : IAsyncStateMachine
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__111 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1861,7 +1861,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__109>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__111>(ref val, ref this);
 							return;
 						}
 						goto IL_00ae;
@@ -1899,7 +1899,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__2 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__109>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__111>(ref val2, ref this);
 								return;
 							}
 							goto IL_01ea;
@@ -1938,7 +1938,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 							{
 								num = (_003C_003E1__state = 3);
 								_003C_003Eu__2 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__109>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__111>(ref val2, ref this);
 								return;
 							}
 							goto IL_02ab;
@@ -1959,7 +1959,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__109>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__111>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1992,7 +1992,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__109>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__111>(ref val2, ref this);
 							return;
 						}
 						goto IL_015e;
@@ -2034,7 +2034,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayBackgroundSequenceAsync_003Ed__130 : IAsyncStateMachine
+	private struct _003CPlayBackgroundSequenceAsync_003Ed__132 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2087,7 +2087,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBackgroundSequenceAsync_003Ed__130>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBackgroundSequenceAsync_003Ed__132>(ref val, ref this);
 						return;
 					}
 					goto IL_00dd;
@@ -2128,7 +2128,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayBackgroundSwitchAsync_003Ed__142 : IAsyncStateMachine
+	private struct _003CPlayBackgroundSwitchAsync_003Ed__144 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2204,7 +2204,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBackgroundSwitchAsync_003Ed__142>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBackgroundSwitchAsync_003Ed__144>(ref val, ref this);
 							return;
 						}
 						goto IL_00ba;
@@ -2221,7 +2221,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBackgroundSwitchAsync_003Ed__142>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBackgroundSwitchAsync_003Ed__144>(ref val, ref this);
 							return;
 						}
 						goto IL_0193;
@@ -2270,7 +2270,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayLocationRoleSequenceAsync_003Ed__151 : IAsyncStateMachine
+	private struct _003CPlayLocationRoleSequenceAsync_003Ed__153 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2323,7 +2323,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLocationRoleSequenceAsync_003Ed__151>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLocationRoleSequenceAsync_003Ed__153>(ref val, ref this);
 						return;
 					}
 					goto IL_00e1;
@@ -2364,7 +2364,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlaySeasonFxEnterAsync_003Ed__135 : IAsyncStateMachine
+	private struct _003CPlaySeasonFxEnterAsync_003Ed__137 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2419,7 +2419,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySeasonFxEnterAsync_003Ed__135>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySeasonFxEnterAsync_003Ed__137>(ref val, ref this);
 						return;
 					}
 				}
@@ -2438,7 +2438,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySeasonFxEnterAsync_003Ed__135>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySeasonFxEnterAsync_003Ed__137>(ref val, ref this);
 						return;
 					}
 					goto IL_00f0;
@@ -2479,7 +2479,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlaySeasonFxSequenceAsync_003Ed__136 : IAsyncStateMachine
+	private struct _003CPlaySeasonFxSequenceAsync_003Ed__138 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2524,7 +2524,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySeasonFxSequenceAsync_003Ed__136>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySeasonFxSequenceAsync_003Ed__138>(ref val, ref this);
 						return;
 					}
 					goto IL_00bf;
@@ -2565,7 +2565,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayVisualNovelBackgroundSequenceAsync_003Ed__121 : IAsyncStateMachine
+	private struct _003CPlayVisualNovelBackgroundSequenceAsync_003Ed__123 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2611,7 +2611,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayVisualNovelBackgroundSequenceAsync_003Ed__121>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayVisualNovelBackgroundSequenceAsync_003Ed__123>(ref val2, ref this);
 							return;
 						}
 					}
@@ -2772,7 +2772,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrepareCharactersAsync_003Ed__110 : IAsyncStateMachine
+	private struct _003CPrepareCharactersAsync_003Ed__112 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2852,7 +2852,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareCharactersAsync_003Ed__110>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareCharactersAsync_003Ed__112>(ref val, ref this);
 						return;
 					}
 					goto IL_014c;
@@ -2893,7 +2893,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CReleaseCharacterAsync_003Ed__117 : IAsyncStateMachine
+	private struct _003CReleaseCharacterAsync_003Ed__119 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2967,7 +2967,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CReleaseCharacterAsync_003Ed__117>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CReleaseCharacterAsync_003Ed__119>(ref val, ref this);
 							return;
 						}
 						goto IL_014f;
@@ -2981,7 +2981,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 				{
 					num = (_003C_003E1__state = 0);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CReleaseCharacterAsync_003Ed__117>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CReleaseCharacterAsync_003Ed__119>(ref val, ref this);
 					return;
 				}
 				goto IL_00a1;
@@ -3023,7 +3023,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetVisualNovelBackgroundAsync_003Ed__120 : IAsyncStateMachine
+	private struct _003CSetVisualNovelBackgroundAsync_003Ed__122 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3095,7 +3095,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetVisualNovelBackgroundAsync_003Ed__120>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture>, _003CSetVisualNovelBackgroundAsync_003Ed__122>(ref val2, ref this);
 								return;
 							}
 							goto IL_013c;
@@ -3143,7 +3143,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetVisualNovelBackgroundAsync_003Ed__120>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetVisualNovelBackgroundAsync_003Ed__122>(ref val, ref this);
 						return;
 					}
 					goto IL_01ad;
@@ -3171,7 +3171,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetVisualNovelBackgroundAsync_003Ed__120>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetVisualNovelBackgroundAsync_003Ed__122>(ref val, ref this);
 								return;
 							}
 							break;
@@ -3217,7 +3217,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowLocationRoleAsync_003Ed__152 : IAsyncStateMachine
+	private struct _003CShowLocationRoleAsync_003Ed__154 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3292,7 +3292,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowLocationRoleAsync_003Ed__152>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowLocationRoleAsync_003Ed__154>(ref val, ref this);
 						return;
 					}
 					goto IL_00e0;
@@ -3309,7 +3309,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val2;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowLocationRoleAsync_003Ed__152>(ref val2, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowLocationRoleAsync_003Ed__154>(ref val2, ref this);
 					return;
 				}
 				goto IL_0186;
@@ -3641,17 +3641,35 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		ContentItem = GetItem(3);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__86))]
+	protected override UUIItem OnGetBlurRootItem()
+	{
+		return GetChildBlurRootItem(GetCurChildView()) ?? base.OnGetBlurRootItem();
+	}
+
+	private static UUIItem? GetChildBlurRootItem(CommonChildViewBase? childView)
+	{
+		if (!(childView is SolarSchoolVisualNovelView solarSchoolVisualNovelView))
+		{
+			if (childView is SolarSchoolBehaviorExecutePanel solarSchoolBehaviorExecutePanel)
+			{
+				return solarSchoolBehaviorExecutePanel.GetBehaviorBlurRootItem();
+			}
+			return null;
+		}
+		return solarSchoolVisualNovelView.CgBlurRootItem;
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__88))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__86 obj = default;
+		_003COnBeforeStartAsync_003Ed__88 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__86>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__88>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3665,47 +3683,47 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		EventSystem.Instance.Remove(EEventName.SolarSchoolTimeChanged, (Action)OnSeasonTimeChanged);
 	}
 
-	[AsyncStateMachine(typeof(_003CEnterVisualNovelAsync_003Ed__89))]
+	[AsyncStateMachine(typeof(_003CEnterVisualNovelAsync_003Ed__91))]
 	public UniTask EnterVisualNovelAsync(VisualNovelContext context)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CEnterVisualNovelAsync_003Ed__89 obj = default;
+		_003CEnterVisualNovelAsync_003Ed__91 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.context = context;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEnterVisualNovelAsync_003Ed__89>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEnterVisualNovelAsync_003Ed__91>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExitVisualNovelAsync_003Ed__90))]
+	[AsyncStateMachine(typeof(_003CExitVisualNovelAsync_003Ed__92))]
 	public UniTask ExitVisualNovelAsync(bool skipCloseSequence)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CExitVisualNovelAsync_003Ed__90 obj = default;
+		_003CExitVisualNovelAsync_003Ed__92 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.skipCloseSequence = skipCloseSequence;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExitVisualNovelAsync_003Ed__90>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExitVisualNovelAsync_003Ed__92>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseVisualNovelViewAsync_003Ed__91))]
+	[AsyncStateMachine(typeof(_003CCloseVisualNovelViewAsync_003Ed__93))]
 	public UniTask CloseVisualNovelViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseVisualNovelViewAsync_003Ed__91 obj = default;
+		_003CCloseVisualNovelViewAsync_003Ed__93 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseVisualNovelViewAsync_003Ed__91>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseVisualNovelViewAsync_003Ed__93>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3866,60 +3884,60 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		SeasonFxActor = null;
 	}
 
-	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__109))]
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__111))]
 	protected override UniTask OnDestroyAsyncImplementImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnDestroyAsyncImplementImplement_003Ed__109 obj = default;
+		_003COnDestroyAsyncImplementImplement_003Ed__111 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__109>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__111>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrepareCharactersAsync_003Ed__110))]
+	[AsyncStateMachine(typeof(_003CPrepareCharactersAsync_003Ed__112))]
 	private UniTask PrepareCharactersAsync(IReadOnlyList<int> characterIds)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrepareCharactersAsync_003Ed__110 obj = default;
+		_003CPrepareCharactersAsync_003Ed__112 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.characterIds = characterIds;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrepareCharactersAsync_003Ed__110>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrepareCharactersAsync_003Ed__112>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateIdleCharacterItemAsync_003Ed__111))]
+	[AsyncStateMachine(typeof(_003CCreateIdleCharacterItemAsync_003Ed__113))]
 	private UniTask CreateIdleCharacterItemAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateIdleCharacterItemAsync_003Ed__111 obj = default;
+		_003CCreateIdleCharacterItemAsync_003Ed__113 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateIdleCharacterItemAsync_003Ed__111>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateIdleCharacterItemAsync_003Ed__113>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateIdleTextureCharacterItemAsync_003Ed__112))]
+	[AsyncStateMachine(typeof(_003CCreateIdleTextureCharacterItemAsync_003Ed__114))]
 	private UniTask CreateIdleTextureCharacterItemAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateIdleTextureCharacterItemAsync_003Ed__112 obj = default;
+		_003CCreateIdleTextureCharacterItemAsync_003Ed__114 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateIdleTextureCharacterItemAsync_003Ed__112>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateIdleTextureCharacterItemAsync_003Ed__114>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4005,18 +4023,18 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		return null;
 	}
 
-	[AsyncStateMachine(typeof(_003CReleaseCharacterAsync_003Ed__117))]
+	[AsyncStateMachine(typeof(_003CReleaseCharacterAsync_003Ed__119))]
 	private UniTask ReleaseCharacterAsync(VisualNovelCharacter character)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CReleaseCharacterAsync_003Ed__117 obj = default;
+		_003CReleaseCharacterAsync_003Ed__119 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.character = character;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CReleaseCharacterAsync_003Ed__117>(ref obj);
+		obj._003C_003Et__builder.Start<_003CReleaseCharacterAsync_003Ed__119>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4040,33 +4058,33 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetVisualNovelBackgroundAsync_003Ed__120))]
+	[AsyncStateMachine(typeof(_003CSetVisualNovelBackgroundAsync_003Ed__122))]
 	internal UniTask SetVisualNovelBackgroundAsync(int backgroundId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetVisualNovelBackgroundAsync_003Ed__120 obj = default;
+		_003CSetVisualNovelBackgroundAsync_003Ed__122 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.backgroundId = backgroundId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetVisualNovelBackgroundAsync_003Ed__120>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetVisualNovelBackgroundAsync_003Ed__122>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayVisualNovelBackgroundSequenceAsync_003Ed__121))]
+	[AsyncStateMachine(typeof(_003CPlayVisualNovelBackgroundSequenceAsync_003Ed__123))]
 	private UniTask PlayVisualNovelBackgroundSequenceAsync(string sequenceName)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayVisualNovelBackgroundSequenceAsync_003Ed__121 obj = default;
+		_003CPlayVisualNovelBackgroundSequenceAsync_003Ed__123 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sequenceName = sequenceName;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayVisualNovelBackgroundSequenceAsync_003Ed__121>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayVisualNovelBackgroundSequenceAsync_003Ed__123>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4146,6 +4164,10 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 
 	protected override void OnChildViewSwitch(CommonChildViewBase? lastView, CommonChildViewBase curView)
 	{
+		if (GetChildBlurRootItem(lastView) != null)
+		{
+			RefreshUiBlurBehaviour();
+		}
 		HideBackgroundSpine();
 		ClearRootUi();
 		ApplyBackgroundOnChildViewSwitch(lastView, curView);
@@ -4187,20 +4209,20 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayBackgroundSequenceAsync_003Ed__130))]
+	[AsyncStateMachine(typeof(_003CPlayBackgroundSequenceAsync_003Ed__132))]
 	private UniTask PlayBackgroundSequenceAsync(string sequenceName, float playbackRate = 1f, bool skipSequence = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayBackgroundSequenceAsync_003Ed__130 obj = default;
+		_003CPlayBackgroundSequenceAsync_003Ed__132 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sequenceName = sequenceName;
 		obj.playbackRate = playbackRate;
 		obj.skipSequence = skipSequence;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayBackgroundSequenceAsync_003Ed__130>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayBackgroundSequenceAsync_003Ed__132>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4300,34 +4322,34 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlaySeasonFxEnterAsync_003Ed__135))]
+	[AsyncStateMachine(typeof(_003CPlaySeasonFxEnterAsync_003Ed__137))]
 	private UniTask PlaySeasonFxEnterAsync(string resId, UUINiagara niagara)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlaySeasonFxEnterAsync_003Ed__135 obj = default;
+		_003CPlaySeasonFxEnterAsync_003Ed__137 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.resId = resId;
 		obj.niagara = niagara;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlaySeasonFxEnterAsync_003Ed__135>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlaySeasonFxEnterAsync_003Ed__137>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlaySeasonFxSequenceAsync_003Ed__136))]
+	[AsyncStateMachine(typeof(_003CPlaySeasonFxSequenceAsync_003Ed__138))]
 	private UniTask PlaySeasonFxSequenceAsync(string sequenceName)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlaySeasonFxSequenceAsync_003Ed__136 obj = default;
+		_003CPlaySeasonFxSequenceAsync_003Ed__138 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sequenceName = sequenceName;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlaySeasonFxSequenceAsync_003Ed__136>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlaySeasonFxSequenceAsync_003Ed__138>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4375,13 +4397,13 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadBackgroundSpineAsync_003Ed__138))]
+	[AsyncStateMachine(typeof(_003CLoadBackgroundSpineAsync_003Ed__140))]
 	private UniTask LoadBackgroundSpineAsync(string atlasPath, string skeletonDataPath, int requestVersion, USpineSkeletonAnimationComponent spine, UniTaskCompletionSource ready)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadBackgroundSpineAsync_003Ed__138 obj = default;
+		_003CLoadBackgroundSpineAsync_003Ed__140 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.atlasPath = atlasPath;
@@ -4390,7 +4412,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		obj.spine = spine;
 		obj.ready = ready;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadBackgroundSpineAsync_003Ed__138>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadBackgroundSpineAsync_003Ed__140>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4506,13 +4528,13 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayBackgroundSwitchAsync_003Ed__142))]
+	[AsyncStateMachine(typeof(_003CPlayBackgroundSwitchAsync_003Ed__144))]
 	private UniTask PlayBackgroundSwitchAsync(bool entering, UTexture? previousTexture, UniTaskCompletionSource promise, UniTaskCompletionSource startedPromise, string switchSequence)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayBackgroundSwitchAsync_003Ed__142 obj = default;
+		_003CPlayBackgroundSwitchAsync_003Ed__144 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.entering = entering;
@@ -4521,22 +4543,22 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		obj.startedPromise = startedPromise;
 		obj.switchSequence = switchSequence;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayBackgroundSwitchAsync_003Ed__142>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayBackgroundSwitchAsync_003Ed__144>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadVisualNovelBackgroundAsync_003Ed__143))]
+	[AsyncStateMachine(typeof(_003CLoadVisualNovelBackgroundAsync_003Ed__145))]
 	private UniTask<UTexture?> LoadVisualNovelBackgroundAsync(string backgroundPath)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadVisualNovelBackgroundAsync_003Ed__143 obj = default;
+		_003CLoadVisualNovelBackgroundAsync_003Ed__145 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UTexture>.Create();
 		obj._003C_003E4__this = this;
 		obj.backgroundPath = backgroundPath;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadVisualNovelBackgroundAsync_003Ed__143>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadVisualNovelBackgroundAsync_003Ed__145>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4615,7 +4637,7 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 	private void ApplyLocationRole()
 	{
 		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass148_0 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass148_0();
+		_003C_003Ec__DisplayClass150_0 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass150_0();
 		CS_0024_003C_003E8__locals6._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals6.roleSpineId = ViewModel.LocationRoleSpineId;
 		if (CS_0024_003C_003E8__locals6.roleSpineId == 0)
@@ -4625,16 +4647,16 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 		}
 		CS_0024_003C_003E8__locals6.playVoice = ViewModel.LocationRolePlayVoice;
 		CS_0024_003C_003E8__locals6.version = ++LocationRoleRequestVersion;
-		UiAsyncTask task = new UiAsyncTask("SolarSchoolLocationRole", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass148_0._003C_003CApplyLocationRole_003Eb__0_003Ed))] () =>
+		UiAsyncTask task = new UiAsyncTask("SolarSchoolLocationRole", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass150_0._003C_003CApplyLocationRole_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass148_0._003C_003CApplyLocationRole_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass150_0._003C_003CApplyLocationRole_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals6;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass148_0._003C_003CApplyLocationRole_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass150_0._003C_003CApplyLocationRole_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		});
 		RunAsyncTask(task);
@@ -4643,73 +4665,73 @@ public class SolarSchoolRootView(UiViewInfo info) : CommonRootViewBase<SolarScho
 	private void HideLocationRole()
 	{
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass149_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass149_0();
+		_003C_003Ec__DisplayClass151_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass151_0();
 		CS_0024_003C_003E8__locals4._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals4.spineItem = LocationCharacterSpineItem;
 		if (CS_0024_003C_003E8__locals4.spineItem != null && LocationRoleShown)
 		{
 			LocationRoleShown = false;
 			LocationRoleRequestVersion++;
-			UiAsyncTask task = new UiAsyncTask("SolarSchoolLocationRole", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass149_0._003C_003CHideLocationRole_003Eb__0_003Ed))] () =>
+			UiAsyncTask task = new UiAsyncTask("SolarSchoolLocationRole", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass151_0._003C_003CHideLocationRole_003Eb__0_003Ed))] () =>
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass149_0._003C_003CHideLocationRole_003Eb__0_003Ed obj = default;
+				_003C_003Ec__DisplayClass151_0._003C_003CHideLocationRole_003Eb__0_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 				obj._003C_003E4__this = CS_0024_003C_003E8__locals4;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass149_0._003C_003CHideLocationRole_003Eb__0_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass151_0._003C_003CHideLocationRole_003Eb__0_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			});
 			RunAsyncTask(task);
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CHideLocationRoleForVisualNovelAsync_003Ed__150))]
+	[AsyncStateMachine(typeof(_003CHideLocationRoleForVisualNovelAsync_003Ed__152))]
 	private UniTask HideLocationRoleForVisualNovelAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHideLocationRoleForVisualNovelAsync_003Ed__150 obj = default;
+		_003CHideLocationRoleForVisualNovelAsync_003Ed__152 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHideLocationRoleForVisualNovelAsync_003Ed__150>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHideLocationRoleForVisualNovelAsync_003Ed__152>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayLocationRoleSequenceAsync_003Ed__151))]
+	[AsyncStateMachine(typeof(_003CPlayLocationRoleSequenceAsync_003Ed__153))]
 	private UniTask PlayLocationRoleSequenceAsync(string sequenceName, bool blockClick = false, bool skipSequence = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayLocationRoleSequenceAsync_003Ed__151 obj = default;
+		_003CPlayLocationRoleSequenceAsync_003Ed__153 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sequenceName = sequenceName;
 		obj.blockClick = blockClick;
 		obj.skipSequence = skipSequence;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayLocationRoleSequenceAsync_003Ed__151>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayLocationRoleSequenceAsync_003Ed__153>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CShowLocationRoleAsync_003Ed__152))]
+	[AsyncStateMachine(typeof(_003CShowLocationRoleAsync_003Ed__154))]
 	private UniTask<bool> ShowLocationRoleAsync(int roleSpineId, bool playVoice)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowLocationRoleAsync_003Ed__152 obj = default;
+		_003CShowLocationRoleAsync_003Ed__154 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.roleSpineId = roleSpineId;
 		obj.playVoice = playVoice;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowLocationRoleAsync_003Ed__152>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowLocationRoleAsync_003Ed__154>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

@@ -449,7 +449,7 @@ public class MarkPanelBase : UiPanelBase
 		else
 		{
 			SaveLastVisiblePosition();
-			RootItem.SetAnchorOffsetX(2.1474836E+09f);
+			RootItem.SetAnchorOffsetX(500000f);
 		}
 	}
 

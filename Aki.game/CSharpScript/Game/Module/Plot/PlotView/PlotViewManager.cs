@@ -1331,7 +1331,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteNextPendingViewOperation_003Ed__75 : IAsyncStateMachine
+	private struct _003CExecuteNextPendingViewOperation_003Ed__76 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1400,7 +1400,7 @@ public class PlotViewManager
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__75>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__76>(ref val, ref this);
 								return;
 							}
 							goto IL_0168;
@@ -1411,7 +1411,7 @@ public class PlotViewManager
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__75>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__76>(ref val, ref this);
 							return;
 						}
 						goto IL_01d0;
@@ -1445,7 +1445,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__75>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__76>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1484,7 +1484,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteViewOperation_003Ed__76 : IAsyncStateMachine
+	private struct _003CExecuteViewOperation_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1520,7 +1520,7 @@ public class PlotViewManager
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CExecuteViewOperation_003Ed__76>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CExecuteViewOperation_003Ed__77>(ref val, ref this);
 							return;
 						}
 					}
@@ -1586,7 +1586,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFlushPendingViewOperations_003Ed__74 : IAsyncStateMachine
+	private struct _003CFlushPendingViewOperations_003Ed__75 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1628,7 +1628,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushPendingViewOperations_003Ed__74>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushPendingViewOperations_003Ed__75>(ref val, ref this);
 						return;
 					}
 					goto IL_0079;
@@ -1670,7 +1670,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHandleCurrentViewShown_003Ed__68 : IAsyncStateMachine
+	private struct _003CHandleCurrentViewShown_003Ed__69 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1729,7 +1729,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__68>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__69>(ref val, ref this);
 						return;
 					}
 					goto IL_010f;
@@ -1743,7 +1743,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__68>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__69>(ref val, ref this);
 						return;
 					}
 					goto IL_00ac;
@@ -1790,7 +1790,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHandleSwitchFromViewClosed_003Ed__69 : IAsyncStateMachine
+	private struct _003CHandleSwitchFromViewClosed_003Ed__70 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1825,7 +1825,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleSwitchFromViewClosed_003Ed__69>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleSwitchFromViewClosed_003Ed__70>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2771,6 +2771,29 @@ public class PlotViewManager
 		UiManager.Instance.CloseView(CurrentView.Value);
 	}
 
+	internal bool TryWaitForQueuedViewAfterClose(EUiViewName targetView, long ownerId, TCallback callback)
+	{
+		if (!IsLock || ViewEnable || !CurrentView.HasValue)
+		{
+			return false;
+		}
+		foreach (ViewHandle item in PendingHandle)
+		{
+			EUiViewName? viewName = item.ViewName;
+			if (viewName.HasValue && !(viewName.GetValueOrDefault() != targetView) && item.OwnerId == ownerId)
+			{
+				item.Callback = (TCallback)Delegate.Combine(item.Callback, callback);
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("ownerId", ownerId);
+				buffer[1] = ("targetView", targetView);
+				instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 等待关闭后打开本剧情界面", (ReadOnlySpan<(string, object)>)buffer);
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public void WaitOpenCallback(TCallback? callback = null)
 	{
 		if (callback != null)
@@ -2874,31 +2897,31 @@ public class PlotViewManager
 		return val.Promise;
 	}
 
-	[AsyncStateMachine(typeof(_003CHandleCurrentViewShown_003Ed__68))]
+	[AsyncStateMachine(typeof(_003CHandleCurrentViewShown_003Ed__69))]
 	private UniTask HandleCurrentViewShown()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHandleCurrentViewShown_003Ed__68 obj = default;
+		_003CHandleCurrentViewShown_003Ed__69 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHandleCurrentViewShown_003Ed__68>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHandleCurrentViewShown_003Ed__69>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CHandleSwitchFromViewClosed_003Ed__69))]
+	[AsyncStateMachine(typeof(_003CHandleSwitchFromViewClosed_003Ed__70))]
 	private UniTask HandleSwitchFromViewClosed()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHandleSwitchFromViewClosed_003Ed__69 obj = default;
+		_003CHandleSwitchFromViewClosed_003Ed__70 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHandleSwitchFromViewClosed_003Ed__69>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHandleSwitchFromViewClosed_003Ed__70>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2945,45 +2968,45 @@ public class PlotViewManager
 		return UiManager.Instance.GetViewByName(CurrentView.Value);
 	}
 
-	[AsyncStateMachine(typeof(_003CFlushPendingViewOperations_003Ed__74))]
+	[AsyncStateMachine(typeof(_003CFlushPendingViewOperations_003Ed__75))]
 	private UniTask FlushPendingViewOperations()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CFlushPendingViewOperations_003Ed__74 obj = default;
+		_003CFlushPendingViewOperations_003Ed__75 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFlushPendingViewOperations_003Ed__74>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFlushPendingViewOperations_003Ed__75>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteNextPendingViewOperation_003Ed__75))]
+	[AsyncStateMachine(typeof(_003CExecuteNextPendingViewOperation_003Ed__76))]
 	private UniTask ExecuteNextPendingViewOperation()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteNextPendingViewOperation_003Ed__75 obj = default;
+		_003CExecuteNextPendingViewOperation_003Ed__76 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteNextPendingViewOperation_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteNextPendingViewOperation_003Ed__76>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteViewOperation_003Ed__76))]
+	[AsyncStateMachine(typeof(_003CExecuteViewOperation_003Ed__77))]
 	private UniTask ExecuteViewOperation(PlotUiOperationHandle handle)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteViewOperation_003Ed__76 obj = default;
+		_003CExecuteViewOperation_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.handle = handle;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteViewOperation_003Ed__76>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteViewOperation_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

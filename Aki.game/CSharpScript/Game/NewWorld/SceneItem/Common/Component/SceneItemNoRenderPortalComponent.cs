@@ -68,9 +68,9 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TTimerAction _003C_003E9__110_0;
+		public static TTimerAction _003C_003E9__111_0;
 
-		internal void _003CPlayNoLoadingPassPortalEffects_003Eb__110_0(float _)
+		internal void _003CPlayNoLoadingPassPortalEffects_003Eb__111_0(float _)
 		{
 			EndNoLoadingPassPortalEffects();
 		}
@@ -277,6 +277,10 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 			{
 				EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionLoadCompleted);
 			}
+			if (!EventSystem.Instance.Has(EEventName.ChangeModeFinish, OnChangeModeFinish))
+			{
+				EventSystem.Instance.Add(EEventName.ChangeModeFinish, (Action)OnChangeModeFinish);
+			}
 			if (ActorComp.GetIsSceneInteractionLoadCompleted())
 			{
 				OnSceneInteractionLoadCompleted();
@@ -290,6 +294,10 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 		if (EventSystem.Instance.HasWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionLoadCompleted))
 		{
 			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionLoadCompleted);
+		}
+		if (EventSystem.Instance.Has(EEventName.ChangeModeFinish, OnChangeModeFinish))
+		{
+			EventSystem.Instance.Remove(EEventName.ChangeModeFinish, (Action)OnChangeModeFinish);
 		}
 		RemoveActorInOutRangeEvent();
 		TryDisConnectPortal();
@@ -311,6 +319,25 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 	{
 		PreparePortal();
 		TryConnectPortal();
+	}
+
+	private void OnChangeModeFinish()
+	{
+		if (!((EntityComponent)this).Active || !CanPreparePortal())
+		{
+			TryDisConnectPortal();
+			UnPreparePortal();
+			return;
+		}
+		PreparePortal();
+		if (IsPortalConnected && !CanConnectPortal())
+		{
+			TryDisConnectPortal();
+		}
+		else
+		{
+			TryConnectPortal();
+		}
 	}
 
 	private bool CanPreparePortal()
@@ -807,8 +834,23 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 
 	private void TriggerOverlapEvent(AActor? otherActor)
 	{
-		if (otherActor == null)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		if (otherActor == null || ActorComp == null)
 		{
+			return;
+		}
+		EOnlineInteractType entityOnlineInteractType = ActorComp.CreatureData.GetEntityOnlineInteractType();
+		if (!LevelGamePlayController.Instance.MultiplayerLimitTypeCheck(entityOnlineInteractType, bShowTips: false))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("CreatureDataId", CreatureDataId);
+			buffer[1] = ("PbDataId", PbDataId);
+			buffer[2] = ("OnlineInteractType", entityOnlineInteractType);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: 联机交互类型限制，忽略传送", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		EntityHandle entityByActor = ActorUtils.GetEntityByActor(otherActor, showLog: false);
@@ -824,11 +866,11 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 			}
 			if (!allowTeleportEntityConfigIds.Contains(entityByActor.PbDataId))
 			{
-				Log instance = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				buffer[0] = ("AllowTeleportEntityConfigIds", allowTeleportEntityConfigIds);
-				buffer[1] = ("EntityConfigId", entityByActor.PbDataId);
-				instance.Info((ELogModule)76, (ELogAuthor)80, "无画面传送门: 非玩家实体不在允许传送的列表中", (ReadOnlySpan<(string, object)>)buffer);
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				buffer2[0] = ("AllowTeleportEntityConfigIds", allowTeleportEntityConfigIds);
+				buffer2[1] = ("EntityConfigId", entityByActor.PbDataId);
+				instance2.Info((ELogModule)76, (ELogAuthor)80, "无画面传送门: 非玩家实体不在允许传送的列表中", (ReadOnlySpan<(string, object)>)buffer2);
 				return;
 			}
 		}
@@ -857,11 +899,11 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 			HashSet<AActor>? actorTeleporting = _actorTeleporting;
 			if (actorTeleporting != null && actorTeleporting.Contains(otherActor))
 			{
-				Log instance2 = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-				buffer2[0] = ("CreatureDataId", CreatureDataId);
-				buffer2[1] = ("PbDataId", PbDataId);
-				instance2.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: actor正在传送中，不允许重复触发", (ReadOnlySpan<(string, object)>)buffer2);
+				Log instance3 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+				buffer3[0] = ("CreatureDataId", CreatureDataId);
+				buffer3[1] = ("PbDataId", PbDataId);
+				instance3.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: actor正在传送中，不允许重复触发", (ReadOnlySpan<(string, object)>)buffer3);
 				return;
 			}
 			CharacterManipulateComponent component2 = ((Entity)worldEntity).GetComponent<CharacterManipulateComponent>();
@@ -906,11 +948,11 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 					{
 						sceneItemManipulableCastState.CallHitCallback(otherActor, ActorComp?.Owner);
 					}
-					Log instance3 = Log.Instance;
-					_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
-					buffer3[0] = ("CreatureDataId", CreatureDataId);
-					buffer3[1] = ("PbDataId", PbDataId);
-					instance3.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: 不是从正面进入传送门，忽略", (ReadOnlySpan<(string, object)>)buffer3);
+					Log instance4 = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
+					buffer4[0] = ("CreatureDataId", CreatureDataId);
+					buffer4[1] = ("PbDataId", PbDataId);
+					instance4.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: 不是从正面进入传送门，忽略", (ReadOnlySpan<(string, object)>)buffer4);
 					return;
 				}
 			}
@@ -918,29 +960,29 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 			vehicleEntity = ((component != null && component.IsDriver) ? component.VehicleEntity : null);
 			if (flag && !CanReEnterAfterRecentTeleport(otherActor, vehicleEntity))
 			{
-				Log instance4 = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
-				buffer4[0] = ("CreatureDataId", CreatureDataId);
-				buffer4[1] = ("PbDataId", PbDataId);
-				instance4.Info((ELogModule)76, (ELogAuthor)105, "无画面传送门: 出口门防抖拦截本次触发", (ReadOnlySpan<(string, object)>)buffer4);
+				Log instance5 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
+				buffer5[0] = ("CreatureDataId", CreatureDataId);
+				buffer5[1] = ("PbDataId", PbDataId);
+				instance5.Info((ELogModule)76, (ELogAuthor)105, "无画面传送门: 出口门防抖拦截本次触发", (ReadOnlySpan<(string, object)>)buffer5);
 				return;
 			}
 		}
 		if (!CheckMatchPassPortalCondition(otherActor))
 		{
-			Log instance5 = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
-			buffer5[0] = ("CreatureDataId", CreatureDataId);
-			buffer5[1] = ("PbDataId", PbDataId);
-			instance5.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: 不满足过门条件组，忽略", (ReadOnlySpan<(string, object)>)buffer5);
-		}
-		else if (!CanActorPassPortalSafely(otherActor, flag))
-		{
 			Log instance6 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer6 = default;
 			buffer6[0] = ("CreatureDataId", CreatureDataId);
 			buffer6[1] = ("PbDataId", PbDataId);
-			instance6.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: 无法安全通过传送门，忽略", (ReadOnlySpan<(string, object)>)buffer6);
+			instance6.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: 不满足过门条件组，忽略", (ReadOnlySpan<(string, object)>)buffer6);
+		}
+		else if (!CanActorPassPortalSafely(otherActor, flag))
+		{
+			Log instance7 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer7 = default;
+			buffer7[0] = ("CreatureDataId", CreatureDataId);
+			buffer7[1] = ("PbDataId", PbDataId);
+			instance7.Info((ELogModule)76, (ELogAuthor)40, "无画面传送门: 无法安全通过传送门，忽略", (ReadOnlySpan<(string, object)>)buffer7);
 		}
 		else if (entityByActor == null || !entityByActor.Valid || !(((Entity)entityByActor.Entity).GetComponent<SceneItemManipulatableComponent>()?.CurrentState is SceneItemManipulatableCastProjectileState))
 		{
@@ -2198,14 +2240,14 @@ public class SceneItemNoRenderPortalComponent : EntityComponent, IStaticVariable
 			TimerSystem.Instance.Remove(_endPassPortalEffectTimerHandle);
 		}
 		TimerSystemInstance instance2 = TimerSystem.Instance;
-		TTimerAction val = _003C_003Ec._003C_003E9__110_0;
+		TTimerAction val = _003C_003Ec._003C_003E9__111_0;
 		if (val == null)
 		{
 			TTimerAction val2 = (float _) =>
 			{
 				EndNoLoadingPassPortalEffects();
 			};
-			_003C_003Ec._003C_003E9__110_0 = val2;
+			_003C_003Ec._003C_003E9__111_0 = val2;
 			val = val2;
 		}
 		_endPassPortalEffectTimerHandle = instance2.Delay(val, maxInterval, (Stat)null, (string)null, true, 1f);

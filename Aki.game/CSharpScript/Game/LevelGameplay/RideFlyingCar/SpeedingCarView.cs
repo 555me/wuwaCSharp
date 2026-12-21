@@ -25,7 +25,7 @@ public class SpeedingCarView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeSkillAsync_003Ed__22 : IAsyncStateMachine
+	private struct _003CInitializeSkillAsync_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -63,7 +63,7 @@ public class SpeedingCarView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeSkillAsync_003Ed__22>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeSkillAsync_003Ed__24>(ref val2, ref this);
 							return;
 						}
 					}
@@ -113,7 +113,7 @@ public class SpeedingCarView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__21 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -156,7 +156,7 @@ public class SpeedingCarView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, bool)>, _003COnBeforeStartAsync_003Ed__21>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, bool)>, _003COnBeforeStartAsync_003Ed__23>(ref val, ref this);
 						return;
 					}
 				}
@@ -211,7 +211,7 @@ public class SpeedingCarView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnCreateAsyncImplement_003Ed__20 : IAsyncStateMachine
+	private struct _003COnCreateAsyncImplement_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -245,7 +245,7 @@ public class SpeedingCarView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnCreateAsyncImplement_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnCreateAsyncImplement_003Ed__22>(ref val, ref this);
 						return;
 					}
 				}
@@ -295,6 +295,8 @@ public class SpeedingCarView : UiTickViewBase
 
 	private const string MotionBlurAmountCVar = "r.MotionBlur.Amount";
 
+	private const string LocalRenderSettingCVar = "r.Kuro.EnableKuroLocalRenderSetting";
+
 	private readonly SpeedingCarCamera Camera = new SpeedingCarCamera();
 
 	private readonly SpeedingCarInteractionTracker InteractionTracker = new SpeedingCarInteractionTracker();
@@ -310,6 +312,8 @@ public class SpeedingCarView : UiTickViewBase
 	private string? PreviousShadowCacheUpdateIntervals;
 
 	private float? PreviousMotionBlurAmount;
+
+	private int? PreviousLocalRenderSetting;
 
 	private bool Initialized;
 
@@ -357,46 +361,46 @@ public class SpeedingCarView : UiTickViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnCreateAsyncImplement_003Ed__20))]
+	[AsyncStateMachine(typeof(_003COnCreateAsyncImplement_003Ed__22))]
 	protected override UniTask<bool> OnCreateAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnCreateAsyncImplement_003Ed__20 obj = default;
+		_003COnCreateAsyncImplement_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnCreateAsyncImplement_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnCreateAsyncImplement_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__21))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__23))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__21 obj = default;
+		_003COnBeforeStartAsync_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeSkillAsync_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CInitializeSkillAsync_003Ed__24))]
 	private static UniTask<bool> InitializeSkillAsync(SpeedingCarSkillItem skill, UUIItem? root)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeSkillAsync_003Ed__22 obj = default;
+		_003CInitializeSkillAsync_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.skill = skill;
 		obj.root = root;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeSkillAsync_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeSkillAsync_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -407,6 +411,12 @@ public class SpeedingCarView : UiTickViewBase
 			return;
 		}
 		GameplayStarted = true;
+		int consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.EnableKuroLocalRenderSetting");
+		if (consoleVariableIntValue != 0)
+		{
+			PreviousLocalRenderSetting = consoleVariableIntValue;
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.EnableKuroLocalRenderSetting 0", (APlayerController)null);
+		}
 		Camera.Initialize(Session.Config);
 		if (!CloseRequested && !IsDestroyOrDestroying)
 		{
@@ -590,6 +600,14 @@ public class SpeedingCarView : UiTickViewBase
 			PreviousMotionBlurAmount = null;
 			string text = valueOrDefault.ToString(CultureInfo.InvariantCulture);
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.MotionBlur.Amount " + text, (APlayerController)null);
+		}
+		int? previousLocalRenderSetting = PreviousLocalRenderSetting;
+		if (previousLocalRenderSetting.HasValue)
+		{
+			int valueOrDefault2 = previousLocalRenderSetting.GetValueOrDefault();
+			PreviousLocalRenderSetting = null;
+			string text2 = valueOrDefault2.ToString(CultureInfo.InvariantCulture);
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.EnableKuroLocalRenderSetting " + text2, (APlayerController)null);
 		}
 		if (Session == null)
 		{

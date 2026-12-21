@@ -861,47 +861,10 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 			{
 				return;
 			}
-			if (EditKeyNameList.Count > 1)
+			if (!CheckRowAllowKeys(WaitKeySettingRowData, EditKeyNameList))
 			{
-				if (!WaitKeySettingRowData.CanCombination)
-				{
-					Log.Instance.Info((ELogModule)32, (ELogAuthor)10, "[KeySetting]改键失败，原因：该输入在配置上不允许修改成组合键", new ReadOnlySpan<(string, object)>(("ActionOrAxisName", (object)WaitKeySettingRowData.GetActionOrAxisName())));
-					GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
-					ClearEditKeyNameList();
-					return;
-				}
-				if (!WaitKeySettingRowData.IsAllowCombinationKey(EditKeyNameList[0], EditKeyNameList[1]))
-				{
-					Log instance = Log.Instance;
-					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-					buffer[0] = ("ActionOrAxisName", WaitKeySettingRowData.GetActionOrAxisName());
-					buffer[1] = ("MainKey", EditKeyNameList[0]);
-					buffer[2] = ("SecondKey", EditKeyNameList[1]);
-					instance.Info((ELogModule)32, (ELogAuthor)10, "[KeySetting]改键失败，原因：尝试修改为组合输入，但不在允许设置的组合按键范围配置里内", (ReadOnlySpan<(string, object)>)buffer);
-					GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
-					ClearEditKeyNameList();
-					return;
-				}
-			}
-			else
-			{
-				if (!WaitKeySettingRowData.IsAllowKey(EditKeyNameList[0]))
-				{
-					Log instance2 = Log.Instance;
-					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-					buffer2[0] = ("ActionOrAxisName", WaitKeySettingRowData.GetActionOrAxisName());
-					buffer2[1] = ("this.EditKeyNameList[0]", EditKeyNameList[0]);
-					instance2.Info((ELogModule)32, (ELogAuthor)10, "[KeySetting]改键失败，原因：不在允许设置的组合按键范围配置里内", (ReadOnlySpan<(string, object)>)buffer2);
-					GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
-					ClearEditKeyNameList();
-					return;
-				}
-				if (!MenuController.Instance.IsInputControllerTypeIncludeKey(InputControllerType, EditKeyNameList[0]))
-				{
-					GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
-					ClearEditKeyNameList();
-					return;
-				}
+				ClearEditKeyNameList();
+				return;
 			}
 			List<KeySettingRowData> keySettingRowDataList = GetKeySettingRowDataList(EInputControllerType.Gamepad, WaitKeySettingRowData.ExclusiveType, 0);
 			if (InputSettings.Instance.IsKeyboardKey(keyName) || InputSettings.Instance.IsMouseButton(keyName))
@@ -921,16 +884,15 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 				{
 					return;
 				}
-				if (!sameKeySettingRowData.CanCombination && currentKeyName.Count > 1)
-				{
-					ScrollingTipsController.Instance.ShowTipsByTextId("CombineKeyDisable");
-					ClearEditKeyNameList();
-					return;
-				}
 				if (WaitKeySettingRowData.CanDisable)
 				{
 					FinishEditKey();
 					ScrollingTipsController.Instance.ShowTipsByTextId("KeyUnalterable_Text");
+					return;
+				}
+				if (!CheckRowAllowKeys(sameKeySettingRowData, currentKeyName, showCombineDisableTips: true))
+				{
+					ClearEditKeyNameList();
 					return;
 				}
 				List<string> editKeyNameList = new List<string> { EditKeyNameList[0] };
@@ -1008,6 +970,61 @@ public class PcAndGamepadKeySettingPanel : UiPanelBase
 				FinishEditKey();
 			}
 		}
+	}
+
+	private bool CheckRowAllowKeys(KeySettingRowData rowData, List<string> keyNameList, bool showCombineDisableTips = false)
+	{
+		if (keyNameList.Count <= 0)
+		{
+			return false;
+		}
+		if (keyNameList.Count > 1)
+		{
+			if (!rowData.CanCombination)
+			{
+				if (showCombineDisableTips)
+				{
+					ScrollingTipsController.Instance.ShowTipsByTextId("CombineKeyDisable");
+				}
+				else
+				{
+					Log.Instance.Info((ELogModule)32, (ELogAuthor)10, "[KeySetting]改键失败，原因：该输入在配置上不允许修改成组合键", new ReadOnlySpan<(string, object)>(("ActionOrAxisName", (object)rowData.GetActionOrAxisName())));
+					GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
+				}
+				return false;
+			}
+			string text = InputKeyUtils.ConvertKeyToActionOrAxis(keyNameList[0], isActionOrAxis: true);
+			string text2 = InputKeyUtils.ConvertKeyToActionOrAxis(keyNameList[1], isActionOrAxis: true);
+			if (!rowData.IsAllowCombinationKey(text, text2))
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("ActionOrAxisName", rowData.GetActionOrAxisName());
+				buffer[1] = ("MainKey", text);
+				buffer[2] = ("SecondKey", text2);
+				instance.Info((ELogModule)32, (ELogAuthor)10, "[KeySetting]改键失败，原因：尝试修改为组合输入，但不在允许设置的组合按键范围配置里内", (ReadOnlySpan<(string, object)>)buffer);
+				GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
+				return false;
+			}
+			return true;
+		}
+		string text3 = InputKeyUtils.ConvertKeyToActionOrAxis(keyNameList[0], isActionOrAxis: true);
+		if (!rowData.IsAllowKey(text3))
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("ActionOrAxisName", rowData.GetActionOrAxisName());
+			buffer2[1] = ("KeyName", text3);
+			instance2.Info((ELogModule)32, (ELogAuthor)10, "[KeySetting]改键失败，原因：不在允许设置的按键范围配置内", (ReadOnlySpan<(string, object)>)buffer2);
+			GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
+			return false;
+		}
+		if (!MenuController.Instance.IsInputControllerTypeIncludeKey(InputControllerType, text3))
+		{
+			GenericPromptController.Instance.ShowPromptByCode("ErrorKey");
+			return false;
+		}
+		return true;
 	}
 
 	private void OnDeviceLangChange()

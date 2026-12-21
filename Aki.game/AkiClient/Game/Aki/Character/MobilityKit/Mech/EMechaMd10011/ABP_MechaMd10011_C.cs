@@ -275,6 +275,8 @@ public class ABP_MechaMd10011_C : UKuroAnimInstanceRole, IUnrealUObject, IUnreal
 
 	internal static int __PropertyOffset_状态_全身技能中;
 
+	internal static int __PropertyOffset_机甲悬浮移动中;
+
 	private static nint __InterfaceJumpPressed_NativeFunctionPtr;
 
 	private static nint __计算Yaw_NativeFunctionPtr;
@@ -1259,6 +1261,18 @@ public class ABP_MechaMd10011_C : UKuroAnimInstanceRole, IUnrealUObject, IUnreal
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_状态_全身技能中) = value;
+		}
+	}
+
+	public unsafe bool 机甲悬浮移动中
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_机甲悬浮移动中);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_机甲悬浮移动中) = value;
 		}
 	}
 

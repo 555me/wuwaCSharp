@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Aki.Config;
 using UnrealEngine;
 
-public class MechaActionSpaceDisableHandler : DisableHandler<InputFunctionContext>, IStaticVariableResetter
+public class MechaActionSpaceDisableHandler : MechaDisableHandlerBase, IStaticVariableResetter
 {
 	private const string PROFILE_KEY = "MechaActionSpaceDisableHandler_CheckMechaSpace";
 

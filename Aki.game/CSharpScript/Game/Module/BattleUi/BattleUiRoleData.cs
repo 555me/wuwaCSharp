@@ -295,7 +295,7 @@ public class BattleUiRoleData
 		}
 		EventSystem.Instance.AddWithTarget((object)EntityHandle.Entity, EEventName.CharOnDirectionStateChanged, (Delegate)new Action<ECharDirectionState, ECharDirectionState>(CharOnDirectionStateChanged));
 		EventSystem.Instance.AddWithTarget<float>(EntityHandle.Entity, EEventName.CharShieldChange, OnShieldChanged);
-		CombatValComponent.AddCombatValListener((CombatValType)1, OnVirtualHpChanged);
+		CombatValComponent?.AddCombatValListener((CombatValType)1, OnVirtualHpChanged);
 		UpdateQteCdTagListen();
 		EventSystem.Instance.AddWithTarget(EntityHandle.Entity, EEventName.CharQteTagRowNameChanged, OnQteTagRowNameChanged);
 		BaseAttributeComponent attributeComponent = AttributeComponent;

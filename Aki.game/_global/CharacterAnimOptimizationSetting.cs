@@ -42,8 +42,8 @@ public class CharacterAnimOptimizationSetting : Singleton
 
 	public CharacterAnimOptimizationSetting()
 	{
-		EVisibilityBasedAnimTickOption[] array = new EVisibilityBasedAnimTickOption[9];
-		RuntimeHelpers.InitializeArray(array, __ldtoken(_003CPrivateImplementationDetails_003E.D2DCD027297326BE5922C0FDABEA867C1FD485C387D3D910C582B914204C7DAB));
+		EVisibilityBasedAnimTickOption[] array = new EVisibilityBasedAnimTickOption[10];
+		RuntimeHelpers.InitializeArray(array, __ldtoken(_003CPrivateImplementationDetails_003E.DA52E65D1DB0E4E74C2599646907B11DBF3257742E083DB0FC67F24824D0A3E0));
 		DisableAnimOptimizationTypeDefines = array;
 		((Singleton)this)._002Ector();
 	}

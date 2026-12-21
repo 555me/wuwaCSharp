@@ -32,7 +32,7 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -79,7 +79,7 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val2, ref this);
 						return;
 					}
 				}
@@ -147,6 +147,8 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 
 	private bool FinishSequencePending;
 
+	private bool TimelineHidden;
+
 	protected override void OnRegisterComponent()
 	{
 		ComponentRegisterInfos = new List<(int, Type)>
@@ -179,17 +181,17 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 		ApplyPresentation(EComboTimelineReplayPresentation.Preparing);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__17 obj = default;
+		_003COnBeforeStartAsync_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -343,6 +345,7 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 
 	private void ApplyState(int activeSegmentIndex, int startFrame)
 	{
+		TimelineHidden = false;
 		foreach (ComboTimelineRoleSkillPanel rolePanel in RolePanels)
 		{
 			rolePanel.ApplyPlayState(startFrame);
@@ -371,7 +374,7 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 
 	private void SetActiveSegment(int segmentIndex, bool forceRefresh = false)
 	{
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		if (!forceRefresh && segmentIndex == ActiveSegmentIndex)
 		{
 			return;
@@ -379,6 +382,13 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 		int activeSegmentIndex = ActiveSegmentIndex;
 		bool flag = !forceRefresh && activeSegmentIndex >= 0;
 		ActiveSegmentIndex = segmentIndex;
+		bool flag2 = segmentIndex == ViewData.Roles.Count - 1 && ViewData.Roles[segmentIndex].Nodes.Count == 0;
+		if (flag2 && !flag)
+		{
+			HideTimeline();
+			RefreshManualScroll();
+			return;
+		}
 		ComboTimelineRoleSkillPanel comboTimelineRoleSkillPanel = SegmentPanelMap[segmentIndex];
 		(int, float, float, bool) roleLayout = ComboTimelineReplayNodeLayout.GetRoleLayout(segmentIndex, ViewData.Roles.Count, comboTimelineRoleSkillPanel.SkillWidth);
 		RoleLayout.SetSpacing(roleLayout.Item2);
@@ -387,15 +397,35 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 		int num = roleLayout.Item1 + 4;
 		foreach (ComboTimelineRoleSkillPanel rolePanel in RolePanels)
 		{
-			bool flag2 = rolePanel.SegmentIndex >= roleLayout.Item1 && rolePanel.SegmentIndex < num;
-			if (rolePanel.GetActive() != flag2)
+			bool flag3 = rolePanel.SegmentIndex >= roleLayout.Item1 && rolePanel.SegmentIndex < num;
+			if (rolePanel.GetActive() != flag3)
 			{
-				rolePanel.SetActive(flag2);
+				rolePanel.SetActive(flag3);
 			}
-			bool playChangeAnimation = (flag & flag2) && (rolePanel.SegmentIndex == activeSegmentIndex || rolePanel.SegmentIndex == segmentIndex);
-			rolePanel.SetRoleLayout(flag2 && rolePanel.SegmentIndex == segmentIndex, roleLayout.Item2, playChangeAnimation);
+			bool playChangeAnimation = (flag & flag3) && (rolePanel.SegmentIndex == activeSegmentIndex || rolePanel.SegmentIndex == segmentIndex);
+			Action onFinished = null;
+			if (flag2 && rolePanel.SegmentIndex == activeSegmentIndex)
+			{
+				onFinished = HideTimelineAfterRoleCollapse;
+			}
+			bool deferLayoutRefresh = flag2 && rolePanel.SegmentIndex == segmentIndex;
+			rolePanel.SetRoleLayout(flag3 && rolePanel.SegmentIndex == segmentIndex, roleLayout.Item2, playChangeAnimation, onFinished, deferLayoutRefresh);
 		}
 		RefreshManualScroll();
+	}
+
+	private void HideTimelineAfterRoleCollapse()
+	{
+		HideTimeline();
+		SegmentPanelMap[ActiveSegmentIndex].RefreshDeferredRoleLayout();
+	}
+
+	private void HideTimeline()
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		TimelineHidden = true;
+		((ULGUIBehaviour)GetScrollViewWithScrollbar(8)).RootUIComp.Get().SetUIActive(false);
 	}
 
 	public void ShowTeachingTips(EComboTimelineTeachingTipsScene scene, Action onFinished)
@@ -457,9 +487,9 @@ public class ComboTimelineReplayView(UiViewInfo viewInfo) : RoleTeachingViewBase
 			SetPaused(paused: false);
 		}
 		bool uiActive = presentation == EComboTimelineReplayPresentation.TeachingTips;
-		bool uIActive = flag2 | keepTimeline;
-		GetItem(12).SetUIActive(uIActive);
-		((ULGUIBehaviour)GetScrollViewWithScrollbar(8)).RootUIComp.Get().SetUIActive(uIActive);
+		bool flag3 = flag2 | keepTimeline;
+		GetItem(12).SetUIActive(flag3);
+		((ULGUIBehaviour)GetScrollViewWithScrollbar(8)).RootUIComp.Get().SetUIActive(flag3 && !TimelineHidden);
 		GetItem(10).SetUIActive(false);
 		ShortcutPanel?.SetReplayVisible(flag2);
 		TeachingTipsPanel?.SetUiActive(uiActive);

@@ -62,7 +62,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass202_0
+	private sealed class _003C_003Ec__DisplayClass204_0
 	{
 		public Func<bool> isPlaybackValid;
 
@@ -76,7 +76,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass214_0
+	private sealed class _003C_003Ec__DisplayClass216_0
 	{
 		public DiceGameBattleMainView _003C_003E4__this;
 
@@ -97,7 +97,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass216_0
+	private sealed class _003C_003Ec__DisplayClass218_0
 	{
 		public DiceGameBattleMainView _003C_003E4__this;
 
@@ -120,7 +120,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass217_0
+	private sealed class _003C_003Ec__DisplayClass219_0
 	{
 		public CancellationToken cancellationToken;
 
@@ -132,7 +132,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBindWeatherViewsAsync_003Ed__91 : IAsyncStateMachine
+	private struct _003CBindWeatherViewsAsync_003Ed__92 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -182,7 +182,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CBindWeatherViewsAsync_003Ed__91>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CBindWeatherViewsAsync_003Ed__92>(ref val2, ref this);
 						return;
 					}
 				}
@@ -230,7 +230,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CClearReleasedDicePressAsync_003Ed__143 : IAsyncStateMachine
+	private struct _003CClearReleasedDicePressAsync_003Ed__144 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -266,7 +266,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CClearReleasedDicePressAsync_003Ed__143>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CClearReleasedDicePressAsync_003Ed__144>(ref val2, ref this);
 						return;
 					}
 				}
@@ -318,7 +318,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseAndResetScorePanelAsync_003Ed__215 : IAsyncStateMachine
+	private struct _003CCloseAndResetScorePanelAsync_003Ed__217 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -355,7 +355,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseAndResetScorePanelAsync_003Ed__215>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseAndResetScorePanelAsync_003Ed__217>(ref val2, ref this);
 						return;
 					}
 				}
@@ -399,7 +399,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCompleteTrialTaskAsync_003Ed__208 : IAsyncStateMachine
+	private struct _003CCompleteTrialTaskAsync_003Ed__210 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -483,7 +483,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCompleteTrialTaskAsync_003Ed__208>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCompleteTrialTaskAsync_003Ed__210>(ref val, ref this);
 							return;
 						}
 						goto IL_015a;
@@ -503,7 +503,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCompleteTrialTaskAsync_003Ed__208>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCompleteTrialTaskAsync_003Ed__210>(ref val, ref this);
 						return;
 					}
 					goto IL_025f;
@@ -547,7 +547,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFinishTrialMarkAsync_003Ed__209 : IAsyncStateMachine
+	private struct _003CFinishTrialMarkAsync_003Ed__211 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -619,7 +619,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishTrialMarkAsync_003Ed__209>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishTrialMarkAsync_003Ed__211>(ref val, ref this);
 						return;
 					}
 					goto IL_00d9;
@@ -636,7 +636,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishTrialMarkAsync_003Ed__209>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishTrialMarkAsync_003Ed__211>(ref val, ref this);
 						return;
 					}
 					goto IL_017a;
@@ -1001,7 +1001,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayAttackScoreFlightAsync_003Ed__214 : IAsyncStateMachine
+	private struct _003CPlayAttackScoreFlightAsync_003Ed__216 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1017,7 +1017,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 		public FVector2D startCanvasPosition;
 
-		private _003C_003Ec__DisplayClass214_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass216_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -1048,7 +1048,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass214_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass216_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.cancellationToken = cancellationToken;
 					_003C_003E8__1.attackerView = attackerView;
@@ -1067,7 +1067,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAttackScoreFlightAsync_003Ed__214>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAttackScoreFlightAsync_003Ed__216>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1211,7 +1211,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayBankBonusAsync_003Ed__211 : IAsyncStateMachine
+	private struct _003CPlayBankBonusAsync_003Ed__213 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1256,7 +1256,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBankBonusAsync_003Ed__211>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayBankBonusAsync_003Ed__213>(ref val2, ref this);
 							return;
 						}
 					}
@@ -1405,7 +1405,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayDamageFlightAsync_003Ed__216 : IAsyncStateMachine
+	private struct _003CPlayDamageFlightAsync_003Ed__218 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1419,7 +1419,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 		public DiceGamePlayerViewComponent targetView;
 
-		private _003C_003Ec__DisplayClass216_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass218_0 _003C_003E8__1;
 
 		private UUIItem _003ChitEffect_003E5__2;
 
@@ -1454,7 +1454,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 			{
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass216_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass218_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.cancellationToken = cancellationToken;
 					_003C_003E8__1.sourceView = sourceView;
@@ -1485,7 +1485,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayDamageFlightAsync_003Ed__216>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayDamageFlightAsync_003Ed__218>(ref val, ref this);
 								return;
 							}
 						}
@@ -1553,7 +1553,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayParticleFlightAsync_003Ed__202 : IAsyncStateMachine
+	private struct _003CPlayParticleFlightAsync_003Ed__204 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1579,7 +1579,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 		public CancellationToken cancellationToken;
 
-		private _003C_003Ec__DisplayClass202_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass204_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -1615,7 +1615,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 				{
 					goto IL_02bb;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass202_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass204_0();
 				_003C_003E8__1.isPlaybackValid = isPlaybackValid;
 				_003C_003E8__1.particleItem = particleItem;
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
@@ -1639,7 +1639,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 				{
 					goto IL_00dc;
 				}
-				_003C_003Ec__DisplayClass202_0 obj = _003C_003E8__1;
+				_003C_003Ec__DisplayClass204_0 obj = _003C_003E8__1;
 				AActor owner = ((UActorComponent)_003C_003E8__1.particleItem).GetOwner();
 				UActorComponent obj2 = ((owner != null) ? owner.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUINiagara.StaticClass())) : null);
 				obj.niagaraComponent = (UUINiagara)(object)((obj2 is UUINiagara) ? obj2 : null);
@@ -1688,7 +1688,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val6;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayParticleFlightAsync_003Ed__202>(ref val6, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayParticleFlightAsync_003Ed__204>(ref val6, ref this);
 							return;
 						}
 					}
@@ -1880,7 +1880,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayRulesChangeNoticeAsync_003Ed__217 : IAsyncStateMachine
+	private struct _003CPlayRulesChangeNoticeAsync_003Ed__219 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1939,13 +1939,13 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 			bool result2;
 			try
 			{
-				_003C_003Ec__DisplayClass217_0 obj = default;
+				_003C_003Ec__DisplayClass219_0 obj = default;
 				UUIItem item = default;
 				FVector2D animPerformPosition = default;
 				FVector2D canvasPosition = default;
 				if ((uint)num > 1u)
 				{
-					obj = new _003C_003Ec__DisplayClass217_0();
+					obj = new _003C_003Ec__DisplayClass219_0();
 					obj.cancellationToken = cancellationToken;
 					_003Crate_003E5__2 = playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed;
 					item = diceGameBattleMainView.GetItem(22);
@@ -1973,7 +1973,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayRulesChangeNoticeAsync_003Ed__217>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayRulesChangeNoticeAsync_003Ed__219>(ref val2, ref this);
 							return;
 						}
 					}
@@ -1991,7 +1991,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayRulesChangeNoticeAsync_003Ed__217>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayRulesChangeNoticeAsync_003Ed__219>(ref val, ref this);
 						return;
 					}
 					goto IL_01c3;
@@ -2262,7 +2262,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayWeatherAnimAsync_003Ed__200 : IAsyncStateMachine
+	private struct _003CPlayWeatherAnimAsync_003Ed__202 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2311,7 +2311,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayWeatherAnimAsync_003Ed__200>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayWeatherAnimAsync_003Ed__202>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2364,7 +2364,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshTrialTaskAsync_003Ed__207 : IAsyncStateMachine
+	private struct _003CRefreshTrialTaskAsync_003Ed__209 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2436,7 +2436,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTrialTaskAsync_003Ed__207>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTrialTaskAsync_003Ed__209>(ref val, ref this);
 						return;
 					}
 					goto IL_00f6;
@@ -2449,7 +2449,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTrialTaskAsync_003Ed__207>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTrialTaskAsync_003Ed__209>(ref val, ref this);
 						return;
 					}
 					goto IL_017e;
@@ -2497,7 +2497,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitForDiceLongPressAsync_003Ed__161 : IAsyncStateMachine
+	private struct _003CWaitForDiceLongPressAsync_003Ed__162 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2542,7 +2542,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForDiceLongPressAsync_003Ed__161>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForDiceLongPressAsync_003Ed__162>(ref val2, ref this);
 							return;
 						}
 					}
@@ -2602,7 +2602,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitLastDieZoomInFinishedAsync_003Ed__240 : IAsyncStateMachine
+	private struct _003CWaitLastDieZoomInFinishedAsync_003Ed__242 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2687,7 +2687,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomInFinishedAsync_003Ed__240>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomInFinishedAsync_003Ed__242>(ref val, ref this);
 							return;
 						}
 						goto IL_00e1;
@@ -2702,7 +2702,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomInFinishedAsync_003Ed__240>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomInFinishedAsync_003Ed__242>(ref val, ref this);
 						return;
 					}
 					goto IL_01b3;
@@ -2748,7 +2748,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitLastDieZoomOutFinishedAsync_003Ed__245 : IAsyncStateMachine
+	private struct _003CWaitLastDieZoomOutFinishedAsync_003Ed__247 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2833,7 +2833,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomOutFinishedAsync_003Ed__245>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomOutFinishedAsync_003Ed__247>(ref val, ref this);
 							return;
 						}
 						goto IL_00e1;
@@ -2848,7 +2848,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomOutFinishedAsync_003Ed__245>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitLastDieZoomOutFinishedAsync_003Ed__247>(ref val, ref this);
 						return;
 					}
 					goto IL_01b8;
@@ -3346,6 +3346,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 	protected override void OnAfterShow()
 	{
 		RegisterMainViewCursor();
+		EnsureFightInputProhibited();
 		EnsureDefaultBattleCameraReady();
 		RefreshInteractionState();
 		RefreshState();
@@ -3451,6 +3452,19 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 	}
 
+	private void EnsureFightInputProhibited()
+	{
+		if (!IsDestroyOrDestroying)
+		{
+			InputDistributeModel instance = InputDistributeModel.Instance;
+			if (!instance.HasNotAllowFightInputViewIsOpen(ViewInfo.Name))
+			{
+				instance.AddNotAllowFightInputViewName(ViewInfo.Name);
+				EventSystem.Instance.Emit(EEventName.OnAddNotAllowFightInputViewName);
+			}
+		}
+	}
+
 	private bool Valid(int lifetime)
 	{
 		if (Visible && lifetime == Lifetime)
@@ -3551,6 +3565,31 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		{
 			bool open2 = UiManager.Instance.IsViewOpen(EUiViewName.DiceGameEmoteView);
 			SetPopupToggle(EComponents.EmoteToggle, open2);
+		}
+		else
+		{
+			if ((!(viewName == EUiViewName.TutorialPopView) && !(viewName == EUiViewName.TutorialView)) || !Visible || !Info.Instance.IsInGamepad())
+			{
+				return;
+			}
+			DiceGameMatchModel currentMatch2 = DiceGameMatchController.Instance.GetCurrentMatch();
+			if (currentMatch2 != null)
+			{
+				RefreshSideDicePanels(currentMatch2);
+			}
+			UiNavigationViewManager.Instance.MarkCalculateCurrentPanelDirty();
+			if (!UiNavigationGlobalData.IsBlockNavigation)
+			{
+				UUIItem val = FindPreferredVisibleDieLabel()?.GetNavigationFocusUiItem();
+				if (val == null || !((UnrealObject)val).IsValid())
+				{
+					val = SelfSideDicePanel?.GetFirstActiveSlotRootItem();
+				}
+				if (val != null && ((UnrealObject)val).IsValid())
+				{
+					UiNavigationViewManager.Instance.SetNavigationFocusForView(val, checkDirty: true);
+				}
+			}
 		}
 	}
 
@@ -3712,6 +3751,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 			{
 				RefreshDieLabels(currentMatch);
 				RefreshSideDicePanels(currentMatch);
+				EnsureGamepadDiceFocusIfMissing();
 			}
 			else
 			{
@@ -4213,19 +4253,19 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		WeatherItems.RefreshByData(list, completed);
 	}
 
-	[AsyncStateMachine(typeof(_003CBindWeatherViewsAsync_003Ed__91))]
+	[AsyncStateMachine(typeof(_003CBindWeatherViewsAsync_003Ed__92))]
 	internal UniTask BindWeatherViewsAsync(DiceGameMatchModel model, CancellationToken token)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CBindWeatherViewsAsync_003Ed__91 obj = default;
+		_003CBindWeatherViewsAsync_003Ed__92 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.model = model;
 		obj.token = token;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBindWeatherViewsAsync_003Ed__91>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBindWeatherViewsAsync_003Ed__92>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4583,18 +4623,18 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CClearReleasedDicePressAsync_003Ed__143))]
+	[AsyncStateMachine(typeof(_003CClearReleasedDicePressAsync_003Ed__144))]
 	private UniTask ClearReleasedDicePressAsync(int version)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CClearReleasedDicePressAsync_003Ed__143 obj = default;
+		_003CClearReleasedDicePressAsync_003Ed__144 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.version = version;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CClearReleasedDicePressAsync_003Ed__143>(ref obj);
+		obj._003C_003Et__builder.Start<_003CClearReleasedDicePressAsync_003Ed__144>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5038,13 +5078,13 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitForDiceLongPressAsync_003Ed__161))]
+	[AsyncStateMachine(typeof(_003CWaitForDiceLongPressAsync_003Ed__162))]
 	private UniTask WaitForDiceLongPressAsync(long id, int version, int lifetime, CancellationToken token)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitForDiceLongPressAsync_003Ed__161 obj = default;
+		_003CWaitForDiceLongPressAsync_003Ed__162 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.id = id;
@@ -5052,7 +5092,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		obj.lifetime = lifetime;
 		obj.token = token;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitForDiceLongPressAsync_003Ed__161>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitForDiceLongPressAsync_003Ed__162>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5236,7 +5276,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	private void EnsureGamepadDiceFocusIfMissing(bool forceRelocate = false)
 	{
-		if (!Visible || !Info.Instance.IsInGamepad())
+		if (!Visible || !Info.Instance.IsInGamepad() || UiNavigationGlobalData.IsBlockNavigation)
 		{
 			return;
 		}
@@ -5247,6 +5287,10 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 			{
 				return;
 			}
+		}
+		if (HasActiveIndependentNavigationOverlay(out var currentHandleIsBattleMain) || (!forceRelocate && !currentHandleIsBattleMain))
+		{
+			return;
 		}
 		UUIItem val = FindPreferredVisibleDieLabel()?.GetNavigationFocusUiItem();
 		if ((val == null || !((UnrealObject)val).IsValid()) && SelfSideDicePanel != null)
@@ -5262,8 +5306,32 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 		if (val != null && ((UnrealObject)val).IsValid())
 		{
-			UiNavigationNewController.Instance.SetNavigationFocusForView(val, checkDirty: true);
+			if (currentHandleIsBattleMain)
+			{
+				UiNavigationNewController.Instance.SetNavigationFocusForView(val, checkDirty: true);
+			}
+			else
+			{
+				UiNavigationViewManager.Instance.SetNavigationFocusForView(val, checkDirty: true);
+			}
 		}
+	}
+
+	private bool HasActiveIndependentNavigationOverlay(out bool currentHandleIsBattleMain)
+	{
+		currentHandleIsBattleMain = false;
+		if (RootActor == null || !((UnrealObject)RootActor).IsValid())
+		{
+			return true;
+		}
+		UiNavigationViewHandle currentViewHandle = UiNavigationViewManager.Instance.GetCurrentViewHandle();
+		if (currentViewHandle == null)
+		{
+			return false;
+		}
+		AActor val = ((currentViewHandle.MainPanel != null && ((UnrealObject)currentViewHandle.MainPanel).IsValid()) ? ((UActorComponent)currentViewHandle.MainPanel).GetOwner() : null);
+		currentHandleIsBattleMain = (object)val == RootActor;
+		return !currentHandleIsBattleMain;
 	}
 
 	private void RefreshSideDicePanels(DiceGameMatchModel runtime)
@@ -5315,7 +5383,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	private void TryAutoFocusFirstTableDie()
 	{
-		if (!Visible || AutoFocusedTableDiceThisSelecting || !Info.Instance.IsInGamepad())
+		if (!Visible || AutoFocusedTableDiceThisSelecting || !Info.Instance.IsInGamepad() || UiNavigationGlobalData.IsBlockNavigation)
 		{
 			return;
 		}
@@ -5466,17 +5534,24 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 		CancelDicePress();
 		SetDiceHovered(-1L);
-		if (!IsFocusListenerOwnedByBattleMain(currentNavigationFocusListener) || !(currentNavigationFocusListener.GroupName == "Group1"))
+		if (currentNavigationFocusListener == null)
 		{
-			return;
+			EnsureGamepadDiceFocusIfMissing();
 		}
-		DiceGameMatchModel? currentMatch = DiceGameMatchController.Instance.GetCurrentMatch();
-		if (currentMatch != null && currentMatch.Fsm.DicePhase == DiceGameDicePhase.Selecting)
+		else
 		{
-			UUIItem val = FindPreferredVisibleDieLabel()?.GetNavigationFocusUiItem();
-			if (val != null && ((UnrealObject)val).IsValid())
+			if (!IsFocusListenerOwnedByBattleMain(currentNavigationFocusListener) || !(currentNavigationFocusListener.GroupName == "Group1"))
 			{
-				UiNavigationNewController.Instance.SetNavigationFocusForView(val, checkDirty: true);
+				return;
+			}
+			DiceGameMatchModel? currentMatch = DiceGameMatchController.Instance.GetCurrentMatch();
+			if (currentMatch != null && currentMatch.Fsm.DicePhase == DiceGameDicePhase.Selecting && !UiNavigationGlobalData.IsBlockNavigation)
+			{
+				UUIItem val = FindPreferredVisibleDieLabel()?.GetNavigationFocusUiItem();
+				if (val != null && ((UnrealObject)val).IsValid())
+				{
+					UiNavigationViewManager.Instance.SetNavigationFocusForView(val, checkDirty: true);
+				}
 			}
 		}
 	}
@@ -5759,19 +5834,19 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		return item;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayWeatherAnimAsync_003Ed__200))]
+	[AsyncStateMachine(typeof(_003CPlayWeatherAnimAsync_003Ed__202))]
 	internal UniTask PlayWeatherAnimAsync(string sequenceName, float playRate)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayWeatherAnimAsync_003Ed__200 obj = default;
+		_003CPlayWeatherAnimAsync_003Ed__202 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sequenceName = sequenceName;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayWeatherAnimAsync_003Ed__200>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayWeatherAnimAsync_003Ed__202>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5785,7 +5860,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayParticleFlightAsync_003Ed__202))]
+	[AsyncStateMachine(typeof(_003CPlayParticleFlightAsync_003Ed__204))]
 	private UniTask<bool> PlayParticleFlightAsync(UUIItem? particleItem, FVector2D startCanvasPosition, FVector2D endCanvasPosition, UCurveFloat? curveX, UCurveFloat? curveY, Func<bool> isPlaybackValid, CancellationToken cancellationToken, float? playRate = null, string? flightAudioEvent = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -5795,7 +5870,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayParticleFlightAsync_003Ed__202 obj = default;
+		_003CPlayParticleFlightAsync_003Ed__204 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.particleItem = particleItem;
@@ -5808,7 +5883,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		obj.playRate = playRate;
 		obj.flightAudioEvent = flightAudioEvent;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayParticleFlightAsync_003Ed__202>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayParticleFlightAsync_003Ed__204>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5895,46 +5970,46 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshTrialTaskAsync_003Ed__207))]
+	[AsyncStateMachine(typeof(_003CRefreshTrialTaskAsync_003Ed__209))]
 	internal UniTask RefreshTrialTaskAsync(DiceGameBadgeTrialTaskInfo trialTaskInfo, CancellationToken cancellationToken)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshTrialTaskAsync_003Ed__207 obj = default;
+		_003CRefreshTrialTaskAsync_003Ed__209 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.trialTaskInfo = trialTaskInfo;
 		obj.cancellationToken = cancellationToken;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshTrialTaskAsync_003Ed__207>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshTrialTaskAsync_003Ed__209>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCompleteTrialTaskAsync_003Ed__208))]
+	[AsyncStateMachine(typeof(_003CCompleteTrialTaskAsync_003Ed__210))]
 	internal UniTask CompleteTrialTaskAsync(int starIndex, CancellationToken cancellationToken, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCompleteTrialTaskAsync_003Ed__208 obj = default;
+		_003CCompleteTrialTaskAsync_003Ed__210 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.starIndex = starIndex;
 		obj.cancellationToken = cancellationToken;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCompleteTrialTaskAsync_003Ed__208>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCompleteTrialTaskAsync_003Ed__210>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFinishTrialMarkAsync_003Ed__209))]
+	[AsyncStateMachine(typeof(_003CFinishTrialMarkAsync_003Ed__211))]
 	internal UniTask FinishTrialMarkAsync(DiceGameBadgeDataComponent badge, bool allStarsActive, CancellationToken cancellationToken, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CFinishTrialMarkAsync_003Ed__209 obj = default;
+		_003CFinishTrialMarkAsync_003Ed__211 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.badge = badge;
@@ -5942,7 +6017,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		obj.cancellationToken = cancellationToken;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFinishTrialMarkAsync_003Ed__209>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFinishTrialMarkAsync_003Ed__211>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5955,19 +6030,19 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		RulesNoticeCurve = ResourceSystem.Instance.Load<UCurveFloat>(UiResourceConfig.Instance.GetResourcePath("DiceGameCurve_RulesNotice"), "js_undefined");
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayBankBonusAsync_003Ed__211))]
+	[AsyncStateMachine(typeof(_003CPlayBankBonusAsync_003Ed__213))]
 	internal UniTask PlayBankBonusAsync(int bankBonusPercent, CancellationToken cancellationToken)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayBankBonusAsync_003Ed__211 obj = default;
+		_003CPlayBankBonusAsync_003Ed__213 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.bankBonusPercent = bankBonusPercent;
 		obj.cancellationToken = cancellationToken;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayBankBonusAsync_003Ed__211>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayBankBonusAsync_003Ed__213>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5986,7 +6061,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		return GetCanvasPosition(scorePanel.GetScoreNumberItem());
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayAttackScoreFlightAsync_003Ed__214))]
+	[AsyncStateMachine(typeof(_003CPlayAttackScoreFlightAsync_003Ed__216))]
 	internal UniTask PlayAttackScoreFlightAsync(bool self, FVector2D startCanvasPosition, DiceGamePlayerViewComponent attackerView, CancellationToken cancellationToken)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -5994,7 +6069,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayAttackScoreFlightAsync_003Ed__214 obj = default;
+		_003CPlayAttackScoreFlightAsync_003Ed__216 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.self = self;
@@ -6002,57 +6077,57 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		obj.attackerView = attackerView;
 		obj.cancellationToken = cancellationToken;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayAttackScoreFlightAsync_003Ed__214>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayAttackScoreFlightAsync_003Ed__216>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseAndResetScorePanelAsync_003Ed__215))]
+	[AsyncStateMachine(typeof(_003CCloseAndResetScorePanelAsync_003Ed__217))]
 	private static UniTask CloseAndResetScorePanelAsync(DiceGameScorePanel scorePanel, CancellationToken cancellationToken, float playRate)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseAndResetScorePanelAsync_003Ed__215 obj = default;
+		_003CCloseAndResetScorePanelAsync_003Ed__217 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.scorePanel = scorePanel;
 		obj.cancellationToken = cancellationToken;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseAndResetScorePanelAsync_003Ed__215>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseAndResetScorePanelAsync_003Ed__217>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayDamageFlightAsync_003Ed__216))]
+	[AsyncStateMachine(typeof(_003CPlayDamageFlightAsync_003Ed__218))]
 	internal UniTask PlayDamageFlightAsync(DiceGameEntityViewComponent sourceView, DiceGamePlayerViewComponent targetView, CancellationToken cancellationToken)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayDamageFlightAsync_003Ed__216 obj = default;
+		_003CPlayDamageFlightAsync_003Ed__218 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sourceView = sourceView;
 		obj.targetView = targetView;
 		obj.cancellationToken = cancellationToken;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayDamageFlightAsync_003Ed__216>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayDamageFlightAsync_003Ed__218>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayRulesChangeNoticeAsync_003Ed__217))]
+	[AsyncStateMachine(typeof(_003CPlayRulesChangeNoticeAsync_003Ed__219))]
 	internal UniTask<bool> PlayRulesChangeNoticeAsync(DiceGameEntityViewComponent sourceView, CancellationToken cancellationToken, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayRulesChangeNoticeAsync_003Ed__217 obj = default;
+		_003CPlayRulesChangeNoticeAsync_003Ed__219 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.sourceView = sourceView;
 		obj.cancellationToken = cancellationToken;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayRulesChangeNoticeAsync_003Ed__217>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayRulesChangeNoticeAsync_003Ed__219>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6143,19 +6218,19 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		return LastDieCameraHandle != null;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitLastDieZoomInFinishedAsync_003Ed__240))]
+	[AsyncStateMachine(typeof(_003CWaitLastDieZoomInFinishedAsync_003Ed__242))]
 	internal UniTask WaitLastDieZoomInFinishedAsync(CancellationToken ct, float speedRate = 1f)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitLastDieZoomInFinishedAsync_003Ed__240 obj = default;
+		_003CWaitLastDieZoomInFinishedAsync_003Ed__242 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj.speedRate = speedRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitLastDieZoomInFinishedAsync_003Ed__240>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitLastDieZoomInFinishedAsync_003Ed__242>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6247,19 +6322,19 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitLastDieZoomOutFinishedAsync_003Ed__245))]
+	[AsyncStateMachine(typeof(_003CWaitLastDieZoomOutFinishedAsync_003Ed__247))]
 	internal UniTask WaitLastDieZoomOutFinishedAsync(CancellationToken ct, float speedRate = 1f)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitLastDieZoomOutFinishedAsync_003Ed__245 obj = default;
+		_003CWaitLastDieZoomOutFinishedAsync_003Ed__247 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj.speedRate = speedRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitLastDieZoomOutFinishedAsync_003Ed__245>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitLastDieZoomOutFinishedAsync_003Ed__247>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

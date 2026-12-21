@@ -142,20 +142,18 @@ public class MechaSyncLevelLastItem : UiPanelBase
 		}
 	}
 
-	public bool RefreshTimeLock()
+	public void RefreshTimeLock()
 	{
-		if (!TimeLocked)
+		if (TimeLocked)
 		{
-			return false;
+			if (MechaSyncUtil.GetLevelUnlockRemainTime(LevelInfo) > 0.0)
+			{
+				RefreshLockTime();
+				return;
+			}
+			RefreshState();
+			RefreshRedDot();
 		}
-		if (MechaSyncUtil.GetLevelUnlockRemainTime(LevelInfo) > 0.0)
-		{
-			RefreshLockTime();
-			return false;
-		}
-		RefreshState();
-		RefreshRedDot();
-		return true;
 	}
 
 	private void RefreshRedDot()

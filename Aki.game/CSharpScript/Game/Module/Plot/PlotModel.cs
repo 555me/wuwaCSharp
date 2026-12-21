@@ -624,10 +624,10 @@ public class PlotModel : ModelBase
 		}
 	}
 
-	public void ApplyPlotConfig(bool delayBlendInDialogueCamera = false)
+	public void ApplyPlotConfig(bool delayBlendInDialogueCamera = false, bool seamless = false)
 	{
 		StopMainCharacterSkill();
-		StopMainCharacterMovement();
+		StopMainCharacterMovement(PlotConfig.PlotLevel, seamless);
 		SetupTimeOfDay();
 		SetupSequenceCamera(delayBlendInDialogueCamera);
 		SetupInput();
@@ -767,9 +767,10 @@ public class PlotModel : ModelBase
 		}
 	}
 
-	private void StopMainCharacterMovement()
+	public void StopMainCharacterMovement(EPlotLevel? plotLevel, bool seamless)
 	{
-		if (PlotConfig.PlotLevel != EPlotLevel.LevelC)
+		bool flag = (plotLevel == EPlotLevel.LevelA || plotLevel == EPlotLevel.LevelB) && !seamless;
+		if (plotLevel != EPlotLevel.LevelC && !flag)
 		{
 			return;
 		}

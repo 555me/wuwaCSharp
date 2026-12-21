@@ -57,7 +57,17 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 
 	public Vector2D? TweenTarget => TweenTargetInner;
 
-	public bool IsDragMoveDisabled => IsDragDisabled;
+	public bool IsDragMoveDisabled
+	{
+		get
+		{
+			if (!IsDragDisabled)
+			{
+				return IsScaleFocusTweening;
+			}
+			return true;
+		}
+	}
 
 	public float MapScale => WorldMapModel.Instance.MapScale;
 
@@ -271,18 +281,19 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 
 	public void PushMapByUiPosition(Vector uiPosition, bool bUseTween = true, EClampType clampType = EClampType.ClampToDangerousArea)
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
 		if (UiParams == null)
 		{
 			Log.Instance.Error((ELogModule)59, (ELogAuthor)19, "请于根节点挂KuroWorldMapUIParams组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
+		KillPositionTweener();
 		double x = uiPosition.X;
 		double y = uiPosition.Y;
 		FVector2D anchorOffset = WorldMapUiComponent.Map.GetRootItem().GetAnchorOffset();
@@ -308,8 +319,8 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
 		WorldMapUiEntity worldMapUiComponent = WorldMapUiComponent;
 		if (UiParams != null && worldMapUiComponent != null)
 		{
@@ -320,7 +331,6 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 			ScaleFocusFromPosition = Vector2D.Create(uiPosition.X * (double)mapScale + (double)anchorOffset.X, uiPosition.Y * (double)mapScale + (double)anchorOffset.Y);
 			ScaleFocusTargetUi = Vector2D.Create(uiPosition.X, uiPosition.Y);
 			IsScaleFocusTweening = true;
-			IsDragDisabled = true;
 			if (!scaleComponent.TweenMapScale(targetScale, tweenTime ?? UiParams.TweenTime, tweenEase ?? UiParams.TweenTypeEase, OnScaleFocusFrame, OnScaleFocusTweenComplete))
 			{
 				ClearScaleFocusState();
@@ -357,7 +367,6 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 	private void ClearScaleFocusState()
 	{
 		IsScaleFocusTweening = false;
-		IsDragDisabled = false;
 		ScaleFocusFromPosition = null;
 		ScaleFocusTargetUi = null;
 	}
@@ -598,7 +607,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 
 	private void OnPointerDown()
 	{
-		if (!IsDragDisabled)
+		if (!IsDragMoveDisabled)
 		{
 			KillPositionTweener(callComplete: true);
 		}
@@ -610,7 +619,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 
 	private void OnPointerDrag(Vector2D delta)
 	{
-		if (!IsDragDisabled)
+		if (!IsDragMoveDisabled)
 		{
 			MoveByDelta(delta);
 		}

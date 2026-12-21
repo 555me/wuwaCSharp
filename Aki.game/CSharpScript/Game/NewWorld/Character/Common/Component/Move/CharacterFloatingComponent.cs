@@ -56,6 +56,8 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 
 	public float WaterDist;
 
+	private bool InBattleBubble;
+
 	public FFindFloorResult? CurrentFloor;
 
 	public UPrimitiveComponent? CurrentBase;
@@ -127,6 +129,8 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 	private ITagTask? FloatingMoveModeListener;
 
 	private ITagTask? FloatingSprintListener;
+
+	private ITagTask? BattleBubbleListener;
 
 	public override Type[] Dependencies => new Type[1] { typeof(CharacterMoveComponent) };
 
@@ -252,6 +256,9 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 	protected override bool OnEnd()
 	{
 		FloatingConfigHolder = null;
+		BattleBubbleListener?.EndTask();
+		BattleBubbleListener = null;
+		InBattleBubble = false;
 		CharacterActorComponent? actorComp = ActorComp;
 		if (actorComp == null || !actorComp.IsAutonomousProxy)
 		{
@@ -903,6 +910,11 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 
 	private void DetectWaterDist()
 	{
+		if (InBattleBubble)
+		{
+			WaterDist = 1E+09f;
+			return;
+		}
 		float heightDetect = Math.Max(550f, Config.CloseToGroundHeight);
 		float heightAboveWater = MoveComp.GetHeightAboveWater(heightDetect);
 		WaterDist = heightAboveWater;
@@ -1022,6 +1034,11 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		TempInputDirection.Reset();
 	}
 
+	private void OnBattleBubbleTagChanged(int tagId, bool tagExists)
+	{
+		InBattleBubble = tagExists;
+	}
+
 	private void AddFloatingStateListener()
 	{
 		FloatingEnableListener = TagComp?.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.悬浮"], (int _, bool tagExists) =>
@@ -1043,6 +1060,8 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		{
 			IsSprintMove = tagExists;
 		});
+		int value = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.水下战斗区域开启.处于区域内部"];
+		BattleBubbleListener = TagComp?.ListenForTagAddOrRemove(value, OnBattleBubbleTagChanged);
 	}
 
 	private void RegisterFloatingConfig()
@@ -1173,6 +1192,7 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		HasFloatingMoveInput = characterFloatingComponent.HasFloatingMoveInput;
 		IsOnWater = characterFloatingComponent.IsOnWater;
 		WaterDist = characterFloatingComponent.WaterDist;
+		InBattleBubble = characterFloatingComponent.InBattleBubble;
 		if ((UnrealScriptStructProxy)(object)characterFloatingComponent.CurrentFloor == (UnrealScriptStructProxy)null)
 		{
 			CurrentFloor = null;
@@ -1335,6 +1355,14 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 			FloatingSprintListener = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FloatingSprintListener), "FloatingSprintListener"))
+		{
+			return false;
+		}
+		if (characterFloatingComponent.BattleBubbleListener == null)
+		{
+			BattleBubbleListener = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BattleBubbleListener), "BattleBubbleListener"))
 		{
 			return false;
 		}

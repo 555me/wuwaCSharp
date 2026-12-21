@@ -336,7 +336,7 @@ public class AdvanceNoticeRootView : UiViewBase
 
 	private void OnSwitchSubTab(int subTabIndex)
 	{
-		if (TabViewComponent.GetTabViewByTabKey(ViewModel.CurrentTabView) is AdvanceNoticeTabViewBase advanceNoticeTabViewBase)
+		if (TabViewComponent.GetTabViewByTabKey(ViewModel.CurrentTabView) is AdvanceNoticeTabViewBase { IsCreateOrCreating: false, IsStarting: false } advanceNoticeTabViewBase)
 		{
 			advanceNoticeTabViewBase.OnSwitchSubTab(subTabIndex);
 		}
@@ -420,6 +420,11 @@ public class AdvanceNoticeRootView : UiViewBase
 		{
 			TabComponent.Destroy();
 			TabComponent = null;
+		}
+		if (TabViewComponent != null)
+		{
+			TabViewComponent.DestroyTabViewComponent();
+			TabViewComponent = null;
 		}
 	}
 }

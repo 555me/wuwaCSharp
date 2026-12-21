@@ -553,12 +553,12 @@ public class SceneTeamController : ControllerBase
 		//IL_0385: Unknown result type (might be due to invalid IL or missing references)
 		//IL_038c: Expected Obj, but got Unknown
 		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0473: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047a: Expected Obj, but got Unknown
-		//IL_047a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0481: Expected Obj, but got Unknown
-		//IL_0481: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0488: Expected Obj, but got Unknown
+		//IL_0492: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0499: Expected Obj, but got Unknown
+		//IL_0499: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a0: Expected Obj, but got Unknown
+		//IL_04a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a7: Expected Obj, but got Unknown
 		bool flag = @params?.FilterSameRole ?? true;
 		bool goGownWaitSkillEnd = @params?.GoDownWaitSkillEnd == true;
 		bool forceInheritTransform = @params?.ForceInheritTransform ?? true;
@@ -657,30 +657,27 @@ public class SceneTeamController : ControllerBase
 			ETeamState? eTeamState2 = eTeamState;
 			bool onStageWithoutControl = eTeamState2 == ETeamState.OnStageWithoutControl || eTeamState2 == ETeamState.OnStageWithAi;
 			val.OnStageWithoutControl = onStageWithoutControl;
+			bool flag3 = getCurrentTeamItem != null && teamItem.IsMecha() != getCurrentTeamItem.IsMecha();
 			SceneTeamItem? getCurrentTeamItem2 = sceneTeamModel.GetCurrentTeamItem;
-			if (getCurrentTeamItem2 != null && getCurrentTeamItem2.GetCreatureDataId() == creatureDataId)
+			if (getCurrentTeamItem2 != null && getCurrentTeamItem2.GetCreatureDataId() == creatureDataId && ((((Entity)worldEntity).GetComponent<RoleTeamComponent>()?.NeedSyncTransform() ?? false) | flag3))
 			{
-				RoleTeamComponent component2 = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
-				if (component2 != null && component2.NeedSyncTransform())
+				CharacterActorComponent component2 = ((Entity)worldEntity).GetComponent<CharacterActorComponent>();
+				if (component2 != null)
 				{
-					CharacterActorComponent component3 = ((Entity)worldEntity).GetComponent<CharacterActorComponent>();
-					if (component3 != null)
-					{
-						Transform val2 = new Transform();
-						Vector val3 = new Vector();
-						Rotator val4 = new Rotator();
-						Vector actorLocationProxy = component3.ActorLocationProxy;
-						Rotator actorRotationProxy = component3.ActorRotationProxy;
-						val3.X = (float)actorLocationProxy.X;
-						val3.Y = (float)actorLocationProxy.Y;
-						val3.Z = (float)actorLocationProxy.Z;
-						val4.Pitch = actorRotationProxy.Pitch;
-						val4.Yaw = actorRotationProxy.Yaw;
-						val4.Roll = actorRotationProxy.Roll;
-						val2.Pos = val3;
-						val2.Rot = val4;
-						val.Transform = val2;
-					}
+					Transform val2 = new Transform();
+					Vector val3 = new Vector();
+					Rotator val4 = new Rotator();
+					Vector actorLocationProxy = component2.ActorLocationProxy;
+					Rotator actorRotationProxy = component2.ActorRotationProxy;
+					val3.X = (float)actorLocationProxy.X;
+					val3.Y = (float)actorLocationProxy.Y;
+					val3.Z = (float)actorLocationProxy.Z;
+					val4.Pitch = actorRotationProxy.Pitch;
+					val4.Yaw = actorRotationProxy.Yaw;
+					val4.Roll = actorRotationProxy.Roll;
+					val2.Pos = val3;
+					val2.Rot = val4;
+					val.Transform = val2;
 				}
 			}
 		}

@@ -138,11 +138,24 @@ public struct IPlayMovie : IFlatbufferObject
 		}
 	}
 
-	public byte NullMask
+	public IPlayMovieEndFadeInScreen? EndFadeInScreen
 	{
 		get
 		{
 			int num = __p.__offset(26);
+			if (num == 0)
+			{
+				return null;
+			}
+			return default(IPlayMovieEndFadeInScreen).__assign(__p.__indirect(num + __p.bb_pos), __p.bb);
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(28);
 			if (num == 0)
 			{
 				return 0;

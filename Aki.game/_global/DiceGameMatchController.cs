@@ -283,7 +283,7 @@ public class DiceGameMatchController : ControllerBase
 					{
 						DiceGameMatchModel.Instance.SettleLeaveRequested = false;
 						Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] leave instance timed out Reason={reason} Timeout={15000}", default(ReadOnlySpan<(string, object)>));
-						diceGameMatchController.ShowRequestTimeout(ConfigMultiTextLang.GetLocalTextNew("DiceGame_LeaveTimeout", (string)null) ?? string.Empty);
+						diceGameMatchController.ShowMatchErrorTip();
 						result = false;
 					}
 					else
@@ -292,7 +292,7 @@ public class DiceGameMatchController : ControllerBase
 						{
 							DiceGameMatchModel.Instance.SettleLeaveRequested = false;
 							Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "[DiceGame] leave instance failed Reason=" + reason, default(ReadOnlySpan<(string, object)>));
-							diceGameMatchController.ShowRequestTimeout(ConfigMultiTextLang.GetLocalTextNew("DiceGame_LeaveFailed", (string)null) ?? string.Empty);
+							diceGameMatchController.ShowMatchErrorTip();
 						}
 						result = flag2;
 					}
@@ -301,7 +301,7 @@ public class DiceGameMatchController : ControllerBase
 				{
 					DiceGameMatchModel.Instance.SettleLeaveRequested = false;
 					Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "[DiceGame] leave instance exception Reason=" + reason + " Error=" + ex.Message, default(ReadOnlySpan<(string, object)>));
-					diceGameMatchController.ShowRequestTimeout(ConfigMultiTextLang.GetLocalTextNew("DiceGame_LeaveFailed", (string)null) ?? string.Empty);
+					diceGameMatchController.ShowMatchErrorTip();
 					result = false;
 				}
 			}
@@ -1338,194 +1338,6 @@ public class DiceGameMatchController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CReleaseGameplayPendingAfterTimeout_003Ed__130 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public int serial;
-
-		public DiceGameMatchController _003C_003E4__this;
-
-		public int generation;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			DiceGameMatchController diceGameMatchController = _003C_003E4__this;
-			try
-			{
-				Awaiter val2;
-				if (num != 0)
-				{
-					UniTask val = UniTaskEx.Delay(10000, true, (PlayerLoopTiming)0, default(CancellationToken), false);
-					val2 = val.GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseGameplayPendingAfterTimeout_003Ed__130>(ref val2, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val2.GetResult();
-				if (serial == diceGameMatchController.GameplayRequestSerial && generation == diceGameMatchController.GetMatchVersion() && diceGameMatchController.RequestPending)
-				{
-					diceGameMatchController.GameplayRequestSerial++;
-					diceGameMatchController.RequestPending = false;
-					if (DiceGameMatchModel.Instance.QuitProgress == DiceGameQuitProgress.InFlight)
-					{
-						DiceGameMatchModel.Instance.QuitProgress = DiceGameQuitProgress.None;
-					}
-					diceGameMatchController.RefreshInput();
-					Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] gameplay request timeout Serial={serial}", default(ReadOnlySpan<(string, object)>));
-					if (DiceGameMatchModel.Instance.ActionGateClosed && !diceGameMatchController.QuitRequested)
-					{
-						diceGameMatchController.ShowSafeExit(ConfigMultiTextLang.GetLocalTextNew("DiceGame_PlaybackFailed", (string)null) ?? string.Empty);
-					}
-					diceGameMatchController.ContinueAfterRequestFailure();
-				}
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CReleaseSelectPendingAfterTimeout_003Ed__132 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public int serial;
-
-		public DiceGameMatchController _003C_003E4__this;
-
-		public int generation;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			DiceGameMatchController diceGameMatchController = _003C_003E4__this;
-			try
-			{
-				Awaiter val2;
-				if (num != 0)
-				{
-					UniTask val = UniTaskEx.Delay(10000, true, (PlayerLoopTiming)0, default(CancellationToken), false);
-					val2 = val.GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseSelectPendingAfterTimeout_003Ed__132>(ref val2, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val2.GetResult();
-				if (serial == diceGameMatchController.SelectRequestSerial && generation == diceGameMatchController.GetMatchVersion() && diceGameMatchController.RequestPending)
-				{
-					diceGameMatchController.SelectRequestSerial++;
-					diceGameMatchController.RequestPending = false;
-					diceGameMatchController.RollbackPendingSelection();
-					diceGameMatchController.RefreshInput();
-					Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] select dice request timeout Serial={serial}", default(ReadOnlySpan<(string, object)>));
-					diceGameMatchController.ShowRequestTimeout(ConfigMultiTextLang.GetLocalTextNew("DiceGame_SelectTimeout", (string)null) ?? string.Empty);
-					diceGameMatchController.ContinueAfterRequestFailure();
-				}
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
 	private struct _003CSendEmoji_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
@@ -1538,153 +1350,92 @@ public class DiceGameMatchController : ControllerBase
 
 		private int _003Cgeneration_003E5__2;
 
-		private UniTask<IMessage> _003Crequest_003E5__3;
-
-		private long _003Cstart_003E5__4;
-
-		private Awaiter _003C_003Eu__1;
-
-		private Awaiter<IMessage> _003C_003Eu__2;
+		private Awaiter<IMessage> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Expected Obj, but got Unknown
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0245: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0272: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0295: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Expected Obj, but got Unknown
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameMatchController diceGameMatchController = _003C_003E4__this;
 			bool result;
 			try
 			{
-				if ((uint)num <= 1u)
+				if (num == 0)
 				{
-					goto IL_0064;
+					goto IL_0063;
 				}
 				DiceGameMatchModel currentMatch = diceGameMatchController.GetCurrentMatch();
 				if (currentMatch != null && !diceGameMatchController.QuitRequested && diceGameMatchController.LastSettleNotify == null && !DiceGameMatchModel.Instance.EmojiPending && !(diceGameMatchController.GetEmojiCooldownRemaining() > 0f))
 				{
 					_003Cgeneration_003E5__2 = diceGameMatchController.GetMatchVersion();
 					DiceGameMatchModel.Instance.EmojiPending = true;
-					goto IL_0064;
+					goto IL_0063;
 				}
 				result = false;
 				goto end_IL_000e;
-				IL_0064:
+				IL_0063:
 				try
 				{
 					Awaiter<IMessage> val;
 					if (num != 0)
 					{
-						if (num != 1)
+						val = Net.Instance.CallAsync((ERequestMessageId)22273, (IMessage)new DiceGameMatchEmojiSendRequest
 						{
-							_003Crequest_003E5__3 = Net.Instance.CallAsync((ERequestMessageId)22273, (IMessage)new DiceGameMatchEmojiSendRequest
-							{
-								MatchId = currentMatch.MatchId,
-								EmojiId = emojiId
-							}, 10000);
-							_003Cstart_003E5__4 = Environment.TickCount64;
-							goto IL_018e;
-						}
-						val = _003C_003Eu__2;
-						_003C_003Eu__2 = default;
-						num = (_003C_003E1__state = -1);
-						goto IL_01f5;
-					}
-					Awaiter val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_0187;
-					IL_018e:
-					if ((int)_003Crequest_003E5__3.Status != 0)
-					{
-						val = _003Crequest_003E5__3.GetAwaiter();
+							MatchId = currentMatch.MatchId,
+							EmojiId = emojiId
+						}, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__2 = val;
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSendEmoji_003Ed__56>(ref val, ref this);
 							return;
 						}
-						goto IL_01f5;
-					}
-					if (_003Cgeneration_003E5__2 != diceGameMatchController.GetMatchVersion())
-					{
-						UniTaskExtensions.Forget<IMessage>(_003Crequest_003E5__3);
-						result = false;
 					}
 					else
 					{
-						if (Environment.TickCount64 - _003Cstart_003E5__4 <= 10000)
-						{
-							UniTask val3 = UniTaskEx.Delay(50, true, (PlayerLoopTiming)0, default(CancellationToken), false);
-							val2 = val3.GetAwaiter();
-							if (!val2.IsCompleted)
-							{
-								num = (_003C_003E1__state = 0);
-								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSendEmoji_003Ed__56>(ref val2, ref this);
-								return;
-							}
-							goto IL_0187;
-						}
-						UniTaskExtensions.Forget<IMessage>(_003Crequest_003E5__3);
-						Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "[DiceGame] emote request timed out", default(ReadOnlySpan<(string, object)>));
-						result = false;
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
 					}
-					goto end_IL_0064;
-					IL_0187:
-					val2.GetResult();
-					goto IL_018e;
-					IL_01f5:
 					IMessage result2 = val.GetResult();
-					DiceGameMatchEmojiSendResponse val4 = (DiceGameMatchEmojiSendResponse)(object)((result2 is DiceGameMatchEmojiSendResponse) ? result2 : null);
+					DiceGameMatchEmojiSendResponse val2 = (DiceGameMatchEmojiSendResponse)(object)((result2 is DiceGameMatchEmojiSendResponse) ? result2 : null);
 					if (_003Cgeneration_003E5__2 != diceGameMatchController.GetMatchVersion())
 					{
 						result = false;
 					}
-					else if (val4 == null)
+					else if (val2 == null)
 					{
-						Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "[DiceGame] emote request timed out", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "[DiceGame] emote request unavailable", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
-					else if ((int)val4.ErrorCode != 0)
+					else if ((int)val2.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] emote request failed code={val4.ErrorCode}", default(ReadOnlySpan<(string, object)>));
-						diceGameMatchController.ShowResponseError(val4.ErrorCode, (EResponseMessageId)19495);
+						Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] emote request failed code={val2.ErrorCode}", default(ReadOnlySpan<(string, object)>));
+						diceGameMatchController.ShowResponseError(val2.ErrorCode, (EResponseMessageId)19495);
 						result = false;
 					}
 					else
 					{
-						DiceGameMatchModel.Instance.NextEmojiTime = Environment.TickCount64 + 3000;
+						DiceGameMatchModel.Instance.NextEmojiTime = TimeUtil.Instance.GetServerTimeStamp() + 3000.0;
 						diceGameMatchController.BattleMainView?.PlayEmoteAnim(self: true, emojiId);
 						result = true;
 					}
-					end_IL_0064:;
 				}
 				finally
 				{
@@ -1780,7 +1531,7 @@ public class DiceGameMatchController : ControllerBase
 					DiceGameMatchModel.Instance.ActionGateClosed = true;
 					diceGameMatchController.RefreshInput();
 					Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] quit succeeded but settle notify timed out MatchId={matchId}", default(ReadOnlySpan<(string, object)>));
-					diceGameMatchController.ShowSafeExit(ConfigMultiTextLang.GetLocalTextNew("DiceGame_QuitSettleTimeout", (string)null) ?? string.Empty, forceLeave: true);
+					diceGameMatchController.ShowSafeExit(forceLeave: true);
 				}
 			}
 			catch (Exception exception)
@@ -1814,7 +1565,7 @@ public class DiceGameMatchController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWatchTurnResolutionAsync_003Ed__145 : IAsyncStateMachine
+	private struct _003CWatchTurnResolutionAsync_003Ed__142 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1857,7 +1608,7 @@ public class DiceGameMatchController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWatchTurnResolutionAsync_003Ed__145>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWatchTurnResolutionAsync_003Ed__142>(ref val2, ref this);
 							return;
 						}
 					}
@@ -1875,7 +1626,7 @@ public class DiceGameMatchController : ControllerBase
 						currentMatch.ActionGateClosed = true;
 						diceGameMatchController.RefreshInput();
 						Log.Instance.Error((ELogModule)202, (ELogAuthor)59, $"[DiceGame] turn resolution timed out MatchId={matchId}", default(ReadOnlySpan<(string, object)>));
-						diceGameMatchController.ShowSafeExit(ConfigMultiTextLang.GetLocalTextNew("DiceGame_TurnResolutionTimeout", (string)null) ?? string.Empty);
+						diceGameMatchController.ShowSafeExit();
 					}
 				}
 				catch (OperationCanceledException)
@@ -1958,13 +1709,13 @@ public class DiceGameMatchController : ControllerBase
 
 	private CancellationTokenSource? TurnResolutionCancellation;
 
-	private const int GameplayRequestTimeoutMs = 10000;
-
 	private const int QuitSettleTimeoutMs = 15000;
 
 	private const int TurnResolutionTimeoutMs = 15000;
 
 	private const int LeaveInstanceTimeoutMs = 15000;
+
+	private const string MATCH_ERROR_TEXT_ID = "FateDice_Activity_error01";
 
 	private const string EmptyScoreSelectionTipsTextId = "FateDice_Ingame_SettleConfirm";
 
@@ -2321,7 +2072,8 @@ public class DiceGameMatchController : ControllerBase
 
 	internal float GetEmojiCooldownRemaining()
 	{
-		return Math.Max(0f, (float)(DiceGameMatchModel.Instance.NextEmojiTime - Environment.TickCount64) / 1000f);
+		double val = DiceGameMatchModel.Instance.NextEmojiTime - TimeUtil.Instance.GetServerTimeStamp();
+		return (float)(Math.Max(0.0, val) * TimeUtil.Instance.Millisecond);
 	}
 
 	private void ResetPresentationState()
@@ -2331,7 +2083,7 @@ public class DiceGameMatchController : ControllerBase
 		LastBoardInputBlockers = -1;
 		DiceGameMatchModel.Instance.SettlementPresented = false;
 		DiceGameMatchModel.Instance.EmojiPending = false;
-		DiceGameMatchModel.Instance.NextEmojiTime = 0L;
+		DiceGameMatchModel.Instance.NextEmojiTime = 0.0;
 		DiceGameMatchModel.Instance.FailureDialogShown = false;
 	}
 
@@ -2628,7 +2380,7 @@ public class DiceGameMatchController : ControllerBase
 			RefreshInput();
 			if (!TryPresentSettlement() && !QuitRequested)
 			{
-				ShowSafeExit(ConfigMultiTextLang.GetLocalTextNew("DiceGame_InitFailed", (string)null) ?? string.Empty);
+				ShowSafeExit();
 			}
 		}
 	}
@@ -3128,19 +2880,19 @@ public class DiceGameMatchController : ControllerBase
 			BattleMainView?.RefreshFlowState();
 			if (!TryPresentSettlement() && !QuitRequested)
 			{
-				ShowSafeExit(ConfigMultiTextLang.GetLocalTextNew("DiceGame_PlaybackFailed", (string)null) ?? string.Empty);
+				ShowSafeExit();
 			}
 		}
 	}
 
-	private void ShowSafeExit(string message, bool forceLeave = false)
+	private void ShowSafeExit(bool forceLeave = false)
 	{
 		int generation;
 		if (GlobalData.GameInstance != null && !DiceGameMatchModel.Instance.FailureDialogShown && !UiManager.Instance.IsViewOpen(EUiViewName.DiceGameConfirmView))
 		{
 			DiceGameMatchModel.Instance.FailureDialogShown = true;
 			generation = GetMatchVersion();
-			DiceGameUiDialog.Confirm(ConfigMultiTextLang.GetLocalTextNew("DiceGame_BattleErrorTitle", (string)null) ?? string.Empty, message, Exit, Exit);
+			DiceGameUiDialog.Confirm(ConfigMultiTextLang.GetLocalTextNew("PrefabTextItem_1771656010_Text", (string)null) ?? string.Empty, ConfigMultiTextLang.GetLocalTextNew("FateDice_Activity_error01", (string)null) ?? string.Empty, Exit, Exit);
 		}
 		void Exit()
 		{
@@ -3163,11 +2915,11 @@ public class DiceGameMatchController : ControllerBase
 		}
 	}
 
-	private void ShowRequestTimeout(string text)
+	private void ShowMatchErrorTip()
 	{
 		if (GlobalData.GameInstance != null)
 		{
-			ScrollingTipsController.Instance.ShowTipsByText(text);
+			ScrollingTipsController.Instance.ShowTipsByTextId("FateDice_Activity_error01");
 		}
 	}
 
@@ -3445,9 +3197,9 @@ public class DiceGameMatchController : ControllerBase
 
 	private void TrySendQueuedQuit()
 	{
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Expected Obj, but got Unknown
+		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Expected Obj, but got Unknown
 		DiceGameMatchModel instance = DiceGameMatchModel.Instance;
 		if (instance.QuitProgress != DiceGameQuitProgress.Queued || RequestPending || instance.Exiting || LastSettleNotify != null)
 		{
@@ -3473,7 +3225,7 @@ public class DiceGameMatchController : ControllerBase
 		}
 		instance.QuitProgress = DiceGameQuitProgress.InFlight;
 		RequestPending = true;
-		int serial = BeginGameplayRequestTimeout();
+		int serial = ++GameplayRequestSerial;
 		Log.Instance.Info((ELogModule)202, (ELogAuthor)44, $"[DiceGame] quit request sent MatchId={matchId}", default(ReadOnlySpan<(string, object)>));
 		DiceGameMatchQuitRequest val = new DiceGameMatchQuitRequest
 		{
@@ -3490,7 +3242,7 @@ public class DiceGameMatchController : ControllerBase
 			{
 				HandleGameplayRequestUnavailable(serial, isQuit: true);
 			}
-		}), 10000);
+		}), 0);
 	}
 
 	private void HandleQuitResponse(DiceGameMatchQuitResponse resp, int serial, long matchId)
@@ -3498,7 +3250,7 @@ public class DiceGameMatchController : ControllerBase
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
 		if (serial != GameplayRequestSerial)
 		{
 			return;
@@ -3515,7 +3267,7 @@ public class DiceGameMatchController : ControllerBase
 			TryPresentSettlement();
 			if (DiceGameMatchModel.Instance.ActionGateClosed)
 			{
-				ShowSafeExit(ConfigMultiTextLang.GetLocalTextNew("DiceGame_QuitFailed", (string)null) ?? string.Empty);
+				ShowSafeExit();
 			}
 			return;
 		}
@@ -3697,9 +3449,9 @@ public class DiceGameMatchController : ControllerBase
 
 	private void SendRollRequest()
 	{
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Expected Obj, but got Unknown
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Expected Obj, but got Unknown
 		DiceGameMatchModel? currentMatch = GetCurrentMatch();
 		long? num;
 		if (currentMatch == null)
@@ -3719,7 +3471,7 @@ public class DiceGameMatchController : ControllerBase
 			BattleMainView?.RefreshFlowState();
 			return;
 		}
-		int serial = BeginGameplayRequestTimeout();
+		int serial = ++GameplayRequestSerial;
 		DiceGameMatchRollRequest val = new DiceGameMatchRollRequest
 		{
 			MatchId = value.Value
@@ -3736,7 +3488,7 @@ public class DiceGameMatchController : ControllerBase
 			{
 				HandleGameplayRequestUnavailable(serial, isQuit: false);
 			}
-		}), 10000);
+		}), 0);
 	}
 
 	internal DiceGameMatchSelectDiceRequest BuildSelectDiceRequest(long matchId, IReadOnlyList<int> diceEntityIncIds)
@@ -3771,7 +3523,6 @@ public class DiceGameMatchController : ControllerBase
 
 	private void SendSelectDiceRequest(IReadOnlyList<int> diceEntityIncIds, IReadOnlyList<int> rollbackSnapshot)
 	{
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		DiceGameMatchModel? currentMatch = GetCurrentMatch();
 		long? num;
 		if (currentMatch == null)
@@ -3796,7 +3547,6 @@ public class DiceGameMatchController : ControllerBase
 		instance.PendingSelectionRollback = new List<int>(rollbackSnapshot);
 		RequestPending = true;
 		int serial = ++SelectRequestSerial;
-		UniTaskExtensions.Forget(ReleaseSelectPendingAfterTimeout(serial, GetMatchVersion()));
 		DiceGameMatchSelectDiceRequest val = BuildSelectDiceRequest(value.Value, diceEntityIncIds);
 		Log.Instance.Info((ELogModule)202, (ELogAuthor)44, $"[DiceGame] select dice request sent MatchId={value} Count={diceEntityIncIds.Count} Gen={GetMatchVersion()}", default(ReadOnlySpan<(string, object)>));
 		Net.Instance.Call((ERequestMessageId)29308, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
@@ -3810,7 +3560,7 @@ public class DiceGameMatchController : ControllerBase
 			{
 				HandleSelectRequestUnavailable(serial);
 			}
-		}), 10000);
+		}), 0);
 	}
 
 	private void HandleSelectDiceResponse(DiceGameMatchSelectDiceResponse resp, int serial)
@@ -3837,14 +3587,6 @@ public class DiceGameMatchController : ControllerBase
 		}
 	}
 
-	private int BeginGameplayRequestTimeout()
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		int num = ++GameplayRequestSerial;
-		UniTaskExtensions.Forget(ReleaseGameplayPendingAfterTimeout(num, GetMatchVersion()));
-		return num;
-	}
-
 	private void HandleGameplayRequestUnavailable(int serial, bool isQuit)
 	{
 		if (serial == GameplayRequestSerial)
@@ -3863,26 +3605,10 @@ public class DiceGameMatchController : ControllerBase
 			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] {(isQuit ? "quit" : "gameplay")} request unavailable Serial={serial}", default(ReadOnlySpan<(string, object)>));
 			if (isQuit && DiceGameMatchModel.Instance.ActionGateClosed)
 			{
-				ShowSafeExit(ConfigMultiTextLang.GetLocalTextNew("DiceGame_QuitFailed", (string)null) ?? string.Empty);
+				ShowSafeExit();
 			}
 			ContinueAfterRequestFailure();
 		}
-	}
-
-	[AsyncStateMachine(typeof(_003CReleaseGameplayPendingAfterTimeout_003Ed__130))]
-	private UniTask ReleaseGameplayPendingAfterTimeout(int serial, int generation)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CReleaseGameplayPendingAfterTimeout_003Ed__130 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.serial = serial;
-		obj.generation = generation;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CReleaseGameplayPendingAfterTimeout_003Ed__130>(ref obj);
-		return obj._003C_003Et__builder.Task;
 	}
 
 	private void HandleSelectRequestUnavailable(int serial)
@@ -3894,25 +3620,9 @@ public class DiceGameMatchController : ControllerBase
 			RollbackPendingSelection();
 			RefreshInput();
 			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[DiceGame] select dice request unavailable Serial={serial}", default(ReadOnlySpan<(string, object)>));
-			ShowRequestTimeout(ConfigMultiTextLang.GetLocalTextNew("DiceGame_SelectTimeout", (string)null) ?? string.Empty);
+			ShowMatchErrorTip();
 			ContinueAfterRequestFailure();
 		}
-	}
-
-	[AsyncStateMachine(typeof(_003CReleaseSelectPendingAfterTimeout_003Ed__132))]
-	private UniTask ReleaseSelectPendingAfterTimeout(int serial, int generation)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CReleaseSelectPendingAfterTimeout_003Ed__132 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.serial = serial;
-		obj.generation = generation;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CReleaseSelectPendingAfterTimeout_003Ed__132>(ref obj);
-		return obj._003C_003Et__builder.Task;
 	}
 
 	private void ContinueAfterRequestFailure()
@@ -4023,7 +3733,7 @@ public class DiceGameMatchController : ControllerBase
 			RefreshInput();
 			return;
 		}
-		int serial = BeginGameplayRequestTimeout();
+		int serial = ++GameplayRequestSerial;
 		DiceGameMatchDecideRequest val = BuildDecideRequest(value.Value, readOnlyList, continueRoll);
 		Log.Instance.Info((ELogModule)202, (ELogAuthor)44, $"[DiceGame] decide request sent MatchId={value} Continue={continueRoll} IncIds={val.DiceUnitIncIds.Count} Gen={GetMatchVersion()}", default(ReadOnlySpan<(string, object)>));
 		Net.Instance.Call((ERequestMessageId)20453, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
@@ -4037,7 +3747,7 @@ public class DiceGameMatchController : ControllerBase
 			{
 				HandleGameplayRequestUnavailable(serial, isQuit: false);
 			}
-		}), 10000);
+		}), 0);
 	}
 
 	private void HandleRollResponse(DiceGameMatchRollResponse resp, int serial)
@@ -4121,20 +3831,20 @@ public class DiceGameMatchController : ControllerBase
 		turnResolutionCancellation?.Cancel();
 	}
 
-	[AsyncStateMachine(typeof(_003CWatchTurnResolutionAsync_003Ed__145))]
+	[AsyncStateMachine(typeof(_003CWatchTurnResolutionAsync_003Ed__142))]
 	private UniTask WatchTurnResolutionAsync(int generation, long matchId, CancellationTokenSource cancellation)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CWatchTurnResolutionAsync_003Ed__145 obj = default;
+		_003CWatchTurnResolutionAsync_003Ed__142 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.generation = generation;
 		obj.matchId = matchId;
 		obj.cancellation = cancellation;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWatchTurnResolutionAsync_003Ed__145>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWatchTurnResolutionAsync_003Ed__142>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

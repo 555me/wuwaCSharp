@@ -135,8 +135,8 @@ public class ActivityTurntableController : ActivityControllerBase
 
 	public static void ShowTurntableItemObtain(List<TItem> itemList, Action? onCloseCallback = null)
 	{
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 		if (itemList.Count == 0)
 		{
 			return;

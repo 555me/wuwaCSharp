@@ -581,7 +581,11 @@ public class DangoBrawlRoundSettleView : UiViewBase
 
 	private void SetUiBlurEnabled(bool enabled)
 	{
-		UiBlur?.SetEnableUiBlur(enabled);
+		if (UiBlur != null)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			RefreshUiBlurBehaviour();
+		}
 	}
 
 	private void OnClickBtnHide()

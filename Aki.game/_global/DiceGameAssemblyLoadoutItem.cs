@@ -196,8 +196,8 @@ internal sealed class DiceGameAssemblyLoadoutItem : DiceGameEntryGrid<DiceGameAs
 	public override void Refresh(DiceGameAssemblyLoadoutData data, bool isSelected, int gridIndex)
 	{
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		bool flag = data.Loadout != null;
 		UUIItem? item = GetItem(1);

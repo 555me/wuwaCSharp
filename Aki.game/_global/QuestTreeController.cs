@@ -35,15 +35,15 @@ public class QuestTreeController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuestTreeController questTreeController = _003C_003E4__this;
 			try
@@ -54,7 +54,7 @@ public class QuestTreeController : ControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00bb;
+					goto IL_00c5;
 				}
 				UiLayer.Instance.SetShowMaskLayer("QuestNodeGoto", show: true);
 				questTreeController.CloseNodeDetailView();
@@ -70,11 +70,11 @@ public class QuestTreeController : ControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJumpToQuestOutOfThisChapter_003Ed__16>(ref val, ref this);
 						return;
 					}
-					goto IL_00bb;
+					goto IL_00c5;
 				}
 				UiLayer.Instance.SetShowMaskLayer("QuestNodeGoto", show: false);
 				goto end_IL_000e;
-				IL_00bb:
+				IL_00c5:
 				val.GetResult();
 				QuestTreeModel.Instance.ViewModelChapter.SelectData(node);
 				UiLayer.Instance.SetShowMaskLayer("QuestNodeGoto", show: false);

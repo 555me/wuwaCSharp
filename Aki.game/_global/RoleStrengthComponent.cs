@@ -205,11 +205,12 @@ public class RoleStrengthComponent : EntityComponent, IStaticVariableResetter
 					CheckDrowning();
 				}
 			}
+			if (!flag2)
+			{
+				return;
+			}
 		}
-		else
-		{
-			NewMoveStateStrengthDecrease(newState);
-		}
+		NewMoveStateStrengthDecrease(newState);
 	}
 
 	private void SwimStrengthChangeHandler(long newBuff)

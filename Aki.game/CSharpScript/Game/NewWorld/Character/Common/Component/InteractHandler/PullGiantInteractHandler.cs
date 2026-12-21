@@ -40,7 +40,11 @@ public class PullGiantInteractHandler : ManipulateInteractHandlerBase
 				RemoveInteractBuffImmediate();
 			}), 200f, (Stat)null, (string)null, true, 1f);
 		}
-		Context.SelectedTargetInternal?.TryChangeManipulateInteractPointState(SceneItemExploreInteractComponent.EManipulateInteractPointState.Normal);
+		SceneItemExploreInteractComponent? selectedTargetInternal = Context.SelectedTargetInternal;
+		if (selectedTargetInternal != null && ((EntityComponent)selectedTargetInternal).Valid)
+		{
+			Context.SelectedTargetInternal.TryChangeManipulateInteractPointState(SceneItemExploreInteractComponent.EManipulateInteractPointState.Normal);
+		}
 		Context.RequestInteractAction();
 	}
 }

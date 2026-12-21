@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.Config;
@@ -62,24 +61,11 @@ public struct PhonographMusic : IFlatbufferObject
 		}
 	}
 
-	public int AlbumLength
-	{
-		get
-		{
-			int num = __p.__offset(12);
-			if (num == 0)
-			{
-				return 0;
-			}
-			return __p.__vector_len(num);
-		}
-	}
-
 	public bool Lock
 	{
 		get
 		{
-			int num = __p.__offset(14);
+			int num = __p.__offset(12);
 			if (num == 0)
 			{
 				return true;
@@ -92,7 +78,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(16);
+			int num = __p.__offset(14);
 			if (num == 0)
 			{
 				return null;
@@ -105,7 +91,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(18);
+			int num = __p.__offset(16);
 			if (num == 0)
 			{
 				return null;
@@ -118,7 +104,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(20);
+			int num = __p.__offset(18);
 			if (num == 0)
 			{
 				return null;
@@ -165,67 +151,33 @@ public struct PhonographMusic : IFlatbufferObject
 		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
 	}
 
-	public int Album(int j)
-	{
-		int num = __p.__offset(12);
-		if (num == 0)
-		{
-			return 0;
-		}
-		return __p.bb.GetInt(__p.__vector(num) + j * 4);
-	}
-
-	public Span<int> GetAlbumBytes()
-	{
-		return __p.__vector_as_span<int>(12, 4);
-	}
-
-	public int[] GetAlbumArray()
-	{
-		return __p.__vector_as_array<int>(12) ?? Array.Empty<int>();
-	}
-
 	public Span<byte> GetTitleBytes()
 	{
-		return __p.__vector_as_span<byte>(16, 1);
+		return __p.__vector_as_span<byte>(14, 1);
 	}
 
 	public byte[] GetTitleArray()
 	{
-		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetDescBytes()
 	{
-		return __p.__vector_as_span<byte>(18, 1);
+		return __p.__vector_as_span<byte>(16, 1);
 	}
 
 	public byte[] GetDescArray()
 	{
-		return __p.__vector_as_array<byte>(18) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetUnlockConditionTextBytes()
 	{
-		return __p.__vector_as_span<byte>(20, 1);
+		return __p.__vector_as_span<byte>(18, 1);
 	}
 
 	public byte[] GetUnlockConditionTextArray()
 	{
-		return __p.__vector_as_array<byte>(20) ?? Array.Empty<byte>();
-	}
-
-	public int[] Album()
-	{
-		return GetAlbumArray();
-	}
-
-	public IEnumerable<int> AlbumIter()
-	{
-		int length = AlbumLength;
-		for (int i = 0; i < length; i++)
-		{
-			yield return Album(i);
-		}
+		return __p.__vector_as_array<byte>(18) ?? Array.Empty<byte>();
 	}
 }

@@ -46,22 +46,6 @@ public class ISubScreenModeInit : ISubScreenModeConfig
 		}
 	}
 
-	public virtual bool? EnableExtraStreamingSource
-	{
-		get
-		{
-			if (FbInstance != null)
-			{
-				return FbInstance.EnableExtraStreamingSource;
-			}
-			return PocoInterface?.EnableExtraStreamingSource;
-		}
-		set
-		{
-			GetOrCreatePoco().EnableExtraStreamingSource = value;
-		}
-	}
-
 	public virtual int? StreamingSourcePosEntityId
 	{
 		get
@@ -117,7 +101,6 @@ public class ISubScreenModeInit : ISubScreenModeConfig
 		{
 			Type = Type,
 			InitConfigs = InitConfigs,
-			EnableExtraStreamingSource = EnableExtraStreamingSource,
 			StreamingSourcePosEntityId = StreamingSourcePosEntityId
 		};
 	}

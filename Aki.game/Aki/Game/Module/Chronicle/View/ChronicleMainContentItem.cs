@@ -108,17 +108,21 @@ public class ChronicleMainContentItem : GridProxyAbstract<ChronicleContentData>
 			}
 			return;
 		}
-		int? contentCompletedCount = instance.GetContentCompletedCount(data.ZoneId, data.ContentType);
-		int? num = data.ContentType switch
+		int? num = instance.GetContentCompletedCount(data.ZoneId, data.ContentType);
+		if (data.ContentType == EChronicleContentType.Enemy && GameModeModel.Instance.IsMulti)
+		{
+			num = null;
+		}
+		int? num2 = data.ContentType switch
 		{
 			EChronicleContentType.Branch => instance.GetVisibleBranchGroupCount(data.ZoneId), 
 			EChronicleContentType.FunFact => instance.GetVisibleFunFactCount(data.ZoneId), 
 			_ => data.TotalCount, 
 		};
-		((UUIItem)text).SetUIActive(contentCompletedCount.HasValue && num.HasValue);
-		if (contentCompletedCount.HasValue && num.HasValue)
+		((UUIItem)text).SetUIActive(num.HasValue && num2.HasValue);
+		if (num.HasValue && num2.HasValue)
 		{
-			text.SetText($"<color=#e1d09d>{contentCompletedCount.Value}</color><color=#a7a7a7>/{num.Value}</color>", true);
+			text.SetText($"<color=#e1d09d>{num.Value}</color><color=#a7a7a7>/{num2.Value}</color>", true);
 		}
 	}
 }

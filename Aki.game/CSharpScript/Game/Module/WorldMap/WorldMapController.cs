@@ -571,6 +571,7 @@ public class WorldMapController : UiControllerBase
 	{
 		if (UiManager.Instance.IsViewShow(EUiViewName.WorldMapView))
 		{
+			EventSystem.Instance.Emit(EEventName.OpenExtraUiFromMap, panelName, param);
 			EventSystem.Instance.Emit(EEventName.WorldMapNavigate, new NavigateMark
 			{
 				MarkId = mapOpenParam.MarkId.Value,
@@ -578,7 +579,6 @@ public class WorldMapController : UiControllerBase
 				Focal = false,
 				FocusTween = false
 			});
-			EventSystem.Instance.Emit(EEventName.OpenExtraUiFromMap, panelName, param);
 		}
 		else
 		{

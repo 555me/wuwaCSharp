@@ -249,10 +249,10 @@ public class GameSettingsDeviceRender : Singleton
 	public void InitializeBaseInfo()
 	{
 		//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0559: Unknown result type (might be due to invalid IL or missing references)
-		//IL_055f: Expected I4, but got Unknown
-		//IL_07c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0568: Unknown result type (might be due to invalid IL or missing references)
+		//IL_056e: Expected I4, but got Unknown
+		//IL_07d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07d9: Unknown result type (might be due to invalid IL or missing references)
 		DevicePhysicalGbRam = UKuroRenderingRuntimeBPPluginBPLibrary.GetPhysicalGBRam();
 		DeviceVideoGbRam = ((UKuroStaticLibrary.GetVideoMemoryGB() > 0) ? (UKuroStaticLibrary.GetVideoMemoryGB() + 1) : 0);
 		VendorName = UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIVendorName();
@@ -352,6 +352,10 @@ public class GameSettingsDeviceRender : Singleton
 			else
 			{
 				DeviceType = EGameDeviceType.ANDROID_LOW;
+			}
+			if (UKuroStaticLibrary.IsLowMemoryDevice())
+			{
+				DeviceType = EGameDeviceType.ANDROID_LOWEST;
 			}
 			if (!IsHuaweiAndroid() && !IsMaliNewSocOrXclipseOrPowerVR() && IsVulkanRHI() == 0)
 			{

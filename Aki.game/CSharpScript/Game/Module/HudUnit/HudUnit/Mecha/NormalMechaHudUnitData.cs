@@ -1,3 +1,5 @@
+using System;
+
 namespace CSharpScript.Game.Module.HudUnit.HudUnit.Mecha;
 
 public class NormalMechaHudUnitData : MechaHudUnitDataBase
@@ -25,6 +27,10 @@ public class NormalMechaHudUnitData : MechaHudUnitDataBase
 	public int DriverRoleId;
 
 	public int RoleId;
+
+	public Nullable HudConfig;
+
+	public int HudConfigRoleId;
 
 	public EntityHandle? EntityHandle;
 

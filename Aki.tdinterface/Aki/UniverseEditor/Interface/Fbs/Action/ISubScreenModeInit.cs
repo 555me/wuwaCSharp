@@ -47,24 +47,11 @@ public struct ISubScreenModeInit : IFlatbufferObject
 		}
 	}
 
-	public bool EnableExtraStreamingSource
-	{
-		get
-		{
-			int num = __p.__offset(10);
-			if (num == 0)
-			{
-				return false;
-			}
-			return __p.bb.Get(num + __p.bb_pos) != 0;
-		}
-	}
-
 	public int StreamingSourcePosEntityId
 	{
 		get
 		{
-			int num = __p.__offset(12);
+			int num = __p.__offset(10);
 			if (num == 0)
 			{
 				return 0;
@@ -77,7 +64,7 @@ public struct ISubScreenModeInit : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(14);
+			int num = __p.__offset(12);
 			if (num == 0)
 			{
 				return 0;

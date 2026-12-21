@@ -1,4 +1,4 @@
-public class MechaFunctionDisableHandler : DisableHandler<InputFunctionContext>
+public class MechaFunctionDisableHandler : MechaDisableHandlerBase
 {
 	protected override bool ShouldStop(InputFunctionContext context)
 	{

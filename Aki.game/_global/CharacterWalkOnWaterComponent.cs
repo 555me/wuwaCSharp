@@ -61,6 +61,10 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 
 	private ITagTask? OnGameplayTagNewOrRemove;
 
+	private ITagTask? OnBattleBubbleTagAddOrRemove;
+
+	private ITagTask? OnBattleBubbleTagAddOrRemoveForRequestCollision;
+
 	private ITagTask? OnFreezeWaterTagAddOrRemove;
 
 	public bool IsActive;
@@ -99,6 +103,8 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 
 	private int DisableKey;
 
+	private TMap<string, bool> EnableCollisionRequests = new TMap<string, bool>();
+
 	private WaterDetectedCapability? FreezeWaterRenderCapability;
 
 	private WaterDetectedCapability? MovementTrailCollisionCapability;
@@ -118,6 +124,8 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 	private double UpTime;
 
 	private float CheckInGroundTime = 1000f;
+
+	private static int PlayerInBattleBubbleTagId => GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.水下战斗区域开启.处于区域内部"];
 
 	public override Type[] Dependencies => new Type[3]
 	{
@@ -171,6 +179,15 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 		return true;
 	}
 
+	private bool CanEnterWalkOnWater()
+	{
+		if (TagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"]))
+		{
+			return !TagComp.HasTag(PlayerInBattleBubbleTagId);
+		}
+		return false;
+	}
+
 	private bool CheckPerformanceOptimizationCondition()
 	{
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
@@ -193,6 +210,7 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 	protected override bool OnEnd()
 	{
 		UnregisterEvent();
+		OnBattleBubbleTagAddOrRemoveForRequestCollision?.EndTask();
 		ClearTempVector();
 		foreach (WaterDetectedCapability gameCapability in GameCapabilities)
 		{
@@ -214,8 +232,10 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 
 	private void RegisterEvent()
 	{
-		OnStateTagsChanged(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"], TagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"]));
 		OnGameplayTagNewOrRemove = TagComp.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"], OnStateTagsChanged);
+		OnBattleBubbleTagAddOrRemove = TagComp.ListenForTagAddOrRemove(PlayerInBattleBubbleTagId, OnBattleBubbleTagChanged);
+		OnBattleBubbleTagAddOrRemoveForRequestCollision = TagComp.ListenForTagAddOrRemove(PlayerInBattleBubbleTagId, OnBattleBubbleTagChangedForCollisionRequest);
+		SetWalkOnWaterEnable(CanEnterWalkOnWater(), "水上行走初始化");
 		OnFreezeWaterTagChanged(freeWaterStateTag, TagComp.HasTag(freeWaterStateTag));
 		OnFreezeWaterTagAddOrRemove = TagComp.ListenForTagAddOrRemove(freeWaterStateTag, OnFreezeWaterTagChanged);
 		EventSystem.Instance.AddWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChange);
@@ -229,6 +249,7 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 	private void UnregisterEvent()
 	{
 		OnGameplayTagNewOrRemove.EndTask();
+		OnBattleBubbleTagAddOrRemove?.EndTask();
 		EventSystem.Instance.RemoveWithTarget<Entity, bool>(((EntityComponent)this).Entity, EEventName.RoleOnStateInherit, OnStateInherit);
 		EventSystem.Instance.RemoveWithTarget<float>(((EntityComponent)this).Entity, EEventName.CustomMoveWalkOnWater, ReceiveWalkOnWaterEvent);
 		EventSystem.Instance.RemoveWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChange);
@@ -371,13 +392,9 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 
 	private void OnStateInherit(Entity other, bool notInheritMoveAndAnim)
 	{
-		if (other != null && ((ObjectBase)other).Valid)
+		if (other != null && ((ObjectBase)other).Valid && !CanEnterWalkOnWater())
 		{
-			IsActive = TagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"]);
-			if (!IsActive)
-			{
-				SetWalkOnWaterStage(EWalkOnWaterStage.None);
-			}
+			SetWalkOnWaterEnable(active: false, "状态继承不符合tag");
 		}
 	}
 
@@ -393,22 +410,82 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 		}
 	}
 
-	private void OnStateTagsChanged(int tagId, bool tagExists)
+	private void OnBattleBubbleTagChanged(int tagId, bool tagExists)
 	{
 		if (tagExists)
 		{
+			SetWalkOnWaterEnable(active: false, "空泡tag");
+		}
+		else if (!IsActive && TagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"]))
+		{
+			SetWalkOnWaterEnable(active: true, "空泡tag");
+		}
+	}
+
+	private void OnBattleBubbleTagChangedForCollisionRequest(int tagId, bool tagExists)
+	{
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		if (EnableCollisionRequests.Count <= 0)
+		{
+			return;
+		}
+		Enumerator<string, bool> enumerator;
+		if (tagExists)
+		{
+			enumerator = EnableCollisionRequests.GetEnumerator();
+			try
+			{
+				while (enumerator.MoveNext())
+				{
+					KeyValuePair<string, bool> current = enumerator.Current;
+					EnableOrDisableWalkOnWater(enable: false, current.Key, current.Value);
+				}
+				return;
+			}
+			finally
+			{
+				((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+			}
+		}
+		enumerator = EnableCollisionRequests.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				KeyValuePair<string, bool> current2 = enumerator.Current;
+				EnableOrDisableWalkOnWater(enable: true, current2.Key, current2.Value);
+			}
+		}
+		finally
+		{
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+		}
+	}
+
+	private void OnStateTagsChanged(int tagId, bool tagExists)
+	{
+		SetWalkOnWaterEnable(tagExists && !TagComp.HasTag(PlayerInBattleBubbleTagId), "不会入水tag");
+	}
+
+	private void SetWalkOnWaterEnable(bool active, string reason)
+	{
+		if (active)
+		{
 			if (DisableKey != 0)
 			{
-				((EntityComponent)this).Enable((int?)DisableKey, "不会入水Tag");
+				((EntityComponent)this).Enable((int?)DisableKey, reason);
 				DisableKey = 0;
 			}
 		}
 		else if (DisableKey == 0)
 		{
-			DisableKey = ((EntityComponent)this).Disable("不会入水Tag");
+			DisableKey = ((EntityComponent)this).Disable(reason);
 		}
-		IsActive = tagExists;
-		if (!tagExists)
+		IsActive = active;
+		if (!active)
 		{
 			SetWalkOnWaterStage(EWalkOnWaterStage.None);
 		}
@@ -448,9 +525,9 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 
 	public bool BlockMoveModeInherit(UCharacterMovementComponent otherCharacterMovement)
 	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		if (!TagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"]) && otherCharacterMovement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6) && otherCharacterMovement.CustomMovementMode == 5)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		if (!CanEnterWalkOnWater() && otherCharacterMovement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6) && otherCharacterMovement.CustomMovementMode == 5)
 		{
 			return true;
 		}
@@ -966,7 +1043,24 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 		}
 	}
 
-	public void EnableOrDisableWalkOnWater(bool enable, string key, bool fixLocation = false)
+	public void RequestEnableWaterCollision(bool enable, string key, bool fixLocation = false)
+	{
+		if (enable)
+		{
+			EnableCollisionRequests.Add(key, fixLocation);
+			if (!TagComp.HasTag(PlayerInBattleBubbleTagId))
+			{
+				EnableOrDisableWalkOnWater(enable: true, key, fixLocation);
+			}
+		}
+		else
+		{
+			EnableCollisionRequests.Remove(key);
+			EnableOrDisableWalkOnWater(enable: false, key, fixLocation);
+		}
+	}
+
+	private void EnableOrDisableWalkOnWater(bool enable, string key, bool fixLocation = false)
 	{
 		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
@@ -1105,6 +1199,22 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 		{
 			return false;
 		}
+		if (characterWalkOnWaterComponent.OnBattleBubbleTagAddOrRemove == null)
+		{
+			OnBattleBubbleTagAddOrRemove = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)OnBattleBubbleTagAddOrRemove), "OnBattleBubbleTagAddOrRemove"))
+		{
+			return false;
+		}
+		if (characterWalkOnWaterComponent.OnBattleBubbleTagAddOrRemoveForRequestCollision == null)
+		{
+			OnBattleBubbleTagAddOrRemoveForRequestCollision = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)OnBattleBubbleTagAddOrRemoveForRequestCollision), "OnBattleBubbleTagAddOrRemoveForRequestCollision"))
+		{
+			return false;
+		}
 		if (characterWalkOnWaterComponent.OnFreezeWaterTagAddOrRemove == null)
 		{
 			OnFreezeWaterTagAddOrRemove = null;
@@ -1172,6 +1282,14 @@ public class CharacterWalkOnWaterComponent : EntityComponent
 			return false;
 		}
 		DisableKey = characterWalkOnWaterComponent.DisableKey;
+		if (characterWalkOnWaterComponent.EnableCollisionRequests == null)
+		{
+			EnableCollisionRequests = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)EnableCollisionRequests), "EnableCollisionRequests"))
+		{
+			return false;
+		}
 		if (characterWalkOnWaterComponent.FreezeWaterRenderCapability == null)
 		{
 			FreezeWaterRenderCapability = null;

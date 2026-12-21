@@ -26,24 +26,24 @@ public class DiceGameNpcMarkItemSelectHandle : MarkItemSelectHandle
 
 		private void MoveNext()
 		{
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameNpcMarkItemSelectHandle diceGameNpcMarkItemSelectHandle = _003C_003E4__this;
 			MarkSelectComponent componentInternal;
@@ -59,8 +59,7 @@ public class DiceGameNpcMarkItemSelectHandle : MarkItemSelectHandle
 						{
 							if (diceGameNpcMarkItemSelectHandle.DiceGameMapComponent == null)
 							{
-								diceGameNpcMarkItemSelectHandle.DiceGameMapComponent = new DiceGameNpcMarkSelectComponent();
-								val = diceGameNpcMarkItemSelectHandle.DiceGameMapComponent.CreateByPoolResourceIdAsync("UiItem_DiceMapNpcSelect", diceGameNpcMarkItemSelectHandle.Context.MarkRootItem);
+								val = (diceGameNpcMarkItemSelectHandle.ComponentInternal = (diceGameNpcMarkItemSelectHandle.DiceGameMapComponent = new DiceGameNpcMarkSelectComponent())).CreateByPoolResourceIdAsync("UiItem_DiceMapNpcSelect", diceGameNpcMarkItemSelectHandle.Context.MarkRootItem);
 								val2 = val.GetAwaiter();
 								if (!val2.IsCompleted)
 								{
@@ -69,50 +68,47 @@ public class DiceGameNpcMarkItemSelectHandle : MarkItemSelectHandle
 									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__5>(ref val2, ref this);
 									return;
 								}
-								goto IL_00a2;
+								goto IL_00ac;
 							}
-							goto IL_00a9;
+							diceGameNpcMarkItemSelectHandle.ComponentInternal = diceGameNpcMarkItemSelectHandle.DiceGameMapComponent;
 						}
-						if (diceGameNpcMarkItemSelectHandle.NormalComponent != null)
+						else
 						{
-							goto IL_013e;
+							if (diceGameNpcMarkItemSelectHandle.NormalComponent == null)
+							{
+								val = (diceGameNpcMarkItemSelectHandle.ComponentInternal = (diceGameNpcMarkItemSelectHandle.NormalComponent = new MarkSelectComponent())).CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", diceGameNpcMarkItemSelectHandle.Context.MarkComponentContainer);
+								val2 = val.GetAwaiter();
+								if (!val2.IsCompleted)
+								{
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__1 = val2;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__5>(ref val2, ref this);
+									return;
+								}
+								goto IL_0154;
+							}
+							diceGameNpcMarkItemSelectHandle.ComponentInternal = diceGameNpcMarkItemSelectHandle.NormalComponent;
 						}
-						diceGameNpcMarkItemSelectHandle.NormalComponent = new MarkSelectComponent();
-						val = diceGameNpcMarkItemSelectHandle.NormalComponent.CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", diceGameNpcMarkItemSelectHandle.Context.MarkComponentContainer);
-						val2 = val.GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__5>(ref val2, ref this);
-							return;
-						}
+						goto IL_0169;
 					}
-					else
-					{
-						val2 = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
-						num = (_003C_003E1__state = -1);
-					}
-					val2.GetResult();
-					goto IL_013e;
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0154;
 				}
 				val2 = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_00a2;
-				IL_014a:
+				goto IL_00ac;
+				IL_0154:
+				val2.GetResult();
+				goto IL_0169;
+				IL_0169:
 				componentInternal = diceGameNpcMarkItemSelectHandle.ComponentInternal;
 				goto end_IL_000e;
-				IL_00a2:
+				IL_00ac:
 				val2.GetResult();
-				goto IL_00a9;
-				IL_00a9:
-				diceGameNpcMarkItemSelectHandle.ComponentInternal = diceGameNpcMarkItemSelectHandle.DiceGameMapComponent;
-				goto IL_014a;
-				IL_013e:
-				diceGameNpcMarkItemSelectHandle.ComponentInternal = diceGameNpcMarkItemSelectHandle.NormalComponent;
-				goto IL_014a;
+				goto IL_0169;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -180,8 +176,24 @@ public class DiceGameNpcMarkItemSelectHandle : MarkItemSelectHandle
 			{
 				ApplyModified();
 			}));
+			return ComponentInternal;
 		}
 		ComponentInternal = markSelectComponent;
 		return ComponentInternal;
+	}
+
+	protected override void DestroyComponent()
+	{
+		if (NormalComponent != null)
+		{
+			NormalComponent.RecycleToPool();
+			NormalComponent = null;
+		}
+		if (DiceGameMapComponent != null)
+		{
+			DiceGameMapComponent.RecycleToPool();
+			DiceGameMapComponent = null;
+		}
+		ComponentInternal = null;
 	}
 }

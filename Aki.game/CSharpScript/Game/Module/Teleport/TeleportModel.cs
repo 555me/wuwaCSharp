@@ -60,6 +60,13 @@ public class TeleportModel : ModelBase
 
 	public bool IsTeleport => TeleportContextQueue.Count > 0;
 
+	public bool HasPendingRollbackTeleport => TeleportContextQueue.Exists((TeleportContext context) =>
+	{
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Invalid comparison between Unknown and I4
+		return (int)context.ServerReason.GetValueOrDefault() == 2;
+	});
+
 	public Vector? StartPosition => StartPositionInternal;
 
 	public Rotator? StartRotation => StartRotationInternal;

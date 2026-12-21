@@ -612,13 +612,13 @@ public class MechaAudioComponent : CharacterAudioComponent
 	{
 		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
 		if (newValue >= oldValue || !((EntityComponent)this).Active || ((ObjectBase)((EntityComponent)this).Entity).Id != Global.BaseCharacter?.EntityId)
 		{
 			return;
@@ -629,7 +629,14 @@ public class MechaAudioComponent : CharacterAudioComponent
 			return;
 		}
 		MechaAudio valueOrDefault = config.GetValueOrDefault();
-		int num = int.MaxValue;
+		float max = FormationAttributeController.Instance.GetMax(attrId);
+		if (max <= 0f)
+		{
+			return;
+		}
+		double num = 100.0 * (double)newValue / (double)max;
+		double num2 = 100.0 * (double)oldValue / (double)max;
+		int num3 = int.MaxValue;
 		Nullable val = null;
 		int lostEnergyEventMapLength = valueOrDefault.LostEnergyEventMapLength;
 		for (int i = 0; i < lostEnergyEventMapLength; i++)
@@ -641,8 +648,8 @@ public class MechaAudioComponent : CharacterAudioComponent
 			}
 			DicIntString valueOrDefault2 = val2.GetValueOrDefault();
 			int key = valueOrDefault2.Key;
-			num = Math.Min(num, key);
-			if (!(newValue <= (float)key) || !((float)key < oldValue))
+			num3 = Math.Min(num3, key);
+			if (!(num <= (double)key) || !((double)key < num2))
 			{
 				continue;
 			}
@@ -659,7 +666,7 @@ public class MechaAudioComponent : CharacterAudioComponent
 		if (val.HasValue)
 		{
 			DicIntString valueOrDefault3 = val.GetValueOrDefault();
-			EMechaAudioType type = ((valueOrDefault3.Key == num) ? EMechaAudioType.EnergyDepleted : EMechaAudioType.LowEnergy);
+			EMechaAudioType type = ((valueOrDefault3.Key == num3) ? EMechaAudioType.EnergyDepleted : EMechaAudioType.LowEnergy);
 			PlayVoice(type, valueOrDefault3.Value);
 		}
 	}

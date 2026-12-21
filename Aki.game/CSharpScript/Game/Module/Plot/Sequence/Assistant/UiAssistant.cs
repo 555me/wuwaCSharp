@@ -18,7 +18,7 @@ namespace CSharpScript.Game.Module.Plot.Sequence.Assistant;
 public class UiAssistant : SeqBaseAssistant
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass32_0
+	private sealed class _003C_003Ec__DisplayClass33_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CPreloadUi_003Eb__1_003Ed : IAsyncStateMachine
@@ -27,7 +27,7 @@ public class UiAssistant : SeqBaseAssistant
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass32_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass33_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -43,7 +43,7 @@ public class UiAssistant : SeqBaseAssistant
 				//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass32_0 CS_0024_003C_003E8__locals1 = _003C_003E4__this;
+				_003C_003Ec__DisplayClass33_0 CS_0024_003C_003E8__locals1 = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val;
@@ -116,7 +116,7 @@ public class UiAssistant : SeqBaseAssistant
 
 			public PlotSubtitleView view;
 
-			public _003C_003Ec__DisplayClass32_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass33_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -132,7 +132,7 @@ public class UiAssistant : SeqBaseAssistant
 				//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass32_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass33_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter val2;
@@ -597,7 +597,7 @@ public class UiAssistant : SeqBaseAssistant
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadQte_003Ed__31 : IAsyncStateMachine
+	private struct _003CPreloadQte_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -609,15 +609,15 @@ public class UiAssistant : SeqBaseAssistant
 
 		private void MoveNext()
 		{
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiAssistant uiAssistant = _003C_003E4__this;
 			try
@@ -628,32 +628,23 @@ public class UiAssistant : SeqBaseAssistant
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00f1;
+					goto IL_0088;
 				}
-				List<int> allQte = FlowController.Instance.FlowSequence.GetAllQte();
-				TArray<int> val2 = uiAssistant.Model.SequenceData?.GeneratedData?.QteId;
-				if (val2 != null && val2.Num() > 0)
+				List<int> allQteIds = uiAssistant.GetAllQteIds();
+				if (!PreloadModelNew.Instance.PlotUiAssetManager.HasPreloadQte(allQteIds))
 				{
-					for (int i = 0; i < val2.Num(); i++)
-					{
-						int item = val2.Get(i);
-						allQte.Add(item);
-					}
-				}
-				if (!PreloadModelNew.Instance.PlotUiAssetManager.HasPreloadQte(allQte))
-				{
-					val = CommonQteController.Instance.PreloadQteRes(allQte).GetAwaiter();
+					val = CommonQteController.Instance.PreloadQteRes(allQteIds).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadQte_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadQte_003Ed__32>(ref val, ref this);
 						return;
 					}
-					goto IL_00f1;
+					goto IL_0088;
 				}
 				goto end_IL_000e;
-				IL_00f1:
+				IL_0088:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -772,6 +763,7 @@ public class UiAssistant : SeqBaseAssistant
 
 	public override void End()
 	{
+		List<int> allQteIds = GetAllQteIds();
 		if (Model.IsSubtitleUiUse)
 		{
 			RemoveDialogueEvent();
@@ -784,7 +776,7 @@ public class UiAssistant : SeqBaseAssistant
 			Promise.SetResult(false);
 			Promise = null;
 		}
-		CommonQteController.Instance.ClearPreloadQteRes();
+		CommonQteController.Instance.ClearPreloadQteRes(allQteIds);
 		if (!FlowController.Instance.CollectSeamlessFinalize(ESeamlessFinalizeFlag.UiRemoveAspectView))
 		{
 			bool flag = UiManager.Instance.IsViewOpen(EUiViewName.VideoView);
@@ -1112,17 +1104,32 @@ public class UiAssistant : SeqBaseAssistant
 		FlowController.Instance.FlowSequence.OnSubtitleEnd(id);
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadQte_003Ed__31))]
+	private List<int> GetAllQteIds()
+	{
+		List<int> allQte = FlowController.Instance.FlowSequence.GetAllQte();
+		TArray<int> val = Model.SequenceData?.GeneratedData?.QteId;
+		if (val != null && val.Num() > 0)
+		{
+			for (int i = 0; i < val.Num(); i++)
+			{
+				int item = val.Get(i);
+				allQte.Add(item);
+			}
+		}
+		return allQte;
+	}
+
+	[AsyncStateMachine(typeof(_003CPreloadQte_003Ed__32))]
 	private UniTask PreloadQte()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadQte_003Ed__31 obj = default;
+		_003CPreloadQte_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadQte_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadQte_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1134,7 +1141,7 @@ public class UiAssistant : SeqBaseAssistant
 		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass32_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass32_0();
+		_003C_003Ec__DisplayClass33_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass33_0();
 		CS_0024_003C_003E8__locals4.promise = promise;
 		CS_0024_003C_003E8__locals4._003C_003E4__this = this;
 		string formatId = PlotModel.Instance.PlotResult.FormatId;
@@ -1156,16 +1163,16 @@ public class UiAssistant : SeqBaseAssistant
 				else
 				{
 					list.Add(PreloadQte());
-					list.Add(UniTask.Create((Func<UniTask>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass32_0._003C_003CPreloadUi_003Eb__1_003Ed))] () =>
+					list.Add(UniTask.Create((Func<UniTask>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass33_0._003C_003CPreloadUi_003Eb__1_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass32_0._003C_003CPreloadUi_003Eb__1_003Ed obj = default;
+						_003C_003Ec__DisplayClass33_0._003C_003CPreloadUi_003Eb__1_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 						obj._003C_003E4__this = CS_0024_003C_003E8__locals4;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass32_0._003C_003CPreloadUi_003Eb__1_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass33_0._003C_003CPreloadUi_003Eb__1_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					})));
 				}

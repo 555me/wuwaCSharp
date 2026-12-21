@@ -157,8 +157,12 @@ public class PerfSightController : ControllerBase
 
 	private static void PositionCheck(float _)
 	{
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		if (!PerfSight.Instance.IsEnable || !PerfSight.Instance.IsManagedReportingEnabled)
+		{
+			return;
+		}
 		Vector val = Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
 		if (val != null)
 		{
@@ -205,62 +209,74 @@ public class PerfSightController : ControllerBase
 
 	private void OnBattleViewActive()
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		IsBattleViewActive = true;
-		Nullable areaInfo = AreaModel.Instance.AreaInfo;
-		int? areaId;
-		if (!areaInfo.HasValue)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
 		{
-			areaId = null;
+			IsBattleViewActive = true;
+			Nullable areaInfo = AreaModel.Instance.AreaInfo;
+			int? areaId;
+			if (!areaInfo.HasValue)
+			{
+				areaId = null;
+			}
+			else
+			{
+				Area valueOrDefault = areaInfo.GetValueOrDefault();
+				areaId = valueOrDefault.AreaId;
+			}
+			RefreshLevelTag(areaId);
 		}
-		else
-		{
-			Area valueOrDefault = areaInfo.GetValueOrDefault();
-			areaId = valueOrDefault.AreaId;
-		}
-		RefreshLevelTag(areaId);
 	}
 
 	private void OnBattleViewDisActive()
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		IsBattleViewActive = false;
-		Nullable areaInfo = AreaModel.Instance.AreaInfo;
-		int? areaId;
-		if (!areaInfo.HasValue)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
 		{
-			areaId = null;
+			IsBattleViewActive = false;
+			Nullable areaInfo = AreaModel.Instance.AreaInfo;
+			int? areaId;
+			if (!areaInfo.HasValue)
+			{
+				areaId = null;
+			}
+			else
+			{
+				Area valueOrDefault = areaInfo.GetValueOrDefault();
+				areaId = valueOrDefault.AreaId;
+			}
+			RefreshLevelTag(areaId);
 		}
-		else
-		{
-			Area valueOrDefault = areaInfo.GetValueOrDefault();
-			areaId = valueOrDefault.AreaId;
-		}
-		RefreshLevelTag(areaId);
 	}
 
 	private void OnChangeArea(int? leaveAreaId, int enterAreaId)
 	{
-		RefreshLevelTag(enterAreaId);
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
+		{
+			RefreshLevelTag(enterAreaId);
+		}
 	}
 
 	private void OnClearWorld()
 	{
-		if (PerfSight.Instance.IsEnable && ActiveLevelName != null)
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
 		{
-			PerfSight.Instance.MarkLevelFin();
+			if (PerfSight.Instance.IsEnable && ActiveLevelName != null)
+			{
+				PerfSight.Instance.MarkLevelFin();
+			}
+			SceneLevelName = null;
+			ActiveLevelName = null;
+			IsBattleViewActive = false;
+			IsLevelLoadCompleted = false;
 		}
-		SceneLevelName = null;
-		ActiveLevelName = null;
-		IsBattleViewActive = false;
-		IsLevelLoadCompleted = false;
 	}
 
 	private void OnBeforeLoadMap()
 	{
-		if (SceneLevelName == null || IsLevelLoadCompleted)
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled && (SceneLevelName == null || IsLevelLoadCompleted))
 		{
 			StartPersistentOrDungeon();
 		}
@@ -268,7 +284,10 @@ public class PerfSightController : ControllerBase
 
 	private void OnWorldDoneAndCloseLoading()
 	{
-		MarkLevelLoadCompleted();
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
+		{
+			MarkLevelLoadCompleted();
+		}
 	}
 
 	private void RefreshLevelTag(int? areaId)
@@ -307,10 +326,13 @@ public class PerfSightController : ControllerBase
 
 	private void OnGetPlayerBasicInfo()
 	{
-		string text = FunctionModel.Instance.PlayerId.ToString();
-		PerfSight.Instance.SetUserId(text);
-		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "SetUserId", new ReadOnlySpan<(string, object)>(("playerId", (object)text)));
-		AddPositionTimer();
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
+		{
+			string text = FunctionModel.Instance.PlayerId.ToString();
+			PerfSight.Instance.SetUserId(text);
+			Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "SetUserId", new ReadOnlySpan<(string, object)>(("playerId", (object)text)));
+			AddPositionTimer();
+		}
 	}
 
 	public void StartPersistentOrDungeon()
@@ -354,17 +376,24 @@ public class PerfSightController : ControllerBase
 
 	private void OnBattleStateChanged(bool isInFight)
 	{
-		if (isInFight)
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
 		{
-			FKuroPerfSightHelper.BeginExtTag("Battle");
-			return;
+			if (isInFight)
+			{
+				FKuroPerfSightHelper.BeginExtTag("Battle");
+				return;
+			}
+			FKuroPerfSightHelper.EndExtTag("Battle");
+			ClearAggroSet();
 		}
-		FKuroPerfSightHelper.EndExtTag("Battle");
-		ClearAggroSet();
 	}
 
 	private void OnAggroAdd(IReadOnlyList<int> entityIds)
 	{
+		if (!PerfSight.Instance.IsEnable || !PerfSight.Instance.IsManagedReportingEnabled)
+		{
+			return;
+		}
 		foreach (int entityId in entityIds)
 		{
 			AggroChange(entityId, isStartFight: true);
@@ -373,6 +402,10 @@ public class PerfSightController : ControllerBase
 
 	private void OnAggroRemoved(IReadOnlyList<int> entityIds)
 	{
+		if (!PerfSight.Instance.IsEnable || !PerfSight.Instance.IsManagedReportingEnabled)
+		{
+			return;
+		}
 		foreach (int entityId in entityIds)
 		{
 			AggroChange(entityId, isStartFight: false);
@@ -411,7 +444,7 @@ public class PerfSightController : ControllerBase
 
 	protected override void OnTick(float delta)
 	{
-		if (PerfSight.Instance.IsEnable)
+		if (PerfSight.Instance.IsEnable && PerfSight.Instance.IsManagedReportingEnabled)
 		{
 			FKuroPerfSightHelper.PostFrame(delta);
 			RefreshExcludeState();

@@ -25,7 +25,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 
 	private readonly Dictionary<int, HonamiStorySubQuestData> SubQuestDataMap = new Dictionary<int, HonamiStorySubQuestData>();
 
-	private readonly List<HonamiStorySubQuestData> SubTaskDataList = new List<HonamiStorySubQuestData>();
+	private readonly List<HonamiStoryQuestDataBase> SubTaskDataList = new List<HonamiStoryQuestDataBase>();
 
 	private readonly Dictionary<int, HonamiStoryItemCollectionData> ItemCollectionDataMap = new Dictionary<int, HonamiStoryItemCollectionData>();
 
@@ -720,7 +720,7 @@ public class HonamiStoryActivityData : ActivityBaseData
 		return null;
 	}
 
-	public List<HonamiStorySubQuestData> GetSubQuestTaskDataList()
+	public List<HonamiStoryQuestDataBase> GetSubQuestTaskDataList()
 	{
 		return SubTaskDataList;
 	}

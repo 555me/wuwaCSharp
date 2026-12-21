@@ -29,19 +29,23 @@ public class GuideFocusView : GuideBaseView
 
 		public GuideFocusView _003C_003E4__this;
 
+		private UUIItem _003CuiItem_003E5__2;
+
+		private UUIItem _003CuiItemForShow_003E5__3;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			GuideFocusView guideFocusView = _003C_003E4__this;
 			try
@@ -49,10 +53,10 @@ public class GuideFocusView : GuideBaseView
 				Awaiter val2;
 				if (num != 0)
 				{
-					UUIItem attachedUiItem = guideFocusView.GuideStepInfo.ViewData.GetAttachedUiItem();
-					UUIItem attachedUiItemForShow = guideFocusView.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
+					_003CuiItem_003E5__2 = guideFocusView.GuideStepInfo.ViewData.GetAttachedUiItem();
+					_003CuiItemForShow_003E5__3 = guideFocusView.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
 					UUIItem item = guideFocusView.GetItem(0);
-					guideFocusView.FocusItem = new GuideFocusItem(attachedUiItem, attachedUiItemForShow, guideFocusView);
+					guideFocusView.FocusItem = new GuideFocusItem(_003CuiItem_003E5__2, _003CuiItemForShow_003E5__3, guideFocusView);
 					UniTask val = guideFocusView.FocusItem.OnlyCreateByActorAsync(((UActorComponent)item).GetOwner());
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
@@ -71,14 +75,32 @@ public class GuideFocusView : GuideBaseView
 				}
 				val2.GetResult();
 				guideFocusView.AddChild(guideFocusView.FocusItem);
+				UUIItem val3 = _003CuiItem_003E5__2;
+				if (val3 == null || !((UnrealObject)val3).IsValid())
+				{
+					goto IL_0109;
+				}
+				UUIItem val4 = _003CuiItemForShow_003E5__3;
+				if (val4 == null || !((UnrealObject)val4).IsValid())
+				{
+					goto IL_0109;
+				}
+				goto end_IL_000e;
+				IL_0109:
+				Log.Instance.Info((ELogModule)52, (ELogAuthor)121, "[聚焦引导界面:InitFocusItem 初始化附着UI对象管理类，uiItem 或 uiItemForShow Invalid]", new ReadOnlySpan<(string, object)>(("引导步骤", (object)guideFocusView.GuideStepInfo.Id)));
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003CuiItem_003E5__2 = null;
+				_003CuiItemForShow_003E5__3 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003CuiItem_003E5__2 = null;
+			_003CuiItemForShow_003E5__3 = null;
 			_003C_003Et__builder.SetResult();
 		}
 

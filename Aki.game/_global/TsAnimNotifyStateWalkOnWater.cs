@@ -84,7 +84,7 @@ public class TsAnimNotifyStateWalkOnWater : TsAnimNotifyStateBase, IUnrealUObjec
 				CharacterActorComponent? characterActorComponent = obj.CharacterActorComponent;
 				obj2 = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
 			}
-			((obj2 != null) ? ((Entity)obj2).GetComponent<CharacterWalkOnWaterComponent>() : null)?.EnableOrDisableWalkOnWater(enable: true, Key, FixLocation);
+			((obj2 != null) ? ((Entity)obj2).GetComponent<CharacterWalkOnWaterComponent>() : null)?.RequestEnableWaterCollision(enable: true, Key, FixLocation);
 		}
 		return true;
 	}
@@ -128,7 +128,7 @@ public class TsAnimNotifyStateWalkOnWater : TsAnimNotifyStateBase, IUnrealUObjec
 				CharacterActorComponent? characterActorComponent = obj.CharacterActorComponent;
 				obj2 = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
 			}
-			((obj2 != null) ? ((Entity)obj2).GetComponent<CharacterWalkOnWaterComponent>() : null)?.EnableOrDisableWalkOnWater(enable: false, Key);
+			((obj2 != null) ? ((Entity)obj2).GetComponent<CharacterWalkOnWaterComponent>() : null)?.RequestEnableWaterCollision(enable: false, Key);
 		}
 		return true;
 	}

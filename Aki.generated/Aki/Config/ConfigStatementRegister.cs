@@ -2990,6 +2990,7 @@ public class ConfigStatementRegister
 		ConfigTravelTaskByTaskId.Init();
 		ConfigTreasureBoxDetectorMarkByMarkId.Init();
 		ConfigTreasureBoxMarkByMarkId.Init();
+		ConfigTrialMechaByBindToTrialRole.Init();
 		ConfigTrialMechaById.Init();
 		ConfigTrialMechaPartById.Init();
 		ConfigTrialMechaPartByTrialMechaId.Init();

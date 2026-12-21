@@ -45,6 +45,8 @@ public class SceneCharacterWaterEffect
 
 	private const double FLY_WATER_POST_PROCESS_IDLE_SECONDS = 5.0;
 
+	private const float FLY_WATER_POST_PROCESS_RETRY_SECONDS = 1f;
+
 	private const int INVALID_FLY_WATER_POST_PROCESS_HANDLE = -1;
 
 	private static readonly FName FlyWaterRefractionIntensityName = FNameUtil.GetDynamicFName("RefractionIntensity").Value;
@@ -458,14 +460,28 @@ public class SceneCharacterWaterEffect
 		FlyWaterPostProcessIntensity = Math.Max(num2, FlyWaterPostProcessIntensity - num3 * (double)deltaSeconds);
 	}
 
-	private void ApplyFlyWaterPostProcessIntensity(bool forceUpdate)
+	private bool TryApplyFlyWaterPostProcessIntensity(bool forceUpdate)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (FlyWaterPostProcessModel != null && FlyWaterPostProcessMaterial != null)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		UEffectModelPostProcess flyWaterPostProcessModel = FlyWaterPostProcessModel;
+		UMaterialInstanceDynamic flyWaterPostProcessMaterial = FlyWaterPostProcessMaterial;
+		bool flag = flyWaterPostProcessModel != null && ((UnrealObject)flyWaterPostProcessModel).IsValid();
+		bool flag2 = flyWaterPostProcessMaterial != null && ((UnrealObject)flyWaterPostProcessMaterial).IsValid();
+		if (!flag || !flag2)
 		{
-			UKuroEffectLibrary.UpdateEffectModelPostProcessMaterial(FlyWaterPostProcessModel, FlyWaterPostProcessMaterial, forceUpdate, FlyWaterPostProcessElapsedSeconds);
-			FlyWaterPostProcessMaterial.SetScalarParameterValue(FlyWaterRefractionIntensityName, (float)FlyWaterPostProcessIntensity);
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("Handle", FlyWaterPostProcessHandle);
+			buffer[1] = ("ModelValid", flag);
+			buffer[2] = ("MaterialValid", flag2);
+			instance.Warn((ELogModule)79, (ELogAuthor)84, "飞行水花后处理对象失效", (ReadOnlySpan<(string, object)>)buffer);
+			StopFlyWaterPostProcess();
+			FlyWaterPostProcessRetrySeconds = 1f;
+			return false;
 		}
+		UKuroEffectLibrary.UpdateEffectModelPostProcessMaterial(flyWaterPostProcessModel, flyWaterPostProcessMaterial, forceUpdate, FlyWaterPostProcessElapsedSeconds);
+		flyWaterPostProcessMaterial.SetScalarParameterValue(FlyWaterRefractionIntensityName, (float)FlyWaterPostProcessIntensity);
+		return true;
 	}
 
 	private void TryCreateFlyWaterPostProcess()
@@ -510,12 +526,14 @@ public class SceneCharacterWaterEffect
 								FlyWaterPostProcessModel = model;
 								FlyWaterPostProcessMaterial = val3;
 								FlyWaterPostProcessElapsedSeconds = 0f;
-								ApplyFlyWaterPostProcessIntensity(forceUpdate: true);
-								FlyWaterPostProcessHandle = UKuroRenderingRuntimeBPPluginBPLibrary.AddPostprocessMaterialWithSourceActor((AActor)(object)owner, (UMaterialInterface)(object)val3, model.WeatherPriority, ((UEffectModelBase)model).UiScenePrimitive);
-								if (FlyWaterPostProcessHandle == -1)
+								if (TryApplyFlyWaterPostProcessIntensity(forceUpdate: true))
 								{
-									FlyWaterPostProcessMaterial = null;
-									FlyWaterPostProcessModel = null;
+									FlyWaterPostProcessHandle = UKuroRenderingRuntimeBPPluginBPLibrary.AddPostprocessMaterialWithSourceActor((AActor)(object)owner, (UMaterialInterface)(object)val3, model.WeatherPriority, ((UEffectModelBase)model).UiScenePrimitive);
+									if (FlyWaterPostProcessHandle == -1)
+									{
+										FlyWaterPostProcessMaterial = null;
+										FlyWaterPostProcessModel = null;
+									}
 								}
 							}
 						}
@@ -561,7 +579,10 @@ public class SceneCharacterWaterEffect
 		FlyWaterPostProcessRetrySeconds = Math.Max(0f, FlyWaterPostProcessRetrySeconds - deltaSeconds);
 		FlyWaterPostProcessElapsedSeconds += deltaSeconds;
 		TryCreateFlyWaterPostProcess();
-		ApplyFlyWaterPostProcessIntensity(forceUpdate: false);
+		if (FlyWaterPostProcessHandle != -1)
+		{
+			TryApplyFlyWaterPostProcessIntensity(forceUpdate: false);
+		}
 	}
 
 	public void ResetWaterSplashAudio()
@@ -1220,16 +1241,18 @@ public class SceneCharacterWaterEffect
 			{
 				IsMotorState = true;
 			}
-			bool flag = SceneCharacterInteractionState.IsAdditionalMechFlying(baseTagComponent);
-			bool flag2 = flag && SceneCharacterInteractionState.IsAdditionalMechSprinting(baseTagComponent);
-			bool flag3 = flag && num > 50.0;
-			bool flag4 = eCharMoveState == ECharMoveState.Soar && !enviData.bInWater;
-			bool flag5 = flag && !flag3;
-			bool flag6 = IsMotorState && CurrentSpeed > 100.0 && !(baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.空中状态"]) ?? false);
-			bool flag7 = baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.悬浮.冲刺移动"]) && (baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.AimisiMd10011.状态.主控机甲"]) ?? false);
-			bool flag8 = baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.空中状态.翱翔"]) ?? false;
-			bool flag9 = flag4 | flag5 | flag6 | flag7 | flag8;
-			if (flag3)
+			bool flag = GameplayTagDefine.EGameplayTagId.TryGetValue("角色.机甲通用.功能开关.触发强水花", out var value) && (baseTagComponent?.HasTag(value) ?? false);
+			bool flag2 = GameplayTagDefine.EGameplayTagId.TryGetValue("角色.机甲通用.功能开关.触发弱水花", out var value2) && (baseTagComponent?.HasTag(value2) ?? false);
+			bool flag3 = SceneCharacterInteractionState.IsAdditionalMechFlying(baseTagComponent) | flag | flag2;
+			bool flag4 = flag || (flag3 && SceneCharacterInteractionState.IsAdditionalMechSprinting(baseTagComponent));
+			bool flag5 = flag3 && num > 50.0;
+			bool num2 = eCharMoveState == ECharMoveState.Soar && !enviData.bInWater;
+			bool flag6 = flag3 && !flag5;
+			bool flag7 = IsMotorState && CurrentSpeed > 100.0 && !(baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.空中状态"]) ?? false);
+			bool flag8 = baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.悬浮.冲刺移动"]) && (baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.AimisiMd10011.状态.主控机甲"]) ?? false);
+			bool flag9 = baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.空中状态.翱翔"]) ?? false;
+			bool flag10 = num2 | flag6 | flag7 | flag8 | flag9;
+			if (flag5)
 			{
 				if (EffectSystem.Instance.IsValid(FlyWaterHandle))
 				{
@@ -1238,7 +1261,7 @@ public class SceneCharacterWaterEffect
 				FlyWaterHandle = 0;
 				FlyWaterEffectPath = "";
 			}
-			else if (flag9 && IsTraceWater)
+			else if (flag10 && IsTraceWater)
 			{
 				int? currentValue = GameSettingsManager.Instance.GetCurrentValue(EFunction.IMAGEQUALITY);
 				if (!currentValue.HasValue || currentValue < 2 || Info.Instance.IsMobilePlatform())
@@ -1250,15 +1273,15 @@ public class SceneCharacterWaterEffect
 					FlyWaterPostProcessWaterFactor = GetFlyWaterPostProcessWaterFactor(CurrentToWaterHeight, num);
 				}
 				EFlyWaterEffectState flyWaterType = EFlyWaterEffectState.Default;
-				if (flag8)
+				if (flag9)
 				{
 					flyWaterType = EFlyWaterEffectState.MotorSoaring;
 				}
-				if (flag && num >= 0.0)
+				if (flag3 && num >= 0.0)
 				{
 					CurrentToWaterHeight = 0f;
 				}
-				double spriteScaleMultiplier = (flag2 ? 2.0 : 1.0);
+				double spriteScaleMultiplier = (flag4 ? 2.0 : 1.0);
 				FlyWaterSplashActive = OnCharacterFlyOnWater(velocity, InWaterSubConfig, flyWaterType, spriteScaleMultiplier);
 			}
 		}

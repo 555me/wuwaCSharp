@@ -20,11 +20,21 @@ public class AreaModel : ModelBase
 
 	private const int DEFAULT_AREA_ID = 1;
 
+	private const int MAX_FATHER_DEPTH = 50;
+
 	private Nullable CurAreaInfo;
 
 	private string CurAreaDisplayNameId = "";
 
 	private readonly Dictionary<int, TsTriggerVolume> Areas = new Dictionary<int, TsTriggerVolume>();
+
+	private readonly Dictionary<int, HashSet<TsTriggerVolume>> ActiveOverlappingVolumes = new Dictionary<int, HashSet<TsTriggerVolume>>();
+
+	private readonly List<int> ActiveOverlappingAreaOrder = new List<int>();
+
+	private readonly Dictionary<int, int> PendingLeavingAreaCounts = new Dictionary<int, int>();
+
+	private readonly Dictionary<int, int> FatherDepthCache = new Dictionary<int, int>();
 
 	private readonly Dictionary<int, bool> AreaStates = new Dictionary<int, bool>();
 
@@ -35,6 +45,12 @@ public class AreaModel : ModelBase
 	private readonly HashSet<int> StreamingBlockedAreas = new HashSet<int>();
 
 	private bool EnableAreaNamePrompt = true;
+
+	private bool IsWorldActive;
+
+	private bool HasPrimaryAreaForCurrentWorld;
+
+	private readonly List<int> TempRealTimeLoadAreaIds = new List<int>();
 
 	private static AreaModel? _Instance;
 
@@ -78,7 +94,11 @@ public class AreaModel : ModelBase
 
 	public Nullable AreaInfo => CurAreaInfo;
 
+	public bool IsRealTimeLoadEntity { get; private set; }
+
 	public Dictionary<int, TsTriggerVolume> AllAreas => Areas;
+
+	public IReadOnlyList<int> OverlappingAreaIds => ActiveOverlappingAreaOrder;
 
 	public static AreaModel Instance => _Instance;
 
@@ -93,14 +113,384 @@ public class AreaModel : ModelBase
 	{
 		AreaStates.Clear();
 		Areas.Clear();
+		ClearOverlappingAreas();
+		FatherDepthCache.Clear();
 		TipsLastShowTime.Clear();
 		StreamingBlockedAreas.Clear();
+		IsWorldActive = false;
+		IsRealTimeLoadEntity = false;
+		HasPrimaryAreaForCurrentWorld = false;
+		TempRealTimeLoadAreaIds.Clear();
 		return true;
 	}
 
 	public void SetEnableAreaNamePrompt(bool disable)
 	{
 		EnableAreaNamePrompt = !disable;
+	}
+
+	public bool IsInOverlappingArea(int areaId)
+	{
+		return ActiveOverlappingVolumes.ContainsKey(areaId);
+	}
+
+	public bool EnterOverlappingArea(int areaId, TsTriggerVolume volume)
+	{
+		if (areaId == 0)
+		{
+			return false;
+		}
+		if (!ActiveOverlappingVolumes.TryGetValue(areaId, out HashSet<TsTriggerVolume> value))
+		{
+			value = new HashSet<TsTriggerVolume>();
+			ActiveOverlappingVolumes[areaId] = value;
+		}
+		bool flag = value.Count == 0;
+		value.Add(volume);
+		if (flag)
+		{
+			if (!ActiveOverlappingAreaOrder.Contains(areaId))
+			{
+				ActiveOverlappingAreaOrder.Add(areaId);
+			}
+			TryRefreshRealTimeLoadEntity();
+			return true;
+		}
+		return false;
+	}
+
+	public bool LeaveOverlappingArea(int areaId, TsTriggerVolume volume)
+	{
+		if (areaId == 0)
+		{
+			return false;
+		}
+		if (!ActiveOverlappingVolumes.TryGetValue(areaId, out HashSet<TsTriggerVolume> value))
+		{
+			return false;
+		}
+		value.Remove(volume);
+		if (value.Count > 0)
+		{
+			return false;
+		}
+		ActiveOverlappingVolumes.Remove(areaId);
+		ActiveOverlappingAreaOrder.Remove(areaId);
+		TryRefreshRealTimeLoadEntity();
+		return true;
+	}
+
+	public bool ForceLeaveOverlappingArea(int areaId)
+	{
+		if (areaId == 0)
+		{
+			return false;
+		}
+		bool flag = ActiveOverlappingVolumes.Remove(areaId);
+		ActiveOverlappingAreaOrder.Remove(areaId);
+		if (flag)
+		{
+			TryRefreshRealTimeLoadEntity();
+		}
+		return flag;
+	}
+
+	public void OnWorldDoneRealTimeLoadEntity()
+	{
+		IsWorldActive = true;
+		RefreshRealTimeLoadEntityState();
+	}
+
+	public void MarkCurrentWorldPrimaryAreaReady()
+	{
+		HasPrimaryAreaForCurrentWorld = true;
+	}
+
+	public void TryRefreshRealTimeLoadEntity()
+	{
+		if (IsWorldActive)
+		{
+			RefreshRealTimeLoadEntityState();
+		}
+	}
+
+	public void RefreshRealTimeLoadEntityState()
+	{
+		bool isRealTimeLoadEntity = ComputeRealTimeLoadEntityState();
+		ApplyRealTimeLoadEntityState(isRealTimeLoadEntity);
+	}
+
+	public void ResetRealTimeLoadEntityState()
+	{
+		IsWorldActive = false;
+		HasPrimaryAreaForCurrentWorld = false;
+		ApplyRealTimeLoadEntityState(isRealTimeLoadEntity: false);
+	}
+
+	private bool ComputeRealTimeLoadEntityState()
+	{
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		AreaConfig instance = AreaConfig.Instance;
+		if (instance != null)
+		{
+			if (HasPrimaryAreaForCurrentWorld)
+			{
+				GetExpandedActiveAreaIds(TempRealTimeLoadAreaIds);
+				for (int i = 0; i < TempRealTimeLoadAreaIds.Count; i++)
+				{
+					Nullable areaInfo = instance.GetAreaInfo(TempRealTimeLoadAreaIds[i]);
+					if (areaInfo.HasValue)
+					{
+						Area value = areaInfo.Value;
+						if (value.IsRealTimeLoadEntity)
+						{
+							return true;
+						}
+					}
+				}
+			}
+			else
+			{
+				for (int j = 0; j < ActiveOverlappingAreaOrder.Count; j++)
+				{
+					if (IsAreaOrAncestorRealTimeLoadEntity(ActiveOverlappingAreaOrder[j], instance))
+					{
+						return true;
+					}
+				}
+			}
+		}
+		Nullable val = GameModeModel.Instance?.InstanceDungeon;
+		if (val.HasValue)
+		{
+			InstanceDungeon value2 = val.Value;
+			return value2.IsRealTimeLoadEntity;
+		}
+		return false;
+	}
+
+	private bool IsAreaOrAncestorRealTimeLoadEntity(int startAreaId, AreaConfig areaConfig)
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		int num = startAreaId;
+		int num2 = 0;
+		while (num != 0 && num2 < 50)
+		{
+			Nullable areaInfo = areaConfig.GetAreaInfo(num);
+			if (!areaInfo.HasValue)
+			{
+				break;
+			}
+			Area value = areaInfo.Value;
+			if (value.IsRealTimeLoadEntity)
+			{
+				return true;
+			}
+			value = areaInfo.Value;
+			int father = value.Father;
+			if (father == num)
+			{
+				break;
+			}
+			num = father;
+			num2++;
+		}
+		return false;
+	}
+
+	private void ApplyRealTimeLoadEntityState(bool isRealTimeLoadEntity)
+	{
+		if (IsRealTimeLoadEntity != isRealTimeLoadEntity)
+		{
+			IsRealTimeLoadEntity = isRealTimeLoadEntity;
+			EventSystem.Instance.Emit(EEventName.OnRealTimeLoadEntityChanged, isRealTimeLoadEntity);
+		}
+	}
+
+	public void MarkPendingLeavingArea(int areaId)
+	{
+		if (areaId != 0)
+		{
+			PendingLeavingAreaCounts.TryGetValue(areaId, out var value);
+			PendingLeavingAreaCounts[areaId] = value + 1;
+			if (value == 0)
+			{
+				TryRefreshRealTimeLoadEntity();
+			}
+		}
+	}
+
+	public void ClearPendingLeavingArea(int areaId)
+	{
+		if (PendingLeavingAreaCounts.TryGetValue(areaId, out var value))
+		{
+			if (value <= 1)
+			{
+				PendingLeavingAreaCounts.Remove(areaId);
+			}
+			else
+			{
+				PendingLeavingAreaCounts[areaId] = value - 1;
+			}
+		}
+	}
+
+	public void ClearOverlappingAreas()
+	{
+		ActiveOverlappingVolumes.Clear();
+		ActiveOverlappingAreaOrder.Clear();
+		PendingLeavingAreaCounts.Clear();
+	}
+
+	private int GetFatherDepth(int areaId)
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		if (areaId == 0)
+		{
+			return 0;
+		}
+		if (FatherDepthCache.TryGetValue(areaId, out var value))
+		{
+			return value;
+		}
+		AreaConfig instance = AreaConfig.Instance;
+		if (instance == null)
+		{
+			return 0;
+		}
+		int num = 0;
+		int num2 = areaId;
+		HashSet<int> hashSet = new HashSet<int>();
+		while (num2 != 0 && num < 50 && hashSet.Add(num2))
+		{
+			num++;
+			Nullable areaInfo = instance.GetAreaInfo(num2);
+			int num3;
+			if (!areaInfo.HasValue)
+			{
+				num3 = 0;
+			}
+			else
+			{
+				Area valueOrDefault = areaInfo.GetValueOrDefault();
+				num3 = valueOrDefault.Father;
+			}
+			int num4 = num3;
+			if (num4 == num2)
+			{
+				break;
+			}
+			num2 = num4;
+		}
+		FatherDepthCache[areaId] = num;
+		return num;
+	}
+
+	public void GetExpandedActiveAreaIds(List<int> outExpandedAreaIds)
+	{
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+		outExpandedAreaIds.Clear();
+		ref Nullable curAreaInfo = ref CurAreaInfo;
+		int num;
+		Area valueOrDefault;
+		if (!curAreaInfo.HasValue)
+		{
+			num = 0;
+		}
+		else
+		{
+			valueOrDefault = curAreaInfo.GetValueOrDefault();
+			num = valueOrDefault.AreaId;
+		}
+		int num2 = num;
+		Dictionary<int, int> dictionary = new Dictionary<int, int>();
+		List<int> list = new List<int>();
+		for (int i = 0; i < ActiveOverlappingAreaOrder.Count; i++)
+		{
+			int num3 = ActiveOverlappingAreaOrder[i];
+			if (num3 != 0 && !dictionary.ContainsKey(num3))
+			{
+				dictionary[num3] = i;
+				list.Add(num3);
+			}
+		}
+		if (num2 != 0 && !PendingLeavingAreaCounts.ContainsKey(num2) && !dictionary.ContainsKey(num2))
+		{
+			dictionary[num2] = -1;
+			list.Add(num2);
+		}
+		if (list.Count == 0)
+		{
+			return;
+		}
+		AreaConfig instance = AreaConfig.Instance;
+		HashSet<int> hashSet = new HashSet<int>();
+		for (int j = 0; j < list.Count; j++)
+		{
+			int num4 = list[j];
+			int num5 = 0;
+			while (num4 != 0 && num5 < 50 && hashSet.Add(num4))
+			{
+				Nullable val = instance?.GetAreaInfo(num4);
+				int num6;
+				if (!val.HasValue)
+				{
+					num6 = 0;
+				}
+				else
+				{
+					valueOrDefault = val.GetValueOrDefault();
+					num6 = valueOrDefault.Father;
+				}
+				int num7 = num6;
+				if (num7 == num4)
+				{
+					break;
+				}
+				num4 = num7;
+				num5++;
+			}
+		}
+		List<(int, int, bool, int, bool)> list2 = new List<(int, int, bool, int, bool)>(hashSet.Count);
+		foreach (int item in hashSet)
+		{
+			bool flag = dictionary.TryGetValue(item, out var value);
+			list2.Add((item, GetFatherDepth(item), flag, flag ? value : int.MinValue, item == num2));
+		}
+		list2.Sort(((int AreaId, int FatherDepth, bool IsDirectActive, int EnterOrder, bool IsPrimary) a, (int AreaId, int FatherDepth, bool IsDirectActive, int EnterOrder, bool IsPrimary) b) =>
+		{
+			int num9 = b.FatherDepth.CompareTo(a.FatherDepth);
+			if (num9 != 0)
+			{
+				return num9;
+			}
+			int num10 = b.IsDirectActive.CompareTo(a.IsDirectActive);
+			if (num10 != 0)
+			{
+				return num10;
+			}
+			int num11 = b.EnterOrder.CompareTo(a.EnterOrder);
+			if (num11 != 0)
+			{
+				return num11;
+			}
+			int num12 = b.IsPrimary.CompareTo(a.IsPrimary);
+			return (num12 != 0) ? num12 : b.AreaId.CompareTo(a.AreaId);
+		});
+		for (int num8 = 0; num8 < list2.Count; num8++)
+		{
+			outExpandedAreaIds.Add(list2[num8].Item1);
+		}
 	}
 
 	public int GetCurrentAreaId(EAreaLevel? areaLevel = null)
@@ -214,6 +604,7 @@ public class AreaModel : ModelBase
 		}
 		CurAreaInfo = AreaConfig.Instance.GetAreaInfo(areaId);
 		PlayerInfoModel.Instance?.SetNumberPropById(EPlayerInfoNumber.AreaId, areaId);
+		TryRefreshRealTimeLoadEntity();
 	}
 
 	public void SetAreaName(int areaId, bool timerIgnore = false)

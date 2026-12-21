@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -22,7 +23,7 @@ using UnrealEngine;
 public class UiSceneManager : Singleton, ITickable
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass137_0
+	private sealed class _003C_003Ec__DisplayClass138_0
 	{
 		public UiSceneManager _003C_003E4__this;
 
@@ -32,7 +33,7 @@ public class UiSceneManager : Singleton, ITickable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass19_0
+	private sealed class _003C_003Ec__DisplayClass20_0
 	{
 		public bool isDone;
 
@@ -47,7 +48,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExitScene_003Ed__138 : IAsyncStateMachine
+	private struct _003CExitScene_003Ed__139 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -81,7 +82,7 @@ public class UiSceneManager : Singleton, ITickable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitScene_003Ed__138>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitScene_003Ed__139>(ref val2, ref this);
 						return;
 					}
 				}
@@ -136,7 +137,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadDangoActorList_003Ed__114 : IAsyncStateMachine
+	private struct _003CLoadDangoActorList_003Ed__115 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -219,7 +220,7 @@ public class UiSceneManager : Singleton, ITickable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CLoadDangoActorList_003Ed__114>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CLoadDangoActorList_003Ed__115>(ref val, ref this);
 						return;
 					}
 					goto IL_01ac;
@@ -264,7 +265,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadScene_003Ed__137 : IAsyncStateMachine
+	private struct _003CLoadScene_003Ed__138 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -276,7 +277,7 @@ public class UiSceneManager : Singleton, ITickable
 
 		public string sceneId;
 
-		private _003C_003Ec__DisplayClass137_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass138_0 _003C_003E8__1;
 
 		private bool _003CisSuccess_003E5__2;
 
@@ -320,7 +321,7 @@ public class UiSceneManager : Singleton, ITickable
 						num = (_003C_003E1__state = -1);
 						goto IL_0191;
 					}
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass137_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass138_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.callBack = callBack;
 					UKuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume((UObject)(object)GlobalData.World, true, 10f);
@@ -331,7 +332,7 @@ public class UiSceneManager : Singleton, ITickable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__137>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__138>(ref val3, ref this);
 						return;
 					}
 				}
@@ -354,7 +355,7 @@ public class UiSceneManager : Singleton, ITickable
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadScene_003Ed__137>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadScene_003Ed__138>(ref val, ref this);
 					return;
 				}
 				goto IL_0191;
@@ -386,9 +387,9 @@ public class UiSceneManager : Singleton, ITickable
 			_003C_003Et__builder.SetResult();
 			void UiSceneLoadedFinish()
 			{
-				((_003C_003Ec__DisplayClass137_0)(object)this)._003C_003E4__this.SetEnterSceneCamera();
-				((_003C_003Ec__DisplayClass137_0)(object)this).callBack();
-				((_003C_003Ec__DisplayClass137_0)(object)this).customPromise.SetResult(false);
+				((_003C_003Ec__DisplayClass138_0)(object)this)._003C_003E4__this.SetEnterSceneCamera();
+				((_003C_003Ec__DisplayClass138_0)(object)this).callBack();
+				((_003C_003Ec__DisplayClass138_0)(object)this).customPromise.SetResult(false);
 			}
 		}
 
@@ -413,7 +414,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSwitchUiSceneWithBlackScreen_003Ed__19 : IAsyncStateMachine
+	private struct _003CSwitchUiSceneWithBlackScreen_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -423,7 +424,7 @@ public class UiSceneManager : Singleton, ITickable
 
 		public Func<bool, UniTask> callBack;
 
-		private _003C_003Ec__DisplayClass19_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass20_0 _003C_003E8__1;
 
 		public UiSceneManager _003C_003E4__this;
 
@@ -514,7 +515,7 @@ public class UiSceneManager : Singleton, ITickable
 				switch (num)
 				{
 				default:
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass19_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass20_0();
 					if (!StringUtils.IsBlank(sceneId))
 					{
 						val2 = BlackScreenController.Instance.AddBlackScreenAsync("Start", "SwitchScene");
@@ -523,7 +524,7 @@ public class UiSceneManager : Singleton, ITickable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref val, ref this);
 							return;
 						}
 						goto IL_014f;
@@ -537,7 +538,7 @@ public class UiSceneManager : Singleton, ITickable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref val, ref this);
 							return;
 						}
 						goto IL_00d0;
@@ -593,7 +594,7 @@ public class UiSceneManager : Singleton, ITickable
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref val, ref this);
 								return;
 							}
 							goto IL_01fb;
@@ -636,7 +637,7 @@ public class UiSceneManager : Singleton, ITickable
 							{
 								num = (_003C_003E1__state = 3);
 								_003C_003Eu__2 = val3;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val3, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref val3, ref this);
 								return;
 							}
 							goto IL_02a6;
@@ -654,7 +655,7 @@ public class UiSceneManager : Singleton, ITickable
 								{
 									num = (_003C_003E1__state = 4);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref val, ref this);
 									return;
 								}
 								goto IL_0320;
@@ -671,7 +672,7 @@ public class UiSceneManager : Singleton, ITickable
 							{
 								num = (_003C_003E1__state = 5);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref val, ref this);
 								return;
 							}
 							goto IL_0395;
@@ -696,7 +697,7 @@ public class UiSceneManager : Singleton, ITickable
 							{
 								num = (_003C_003E1__state = 6);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref val, ref this);
 								return;
 							}
 							goto IL_0479;
@@ -751,7 +752,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitOldLevelsRemovedAsync_003Ed__22 : IAsyncStateMachine
+	private struct _003CWaitOldLevelsRemovedAsync_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -807,7 +808,7 @@ public class UiSceneManager : Singleton, ITickable
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitOldLevelsRemovedAsync_003Ed__22>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitOldLevelsRemovedAsync_003Ed__23>(ref val, ref this);
 									return;
 								}
 								goto IL_00e2;
@@ -851,6 +852,8 @@ public class UiSceneManager : Singleton, ITickable
 	}
 
 	private int? LastClvEnableValue;
+
+	private float? LastScreenPercentage;
 
 	private const long OldLevelRemoveMaxWaitMs = 2000L;
 
@@ -1180,19 +1183,19 @@ public class UiSceneManager : Singleton, ITickable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSwitchUiSceneWithBlackScreen_003Ed__19))]
+	[AsyncStateMachine(typeof(_003CSwitchUiSceneWithBlackScreen_003Ed__20))]
 	public UniTask SwitchUiSceneWithBlackScreen(string sceneId, Func<bool, UniTask>? callBack = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSwitchUiSceneWithBlackScreen_003Ed__19 obj = default;
+		_003CSwitchUiSceneWithBlackScreen_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sceneId = sceneId;
 		obj.callBack = callBack;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSwitchUiSceneWithBlackScreen_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1260,18 +1263,18 @@ public class UiSceneManager : Singleton, ITickable
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitOldLevelsRemovedAsync_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CWaitOldLevelsRemovedAsync_003Ed__23))]
 	private UniTask WaitOldLevelsRemovedAsync(HashSet<string>? waitingRemovedLevelNames)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitOldLevelsRemovedAsync_003Ed__22 obj = default;
+		_003CWaitOldLevelsRemovedAsync_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.waitingRemovedLevelNames = waitingRemovedLevelNames;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitOldLevelsRemovedAsync_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitOldLevelsRemovedAsync_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1288,29 +1291,37 @@ public class UiSceneManager : Singleton, ITickable
 	private void ForceHandleScene()
 	{
 		UiSceneUtils.RestoreSceneFloorReflection();
-		if (!StringUtils.IsEmpty(CurUiSceneId))
+		if (StringUtils.IsEmpty(CurUiSceneId))
 		{
-			CurUiSceneId = string.Empty;
-			if (GlobalData.World != null)
+			return;
+		}
+		CurUiSceneId = string.Empty;
+		if (GlobalData.World != null)
+		{
+			RenderModuleController.Instance.DebugInUiSceneRendering = false;
+			RenderModuleController.Instance.DebugStartShowingUiSceneRendering = false;
+			EndAllUiSceneRendering();
+			HandleExitUiSceneParams();
+			RestoreClvEnableValue();
+			GlobalData.SetUiState((EKuroUI3DState)0);
+		}
+		if (SwitchUiSceneFunction != null)
+		{
+			SwitchUiSceneFunction(obj: false);
+			SwitchUiSceneFunction = null;
+		}
+		LoadSuccessFunction = null;
+		if (!Info.Instance.IsPcOrGamepadPlatform())
+		{
+			UKuroSequencePerformanceManager.CloseKuroPerformanceMode();
+			GameSettingsManager.Instance.ReApply(EFunction.MOBILERESOLUTION);
+			float? lastScreenPercentage = LastScreenPercentage;
+			if (lastScreenPercentage.HasValue && lastScreenPercentage.GetValueOrDefault() > 0f)
 			{
-				RenderModuleController.Instance.DebugInUiSceneRendering = false;
-				RenderModuleController.Instance.DebugStartShowingUiSceneRendering = false;
-				EndAllUiSceneRendering();
-				HandleExitUiSceneParams();
-				RestoreClvEnableValue();
-				GlobalData.SetUiState((EKuroUI3DState)0);
+				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.ScreenPercentage " + LastScreenPercentage.Value.ToString(CultureInfo.InvariantCulture), (APlayerController)null);
+				LastScreenPercentage = null;
 			}
-			if (SwitchUiSceneFunction != null)
-			{
-				SwitchUiSceneFunction(obj: false);
-				SwitchUiSceneFunction = null;
-			}
-			LoadSuccessFunction = null;
-			if (!Info.Instance.IsPcOrGamepadPlatform())
-			{
-				GameSettingsManager.Instance.ReApply(EFunction.MOBILERESOLUTION);
-				ULGUIBPLibrary.FreeUnusedResourcesInRenderTargetPool();
-			}
+			ULGUIBPLibrary.FreeUnusedResourcesInRenderTargetPool();
 		}
 	}
 
@@ -1350,6 +1361,12 @@ public class UiSceneManager : Singleton, ITickable
 			LoadSuccessFunction?.Invoke();
 			if (!Info.Instance.IsPcOrGamepadPlatform())
 			{
+				float valueOrDefault = LastScreenPercentage.GetValueOrDefault();
+				if (!LastScreenPercentage.HasValue)
+				{
+					valueOrDefault = UKismetSystemLibrary.GetConsoleVariableFloatValue("r.ScreenPercentage");
+					LastScreenPercentage = valueOrDefault;
+				}
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.TemporalAA.Sharpness 1.0", (APlayerController)null);
 				if (GameSettingsDeviceRender.Instance.IsAndroidPlatformLowest())
 				{
@@ -2122,19 +2139,19 @@ public class UiSceneManager : Singleton, ITickable
 		return null;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadDangoActorList_003Ed__114))]
+	[AsyncStateMachine(typeof(_003CLoadDangoActorList_003Ed__115))]
 	public UniTask<List<TsUiSceneDangoActor>> LoadDangoActorList(List<IRacingBetsDangoActorData> dangoOddsList, Action<TsUiSceneDangoActor> createCallback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadDangoActorList_003Ed__114 obj = default;
+		_003CLoadDangoActorList_003Ed__115 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<List<TsUiSceneDangoActor>>.Create();
 		obj._003C_003E4__this = this;
 		obj.dangoOddsList = dangoOddsList;
 		obj.createCallback = createCallback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadDangoActorList_003Ed__114>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadDangoActorList_003Ed__115>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2357,33 +2374,33 @@ public class UiSceneManager : Singleton, ITickable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadScene_003Ed__137))]
+	[AsyncStateMachine(typeof(_003CLoadScene_003Ed__138))]
 	public UniTask LoadScene(string sceneId, Action callBack)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadScene_003Ed__137 obj = default;
+		_003CLoadScene_003Ed__138 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sceneId = sceneId;
 		obj.callBack = callBack;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadScene_003Ed__137>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadScene_003Ed__138>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExitScene_003Ed__138))]
+	[AsyncStateMachine(typeof(_003CExitScene_003Ed__139))]
 	public UniTask ExitScene()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExitScene_003Ed__138 obj = default;
+		_003CExitScene_003Ed__139 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExitScene_003Ed__138>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExitScene_003Ed__139>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2494,6 +2511,7 @@ public class UiSceneManager : Singleton, ITickable
 		DestroyAllWeaponObserver();
 		DestroyAllWeaponScabbardObserver();
 		DestroyHuluObserver();
+		LastScreenPercentage = null;
 	}
 
 	public static void CreateStaticDefaultValue()

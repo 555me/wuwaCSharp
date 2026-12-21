@@ -113,7 +113,7 @@ public class MediumItemGrid : ItemGridBase
 	{
 		ClearVisibleComponent();
 		ClearComponentList();
-		SetBgByResourceId("SP_QualityFrmA");
+		ResetPhantomStackBg();
 		SetStackFlagVisible(bVisible: false);
 		if (parameters.Type == EMediumItemGridType.Empty)
 		{
@@ -533,7 +533,7 @@ public class MediumItemGrid : ItemGridBase
 	{
 		if (stackDisplay == null)
 		{
-			SetBgByResourceId("SP_QualityFrmA");
+			ResetPhantomStackBg();
 			SetStackFlagVisible(bVisible: false);
 			return;
 		}
@@ -545,6 +545,14 @@ public class MediumItemGrid : ItemGridBase
 			string stackBottomText = PhantomStackUtil.GetStackBottomText(stackDisplay.StackCount, stackDisplay.SelectedCount, stackDisplay.AlwaysShowSelected);
 			SetBottomTextVisible(bVisible: true);
 			SetBottomText(stackBottomText);
+		}
+	}
+
+	private void ResetPhantomStackBg()
+	{
+		if (CurrentBgResourceId == "SP_QualityFrmAEcho")
+		{
+			SetBgByResourceId("SP_QualityFrmA");
 		}
 	}
 

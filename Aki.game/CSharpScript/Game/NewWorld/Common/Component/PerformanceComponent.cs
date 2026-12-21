@@ -132,7 +132,7 @@ public class PerformanceComponent : EntityComponent
 		if (CommonEffect != 0)
 		{
 			CommonEffectNiagaraComp = null;
-			EffectSystem.Instance.StopEffectById(CommonEffect, "[PerformanceComponent.OnClear 2]", immediately: false);
+			EffectSystem.Instance.StopEffectById(CommonEffect, "[PerformanceComponent.OnClear 2]", immediately: true);
 			CommonEffect = 0;
 		}
 		if (LastChangeEffect != 0)

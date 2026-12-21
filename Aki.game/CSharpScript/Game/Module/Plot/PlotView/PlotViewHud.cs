@@ -1637,10 +1637,12 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 	protected override void OnBeforeDestroy()
 	{
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 		(HudUnitManager.Instance.Get(typeof(MechaHudHandle)) as MechaHudHandle)?.SetCommunicationVisible(visible: false);
 		UniTaskExtensions.Forget(DestroyPlotContainerAsync());
 		EntitySequenceAttachToken++;
+		IsInOption = false;
+		UnbindInput();
 		CommonLogic?.Clear();
 		RemoveDelayTimer();
 		RemoveAudioEndDelayTimer();
@@ -1928,25 +1930,19 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	private void SelectedOption(int index)
 	{
-		if (CommonLogic.Options == null)
+		if (!IsInOption || CommonLogic.Options == null)
 		{
 			return;
 		}
 		PlotOptionItem[] options = CommonLogic.Options;
-		int num = -1;
 		for (int i = 0; i < options.Length; i++)
 		{
 			if (options[i].OptionIndex == index)
 			{
-				num = i;
+				options[i].OptionClick(true);
 				break;
 			}
 		}
-		if (num < 0)
-		{
-			throw new InvalidOperationException("Sequence contains no matching element");
-		}
-		options[num].OptionClick(true);
 	}
 
 	public void SetEnableTranslucent(bool enable)

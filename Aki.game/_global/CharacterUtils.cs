@@ -167,6 +167,7 @@ public class CharacterUtils
 			18 => "CUSTOM_MOVEMENTMODE_DIVING", 
 			19 => "CUSTOM_MOVEMENTMODE_FLOWER_FLYING", 
 			20 => "CUSTOM_MOVEMENTMODE_BUD_CLIMBING", 
+			50 => "CUSTOM_MOVEMENTMODE_EXTERNALLY_DRIVEN", 
 			_ => "请补充自定义运动模式定义", 
 		};
 	}

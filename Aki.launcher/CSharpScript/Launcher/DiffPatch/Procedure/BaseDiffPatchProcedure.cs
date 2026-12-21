@@ -521,7 +521,8 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 				IL_0104:
 				val.GetResult();
 				LauncherFileLib.ClearOldPackageResDir();
-				baseDiffPatchProcedure.HadOldResCleaned = LauncherFileLib.HadDeletion;
+				bool flag = baseDiffPatchProcedure.ClearOtherLauncherVersionDirs();
+				baseDiffPatchProcedure.HadOldResCleaned = LauncherFileLib.HadDeletion | flag;
 				result = true;
 			}
 			catch (Exception exception)
@@ -696,7 +697,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInternalGetRemoteVersionConfig_003Ed__29 : IAsyncStateMachine
+	private struct _003CInternalGetRemoteVersionConfig_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -793,7 +794,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CInternalGetRemoteVersionConfig_003Ed__29>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CInternalGetRemoteVersionConfig_003Ed__30>(ref val, ref this);
 						return;
 					}
 					goto IL_01c6;
@@ -818,7 +819,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInternalGetRemoteVersionConfig_003Ed__29>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInternalGetRemoteVersionConfig_003Ed__30>(ref val2, ref this);
 						return;
 					}
 					goto IL_0265;
@@ -1023,7 +1024,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestRemoteConfig_003Ed__27 : IAsyncStateMachine
+	private struct _003CRequestRemoteConfig_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1155,7 +1156,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CRequestRemoteConfig_003Ed__27>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CRequestRemoteConfig_003Ed__28>(ref val, ref this);
 							return;
 						}
 						goto IL_011e;
@@ -1206,7 +1207,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestTierVersionConfig_003Ed__30 : IAsyncStateMachine
+	private struct _003CRequestTierVersionConfig_003Ed__31 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1379,7 +1380,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CRequestTierVersionConfig_003Ed__30>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CRequestTierVersionConfig_003Ed__31>(ref val, ref this);
 							return;
 						}
 						goto IL_02df;
@@ -2291,19 +2292,54 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestRemoteConfig_003Ed__27))]
+	private bool ClearOtherLauncherVersionDirs()
+	{
+		ResVersionInfo resourceVersionInfo = ResPackageInfo.LauncherInfo.ResourceVersionInfo;
+		string currentVersion = resourceVersionInfo.CurrentVersion;
+		if (string.IsNullOrEmpty(currentVersion) || !string.Equals(currentVersion, resourceVersionInfo.LatestVersion, StringComparison.Ordinal))
+		{
+			LauncherLog instance = LauncherLog.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("currentVersion", currentVersion);
+			buffer[1] = ("targetVersion", resourceVersionInfo.LatestVersion);
+			instance.Warn("Launcher 当前版本与本轮目标版本不一致，跳过目录清理", buffer);
+			return false;
+		}
+		string resFileDir = PathMisc.GetResFileDir(resourceVersionInfo.GetPackageVersion(), "", resourceVersionInfo.GetResType());
+		string text = resFileDir.Substring(0, resFileDir.Length - 1);
+		bool flag = false;
+		TArray<string> directories = UKuroStaticLibrary.GetDirectories(text);
+		for (int i = 0; i < directories.Num(); i++)
+		{
+			string text2 = directories.Get(i);
+			if (!string.Equals(text2, "Base", StringComparison.OrdinalIgnoreCase) && !string.Equals(text2, currentVersion, StringComparison.OrdinalIgnoreCase))
+			{
+				bool flag2 = UKuroLauncherLibrary.DeleteDirectory(text + text2);
+				LauncherLog instance2 = LauncherLog.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+				buffer2[0] = ("version", text2);
+				buffer2[1] = ("currentVersion", currentVersion);
+				buffer2[2] = ("success", flag2);
+				instance2.Info("热更完成后清理 Launcher 非当前版本目录", buffer2);
+				flag |= flag2;
+			}
+		}
+		return flag;
+	}
+
+	[AsyncStateMachine(typeof(_003CRequestRemoteConfig_003Ed__28))]
 	private UniTask<RemoteVersionConfig?> RequestRemoteConfig(List<string> prefixList, string remoteConfigUrl, Dictionary<string, RemoteVersionConfig> configMapRef)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestRemoteConfig_003Ed__27 obj = default;
+		_003CRequestRemoteConfig_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<RemoteVersionConfig>.Create();
 		obj.prefixList = prefixList;
 		obj.remoteConfigUrl = remoteConfigUrl;
 		obj.configMapRef = configMapRef;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestRemoteConfig_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestRemoteConfig_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2406,34 +2442,34 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 		return ERemoteConfigResult.Success;
 	}
 
-	[AsyncStateMachine(typeof(_003CInternalGetRemoteVersionConfig_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CInternalGetRemoteVersionConfig_003Ed__30))]
 	private UniTask<ERemoteConfigResult> InternalGetRemoteVersionConfig(bool ignoreOutDateAndIllegal = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInternalGetRemoteVersionConfig_003Ed__29 obj = default;
+		_003CInternalGetRemoteVersionConfig_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ERemoteConfigResult>.Create();
 		obj._003C_003E4__this = this;
 		obj.ignoreOutDateAndIllegal = ignoreOutDateAndIllegal;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInternalGetRemoteVersionConfig_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInternalGetRemoteVersionConfig_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestTierVersionConfig_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CRequestTierVersionConfig_003Ed__31))]
 	private UniTask<bool> RequestTierVersionConfig(string urlPath, List<string> prefixList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestTierVersionConfig_003Ed__30 obj = default;
+		_003CRequestTierVersionConfig_003Ed__31 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.urlPath = urlPath;
 		obj.prefixList = prefixList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestTierVersionConfig_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestTierVersionConfig_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

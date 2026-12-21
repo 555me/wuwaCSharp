@@ -441,8 +441,8 @@ public class ChronicleFunFactPopupView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private string GetLocationName(WanderingTrailsFunFact config)
 	{
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		string areaLocationName = ChronicleModel.Instance.GetAreaLocationName(config.AreaId);
 		if (!string.IsNullOrEmpty(areaLocationName))
 		{
@@ -545,10 +545,14 @@ public class ChronicleFunFactPopupView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private IOccupationInfo? GetAccessEntityOccupation()
 	{
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		ChronicleFunFactData funFactData = FunFactData;
 		if (funFactData == null || funFactData.State != ChronicleFunFactState.UnLock || funFactData.ContentId != 501)
+		{
+			return null;
+		}
+		if (GameModeModel.Instance.IsMulti)
 		{
 			return null;
 		}
@@ -786,7 +790,7 @@ public class ChronicleFunFactPopupView(UiViewInfo viewInfo) : UiViewBase(viewInf
 	{
 		int dynamicMarkId;
 		int entityId;
-		if (FunFactData != null)
+		if (FunFactData != null && !ChronicleController.CheckMultiDisabled())
 		{
 			int conditionGroupId;
 			(dynamicMarkId, entityId, conditionGroupId) = GetCurrentAccessMark();

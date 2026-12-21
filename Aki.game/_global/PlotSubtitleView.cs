@@ -85,7 +85,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass205_0
+	private sealed class _003C_003Ec__DisplayClass207_0
 	{
 		public Action callback;
 
@@ -100,7 +100,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseBackgroundUiThis_003Ed__224 : IAsyncStateMachine
+	private struct _003CCloseBackgroundUiThis_003Ed__226 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -149,7 +149,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseBackgroundUiThis_003Ed__224>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseBackgroundUiThis_003Ed__226>(ref val2, ref this);
 						return;
 					}
 				}
@@ -193,7 +193,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseWhichBackgroundUi_003Ed__225 : IAsyncStateMachine
+	private struct _003CCloseWhichBackgroundUi_003Ed__227 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -248,7 +248,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseWhichBackgroundUi_003Ed__225>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseWhichBackgroundUi_003Ed__227>(ref val, ref this);
 							return;
 						}
 						goto IL_00ca;
@@ -290,7 +290,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeInBgPhoto_003Ed__213 : IAsyncStateMachine
+	private struct _003CFadeInBgPhoto_003Ed__215 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -379,7 +379,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhoto_003Ed__213>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhoto_003Ed__215>(ref val, ref this);
 						return;
 					}
 				}
@@ -422,7 +422,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeInBgPhotoMiddle_003Ed__215 : IAsyncStateMachine
+	private struct _003CFadeInBgPhotoMiddle_003Ed__217 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -492,7 +492,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhotoMiddle_003Ed__215>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhotoMiddle_003Ed__217>(ref val, ref this);
 						return;
 					}
 				}
@@ -535,7 +535,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeOutBgPhoto_003Ed__214 : IAsyncStateMachine
+	private struct _003CFadeOutBgPhoto_003Ed__216 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -578,7 +578,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhoto_003Ed__214>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhoto_003Ed__216>(ref val, ref this);
 						return;
 					}
 				}
@@ -621,7 +621,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeOutBgPhotoMiddle_003Ed__216 : IAsyncStateMachine
+	private struct _003CFadeOutBgPhotoMiddle_003Ed__218 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -664,7 +664,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhotoMiddle_003Ed__216>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhotoMiddle_003Ed__218>(ref val, ref this);
 						return;
 					}
 				}
@@ -707,7 +707,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingCloseSequenceAsync_003Ed__87 : IAsyncStateMachine
+	private struct _003COnPlayingCloseSequenceAsync_003Ed__88 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -749,7 +749,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__87>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__88>(ref val, ref this);
 						return;
 					}
 					goto IL_009d;
@@ -790,7 +790,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingStartSequenceAsync_003Ed__85 : IAsyncStateMachine
+	private struct _003COnPlayingStartSequenceAsync_003Ed__86 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -832,7 +832,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__85>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__86>(ref val, ref this);
 						return;
 					}
 					goto IL_009d;
@@ -873,7 +873,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlotViewBgFadePhoto_003Ed__206 : IAsyncStateMachine
+	private struct _003COnPlotViewBgFadePhoto_003Ed__208 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -950,7 +950,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__206>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__208>(ref val, ref this);
 							return;
 						}
 						goto IL_00b6;
@@ -963,7 +963,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__206>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__208>(ref val, ref this);
 							return;
 						}
 						goto IL_01a9;
@@ -974,7 +974,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__206>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__208>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1016,7 +1016,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__206>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlotViewBgFadePhoto_003Ed__208>(ref val, ref this);
 						return;
 					}
 					goto IL_0121;
@@ -1055,7 +1055,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenBackgroundUi_003Ed__221 : IAsyncStateMachine
+	private struct _003COpenBackgroundUi_003Ed__223 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1142,7 +1142,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__221>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__223>(ref val, ref this);
 								return;
 							}
 							goto IL_0117;
@@ -1154,7 +1154,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__221>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__223>(ref val, ref this);
 							return;
 						}
 						goto IL_026c;
@@ -1206,7 +1206,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__221>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__223>(ref val, ref this);
 						return;
 					}
 					goto IL_0320;
@@ -1237,7 +1237,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__221>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUi_003Ed__223>(ref val, ref this);
 						return;
 					}
 					goto IL_01ce;
@@ -1281,7 +1281,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenBackgroundUiForSeekSpine_003Ed__222 : IAsyncStateMachine
+	private struct _003COpenBackgroundUiForSeekSpine_003Ed__224 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1366,7 +1366,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__222>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__224>(ref val, ref this);
 								return;
 							}
 							goto IL_0111;
@@ -1378,7 +1378,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__222>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__224>(ref val, ref this);
 							return;
 						}
 						goto IL_0260;
@@ -1430,7 +1430,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__222>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__224>(ref val, ref this);
 						return;
 					}
 					goto IL_0314;
@@ -1461,7 +1461,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__222>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenBackgroundUiForSeekSpine_003Ed__224>(ref val, ref this);
 						return;
 					}
 					goto IL_01c8;
@@ -1505,7 +1505,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayUiLevelSeq_003Ed__223 : IAsyncStateMachine
+	private struct _003CPlayUiLevelSeq_003Ed__225 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1553,7 +1553,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayUiLevelSeq_003Ed__223>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayUiLevelSeq_003Ed__225>(ref val, ref this);
 							return;
 						}
 						goto IL_00c6;
@@ -1596,7 +1596,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrePreloadOpenBackgroundUi_003Ed__220 : IAsyncStateMachine
+	private struct _003CPrePreloadOpenBackgroundUi_003Ed__222 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1668,7 +1668,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrePreloadOpenBackgroundUi_003Ed__220>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrePreloadOpenBackgroundUi_003Ed__222>(ref val, ref this);
 						return;
 					}
 					goto IL_0124;
@@ -1709,7 +1709,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadOpenBackgroundUi_003Ed__219 : IAsyncStateMachine
+	private struct _003CPreloadOpenBackgroundUi_003Ed__221 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1770,7 +1770,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadOpenBackgroundUi_003Ed__219>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadOpenBackgroundUi_003Ed__221>(ref val, ref this);
 						return;
 					}
 					goto IL_0118;
@@ -1811,7 +1811,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRemovePhotoAtOnce_003Ed__217 : IAsyncStateMachine
+	private struct _003CRemovePhotoAtOnce_003Ed__219 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1855,7 +1855,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRemovePhotoAtOnce_003Ed__217>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRemovePhotoAtOnce_003Ed__219>(ref val, ref this);
 						return;
 					}
 					goto IL_0095;
@@ -1896,7 +1896,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetBackgroundImage_003Ed__205 : IAsyncStateMachine
+	private struct _003CSetBackgroundImage_003Ed__207 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1908,7 +1908,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 		public PlotSubtitleView _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass205_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass207_0 _003C_003E8__1;
 
 		private ITalkBackground _003Cconfig_003E5__2;
 
@@ -2038,7 +2038,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 				{
 				default:
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass205_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass207_0();
 					_003C_003E8__1.callback = callback;
 					_003Cconfig_003E5__2 = backgroundConfig;
 					if (_003Cconfig_003E5__2 == null)
@@ -2051,7 +2051,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 								return;
 							}
 							goto IL_00e7;
@@ -2085,7 +2085,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 						return;
 					}
 					goto IL_01dd;
@@ -2151,7 +2151,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 						return;
 					}
 					goto IL_02d1;
@@ -2167,7 +2167,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 						return;
 					}
 					goto IL_0349;
@@ -2190,7 +2190,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 5);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 						return;
 					}
 					goto IL_03c5;
@@ -2204,7 +2204,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 6);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 						return;
 					}
 					goto IL_042c;
@@ -2217,7 +2217,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 9);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 						return;
 					}
 					break;
@@ -2231,7 +2231,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 7);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 							return;
 						}
 						goto IL_04b3;
@@ -2244,7 +2244,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						{
 							num = (_003C_003E1__state = 8);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 							return;
 						}
 						goto IL_0541;
@@ -2268,7 +2268,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__205>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBackgroundImage_003Ed__207>(ref val, ref this);
 						return;
 					}
 					goto IL_0255;
@@ -2820,23 +2820,34 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		((UUIItem)GetText(12)).SetUIActive(false);
 	}
 
+	protected override void OnBeforeShow()
+	{
+		RefreshButtonsByPlotConfig();
+		if (DisableInteractSources.Count > 0)
+		{
+			ApplyInteractPlotState();
+		}
+		RestorePlotButtonsVisibility();
+		UpdatePlotTextOffset();
+	}
+
 	protected override void OnAfterShow()
 	{
 		EventSystem.Instance.Emit(EEventName.PlotViewChange, ViewInfo.Name, p2: true);
 		SkipComp?.EnableSkipButton(FlowController.Instance.IsSkipEnabled());
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__85))]
+	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__86))]
 	protected override UniTask OnPlayingStartSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingStartSequenceAsync_003Ed__85 obj = default;
+		_003COnPlayingStartSequenceAsync_003Ed__86 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__85>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__86>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2854,17 +2865,17 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		ClearPendingImmersiveSleep();
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__87))]
+	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__88))]
 	protected override UniTask OnPlayingCloseSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingCloseSequenceAsync_003Ed__87 obj = default;
+		_003COnPlayingCloseSequenceAsync_003Ed__88 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__87>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__88>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2975,6 +2986,17 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 
 	private void UpdateByPlotConfig()
 	{
+		RefreshButtonsByPlotConfig();
+		ClearOptions();
+		ResetSubtitle();
+		DisableInteractSources.Clear();
+		DisableSkipSources.Clear();
+		RestorePlotButtonsVisibility();
+		UpdatePlotTextOffset();
+	}
+
+	private void RefreshButtonsByPlotConfig()
+	{
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
@@ -2989,13 +3011,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		((ULGUIBehaviour)GetButton(18)).RootUIComp.Get().SetUIActive(CanShowHideButtonByPlotConfig);
 		ReviewComp.EnableReviewButton(CanShowReviewButtonByPlotConfig);
 		((ULGUIBehaviour)GetButton(1)).RootUIComp.Get().SetUIActive(SubtitleLevel == EPlotLevel.LevelB);
-		ClearOptions();
 		UpdateAutoPlayButton();
-		ResetSubtitle();
-		DisableInteractSources.Clear();
-		DisableSkipSources.Clear();
-		RestorePlotButtonsVisibility();
-		UpdatePlotTextOffset();
 	}
 
 	private void UpdateAutoPlayButton()
@@ -4918,29 +4934,29 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 	{
 	}
 
-	[AsyncStateMachine(typeof(_003CSetBackgroundImage_003Ed__205))]
+	[AsyncStateMachine(typeof(_003CSetBackgroundImage_003Ed__207))]
 	private UniTask SetBackgroundImage(ITalkBackground? backgroundConfig, Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetBackgroundImage_003Ed__205 obj = default;
+		_003CSetBackgroundImage_003Ed__207 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.backgroundConfig = backgroundConfig;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetBackgroundImage_003Ed__205>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetBackgroundImage_003Ed__207>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlotViewBgFadePhoto_003Ed__206))]
+	[AsyncStateMachine(typeof(_003COnPlotViewBgFadePhoto_003Ed__208))]
 	private UniTask OnPlotViewBgFadePhoto(bool isFadeIn, bool isFull, string? path = null, Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlotViewBgFadePhoto_003Ed__206 obj = default;
+		_003COnPlotViewBgFadePhoto_003Ed__208 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isFadeIn = isFadeIn;
@@ -4948,7 +4964,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		obj.path = path;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlotViewBgFadePhoto_003Ed__206>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlotViewBgFadePhoto_003Ed__208>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5102,79 +5118,79 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		PlotViewPhotoCallback?.Invoke(null);
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeInBgPhoto_003Ed__213))]
+	[AsyncStateMachine(typeof(_003CFadeInBgPhoto_003Ed__215))]
 	public UniTask FadeInBgPhoto(string? path = null, Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeInBgPhoto_003Ed__213 obj = default;
+		_003CFadeInBgPhoto_003Ed__215 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeInBgPhoto_003Ed__213>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeInBgPhoto_003Ed__215>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeOutBgPhoto_003Ed__214))]
+	[AsyncStateMachine(typeof(_003CFadeOutBgPhoto_003Ed__216))]
 	public UniTask FadeOutBgPhoto(Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeOutBgPhoto_003Ed__214 obj = default;
+		_003CFadeOutBgPhoto_003Ed__216 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeOutBgPhoto_003Ed__214>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeOutBgPhoto_003Ed__216>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeInBgPhotoMiddle_003Ed__215))]
+	[AsyncStateMachine(typeof(_003CFadeInBgPhotoMiddle_003Ed__217))]
 	public UniTask FadeInBgPhotoMiddle(string? path = null, Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeInBgPhotoMiddle_003Ed__215 obj = default;
+		_003CFadeInBgPhotoMiddle_003Ed__217 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeInBgPhotoMiddle_003Ed__215>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeInBgPhotoMiddle_003Ed__217>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeOutBgPhotoMiddle_003Ed__216))]
+	[AsyncStateMachine(typeof(_003CFadeOutBgPhotoMiddle_003Ed__218))]
 	public UniTask FadeOutBgPhotoMiddle(Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeOutBgPhotoMiddle_003Ed__216 obj = default;
+		_003CFadeOutBgPhotoMiddle_003Ed__218 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeOutBgPhotoMiddle_003Ed__216>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeOutBgPhotoMiddle_003Ed__218>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRemovePhotoAtOnce_003Ed__217))]
+	[AsyncStateMachine(typeof(_003CRemovePhotoAtOnce_003Ed__219))]
 	public UniTask RemovePhotoAtOnce()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRemovePhotoAtOnce_003Ed__217 obj = default;
+		_003CRemovePhotoAtOnce_003Ed__219 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRemovePhotoAtOnce_003Ed__217>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRemovePhotoAtOnce_003Ed__219>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5187,45 +5203,45 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		return FullscreenAdaptAnchor;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadOpenBackgroundUi_003Ed__219))]
+	[AsyncStateMachine(typeof(_003CPreloadOpenBackgroundUi_003Ed__221))]
 	public UniTask PreloadOpenBackgroundUi(TArray<string> uiNameArray, bool useFullscreenAdaptAnchor = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadOpenBackgroundUi_003Ed__219 obj = default;
+		_003CPreloadOpenBackgroundUi_003Ed__221 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.uiNameArray = uiNameArray;
 		obj.useFullscreenAdaptAnchor = useFullscreenAdaptAnchor;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadOpenBackgroundUi_003Ed__219>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadOpenBackgroundUi_003Ed__221>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrePreloadOpenBackgroundUi_003Ed__220))]
+	[AsyncStateMachine(typeof(_003CPrePreloadOpenBackgroundUi_003Ed__222))]
 	public UniTask PrePreloadOpenBackgroundUi(List<string> uiNameArray, bool useFullscreenAdaptAnchor = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrePreloadOpenBackgroundUi_003Ed__220 obj = default;
+		_003CPrePreloadOpenBackgroundUi_003Ed__222 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.uiNameArray = uiNameArray;
 		obj.useFullscreenAdaptAnchor = useFullscreenAdaptAnchor;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrePreloadOpenBackgroundUi_003Ed__220>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrePreloadOpenBackgroundUi_003Ed__222>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenBackgroundUi_003Ed__221))]
+	[AsyncStateMachine(typeof(_003COpenBackgroundUi_003Ed__223))]
 	public UniTask OpenBackgroundUi(string uiName, string spineName, bool needLoop = true, bool useFullscreenAdaptAnchor = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenBackgroundUi_003Ed__221 obj = default;
+		_003COpenBackgroundUi_003Ed__223 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.uiName = uiName;
@@ -5233,68 +5249,68 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		obj.needLoop = needLoop;
 		obj.useFullscreenAdaptAnchor = useFullscreenAdaptAnchor;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenBackgroundUi_003Ed__221>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenBackgroundUi_003Ed__223>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenBackgroundUiForSeekSpine_003Ed__222))]
+	[AsyncStateMachine(typeof(_003COpenBackgroundUiForSeekSpine_003Ed__224))]
 	public UniTask OpenBackgroundUiForSeekSpine(string uiName, TArray<SpineThingsInfo> spineArray, bool useFullscreenAdaptAnchor = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenBackgroundUiForSeekSpine_003Ed__222 obj = default;
+		_003COpenBackgroundUiForSeekSpine_003Ed__224 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.uiName = uiName;
 		obj.spineArray = spineArray;
 		obj.useFullscreenAdaptAnchor = useFullscreenAdaptAnchor;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenBackgroundUiForSeekSpine_003Ed__222>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenBackgroundUiForSeekSpine_003Ed__224>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayUiLevelSeq_003Ed__223))]
+	[AsyncStateMachine(typeof(_003CPlayUiLevelSeq_003Ed__225))]
 	public UniTask PlayUiLevelSeq(string seqName)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayUiLevelSeq_003Ed__223 obj = default;
+		_003CPlayUiLevelSeq_003Ed__225 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.seqName = seqName;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayUiLevelSeq_003Ed__223>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayUiLevelSeq_003Ed__225>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseBackgroundUiThis_003Ed__224))]
+	[AsyncStateMachine(typeof(_003CCloseBackgroundUiThis_003Ed__226))]
 	public UniTask CloseBackgroundUiThis()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseBackgroundUiThis_003Ed__224 obj = default;
+		_003CCloseBackgroundUiThis_003Ed__226 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseBackgroundUiThis_003Ed__224>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseBackgroundUiThis_003Ed__226>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseWhichBackgroundUi_003Ed__225))]
+	[AsyncStateMachine(typeof(_003CCloseWhichBackgroundUi_003Ed__227))]
 	public UniTask CloseWhichBackgroundUi(PlotChildView sonUi)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseWhichBackgroundUi_003Ed__225 obj = default;
+		_003CCloseWhichBackgroundUi_003Ed__227 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sonUi = sonUi;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseWhichBackgroundUi_003Ed__225>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseWhichBackgroundUi_003Ed__227>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

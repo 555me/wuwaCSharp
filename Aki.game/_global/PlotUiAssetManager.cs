@@ -306,14 +306,16 @@ public class PlotUiAssetManager
 
 	private void RemovePlotUiAssetImp(string plotId, bool clearQte)
 	{
+		List<int> qteIds = new List<int>();
 		if (PlotIdUiAssetMap.TryGetValue(plotId, out PlotUiAsset value))
 		{
+			qteIds = value.GetPreloadQteIds();
 			value.Clear();
 		}
 		PlotIdUiAssetMap.Remove(plotId);
 		if (clearQte)
 		{
-			CommonQteController.Instance.ClearPreloadQteRes();
+			CommonQteController.Instance.ClearPreloadQteRes(qteIds);
 		}
 	}
 

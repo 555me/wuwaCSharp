@@ -149,4 +149,10 @@ public class FishingRoleTechItem : GridProxyAbstract<IFishingTechNode>
 		OnClickToggleBack?.Invoke(Node, GetExtendToggle(6));
 		GetExtendToggle(6).SetToggleState((EToggleState)1, false, false, false);
 	}
+
+	public void SetSelectState(bool isSelect)
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		GetExtendToggle(6).SetToggleState((EToggleState)(isSelect ? 1 : 0), false, false, false);
+	}
 }

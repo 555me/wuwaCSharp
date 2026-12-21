@@ -76,6 +76,8 @@ public class MechaMoveComponent : CharacterMoveComponent
 
 	private bool LowAltitude => TagComponent?.HasTag(CharacterHoverComponentConstant.LOW_ALTITUDE_TAG_ID) ?? false;
 
+	private bool ForbidJumpInterruptSkill => TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.禁止跳跃打断技能"]) ?? false;
+
 	private long CurrentFlightPitchBuff
 	{
 		get
@@ -122,6 +124,10 @@ public class MechaMoveComponent : CharacterMoveComponent
 		{
 			return base.CanJumpPress();
 		}
+		if (ForbidJumpInterruptSkill)
+		{
+			return true;
+		}
 		CharacterSkillComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterSkillComponent>();
 		if (component != null && ((EntityComponent)component).Valid)
 		{
@@ -137,7 +143,7 @@ public class MechaMoveComponent : CharacterMoveComponent
 		{
 			base.JumpPress();
 		}
-		else if (!CheckInHit() && CanJumpPress())
+		else if (!CheckInHit() && CanJumpPress() && !ForbidJumpInterruptSkill)
 		{
 			TagComponent?.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]);
 			CharacterSkillComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterSkillComponent>();

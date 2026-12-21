@@ -29,4 +29,22 @@ public static class MechaFunctionHelper
 		}
 		return false;
 	}
+
+	public static bool IsBubbleSkill(int skillId)
+	{
+		return skillId == 800083;
+	}
+
+	public static string GetTipsTextKey(int skillId)
+	{
+		if (IsBubbleSkill(skillId))
+		{
+			return "No_CavitationZone";
+		}
+		if (CurrentIsOnMecha())
+		{
+			return "Flying_Tip_002";
+		}
+		return "Mecha_NoMecha";
+	}
 }

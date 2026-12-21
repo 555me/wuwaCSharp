@@ -210,12 +210,13 @@ public class LevelPlayInfo : LogicTreeContainer
 	{
 		get
 		{
-			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001b: Expected I4, but got Unknown
 			if (!InnerLevelPlayType.HasValue)
 			{
 				return -1;
 			}
-			return LevelPlayDefine.levelPlayTypeToNumber[InnerLevelPlayType.Value];
+			return (int)InnerLevelPlayType.Value;
 		}
 	}
 

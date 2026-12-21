@@ -679,6 +679,23 @@ public class MapExploreToolController : UiControllerBase
 			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 放置临时传送点功能被禁用", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
 			return false;
 		}
+		EntityHandle? entityById = CreatureModel.Instance.GetEntityById(usingInfo.CharId);
+		object obj;
+		if (entityById == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = entityById.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
+		}
+		if (obj != null && ((BaseTagComponent)obj).HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.水下战斗区域开启.处于区域内部"]))
+		{
+			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.IllegalExploreToolUsingPos);
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 处于水下战斗空泡内，禁止放置临时传送点", new ReadOnlySpan<(string, object)>(("UsingInfo", (object)usingInfo)));
+			return false;
+		}
 		if (!MapModel.Instance.IsInMapPolygon(usingInfo.Pos))
 		{
 			PromptCheckTip(usingInfo, EMapExploreToolCheckTipId.IllegalExploreToolUsingPos);

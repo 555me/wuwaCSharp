@@ -295,8 +295,8 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 	{
 		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
 		Selected = false;
 		LevelSequencePlayer.StopSequenceByKey("UI_Show", needEvent: false, toLastFrame: true);
 		if (!HasInit && !HasAdd)
@@ -315,21 +315,8 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 			return;
 		}
 		RootItem.SetAlpha(1f);
-		string actionInfo = Data.ActionInfo;
 		int? displaySkillId = Data.DisplaySkillId;
-		ComboTeachingNodeDefine.KeyMap.TryGetValue(actionInfo, out var value);
-		CheckAction = value;
-		ComboTeachingNodeDefine.ActionMap.TryGetValue(actionInfo, out string value2);
-		if (value2 == null)
-		{
-			value2 = "";
-		}
-		value2 = ApplySpecialIcon((index < config.SpecialIconIDLength) ? config.SpecialIconID(index) : null, value2);
-		InputActionOrAxisKeyItem actionOrAxisKeyItem = new InputActionOrAxisKeyItem
-		{
-			ActionOrAxisName = value2
-		};
-		KeyComponent?.RefreshByActionOrAxis(actionOrAxisKeyItem);
+		RefreshKeyHint(Data);
 		if (isHoldAction)
 		{
 			LevelSequencePlayer.PlayLevelSequenceByName("AutoLoop");
@@ -665,24 +652,30 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		ComboTeaching config = Data.Config;
 		if (index < config.KeyIDLength && !string.IsNullOrEmpty(config.KeyID(index)))
 		{
-			string actionInfo = Data.ActionInfo;
-			ComboTeachingNodeDefine.KeyMap.TryGetValue(actionInfo, out var value);
-			CheckAction = value;
-			ComboTeachingNodeDefine.ActionMap.TryGetValue(actionInfo, out string value2);
-			if (value2 == null)
-			{
-				value2 = "";
-			}
-			value2 = ApplySpecialIcon((index < config.SpecialIconIDLength) ? config.SpecialIconID(index) : null, value2);
-			InputActionOrAxisKeyItem actionOrAxisKeyItem = new InputActionOrAxisKeyItem
-			{
-				ActionOrAxisName = value2
-			};
-			KeyComponent?.RefreshByActionOrAxis(actionOrAxisKeyItem);
+			RefreshKeyHint(Data);
 		}
 	}
 
-	private string ApplySpecialIcon(string special, string defaultKeyName)
+	private void RefreshKeyHint(IComboTeachingInfo data)
+	{
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		ComboTeachingNodeDefine.KeyMap.TryGetValue(data.ActionInfo, out CheckAction);
+		ComboTeachingNodeDefine.ActionMap.TryGetValue(data.ActionInfo, out string value);
+		if (Info.Instance.IsInGamepad())
+		{
+			value = InputModel.Instance.GetCurrentInputData()?.GetActionNameByInputAction(CheckAction) ?? value;
+		}
+		ComboTeaching config = data.Config;
+		int index = data.Index;
+		string special = ((index < config.SpecialIconIDLength) ? config.SpecialIconID(index) : null);
+		KeyComponent?.RefreshByActionOrAxis(new InputActionOrAxisKeyItem
+		{
+			ActionOrAxisName = ApplySpecialIcon(special, value ?? string.Empty)
+		});
+	}
+
+	private string ApplySpecialIcon(string? special, string defaultKeyName)
 	{
 		if (string.IsNullOrEmpty(special) || special == "0")
 		{

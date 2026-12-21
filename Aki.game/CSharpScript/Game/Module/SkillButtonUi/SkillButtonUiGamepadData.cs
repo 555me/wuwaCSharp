@@ -915,30 +915,34 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		LockRefresh = true;
 		IsAimActionKeys = !IsAimActionKeys;
 		TsCharacterController characterController = Global.CharacterController;
+		if (characterController == null)
+		{
+			Log.Instance.Warn((ELogModule)35, (ELogAuthor)114, "[ChangeAimActionKeys] playerController is null", default(ReadOnlySpan<(string, object)>));
+		}
 		if (IsAimActionKeys)
 		{
 			if (ChangeSkillActionName == "攻击")
 			{
 				if (AttackActionAimKeys != null)
 				{
-					characterController.SetActionEnable("攻击", bEnable: false);
+					characterController?.SetActionEnable("攻击", bEnable: false);
 					foreach (string attackActionAimKey in AttackActionAimKeys)
 					{
-						characterController.SetCustomAction(attackActionAimKey, "攻击");
+						characterController?.SetCustomAction(attackActionAimKey, "攻击");
 					}
-					characterController.SetCustomAction(EKey.Gamepad_RightThumbstick, "攻击");
-					characterController.SetActionEnable("攀爬", bEnable: false);
+					characterController?.SetCustomAction(EKey.Gamepad_RightThumbstick, "攻击");
+					characterController?.SetActionEnable("攀爬", bEnable: false);
 					if (ClimbActionNormalKeys != null)
 					{
 						foreach (string climbActionNormalKey in ClimbActionNormalKeys)
 						{
 							if (climbActionNormalKey != EKey.Gamepad_RightTrigger)
 							{
-								characterController.SetCustomAction(climbActionNormalKey, "攀爬");
+								characterController?.SetCustomAction(climbActionNormalKey, "攀爬");
 							}
 						}
 					}
-					characterController.SetCustomAction(EKey.Gamepad_RightThumbstick, "攀爬");
+					characterController?.SetCustomAction(EKey.Gamepad_RightThumbstick, "攀爬");
 				}
 				else
 				{
@@ -949,18 +953,18 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 			{
 				if (!string.IsNullOrEmpty(ChangeSkillActionName))
 				{
-					characterController.SetActionEnable(ChangeSkillActionName, bEnable: false);
+					characterController?.SetActionEnable(ChangeSkillActionName, bEnable: false);
 					foreach (string changeSkillAimKey in ChangeSkillAimKeys)
 					{
-						characterController.SetCustomAction(changeSkillAimKey, ChangeSkillActionName);
+						characterController?.SetCustomAction(changeSkillAimKey, ChangeSkillActionName);
 					}
 				}
 				if (AttackActionAimKeys != null)
 				{
-					characterController.SetActionEnable("攻击", bEnable: false);
+					characterController?.SetActionEnable("攻击", bEnable: false);
 					foreach (string attackActionAimKey2 in AttackActionAimKeys)
 					{
-						characterController.SetCustomAction(attackActionAimKey2, "攻击");
+						characterController?.SetCustomAction(attackActionAimKey2, "攻击");
 					}
 				}
 				else
@@ -971,11 +975,14 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		}
 		else if (ChangeSkillActionName == "攻击")
 		{
-			characterController.SetActionEnable("攀爬", bEnable: true);
-			characterController.SetActionEnable("攻击", bEnable: true);
-			foreach (string attackActionAimKey3 in AttackActionAimKeys)
+			characterController?.SetActionEnable("攀爬", bEnable: true);
+			characterController?.SetActionEnable("攻击", bEnable: true);
+			if (AttackActionAimKeys != null)
 			{
-				characterController.ResetAllCustomAction(attackActionAimKey3);
+				foreach (string attackActionAimKey3 in AttackActionAimKeys)
+				{
+					characterController?.ResetAllCustomAction(attackActionAimKey3);
+				}
 			}
 			if (ClimbActionNormalKeys != null)
 			{
@@ -983,26 +990,32 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 				{
 					if (climbActionNormalKey2 != EKey.Gamepad_RightTrigger)
 					{
-						characterController.ResetAllCustomAction(climbActionNormalKey2);
+						characterController?.ResetAllCustomAction(climbActionNormalKey2);
 					}
 				}
 			}
-			characterController.ResetAllCustomAction(EKey.Gamepad_RightThumbstick);
+			characterController?.ResetAllCustomAction(EKey.Gamepad_RightThumbstick);
 		}
 		else
 		{
 			if (!string.IsNullOrEmpty(ChangeSkillActionName))
 			{
-				characterController.SetActionEnable(ChangeSkillActionName, bEnable: true);
-				foreach (string changeSkillAimKey2 in ChangeSkillAimKeys)
+				characterController?.SetActionEnable(ChangeSkillActionName, bEnable: true);
+				if (ChangeSkillAimKeys != null)
 				{
-					characterController.ResetAllCustomAction(changeSkillAimKey2);
+					foreach (string changeSkillAimKey2 in ChangeSkillAimKeys)
+					{
+						characterController?.ResetAllCustomAction(changeSkillAimKey2);
+					}
 				}
 			}
-			characterController.SetActionEnable("攻击", bEnable: true);
-			foreach (string attackActionAimKey4 in AttackActionAimKeys)
+			characterController?.SetActionEnable("攻击", bEnable: true);
+			if (AttackActionAimKeys != null)
 			{
-				characterController.ResetAllCustomAction(attackActionAimKey4);
+				foreach (string attackActionAimKey4 in AttackActionAimKeys)
+				{
+					characterController?.ResetAllCustomAction(attackActionAimKey4);
+				}
 			}
 		}
 		LockRefresh = false;

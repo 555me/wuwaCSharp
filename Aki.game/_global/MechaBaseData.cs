@@ -30,6 +30,11 @@ public abstract class MechaBaseData
 		return 0;
 	}
 
+	public virtual int GetMechaId()
+	{
+		return ModelId;
+	}
+
 	public int GetModelId()
 	{
 		return ModelId;

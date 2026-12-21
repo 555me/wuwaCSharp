@@ -780,7 +780,7 @@ public class BattleSkillItem : BattleChildView
 		}
 		if (obj == null)
 		{
-			obj = Array.Empty<int>();
+			obj = new int[1];
 		}
 		int[] array = (int[])obj;
 		foreach (int num in array)

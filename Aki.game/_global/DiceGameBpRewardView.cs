@@ -61,9 +61,43 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	private readonly record struct PreviewEntry(TItem Item, string PicPath);
 
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass64_0
+	{
+		public LevelSequencePlayer sequencePlayer;
+
+		public string outSequence;
+
+		public DiceGameBpRewardView _003C_003E4__this;
+
+		public string inSequence;
+
+		internal UniTask _003CSwitchPreviewAsync_003Eb__0()
+		{
+			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+			return sequencePlayer.PlaySequenceAsync(outSequence, new CustomPromise<bool>());
+		}
+
+		internal void _003CSwitchPreviewAsync_003Eb__1()
+		{
+			_003C_003E4__this.FinishPreviewSwitchOnCancel(outSequence, inSequence);
+		}
+
+		internal UniTask _003CSwitchPreviewAsync_003Eb__2()
+		{
+			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+			return sequencePlayer.PlaySequenceAsync(inSequence, new CustomPromise<bool>());
+		}
+
+		internal void _003CSwitchPreviewAsync_003Eb__3()
+		{
+			_003C_003E4__this.FinishPreviewSwitchOnCancel(inSequence, inSequence);
+		}
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CClaimAsync_003Ed__75 : IAsyncStateMachine
+	private struct _003CClaimAsync_003Ed__80 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -110,7 +144,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CClaimAsync_003Ed__75>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CClaimAsync_003Ed__80>(ref val, ref this);
 							return;
 						}
 					}
@@ -166,7 +200,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeHideAsync_003Ed__42 : IAsyncStateMachine
+	private struct _003COnBeforeHideAsync_003Ed__46 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -209,7 +243,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__42>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__46>(ref val, ref this);
 						return;
 					}
 					goto IL_00a0;
@@ -250,7 +284,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__36 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -262,30 +296,30 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 		private void MoveNext()
 		{
-			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0203: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			DiceGameBpRewardView CS_0024_003C_003E8__locals19 = _003C_003E4__this;
+			DiceGameBpRewardView CS_0024_003C_003E8__locals21 = _003C_003E4__this;
 			try
 			{
 				Awaiter val;
@@ -294,65 +328,66 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0190;
+					goto IL_01a1;
 				}
 				if (num == 1)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0212;
+					goto IL_0223;
 				}
-				UUIItem item = CS_0024_003C_003E8__locals19.GetItem(19);
+				UUIItem item = CS_0024_003C_003E8__locals21.GetItem(19);
 				UniTask val2;
 				if (item != null)
 				{
-					UUISprite? sprite = CS_0024_003C_003E8__locals19.GetSprite(9);
-					CS_0024_003C_003E8__locals19.ExperienceBarMaxWidth = ((sprite != null) ? ((UUIItem)sprite).GetWidth() : 0f);
-					CS_0024_003C_003E8__locals19.RewardScroll = new DynamicScrollView<DiceGameBpRewardDynamicItem, DiceGameBpRewardSizeItem, DiceGameBpRewardData>(CS_0024_003C_003E8__locals19.GetUIDynScrollViewComponent(10), item, new DiceGameBpRewardSizeItem(), CreateRewardItem);
-					UUIHorizontalLayout? horizontalLayout = CS_0024_003C_003E8__locals19.GetHorizontalLayout(5);
+					UUISprite? sprite = CS_0024_003C_003E8__locals21.GetSprite(9);
+					CS_0024_003C_003E8__locals21.ExperienceBarMaxWidth = ((sprite != null) ? ((UUIItem)sprite).GetWidth() : 0f);
+					CS_0024_003C_003E8__locals21.PreviewSequencePlayer = new LevelSequencePlayer(CS_0024_003C_003E8__locals21.GetRootItem());
+					CS_0024_003C_003E8__locals21.RewardScroll = new DynamicScrollView<DiceGameBpRewardDynamicItem, DiceGameBpRewardSizeItem, DiceGameBpRewardData>(CS_0024_003C_003E8__locals21.GetUIDynScrollViewComponent(10), item, new DiceGameBpRewardSizeItem(), CreateRewardItem);
+					UUIHorizontalLayout? horizontalLayout = CS_0024_003C_003E8__locals21.GetHorizontalLayout(5);
 					Func<PageDot<int>> gridProxyCreateFunction = () => new PageDot<int>();
-					AActor owner = ((UActorComponent)CS_0024_003C_003E8__locals19.GetItem(6)).GetOwner();
-					CS_0024_003C_003E8__locals19.PreviewPageDots = new GenericLayout<PageDot<int>, int>((UUILayoutBase)(object)horizontalLayout, gridProxyCreateFunction, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null));
-					CS_0024_003C_003E8__locals19.StageReward = new DiceGameBpRewardTemplateItem(isLarge: false);
+					AActor owner = ((UActorComponent)CS_0024_003C_003E8__locals21.GetItem(6)).GetOwner();
+					CS_0024_003C_003E8__locals21.PreviewPageDots = new GenericLayout<PageDot<int>, int>((UUILayoutBase)(object)horizontalLayout, gridProxyCreateFunction, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null));
+					CS_0024_003C_003E8__locals21.StageReward = new DiceGameBpRewardTemplateItem(isLarge: false);
 					val2 = UniTask.WhenAll(new UniTask[2]
 					{
-						CS_0024_003C_003E8__locals19.RewardScroll.Init(),
-						CS_0024_003C_003E8__locals19.StageReward.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals19.GetItem(13)).GetOwner(), null, usePool: true)
+						CS_0024_003C_003E8__locals21.RewardScroll.Init(),
+						CS_0024_003C_003E8__locals21.StageReward.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals21.GetItem(13)).GetOwner(), null, usePool: true)
 					});
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__40>(ref val, ref this);
 						return;
 					}
-					goto IL_0190;
+					goto IL_01a1;
 				}
 				Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[DiceGameBpRewardView] 奖励列表模板容器未注册", new ReadOnlySpan<(string, object)>(("Index", (object)19)));
 				goto end_IL_000e;
-				IL_0190:
+				IL_01a1:
 				val.GetResult();
-				CS_0024_003C_003E8__locals19.ClaimButton = new ButtonItem();
-				val2 = CS_0024_003C_003E8__locals19.ClaimButton.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals19.GetItem(15)).GetOwner());
+				CS_0024_003C_003E8__locals21.ClaimButton = new ButtonItem();
+				val2 = CS_0024_003C_003E8__locals21.ClaimButton.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals21.GetItem(15)).GetOwner());
 				val = val2.GetAwaiter();
 				if (!val.IsCompleted)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__36>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__40>(ref val, ref this);
 					return;
 				}
-				goto IL_0212;
-				IL_0212:
+				goto IL_0223;
+				IL_0223:
 				val.GetResult();
-				CS_0024_003C_003E8__locals19.ClaimButton.SetLocalTextNew("PrefabTextItem_1923083699_Text");
-				CS_0024_003C_003E8__locals19.ClaimButton.SetRedDotVisible(bVisible: false);
-				CS_0024_003C_003E8__locals19.ClaimButton.SetFunction((int _) =>
+				CS_0024_003C_003E8__locals21.ClaimButton.SetLocalTextNew("PrefabTextItem_1923083699_Text");
+				CS_0024_003C_003E8__locals21.ClaimButton.SetRedDotVisible(bVisible: false);
+				CS_0024_003C_003E8__locals21.ClaimButton.SetFunction((int _) =>
 				{
 					//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-					UniTaskExtensions.Forget(CS_0024_003C_003E8__locals19.ClaimAsync());
+					UniTaskExtensions.Forget(CS_0024_003C_003E8__locals21.ClaimAsync());
 				});
 				end_IL_000e:;
 			}
@@ -387,7 +422,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayCloseAsync_003Ed__41 : IAsyncStateMachine
+	private struct _003CPlayCloseAsync_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -429,7 +464,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCloseAsync_003Ed__41>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCloseAsync_003Ed__45>(ref val, ref this);
 						return;
 					}
 					goto IL_008e;
@@ -470,7 +505,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__52 : IAsyncStateMachine
+	private struct _003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -517,7 +552,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__56>(ref val, ref this);
 						return;
 					}
 					goto IL_00a1;
@@ -559,7 +594,7 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSwitchPreviewAsync_003Ed__60 : IAsyncStateMachine
+	private struct _003CSwitchPreviewAsync_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -569,34 +604,36 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 		public int direction;
 
+		private _003C_003Ec__DisplayClass64_0 _003C_003E8__1;
+
 		public int nextIndex;
 
-		private int _003Cgeneration_003E5__2;
+		private UiAsyncTask _003CoutTask_003E5__2;
 
-		private string _003CinSequence_003E5__3;
+		private UiAsyncTask _003CinTask_003E5__3;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0261: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBpRewardView diceGameBpRewardView = _003C_003E4__this;
 			try
@@ -607,39 +644,49 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00fe;
+					goto IL_015a;
 				}
 				if (num == 1)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01cf;
+					goto IL_02af;
 				}
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass64_0();
+				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
+				_003C_003E8__1.sequencePlayer = diceGameBpRewardView.PreviewSequencePlayer;
 				UniTask val2;
-				if (diceGameBpRewardView.UiViewSequence != null && !diceGameBpRewardView.IsPreviewSwitching)
+				if (_003C_003E8__1.sequencePlayer != null && !diceGameBpRewardView.IsPreviewSwitching && !diceGameBpRewardView.IsDestroyOrDestroying && diceGameBpRewardView.IsShowOrShowing)
 				{
-					diceGameBpRewardView.IsPreviewSwitching = true;
 					diceGameBpRewardView.DeferPreviewRefresh = true;
-					_003Cgeneration_003E5__2 = ++diceGameBpRewardView.PreviewSwitchGeneration;
 					diceGameBpRewardView.ClearPreviewTimer();
-					string sequenceName = ((direction < 0) ? "SwitchLeftA" : "SwitchRightA");
-					_003CinSequence_003E5__3 = ((direction < 0) ? "SwitchLeftB" : "SwitchRightB");
-					val2 = diceGameBpRewardView.UiViewSequence.PlaySequenceAsync(sequenceName, new CustomPromise<bool>());
+					_003C_003E8__1.outSequence = ((direction < 0) ? "SwitchLeftA" : "SwitchRightA");
+					_003C_003E8__1.inSequence = ((direction < 0) ? "SwitchLeftB" : "SwitchRightB");
+					_003CoutTask_003E5__2 = new UiAsyncTask("DiceGameBpRewardView.PreviewSwitchOut", () =>
+					{
+						//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+						return _003C_003E8__1.sequencePlayer.PlaySequenceAsync(_003C_003E8__1.outSequence, new CustomPromise<bool>());
+					}, () =>
+					{
+						_003C_003E8__1._003C_003E4__this.FinishPreviewSwitchOnCancel(_003C_003E8__1.outSequence, _003C_003E8__1.inSequence);
+					});
+					diceGameBpRewardView.PreviewSwitchTask = _003CoutTask_003E5__2;
+					val2 = diceGameBpRewardView.RunAsyncTask(_003CoutTask_003E5__2);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchPreviewAsync_003Ed__60>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchPreviewAsync_003Ed__64>(ref val, ref this);
 						return;
 					}
-					goto IL_00fe;
+					goto IL_015a;
 				}
 				goto end_IL_000e;
-				IL_00fe:
+				IL_015a:
 				val.GetResult();
-				if (_003Cgeneration_003E5__2 == diceGameBpRewardView.PreviewSwitchGeneration && !diceGameBpRewardView.IsDestroyOrDestroying && diceGameBpRewardView.IsShowOrShowing)
+				if (_003CoutTask_003E5__2.Status == EUiAsyncTaskStatus.Completed && !diceGameBpRewardView.IsDestroyOrDestroying && diceGameBpRewardView.IsShowOrShowing)
 				{
 					diceGameBpRewardView.PreviewIndex = nextIndex;
 					diceGameBpRewardView.DeferPreviewRefresh = false;
@@ -652,36 +699,62 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 					{
 						diceGameBpRewardView.RefreshPreviewContent();
 					}
-					val2 = diceGameBpRewardView.UiViewSequence.PlaySequenceAsync(_003CinSequence_003E5__3, new CustomPromise<bool>());
+					_003CinTask_003E5__3 = new UiAsyncTask("DiceGameBpRewardView.PreviewSwitchIn", () =>
+					{
+						//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+						return _003C_003E8__1.sequencePlayer.PlaySequenceAsync(_003C_003E8__1.inSequence, new CustomPromise<bool>());
+					}, () =>
+					{
+						_003C_003E8__1._003C_003E4__this.FinishPreviewSwitchOnCancel(_003C_003E8__1.inSequence, _003C_003E8__1.inSequence);
+					});
+					diceGameBpRewardView.PreviewSwitchTask = _003CinTask_003E5__3;
+					val2 = diceGameBpRewardView.RunAsyncTask(_003CinTask_003E5__3);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchPreviewAsync_003Ed__60>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchPreviewAsync_003Ed__64>(ref val, ref this);
 						return;
 					}
-					goto IL_01cf;
+					goto IL_02af;
+				}
+				if (diceGameBpRewardView.PreviewSwitchTask == _003CoutTask_003E5__2)
+				{
+					diceGameBpRewardView.PreviewSwitchTask = null;
+					diceGameBpRewardView.DeferPreviewRefresh = false;
+					diceGameBpRewardView.PreviewRefreshPending = false;
+					if (_003CoutTask_003E5__2.Status != EUiAsyncTaskStatus.Canceled && !diceGameBpRewardView.IsDestroyOrDestroying)
+					{
+						_003C_003E8__1.sequencePlayer.PlayLevelSequenceByName(_003C_003E8__1.inSequence, blockClick: false, null, bJumpToLastFrame: true);
+					}
 				}
 				goto end_IL_000e;
-				IL_01cf:
+				IL_02af:
 				val.GetResult();
-				if (_003Cgeneration_003E5__2 == diceGameBpRewardView.PreviewSwitchGeneration && !diceGameBpRewardView.IsDestroyOrDestroying && diceGameBpRewardView.IsShowOrShowing)
+				if (diceGameBpRewardView.PreviewSwitchTask == _003CinTask_003E5__3)
 				{
-					diceGameBpRewardView.IsPreviewSwitching = false;
-					diceGameBpRewardView.StartPreviewTimer();
+					diceGameBpRewardView.PreviewSwitchTask = null;
+					if (_003CinTask_003E5__3.Status == EUiAsyncTaskStatus.Completed && !diceGameBpRewardView.IsDestroyOrDestroying && diceGameBpRewardView.IsShowOrShowing)
+					{
+						diceGameBpRewardView.StartPreviewTimer();
+					}
 				}
 				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
-				_003CinSequence_003E5__3 = null;
+				_003C_003E8__1 = null;
+				_003CoutTask_003E5__2 = null;
+				_003CinTask_003E5__3 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003CinSequence_003E5__3 = null;
+			_003C_003E8__1 = null;
+			_003CoutTask_003E5__2 = null;
+			_003CinTask_003E5__3 = null;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -726,6 +799,10 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	private const string RefreshVisibleRewardsTaskName = "DiceGameBpRewardView.RefreshVisibleRewards";
 
+	private const string PreviewSwitchOutTaskName = "DiceGameBpRewardView.PreviewSwitchOut";
+
+	private const string PreviewSwitchInTaskName = "DiceGameBpRewardView.PreviewSwitchIn";
+
 	private ButtonItem? ClaimButton;
 
 	private float ExperienceBarMaxWidth;
@@ -746,6 +823,10 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	private string CurrentPreviewTexturePath = string.Empty;
 
+	private LevelSequencePlayer? PreviewSequencePlayer;
+
+	private UiAsyncTask? PreviewSwitchTask;
+
 	private bool? LastShowLimitedRewards;
 
 	private TimerHandle? PreviewTimer;
@@ -756,10 +837,6 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	private int PreviewIndex;
 
-	private int PreviewSwitchGeneration;
-
-	private bool IsPreviewSwitching;
-
 	private bool DeferPreviewRefresh;
 
 	private bool PreviewRefreshPending;
@@ -769,6 +846,8 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 	private bool HideForTabSwitch;
 
 	private bool Pending;
+
+	private bool IsPreviewSwitching => PreviewSwitchTask != null;
 
 	protected override void OnRegisterComponent()
 	{
@@ -838,17 +917,17 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__36))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__40))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__36 obj = default;
+		_003COnBeforeStartAsync_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -877,31 +956,31 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 		HideForTabSwitch = true;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayCloseAsync_003Ed__41))]
+	[AsyncStateMachine(typeof(_003CPlayCloseAsync_003Ed__45))]
 	internal UniTask PlayCloseAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayCloseAsync_003Ed__41 obj = default;
+		_003CPlayCloseAsync_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayCloseAsync_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayCloseAsync_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__42))]
+	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__46))]
 	protected override UniTask OnBeforeHideAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeHideAsync_003Ed__42 obj = default;
+		_003COnBeforeHideAsync_003Ed__46 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__46>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -914,6 +993,8 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 	protected override void OnBeforeDestroy()
 	{
 		StopPreviewAndTimers();
+		PreviewSequencePlayer?.Clear();
+		PreviewSequencePlayer = null;
 		RewardScroll?.UnBindLateUpdate();
 		RewardScroll?.ClearChildren();
 		RewardScroll = null;
@@ -1064,17 +1145,17 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__56))]
 	private UniTask RefreshVisibleRewardItemsAfterInitAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__52 obj = default;
+		_003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshVisibleRewardItemsAfterInitAsync_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1205,37 +1286,43 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 
 	private void SelectPreview(int offset)
 	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (PreviewItems.Count > 1 && !IsPreviewSwitching)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		if (PreviewItems.Count > 1 && !IsPreviewSwitching && !IsDestroyOrDestroying && IsShowOrShowing)
 		{
 			int nextIndex = (PreviewIndex + offset + PreviewItems.Count) % PreviewItems.Count;
 			UniTaskExtensions.Forget(SwitchPreviewAsync(nextIndex, offset));
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSwitchPreviewAsync_003Ed__60))]
+	[AsyncStateMachine(typeof(_003CSwitchPreviewAsync_003Ed__64))]
 	private UniTask SwitchPreviewAsync(int nextIndex, int direction)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSwitchPreviewAsync_003Ed__60 obj = default;
+		_003CSwitchPreviewAsync_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.nextIndex = nextIndex;
 		obj.direction = direction;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSwitchPreviewAsync_003Ed__60>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSwitchPreviewAsync_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	private void CancelPreviewSwitch()
 	{
-		PreviewSwitchGeneration++;
-		IsPreviewSwitching = false;
+		UiAsyncTask? previewSwitchTask = PreviewSwitchTask;
+		PreviewSwitchTask = null;
 		DeferPreviewRefresh = false;
 		PreviewRefreshPending = false;
-		UiViewSequence?.StopPrevSequence(needEvent: false);
+		previewSwitchTask?.Cancel();
+	}
+
+	private void FinishPreviewSwitchOnCancel(string activeSequence, string inSequence)
+	{
+		PreviewSequencePlayer?.StopSequenceByKey(activeSequence);
+		PreviewSequencePlayer?.PlayLevelSequenceByName(inSequence, blockClick: false, null, bJumpToLastFrame: true);
 	}
 
 	private void StopPreviewAndTimers()
@@ -1445,17 +1532,17 @@ public sealed class DiceGameBpRewardView : UiTabViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CClaimAsync_003Ed__75))]
+	[AsyncStateMachine(typeof(_003CClaimAsync_003Ed__80))]
 	private UniTask ClaimAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CClaimAsync_003Ed__75 obj = default;
+		_003CClaimAsync_003Ed__80 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CClaimAsync_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003CClaimAsync_003Ed__80>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

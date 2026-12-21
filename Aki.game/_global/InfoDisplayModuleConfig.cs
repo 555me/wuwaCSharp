@@ -30,10 +30,17 @@ public class InfoDisplayModuleConfig : ConfigBase
 	{
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		Nullable infoDisplayConfig = GetInfoDisplayConfig(id);
 		if (infoDisplayConfig.HasValue)
 		{
 			InfoDisplay value = infoDisplayConfig.Value;
+			if (string.IsNullOrEmpty(value.Title))
+			{
+				return "";
+			}
+			value = infoDisplayConfig.Value;
 			return ConfigMultiTextLang.GetLocalTextNew(value.Title, (string)null) ?? "";
 		}
 		return "";
@@ -43,10 +50,17 @@ public class InfoDisplayModuleConfig : ConfigBase
 	{
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		Nullable infoDisplayConfig = GetInfoDisplayConfig(id);
 		if (infoDisplayConfig.HasValue)
 		{
 			InfoDisplay value = infoDisplayConfig.Value;
+			if (string.IsNullOrEmpty(value.Text))
+			{
+				return "";
+			}
+			value = infoDisplayConfig.Value;
 			return ConfigMultiTextLang.GetLocalTextNew(value.Text, (string)null) ?? "";
 		}
 		return "";

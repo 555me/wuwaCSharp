@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using CSharpScript.Game.Module.BattleUi;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -79,6 +80,8 @@ public abstract class ComboTimelineReplayControlPanel : UiPanelBase
 		ListAnimation = (UUIInturnAnimController?)(object)((componentByClass is UUIInturnAnimController) ? componentByClass : null);
 		((UActorComponent)ListAnimation).SetTickableWhenPaused(true);
 		SetFastForward(isFastForward: false);
+		BattleUiModel.Instance.ChildViewData.AddCallback(EBattleUiChild.BattleHud, RefreshVisibility);
+		RefreshVisibility();
 	}
 
 	public virtual void SetFastForward(bool isFastForward)
@@ -94,17 +97,22 @@ public abstract class ComboTimelineReplayControlPanel : UiPanelBase
 		}
 	}
 
+	private void RefreshVisibility()
+	{
+		SetUiActive(ReplayVisible && ComboTimelineReplayController.IsBattleHudVisible);
+	}
+
 	public void SetReplayVisible(bool visible)
 	{
 		if (ReplayVisible == visible)
 		{
-			SetUiActive(visible);
+			RefreshVisibility();
 			return;
 		}
 		ReplayVisible = visible;
 		PanelSequence.StopCurrentSequence(needEvent: false, toLastFrame: true);
 		ListAnimation.Stop();
-		SetUiActive(visible);
+		RefreshVisibility();
 		if (visible)
 		{
 			PanelSequence.PlayLevelSequenceByName("Start");
@@ -114,6 +122,7 @@ public abstract class ComboTimelineReplayControlPanel : UiPanelBase
 
 	protected override void OnBeforeDestroy()
 	{
+		BattleUiModel.Instance.ChildViewData?.RemoveCallback(EBattleUiChild.BattleHud, RefreshVisibility);
 		UUIInturnAnimController? listAnimation = ListAnimation;
 		if (listAnimation != null)
 		{

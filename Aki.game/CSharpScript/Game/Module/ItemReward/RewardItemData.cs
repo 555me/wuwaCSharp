@@ -11,6 +11,8 @@ public class RewardItemData
 
 	public readonly int UniqueId;
 
+	public readonly bool IsDailyActivityReward;
+
 	public int Count;
 
 	private readonly ItemConfig? Config;
@@ -27,14 +29,15 @@ public class RewardItemData
 
 	private bool ShowTimeFlagValue;
 
-	public RewardItemData(int configId, int count, int? uniqueId = null, EDropItemType dropItemType = EDropItemType.Normal)
+	public RewardItemData(int configId, int count, int? uniqueId = null, EDropItemType dropItemType = EDropItemType.Normal, bool isDailyActivityReward = false)
 	{
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
 		ConfigId = configId;
 		Count = count;
 		UniqueId = uniqueId.GetValueOrDefault();
 		DropItemType = dropItemType;
+		IsDailyActivityReward = isDailyActivityReward;
 		InventoryConfig instance = InventoryConfig.Instance;
 		Config = instance.GetItemConfigData(configId);
 		if (Config == null)

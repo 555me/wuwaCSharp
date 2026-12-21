@@ -359,6 +359,32 @@ public struct MechaHudConfig : IFlatbufferObject
 		}
 	}
 
+	public float LowEndurancePercent
+	{
+		get
+		{
+			int num = __p.__offset(58);
+			if (num == 0)
+			{
+				return 0f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
+	public float LowHealthPercent
+	{
+		get
+		{
+			int num = __p.__offset(60);
+			if (num == 0)
+			{
+				return 0f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();

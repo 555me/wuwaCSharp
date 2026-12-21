@@ -642,14 +642,23 @@ public class ActivityGeographModel : ModelBase
 		{
 			return 0;
 		}
+		int num = 0;
 		foreach (int item in levelIdsByDifficulty)
 		{
-			if (IsLevelPlayable(item) && !IsPhotoCompleted(item))
+			if (IsLevelPlayable(item))
 			{
-				return item;
+				if (!IsPhotoCompleted(item))
+				{
+					return item;
+				}
+				num = item;
 			}
 		}
-		return levelIdsByDifficulty[levelIdsByDifficulty.Count - 1];
+		if (num == 0)
+		{
+			return levelIdsByDifficulty[0];
+		}
+		return num;
 	}
 
 	public bool HasLevelUnlockRedDot(int levelId)

@@ -10,15 +10,15 @@ namespace Aki.Protocol;
 
 public class NetDefine
 {
-	public const string PROTO_MD5_VALUE = "df8404ca239320f80789cccba5c27a17";
+	public const string PROTO_MD5_VALUE = "f1bbdcadd59f488a6295b973b112fb22";
 
 	public const string PROTO_SEED_MD5_VALUE = "0b98205b8e36322fb15800b95e2f3400";
 
-	public const int PROTO_VERSION = 9808659;
+	public const int PROTO_VERSION = 9923218;
 
-	public const string CONFIG_MD5_VALUE = "a6a292c5477156d6391ffe9ef33cb814";
+	public const string CONFIG_MD5_VALUE = "16d64881a3d1da25f6a20be715ec5960";
 
-	public const int CONFIG_VERSION = 9813573;
+	public const int CONFIG_VERSION = 9965788;
 
 	public static Dictionary<EMessageId, byte> ProtoConfig = new Dictionary<EMessageId, byte>
 	{
@@ -3648,7 +3648,7 @@ public class NetDefine
 		},
 		{
 			EMessageId.PhantomAutoPutRequest,
-			2
+			14
 		},
 		{
 			EMessageId.PhantomAutoPutResponse,
@@ -15996,7 +15996,7 @@ public class NetDefine
 		},
 		{
 			EMessageId.DartLevelFinishRequest,
-			10
+			14
 		},
 		{
 			EMessageId.DartLevelFinishResponse,
@@ -16600,6 +16600,14 @@ public class NetDefine
 		},
 		{
 			EMessageId.SwitchGroupCurRoleNotify,
+			1
+		},
+		{
+			EMessageId.DiceGameLoadoutNameCheckRequest,
+			14
+		},
+		{
+			EMessageId.DiceGameLoadoutNameCheckResponse,
 			1
 		}
 	};
@@ -17983,7 +17991,7 @@ public class NetDefine
 		EMessageId.BattleNetEventPush
 	};
 
-	public static EMessageId[] RequestMessageIds = new EMessageId[1387]
+	public static EMessageId[] RequestMessageIds = new EMessageId[1388]
 	{
 		EMessageId.CreateCharacterRequest,
 		EMessageId.LoginRequest,
@@ -19371,10 +19379,11 @@ public class NetDefine
 		EMessageId.HardBattleSwitchRequest,
 		EMessageId.LevelPlayVarListRequest,
 		EMessageId.MechaSaveSuitRequest,
-		EMessageId.DiceGameMatchOutSideQuitRequest
+		EMessageId.DiceGameMatchOutSideQuitRequest,
+		EMessageId.DiceGameLoadoutNameCheckRequest
 	};
 
-	public static EMessageId[] ResponseMessageIds = new EMessageId[1387]
+	public static EMessageId[] ResponseMessageIds = new EMessageId[1388]
 	{
 		EMessageId.CreateCharacterResponse,
 		EMessageId.LoginResponse,
@@ -20762,7 +20771,8 @@ public class NetDefine
 		EMessageId.HardBattleSwitchResponse,
 		EMessageId.LevelPlayVarListResponse,
 		EMessageId.MechaSaveSuitResponse,
-		EMessageId.DiceGameMatchOutSideQuitResponse
+		EMessageId.DiceGameMatchOutSideQuitResponse,
+		EMessageId.DiceGameLoadoutNameCheckResponse
 	};
 
 	public static IMessage? CreateMessageById(int id)
@@ -21422,6 +21432,7 @@ public class NetDefine
 			17091 => CreateMessage_17091(), 
 			17096 => CreateMessage_17096(), 
 			17098 => CreateMessage_17098(), 
+			17101 => CreateMessage_17101(), 
 			17105 => CreateMessage_17105(), 
 			17106 => CreateMessage_17106(), 
 			17108 => CreateMessage_17108(), 
@@ -21938,6 +21949,7 @@ public class NetDefine
 			18926 => CreateMessage_18926(), 
 			18931 => CreateMessage_18931(), 
 			18932 => CreateMessage_18932(), 
+			18933 => CreateMessage_18933(), 
 			18936 => CreateMessage_18936(), 
 			18946 => CreateMessage_18946(), 
 			18952 => CreateMessage_18952(), 
@@ -28639,6 +28651,12 @@ public class NetDefine
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static IMessage CreateMessage_17101()
+	{
+		return (IMessage)(object)new DiceGameLoadoutNameCheckRequest();
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
 	private static IMessage CreateMessage_17105()
 	{
 		return (IMessage)(object)new GetChapterRewardRequest();
@@ -31624,6 +31642,12 @@ public class NetDefine
 	private static IMessage CreateMessage_18932()
 	{
 		return (IMessage)(object)new SecWorldStartFlowRequest();
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static IMessage CreateMessage_18933()
+	{
+		return (IMessage)(object)new DiceGameLoadoutNameCheckResponse();
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining)]

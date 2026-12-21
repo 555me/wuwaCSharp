@@ -38,7 +38,7 @@ public class DiceGameSettlementView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAdvanceAsync_003Ed__30 : IAsyncStateMachine
+	private struct _003CAdvanceAsync_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -110,7 +110,7 @@ public class DiceGameSettlementView : UiViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAdvanceAsync_003Ed__30>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAdvanceAsync_003Ed__32>(ref val2, ref this);
 							return;
 						}
 						goto IL_00b3;
@@ -140,7 +140,7 @@ public class DiceGameSettlementView : UiViewBase
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CAdvanceAsync_003Ed__30>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CAdvanceAsync_003Ed__32>(ref val, ref this);
 								return;
 							}
 							break;
@@ -153,7 +153,7 @@ public class DiceGameSettlementView : UiViewBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAdvanceAsync_003Ed__30>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAdvanceAsync_003Ed__32>(ref val2, ref this);
 							return;
 						}
 						goto IL_011c;
@@ -204,7 +204,7 @@ public class DiceGameSettlementView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLeaveAsync_003Ed__33 : IAsyncStateMachine
+	private struct _003CLeaveAsync_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -253,7 +253,7 @@ public class DiceGameSettlementView : UiViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveAsync_003Ed__33>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveAsync_003Ed__35>(ref val, ref this);
 							return;
 						}
 					}
@@ -551,7 +551,7 @@ public class DiceGameSettlementView : UiViewBase
 	private void Refresh(DiceGameMatchSettleNotify notify)
 	{
 		RefreshResult(notify.SelfWin);
-		RefreshWinner(notify.SelfWin);
+		RefreshWinner(notify);
 		RefreshBattleStats(notify);
 		RefreshBestHit(notify);
 		RefreshButtons(notify);
@@ -563,21 +563,21 @@ public class DiceGameSettlementView : UiViewBase
 		SetTextureByPath(resourcePath, GetTexture(13));
 	}
 
-	private void RefreshWinner(bool selfWin)
+	private void RefreshWinner(DiceGameMatchSettleNotify notify)
 	{
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		DiceGameEntryContext current = DiceGameEntryState.Current;
 		string text;
 		string path;
 		int num;
 		DiceGameLoadoutSnapshot diceGameLoadoutSnapshot;
-		if (selfWin)
+		if (notify.SelfWin)
 		{
 			text = FunctionModel.Instance.GetPlayerName() ?? string.Empty;
 			path = DiceGameUtil.GetPlayerPortrait(current?.ActivityId ?? 0);
 			num = current?.RankLevel ?? 0;
-			diceGameLoadoutSnapshot = current?.SelfLoadout;
+			diceGameLoadoutSnapshot = GetSelfLoadout(notify.NewPlayerPreset, current);
 		}
 		else
 		{
@@ -617,9 +617,51 @@ public class DiceGameSettlementView : UiViewBase
 		{
 			RankPanel.Refresh(current.ActivityId, num, useSmallIcon: false, showStars: true, showRankEffect: true);
 		}
-		CoreBadge.Refresh(diceGameLoadoutSnapshot?.CoreBadgeId ?? 0);
+		int coreBadgeId = diceGameLoadoutSnapshot?.CoreBadgeId ?? 0;
+		CoreBadge.Refresh(coreBadgeId, GetWinnerCoreBadgeLevel(notify.SelfWin, coreBadgeId, current?.ActivityId ?? 0, num));
 		BadgeLayout.RefreshByData(diceGameLoadoutSnapshot?.BadgeIds ?? Array.Empty<int>());
 		DiceLayout.RefreshByData(diceGameLoadoutSnapshot?.DiceConfIds ?? Array.Empty<int>());
+	}
+
+	private int GetWinnerCoreBadgeLevel(bool selfWin, int coreBadgeId, int activityId, int rankLevel)
+	{
+		if (coreBadgeId <= 0)
+		{
+			return 0;
+		}
+		DiceGameMatchModel currentMatch = DiceGameMatchController.Instance.GetCurrentMatch();
+		DiceGameBadgeDataComponent diceGameBadgeDataComponent = ((!selfWin) ? currentMatch?.NpcPlayer : currentMatch?.SelfPlayer)?.CoreBadge;
+		if (diceGameBadgeDataComponent != null && diceGameBadgeDataComponent.ConfId == coreBadgeId && diceGameBadgeDataComponent.GetBadgeLevel() > 0)
+		{
+			return diceGameBadgeDataComponent.GetBadgeLevel();
+		}
+		if (rankLevel > 0)
+		{
+			return DiceGameLoadoutRules.CoreBadgeLevelByRank(coreBadgeId, rankLevel, activityId);
+		}
+		if (!selfWin)
+		{
+			return 0;
+		}
+		return DiceGameModel.Instance.GetCoreBadgeLevel(coreBadgeId, activityId);
+	}
+
+	private DiceGameLoadoutSnapshot? GetSelfLoadout(int newPlayerPresetId, DiceGameEntryContext? entry)
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		if (newPlayerPresetId > 0)
+		{
+			Nullable preset = DiceGameConfig.Instance.GetPreset(newPlayerPresetId);
+			if (preset.HasValue)
+			{
+				DiceGamePreset valueOrDefault = preset.GetValueOrDefault();
+				return DiceGameLoadoutRules.PresetSnapshot(valueOrDefault, string.Empty);
+			}
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, $"[DiceGame] settlement new player preset config missing PresetId={newPlayerPresetId}", default(ReadOnlySpan<(string, object)>));
+		}
+		return entry?.SelfLoadout;
 	}
 
 	private void RefreshBattleStats(DiceGameMatchSettleNotify notify)
@@ -772,17 +814,17 @@ public class DiceGameSettlementView : UiViewBase
 		AudioPlayedSettlement = null;
 	}
 
-	[AsyncStateMachine(typeof(_003CAdvanceAsync_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CAdvanceAsync_003Ed__32))]
 	private UniTask AdvanceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CAdvanceAsync_003Ed__30 obj = default;
+		_003CAdvanceAsync_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAdvanceAsync_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAdvanceAsync_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -800,18 +842,18 @@ public class DiceGameSettlementView : UiViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLeaveAsync_003Ed__33))]
+	[AsyncStateMachine(typeof(_003CLeaveAsync_003Ed__35))]
 	private UniTask LeaveAsync(DiceGameSettlementDestination destination)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLeaveAsync_003Ed__33 obj = default;
+		_003CLeaveAsync_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.destination = destination;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLeaveAsync_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLeaveAsync_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

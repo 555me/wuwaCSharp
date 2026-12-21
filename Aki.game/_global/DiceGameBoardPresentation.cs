@@ -53,7 +53,20 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass119_0
+	private sealed class _003C_003Ec__DisplayClass100_0
+	{
+		public DiceGameBoardPresentation _003C_003E4__this;
+
+		public IReadOnlyList<long> ids;
+
+		internal long _003CPlayUpGrowGoldAsync_003Eb__0()
+		{
+			return _003C_003E4__this.Native.BeginPose(_003C_003E4__this.Token, ids, DiceGameDicePose.StageFourWobble, 0f, 1f, 0f, hold: false);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass126_0
 	{
 		public UniTaskCompletionSource<int> loaded;
 
@@ -69,7 +82,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass40_0
+	private sealed class _003C_003Ec__DisplayClass41_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -94,7 +107,47 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass43_0
+	private sealed class _003C_003Ec__DisplayClass42_0
+	{
+		public DiceGameBoardPresentation _003C_003E4__this;
+
+		public List<int> selfIndices;
+
+		public List<int> opponentIndices;
+
+		internal long _003CPlayOpeningDiceRefreshAsync_003Eb__0()
+		{
+			return _003C_003E4__this.Native.BeginOpeningExchange(_003C_003E4__this.Token, selfIndices, opponentIndices);
+		}
+
+		internal void _003CPlayOpeningDiceRefreshAsync_003Eb__1()
+		{
+			_003C_003E4__this.StartRefreshAudio("play_ui_dice_game_change");
+		}
+
+		internal void _003CPlayOpeningDiceRefreshAsync_003Eb__3()
+		{
+			_003C_003E4__this.StartRefreshAudio("play_ui_dice_game_shuffle");
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass42_1
+	{
+		public List<FKMDDiceScrambleTarget> selfTargets;
+
+		public List<FKMDDiceScrambleTarget> opponentTargets;
+
+		public _003C_003Ec__DisplayClass42_0 CS_0024_003C_003E8__locals1;
+
+		internal long _003CPlayOpeningDiceRefreshAsync_003Eb__2()
+		{
+			return CS_0024_003C_003E8__locals1._003C_003E4__this.Native.BeginOpeningScramble(CS_0024_003C_003E8__locals1._003C_003E4__this.Token, selfTargets, opponentTargets);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass44_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -109,7 +162,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass53_0
+	private sealed class _003C_003Ec__DisplayClass54_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -127,7 +180,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass56_0
+	private sealed class _003C_003Ec__DisplayClass57_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -147,20 +200,21 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass61_0
+	private sealed class _003C_003Ec__DisplayClass62_0
 	{
+		public DiceGameBoardPresentation _003C_003E4__this;
+
 		public DiceGameBattleMainView lastDieCameraView;
 
 		public long trackedDieIncId;
 
 		public bool shouldPlayMultiRollAudio;
 
-		public DiceGameBoardPresentation _003C_003E4__this;
-
 		public IReadOnlyList<DiceGameDiceFaceTarget> targets;
 
 		internal void _003CExecuteDropUntilSettledAsync_003Eb__0()
 		{
+			_003C_003E4__this.StopShakeLoopAudio();
 			lastDieCameraView?.BeginLastDieSpringArmFollow(trackedDieIncId);
 			if (shouldPlayMultiRollAudio)
 			{
@@ -176,7 +230,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass67_0
+	private sealed class _003C_003Ec__DisplayClass74_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -210,7 +264,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass72_0
+	private sealed class _003C_003Ec__DisplayClass79_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -223,7 +277,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass75_0
+	private sealed class _003C_003Ec__DisplayClass82_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -236,7 +290,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass80_0
+	private sealed class _003C_003Ec__DisplayClass87_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -256,7 +310,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass81_0
+	private sealed class _003C_003Ec__DisplayClass88_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -281,7 +335,7 @@ internal class DiceGameBoardPresentation : IDisposable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass86_0
+	private sealed class _003C_003Ec__DisplayClass93_0
 	{
 		public DiceGameBoardPresentation _003C_003E4__this;
 
@@ -293,22 +347,9 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass93_0
-	{
-		public DiceGameBoardPresentation _003C_003E4__this;
-
-		public IReadOnlyList<long> ids;
-
-		internal long _003CPlayUpGrowGoldAsync_003Eb__0()
-		{
-			return _003C_003E4__this.Native.BeginPose(_003C_003E4__this.Token, ids, DiceGameDicePose.StageFourWobble, 0f, 1f, 0f, hold: false);
-		}
-	}
-
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAddDiceAsync_003Ed__80 : IAsyncStateMachine
+	private struct _003CAddDiceAsync_003Ed__87 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -324,7 +365,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass80_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass87_0 _003C_003E8__1;
 
 		private UniTask _003Cmotion_003E5__2;
 
@@ -336,41 +377,41 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
+			//IL_0304: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0309: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0388: Unknown result type (might be due to invalid IL or missing references)
 			//IL_038d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0392: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0339: Unknown result type (might be due to invalid IL or missing references)
 			//IL_033e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0343: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0346: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0280: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0285: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0325: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0407: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0320: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0402: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008c: Expected Obj, but got Unknown
-			//IL_029f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -379,7 +420,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				{
 					goto IL_008d;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass80_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass87_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				_003C_003E8__1.self = self;
 				_003C_003E8__1.id = id;
@@ -397,7 +438,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					switch (num)
 					{
 					default:
-						_003Cmotion_003E5__2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginAdd(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.self, _003C_003E8__1.id, 5), ct, 90000, () =>
+						_003Cmotion_003E5__2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginAdd(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.self, _003C_003E8__1.id, 5), ct, () =>
 						{
 							_003C_003E8__1._003C_003E4__this.ApplyVisualPath(_003C_003E8__1.id);
 						}, value);
@@ -415,7 +456,7 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__80>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__87>(ref val, ref this);
 									return;
 								}
 							}
@@ -452,17 +493,17 @@ internal class DiceGameBoardPresentation : IDisposable
 						}
 						if (num2 != 2)
 						{
-							goto IL_0380;
+							goto IL_037b;
 						}
 						val = _003Cmotion_003E5__2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__80>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__87>(ref val, ref this);
 							return;
 						}
-						goto IL_035a;
+						goto IL_0355;
 					}
 					case 1:
 						try
@@ -474,7 +515,7 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 1);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__80>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__87>(ref val, ref this);
 									return;
 								}
 							}
@@ -490,12 +531,12 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 						}
 						ExceptionDispatchInfo.Capture((_003C_003E7__wrap2 as Exception) ?? throw _003C_003E7__wrap2).Throw();
-						goto IL_0380;
+						goto IL_037b;
 					case 2:
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_035a;
+						goto IL_0355;
 					case 3:
 						{
 							val = _003C_003Eu__1;
@@ -503,21 +544,21 @@ internal class DiceGameBoardPresentation : IDisposable
 							num = (_003C_003E1__state = -1);
 							break;
 						}
-						IL_0380:
+						IL_037b:
 						_003C_003E7__wrap2 = null;
 						val = _003Cmotion_003E5__2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 3);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__80>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceAsync_003Ed__87>(ref val, ref this);
 							return;
 						}
 						break;
-						IL_035a:
+						IL_0355:
 						val.GetResult();
 						ExceptionDispatchInfo.Capture((_003C_003E7__wrap2 as Exception) ?? throw _003C_003E7__wrap2).Throw();
-						goto IL_0380;
+						goto IL_037b;
 					}
 					val.GetResult();
 					diceGameBoardPresentation.CaptureGroundedHaloHeights(new _003C_003Ez__ReadOnlySingleElementList<long>(_003C_003E8__1.id));
@@ -566,7 +607,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAddDiceToPrepareAreaAsync_003Ed__81 : IAsyncStateMachine
+	private struct _003CAddDiceToPrepareAreaAsync_003Ed__88 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -582,7 +623,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass81_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass88_0 _003C_003E8__1;
 
 		private UniTask _003Cmotion_003E5__2;
 
@@ -594,41 +635,41 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
+			//IL_034c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0356: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0381: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0386: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0393: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0405: Unknown result type (might be due to invalid IL or missing references)
 			//IL_040a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0417: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0412: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0302: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0444: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0368: Unknown result type (might be due to invalid IL or missing references)
+			//IL_043f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ec: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d5: Expected Obj, but got Unknown
-			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
 			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0153: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -637,7 +678,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				{
 					goto IL_00d6;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass81_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass88_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				_003C_003E8__1.selfIds = selfIds;
 				_003C_003E8__1.opponentIds = opponentIds;
@@ -658,7 +699,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					switch (num)
 					{
 					default:
-						_003Cmotion_003E5__2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginAddInPrepare(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.selfIds, _003C_003E8__1.opponentIds), ct, 90000, () =>
+						_003Cmotion_003E5__2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginAddInPrepare(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.selfIds, _003C_003E8__1.opponentIds), ct, () =>
 						{
 							foreach (long item in _003C_003E8__1.ids)
 							{
@@ -679,7 +720,7 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__81>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__88>(ref val, ref this);
 									return;
 								}
 							}
@@ -716,17 +757,17 @@ internal class DiceGameBoardPresentation : IDisposable
 						}
 						if (num2 != 2)
 						{
-							goto IL_03c8;
+							goto IL_03c3;
 						}
 						val = _003Cmotion_003E5__2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__81>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__88>(ref val, ref this);
 							return;
 						}
-						goto IL_03a2;
+						goto IL_039d;
 					}
 					case 1:
 						try
@@ -738,7 +779,7 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 1);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__81>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__88>(ref val, ref this);
 									return;
 								}
 							}
@@ -754,12 +795,12 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 						}
 						ExceptionDispatchInfo.Capture((_003C_003E7__wrap2 as Exception) ?? throw _003C_003E7__wrap2).Throw();
-						goto IL_03c8;
+						goto IL_03c3;
 					case 2:
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_03a2;
+						goto IL_039d;
 					case 3:
 						{
 							val = _003C_003Eu__1;
@@ -767,21 +808,21 @@ internal class DiceGameBoardPresentation : IDisposable
 							num = (_003C_003E1__state = -1);
 							break;
 						}
-						IL_03c8:
+						IL_03c3:
 						_003C_003E7__wrap2 = null;
 						val = _003Cmotion_003E5__2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 3);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__81>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAddDiceToPrepareAreaAsync_003Ed__88>(ref val, ref this);
 							return;
 						}
 						break;
-						IL_03a2:
+						IL_039d:
 						val.GetResult();
 						ExceptionDispatchInfo.Capture((_003C_003E7__wrap2 as Exception) ?? throw _003C_003E7__wrap2).Throw();
-						goto IL_03c8;
+						goto IL_03c3;
 					}
 					val.GetResult();
 					diceGameBoardPresentation.CaptureGroundedHaloHeights(_003C_003E8__1.ids);
@@ -829,7 +870,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CArrangeDiceAsync_003Ed__68 : IAsyncStateMachine
+	private struct _003CArrangeDiceAsync_003Ed__75 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -847,15 +888,15 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -866,14 +907,14 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e4;
+					goto IL_00df;
 				}
 				DiceGameBoardPresentation diceGameBoardPresentation2 = _003C_003E4__this;
 				bool expandScoreOnStart = this.expandScoreOnStart;
 				float value = playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed;
 				if (diceGameBoardPresentation.Native != null)
 				{
-					UniTask val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Arranged, () => diceGameBoardPresentation2.Native.BeginArrange(diceGameBoardPresentation2.Token), ct, 30000, () =>
+					UniTask val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Arranged, () => diceGameBoardPresentation2.Native.BeginArrange(diceGameBoardPresentation2.Token), ct, () =>
 					{
 						AudioSystem.Instance.PostEvent("play_ui_dice_game_reselect");
 						if (expandScoreOnStart)
@@ -887,13 +928,13 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CArrangeDiceAsync_003Ed__68>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CArrangeDiceAsync_003Ed__75>(ref val, ref this);
 						return;
 					}
-					goto IL_00e4;
+					goto IL_00df;
 				}
 				goto end_IL_000e;
-				IL_00e4:
+				IL_00df:
 				val.GetResult();
 				diceGameBoardPresentation.RefreshSelectionHaloPositions();
 				end_IL_000e:;
@@ -929,7 +970,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CClearRoundDiceEffectsAsync_003Ed__99 : IAsyncStateMachine
+	private struct _003CClearRoundDiceEffectsAsync_003Ed__106 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -965,7 +1006,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CClearRoundDiceEffectsAsync_003Ed__99>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CClearRoundDiceEffectsAsync_003Ed__106>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1025,7 +1066,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCollectDiceAsync_003Ed__72 : IAsyncStateMachine
+	private struct _003CCollectDiceAsync_003Ed__79 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1039,21 +1080,21 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass72_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass79_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -1064,15 +1105,15 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0120;
+					goto IL_011b;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass72_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass79_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				_003C_003E8__1.ids = ids;
 				float value = playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed;
 				if (diceGameBoardPresentation.Native != null && _003C_003E8__1.ids.Count > 0)
 				{
-					UniTask val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Ready, () => _003C_003E8__1._003C_003E4__this.Native.BeginCollect(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.ids), ct, 30000, () =>
+					UniTask val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Ready, () => _003C_003E8__1._003C_003E4__this.Native.BeginCollect(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.ids), ct, () =>
 					{
 						AudioSystem.Instance.PostEvent("play_ui_dice_game_side");
 					}, value);
@@ -1081,13 +1122,13 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectDiceAsync_003Ed__72>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectDiceAsync_003Ed__79>(ref val, ref this);
 						return;
 					}
-					goto IL_0120;
+					goto IL_011b;
 				}
 				goto end_IL_000e;
-				IL_0120:
+				IL_011b:
 				val.GetResult();
 				diceGameBoardPresentation.ClearOnSideActionLoops(_003C_003E8__1.ids);
 				diceGameBoardPresentation.RefreshSelectionHaloPositions();
@@ -1126,7 +1167,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCollectSelectedDiceAsync_003Ed__71 : IAsyncStateMachine
+	private struct _003CCollectSelectedDiceAsync_003Ed__78 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1201,7 +1242,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectSelectedDiceAsync_003Ed__71>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectSelectedDiceAsync_003Ed__78>(ref val, ref this);
 								return;
 							}
 							goto IL_00ef;
@@ -1272,7 +1313,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectSelectedDiceAsync_003Ed__71>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectSelectedDiceAsync_003Ed__78>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1291,7 +1332,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectSelectedDiceAsync_003Ed__71>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectSelectedDiceAsync_003Ed__78>(ref val, ref this);
 							return;
 						}
 						goto IL_01c3;
@@ -1332,7 +1373,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCompleteSelectionHaloBindingAsync_003Ed__125 : IAsyncStateMachine
+	private struct _003CCompleteSelectionHaloBindingAsync_003Ed__132 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1383,7 +1424,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCompleteSelectionHaloBindingAsync_003Ed__125>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCompleteSelectionHaloBindingAsync_003Ed__132>(ref val, ref this);
 							return;
 						}
 					}
@@ -1488,7 +1529,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateSelectionHaloAsync_003Ed__119 : IAsyncStateMachine
+	private struct _003CCreateSelectionHaloAsync_003Ed__126 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1547,10 +1588,10 @@ internal class DiceGameBoardPresentation : IDisposable
 			int result;
 			try
 			{
-				_003C_003Ec__DisplayClass119_0 obj = default;
+				_003C_003Ec__DisplayClass126_0 obj = default;
 				if ((uint)num > 2u)
 				{
-					obj = new _003C_003Ec__DisplayClass119_0();
+					obj = new _003C_003Ec__DisplayClass126_0();
 					if (diceGameBoardPresentation.IsCancelled())
 					{
 						throw new OperationCanceledException();
@@ -1609,7 +1650,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val6;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCreateSelectionHaloAsync_003Ed__119>(ref val6, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCreateSelectionHaloAsync_003Ed__126>(ref val6, ref this);
 							return;
 						}
 						goto IL_0221;
@@ -1638,7 +1679,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val5;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSelectionHaloAsync_003Ed__119>(ref val5, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSelectionHaloAsync_003Ed__126>(ref val5, ref this);
 							return;
 						}
 						break;
@@ -1650,7 +1691,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val5;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSelectionHaloAsync_003Ed__119>(ref val5, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSelectionHaloAsync_003Ed__126>(ref val5, ref this);
 							return;
 						}
 						goto IL_0283;
@@ -1709,7 +1750,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDriveLastDiePlaybackRateAsync_003Ed__57 : IAsyncStateMachine
+	private struct _003CDriveLastDiePlaybackRateAsync_003Ed__58 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1719,7 +1760,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		public int startTick;
+		public double startTimeMs;
 
 		public float initialTimelineSeconds;
 
@@ -1731,16 +1772,16 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -1751,19 +1792,20 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0113;
+					goto IL_0137;
 				}
 				if (diceGameBoardPresentation.Native != null && diceGameBoardPresentation.Native.ClientDriven)
 				{
-					goto IL_011a;
+					goto IL_013e;
 				}
 				goto end_IL_000e;
-				IL_011a:
+				IL_013e:
 				if (!ct.IsCancellationRequested)
 				{
 					diceGameBoardPresentation.CheckCurrent(ct);
-					float num2 = (float)Math.Max(0, Environment.TickCount - startTick) * 0.001f;
-					float elapsedSeconds = initialTimelineSeconds + num2 * baseRate;
+					double num2 = ((GlobalData.GameInstance != null) ? Time.Instance.Now : ((double)Environment.TickCount64));
+					float num3 = (float)(Math.Max(0.0, num2 - startTimeMs) * 0.001);
+					float elapsedSeconds = initialTimelineSeconds + num3 * baseRate;
 					float playRate = baseRate * timeline.EvaluateSpeed(elapsedSeconds);
 					if (diceGameBoardPresentation.Native.IsSessionValid(diceGameBoardPresentation.Token))
 					{
@@ -1775,15 +1817,15 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDriveLastDiePlaybackRateAsync_003Ed__57>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDriveLastDiePlaybackRateAsync_003Ed__58>(ref val, ref this);
 						return;
 					}
-					goto IL_0113;
+					goto IL_0137;
 				}
 				goto end_IL_000e;
-				IL_0113:
+				IL_0137:
 				val.GetResult();
-				goto IL_011a;
+				goto IL_013e;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -1817,7 +1859,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEnsureDicePreparedForThrowAsync_003Ed__58 : IAsyncStateMachine
+	private struct _003CEnsureDicePreparedForThrowAsync_003Ed__59 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1876,7 +1918,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureDicePreparedForThrowAsync_003Ed__58>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureDicePreparedForThrowAsync_003Ed__59>(ref val, ref this);
 						return;
 					}
 				}
@@ -1918,7 +1960,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureDicePreparedForThrowAsync_003Ed__58>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureDicePreparedForThrowAsync_003Ed__59>(ref val, ref this);
 						return;
 					}
 					goto IL_018e;
@@ -1959,15 +2001,15 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteDropUntilSettledAsync_003Ed__61 : IAsyncStateMachine
+	private struct _003CExecuteDropUntilSettledAsync_003Ed__62 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-		public DiceGameBattleMainView lastDieCameraView;
-
 		public DiceGameBoardPresentation _003C_003E4__this;
+
+		public DiceGameBattleMainView lastDieCameraView;
 
 		public IReadOnlyList<DiceGameDiceFaceTarget> targets;
 
@@ -1975,21 +2017,21 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public float rate;
 
-		private _003C_003Ec__DisplayClass61_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass62_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -1997,34 +2039,35 @@ internal class DiceGameBoardPresentation : IDisposable
 				Action afterBegin = default;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass61_0();
-					_003C_003E8__1.lastDieCameraView = lastDieCameraView;
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass62_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
+					_003C_003E8__1.lastDieCameraView = lastDieCameraView;
 					_003C_003E8__1.targets = targets;
 					_003C_003E8__1.trackedDieIncId = _003C_003E8__1.targets[0].IncId;
 					_003C_003E8__1.shouldPlayMultiRollAudio = _003C_003E8__1.targets.Count >= 2;
-					afterBegin = (((_003C_003E8__1.lastDieCameraView != null) | _003C_003E8__1.shouldPlayMultiRollAudio) ? ((Action)(() =>
+					afterBegin = () =>
 					{
+						_003C_003E8__1._003C_003E4__this.StopShakeLoopAudio();
 						_003C_003E8__1.lastDieCameraView?.BeginLastDieSpringArmFollow(_003C_003E8__1.trackedDieIncId);
 						if (_003C_003E8__1.shouldPlayMultiRollAudio)
 						{
 							_003C_003E8__1._003C_003E4__this.StopActiveRollAudio();
 							_003C_003E8__1._003C_003E4__this.ActiveRollAudioHandle = AudioSystem.Instance.PostEvent("play_ui_dice_game_move_all");
 						}
-					})) : null);
+					};
 				}
 				try
 				{
 					Awaiter val2;
 					if (num != 0)
 					{
-						UniTask val = diceGameBoardPresentation.RunAsync(NativeCompletion.Settled, () => _003C_003E8__1._003C_003E4__this.Native.BeginThrow(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.targets), ct, 30000, afterBegin, rate);
+						UniTask val = diceGameBoardPresentation.RunAsync(NativeCompletion.Settled, () => _003C_003E8__1._003C_003E4__this.Native.BeginThrow(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.targets), ct, afterBegin, rate);
 						val2 = val.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteDropUntilSettledAsync_003Ed__61>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteDropUntilSettledAsync_003Ed__62>(ref val2, ref this);
 							return;
 						}
 					}
@@ -2084,7 +2127,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__164 : IAsyncStateMachine
+	private struct _003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__171 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2178,7 +2221,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__164>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__171>(ref val, ref this);
 							return;
 						}
 						goto IL_0127;
@@ -2227,7 +2270,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__164>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__171>(ref val, ref this);
 						return;
 					}
 					goto IL_0306;
@@ -2275,7 +2318,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHoldShakeAsync_003Ed__65 : IAsyncStateMachine
+	private struct _003CHoldShakeAsync_003Ed__72 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2328,7 +2371,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHoldShakeAsync_003Ed__65>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHoldShakeAsync_003Ed__72>(ref val, ref this);
 						return;
 					}
 					goto IL_0087;
@@ -2373,7 +2416,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayAddedEffectsAsync_003Ed__83 : IAsyncStateMachine
+	private struct _003CPlayAddedEffectsAsync_003Ed__90 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2415,9 +2458,9 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03af: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04d9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
@@ -2457,19 +2500,19 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_0251: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0256: Invalid comparison between Unknown and I4
-			//IL_0448: Unknown result type (might be due to invalid IL or missing references)
 			//IL_026a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_026f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0273: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0278: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0470: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0475: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0479: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0466: Unknown result type (might be due to invalid IL or missing references)
 			//IL_028d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_048e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0493: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0495: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0497: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b3: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -2496,7 +2539,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__83>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__90>(ref val, ref this);
 							return;
 						}
 						goto IL_00cc;
@@ -2538,7 +2581,7 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 1);
 									_003C_003Eu__2 = val3;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayAddedEffectsAsync_003Ed__83>(ref val3, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayAddedEffectsAsync_003Ed__90>(ref val3, ref this);
 									return;
 								}
 								goto IL_01a3;
@@ -2599,6 +2642,10 @@ internal class DiceGameBoardPresentation : IDisposable
 								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 							}
 						}
+						if (_003Cprepared_003E5__3.Count > 0)
+						{
+							AudioSystem.Instance.PostEvent("play_ui_dice_game_skill_add");
+						}
 						list = new List<UniTask>();
 						enumerator = _003Cprepared_003E5__3.GetEnumerator();
 						try
@@ -2622,7 +2669,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 5);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__83>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__90>(ref val, ref this);
 							return;
 						}
 						break;
@@ -2667,12 +2714,15 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 4);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__83>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__90>(ref val, ref this);
 								return;
 							}
 							goto IL_03c6;
 						}
 						goto IL_03cd;
+						IL_02c4:
+						val.GetResult();
+						goto IL_02cb;
 						IL_02cb:
 						val2 = UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false);
 						val = val2.GetAwaiter();
@@ -2680,13 +2730,10 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 3);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__83>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__90>(ref val, ref this);
 							return;
 						}
 						goto IL_0334;
-						IL_02c4:
-						val.GetResult();
-						goto IL_02cb;
 						IL_0334:
 						val.GetResult();
 						goto IL_033b;
@@ -2699,7 +2746,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__83>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAddedEffectsAsync_003Ed__90>(ref val, ref this);
 								return;
 							}
 							goto IL_02c4;
@@ -2764,7 +2811,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayCopyAsync_003Ed__92 : IAsyncStateMachine
+	private struct _003CPlayCopyAsync_003Ed__99 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2834,7 +2881,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayCopyAsync_003Ed__92>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayCopyAsync_003Ed__99>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2862,7 +2909,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val4;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCopyAsync_003Ed__92>(ref val4, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCopyAsync_003Ed__99>(ref val4, ref this);
 							return;
 						}
 					}
@@ -2915,7 +2962,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayEffectBatchAsync_003Ed__94 : IAsyncStateMachine
+	private struct _003CPlayEffectBatchAsync_003Ed__101 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3021,7 +3068,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayEffectBatchAsync_003Ed__94>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayEffectBatchAsync_003Ed__101>(ref val2, ref this);
 								return;
 							}
 							goto IL_0125;
@@ -3089,7 +3136,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayEffectBatchAsync_003Ed__94>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayEffectBatchAsync_003Ed__101>(ref val, ref this);
 						return;
 					}
 					goto IL_02d6;
@@ -3152,7 +3199,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayFaceChangeAsync_003Ed__67 : IAsyncStateMachine
+	private struct _003CPlayFaceChangeAsync_003Ed__74 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3166,7 +3213,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass67_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass74_0 _003C_003E8__1;
 
 		private float _003Crate_003E5__2;
 
@@ -3180,35 +3227,35 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0372: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0368: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0374: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0336: Unknown result type (might be due to invalid IL or missing references)
-			//IL_033b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_033f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0344: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0358: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0359: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0335: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -3219,13 +3266,13 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00fc;
+					goto IL_00f7;
 				}
 				if ((uint)(num - 1) <= 1u)
 				{
-					goto IL_0145;
+					goto IL_0140;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass67_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass74_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				_003C_003E8__1.targets = targets;
 				_003C_003E8__1.effect = effect;
@@ -3240,18 +3287,18 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayFaceChangeAsync_003Ed__67>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayFaceChangeAsync_003Ed__74>(ref val, ref this);
 							return;
 						}
-						goto IL_00fc;
+						goto IL_00f7;
 					}
 					diceGameBoardPresentation.CheckCurrent(ct);
 					_003Crate_003E5__2 = DiceGameMatchModel.Instance.PlaybackSpeed;
 					_003C_003E8__1.prepared = new List<(DiceGameDiceEffectComponent, int)>(_003C_003E8__1.targets.Count);
-					goto IL_0145;
+					goto IL_0140;
 				}
 				goto end_IL_000e;
-				IL_0145:
+				IL_0140:
 				try
 				{
 					if (num != 1)
@@ -3261,7 +3308,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							val = _003C_003Eu__1;
 							_003C_003Eu__1 = default;
 							num = (_003C_003E1__state = -1);
-							goto IL_038d;
+							goto IL_0383;
 						}
 						_003C_003E7__wrap2 = _003C_003E8__1.targets.GetEnumerator();
 					}
@@ -3269,18 +3316,18 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						if (num != 1)
 						{
-							goto IL_024b;
+							goto IL_0246;
 						}
 						Awaiter<int> val3 = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_021e;
-						IL_021e:
+						goto IL_0219;
+						IL_0219:
 						int result = val3.GetResult();
 						_003C_003E8__1.prepared.Add((_003Ccomponent_003E5__4, result));
 						_003Ccomponent_003E5__4 = null;
-						goto IL_024b;
-						IL_024b:
+						goto IL_0246;
+						IL_0246:
 						if (_003C_003E7__wrap2.MoveNext())
 						{
 							_003Ccomponent_003E5__4 = diceGameBoardPresentation.GetEffectComponent(_003C_003E7__wrap2.Current.IncId);
@@ -3289,10 +3336,10 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__2 = val3;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayFaceChangeAsync_003Ed__67>(ref val3, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPlayFaceChangeAsync_003Ed__74>(ref val3, ref this);
 								return;
 							}
-							goto IL_021e;
+							goto IL_0219;
 						}
 					}
 					finally
@@ -3303,7 +3350,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						}
 					}
 					_003C_003E7__wrap2 = null;
-					List<UniTask> list = new List<UniTask>(_003C_003E8__1.prepared.Count + 1) { diceGameBoardPresentation.RunAsync(NativeCompletion.Settled, () => _003C_003E8__1._003C_003E4__this.Native.BeginFaceChange(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.targets), ct, 30000, () =>
+					List<UniTask> list = new List<UniTask>(_003C_003E8__1.prepared.Count + 1) { diceGameBoardPresentation.RunAsync(NativeCompletion.Settled, () => _003C_003E8__1._003C_003E4__this.Native.BeginFaceChange(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.targets), ct, () =>
 					{
 						foreach (var item in _003C_003E8__1.prepared)
 						{
@@ -3336,11 +3383,11 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayFaceChangeAsync_003Ed__67>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayFaceChangeAsync_003Ed__74>(ref val, ref this);
 						return;
 					}
-					goto IL_038d;
-					IL_038d:
+					goto IL_0383;
+					IL_0383:
 					val.GetResult();
 				}
 				finally
@@ -3366,7 +3413,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					}
 				}
 				goto end_IL_000e;
-				IL_00fc:
+				IL_00f7:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -3403,7 +3450,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayInitialAppearanceAsync_003Ed__52 : IAsyncStateMachine
+	private struct _003CPlayInitialAppearanceAsync_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3417,22 +3464,20 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private long _003Cframe_003E5__2;
 
-		private int _003Cstart_003E5__3;
-
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0135: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -3443,7 +3488,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_018f;
+					goto IL_0166;
 				}
 				if (diceGameBoardPresentation.Native != null && diceGameBoardPresentation.Native.ClientDriven && !diceGameBoardPresentation.InitialAppearanceStarted)
 				{
@@ -3455,14 +3500,10 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						throw new InvalidOperationException("Initial dice appearance was rejected.");
 					}
-					_003Cstart_003E5__3 = Environment.TickCount;
-					goto IL_00af;
+					goto IL_00a4;
 				}
 				goto end_IL_000e;
-				IL_018f:
-				val.GetResult();
-				goto IL_00af;
-				IL_00af:
+				IL_00a4:
 				diceGameBoardPresentation.CheckCurrent(ct);
 				FDiceGameNativePlaybackState val2 = diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token);
 				if (val2.AppliedFrame <= _003Cframe_003E5__2 || val2.bInitialAppearance)
@@ -3471,21 +3512,21 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						throw new InvalidOperationException("Initial dice appearance failed.");
 					}
-					if (Environment.TickCount - _003Cstart_003E5__3 >= 90000)
-					{
-						throw new TimeoutException("Initial dice appearance timed out.");
-					}
 					UniTask val3 = UniTaskExtensions.AttachExternalCancellation(UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false), ct);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayInitialAppearanceAsync_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayInitialAppearanceAsync_003Ed__53>(ref val, ref this);
 						return;
 					}
-					goto IL_018f;
+					goto IL_0166;
 				}
+				goto end_IL_000e;
+				IL_0166:
+				val.GetResult();
+				goto IL_00a4;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -3519,7 +3560,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayLastDieThrowAsync_003Ed__56 : IAsyncStateMachine
+	private struct _003CPlayLastDieThrowAsync_003Ed__57 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3535,7 +3576,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public DiceGameBattleMainView lastDieCameraView;
 
-		private _003C_003Ec__DisplayClass56_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass57_0 _003C_003E8__1;
 
 		private CancellationTokenSource _003CspeedCts_003E5__2;
 
@@ -3549,39 +3590,39 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_036a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0242: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0199: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0271: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03af: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
 			{
 				float initialTimelineSeconds = default;
-				int tickCount = default;
+				double startTimeMs = default;
 				if ((uint)num > 1u)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass56_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass57_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.baseRate = baseRate;
 					_003C_003E8__1.ct = ct;
@@ -3590,7 +3631,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					_003C_003E8__1.timeline = DiceGameBattleMainView.LastDieTimeline;
 					_003C_003E8__1.trackedDieIncId = _003C_003E8__1.targets[0].IncId;
 					initialTimelineSeconds = ((diceGameBoardPresentation.Native.ClientDriven && diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token).bShaking && !diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token).bShakeRising) ? _003C_003E8__1.timeline.DiceRiseDurationSeconds : 0f);
-					tickCount = Environment.TickCount;
+					startTimeMs = ((GlobalData.GameInstance != null) ? Time.Instance.Now : ((double)Environment.TickCount64));
 					_003C_003E8__1.diceSettled = false;
 					_003CspeedCts_003E5__2 = CancellationTokenSource.CreateLinkedTokenSource(_003C_003E8__1.ct);
 				}
@@ -3600,9 +3641,9 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						if (num == 1)
 						{
-							goto IL_021e;
+							goto IL_0232;
 						}
-						_003CspeedTask_003E5__3 = diceGameBoardPresentation.DriveLastDiePlaybackRateAsync(_003C_003E8__1.timeline, _003C_003E8__1.baseRate, initialTimelineSeconds, tickCount, _003CspeedCts_003E5__2.Token);
+						_003CspeedTask_003E5__3 = diceGameBoardPresentation.DriveLastDiePlaybackRateAsync(_003C_003E8__1.timeline, _003C_003E8__1.baseRate, initialTimelineSeconds, startTimeMs, _003CspeedCts_003E5__2.Token);
 						_003C_003E7__wrap3 = null;
 						_003C_003E7__wrap4 = 0;
 					}
@@ -3621,7 +3662,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLastDieThrowAsync_003Ed__56>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLastDieThrowAsync_003Ed__57>(ref val2, ref this);
 								return;
 							}
 						}
@@ -3638,8 +3679,8 @@ internal class DiceGameBoardPresentation : IDisposable
 						_003C_003E7__wrap3 = obj;
 					}
 					_003CspeedCts_003E5__2.Cancel();
-					goto IL_021e;
-					IL_021e:
+					goto IL_0232;
+					IL_0232:
 					try
 					{
 						if (num != 1)
@@ -3649,7 +3690,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLastDieThrowAsync_003Ed__56>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLastDieThrowAsync_003Ed__57>(ref val2, ref this);
 								return;
 							}
 						}
@@ -3705,30 +3746,30 @@ internal class DiceGameBoardPresentation : IDisposable
 			_003CspeedCts_003E5__2 = null;
 			_003CspeedTask_003E5__3 = default;
 			_003C_003Et__builder.SetResult();
-			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass56_0._003C_003CPlayLastDieThrowAsync_003Eg__RunCameraTrackAsync_007C1_003Ed))]
+			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass57_0._003C_003CPlayLastDieThrowAsync_003Eg__RunCameraTrackAsync_007C1_003Ed))]
 			UniTask RunCameraTrackAsync()
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass56_0._003C_003CPlayLastDieThrowAsync_003Eg__RunCameraTrackAsync_007C1_003Ed obj3 = default;
+				_003C_003Ec__DisplayClass57_0._003C_003CPlayLastDieThrowAsync_003Eg__RunCameraTrackAsync_007C1_003Ed obj3 = default;
 				obj3._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 				obj3._003C_003E4__this = this;
 				obj3._003C_003E1__state = -1;
-				obj3._003C_003Et__builder.Start<_003C_003Ec__DisplayClass56_0._003C_003CPlayLastDieThrowAsync_003Eg__RunCameraTrackAsync_007C1_003Ed>(ref obj3);
+				obj3._003C_003Et__builder.Start<_003C_003Ec__DisplayClass57_0._003C_003CPlayLastDieThrowAsync_003Eg__RunCameraTrackAsync_007C1_003Ed>(ref obj3);
 				return obj3._003C_003Et__builder.Task;
 			}
-			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass56_0._003C_003CPlayLastDieThrowAsync_003Eg__RunDiceTrackAsync_007C0_003Ed))]
+			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass57_0._003C_003CPlayLastDieThrowAsync_003Eg__RunDiceTrackAsync_007C0_003Ed))]
 			UniTask RunDiceTrackAsync()
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass56_0._003C_003CPlayLastDieThrowAsync_003Eg__RunDiceTrackAsync_007C0_003Ed obj3 = default;
+				_003C_003Ec__DisplayClass57_0._003C_003CPlayLastDieThrowAsync_003Eg__RunDiceTrackAsync_007C0_003Ed obj3 = default;
 				obj3._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 				obj3._003C_003E4__this = this;
 				obj3._003C_003E1__state = -1;
-				obj3._003C_003Et__builder.Start<_003C_003Ec__DisplayClass56_0._003C_003CPlayLastDieThrowAsync_003Eg__RunDiceTrackAsync_007C0_003Ed>(ref obj3);
+				obj3._003C_003Et__builder.Start<_003C_003Ec__DisplayClass57_0._003C_003CPlayLastDieThrowAsync_003Eg__RunDiceTrackAsync_007C0_003Ed>(ref obj3);
 				return obj3._003C_003Et__builder.Task;
 			}
 		}
@@ -3754,7 +3795,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayOneShotAsync_003Ed__95 : IAsyncStateMachine
+	private struct _003CPlayOneShotAsync_003Ed__102 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3794,7 +3835,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayOneShotAsync_003Ed__95>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayOneShotAsync_003Ed__102>(ref val2, ref this);
 						return;
 					}
 				}
@@ -3837,7 +3878,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayOpeningDiceRefreshAsync_003Ed__41 : IAsyncStateMachine
+	private struct _003CPlayOpeningDiceRefreshAsync_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3859,23 +3900,29 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_038a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0397: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0594: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0599: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0394: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0399: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0356: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0364: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_057c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0581: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0585: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_059f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_05a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_069a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0291: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0297: Invalid comparison between Unknown and I4
-			//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0355: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0371: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0603: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0212: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0217: Unknown result type (might be due to invalid IL or missing references)
 			//IL_024c: Unknown result type (might be due to invalid IL or missing references)
@@ -3883,37 +3930,25 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0266: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0272: Expected Obj, but got Unknown
-			//IL_046a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_046f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0477: Unknown result type (might be due to invalid IL or missing references)
 			//IL_047f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_048b: Expected Obj, but got Unknown
-			//IL_0556: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0564: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0579: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0484: Unknown result type (might be due to invalid IL or missing references)
+			//IL_048c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0494: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04a0: Expected Obj, but got Unknown
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
 			{
-				Awaiter val;
 				if (num == 0)
 				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_03a6;
+					goto IL_0329;
 				}
 				if (num == 1)
 				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_05b0;
+					goto IL_0547;
 				}
-				DiceGameBoardPresentation diceGameBoardPresentation2 = _003C_003E4__this;
+				_003C_003Ec__DisplayClass42_0 obj = new _003C_003Ec__DisplayClass42_0();
+				obj._003C_003E4__this = _003C_003E4__this;
 				diceGameBoardPresentation.CheckCurrent(ct);
 				_003Crecords_003E5__2 = diceGameBoardPresentation.Native.GetDiceInfos(diceGameBoardPresentation.Token);
 				if (targetEntities.Count != _003Crecords_003E5__2.Count)
@@ -3921,8 +3956,8 @@ internal class DiceGameBoardPresentation : IDisposable
 					throw new InvalidOperationException("Opening refresh must preserve the complete dice set.");
 				}
 				_003Cmodel_003E5__3 = DiceGameMatchModel.Instance;
-				List<int> selfIndices = new List<int>();
-				List<int> opponentIndices = new List<int>();
+				obj.selfIndices = new List<int>();
+				obj.opponentIndices = new List<int>();
 				Dictionary<long, FKMDDiceScrambleTarget> dictionary = new Dictionary<long, FKMDDiceScrambleTarget>();
 				bool[,] array = new bool[2, 8];
 				IEnumerator<DiceGameDiceEntityRecord> enumerator = _003Crecords_003E5__2.GetEnumerator();
@@ -3959,16 +3994,16 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								if (current.IsPlayer1)
 								{
-									selfIndices.Add(current.LocalIndex);
+									obj.selfIndices.Add(current.LocalIndex);
 								}
 								else
 								{
-									opponentIndices.Add(current.LocalIndex);
+									obj.opponentIndices.Add(current.LocalIndex);
 								}
 							}
 							DiceGameDiceDataComponent diceGameDiceDataComponent = _003Cmodel_003E5__3.GetEntity((int)current.IncId).CheckGetComponent<DiceGameDiceDataComponent>();
-							DiceGameDice val2 = DiceGameConfig.Instance.GetDice(diceGameDiceDataComponent.ConfId) ?? throw new InvalidOperationException("Dice config missing for opening refresh.");
-							if (val2.IsRed)
+							DiceGameDice val = DiceGameConfig.Instance.GetDice(diceGameDiceDataComponent.ConfId) ?? throw new InvalidOperationException("Dice config missing for opening refresh.");
+							if (val.IsRed)
 							{
 								if (num2 != num3)
 								{
@@ -3992,11 +4027,13 @@ internal class DiceGameBoardPresentation : IDisposable
 						}
 					}
 				}
-				UniTask val3;
+				_003C_003Ec__DisplayClass42_1 obj2 = default;
 				if ((int)refreshType != 1)
 				{
 					if ((int)refreshType == 0)
 					{
+						obj2 = new _003C_003Ec__DisplayClass42_1();
+						obj2.CS_0024_003C_003E8__locals1 = obj;
 						enumerator = _003Crecords_003E5__2.GetEnumerator();
 						try
 						{
@@ -4035,8 +4072,8 @@ internal class DiceGameBoardPresentation : IDisposable
 								enumerator?.Dispose();
 							}
 						}
-						List<FKMDDiceScrambleTarget> selfTargets = new List<FKMDDiceScrambleTarget>();
-						List<FKMDDiceScrambleTarget> opponentTargets = new List<FKMDDiceScrambleTarget>();
+						obj2.selfTargets = new List<FKMDDiceScrambleTarget>();
+						obj2.opponentTargets = new List<FKMDDiceScrambleTarget>();
 						enumerator = _003Crecords_003E5__2.GetEnumerator();
 						try
 						{
@@ -4045,11 +4082,11 @@ internal class DiceGameBoardPresentation : IDisposable
 								DiceGameDiceEntityRecord current3 = enumerator.Current;
 								if (current3.IsPlayer1)
 								{
-									selfTargets.Add(dictionary[current3.IncId]);
+									obj2.selfTargets.Add(dictionary[current3.IncId]);
 								}
 								else
 								{
-									opponentTargets.Add(dictionary[current3.IncId]);
+									obj2.opponentTargets.Add(dictionary[current3.IncId]);
 								}
 							}
 						}
@@ -4060,39 +4097,88 @@ internal class DiceGameBoardPresentation : IDisposable
 								enumerator?.Dispose();
 							}
 						}
-						val3 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => diceGameBoardPresentation2.Native.BeginOpeningScramble(diceGameBoardPresentation2.Token, selfTargets, opponentTargets), ct);
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayOpeningDiceRefreshAsync_003Ed__41>(ref val, ref this);
-							return;
-						}
-						goto IL_05b0;
+						goto IL_0547;
 					}
 					throw new InvalidOperationException($"Unsupported opening refresh type {refreshType}.");
 				}
-				if (selfIndices.Count != 0 || opponentIndices.Count != 0)
+				if (obj.selfIndices.Count != 0 || obj.opponentIndices.Count != 0)
 				{
-					if (selfIndices.Count != opponentIndices.Count)
+					if (obj.selfIndices.Count != obj.opponentIndices.Count)
 					{
 						throw new InvalidOperationException("Opening exchange requires balanced pairs from the server.");
 					}
-					val3 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => diceGameBoardPresentation2.Native.BeginOpeningExchange(diceGameBoardPresentation2.Token, selfIndices, opponentIndices), ct);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayOpeningDiceRefreshAsync_003Ed__41>(ref val, ref this);
-						return;
-					}
-					goto IL_03a6;
+					goto IL_0329;
 				}
 				Log.Instance.Error((ELogModule)202, (ELogAuthor)59, $"[DiceGame][OpeningRefresh] Exchange origin unavailable: Init.Units already contains the final ownership. MatchId={_003Cmodel_003E5__3.MatchId}", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
-				IL_05f5:
+				IL_0329:
+				UniTask val2;
+				Awaiter val3;
+				try
+				{
+					if (num != 0)
+					{
+						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, obj._003CPlayOpeningDiceRefreshAsync_003Eb__0, ct, obj._003CPlayOpeningDiceRefreshAsync_003Eb__1);
+						val3 = val2.GetAwaiter();
+						if (!val3.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val3;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayOpeningDiceRefreshAsync_003Ed__42>(ref val3, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val3 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					val3.GetResult();
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						diceGameBoardPresentation.StopActiveRefreshAudio();
+					}
+				}
+				goto IL_0626;
+				IL_0547:
+				try
+				{
+					if (num != 1)
+					{
+						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, obj2._003CPlayOpeningDiceRefreshAsync_003Eb__2, ct, () =>
+						{
+							obj2.CS_0024_003C_003E8__locals1._003C_003E4__this.StartRefreshAudio("play_ui_dice_game_shuffle");
+						});
+						val3 = val2.GetAwaiter();
+						if (!val3.IsCompleted)
+						{
+							num = (_003C_003E1__state = 1);
+							_003C_003Eu__1 = val3;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayOpeningDiceRefreshAsync_003Ed__42>(ref val3, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val3 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					val3.GetResult();
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						diceGameBoardPresentation.StopActiveRefreshAudio();
+					}
+				}
+				goto IL_0626;
+				IL_0626:
 				enumerator = diceGameBoardPresentation.Native.GetDiceInfos(diceGameBoardPresentation.Token).GetEnumerator();
 				try
 				{
@@ -4114,13 +4200,6 @@ internal class DiceGameBoardPresentation : IDisposable
 					}
 				}
 				Log.Instance.Info((ELogModule)202, (ELogAuthor)59, $"[DiceGame][OpeningRefresh] Type={refreshType} Dice={_003Crecords_003E5__2.Count} MatchId={_003Cmodel_003E5__3.MatchId} Completed=True", default(ReadOnlySpan<(string, object)>));
-				goto end_IL_000e;
-				IL_03a6:
-				val.GetResult();
-				goto IL_05f5;
-				IL_05b0:
-				val.GetResult();
-				goto IL_05f5;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -4158,7 +4237,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayRageAsync_003Ed__69 : IAsyncStateMachine
+	private struct _003CPlayRageAsync_003Ed__76 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4174,15 +4253,15 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -4193,7 +4272,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00b2;
+					goto IL_00aa;
 				}
 				DiceGameBoardPresentation diceGameBoardPresentation2 = _003C_003E4__this;
 				long id = this.id;
@@ -4205,13 +4284,13 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayRageAsync_003Ed__69>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayRageAsync_003Ed__76>(ref val, ref this);
 						return;
 					}
-					goto IL_00b2;
+					goto IL_00aa;
 				}
 				goto end_IL_000e;
-				IL_00b2:
+				IL_00aa:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -4246,7 +4325,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayRageAsync_003Ed__70 : IAsyncStateMachine
+	private struct _003CPlayRageAsync_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4262,15 +4341,15 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -4281,7 +4360,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00b2;
+					goto IL_00aa;
 				}
 				DiceGameBoardPresentation diceGameBoardPresentation2 = _003C_003E4__this;
 				IReadOnlyList<long> ids = this.ids;
@@ -4293,13 +4372,13 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayRageAsync_003Ed__70>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayRageAsync_003Ed__77>(ref val, ref this);
 						return;
 					}
-					goto IL_00b2;
+					goto IL_00aa;
 				}
 				goto end_IL_000e;
-				IL_00b2:
+				IL_00aa:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -4334,7 +4413,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayShakeRiseToApexAsync_003Ed__60 : IAsyncStateMachine
+	private struct _003CPlayShakeRiseToApexAsync_003Ed__61 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4350,6 +4429,8 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public float riseDuration;
 
+		public bool playMultiShakeLoopAudio;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
@@ -4357,34 +4438,34 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0201: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -4406,6 +4487,10 @@ internal class DiceGameBoardPresentation : IDisposable
 									throw new InvalidOperationException("Native shake was rejected.");
 								}
 							}
+							if (playMultiShakeLoopAudio)
+							{
+								diceGameBoardPresentation.StartShakeLoopAudio();
+							}
 							if (lastDieCameraView == null)
 							{
 								val2 = diceGameBoardPresentation.WaitShakeRiseAsync(ct);
@@ -4414,10 +4499,10 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 1);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayShakeRiseToApexAsync_003Ed__60>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayShakeRiseToApexAsync_003Ed__61>(ref val, ref this);
 									return;
 								}
-								goto IL_016d;
+								goto IL_017b;
 							}
 							val2 = UniTask.WhenAll(new UniTask[2]
 							{
@@ -4429,7 +4514,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayShakeRiseToApexAsync_003Ed__60>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayShakeRiseToApexAsync_003Ed__61>(ref val, ref this);
 								return;
 							}
 							break;
@@ -4442,7 +4527,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayShakeRiseToApexAsync_003Ed__60>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayShakeRiseToApexAsync_003Ed__61>(ref val, ref this);
 								return;
 							}
 							goto IL_00a9;
@@ -4458,7 +4543,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_016d;
+					goto IL_017b;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -4469,7 +4554,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					IL_00a9:
 					val.GetResult();
 					goto end_IL_000e;
-					IL_016d:
+					IL_017b:
 					val.GetResult();
 					goto end_IL_000e;
 				}
@@ -4507,7 +4592,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayThrowAsync_003Ed__55 : IAsyncStateMachine
+	private struct _003CPlayThrowAsync_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4529,133 +4614,157 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0236: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0243: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0200: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0209: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0220: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0268: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0270: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0236: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
 			{
-				UniTask val2;
-				Awaiter val;
-				DiceGameBattleMainView diceGameBattleMainView;
-				switch (num)
+				if ((uint)num <= 3u)
 				{
-				default:
-					_003Crate_003E5__2 = playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed;
-					if (diceGameBoardPresentation.Native != null)
+					goto IL_0049;
+				}
+				_003Crate_003E5__2 = playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed;
+				if (diceGameBoardPresentation.Native != null)
+				{
+					goto IL_0049;
+				}
+				goto end_IL_000e;
+				IL_0049:
+				try
+				{
+					UniTask val2;
+					Awaiter val;
+					DiceGameBattleMainView diceGameBattleMainView;
+					bool flag;
+					switch (num)
 					{
+					default:
 						val2 = diceGameBoardPresentation.EnsureDicePreparedForThrowAsync(targets.Count, self, _003Crate_003E5__2, ct);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__55>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__56>(ref val, ref this);
 							return;
 						}
-						goto IL_00d2;
-					}
-					goto end_IL_000e;
-				case 0:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_00d2;
-				case 1:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_0167;
-				case 2:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_01e0;
-				case 3:
-					{
+						goto IL_00d7;
+					case 0:
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						break;
-					}
-					IL_01e0:
-					val.GetResult();
-					val2 = diceGameBoardPresentation.ExecuteDropUntilSettledAsync(targets, _003Crate_003E5__2, null, ct);
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 3);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__55>(ref val, ref this);
-						return;
-					}
-					break;
-					IL_00d2:
-					val.GetResult();
-					diceGameBoardPresentation.StopShakeHold();
-					diceGameBattleMainView = TryAcquireLastDieCameraView(self, targets.Count);
-					if (diceGameBattleMainView != null)
-					{
-						val2 = diceGameBoardPresentation.PlayLastDieThrowAsync(targets, _003Crate_003E5__2, diceGameBattleMainView, ct);
+						goto IL_00d7;
+					case 1:
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0175;
+					case 2:
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_020d;
+					case 3:
+						{
+							val = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
+							num = (_003C_003E1__state = -1);
+							break;
+						}
+						IL_020d:
+						val.GetResult();
+						val2 = diceGameBoardPresentation.ExecuteDropUntilSettledAsync(targets, _003Crate_003E5__2, null, ct);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 1);
+							num = (_003C_003E1__state = 3);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__55>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__56>(ref val, ref this);
 							return;
 						}
-						goto IL_0167;
+						break;
+						IL_00d7:
+						val.GetResult();
+						diceGameBoardPresentation.StopShakeHold();
+						diceGameBattleMainView = TryAcquireLastDieCameraView(self, targets.Count);
+						if (diceGameBattleMainView != null)
+						{
+							diceGameBoardPresentation.StopShakeLoopAudio();
+							val2 = diceGameBoardPresentation.PlayLastDieThrowAsync(targets, _003Crate_003E5__2, diceGameBattleMainView, ct);
+							val = val2.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__56>(ref val, ref this);
+								return;
+							}
+							goto IL_0175;
+						}
+						flag = targets.Count >= 2;
+						if (!flag)
+						{
+							diceGameBoardPresentation.StopShakeLoopAudio();
+						}
+						val2 = diceGameBoardPresentation.PlayShakeRiseToApexAsync(_003Crate_003E5__2, null, ct, 0f, flag);
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__56>(ref val, ref this);
+							return;
+						}
+						goto IL_020d;
+						IL_0175:
+						val.GetResult();
+						goto end_IL_0049;
 					}
-					val2 = diceGameBoardPresentation.PlayShakeRiseToApexAsync(_003Crate_003E5__2, null, ct);
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 2);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayThrowAsync_003Ed__55>(ref val, ref this);
-						return;
-					}
-					goto IL_01e0;
-					IL_0167:
 					val.GetResult();
-					goto end_IL_000e;
+					end_IL_0049:;
 				}
-				val.GetResult();
+				finally
+				{
+					if (num < 0)
+					{
+						diceGameBoardPresentation.StopShakeLoopAudio();
+					}
+				}
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -4689,7 +4798,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayUpGrowGoldAsync_003Ed__93 : IAsyncStateMachine
+	private struct _003CPlayUpGrowGoldAsync_003Ed__100 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4703,7 +4812,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public DiceGameDiceShowClearType clearType;
 
-		private _003C_003Ec__DisplayClass93_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass100_0 _003C_003E8__1;
 
 		private float _003Crate_003E5__2;
 
@@ -4719,10 +4828,10 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0265: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0272: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
 			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
@@ -4733,19 +4842,19 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0227: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0230: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0235: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0245: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0247: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
 			{
 				if ((uint)num > 1u)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass93_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass100_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.ids = ids;
 					diceGameBoardPresentation.CheckCurrent(ct);
@@ -4762,7 +4871,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							val = _003C_003Eu__2;
 							_003C_003Eu__2 = default;
 							num = (_003C_003E1__state = -1);
-							goto IL_0281;
+							goto IL_027c;
 						}
 						_003C_003E7__wrap3 = _003C_003E8__1.ids.GetEnumerator();
 					}
@@ -4791,7 +4900,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CPlayUpGrowGoldAsync_003Ed__93>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CPlayUpGrowGoldAsync_003Ed__100>(ref val2, ref this);
 								return;
 							}
 							goto IL_013e;
@@ -4825,17 +4934,17 @@ internal class DiceGameBoardPresentation : IDisposable
 							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					UniTask val3 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginPose(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.ids, DiceGameDicePose.StageFourWobble, 0f, 1f, 0f, hold: false), ct, 30000, null, _003Crate_003E5__2);
+					UniTask val3 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginPose(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.ids, DiceGameDicePose.StageFourWobble, 0f, 1f, 0f, hold: false), ct, null, _003Crate_003E5__2);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayUpGrowGoldAsync_003Ed__93>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayUpGrowGoldAsync_003Ed__100>(ref val, ref this);
 						return;
 					}
-					goto IL_0281;
-					IL_0281:
+					goto IL_027c;
+					IL_027c:
 					val.GetResult();
 				}
 				catch
@@ -4897,7 +5006,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrepareRollAsync_003Ed__53 : IAsyncStateMachine
+	private struct _003CPrepareRollAsync_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4911,7 +5020,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass53_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass54_0 _003C_003E8__1;
 
 		public bool playSideAudio;
 
@@ -4924,37 +5033,37 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0396: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0203: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0364: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0369: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0372: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0363: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0368: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0386: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0387: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0226: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -4966,7 +5075,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				switch (num)
 				{
 				default:
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass53_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass54_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.self = self;
 					_003Crate_003E5__2 = playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed;
@@ -4980,7 +5089,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__53>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__54>(ref val, ref this);
 							return;
 						}
 						goto IL_00f8;
@@ -4995,20 +5104,20 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_025f;
+					goto IL_025a;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02fa;
+					goto IL_02f0;
 				case 3:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_03bb;
+						goto IL_03b1;
 					}
-					IL_02fa:
+					IL_02f0:
 					val.GetResult();
 					if (!diceGameBoardPresentation.Native.ClientDriven)
 					{
@@ -5025,11 +5134,11 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__54>(ref val, ref this);
 						return;
 					}
-					goto IL_03bb;
-					IL_03bb:
+					goto IL_03b1;
+					IL_03b1:
 					val.GetResult();
 					break;
 					IL_00f8:
@@ -5047,37 +5156,37 @@ internal class DiceGameBoardPresentation : IDisposable
 								AudioSystem.Instance.PostEvent("play_ui_dice_game_fadein");
 							})));
 						}
-						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Ready, () => _003C_003E8__1._003C_003E4__this.Native.BeginPrepare(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.self), ct, 30000, afterBegin, _003Crate_003E5__2);
+						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Ready, () => _003C_003E8__1._003C_003E4__this.Native.BeginPrepare(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.self), ct, afterBegin, _003Crate_003E5__2);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__53>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__54>(ref val, ref this);
 							return;
 						}
-						goto IL_025f;
+						goto IL_025a;
 					}
-					goto IL_026d;
-					IL_025f:
+					goto IL_0268;
+					IL_025a:
 					val.GetResult();
 					diceGameBoardPresentation.CaptureGroundedHaloHeights();
-					goto IL_026d;
-					IL_026d:
+					goto IL_0268;
+					IL_0268:
 					if (diceGameBoardPresentation.DisplayMode != DiceGameDisplayMode.HideCurrentDice)
 					{
 						break;
 					}
-					val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Immediate, () => _003C_003E8__1._003C_003E4__this.Native.BeginDisplay(_003C_003E8__1._003C_003E4__this.Token, DiceGameDisplayMode.Normal), ct, 30000, null, _003Crate_003E5__2);
+					val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Immediate, () => _003C_003E8__1._003C_003E4__this.Native.BeginDisplay(_003C_003E8__1._003C_003E4__this.Token, DiceGameDisplayMode.Normal), ct, null, _003Crate_003E5__2);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareRollAsync_003Ed__54>(ref val, ref this);
 						return;
 					}
-					goto IL_02fa;
+					goto IL_02f0;
 				}
 				diceGameBoardPresentation.DisplayMode = DiceGameDisplayMode.Normal;
 				diceGameBoardPresentation.RefreshDiceLoopVisibility();
@@ -5118,7 +5227,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrepareSelectionHaloResourcesAsync_003Ed__114 : IAsyncStateMachine
+	private struct _003CPrepareSelectionHaloResourcesAsync_003Ed__121 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5189,7 +5298,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UEffectModelNiagara>, _003CPrepareSelectionHaloResourcesAsync_003Ed__114>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UEffectModelNiagara>, _003CPrepareSelectionHaloResourcesAsync_003Ed__121>(ref val2, ref this);
 							return;
 						}
 						goto IL_0085;
@@ -5218,7 +5327,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPrepareSelectionHaloResourcesAsync_003Ed__114>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CPrepareSelectionHaloResourcesAsync_003Ed__121>(ref val, ref this);
 								return;
 							}
 							goto IL_0256;
@@ -5234,7 +5343,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UEffectModelNiagara>, _003CPrepareSelectionHaloResourcesAsync_003Ed__114>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UEffectModelNiagara>, _003CPrepareSelectionHaloResourcesAsync_003Ed__121>(ref val2, ref this);
 							return;
 						}
 						goto IL_00f4;
@@ -5312,7 +5421,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRemoveDiceAsync_003Ed__86 : IAsyncStateMachine
+	private struct _003CRemoveDiceAsync_003Ed__93 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5326,7 +5435,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass86_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass93_0 _003C_003E8__1;
 
 		private DiceGameDiceEffectComponent _003Ccomponent_003E5__2;
 
@@ -5340,24 +5449,24 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
 			//IL_021b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0220: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0200: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
@@ -5369,9 +5478,9 @@ internal class DiceGameBoardPresentation : IDisposable
 				}
 				if (num == 1)
 				{
-					goto IL_01d3;
+					goto IL_01ec;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass86_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass93_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				_003C_003E8__1.id = id;
 				if (_003C_003E8__1.id >= int.MinValue && _003C_003E8__1.id <= int.MaxValue)
@@ -5400,13 +5509,16 @@ internal class DiceGameBoardPresentation : IDisposable
 				{
 					if (num != 0)
 					{
-						val = diceGameBoardPresentation.RunAsync(NativeCompletion.Remove, () => _003C_003E8__1._003C_003E4__this.Native.BeginRemove(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.id), ct, 30000, null, value);
+						val = diceGameBoardPresentation.RunAsync(NativeCompletion.Remove, () => _003C_003E8__1._003C_003E4__this.Native.BeginRemove(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.id), ct, () =>
+						{
+							AudioSystem.Instance.PostEvent("play_ui_dice_game_skill_delete");
+						}, value);
 						val2 = val.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRemoveDiceAsync_003Ed__86>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRemoveDiceAsync_003Ed__93>(ref val2, ref this);
 							return;
 						}
 					}
@@ -5425,10 +5537,10 @@ internal class DiceGameBoardPresentation : IDisposable
 				}
 				if (_003Ceffect_003E5__3.HasValue)
 				{
-					goto IL_01d3;
+					goto IL_01ec;
 				}
-				goto IL_02df;
-				IL_02df:
+				goto IL_02f8;
+				IL_02f8:
 				_003Ccomponent_003E5__2?.Clear();
 				object obj2 = _003C_003E7__wrap3;
 				if (obj2 != null)
@@ -5437,7 +5549,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				}
 				_003C_003E7__wrap3 = null;
 				goto end_IL_000e;
-				IL_01d3:
+				IL_01ec:
 				try
 				{
 					if (num != 1)
@@ -5448,7 +5560,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRemoveDiceAsync_003Ed__86>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRemoveDiceAsync_003Ed__93>(ref val2, ref this);
 							return;
 						}
 					}
@@ -5468,7 +5580,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				{
 					Log.Instance.Error((ELogModule)202, (ELogAuthor)59, $"[DiceGame] remove dice VFX failed Target={_003C_003E8__1.id} Token={diceGameBoardPresentation.Token} Error={value2}", default(ReadOnlySpan<(string, object)>));
 				}
-				goto IL_02df;
+				goto IL_02f8;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -5508,7 +5620,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CResetTurnAsync_003Ed__35 : IAsyncStateMachine
+	private struct _003CResetTurnAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5547,7 +5659,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResetTurnAsync_003Ed__35>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResetTurnAsync_003Ed__36>(ref val2, ref this);
 						return;
 					}
 				}
@@ -5590,7 +5702,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRestoreAllDiceForRollAsync_003Ed__54 : IAsyncStateMachine
+	private struct _003CRestoreAllDiceForRollAsync_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5613,15 +5725,15 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
 			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
@@ -5645,7 +5757,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_015f;
+					goto IL_015a;
 				}
 				_003Crate_003E5__2 = playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed;
 				UniTask val2;
@@ -5657,7 +5769,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRestoreAllDiceForRollAsync_003Ed__54>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRestoreAllDiceForRollAsync_003Ed__55>(ref val, ref this);
 						return;
 					}
 					goto IL_00c1;
@@ -5665,7 +5777,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				goto end_IL_000e;
 				IL_00c1:
 				val.GetResult();
-				val2 = CS_0024_003C_003E8__locals8.RunAsync(NativeCompletion.Ready, () => CS_0024_003C_003E8__locals8.Native.BeginRestore(CS_0024_003C_003E8__locals8.Token), ct, 30000, () =>
+				val2 = CS_0024_003C_003E8__locals8.RunAsync(NativeCompletion.Ready, () => CS_0024_003C_003E8__locals8.Native.BeginRestore(CS_0024_003C_003E8__locals8.Token), ct, () =>
 				{
 					AudioSystem.Instance.PostEvent("play_ui_dice_game_side");
 				}, _003Crate_003E5__2);
@@ -5674,11 +5786,11 @@ internal class DiceGameBoardPresentation : IDisposable
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRestoreAllDiceForRollAsync_003Ed__54>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRestoreAllDiceForRollAsync_003Ed__55>(ref val, ref this);
 					return;
 				}
-				goto IL_015f;
-				IL_015f:
+				goto IL_015a;
+				IL_015a:
 				val.GetResult();
 				CS_0024_003C_003E8__locals8.TurnPrepared = true;
 				CS_0024_003C_003E8__locals8.PreparedSelf = self;
@@ -5716,7 +5828,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRunAsync_003Ed__50 : IAsyncStateMachine
+	private struct _003CRunAsync_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5734,67 +5846,64 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public NativeCompletion completion;
 
-		public int timeoutMs;
-
 		private UniTaskCompletionSource _003Csource_003E5__2;
 
-		private int _003Cstart_003E5__3;
-
-		private long _003CpreviousFrame_003E5__4;
+		private long _003CpreviousFrame_003E5__3;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_033f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0344: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0404: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0473: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0478: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0420: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0425: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0428: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0427: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0433: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0060: Expected Obj, but got Unknown
-			//IL_0438: Unknown result type (might be due to invalid IL or missing references)
-			//IL_043d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0440: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0445: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0459: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0304: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0309: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0325: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0326: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0371: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0376: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0392: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0393: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
 			{
 				if ((uint)num <= 3u)
 				{
-					goto IL_0078;
+					goto IL_006d;
 				}
 				diceGameBoardPresentation.CheckCurrent(ct);
 				if (diceGameBoardPresentation.Native != null)
@@ -5806,11 +5915,10 @@ internal class DiceGameBoardPresentation : IDisposable
 					DiceGameMatchController.Instance.BattleMainView?.HideDieLabels();
 					_003Csource_003E5__2 = new UniTaskCompletionSource();
 					diceGameBoardPresentation.OperationSource = _003Csource_003E5__2;
-					_003Cstart_003E5__3 = Environment.TickCount;
-					goto IL_0078;
+					goto IL_006d;
 				}
 				goto end_IL_000e;
-				IL_0078:
+				IL_006d:
 				try
 				{
 					UniTask val2;
@@ -5827,27 +5935,27 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__50>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__51>(ref val, ref this);
 								return;
 							}
-							goto IL_00f3;
+							goto IL_00e8;
 						}
-						goto IL_0105;
+						goto IL_00ef;
 					case 0:
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_00f3;
+						goto IL_00e8;
 					case 1:
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_035a;
+						goto IL_0322;
 					case 2:
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0413;
+						goto IL_03c7;
 					case 3:
 						{
 							val = _003C_003Eu__1;
@@ -5855,25 +5963,21 @@ internal class DiceGameBoardPresentation : IDisposable
 							num = (_003C_003E1__state = -1);
 							break;
 						}
-						IL_041a:
+						IL_03ce:
 						val2 = _003Csource_003E5__2.Task;
 						if ((int)val2.Status == 0)
 						{
 							diceGameBoardPresentation.CheckCurrent(ct);
-							if (Environment.TickCount - _003Cstart_003E5__3 >= timeoutMs)
-							{
-								throw new TimeoutException("Native dice operation timed out.");
-							}
-							val2 = UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false);
+							val2 = UniTaskExtensions.AttachExternalCancellation(UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false), ct);
 							val = val2.GetAwaiter();
 							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 2);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__50>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__51>(ref val, ref this);
 								return;
 							}
-							goto IL_0413;
+							goto IL_03c7;
 						}
 						val2 = _003Csource_003E5__2.Task;
 						val = val2.GetAwaiter();
@@ -5881,11 +5985,11 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 3);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__50>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__51>(ref val, ref this);
 							return;
 						}
 						break;
-						IL_01f5:
+						IL_01df:
 						diceGameBoardPresentation.CheckCurrent(ct);
 						val3 = diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token);
 						if (!val3.bValid || val3.Receipt != diceGameBoardPresentation.PendingOperation)
@@ -5904,32 +6008,27 @@ internal class DiceGameBoardPresentation : IDisposable
 								appearanceSource.TrySetResult();
 							}
 						}
-						if (val3.AppliedFrame <= _003CpreviousFrame_003E5__4 || !IsNativeComplete(completion, val3))
+						if (val3.AppliedFrame <= _003CpreviousFrame_003E5__3 || !IsNativeComplete(completion, val3))
 						{
-							if (Environment.TickCount - _003Cstart_003E5__3 >= timeoutMs)
-							{
-								throw new TimeoutException("Native dice operation timed out.");
-							}
 							val2 = UniTaskExtensions.AttachExternalCancellation(UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false), ct);
 							val = val2.GetAwaiter();
 							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__50>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunAsync_003Ed__51>(ref val, ref this);
 								return;
 							}
-							goto IL_035a;
+							goto IL_0322;
 						}
 						diceGameBoardPresentation.CheckCurrent(ct);
 						_003Csource_003E5__2.TrySetResult();
-						goto end_IL_0078;
-						IL_00f3:
+						goto end_IL_006d;
+						IL_00e8:
 						val.GetResult();
-						_003Cstart_003E5__3 = Environment.TickCount;
-						goto IL_0105;
-						IL_0105:
-						_003CpreviousFrame_003E5__4 = (diceGameBoardPresentation.Native.ClientDriven ? diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token).AppliedFrame : 0);
+						goto IL_00ef;
+						IL_00ef:
+						_003CpreviousFrame_003E5__3 = (diceGameBoardPresentation.Native.ClientDriven ? diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token).AppliedFrame : 0);
 						if (diceGameBoardPresentation.Native.ClientDriven)
 						{
 							diceGameBoardPresentation.Native.SetPlaybackRate(diceGameBoardPresentation.Token, playRate ?? DiceGameMatchModel.Instance.PlaybackSpeed);
@@ -5942,19 +6041,19 @@ internal class DiceGameBoardPresentation : IDisposable
 						afterBegin?.Invoke();
 						if (diceGameBoardPresentation.Native.ClientDriven)
 						{
-							goto IL_01f5;
+							goto IL_01df;
 						}
-						goto IL_041a;
-						IL_035a:
+						goto IL_03ce;
+						IL_03c7:
 						val.GetResult();
-						goto IL_01f5;
-						IL_0413:
+						goto IL_03ce;
+						IL_0322:
 						val.GetResult();
-						goto IL_041a;
+						goto IL_01df;
 					}
 					val.GetResult();
 					diceGameBoardPresentation.CheckCurrent(ct);
-					end_IL_0078:;
+					end_IL_006d:;
 				}
 				catch (Exception ex)
 				{
@@ -5971,7 +6070,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						throw;
 					}
-					throw new DiceGameActionExecutionException(DiceGameActionAbortReason.RuntimeMissing, $"Native dice operation failed Token={diceGameBoardPresentation.Token} OperationId={diceGameBoardPresentation.PendingOperation} TimeoutMs={timeoutMs}.", ex);
+					throw new DiceGameActionExecutionException(DiceGameActionAbortReason.RuntimeMissing, $"Native dice operation failed Token={diceGameBoardPresentation.Token} OperationId={diceGameBoardPresentation.PendingOperation}.", ex);
 				}
 				finally
 				{
@@ -6016,7 +6115,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetDiceDisplayModeAsync_003Ed__75 : IAsyncStateMachine
+	private struct _003CSetDiceDisplayModeAsync_003Ed__82 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -6028,7 +6127,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass75_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass82_0 _003C_003E8__1;
 
 		private float _003CplayRate_003E5__2;
 
@@ -6042,15 +6141,15 @@ internal class DiceGameBoardPresentation : IDisposable
 			//IL_0249: Unknown result type (might be due to invalid IL or missing references)
 			//IL_024e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0291: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0296: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_029f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0137: Unknown result type (might be due to invalid IL or missing references)
 			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
@@ -6076,7 +6175,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				switch (num)
 				{
 				default:
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass75_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass82_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.mode = mode;
 					DiceGameMatchController.Instance.BattleMainView?.HideDieLabels();
@@ -6105,7 +6204,7 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetDiceDisplayModeAsync_003Ed__75>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetDiceDisplayModeAsync_003Ed__82>(ref val, ref this);
 									return;
 								}
 								goto IL_0191;
@@ -6128,7 +6227,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetDiceDisplayModeAsync_003Ed__75>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetDiceDisplayModeAsync_003Ed__82>(ref val, ref this);
 								return;
 							}
 							goto IL_0265;
@@ -6157,13 +6256,13 @@ internal class DiceGameBoardPresentation : IDisposable
 					val.GetResult();
 					goto IL_026c;
 					IL_026c:
-					val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Immediate, () => _003C_003E8__1._003C_003E4__this.Native.BeginDisplay(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.mode), ct, 30000, null, _003CplayRate_003E5__2);
+					val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Immediate, () => _003C_003E8__1._003C_003E4__this.Native.BeginDisplay(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.mode), ct, null, _003CplayRate_003E5__2);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetDiceDisplayModeAsync_003Ed__75>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetDiceDisplayModeAsync_003Ed__82>(ref val, ref this);
 						return;
 					}
 					break;
@@ -6209,7 +6308,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSyncDiceOwnersAsync_003Ed__40 : IAsyncStateMachine
+	private struct _003CSyncDiceOwnersAsync_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -6219,7 +6318,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public IReadOnlyList<DiceGameEntityDataComponent> entities;
 
-		private _003C_003Ec__DisplayClass40_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass41_0 _003C_003E8__1;
 
 		public CancellationToken ct;
 
@@ -6229,33 +6328,33 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
-			//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0498: Unknown result type (might be due to invalid IL or missing references)
-			//IL_049d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0463: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0468: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0489: Unknown result type (might be due to invalid IL or missing references)
+			//IL_048e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0496: Unknown result type (might be due to invalid IL or missing references)
+			//IL_044b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0450: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0454: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0459: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0470: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0292: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0297: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0383: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0388: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0370: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0375: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0393: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0395: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -6265,7 +6364,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				switch (num)
 				{
 				default:
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass40_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass41_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					if (diceGameBoardPresentation.Native != null)
 					{
@@ -6335,19 +6434,19 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						if (num != 0)
 						{
-							goto IL_02f8;
+							goto IL_02f3;
 						}
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_02f1;
-						IL_02f1:
+						goto IL_02ec;
+						IL_02ec:
 						val.GetResult();
-						goto IL_02f8;
-						IL_02f8:
+						goto IL_02f3;
+						IL_02f3:
 						if (_003C_003E7__wrap1.MoveNext())
 						{
-							_003C_003Ec__DisplayClass40_0 obj = _003C_003E8__1;
+							_003C_003Ec__DisplayClass41_0 obj = _003C_003E8__1;
 							DiceGameEntityDataComponent entityData = _003C_003E7__wrap1.Current;
 							diceGameBoardPresentation.ReturnSelectionHalo(entityData.IncId);
 							diceGameBoardPresentation.GroundedHaloHeights.Remove(entityData.IncId);
@@ -6358,10 +6457,10 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSyncDiceOwnersAsync_003Ed__40>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSyncDiceOwnersAsync_003Ed__41>(ref val, ref this);
 								return;
 							}
-							goto IL_02f1;
+							goto IL_02ec;
 						}
 					}
 					finally
@@ -6374,7 +6473,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					_003C_003E7__wrap1 = default;
 					if (DiceGameMatchModel.Instance.Fsm.DicePhase == DiceGameDicePhase.WaitingRoundStart)
 					{
-						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginAddInPrepare(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.selfIds, _003C_003E8__1.opponentIds), ct, 90000, () =>
+						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => _003C_003E8__1._003C_003E4__this.Native.BeginAddInPrepare(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.selfIds, _003C_003E8__1.opponentIds), ct, () =>
 						{
 							foreach (DiceGameEntityDataComponent item in _003C_003E8__1.transferred)
 							{
@@ -6386,10 +6485,10 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSyncDiceOwnersAsync_003Ed__40>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSyncDiceOwnersAsync_003Ed__41>(ref val, ref this);
 							return;
 						}
-						goto IL_03d4;
+						goto IL_03ca;
 					}
 					_003C_003E7__wrap1 = _003C_003E8__1.transferred.GetEnumerator();
 					goto case 2;
@@ -6397,28 +6496,28 @@ internal class DiceGameBoardPresentation : IDisposable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03d4;
+					goto IL_03ca;
 				case 2:
 					{
 						try
 						{
 							if (num != 2)
 							{
-								goto IL_04bb;
+								goto IL_04ac;
 							}
 							val = _003C_003Eu__1;
 							_003C_003Eu__1 = default;
 							num = (_003C_003E1__state = -1);
-							goto IL_04b4;
-							IL_04b4:
+							goto IL_04a5;
+							IL_04a5:
 							val.GetResult();
-							goto IL_04bb;
-							IL_04bb:
+							goto IL_04ac;
+							IL_04ac:
 							if (_003C_003E7__wrap1.MoveNext())
 							{
-								_003C_003Ec__DisplayClass40_0 obj2 = _003C_003E8__1;
+								_003C_003Ec__DisplayClass41_0 obj2 = _003C_003E8__1;
 								DiceGameEntityDataComponent entityData2 = _003C_003E7__wrap1.Current;
-								val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => obj2._003C_003E4__this.Native.BeginAdd(obj2._003C_003E4__this.Token, !entityData2.OwnerPlayer.IsNpc(), entityData2.IncId, 5), ct, 90000, () =>
+								val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Idle, () => obj2._003C_003E4__this.Native.BeginAdd(obj2._003C_003E4__this.Token, !entityData2.OwnerPlayer.IsNpc(), entityData2.IncId, 5), ct, () =>
 								{
 									obj2._003C_003E4__this.ApplyVisualPath(entityData2.IncId);
 								});
@@ -6427,10 +6526,10 @@ internal class DiceGameBoardPresentation : IDisposable
 								{
 									num = (_003C_003E1__state = 2);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSyncDiceOwnersAsync_003Ed__40>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSyncDiceOwnersAsync_003Ed__41>(ref val, ref this);
 									return;
 								}
-								goto IL_04b4;
+								goto IL_04a5;
 							}
 						}
 						finally
@@ -6443,7 +6542,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						_003C_003E7__wrap1 = default;
 						break;
 					}
-					IL_03d4:
+					IL_03ca:
 					val.GetResult();
 					break;
 				}
@@ -6485,7 +6584,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSyncLessScoreAsync_003Ed__96 : IAsyncStateMachine
+	private struct _003CSyncLessScoreAsync_003Ed__103 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -6499,23 +6598,25 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private HashSet<int> _003Cdesired_003E5__2;
 
-		private IEnumerator<int> _003C_003E7__wrap2;
+		private bool _003CanySpawned_003E5__3;
 
-		private int _003Cid_003E5__4;
+		private IEnumerator<int> _003C_003E7__wrap3;
 
-		private Awaiter _003C_003Eu__1;
+		private int _003Cid_003E5__5;
+
+		private Awaiter<bool> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
@@ -6523,51 +6624,54 @@ internal class DiceGameBoardPresentation : IDisposable
 				if (num != 0)
 				{
 					_003Cdesired_003E5__2 = new HashSet<int>(ids);
-					_003C_003E7__wrap2 = DiceGameMatchModel.Instance.EntitiesByIncId.Keys.GetEnumerator();
+					_003CanySpawned_003E5__3 = false;
+					_003C_003E7__wrap3 = DiceGameMatchModel.Instance.EntitiesByIncId.Keys.GetEnumerator();
 				}
 				try
 				{
 					if (num == 0)
 					{
-						goto IL_006b;
+						goto IL_0072;
 					}
-					goto IL_0181;
-					IL_0181:
+					goto IL_0191;
+					IL_0191:
 					DiceGameDiceEffectComponent effectComponent = default;
-					while (_003C_003E7__wrap2.MoveNext())
+					while (_003C_003E7__wrap3.MoveNext())
 					{
-						_003Cid_003E5__4 = _003C_003E7__wrap2.Current;
-						effectComponent = diceGameBoardPresentation.GetEffectComponent(_003Cid_003E5__4);
+						_003Cid_003E5__5 = _003C_003E7__wrap3.Current;
+						effectComponent = diceGameBoardPresentation.GetEffectComponent(_003Cid_003E5__5);
 						if (effectComponent == null)
 						{
 							continue;
 						}
-						goto IL_006b;
+						goto IL_0072;
 					}
-					goto end_IL_003d;
-					IL_006b:
+					goto end_IL_0044;
+					IL_0072:
 					try
 					{
-						Awaiter val2;
+						Awaiter<bool> val;
 						if (num != 0)
 						{
-							UniTask val = effectComponent.SetSyncedLoopAsync(DiceGameDiceFx.DeBuffLoop, _003Cdesired_003E5__2.Contains(_003Cid_003E5__4), ct);
-							val2 = val.GetAwaiter();
-							if (!val2.IsCompleted)
+							val = effectComponent.SetSyncedLoopAsync(DiceGameDiceFx.DeBuffLoop, _003Cdesired_003E5__2.Contains(_003Cid_003E5__5), ct).GetAwaiter();
+							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 0);
-								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSyncLessScoreAsync_003Ed__96>(ref val2, ref this);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSyncLessScoreAsync_003Ed__103>(ref val, ref this);
 								return;
 							}
 						}
 						else
 						{
-							val2 = _003C_003Eu__1;
+							val = _003C_003Eu__1;
 							_003C_003Eu__1 = default;
 							num = (_003C_003E1__state = -1);
 						}
-						val2.GetResult();
+						if (val.GetResult())
+						{
+							_003CanySpawned_003E5__3 = true;
+						}
 					}
 					catch (OperationCanceledException) when (ct.IsCancellationRequested)
 					{
@@ -6575,19 +6679,23 @@ internal class DiceGameBoardPresentation : IDisposable
 					}
 					catch (Exception value)
 					{
-						Log.Instance.Error((ELogModule)202, (ELogAuthor)59, $"[DiceGame] dice VFX failed Operation=LessScore/Target={_003Cid_003E5__4} Token={diceGameBoardPresentation.Token} Error={value}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)202, (ELogAuthor)59, $"[DiceGame] dice VFX failed Operation=LessScore/Target={_003Cid_003E5__5} Token={diceGameBoardPresentation.Token} Error={value}", default(ReadOnlySpan<(string, object)>));
 					}
-					goto IL_0181;
-					end_IL_003d:;
+					goto IL_0191;
+					end_IL_0044:;
 				}
 				finally
 				{
-					if (num < 0 && _003C_003E7__wrap2 != null)
+					if (num < 0 && _003C_003E7__wrap3 != null)
 					{
-						_003C_003E7__wrap2.Dispose();
+						_003C_003E7__wrap3.Dispose();
 					}
 				}
-				_003C_003E7__wrap2 = null;
+				_003C_003E7__wrap3 = null;
+				if (_003CanySpawned_003E5__3)
+				{
+					AudioSystem.Instance.PostEvent("play_ui_dice_game_skill_debuff");
+				}
 			}
 			catch (Exception exception)
 			{
@@ -6622,7 +6730,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdateDiceVisualsAsync_003Ed__43 : IAsyncStateMachine
+	private struct _003CUpdateDiceVisualsAsync_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -6634,7 +6742,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private _003C_003Ec__DisplayClass43_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass44_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -6642,33 +6750,33 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		private void MoveNext()
 		{
+			//IL_0223: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0230: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0360: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0372: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0289: Unknown result type (might be due to invalid IL or missing references)
 			//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0293: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0292: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0297: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0325: Unknown result type (might be due to invalid IL or missing references)
 			//IL_032a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0333: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0338: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0348: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
 			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -6680,7 +6788,7 @@ internal class DiceGameBoardPresentation : IDisposable
 				switch (num)
 				{
 				default:
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass43_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass44_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					if (diceGameBoardPresentation.Native != null)
 					{
@@ -6739,38 +6847,38 @@ internal class DiceGameBoardPresentation : IDisposable
 								enumerator2?.Dispose();
 							}
 						}
-						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Visuals, () => _003C_003E8__1._003C_003E4__this.Native.BeginLoadVisuals(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.ids, _003C_003E8__1.paths), ct, 90000);
+						val2 = diceGameBoardPresentation.RunAsync(NativeCompletion.Visuals, () => _003C_003E8__1._003C_003E4__this.Native.BeginLoadVisuals(_003C_003E8__1._003C_003E4__this.Token, _003C_003E8__1.ids, _003C_003E8__1.paths), ct);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateDiceVisualsAsync_003Ed__43>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateDiceVisualsAsync_003Ed__44>(ref val, ref this);
 							return;
 						}
-						goto IL_0244;
+						goto IL_023f;
 					}
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0244;
+					goto IL_023f;
 				case 1:
 					try
 					{
 						if (num != 1)
 						{
-							goto IL_02ef;
+							goto IL_02ea;
 						}
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_02e8;
-						IL_02e8:
+						goto IL_02e3;
+						IL_02e3:
 						val.GetResult();
-						goto IL_02ef;
-						IL_02ef:
+						goto IL_02ea;
+						IL_02ea:
 						while (_003C_003E7__wrap1.MoveNext())
 						{
 							long current2 = _003C_003E7__wrap1.Current;
@@ -6785,10 +6893,10 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateDiceVisualsAsync_003Ed__43>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateDiceVisualsAsync_003Ed__44>(ref val, ref this);
 								return;
 							}
-							goto IL_02e8;
+							goto IL_02e3;
 						}
 					}
 					finally
@@ -6805,7 +6913,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateDiceVisualsAsync_003Ed__43>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateDiceVisualsAsync_003Ed__44>(ref val, ref this);
 						return;
 					}
 					break;
@@ -6816,7 +6924,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0244:
+					IL_023f:
 					val.GetResult();
 					_003C_003E7__wrap1 = _003C_003E8__1.ids.GetEnumerator();
 					goto case 1;
@@ -6859,7 +6967,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitAddedVisualsReadyAsync_003Ed__84 : IAsyncStateMachine
+	private struct _003CWaitAddedVisualsReadyAsync_003Ed__91 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -7012,7 +7120,7 @@ internal class DiceGameBoardPresentation : IDisposable
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitAddedVisualsReadyAsync_003Ed__84>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitAddedVisualsReadyAsync_003Ed__91>(ref val, ref this);
 						return;
 					}
 					goto IL_0240;
@@ -7025,7 +7133,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitAddedVisualsReadyAsync_003Ed__84>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitAddedVisualsReadyAsync_003Ed__91>(ref val, ref this);
 							return;
 						}
 						goto IL_018d;
@@ -7063,7 +7171,7 @@ internal class DiceGameBoardPresentation : IDisposable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitAddedVisualsReadyAsync_003Ed__84>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitAddedVisualsReadyAsync_003Ed__91>(ref val, ref this);
 							return;
 						}
 						goto IL_00d9;
@@ -7102,7 +7210,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitForLessScoreReadyAsync_003Ed__102 : IAsyncStateMachine
+	private struct _003CWaitForLessScoreReadyAsync_003Ed__109 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -7162,7 +7270,7 @@ internal class DiceGameBoardPresentation : IDisposable
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForLessScoreReadyAsync_003Ed__102>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForLessScoreReadyAsync_003Ed__109>(ref val2, ref this);
 								return;
 							}
 						}
@@ -7225,7 +7333,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitShakeRiseAsync_003Ed__66 : IAsyncStateMachine
+	private struct _003CWaitShakeRiseAsync_003Ed__73 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -7235,56 +7343,49 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public CancellationToken ct;
 
-		private int _003Cstart_003E5__2;
-
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
 			{
 				if (num != 0)
 				{
-					_003Cstart_003E5__2 = Environment.TickCount;
-					goto IL_001f;
+					goto IL_0011;
 				}
 				Awaiter val = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_00d3;
-				IL_00d3:
+				goto IL_00a7;
+				IL_00a7:
 				val.GetResult();
-				goto IL_001f;
-				IL_001f:
+				goto IL_0011;
+				IL_0011:
 				diceGameBoardPresentation.CheckCurrent(ct);
 				if (diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token).bShakeRising)
 				{
-					if (Environment.TickCount - _003Cstart_003E5__2 >= 30000)
-					{
-						throw new TimeoutException("Dice shake rise timed out.");
-					}
 					UniTask val2 = UniTaskExtensions.AttachExternalCancellation(UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false), ct);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitShakeRiseAsync_003Ed__66>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitShakeRiseAsync_003Ed__73>(ref val, ref this);
 						return;
 					}
-					goto IL_00d3;
+					goto IL_00a7;
 				}
 			}
 			catch (Exception exception)
@@ -7318,7 +7419,7 @@ internal class DiceGameBoardPresentation : IDisposable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitVisibilityAsync_003Ed__77 : IAsyncStateMachine
+	private struct _003CWaitVisibilityAsync_003Ed__84 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -7330,56 +7431,49 @@ internal class DiceGameBoardPresentation : IDisposable
 
 		public bool self;
 
-		private int _003Cstart_003E5__2;
-
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
 			try
 			{
 				if (num != 0)
 				{
-					_003Cstart_003E5__2 = Environment.TickCount;
-					goto IL_001f;
+					goto IL_0011;
 				}
 				Awaiter val = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_00d2;
-				IL_00d2:
+				goto IL_00a3;
+				IL_00a3:
 				val.GetResult();
-				goto IL_001f;
-				IL_001f:
+				goto IL_0011;
+				IL_0011:
 				diceGameBoardPresentation.CheckCurrent(ct);
 				if (!diceGameBoardPresentation.Native.IsVisibilityFinished(diceGameBoardPresentation.Token, self))
 				{
-					if (Environment.TickCount - _003Cstart_003E5__2 >= 30000)
-					{
-						throw new TimeoutException("Dice visibility timed out.");
-					}
 					UniTask val2 = UniTaskExtensions.AttachExternalCancellation(UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false), ct);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitVisibilityAsync_003Ed__77>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitVisibilityAsync_003Ed__84>(ref val, ref this);
 						return;
 					}
-					goto IL_00d2;
+					goto IL_00a3;
 				}
 				diceGameBoardPresentation.CheckCurrent(ct);
 			}
@@ -7412,11 +7506,107 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWatchShakeLoopAudioAsync_003Ed__68 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public int watchVersion;
+
+		public DiceGameBoardPresentation _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			DiceGameBoardPresentation diceGameBoardPresentation = _003C_003E4__this;
+			try
+			{
+				if (num != 0)
+				{
+					goto IL_00fd;
+				}
+				Awaiter val = _003C_003Eu__1;
+				_003C_003Eu__1 = default;
+				num = (_003C_003E1__state = -1);
+				goto IL_007b;
+				IL_007b:
+				val.GetResult();
+				if (watchVersion == diceGameBoardPresentation.ShakeLoopWatchVersion && diceGameBoardPresentation.ActiveShakeLoopAudioHandle != 0)
+				{
+					if (diceGameBoardPresentation.Native == null || !diceGameBoardPresentation.Enabled || diceGameBoardPresentation.IsCancelled())
+					{
+						diceGameBoardPresentation.StopShakeLoopAudio();
+					}
+					else
+					{
+						if (!diceGameBoardPresentation.Native.ClientDriven || (diceGameBoardPresentation.Native.IsSessionValid(diceGameBoardPresentation.Token) && diceGameBoardPresentation.Native.CapturePlayback(diceGameBoardPresentation.Token).bShaking))
+						{
+							goto IL_00fd;
+						}
+						diceGameBoardPresentation.StopShakeLoopAudio();
+					}
+				}
+				goto end_IL_000e;
+				IL_00fd:
+				if (watchVersion == diceGameBoardPresentation.ShakeLoopWatchVersion && diceGameBoardPresentation.ActiveShakeLoopAudioHandle != 0)
+				{
+					UniTask val2 = UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWatchShakeLoopAudioAsync_003Ed__68>(ref val, ref this);
+						return;
+					}
+					goto IL_007b;
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
 	internal const int MaxDicePerSide = 8;
-
-	internal const int VisualLoadingTimeoutMs = 90000;
-
-	internal const int NativeOperationTimeoutMs = 30000;
 
 	private readonly IDiceGameNativeBoardApi? Native;
 
@@ -7449,6 +7639,12 @@ internal class DiceGameBoardPresentation : IDisposable
 	private CancellationTokenSource? ShakeCancellation;
 
 	private int ActiveRollAudioHandle;
+
+	private int ActiveShakeLoopAudioHandle;
+
+	private int ActiveRefreshAudioHandle;
+
+	private int ShakeLoopWatchVersion;
 
 	private const string SelectionHaloReason = "[DiceGame][SelectionHaloPool]";
 
@@ -7554,19 +7750,19 @@ internal class DiceGameBoardPresentation : IDisposable
 		return Native?.ContinueScoreDurationMs ?? 0;
 	}
 
-	[AsyncStateMachine(typeof(_003CResetTurnAsync_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CResetTurnAsync_003Ed__36))]
 	internal UniTask ResetTurnAsync(bool self, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CResetTurnAsync_003Ed__35 obj = default;
+		_003CResetTurnAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.self = self;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CResetTurnAsync_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CResetTurnAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7637,23 +7833,23 @@ internal class DiceGameBoardPresentation : IDisposable
 		view.Bind(this);
 	}
 
-	[AsyncStateMachine(typeof(_003CSyncDiceOwnersAsync_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CSyncDiceOwnersAsync_003Ed__41))]
 	internal UniTask SyncDiceOwnersAsync(IReadOnlyList<DiceGameEntityDataComponent> entities, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSyncDiceOwnersAsync_003Ed__40 obj = default;
+		_003CSyncDiceOwnersAsync_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.entities = entities;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSyncDiceOwnersAsync_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSyncDiceOwnersAsync_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayOpeningDiceRefreshAsync_003Ed__41))]
+	[AsyncStateMachine(typeof(_003CPlayOpeningDiceRefreshAsync_003Ed__42))]
 	internal UniTask PlayOpeningDiceRefreshAsync(DiceGameMatchRefreshType refreshType, IReadOnlyDictionary<int, DiceGameMatchUnit> targetEntities, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -7661,14 +7857,14 @@ internal class DiceGameBoardPresentation : IDisposable
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayOpeningDiceRefreshAsync_003Ed__41 obj = default;
+		_003CPlayOpeningDiceRefreshAsync_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.refreshType = refreshType;
 		obj.targetEntities = targetEntities;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayOpeningDiceRefreshAsync_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayOpeningDiceRefreshAsync_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7678,19 +7874,19 @@ internal class DiceGameBoardPresentation : IDisposable
 		return UpdateDiceVisualsAsync(entities.Values, ct);
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdateDiceVisualsAsync_003Ed__43))]
+	[AsyncStateMachine(typeof(_003CUpdateDiceVisualsAsync_003Ed__44))]
 	internal UniTask UpdateDiceVisualsAsync(IEnumerable<DiceGameEntityDataComponent> entities, CancellationToken ct = default(CancellationToken))
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdateDiceVisualsAsync_003Ed__43 obj = default;
+		_003CUpdateDiceVisualsAsync_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.entities = entities;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdateDiceVisualsAsync_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdateDiceVisualsAsync_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7698,7 +7894,9 @@ internal class DiceGameBoardPresentation : IDisposable
 	{
 		CancelledSource.TrySetResult();
 		StopShakeHold();
+		StopShakeLoopAudio();
 		StopActiveRollAudio();
+		StopActiveRefreshAudio();
 		InputEnabled = false;
 		ResetSwipeHoverTracking();
 		ClearDiceEffects();
@@ -7805,23 +8003,22 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRunAsync_003Ed__50))]
-	private UniTask RunAsync(NativeCompletion completion, Func<long> begin, CancellationToken ct, int timeoutMs = 30000, Action? afterBegin = null, float? playRate = null)
+	[AsyncStateMachine(typeof(_003CRunAsync_003Ed__51))]
+	private UniTask RunAsync(NativeCompletion completion, Func<long> begin, CancellationToken ct, Action? afterBegin = null, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		_003CRunAsync_003Ed__50 obj = default;
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		_003CRunAsync_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.completion = completion;
 		obj.begin = begin;
 		obj.ct = ct;
-		obj.timeoutMs = timeoutMs;
 		obj.afterBegin = afterBegin;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRunAsync_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRunAsync_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7840,29 +8037,29 @@ internal class DiceGameBoardPresentation : IDisposable
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayInitialAppearanceAsync_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CPlayInitialAppearanceAsync_003Ed__53))]
 	internal UniTask PlayInitialAppearanceAsync(bool animate, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayInitialAppearanceAsync_003Ed__52 obj = default;
+		_003CPlayInitialAppearanceAsync_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.animate = animate;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayInitialAppearanceAsync_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayInitialAppearanceAsync_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrepareRollAsync_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CPrepareRollAsync_003Ed__54))]
 	internal UniTask PrepareRollAsync(bool self, CancellationToken ct = default(CancellationToken), float? playRate = null, bool playSideAudio = true)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrepareRollAsync_003Ed__53 obj = default;
+		_003CPrepareRollAsync_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.self = self;
@@ -7870,34 +8067,34 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.playRate = playRate;
 		obj.playSideAudio = playSideAudio;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrepareRollAsync_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrepareRollAsync_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRestoreAllDiceForRollAsync_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CRestoreAllDiceForRollAsync_003Ed__55))]
 	internal UniTask RestoreAllDiceForRollAsync(bool self, CancellationToken ct = default(CancellationToken), float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CRestoreAllDiceForRollAsync_003Ed__54 obj = default;
+		_003CRestoreAllDiceForRollAsync_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.self = self;
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRestoreAllDiceForRollAsync_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRestoreAllDiceForRollAsync_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayThrowAsync_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CPlayThrowAsync_003Ed__56))]
 	internal UniTask PlayThrowAsync(IReadOnlyList<DiceGameDiceFaceTarget> targets, bool self, CancellationToken ct, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayThrowAsync_003Ed__55 obj = default;
+		_003CPlayThrowAsync_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targets = targets;
@@ -7905,17 +8102,17 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayThrowAsync_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayThrowAsync_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayLastDieThrowAsync_003Ed__56))]
+	[AsyncStateMachine(typeof(_003CPlayLastDieThrowAsync_003Ed__57))]
 	private UniTask PlayLastDieThrowAsync(IReadOnlyList<DiceGameDiceFaceTarget> targets, float baseRate, DiceGameBattleMainView lastDieCameraView, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayLastDieThrowAsync_003Ed__56 obj = default;
+		_003CPlayLastDieThrowAsync_003Ed__57 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targets = targets;
@@ -7923,36 +8120,36 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.lastDieCameraView = lastDieCameraView;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayLastDieThrowAsync_003Ed__56>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayLastDieThrowAsync_003Ed__57>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDriveLastDiePlaybackRateAsync_003Ed__57))]
-	private UniTask DriveLastDiePlaybackRateAsync(DiceGameLastDieTimeline timeline, float baseRate, float initialTimelineSeconds, int startTick, CancellationToken ct)
+	[AsyncStateMachine(typeof(_003CDriveLastDiePlaybackRateAsync_003Ed__58))]
+	private UniTask DriveLastDiePlaybackRateAsync(DiceGameLastDieTimeline timeline, float baseRate, float initialTimelineSeconds, double startTimeMs, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CDriveLastDiePlaybackRateAsync_003Ed__57 obj = default;
+		_003CDriveLastDiePlaybackRateAsync_003Ed__58 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.timeline = timeline;
 		obj.baseRate = baseRate;
 		obj.initialTimelineSeconds = initialTimelineSeconds;
-		obj.startTick = startTick;
+		obj.startTimeMs = startTimeMs;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDriveLastDiePlaybackRateAsync_003Ed__57>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDriveLastDiePlaybackRateAsync_003Ed__58>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CEnsureDicePreparedForThrowAsync_003Ed__58))]
+	[AsyncStateMachine(typeof(_003CEnsureDicePreparedForThrowAsync_003Ed__59))]
 	private UniTask EnsureDicePreparedForThrowAsync(int targetCount, bool self, float rate, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CEnsureDicePreparedForThrowAsync_003Ed__58 obj = default;
+		_003CEnsureDicePreparedForThrowAsync_003Ed__59 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targetCount = targetCount;
@@ -7960,7 +8157,7 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.rate = rate;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEnsureDicePreparedForThrowAsync_003Ed__58>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEnsureDicePreparedForThrowAsync_003Ed__59>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7978,31 +8175,32 @@ internal class DiceGameBoardPresentation : IDisposable
 		return battleMainView;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayShakeRiseToApexAsync_003Ed__60))]
-	private UniTask PlayShakeRiseToApexAsync(float rate, DiceGameBattleMainView? lastDieCameraView, CancellationToken ct, float riseDuration = 0f)
+	[AsyncStateMachine(typeof(_003CPlayShakeRiseToApexAsync_003Ed__61))]
+	private UniTask PlayShakeRiseToApexAsync(float rate, DiceGameBattleMainView? lastDieCameraView, CancellationToken ct, float riseDuration = 0f, bool playMultiShakeLoopAudio = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayShakeRiseToApexAsync_003Ed__60 obj = default;
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		_003CPlayShakeRiseToApexAsync_003Ed__61 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.rate = rate;
 		obj.lastDieCameraView = lastDieCameraView;
 		obj.ct = ct;
 		obj.riseDuration = riseDuration;
+		obj.playMultiShakeLoopAudio = playMultiShakeLoopAudio;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayShakeRiseToApexAsync_003Ed__60>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayShakeRiseToApexAsync_003Ed__61>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteDropUntilSettledAsync_003Ed__61))]
+	[AsyncStateMachine(typeof(_003CExecuteDropUntilSettledAsync_003Ed__62))]
 	private UniTask ExecuteDropUntilSettledAsync(IReadOnlyList<DiceGameDiceFaceTarget> targets, float rate, DiceGameBattleMainView? lastDieCameraView, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteDropUntilSettledAsync_003Ed__61 obj = default;
+		_003CExecuteDropUntilSettledAsync_003Ed__62 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targets = targets;
@@ -8010,7 +8208,7 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.lastDieCameraView = lastDieCameraView;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteDropUntilSettledAsync_003Ed__61>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteDropUntilSettledAsync_003Ed__62>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8024,16 +8222,112 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
+	private void StartRefreshAudio(string audioEvent)
+	{
+		StopActiveRefreshAudio();
+		ActiveRefreshAudioHandle = AudioSystem.Instance.PostEvent(audioEvent);
+	}
+
+	private void StopActiveRefreshAudio()
+	{
+		int activeRefreshAudioHandle = ActiveRefreshAudioHandle;
+		ActiveRefreshAudioHandle = 0;
+		if (activeRefreshAudioHandle != 0)
+		{
+			AudioSystem.Instance.ExecuteAction(activeRefreshAudioHandle, (EAudioActionType)0, (Nullable)null);
+		}
+	}
+
+	private void StartShakeLoopAudio()
+	{
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		if (ActiveShakeLoopAudioHandle == 0)
+		{
+			int num = AudioSystem.Instance.PostEvent("play_ui_dice_game_move_all_loop");
+			if (num != 0)
+			{
+				ActiveShakeLoopAudioHandle = num;
+				UniTaskExtensions.Forget(WatchShakeLoopAudioAsync(++ShakeLoopWatchVersion));
+			}
+		}
+	}
+
+	private void StopShakeLoopAudio()
+	{
+		ShakeLoopWatchVersion++;
+		int activeShakeLoopAudioHandle = ActiveShakeLoopAudioHandle;
+		ActiveShakeLoopAudioHandle = 0;
+		if (activeShakeLoopAudioHandle != 0)
+		{
+			AudioSystem.Instance.ExecuteAction(activeShakeLoopAudioHandle, (EAudioActionType)0, (Nullable)null);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CWatchShakeLoopAudioAsync_003Ed__68))]
+	private UniTask WatchShakeLoopAudioAsync(int watchVersion)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CWatchShakeLoopAudioAsync_003Ed__68 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.watchVersion = watchVersion;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CWatchShakeLoopAudioAsync_003Ed__68>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private bool IsMultiDiceReadyToShake(bool self)
+	{
+		int activeDiceCount = GetActiveDiceCount(self);
+		if (activeDiceCount > 0)
+		{
+			return activeDiceCount >= 2;
+		}
+		DiceGameMatchModel instance = DiceGameMatchModel.Instance;
+		DiceGamePlayerDataComponent diceGamePlayerDataComponent = (self ? instance.SelfPlayer : instance.NpcPlayer);
+		if (diceGamePlayerDataComponent == null)
+		{
+			return false;
+		}
+		int num = 0;
+		foreach (DiceGameDiceDataComponent die in diceGamePlayerDataComponent.Dice)
+		{
+			if (die.State != DiceGameDiceState.Grabbed)
+			{
+				num++;
+				if (num >= 2)
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	internal bool SetShakeHeld(bool held)
 	{
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
 		if (Native == null || !Enabled || (held && (IsCancelled() || PendingOperation != 0L)))
 		{
 			return false;
 		}
 		if (!Native.ClientDriven)
 		{
-			return Native.SetShakeHeld(Token, held);
+			bool flag = Native.SetShakeHeld(Token, held);
+			if (held & flag)
+			{
+				if (IsMultiDiceReadyToShake(self: true))
+				{
+					StartShakeLoopAudio();
+				}
+			}
+			else if (!held && !DiceGameMatchController.Instance.RequestPending && DiceGameMatchModel.Instance.Fsm.DicePhase != DiceGameDicePhase.Rolling)
+			{
+				StopShakeLoopAudio();
+			}
+			return flag;
 		}
 		if (!held)
 		{
@@ -8053,6 +8347,10 @@ internal class DiceGameBoardPresentation : IDisposable
 		{
 			return false;
 		}
+		if (IsMultiDiceReadyToShake(self: true))
+		{
+			StartShakeLoopAudio();
+		}
 		ShakeCancellation = new CancellationTokenSource();
 		UniTaskExtensions.Forget(HoldShakeAsync(ShakeCancellation.Token));
 		return true;
@@ -8066,132 +8364,132 @@ internal class DiceGameBoardPresentation : IDisposable
 		shakeCancellation?.Dispose();
 	}
 
-	[AsyncStateMachine(typeof(_003CHoldShakeAsync_003Ed__65))]
+	[AsyncStateMachine(typeof(_003CHoldShakeAsync_003Ed__72))]
 	private UniTask HoldShakeAsync(CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CHoldShakeAsync_003Ed__65 obj = default;
+		_003CHoldShakeAsync_003Ed__72 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHoldShakeAsync_003Ed__65>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHoldShakeAsync_003Ed__72>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitShakeRiseAsync_003Ed__66))]
+	[AsyncStateMachine(typeof(_003CWaitShakeRiseAsync_003Ed__73))]
 	private UniTask WaitShakeRiseAsync(CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitShakeRiseAsync_003Ed__66 obj = default;
+		_003CWaitShakeRiseAsync_003Ed__73 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitShakeRiseAsync_003Ed__66>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitShakeRiseAsync_003Ed__73>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayFaceChangeAsync_003Ed__67))]
+	[AsyncStateMachine(typeof(_003CPlayFaceChangeAsync_003Ed__74))]
 	internal UniTask PlayFaceChangeAsync(IReadOnlyList<DiceGameDiceFaceTarget> targets, CancellationToken ct, DiceGameDiceFx? effect = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayFaceChangeAsync_003Ed__67 obj = default;
+		_003CPlayFaceChangeAsync_003Ed__74 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targets = targets;
 		obj.ct = ct;
 		obj.effect = effect;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayFaceChangeAsync_003Ed__67>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayFaceChangeAsync_003Ed__74>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CArrangeDiceAsync_003Ed__68))]
+	[AsyncStateMachine(typeof(_003CArrangeDiceAsync_003Ed__75))]
 	internal UniTask ArrangeDiceAsync(CancellationToken ct = default(CancellationToken), float? playRate = null, bool expandScoreOnStart = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CArrangeDiceAsync_003Ed__68 obj = default;
+		_003CArrangeDiceAsync_003Ed__75 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj.expandScoreOnStart = expandScoreOnStart;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CArrangeDiceAsync_003Ed__68>(ref obj);
+		obj._003C_003Et__builder.Start<_003CArrangeDiceAsync_003Ed__75>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayRageAsync_003Ed__69))]
+	[AsyncStateMachine(typeof(_003CPlayRageAsync_003Ed__76))]
 	internal UniTask PlayRageAsync(long id, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayRageAsync_003Ed__69 obj = default;
+		_003CPlayRageAsync_003Ed__76 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.id = id;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayRageAsync_003Ed__69>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayRageAsync_003Ed__76>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayRageAsync_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CPlayRageAsync_003Ed__77))]
 	internal UniTask PlayRageAsync(IReadOnlyList<long> ids, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayRageAsync_003Ed__70 obj = default;
+		_003CPlayRageAsync_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ids = ids;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayRageAsync_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayRageAsync_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCollectSelectedDiceAsync_003Ed__71))]
+	[AsyncStateMachine(typeof(_003CCollectSelectedDiceAsync_003Ed__78))]
 	internal UniTask CollectSelectedDiceAsync(IReadOnlyList<int> ids, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCollectSelectedDiceAsync_003Ed__71 obj = default;
+		_003CCollectSelectedDiceAsync_003Ed__78 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ids = ids;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCollectSelectedDiceAsync_003Ed__71>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCollectSelectedDiceAsync_003Ed__78>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCollectDiceAsync_003Ed__72))]
+	[AsyncStateMachine(typeof(_003CCollectDiceAsync_003Ed__79))]
 	internal UniTask CollectDiceAsync(IReadOnlyList<long> ids, CancellationToken ct = default(CancellationToken), float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCollectDiceAsync_003Ed__72 obj = default;
+		_003CCollectDiceAsync_003Ed__79 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ids = ids;
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCollectDiceAsync_003Ed__72>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCollectDiceAsync_003Ed__79>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8211,19 +8509,19 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetDiceDisplayModeAsync_003Ed__75))]
+	[AsyncStateMachine(typeof(_003CSetDiceDisplayModeAsync_003Ed__82))]
 	internal UniTask SetDiceDisplayModeAsync(DiceGameDisplayMode mode, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetDiceDisplayModeAsync_003Ed__75 obj = default;
+		_003CSetDiceDisplayModeAsync_003Ed__82 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.mode = mode;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetDiceDisplayModeAsync_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetDiceDisplayModeAsync_003Ed__82>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8235,19 +8533,19 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitVisibilityAsync_003Ed__77))]
+	[AsyncStateMachine(typeof(_003CWaitVisibilityAsync_003Ed__84))]
 	private UniTask WaitVisibilityAsync(bool self, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitVisibilityAsync_003Ed__77 obj = default;
+		_003CWaitVisibilityAsync_003Ed__84 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.self = self;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitVisibilityAsync_003Ed__77>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitVisibilityAsync_003Ed__84>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8272,13 +8570,13 @@ internal class DiceGameBoardPresentation : IDisposable
 		throw new InvalidOperationException("Native dice sort point rejected.");
 	}
 
-	[AsyncStateMachine(typeof(_003CAddDiceAsync_003Ed__80))]
+	[AsyncStateMachine(typeof(_003CAddDiceAsync_003Ed__87))]
 	internal UniTask AddDiceAsync(bool self, long id, CancellationToken ct, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CAddDiceAsync_003Ed__80 obj = default;
+		_003CAddDiceAsync_003Ed__87 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.self = self;
@@ -8286,17 +8584,17 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAddDiceAsync_003Ed__80>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAddDiceAsync_003Ed__87>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CAddDiceToPrepareAreaAsync_003Ed__81))]
+	[AsyncStateMachine(typeof(_003CAddDiceToPrepareAreaAsync_003Ed__88))]
 	internal UniTask AddDiceToPrepareAreaAsync(IReadOnlyList<long> selfIds, IReadOnlyList<long> opponentIds, CancellationToken ct, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CAddDiceToPrepareAreaAsync_003Ed__81 obj = default;
+		_003CAddDiceToPrepareAreaAsync_003Ed__88 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.selfIds = selfIds;
@@ -8304,7 +8602,7 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAddDiceToPrepareAreaAsync_003Ed__81>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAddDiceToPrepareAreaAsync_003Ed__88>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8338,36 +8636,36 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayAddedEffectsAsync_003Ed__83))]
+	[AsyncStateMachine(typeof(_003CPlayAddedEffectsAsync_003Ed__90))]
 	private UniTask PlayAddedEffectsAsync(IReadOnlyList<long> ids, CancellationToken ct, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayAddedEffectsAsync_003Ed__83 obj = default;
+		_003CPlayAddedEffectsAsync_003Ed__90 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ids = ids;
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayAddedEffectsAsync_003Ed__83>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayAddedEffectsAsync_003Ed__90>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitAddedVisualsReadyAsync_003Ed__84))]
+	[AsyncStateMachine(typeof(_003CWaitAddedVisualsReadyAsync_003Ed__91))]
 	private UniTask WaitAddedVisualsReadyAsync(IReadOnlyList<long> ids, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitAddedVisualsReadyAsync_003Ed__84 obj = default;
+		_003CWaitAddedVisualsReadyAsync_003Ed__91 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ids = ids;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitAddedVisualsReadyAsync_003Ed__84>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitAddedVisualsReadyAsync_003Ed__91>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8415,20 +8713,20 @@ internal class DiceGameBoardPresentation : IDisposable
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CRemoveDiceAsync_003Ed__86))]
+	[AsyncStateMachine(typeof(_003CRemoveDiceAsync_003Ed__93))]
 	internal UniTask RemoveDiceAsync(long id, CancellationToken ct, float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CRemoveDiceAsync_003Ed__86 obj = default;
+		_003CRemoveDiceAsync_003Ed__93 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.id = id;
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRemoveDiceAsync_003Ed__86>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRemoveDiceAsync_003Ed__93>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8476,24 +8774,24 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayCopyAsync_003Ed__92))]
+	[AsyncStateMachine(typeof(_003CPlayCopyAsync_003Ed__99))]
 	internal UniTask PlayCopyAsync(long sourceIncId, long targetIncId, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayCopyAsync_003Ed__92 obj = default;
+		_003CPlayCopyAsync_003Ed__99 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sourceIncId = sourceIncId;
 		obj.targetIncId = targetIncId;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayCopyAsync_003Ed__92>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayCopyAsync_003Ed__99>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayUpGrowGoldAsync_003Ed__93))]
+	[AsyncStateMachine(typeof(_003CPlayUpGrowGoldAsync_003Ed__100))]
 	internal UniTask PlayUpGrowGoldAsync(IReadOnlyList<long> ids, DiceGameDiceShowClearType clearType, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -8501,24 +8799,24 @@ internal class DiceGameBoardPresentation : IDisposable
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayUpGrowGoldAsync_003Ed__93 obj = default;
+		_003CPlayUpGrowGoldAsync_003Ed__100 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ids = ids;
 		obj.clearType = clearType;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayUpGrowGoldAsync_003Ed__93>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayUpGrowGoldAsync_003Ed__100>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayEffectBatchAsync_003Ed__94))]
+	[AsyncStateMachine(typeof(_003CPlayEffectBatchAsync_003Ed__101))]
 	internal UniTask PlayEffectBatchAsync(DiceGameDiceFx fx, IReadOnlyList<long> ids, CancellationToken ct = default(CancellationToken), float? playRate = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayEffectBatchAsync_003Ed__94 obj = default;
+		_003CPlayEffectBatchAsync_003Ed__101 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.fx = fx;
@@ -8526,40 +8824,40 @@ internal class DiceGameBoardPresentation : IDisposable
 		obj.ct = ct;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayEffectBatchAsync_003Ed__94>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayEffectBatchAsync_003Ed__101>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayOneShotAsync_003Ed__95))]
+	[AsyncStateMachine(typeof(_003CPlayOneShotAsync_003Ed__102))]
 	internal UniTask PlayOneShotAsync(DiceGameDiceFx fx, long id, CancellationToken ct = default(CancellationToken))
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayOneShotAsync_003Ed__95 obj = default;
+		_003CPlayOneShotAsync_003Ed__102 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.fx = fx;
 		obj.id = id;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayOneShotAsync_003Ed__95>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayOneShotAsync_003Ed__102>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSyncLessScoreAsync_003Ed__96))]
+	[AsyncStateMachine(typeof(_003CSyncLessScoreAsync_003Ed__103))]
 	internal UniTask SyncLessScoreAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default(CancellationToken))
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSyncLessScoreAsync_003Ed__96 obj = default;
+		_003CSyncLessScoreAsync_003Ed__103 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ids = ids;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSyncLessScoreAsync_003Ed__96>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSyncLessScoreAsync_003Ed__103>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8580,18 +8878,18 @@ internal class DiceGameBoardPresentation : IDisposable
 		return SyncLessScoreAsync(Array.Empty<int>(), ct);
 	}
 
-	[AsyncStateMachine(typeof(_003CClearRoundDiceEffectsAsync_003Ed__99))]
+	[AsyncStateMachine(typeof(_003CClearRoundDiceEffectsAsync_003Ed__106))]
 	internal UniTask ClearRoundDiceEffectsAsync(CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CClearRoundDiceEffectsAsync_003Ed__99 obj = default;
+		_003CClearRoundDiceEffectsAsync_003Ed__106 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CClearRoundDiceEffectsAsync_003Ed__99>(ref obj);
+		obj._003C_003Et__builder.Start<_003CClearRoundDiceEffectsAsync_003Ed__106>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8612,24 +8910,24 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitForLessScoreReadyAsync_003Ed__102))]
+	[AsyncStateMachine(typeof(_003CWaitForLessScoreReadyAsync_003Ed__109))]
 	internal UniTask WaitForLessScoreReadyAsync(CancellationToken ct = default(CancellationToken))
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitForLessScoreReadyAsync_003Ed__102 obj = default;
+		_003CWaitForLessScoreReadyAsync_003Ed__109 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitForLessScoreReadyAsync_003Ed__102>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitForLessScoreReadyAsync_003Ed__109>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	internal UniTask PlayDicePoseAsync(IReadOnlyList<long> ids, DiceGameDicePose pose, float height, float scale, float duration, bool hold, CancellationToken ct)
 	{
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 		if (Native == null)
 		{
 			throw new InvalidOperationException("Dice pose requires Native presentation.");
@@ -8653,18 +8951,18 @@ internal class DiceGameBoardPresentation : IDisposable
 		return UniTaskExtensions.AttachExternalCancellation(SelectionHaloPreparation.Task, ct);
 	}
 
-	[AsyncStateMachine(typeof(_003CPrepareSelectionHaloResourcesAsync_003Ed__114))]
+	[AsyncStateMachine(typeof(_003CPrepareSelectionHaloResourcesAsync_003Ed__121))]
 	private UniTask PrepareSelectionHaloResourcesAsync(UniTaskCompletionSource completion)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrepareSelectionHaloResourcesAsync_003Ed__114 obj = default;
+		_003CPrepareSelectionHaloResourcesAsync_003Ed__121 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.completion = completion;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrepareSelectionHaloResourcesAsync_003Ed__114>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrepareSelectionHaloResourcesAsync_003Ed__121>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8702,17 +9000,17 @@ internal class DiceGameBoardPresentation : IDisposable
 		return val.Constant;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateSelectionHaloAsync_003Ed__119))]
+	[AsyncStateMachine(typeof(_003CCreateSelectionHaloAsync_003Ed__126))]
 	private UniTask<int> CreateSelectionHaloAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateSelectionHaloAsync_003Ed__119 obj = default;
+		_003CCreateSelectionHaloAsync_003Ed__126 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<int>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateSelectionHaloAsync_003Ed__119>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateSelectionHaloAsync_003Ed__126>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -8805,19 +9103,19 @@ internal class DiceGameBoardPresentation : IDisposable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCompleteSelectionHaloBindingAsync_003Ed__125))]
+	[AsyncStateMachine(typeof(_003CCompleteSelectionHaloBindingAsync_003Ed__132))]
 	private UniTask CompleteSelectionHaloBindingAsync(int incId, SelectionHaloBinding binding)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCompleteSelectionHaloBindingAsync_003Ed__125 obj = default;
+		_003CCompleteSelectionHaloBindingAsync_003Ed__132 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.incId = incId;
 		obj.binding = binding;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCompleteSelectionHaloBindingAsync_003Ed__125>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCompleteSelectionHaloBindingAsync_003Ed__132>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -9218,18 +9516,18 @@ internal class DiceGameBoardPresentation : IDisposable
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__164))]
+	[AsyncStateMachine(typeof(_003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__171))]
 	private UniTask FlushSwipeHoverPoseBeforeOperationAsync(CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__164 obj = default;
+		_003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__171 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.ct = ct;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__164>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFlushSwipeHoverPoseBeforeOperationAsync_003Ed__171>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

@@ -36,6 +36,10 @@ public class SkillButtonUiGamepadDataBase
 
 	public float ControlCameraByMoveAxisScale = 1f;
 
+	public bool ControlCameraByMoveAxisXUseRevert;
+
+	public bool ControlCameraByMoveAxisYUseRevert;
+
 	public string? RouletteKey;
 
 	public string? RouletteMainKey;

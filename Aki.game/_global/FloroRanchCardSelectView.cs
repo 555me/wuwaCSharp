@@ -355,12 +355,12 @@ public class FloroRanchCardSelectView(UiViewInfo info) : UiViewBase(info)
 	protected override void OnBeforeShow()
 	{
 		RefreshView();
-		UiBlur.SetEnableUiBlur(value: true);
+		SetUiBlurEnabled(enabled: true);
 	}
 
 	protected override void OnBeforeHide()
 	{
-		UiBlur.SetEnableUiBlur(value: false);
+		SetUiBlurEnabled(enabled: false);
 	}
 
 	private void RefreshView()
@@ -455,7 +455,15 @@ public class FloroRanchCardSelectView(UiViewInfo info) : UiViewBase(info)
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		AUIBaseActor? rootActor = RootActor;
 		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
-		UiBlur.SetEnableUiBlur(value: false);
+	}
+
+	private void SetUiBlurEnabled(bool enabled)
+	{
+		if (UiBlur != null)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			RefreshUiBlurBehaviour();
+		}
 	}
 
 	private void OnRefreshCacheResponse(FloroRanchPlayGachaRefreshResponse response)

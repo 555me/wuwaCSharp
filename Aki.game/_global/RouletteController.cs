@@ -721,8 +721,12 @@ public class RouletteController : UiControllerBase
 
 	public bool CheckCanExploreSkillEquip(int exploreSkillId)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		if (exploreSkillId == 0)
+		{
+			return false;
+		}
 		Nullable exploreConfigById = RouletteConfig.Instance.GetExploreConfigById(exploreSkillId);
 		if (!exploreConfigById.HasValue)
 		{
@@ -738,8 +742,12 @@ public class RouletteController : UiControllerBase
 
 	public bool CheckCanExploreSkillEquipOnRoulette(int exploreSkillId)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		if (exploreSkillId == 0)
+		{
+			return false;
+		}
 		Nullable exploreConfigById = RouletteConfig.Instance.GetExploreConfigById(exploreSkillId);
 		if (!exploreConfigById.HasValue)
 		{

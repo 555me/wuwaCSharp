@@ -12,9 +12,9 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Activity.ActivityContent.Fishing;
 
-public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
+public class DockyardShopMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 {
-	private class EComponentDefine
+	private static class EComponentDefine
 	{
 		public const int CaptionItem = 0;
 
@@ -284,7 +284,7 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__19 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -328,7 +328,7 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__19>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val2, ref this);
 						return;
 					}
 				}
@@ -340,10 +340,9 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 				}
 				val2.GetResult();
 				dockyardShopMainView.SellViewModel.RegisterMainView(dockyardShopMainView);
-				EDockyardShopTabType? eDockyardShopTabType = dockyardShopMainView.OpenParam as EDockyardShopTabType?;
-				if (eDockyardShopTabType.HasValue)
+				if (dockyardShopMainView.OpenParam is EDockyardShopTabType index)
 				{
-					dockyardShopMainView.TabItemList[(int)eDockyardShopTabType.Value].SetToggleState((EToggleState)1, bFire: true);
+					dockyardShopMainView.TabItemList[(int)index].SetToggleState((EToggleState)1, bFire: true);
 				}
 				else if (!dockyardShopMainView.SellViewModel.HasFishingCanSell)
 				{
@@ -532,7 +531,7 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 
 	protected PopupCaptionItem CaptionItem;
 
-	protected TabViewComponent<UiDynamicTab> TabViewComponent;
+	protected TabViewComponent<UiDynamicTab>? TabViewComponent;
 
 	protected List<DockyardShopTabItem> TabItemList = new List<DockyardShopTabItem>();
 
@@ -591,7 +590,8 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 	{
 		int shopId = DockyardModel.Instance.ShopId;
 		bool redDotActive = PayShopModel.Instance.CheckShopItemCheckFlag((PayShopDefine.EPayShopTabType)shopId);
-		TabItemList[TabItemList.Count - 1].SetRedDotActive(redDotActive);
+		List<DockyardShopTabItem> tabItemList = TabItemList;
+		tabItemList[tabItemList.Count - 1].SetRedDotActive(redDotActive);
 	}
 
 	[AsyncStateMachine(typeof(_003CInitTabItem_003Ed__15))]
@@ -643,20 +643,29 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		AUIBaseActor? rootActor = RootActor;
 		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
-		UiBlur?.SetEnableUiBlur(value: false);
+		ApplyUiBlur(enabled: false);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__19))]
+	private void ApplyUiBlur(bool enabled)
+	{
+		if (UiBlur != null && UiBlur.EnableUiBlur != enabled)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			RefreshUiBlurBehaviour();
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__20))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__19 obj = default;
+		_003COnBeforeStartAsync_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -672,7 +681,7 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 		{
 			TimeDilation = 1f,
 			ViewId = GetViewId(),
-			DebugName = ViewInfo?.Name,
+			DebugName = ViewInfo.Name,
 			Reason = "DockyardShopMainView.PauseTimeDilation"
 		};
 		UiTimeDilation.Instance.SetGameTimeDilation(gameTimeDilation);
@@ -697,6 +706,7 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 	{
 		HideCharacter();
 		TabViewComponent?.SetCurrentTabViewState(bShow: true);
+		NotifyUiBlur(SellViewModel.IsInTrawlState);
 		PauseTimeDilation();
 	}
 
@@ -705,6 +715,11 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 		ResumeTimeDilation();
 		TabViewComponent?.SetCurrentTabViewState(bShow: false);
 		ShowCharacter();
+	}
+
+	protected override void OnAfterHide()
+	{
+		ApplyUiBlur(enabled: false);
 	}
 
 	protected override void OnAddEventListener()
@@ -724,11 +739,15 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 		ShowPlotPanel("BuyItem");
 	}
 
-	private void OpenTabView(EUiTabViewName? viewName, UiTabViewBase _)
+	private void OpenTabView(EUiTabViewName? viewName, UiTabViewBase tabView)
 	{
-		if (viewName == EUiTabViewName.DockyardBuyTabView)
+		if (tabView == TabViewComponent?.GetCurrentTabView())
 		{
-			RefreshBuyTabItemRedDot();
+			NotifyUiBlur(SellViewModel.IsInTrawlState);
+			if (viewName == EUiTabViewName.DockyardBuyTabView)
+			{
+				RefreshBuyTabItemRedDot();
+			}
 		}
 	}
 
@@ -737,7 +756,7 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		int currentTabIndex = CurrentTabIndex;
 		CurrentTabIndex = tabIndex;
@@ -756,6 +775,7 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 		{
 			TabViewComponent.ToggleCallBack(data, eUiTabViewName, TabItemList[tabIndex]);
 		}
+		NotifyUiBlur(SellViewModel.IsInTrawlState);
 	}
 
 	private void CloseClick()
@@ -809,6 +829,10 @@ public class DockyardShopMainView(UiViewInfo info) : UiViewBase(info)
 
 	public void NotifyUiBlur(bool isActive)
 	{
-		UiBlur?.SetEnableUiBlur(isActive);
+		if (IsShowOrShowing)
+		{
+			UiTabViewBase uiTabViewBase = TabViewComponent?.GetCurrentTabView();
+			ApplyUiBlur(isActive && uiTabViewBase is DockyardSellTabView && uiTabViewBase.IsShowOrShowing);
+		}
 	}
 }

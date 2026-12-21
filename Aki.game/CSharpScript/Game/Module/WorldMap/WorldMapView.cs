@@ -5509,10 +5509,16 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OpenExtraUi(EWorldMapExtraUiPanelName panelName, object? param = null)
 	{
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		WorldMapUiEntity? worldMapUiEntity = WorldMapUiEntity;
 		if (worldMapUiEntity == null || !worldMapUiEntity.WorldMapExtraUiPanelComponent.IsExtraUiViewOpened)
 		{
+			IsCloseThenOpenSecondaryUi = true;
+			CloseSecondaryUi(null, playSequence: false);
+			IsCloseThenOpenSecondaryUi = false;
+			ResetFocusInteract();
+			CursorButton.SetSelected(isSet: false);
+			WorldMapUiEntity?.MoveComponent.KillTweening();
 			ExploreInfoItem.SetMapNotesState(bIsShow: false);
 			HudSequencer.StopCurrentSequence();
 			HudSequencer.PlayLevelSequenceByName("Hide");

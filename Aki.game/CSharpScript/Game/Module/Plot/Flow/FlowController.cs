@@ -318,6 +318,11 @@ public class FlowController : ControllerWithAssistantBase
 		GetAssistant<FlowActionRunner>(EAssistantType.ActionRunner)?.RunDeferredSeamlessFinalizeOnPlotEnd();
 	}
 
+	public bool HasPreviousShowTalkOrSequenceDataAction()
+	{
+		return GetAssistant<FlowActionRunner>(EAssistantType.ActionRunner)?.HasPreviousShowTalkOrSequenceDataAction() ?? false;
+	}
+
 	public void StartFlowByRes(string res)
 	{
 	}

@@ -870,6 +870,10 @@ public class CenterPanel : BattleChildViewPanel
 		TrackedMarksView = null;
 		AutoPilotTrackedMarksView = null;
 		AlterMarksView = null;
+		if (JoystickType != 0)
+		{
+			Joystick?.SetVisible(EBattleUiVisibleReason.RoleConfig, bVisible: true);
+		}
 		Joystick = null;
 		HookPointMakerPanel?.Destroy();
 		HookPointMakerPanel = null;

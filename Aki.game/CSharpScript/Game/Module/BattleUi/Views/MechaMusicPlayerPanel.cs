@@ -37,6 +37,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 		AniAnn2Exp,
 		AniSprintIn,
 		AniSprintOut,
+		AniReset,
 		KeyItem1,
 		KeyItem2,
 		KeyItem3
@@ -68,7 +69,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInit_003Ed__36 : IAsyncStateMachine
+	private struct _003CInit_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -127,7 +128,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__37>(ref val, ref this);
 						return;
 					}
 				}
@@ -145,7 +146,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__36>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__37>(ref val, ref this);
 					return;
 				}
 				goto IL_0126;
@@ -184,7 +185,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitKeyItem_003Ed__39 : IAsyncStateMachine
+	private struct _003CInitKeyItem_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -222,7 +223,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitKeyItem_003Ed__39>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitKeyItem_003Ed__40>(ref val2, ref this);
 						return;
 					}
 				}
@@ -265,7 +266,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeHideAsync_003Ed__93 : IAsyncStateMachine
+	private struct _003COnBeforeHideAsync_003Ed__95 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -277,24 +278,24 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 		private void MoveNext()
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			MechaMusicPlayerPanel mechaMusicPlayerPanel = _003C_003E4__this;
 			try
@@ -308,16 +309,21 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_00d2;
+						goto IL_00e2;
 					}
 					mechaMusicPlayerPanel.StopTweenAnim(6);
+					mechaMusicPlayerPanel.StopTweenAnim(18);
+					if (mechaMusicPlayerPanel.WaitToDestroy)
+					{
+						goto IL_008e;
+					}
 					val2 = mechaMusicPlayerPanel.PlayTweenAnimAsync(7);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__93>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__95>(ref val, ref this);
 						return;
 					}
 				}
@@ -328,18 +334,22 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
+				goto IL_008e;
+				IL_00e2:
+				val.GetResult();
+				goto end_IL_000e;
+				IL_008e:
 				val2 = ((UiPanelBase)mechaMusicPlayerPanel).OnBeforeHideAsync();
 				val = val2.GetAwaiter();
 				if (!val.IsCompleted)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__93>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__95>(ref val, ref this);
 					return;
 				}
-				goto IL_00d2;
-				IL_00d2:
-				val.GetResult();
+				goto IL_00e2;
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -372,7 +382,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__38 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -415,16 +425,16 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 				{
 					UniTask val2 = UniTask.WhenAll(new UniTask[3]
 					{
-						mechaMusicPlayerPanel.InitKeyItem(mechaMusicPlayerPanel.GetItem(18)),
 						mechaMusicPlayerPanel.InitKeyItem(mechaMusicPlayerPanel.GetItem(19)),
-						mechaMusicPlayerPanel.InitKeyItem(mechaMusicPlayerPanel.GetItem(20))
+						mechaMusicPlayerPanel.InitKeyItem(mechaMusicPlayerPanel.GetItem(20)),
+						mechaMusicPlayerPanel.InitKeyItem(mechaMusicPlayerPanel.GetItem(21))
 					});
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__38>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__39>(ref val, ref this);
 						return;
 					}
 					goto IL_00bd;
@@ -465,7 +475,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayTweenAnimAsync_003Ed__85 : IAsyncStateMachine
+	private struct _003CPlayTweenAnimAsync_003Ed__87 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -501,7 +511,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTweenAnimAsync_003Ed__85>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayTweenAnimAsync_003Ed__87>(ref val2, ref this);
 						return;
 					}
 				}
@@ -599,29 +609,31 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	private bool? PlayAnimPlaying;
 
+	private bool HasBindEvents;
+
 	private static MotorcycleMusicPlayerModel Model => MotorcycleMusicPlayerModel.Instance;
 
 	private static MotorcycleMusicPlayerController Controller => MotorcycleMusicPlayerController.Instance;
 
-	[AsyncStateMachine(typeof(_003CInit_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CInit_003Ed__37))]
 	public UniTask Init(UUIItem parentItem, string resourceId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CInit_003Ed__36 obj = default;
+		_003CInit_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.parentItem = parentItem;
 		obj.resourceId = resourceId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInit_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInit_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 18;
+		int num = 19;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -661,12 +673,14 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 		span[num2] = (16, typeof(UUIItem));
 		num2++;
 		span[num2] = (17, typeof(UUIItem));
+		num2++;
+		span[num2] = (18, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		if (!Info.Instance.IsInTouch())
 		{
-			ComponentRegisterInfos.Add((18, typeof(UUIItem)));
 			ComponentRegisterInfos.Add((19, typeof(UUIItem)));
 			ComponentRegisterInfos.Add((20, typeof(UUIItem)));
+			ComponentRegisterInfos.Add((21, typeof(UUIItem)));
 		}
 		num2 = 3;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -681,32 +695,32 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__38))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__39))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__38 obj = default;
+		_003COnBeforeStartAsync_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitKeyItem_003Ed__39))]
+	[AsyncStateMachine(typeof(_003CInitKeyItem_003Ed__40))]
 	private UniTask InitKeyItem(UUIItem item)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitKeyItem_003Ed__39 obj = default;
+		_003CInitKeyItem_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.item = item;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitKeyItem_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitKeyItem_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -729,6 +743,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 		InitTweenAnim(15);
 		InitTweenAnim(16);
 		InitTweenAnim(17);
+		InitTweenAnim(18);
 		AlphaMachine.Init(NormalAlpha, 300f);
 		UUIItem? rootItem = GetRootItem();
 		if (rootItem != null)
@@ -818,6 +833,7 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 	{
 		base.OnShowBattleChildView();
 		StopTweenAnim(7);
+		PlayTweenAnim(18);
 		PlayTweenAnim(6);
 		RefreshColorModeAnim(force: true);
 		SprintColorState = false;
@@ -841,52 +857,67 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	private void AddEvents()
 	{
-		UUIExtendToggle? extendToggle = GetExtendToggle(4);
-		if (extendToggle != null)
+		if (!HasBindEvents)
 		{
-			extendToggle.OnStateChange.Add((Action<EToggleState>)OnMusicTogPlayStateChanged);
-		}
-		EventSystem.Instance.Add<EBossStateAreaType, EBossStateAreaType>(EEventName.BattleUiBossStateAreaChanged, OnBattleUiBossStateAreaChanged);
-		EventSystem.Instance.Add(EEventName.OnMotorSwitchMusic, (Action)OnMechaSwitchMusic);
-		EventSystem.Instance.Add<bool>(EEventName.OnMotorMusicEnableStateChanged, OnMechaMusicEnableStateChanged);
-		EventSystem.Instance.Add(EEventName.BattleUiCurRoleDataChanged, (Delegate)new Action<int, int>(OnChangeRoleCompleted));
-		if (!Info.Instance.IsInTouch())
-		{
-			EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, OnInputControllerChange);
-			EventSystem.Instance.Add<bool>(EEventName.BattleUiPressCombineButtonChanged, OnInputCombineButton);
-			EventSystem.Instance.Add(EEventName.OnInputSettingResponse, (Action)RefreshKeyItems);
-			EventSystem.Instance.Add(EEventName.OnInputSettingUpdateNotify, (Action)RefreshKeyItems);
-			InputDistributeController.Instance.BindActions(ActionNameList, OnInputAction);
-		}
-		else
-		{
-			EventSystem.Instance.Add<ECommonTouchUiEditGroup>(EEventName.OnTouchUiEditSave, OnTouchUiEditSave);
+			HasBindEvents = true;
+			UUIExtendToggle? componentIfValid = GetComponentIfValid<UUIExtendToggle>(4);
+			if (componentIfValid != null)
+			{
+				componentIfValid.OnStateChange.Add((Action<EToggleState>)OnMusicTogPlayStateChanged);
+			}
+			EventSystem.Instance.Add<EBossStateAreaType, EBossStateAreaType>(EEventName.BattleUiBossStateAreaChanged, OnBattleUiBossStateAreaChanged);
+			EventSystem.Instance.Add(EEventName.OnMotorSwitchMusic, (Action)OnMechaSwitchMusic);
+			EventSystem.Instance.Add<bool>(EEventName.OnMotorMusicEnableStateChanged, OnMechaMusicEnableStateChanged);
+			EventSystem.Instance.Add(EEventName.BattleUiCurRoleDataChanged, (Delegate)new Action<int, int>(OnChangeRoleCompleted));
+			if (!Info.Instance.IsInTouch())
+			{
+				EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, OnInputControllerChange);
+				EventSystem.Instance.Add<bool>(EEventName.BattleUiPressCombineButtonChanged, OnInputCombineButton);
+				EventSystem.Instance.Add(EEventName.OnInputSettingResponse, (Action)RefreshKeyItems);
+				EventSystem.Instance.Add(EEventName.OnInputSettingUpdateNotify, (Action)RefreshKeyItems);
+				InputDistributeController.Instance.BindActions(ActionNameList, OnInputAction);
+			}
+			else
+			{
+				EventSystem.Instance.Add<ECommonTouchUiEditGroup>(EEventName.OnTouchUiEditSave, OnTouchUiEditSave);
+			}
 		}
 	}
 
 	private void RemoveEvents()
 	{
-		UUIExtendToggle? extendToggle = GetExtendToggle(4);
-		if (extendToggle != null)
+		if (HasBindEvents)
 		{
-			extendToggle.OnStateChange.Remove((Action<EToggleState>)OnMusicTogPlayStateChanged);
+			HasBindEvents = false;
+			UUIExtendToggle? componentIfValid = GetComponentIfValid<UUIExtendToggle>(4);
+			if (componentIfValid != null)
+			{
+				componentIfValid.OnStateChange.Remove((Action<EToggleState>)OnMusicTogPlayStateChanged);
+			}
+			EventSystem.Instance.Remove(EEventName.BattleUiBossStateAreaChanged, (Delegate)new Action<EBossStateAreaType, EBossStateAreaType>(OnBattleUiBossStateAreaChanged));
+			EventSystem.Instance.Remove(EEventName.OnMotorSwitchMusic, (Action)OnMechaSwitchMusic);
+			EventSystem.Instance.Remove<bool>(EEventName.OnMotorMusicEnableStateChanged, OnMechaMusicEnableStateChanged);
+			EventSystem.Instance.Remove(EEventName.BattleUiCurRoleDataChanged, (Delegate)new Action<int, int>(OnChangeRoleCompleted));
+			if (!Info.Instance.IsInTouch())
+			{
+				EventSystem.Instance.Remove(EEventName.InputControllerChange, (Delegate)new Action<EInputControllerType, EInputControllerType>(OnInputControllerChange));
+				EventSystem.Instance.Remove(EEventName.BattleUiPressCombineButtonChanged, (Delegate)new Action<bool>(OnInputCombineButton));
+				EventSystem.Instance.Remove(EEventName.OnInputSettingResponse, (Action)RefreshKeyItems);
+				EventSystem.Instance.Remove(EEventName.OnInputSettingUpdateNotify, (Action)RefreshKeyItems);
+				InputDistributeController.Instance.UnBindActions(ActionNameList, OnInputAction);
+			}
+			else
+			{
+				EventSystem.Instance.Remove(EEventName.OnTouchUiEditSave, (Delegate)new Action<ECommonTouchUiEditGroup>(OnTouchUiEditSave));
+			}
 		}
-		EventSystem.Instance.Remove(EEventName.BattleUiBossStateAreaChanged, (Delegate)new Action<EBossStateAreaType, EBossStateAreaType>(OnBattleUiBossStateAreaChanged));
-		EventSystem.Instance.Remove(EEventName.OnMotorSwitchMusic, (Action)OnMechaSwitchMusic);
-		EventSystem.Instance.Remove<bool>(EEventName.OnMotorMusicEnableStateChanged, OnMechaMusicEnableStateChanged);
-		EventSystem.Instance.Remove(EEventName.BattleUiCurRoleDataChanged, (Delegate)new Action<int, int>(OnChangeRoleCompleted));
-		if (!Info.Instance.IsInTouch())
-		{
-			EventSystem.Instance.Remove(EEventName.InputControllerChange, (Delegate)new Action<EInputControllerType, EInputControllerType>(OnInputControllerChange));
-			EventSystem.Instance.Remove(EEventName.BattleUiPressCombineButtonChanged, (Delegate)new Action<bool>(OnInputCombineButton));
-			EventSystem.Instance.Remove(EEventName.OnInputSettingResponse, (Action)RefreshKeyItems);
-			EventSystem.Instance.Remove(EEventName.OnInputSettingUpdateNotify, (Action)RefreshKeyItems);
-			InputDistributeController.Instance.UnBindActions(ActionNameList, OnInputAction);
-		}
-		else
-		{
-			EventSystem.Instance.Remove(EEventName.OnTouchUiEditSave, (Delegate)new Action<ECommonTouchUiEditGroup>(OnTouchUiEditSave));
-		}
+	}
+
+	protected override void OnAutoDestroy()
+	{
+		RemoveEvents();
+		ClearMechaTags();
+		base.OnAutoDestroy();
 	}
 
 	private void OnChangeRoleCompleted(int newEntityId, int oldEntityId)
@@ -931,11 +962,11 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 			break;
 		case "载具音乐播放暂停":
 		{
-			UUIExtendToggle extendToggle = GetExtendToggle(4);
-			if (extendToggle != null)
+			UUIExtendToggle componentIfValid = GetComponentIfValid<UUIExtendToggle>(4);
+			if (componentIfValid != null)
 			{
-				bool flag = (int)extendToggle.GetToggleState() == 1;
-				extendToggle.SetToggleState((EToggleState)(!flag), true, false, false);
+				bool flag = (int)componentIfValid.GetToggleState() == 1;
+				componentIfValid.SetToggleState((EToggleState)(!flag), true, false, false);
 			}
 			break;
 		}
@@ -1171,8 +1202,13 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	private void RefreshMusicTitle()
 	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		UUIText? musicTitleText = MusicTitleText;
+		if (musicTitleText == null || !((UnrealObject)musicTitleText).IsValid())
+		{
+			return;
+		}
 		int curPlayMusicId = Model.GetCurPlayMusicId();
 		if (curPlayMusicId > 0)
 		{
@@ -1192,19 +1228,11 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 				obj = string.Empty;
 			}
 			string text = (string)obj;
-			UUIText? musicTitleText = MusicTitleText;
-			if (musicTitleText != null)
-			{
-				musicTitleText.ShowTextNew(text);
-			}
+			MusicTitleText.ShowTextNew(text);
 		}
 		else
 		{
-			UUIText? musicTitleText2 = MusicTitleText;
-			if (musicTitleText2 != null)
-			{
-				musicTitleText2.SetText(string.Empty, true);
-			}
+			MusicTitleText.SetText(string.Empty, true);
 		}
 		ResetMusicTitleScroll();
 	}
@@ -1217,10 +1245,10 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 		{
 			flag = !Model.GetIsPause() && Model.IsEnable;
 		}
-		UUIExtendToggle? extendToggle = GetExtendToggle(4);
-		if (extendToggle != null)
+		UUIExtendToggle? componentIfValid = GetComponentIfValid<UUIExtendToggle>(4);
+		if (componentIfValid != null)
 		{
-			extendToggle.SetToggleState((EToggleState)(flag ? 1 : 0), false, false, false);
+			componentIfValid.SetToggleState((EToggleState)(flag ? 1 : 0), false, false, false);
 		}
 		RefreshPlayAnim(flag);
 	}
@@ -1245,10 +1273,14 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	private void InitTweenAnim(int componentType)
 	{
-		UUIItem item = GetItem(componentType);
-		if (item != null)
+		UUIItem componentIfValid = GetComponentIfValid<UUIItem>(componentType);
+		if (componentIfValid != null)
 		{
-			TweenAnimPlayer.InitTweenAnim(componentType, item);
+			AActor owner = ((UActorComponent)componentIfValid).GetOwner();
+			if (owner != null && ((UnrealObject)owner).IsValid())
+			{
+				TweenAnimPlayer.InitTweenAnim(componentType, componentIfValid);
+			}
 		}
 	}
 
@@ -1262,18 +1294,18 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 		TweenAnimPlayer.StopTweenAnim(componentType);
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayTweenAnimAsync_003Ed__85))]
+	[AsyncStateMachine(typeof(_003CPlayTweenAnimAsync_003Ed__87))]
 	public UniTask PlayTweenAnimAsync(int componentType)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayTweenAnimAsync_003Ed__85 obj = default;
+		_003CPlayTweenAnimAsync_003Ed__87 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.componentType = componentType;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayTweenAnimAsync_003Ed__85>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayTweenAnimAsync_003Ed__87>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1291,7 +1323,8 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 
 	private void TickMusicTitleScroll(float delta)
 	{
-		if (MusicTitleText == null)
+		UUIText? musicTitleText = MusicTitleText;
+		if (musicTitleText == null || !((UnrealObject)musicTitleText).IsValid())
 		{
 			return;
 		}
@@ -1403,17 +1436,17 @@ public class MechaMusicPlayerPanel : BattleVisibleChildView
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__93))]
+	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__95))]
 	protected override UniTask OnBeforeHideAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeHideAsync_003Ed__93 obj = default;
+		_003COnBeforeHideAsync_003Ed__95 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__93>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__95>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

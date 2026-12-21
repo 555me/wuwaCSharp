@@ -213,10 +213,10 @@ public class TrackedMark : UiPanelBase
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
 		if (GlobalData.World == null)
 		{
 			return;
@@ -231,17 +231,20 @@ public class TrackedMark : UiPanelBase
 		if (trackMarkViewConfig_Common != null)
 		{
 			IsWeakTrackExpress = trackMarkViewConfig_Common.IsCustomIcon;
-			Nullable taskMarkConfig = MapConfig.Instance.GetTaskMarkConfig(trackMarkViewConfig_Common.TaskMarkConfigId);
-			if (taskMarkConfig.HasValue)
+			if (trackMarkViewConfig_Common.TaskMarkConfigId.HasValue)
 			{
-				TaskMark valueOrDefault = taskMarkConfig.GetValueOrDefault();
-				IsNewTrackExpress = true;
-				MarkRingPic = valueOrDefault.MarkRingPic;
-				MarkIconPic = valueOrDefault.MarkIcon;
-				MarkRingColor = valueOrDefault.RingColor;
-				SmallHaloColor = valueOrDefault.SmallHaloColor;
-				LargeHaloColor = valueOrDefault.LargeHaloColor;
-				IsNewTrackExpress = !string.IsNullOrEmpty(MarkRingPic) || !string.IsNullOrEmpty(MarkIconPic) || !string.IsNullOrEmpty(SmallHaloColor) || !string.IsNullOrEmpty(LargeHaloColor);
+				Nullable taskMarkConfig = MapConfig.Instance.GetTaskMarkConfig(trackMarkViewConfig_Common.TaskMarkConfigId.Value);
+				if (taskMarkConfig.HasValue)
+				{
+					TaskMark valueOrDefault = taskMarkConfig.GetValueOrDefault();
+					IsNewTrackExpress = true;
+					MarkRingPic = valueOrDefault.MarkRingPic;
+					MarkIconPic = valueOrDefault.MarkIcon;
+					MarkRingColor = valueOrDefault.RingColor;
+					SmallHaloColor = valueOrDefault.SmallHaloColor;
+					LargeHaloColor = valueOrDefault.LargeHaloColor;
+					IsNewTrackExpress = !string.IsNullOrEmpty(MarkRingPic) || !string.IsNullOrEmpty(MarkIconPic) || !string.IsNullOrEmpty(SmallHaloColor) || !string.IsNullOrEmpty(LargeHaloColor);
+				}
 			}
 		}
 		if (MapModel.Instance.GetDynamicMark(MarkId) is QuestMarkCreateInfo markPointInfo)

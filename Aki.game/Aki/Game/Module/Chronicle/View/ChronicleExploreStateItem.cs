@@ -79,19 +79,10 @@ public class ChronicleExploreStateItem : CommonTabItemBase, ITabViewRegister
 	{
 		GetText(1).ShowTextNew(stateData.StateNameKey);
 		RootItem.SetUIActive(!stateData.IsNoneState);
-		UpdateTabRedDot(stateData);
-	}
-
-	public void UpdateTabRedDot(ExploreStateData stateData)
-	{
-		if (!stateData.IsNoneState)
+		UUIItem? item = GetItem(2);
+		if (item != null)
 		{
-			bool uIActive = stateData.HasCanTakeStageReward();
-			UUIItem? item = GetItem(2);
-			if (item != null)
-			{
-				item.SetUIActive(uIActive);
-			}
+			item.SetUIActive(false);
 		}
 	}
 }

@@ -25,7 +25,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBeginSkillAsync_003Ed__181 : IAsyncStateMachine
+	private struct _003CBeginSkillAsync_003Ed__183 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -70,7 +70,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Skill>, _003CBeginSkillAsync_003Ed__181>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Skill>, _003CBeginSkillAsync_003Ed__183>(ref val, ref this);
 						return;
 					}
 				}
@@ -122,7 +122,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTryGetSkillAsync_003Ed__179 : IAsyncStateMachine
+	private struct _003CTryGetSkillAsync_003Ed__181 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -166,7 +166,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CTryGetSkillAsync_003Ed__179>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CTryGetSkillAsync_003Ed__181>(ref val, ref this);
 						return;
 					}
 				}
@@ -390,6 +390,10 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 	private AnimNotifyStateSkillRotateStyle? AnimNotifyStateSkillRotateStyle;
 
 	private SkillRotateTarget? SkillRotateTarget;
+
+	private Dictionary<int, bool>? SkillBeginningMap;
+
+	private bool IsNeedBroadcastSkillBeginEvent;
 
 	public EntityHandle? SkillTarget;
 
@@ -1906,19 +1910,19 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		return LoadedSkills[skillId];
 	}
 
-	[AsyncStateMachine(typeof(_003CTryGetSkillAsync_003Ed__179))]
+	[AsyncStateMachine(typeof(_003CTryGetSkillAsync_003Ed__181))]
 	private UniTask<Skill?> TryGetSkillAsync(int skillId, ISkillParam? skillParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CTryGetSkillAsync_003Ed__179 obj = default;
+		_003CTryGetSkillAsync_003Ed__181 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<Skill>.Create();
 		obj._003C_003E4__this = this;
 		obj.skillId = skillId;
 		obj.skillParam = skillParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTryGetSkillAsync_003Ed__179>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTryGetSkillAsync_003Ed__181>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1933,19 +1937,19 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		SkillWaitingBeginList.Add(skillParam);
 	}
 
-	[AsyncStateMachine(typeof(_003CBeginSkillAsync_003Ed__181))]
+	[AsyncStateMachine(typeof(_003CBeginSkillAsync_003Ed__183))]
 	public UniTask<bool> BeginSkillAsync(int skillId, ISkillParam? skillParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CBeginSkillAsync_003Ed__181 obj = default;
+		_003CBeginSkillAsync_003Ed__183 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.skillId = skillId;
 		obj.skillParam = skillParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBeginSkillAsync_003Ed__181>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBeginSkillAsync_003Ed__183>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1961,7 +1965,20 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 			skillParam = new SkillParam();
 		}
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.ConditionDrivenSMTickLock, p1: true, EConditionDrivenSmTickReason.BeginSkill);
+		if (IsNeedBroadcastSkillBeginEvent)
+		{
+			if (SkillBeginningMap == null)
+			{
+				SkillBeginningMap = new Dictionary<int, bool>();
+			}
+			SkillBeginningMap[skillId] = true;
+		}
 		bool result = BeginSkillInner(skillId, skillParam);
+		if (IsNeedBroadcastSkillBeginEvent)
+		{
+			SkillBeginningMap?.Remove(skillId);
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharBeginSkillFinishedWithTarget, skillId);
+		}
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.ConditionDrivenSMTickLock, p1: false, EConditionDrivenSmTickReason.BeginSkill);
 		return result;
 	}
@@ -2870,6 +2887,31 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		return false;
 	}
 
+	public bool IsCurrentSkillBeginning()
+	{
+		Skill currentSkill = CurrentSkill;
+		if (currentSkill == null)
+		{
+			return false;
+		}
+		return IsSkillBeginning(currentSkill.SkillId);
+	}
+
+	public bool IsSkillBeginning(int skillId)
+	{
+		bool value = default;
+		return (SkillBeginningMap != null && SkillBeginningMap.TryGetValue(skillId, out value)) & value;
+	}
+
+	public void NeedBroadcastSkillBeginEvent(bool need)
+	{
+		IsNeedBroadcastSkillBeginEvent = need;
+		if (!need)
+		{
+			SkillBeginningMap?.Clear();
+		}
+	}
+
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
@@ -3125,6 +3167,15 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		{
 			return false;
 		}
+		if (baseSkillComponent.SkillBeginningMap == null)
+		{
+			SkillBeginningMap = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)SkillBeginningMap), "SkillBeginningMap"))
+		{
+			return false;
+		}
+		IsNeedBroadcastSkillBeginEvent = baseSkillComponent.IsNeedBroadcastSkillBeginEvent;
 		if (baseSkillComponent.SkillTarget == null)
 		{
 			SkillTarget = null;

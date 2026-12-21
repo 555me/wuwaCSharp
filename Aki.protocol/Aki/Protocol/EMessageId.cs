@@ -4146,5 +4146,7 @@ public enum EMessageId
 	DiceGameMatchOutSideQuitRequest = 28578,
 	DiceGameMatchOutSideQuitResponse = 20160,
 	DiceGameGmNotify = 21671,
-	SwitchGroupCurRoleNotify = 27034
+	SwitchGroupCurRoleNotify = 27034,
+	DiceGameLoadoutNameCheckRequest = 17101,
+	DiceGameLoadoutNameCheckResponse = 18933
 }

@@ -29,9 +29,9 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TTimerAction _003C_003E9__33_0;
+		public static TTimerAction _003C_003E9__34_0;
 
-		internal void _003CTryFinishByClick_003Eb__33_0(float _)
+		internal void _003CTryFinishByClick_003Eb__34_0(float _)
 		{
 			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "DoCloseByFinished", default(ReadOnlySpan<(string, object)>));
 		}
@@ -233,38 +233,66 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 
 	protected override void OnStart()
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
+		GuideFocusView owner = Owner;
+		try
+		{
+			InitializeFocusItem(owner);
+		}
+		catch (Exception ex)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("ViewId", owner.GetViewId());
+			buffer[1] = ("步骤Id", owner.GetGuideStepInfo()?.Id);
+			instance.ErrorWithStack((ELogModule)52, (ELogAuthor)96, "聚焦引导控件初始化失败", ex, (ReadOnlySpan<(string, object)>)buffer);
+		}
+	}
+
+	private void InitializeFocusItem(GuideFocusView view)
+	{
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
 		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0289: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025d: Expected Obj, but got Unknown
+		//IL_028e: Expected Obj, but got Unknown
+		if (view.WaitToDestroy)
+		{
+			return;
+		}
+		UUIItem attachedItem = AttachedItem;
+		AActor val = (ObjectUtils.IsValid((UObject)(object)attachedItem) ? ((UActorComponent)attachedItem).GetOwner() : null);
+		if (!ObjectUtils.IsValid((UObject)(object)val))
+		{
+			view.CloseMe();
+			return;
+		}
 		LguiUtil instance = LguiUtil.Instance;
 		AActor? originalActor = GetOriginalActor();
 		UActorComponent componentByClass = ((AActor)instance.GetChildActorByHierarchyIndex((AUIBaseActor)(object)((originalActor is AUIBaseActor) ? originalActor : null))).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(ULGUICanvas.StaticClass()));
-		ULGUICanvas val = (ULGUICanvas)(object)((componentByClass is ULGUICanvas) ? componentByClass : null);
+		ULGUICanvas val2 = (ULGUICanvas)(object)((componentByClass is ULGUICanvas) ? componentByClass : null);
 		GuideFocusNew value = Config.Value;
 		if (value.OnlyFrame)
 		{
@@ -279,19 +307,19 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 		if (value.OnlyText)
 		{
 			GetItem(2).SetUIActive(false);
-			val.clipFeatherNew = new FMargin(0f, 0f, 0f, 0f);
+			val2.clipFeatherNew = new FMargin(0f, 0f, 0f, 0f);
 		}
 		else
 		{
 			GetItem(2).SetUIActive(true);
-			val.clipFeatherNew = new FMargin(10f, 10f, 10f, 10f);
+			val2.clipFeatherNew = new FMargin(10f, 10f, 10f, 10f);
 		}
 		MaskItem = GetItem(1);
 		RectItem = GetItem(2);
 		UUIItem? item = GetItem(1);
 		value = Config.Value;
 		item.SetUIActive(value.UseMask);
-		UActorComponent componentByClass2 = ((UActorComponent)AttachedItem).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUISelectableComponent.StaticClass()));
+		UActorComponent componentByClass2 = val.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUISelectableComponent.StaticClass()));
 		ParentSelectable = (UUISelectableComponent?)(object)((componentByClass2 is UUISelectableComponent) ? componentByClass2 : null);
 		UUIButtonComponent button = GetButton(0);
 		button.OnPointDownCallBack.Bind((Action)OnButtonPointerDownCallBack);
@@ -321,7 +349,7 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 				}), Math.Min(clickAnywhereShowTime, 180000f), (Stat)null, (string)null, true, 1f);
 			}
 		}
-		UActorComponent componentByClass3 = ((UActorComponent)AttachedItem).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIDraggableComponent.StaticClass()));
+		UActorComponent componentByClass3 = val.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIDraggableComponent.StaticClass()));
 		ParentDraggableComponent = (UUIDraggableComponent?)(object)((componentByClass3 is UUIDraggableComponent) ? componentByClass3 : null);
 		UActorComponent componentByClass4 = ((UActorComponent)((ULGUIBehaviour)button).RootUIComp.Get()).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIDraggableComponent.StaticClass()));
 		UActorComponent obj = ((componentByClass4 is UUIDraggableComponent) ? componentByClass4 : null);
@@ -453,14 +481,14 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 		}
 		Owner.DoCloseByFinished();
 		TimerSystemInstance gameplayTimeInstance = TimerSystem.GameplayTimeInstance;
-		TTimerAction val = _003C_003Ec._003C_003E9__33_0;
+		TTimerAction val = _003C_003Ec._003C_003E9__34_0;
 		if (val == null)
 		{
 			TTimerAction val2 = (float _) =>
 			{
 				Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "DoCloseByFinished", default(ReadOnlySpan<(string, object)>));
 			};
-			_003C_003Ec._003C_003E9__33_0 = val2;
+			_003C_003Ec._003C_003E9__34_0 = val2;
 			val = val2;
 		}
 		gameplayTimeInstance.Next(val, (Stat)null, (string)null);

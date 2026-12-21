@@ -24,6 +24,8 @@ public class QuestTreeChapterViewModel
 
 		public QuestTreeChapterData data;
 
+		public int? entryZoneId;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
@@ -31,28 +33,28 @@ public class QuestTreeChapterViewModel
 			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0164: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -91,7 +93,7 @@ public class QuestTreeChapterViewModel
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_010d;
+					goto IL_0113;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -103,7 +105,7 @@ public class QuestTreeChapterViewModel
 					val.GetResult();
 					goto IL_00ab;
 					IL_00ab:
-					val2 = questTreeChapterViewModel.View.RefreshByData(data);
+					val2 = questTreeChapterViewModel.View.RefreshByData(data, entryZoneId);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -112,8 +114,8 @@ public class QuestTreeChapterViewModel
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshViewByData_003Ed__38>(ref val, ref this);
 						return;
 					}
-					goto IL_010d;
-					IL_010d:
+					goto IL_0113;
+					IL_0113:
 					val.GetResult();
 					if (useBlackScreen)
 					{
@@ -373,16 +375,17 @@ public class QuestTreeChapterViewModel
 	}
 
 	[AsyncStateMachine(typeof(_003CRefreshViewByData_003Ed__38))]
-	public UniTask RefreshViewByData(QuestTreeChapterData data, bool useBlackScreen = true)
+	public UniTask RefreshViewByData(QuestTreeChapterData data, bool useBlackScreen = true, int? entryZoneId = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		_003CRefreshViewByData_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj.useBlackScreen = useBlackScreen;
+		obj.entryZoneId = entryZoneId;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CRefreshViewByData_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;

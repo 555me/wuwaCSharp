@@ -26,24 +26,24 @@ public class PhantomArenaNpcMarkItemSelectHandle : MarkItemSelectHandle
 
 		private void MoveNext()
 		{
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PhantomArenaNpcMarkItemSelectHandle phantomArenaNpcMarkItemSelectHandle = _003C_003E4__this;
 			MarkSelectComponent componentInternal;
@@ -54,14 +54,12 @@ public class PhantomArenaNpcMarkItemSelectHandle : MarkItemSelectHandle
 				{
 					if (num != 1)
 					{
-						MapModel instance = MapModel.Instance;
 						UniTask val;
-						if (instance != null && instance.IsExtraUiMarkType(EMapType.WorldMap, EMarkType.PhantomArenaNpc))
+						if (MapModel.Instance.IsExtraUiMarkType(EMapType.WorldMap, EMarkType.PhantomArenaNpc))
 						{
 							if (phantomArenaNpcMarkItemSelectHandle.PhantomArenaSelectComponent == null)
 							{
-								phantomArenaNpcMarkItemSelectHandle.PhantomArenaSelectComponent = new PhantomArenaNpcMarkSelectComponent();
-								val = phantomArenaNpcMarkItemSelectHandle.PhantomArenaSelectComponent.CreateByPoolResourceIdAsync("UiItem_SoundRemnantArenaNpc_Select", phantomArenaNpcMarkItemSelectHandle.Context.MarkRootItem);
+								val = (phantomArenaNpcMarkItemSelectHandle.ComponentInternal = (phantomArenaNpcMarkItemSelectHandle.PhantomArenaSelectComponent = new PhantomArenaNpcMarkSelectComponent())).CreateByPoolResourceIdAsync("UiItem_SoundRemnantArenaNpc_Select", phantomArenaNpcMarkItemSelectHandle.Context.MarkRootItem);
 								val2 = val.GetAwaiter();
 								if (!val2.IsCompleted)
 								{
@@ -70,50 +68,47 @@ public class PhantomArenaNpcMarkItemSelectHandle : MarkItemSelectHandle
 									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__3>(ref val2, ref this);
 									return;
 								}
-								goto IL_00b4;
+								goto IL_00b7;
 							}
-							goto IL_00bb;
+							phantomArenaNpcMarkItemSelectHandle.ComponentInternal = phantomArenaNpcMarkItemSelectHandle.PhantomArenaSelectComponent;
 						}
-						if (phantomArenaNpcMarkItemSelectHandle.NormalComponent != null)
+						else
 						{
-							goto IL_0150;
+							if (phantomArenaNpcMarkItemSelectHandle.NormalComponent == null)
+							{
+								val = (phantomArenaNpcMarkItemSelectHandle.ComponentInternal = (phantomArenaNpcMarkItemSelectHandle.NormalComponent = new MarkSelectComponent())).CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", phantomArenaNpcMarkItemSelectHandle.Context.MarkComponentContainer);
+								val2 = val.GetAwaiter();
+								if (!val2.IsCompleted)
+								{
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__1 = val2;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__3>(ref val2, ref this);
+									return;
+								}
+								goto IL_015f;
+							}
+							phantomArenaNpcMarkItemSelectHandle.ComponentInternal = phantomArenaNpcMarkItemSelectHandle.NormalComponent;
 						}
-						phantomArenaNpcMarkItemSelectHandle.NormalComponent = new MarkSelectComponent();
-						val = phantomArenaNpcMarkItemSelectHandle.NormalComponent.CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", phantomArenaNpcMarkItemSelectHandle.Context.MarkComponentContainer);
-						val2 = val.GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__3>(ref val2, ref this);
-							return;
-						}
+						goto IL_0174;
 					}
-					else
-					{
-						val2 = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
-						num = (_003C_003E1__state = -1);
-					}
-					val2.GetResult();
-					goto IL_0150;
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_015f;
 				}
 				val2 = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_00b4;
-				IL_015c:
+				goto IL_00b7;
+				IL_015f:
+				val2.GetResult();
+				goto IL_0174;
+				IL_0174:
 				componentInternal = phantomArenaNpcMarkItemSelectHandle.ComponentInternal;
 				goto end_IL_000e;
-				IL_0150:
-				phantomArenaNpcMarkItemSelectHandle.ComponentInternal = phantomArenaNpcMarkItemSelectHandle.NormalComponent;
-				goto IL_015c;
-				IL_00bb:
-				phantomArenaNpcMarkItemSelectHandle.ComponentInternal = phantomArenaNpcMarkItemSelectHandle.PhantomArenaSelectComponent;
-				goto IL_015c;
-				IL_00b4:
+				IL_00b7:
 				val2.GetResult();
-				goto IL_00bb;
+				goto IL_0174;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -172,10 +167,9 @@ public class PhantomArenaNpcMarkItemSelectHandle : MarkItemSelectHandle
 	{
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		MapModel instance = MapModel.Instance;
-		if (instance != null && instance.IsExtraUiMarkType(EMapType.WorldMap, EMarkType.PhantomArenaNpc))
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		if (MapModel.Instance.IsExtraUiMarkType(EMapType.WorldMap, EMarkType.PhantomArenaNpc))
 		{
 			if (PhantomArenaSelectComponent == null)
 			{
@@ -183,6 +177,7 @@ public class PhantomArenaNpcMarkItemSelectHandle : MarkItemSelectHandle
 				{
 					ApplyModified();
 				}));
+				return ComponentInternal;
 			}
 			ComponentInternal = PhantomArenaSelectComponent;
 		}
@@ -194,10 +189,26 @@ public class PhantomArenaNpcMarkItemSelectHandle : MarkItemSelectHandle
 				{
 					ApplyModified();
 				}));
+				return ComponentInternal;
 			}
 			ComponentInternal = NormalComponent;
 		}
 		return ComponentInternal;
+	}
+
+	protected override void DestroyComponent()
+	{
+		if (NormalComponent != null)
+		{
+			NormalComponent.RecycleToPool();
+			NormalComponent = null;
+		}
+		if (PhantomArenaSelectComponent != null)
+		{
+			PhantomArenaSelectComponent.RecycleToPool();
+			PhantomArenaSelectComponent = null;
+		}
+		ComponentInternal = null;
 	}
 
 	protected override void OnApplyModified()

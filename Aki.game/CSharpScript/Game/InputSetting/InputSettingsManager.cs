@@ -1802,13 +1802,21 @@ public class InputSettingsManager : Singleton
 		return true;
 	}
 
-	public bool GetActionKeyDisplayData(InputKeyDisplayData actionKeyDisplayDataRef, string actionName)
+	public bool GetActionKeyDisplayData(InputKeyDisplayData actionKeyDisplayDataRef, string actionName, EInputBindingType? bindingType = null)
 	{
 		List<string> currentPlatformCustomActionKeyNameList = (Global.PlayerController as TsBasePlayerController).GetCurrentPlatformCustomActionKeyNameList(actionName);
 		if (currentPlatformCustomActionKeyNameList != null)
 		{
 			actionKeyDisplayDataRef.RefreshInput(actionName, currentPlatformCustomActionKeyNameList);
 			return true;
+		}
+		if (bindingType.HasValue)
+		{
+			EInputBindingType valueOrDefault = bindingType.GetValueOrDefault();
+			if (valueOrDefault != EInputBindingType.Original && TryGetActionKeyDisplayDataByBindingType(actionKeyDisplayDataRef, actionName, valueOrDefault))
+			{
+				return true;
+			}
 		}
 		InputCombinationActionBinding combinationActionBindingByActionName = GetCombinationActionBindingByActionName(actionName);
 		if (combinationActionBindingByActionName != null)
@@ -1828,6 +1836,47 @@ public class InputSettingsManager : Singleton
 			if (currentPlatformKeyNameList.Count > 0)
 			{
 				actionKeyDisplayDataRef.RefreshInput(actionName, currentPlatformKeyNameList);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private bool TryGetActionKeyDisplayDataByBindingType(InputKeyDisplayData actionKeyDisplayDataRef, string actionName, EInputBindingType bindingType)
+	{
+		InputCombinationActionBinding combinationActionBindingByActionName = GetCombinationActionBindingByActionName(actionName);
+		if (combinationActionBindingByActionName != null)
+		{
+			Dictionary<string, string> dictionary = new Dictionary<string, string>();
+			if (Info.Instance.IsInKeyBoard())
+			{
+				combinationActionBindingByActionName.GetPcKeyNameMap(dictionary, bindingType);
+			}
+			else if (Info.Instance.IsInGamepad())
+			{
+				combinationActionBindingByActionName.GetGamepadKeyNameMapByBindingType(dictionary, bindingType);
+			}
+			if (dictionary.Count > 0)
+			{
+				actionKeyDisplayDataRef.RefreshCombinationInput(actionName, dictionary);
+				return true;
+			}
+		}
+		InputActionBinding actionBinding = GetActionBinding(actionName);
+		if (actionBinding != null)
+		{
+			List<string> list = new List<string>();
+			if (Info.Instance.IsInKeyBoard())
+			{
+				actionBinding.GetPcKeyNameListByBindingType(list, bindingType, fallbackToOriginal: true);
+			}
+			else if (Info.Instance.IsInGamepad())
+			{
+				actionBinding.GetGamepadKeyNameListByBindingType(list, bindingType, fallbackToOriginal: true);
+			}
+			if (list.Count > 0)
+			{
+				actionKeyDisplayDataRef.RefreshInput(actionName, list);
 				return true;
 			}
 		}

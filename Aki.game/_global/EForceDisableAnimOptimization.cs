@@ -8,5 +8,6 @@ public enum EForceDisableAnimOptimization
 	RayTrace,
 	Death,
 	Driving,
-	PlotShotCut
+	PlotShotCut,
+	ExtraRibbon
 }

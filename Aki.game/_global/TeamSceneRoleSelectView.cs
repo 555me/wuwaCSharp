@@ -1044,13 +1044,14 @@ public class TeamSceneRoleSelectView : UiViewBase
 
 	private void OnTypeToggleStateChanged(EToggleState state)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Invalid comparison between Unknown and I4
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Invalid comparison between Unknown and I4
 		UUIItem? item = GetItem(9);
 		if (item != null)
 		{
 			item.SetUIActive((int)state == 1);
 		}
+		RefreshUiBlurBehaviour();
 	}
 
 	private void OnClickCloseType()

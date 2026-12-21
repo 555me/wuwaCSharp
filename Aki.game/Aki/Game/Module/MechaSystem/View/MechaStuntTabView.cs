@@ -10,6 +10,7 @@ using Aki.Game.Module.Roulette.Data;
 using Aki.Game.Module.Roulette.RouletteComponent;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Module.Common.MediumItemGrid;
 using CSharpScript.Game.Module.SkipInterface;
 using CSharpScript.Game.Module.UiNavigation;
@@ -65,7 +66,7 @@ public class MechaStuntTabView : MechaTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__66 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__67 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -139,7 +140,7 @@ public class MechaStuntTabView : MechaTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__66>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__67>(ref val, ref this);
 						return;
 					}
 					goto IL_0232;
@@ -186,6 +187,8 @@ public class MechaStuntTabView : MechaTabViewBase
 	private const string SWITCH_01_EVENT = "Sequence_Switch01";
 
 	private const string SWITCH_02_EVENT = "Sequence_Switch02";
+
+	private const EInputBindingType StuntTipsBindingType = EInputBindingType.MeleeMecha;
 
 	private RouletteComponentMechaFreeStuntAssembly RouletteComponent;
 
@@ -341,17 +344,17 @@ public class MechaStuntTabView : MechaTabViewBase
 		EventSystem.Instance.Remove(EEventName.MechaStuntUnlockChanged, (Delegate)new Action<EMechaStuntType, IReadOnlyList<int>>(OnMechaStuntUnlockChanged));
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__66))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__67))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__66 obj = default;
+		_003COnBeforeStartAsync_003Ed__67 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__66>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__67>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -633,9 +636,9 @@ public class MechaStuntTabView : MechaTabViewBase
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Expected I4, but got Unknown
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Expected I4, but got Unknown
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Expected I4, but got Unknown
 		LguiUtil instance = LguiUtil.Instance;
 		string text = (inputControllerMainType - 1) switch
 		{
@@ -647,7 +650,7 @@ public class MechaStuntTabView : MechaTabViewBase
 		if (!string.IsNullOrWhiteSpace(text))
 		{
 			instance.SetLocalTextNew(TxtControlTipsFree, text);
-			instance.ReplaceWildCard(TxtControlTipsFree);
+			instance.ReplaceWildCard(TxtControlTipsFree, EInputBindingType.MeleeMecha);
 			((UUIItem)TxtControlTipsFree).SetUIActive(true);
 		}
 		else
@@ -664,7 +667,7 @@ public class MechaStuntTabView : MechaTabViewBase
 		if (!string.IsNullOrWhiteSpace(text2))
 		{
 			instance.SetLocalTextNew(TxtControlTipsDynamic, text2);
-			instance.ReplaceWildCard(TxtControlTipsDynamic);
+			instance.ReplaceWildCard(TxtControlTipsDynamic, EInputBindingType.MeleeMecha);
 			((UUIItem)TxtControlTipsDynamic).SetUIActive(true);
 		}
 		else

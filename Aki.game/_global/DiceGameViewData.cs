@@ -75,7 +75,19 @@ public class DiceGameViewData
 
 	internal DiceGameViewData WithRank(DiceGameRankInfo rankInfo)
 	{
-		return Copy(new DiceGameRankSnapshot(rankInfo));
+		DiceGameRankSnapshot diceGameRankSnapshot = new DiceGameRankSnapshot(rankInfo);
+		IReadOnlyList<DiceGameCoreBadgeSnapshot> coreBadges = null;
+		if (diceGameRankSnapshot.RankLevel != (RankInfo?.RankLevel ?? 0) && CoreBadges.Count > 0)
+		{
+			List<DiceGameCoreBadgeSnapshot> list = new List<DiceGameCoreBadgeSnapshot>(CoreBadges.Count);
+			foreach (DiceGameCoreBadgeSnapshot coreBadge in CoreBadges)
+			{
+				int num = DiceGameLoadoutRules.CoreBadgeLevelByRank(coreBadge.Id, diceGameRankSnapshot.RankLevel, ActivityId);
+				list.Add(new DiceGameCoreBadgeSnapshot(coreBadge.Id, (num > 0) ? num : coreBadge.Level));
+			}
+			coreBadges = list;
+		}
+		return Copy(diceGameRankSnapshot, null, null, coreBadges);
 	}
 
 	internal DiceGameViewData WithIllustrate(IEnumerable<int> unlockDiceConfig, IEnumerable<int> unlockBadgeConfig, IEnumerable<int> unlockCoreBadgeConfig, IEnumerable<int> unlockWeather)
@@ -114,8 +126,8 @@ public class DiceGameViewData
 		//IL_00b2: Expected I4, but got Unknown
 		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0236: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
 		List<DiceGameDiceSnapshot> list = new List<DiceGameDiceSnapshot>(DiceList);
 		List<DiceGameBadgeSnapshot> list2 = new List<DiceGameBadgeSnapshot>(BadgeList);
 		List<DiceGameCoreBadgeSnapshot> list3 = new List<DiceGameCoreBadgeSnapshot>(CoreBadges);
@@ -136,10 +148,10 @@ public class DiceGameViewData
 			{
 			case 0:
 			{
-				int num3 = list.FindIndex((DiceGameDiceSnapshot dice) => dice.Id == id);
-				if (num3 >= 0)
+				int num4 = list.FindIndex((DiceGameDiceSnapshot dice) => dice.Id == id);
+				if (num4 >= 0)
 				{
-					list[num3] = new DiceGameDiceSnapshot(id, list[num3].Num + update.AddCount);
+					list[num4] = new DiceGameDiceSnapshot(id, list[num4].Num + update.AddCount);
 				}
 				else
 				{
@@ -174,7 +186,8 @@ public class DiceGameViewData
 				{
 					if (!list3.Exists((DiceGameCoreBadgeSnapshot diceGameCoreBadgeSnapshot) => diceGameCoreBadgeSnapshot.Id == id))
 					{
-						list3.Add(new DiceGameCoreBadgeSnapshot(id, 1));
+						int num3 = DiceGameLoadoutRules.CoreBadgeLevelByRank(id, RankInfo?.RankLevel ?? 0, ActivityId);
+						list3.Add(new DiceGameCoreBadgeSnapshot(id, (num3 <= 0) ? 1 : num3));
 						flag = true;
 					}
 					flag |= AddUnique(list6, id);

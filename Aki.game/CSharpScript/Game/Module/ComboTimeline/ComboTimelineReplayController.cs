@@ -30,6 +30,8 @@ public class ComboTimelineReplayController : ControllerBase
 
 	public static bool IsReplaying => Instance.CurrentRun != null;
 
+	internal static bool IsBattleHudVisible => BattleUiModel.Instance.ChildViewData.GetChildVisible(EBattleUiChild.BattleHud);
+
 	public static ComboTimelineReplayController Instance => _Instance;
 
 	protected override bool OnInit()
@@ -53,6 +55,16 @@ public class ComboTimelineReplayController : ControllerBase
 	private void OnGamePaused(bool paused)
 	{
 		CurrentRun?.SetGamePaused(paused, Time.Instance.PlayerTime);
+	}
+
+	private void OnBattleHudVisibleChanged()
+	{
+		ComboTimelineReplayRun currentRun = CurrentRun;
+		if (currentRun != null && currentRun.Session.Phase == EReplayPhase.Paused && !IsBattleHudVisible)
+		{
+			ResumeManualPause(currentRun);
+			Log.Instance.Info((ELogModule)354, (ELogAuthor)96, "[ComboTimeline] 战斗 HUD 隐藏，自动解除回放暂停", new ReadOnlySpan<(string, object)>(("FileId", (object)currentRun.RuntimeData.Timeline.Id)));
+		}
 	}
 
 	private static double GetReplayTime(ComboTimelineReplayRun run)
@@ -117,6 +129,7 @@ public class ComboTimelineReplayController : ControllerBase
 		replayRun = run;
 		CurrentRun = run;
 		EventSystem.Instance.Add<bool>(EEventName.OnSetGamePaused, OnGamePaused);
+		BattleUiModel.Instance.ChildViewData.AddCallback(EBattleUiChild.BattleHud, OnBattleHudVisibleChanged);
 		run.SetGamePaused(TickSystem.Instance.IsSetPaused, Time.Instance.PlayerTime);
 		Log instance2 = Log.Instance;
 		_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
@@ -179,7 +192,7 @@ public class ComboTimelineReplayController : ControllerBase
 	{
 		ComboTimelineReplayController controller = Instance;
 		ComboTimelineReplayRun run = controller.CurrentRun;
-		if (run == null || run.Session.Phase == EReplayPhase.Preparing)
+		if (run == null || !IsBattleHudVisible || run.Session.Phase == EReplayPhase.Preparing)
 		{
 			return false;
 		}
@@ -210,15 +223,21 @@ public class ComboTimelineReplayController : ControllerBase
 	private bool TogglePauseInternal()
 	{
 		ComboTimelineReplayRun currentRun = CurrentRun;
-		if (currentRun == null || currentRun.Session.Phase == EReplayPhase.Preparing || currentRun.Session.Phase == EReplayPhase.Finished || ReplayUi.IsConfirmOpen)
+		bool flag = currentRun == null || !IsBattleHudVisible;
+		if (!flag)
+		{
+			EReplayPhase phase = currentRun.Session.Phase;
+			bool flag2 = ((phase == EReplayPhase.Preparing || phase == EReplayPhase.Finished) ? true : false);
+			flag = flag2;
+		}
+		if (flag || ReplayUi.IsConfirmOpen)
 		{
 			return false;
 		}
 		ComboTimelineReplaySession session = currentRun.Session;
 		if (session.Phase == EReplayPhase.Paused)
 		{
-			currentRun.TimeControl.Disable();
-			session.Resume(GetReplayTime(currentRun));
+			ResumeManualPause(currentRun);
 		}
 		else
 		{
@@ -227,8 +246,8 @@ public class ComboTimelineReplayController : ControllerBase
 				return false;
 			}
 			currentRun.TimeControl.Enable();
+			ReplayUi.SetPaused(session.Phase == EReplayPhase.Paused);
 		}
-		ReplayUi.SetPaused(session.Phase == EReplayPhase.Paused);
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 		buffer[0] = ("FileId", currentRun.RuntimeData.Timeline.Id);
@@ -238,11 +257,25 @@ public class ComboTimelineReplayController : ControllerBase
 		return true;
 	}
 
+	private void ResumeManualPause(ComboTimelineReplayRun run)
+	{
+		run.TimeControl.Disable();
+		run.Session.Resume(GetReplayTime(run));
+		ReplayUi.SetPaused(paused: false);
+	}
+
 	public static bool ToggleFastForward()
 	{
 		ComboTimelineReplayController instance = Instance;
 		ComboTimelineReplayRun currentRun = instance.CurrentRun;
-		if (currentRun == null || currentRun.Session.Phase == EReplayPhase.Preparing || currentRun.Session.Phase == EReplayPhase.Finished || instance.ReplayUi.IsConfirmOpen)
+		bool flag = currentRun == null || !IsBattleHudVisible;
+		if (!flag)
+		{
+			EReplayPhase phase = currentRun.Session.Phase;
+			bool flag2 = ((phase == EReplayPhase.Preparing || phase == EReplayPhase.Finished) ? true : false);
+			flag = flag2;
+		}
+		if (flag || instance.ReplayUi.IsConfirmOpen)
 		{
 			return false;
 		}
@@ -264,7 +297,14 @@ public class ComboTimelineReplayController : ControllerBase
 	{
 		ComboTimelineReplayController controller = Instance;
 		ComboTimelineReplayRun run = controller.CurrentRun;
-		if (run == null || run.Session.Phase == EReplayPhase.Preparing || run.Session.Phase == EReplayPhase.Finished || controller.ReplayUi.IsConfirmOpen)
+		bool flag = run == null || !IsBattleHudVisible;
+		if (!flag)
+		{
+			EReplayPhase phase = run.Session.Phase;
+			bool flag2 = ((phase == EReplayPhase.Preparing || phase == EReplayPhase.Finished) ? true : false);
+			flag = flag2;
+		}
+		if (flag || controller.ReplayUi.IsConfirmOpen)
 		{
 			return false;
 		}
@@ -306,6 +346,7 @@ public class ComboTimelineReplayController : ControllerBase
 		currentRun?.DisposePrepareFlow();
 		if (currentRun != null)
 		{
+			BattleUiModel.Instance.ChildViewData?.RemoveCallback(EBattleUiChild.BattleHud, OnBattleHudVisibleChanged);
 			EventSystem.Instance.Remove<bool>(EEventName.OnSetGamePaused, OnGamePaused);
 			EndFastForward(currentRun);
 			StopReplayHandlers();
@@ -418,9 +459,7 @@ public class ComboTimelineReplayController : ControllerBase
 		run.TargetSegmentIndex = target.SegmentIndex;
 		if (run.Session.Phase == EReplayPhase.Paused)
 		{
-			run.TimeControl.Disable();
-			run.Session.Resume(GetReplayTime(run));
-			ReplayUi.SetPaused(paused: false);
+			ResumeManualPause(run);
 		}
 		if (target.SegmentIndex == 0 || run.LastCompletedOperationId >= target.FastForwardEndOperationId)
 		{

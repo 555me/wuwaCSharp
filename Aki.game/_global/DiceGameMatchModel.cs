@@ -224,7 +224,7 @@ public class DiceGameMatchModel : ModelBase
 
 	internal bool EmojiPending;
 
-	internal long NextEmojiTime;
+	internal double NextEmojiTime;
 
 	internal int PendingPreviewScore;
 

@@ -584,7 +584,7 @@ public class MechaAttributeTabView : MechaTabViewBase
 		UUIItem rootComponent = ((ULGUIBehaviour)BtnLimitedTips).GetRootComponent();
 		if (rootComponent != null)
 		{
-			rootComponent.SetUIActive(MechaSystemModel.Instance.ExpItemGainedDaily >= MechaSystemConfig.Instance.ExpItemDailyLimit);
+			rootComponent.SetUIActive(ViewModel.GetMechaSystemMode() == EMechaSystemMode.Normal && MechaSystemModel.Instance.ExpItemGainedDaily >= MechaSystemConfig.Instance.ExpItemDailyLimit);
 		}
 	}
 

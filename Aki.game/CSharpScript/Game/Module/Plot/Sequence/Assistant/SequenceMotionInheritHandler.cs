@@ -4,7 +4,7 @@ namespace CSharpScript.Game.Module.Plot.Sequence.Assistant;
 
 public class SequenceMotionInheritHandler
 {
-	public virtual void Apply(TsBaseCharacter target, float velocityCmPerSecond)
+	public virtual void Apply(TsBaseCharacter target, float velocityCmPerSecond, float pitchBlendTime)
 	{
 		ApplyVelocity(target, velocityCmPerSecond);
 	}

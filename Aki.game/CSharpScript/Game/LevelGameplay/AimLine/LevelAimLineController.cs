@@ -86,6 +86,7 @@ public class LevelAimLineController : ControllerBase
 
 	protected override bool OnClear()
 	{
+		StopInstructionEffect();
 		if (Actor != null && ((UnrealObject)Actor).IsValid())
 		{
 			ActorSystem.Instance.Put("LevelAimLineController.OnClear1", (AActor)(object)Actor, (TClearFunction)null);
@@ -103,8 +104,8 @@ public class LevelAimLineController : ControllerBase
 
 	public bool PlayEffect(string? effectPath = null)
 	{
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 		if (IsPlaying)
 		{
 			return false;
@@ -117,6 +118,7 @@ public class LevelAimLineController : ControllerBase
 		}
 		else
 		{
+			IsShowMesh = false;
 			InstructionEffect = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, new Nullable(MathUtils.Instance.DefaultTransformDouble), effectPath, "[LevelAimLineController.PlayEffect]", new EffectContext(null, (UObject?)(object)Actor));
 			if (!EffectSystem.Instance.IsValid(InstructionEffect.GetValueOrDefault()))
 			{
@@ -140,11 +142,21 @@ public class LevelAimLineController : ControllerBase
 		}
 		else
 		{
-			EffectSystem.Instance.StopEffectById(InstructionEffect.GetValueOrDefault(), "[LevelAimLineController.StopEffect]", immediately: true);
-			InstructionEffect = null;
+			StopInstructionEffect();
 		}
 		ClearTagOrMat();
 		return true;
+	}
+
+	private void StopInstructionEffect()
+	{
+		int? instructionEffect = InstructionEffect;
+		if (instructionEffect.HasValue)
+		{
+			int valueOrDefault = instructionEffect.GetValueOrDefault();
+			EffectSystem.Instance.StopEffectById(valueOrDefault, "[LevelAimLineController.StopEffect]", immediately: true);
+			InstructionEffect = null;
+		}
 	}
 
 	public bool UpdatePoints(List<Vector> points, EAimLineType type)

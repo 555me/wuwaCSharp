@@ -11,6 +11,7 @@ using CSharpScript.Game.Module.Map.Mark.Misc;
 using CSharpScript.Game.Module.Map.Marks.MarkItem;
 using CSharpScript.Game.Module.Map.View.BaseMap;
 using CSharpScript.Game.Module.Map.View.BaseMap.Assistant;
+using CSharpScript.Game.Module.Track;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Module.WorldMap;
 using CSharpScript.Game.Module.WorldMap.SubViews;
@@ -1158,6 +1159,13 @@ internal sealed class DiceGameMapEntrancePanel(EWorldMapExtraUiPanelName panelNa
 		{
 			return;
 		}
+		TrackHelper.SetMarkItemTrack(markItem, () =>
+		{
+			if (!IsDestroyOrDestroying)
+			{
+				ExtraUiPanelComponent.UpdateMarkItems();
+			}
+		});
 		MarkItem markItem2 = MarkUiUtils.FindNearbyValidGotoMark(baseMap, markItem);
 		if (markItem2 != null)
 		{
@@ -1165,6 +1173,10 @@ internal sealed class DiceGameMapEntrancePanel(EWorldMapExtraUiPanelName panelNa
 			{
 				UiManager.Instance.ResetToBattleView();
 			});
+		}
+		else
+		{
+			ScrollingTipsController.Instance.ShowTipsByTextId("FateDice_Map_NpcDetail_CantTeleport");
 		}
 	}
 

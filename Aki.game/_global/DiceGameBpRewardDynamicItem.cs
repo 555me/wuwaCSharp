@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Aki.Config;
 using CSharpScript.Game.Module.Util;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -12,7 +13,7 @@ internal sealed class DiceGameBpRewardDynamicItem : IDynamicScrollItem<DiceGameB
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInit_003Ed__8 : IAsyncStateMachine
+	private struct _003CInit_003Ed__9 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -71,7 +72,7 @@ internal sealed class DiceGameBpRewardDynamicItem : IDynamicScrollItem<DiceGameB
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__8>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__9>(ref val2, ref this);
 						return;
 					}
 				}
@@ -112,6 +113,8 @@ internal sealed class DiceGameBpRewardDynamicItem : IDynamicScrollItem<DiceGameB
 		}
 	}
 
+	private const int GrandTemplateRewardCount = 2;
+
 	private UUIItem? Root;
 
 	private AUIBaseActor? NormalActor;
@@ -140,25 +143,25 @@ internal sealed class DiceGameBpRewardDynamicItem : IDynamicScrollItem<DiceGameB
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInit_003Ed__8))]
+	[AsyncStateMachine(typeof(_003CInit_003Ed__9))]
 	public UniTask Init(UUIItem actor)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInit_003Ed__8 obj = default;
+		_003CInit_003Ed__9 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.actor = actor;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInit_003Ed__8>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInit_003Ed__9>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public AUIBaseActor? GetUsingItem(DiceGameBpRewardData data)
 	{
 		AUIBaseActor? val;
-		if (!data.Config.IsGrand)
+		if (!ShouldUseGrandTemplate(data))
 		{
 			val = NormalActor;
 			if (val == null)
@@ -175,9 +178,41 @@ internal sealed class DiceGameBpRewardDynamicItem : IDynamicScrollItem<DiceGameB
 
 	public void Update(DiceGameBpRewardData data, int index)
 	{
-		NormalItem?.SetUiActive(!data.Config.IsGrand);
-		GrandItem?.SetUiActive(data.Config.IsGrand);
-		(data.Config.IsGrand ? (GrandItem ?? NormalItem) : (NormalItem ?? GrandItem))?.Refresh(data);
+		bool flag = ShouldUseGrandTemplate(data);
+		NormalItem?.SetUiActive(!flag);
+		GrandItem?.SetUiActive(flag);
+		(flag ? (GrandItem ?? NormalItem) : (NormalItem ?? GrandItem))?.Refresh(data);
+	}
+
+	internal static bool ShouldUseGrandTemplate(DiceGameBpRewardData data)
+	{
+		if (!HasMultipleRewards(data.Config.PaidDropId))
+		{
+			return HasMultipleRewards(data.Config.LimitDropId);
+		}
+		return true;
+	}
+
+	private static bool HasMultipleRewards(int dropId)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		if (dropId > 0)
+		{
+			Nullable config = ConfigDropPackageById.GetConfig(dropId, true);
+			int num;
+			if (!config.HasValue)
+			{
+				num = 0;
+			}
+			else
+			{
+				DropPackage valueOrDefault = config.GetValueOrDefault();
+				num = valueOrDefault.DropPreviewLength;
+			}
+			return num >= 2;
+		}
+		return false;
 	}
 
 	public void ClearItem()

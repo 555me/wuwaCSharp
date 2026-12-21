@@ -5344,4 +5344,19 @@ public class UiPanelBase : ComponentAction
 		SetActor(actor);
 		StartCompatible();
 	}
+
+	protected T? GetComponentIfValid<T>(int name) where T : UActorComponent
+	{
+		if (!BaseComponentMap.TryGetValue(name, out Tuple<Type, UActorComponent> value))
+		{
+			return default;
+		}
+		UActorComponent item = value.Item2;
+		T val = (T)(object)((item is T) ? item : null);
+		if (val != null && ((UnrealObject)(object)val).IsValid())
+		{
+			return val;
+		}
+		return default;
+	}
 }

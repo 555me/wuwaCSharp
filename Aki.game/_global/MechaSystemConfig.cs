@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aki.Config;
+using CSharpScript.Game.Module.RoleUi;
 
 [Config(0)]
 public class MechaSystemConfig : ConfigBase
@@ -13,6 +14,8 @@ public class MechaSystemConfig : ConfigBase
 	private readonly HashSet<int> PartDefaultDyeColorIds = new HashSet<int>();
 
 	private readonly HashSet<int> PartDefaultChromaIds = new HashSet<int>();
+
+	private readonly Dictionary<int, int> BindRoleToModelIdMap = new Dictionary<int, int>();
 
 	private static MechaSystemConfig? _Instance;
 
@@ -28,6 +31,7 @@ public class MechaSystemConfig : ConfigBase
 	{
 		BuildConflictGroupIndex();
 		BuildPartDefaultPaintIndex();
+		BuildBindRoleModelIndex();
 		ExpItemId = ConfigCommonParamById.GetIntConfig("MechaExpItemId").GetValueOrDefault();
 		ExpItemDailyLimit = ConfigCommonParamById.GetIntConfig("MechaExpItemDailyLimit").GetValueOrDefault();
 		PaintChromaEnabled = ConfigCommonParamById.GetBoolConfig("MechaPaintChromaEnabled") == true;
@@ -40,6 +44,7 @@ public class MechaSystemConfig : ConfigBase
 		SelfExclusiveGroups.Clear();
 		PartDefaultDyeColorIds.Clear();
 		PartDefaultChromaIds.Clear();
+		BindRoleToModelIdMap.Clear();
 		return true;
 	}
 
@@ -203,6 +208,20 @@ public class MechaSystemConfig : ConfigBase
 		return ConfigTrialMechaById.GetConfig(trialId, true);
 	}
 
+	public Nullable GetTrialMechaConfigByRoleId(int trialRoleId)
+	{
+		if (!RoleUtils.IsTrialRole(trialRoleId))
+		{
+			return null;
+		}
+		return ConfigTrialMechaByBindToTrialRole.GetConfig(trialRoleId, true);
+	}
+
+	public int GetModelIdByBindRoleId(int roleId)
+	{
+		return BindRoleToModelIdMap.GetValueOrDefault(roleId, 0);
+	}
+
 	public IReadOnlyList<TrialMechaPart>? GetTrialMechaPartConfigList(int trialId)
 	{
 		return ConfigTrialMechaPartByTrialMechaId.GetConfigList(trialId, true);
@@ -352,6 +371,26 @@ public class MechaSystemConfig : ConfigBase
 			if (val.DefaultChroma != 0)
 			{
 				PartDefaultChromaIds.Add(val.DefaultChroma);
+			}
+		}
+	}
+
+	private void BuildBindRoleModelIndex()
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		BindRoleToModelIdMap.Clear();
+		IReadOnlyList<MechaModel> configList = ConfigMechaModelAll.GetConfigList(true);
+		if (configList == null)
+		{
+			return;
+		}
+		for (int i = 0; i < configList.Count; i++)
+		{
+			MechaModel val = configList[i];
+			if (val.BindToRole > 0)
+			{
+				BindRoleToModelIdMap[val.BindToRole] = val.Id;
 			}
 		}
 	}

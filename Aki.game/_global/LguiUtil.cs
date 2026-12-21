@@ -521,7 +521,7 @@ public class LguiUtil : Singleton
 		SetLocalTextNew(uiText, textStringId, args);
 	}
 
-	public void ReplaceWildCard(UUIText? uiText)
+	public void ReplaceWildCard(UUIText? uiText, EInputBindingType? bindingType = null)
 	{
 		if (uiText == null || !((UnrealObject)uiText).IsValid())
 		{
@@ -536,7 +536,7 @@ public class LguiUtil : Singleton
 		string text = uiText.GetText();
 		string inString = ConvertToPcKeyIconRichText(text);
 		inString = ConvertToGamepadKeyIconRichText(inString);
-		inString = ConvertToActionIconRichText(inString);
+		inString = ConvertToActionIconRichText(inString, bindingType);
 		inString = ConvertToDataTableSkillIconRichText(inString);
 		inString = ConvertToSkillIconRichText(inString);
 		inString = ConvertToToExploreIconRichText(inString);
@@ -577,7 +577,7 @@ public class LguiUtil : Singleton
 		return text;
 	}
 
-	public string ConvertToActionIconRichText(string inString)
+	public string ConvertToActionIconRichText(string inString, EInputBindingType? bindingType = null)
 	{
 		MatchCollection matchCollection = actionFormatRegex.Matches(inString);
 		if (matchCollection.Count == 0)
@@ -590,7 +590,7 @@ public class LguiUtil : Singleton
 			string value = item.Value;
 			int? value2 = ParseWildCardToId(value, actionIdFormatRegex);
 			string replaceString = $"{{<{"ActionId="}{value2}>}}";
-			text = ReplaceActionKey(text, replaceString, value2.Value);
+			text = ReplaceActionKey(text, replaceString, value2.Value, bindingType);
 		}
 		return text;
 	}
@@ -752,7 +752,7 @@ public class LguiUtil : Singleton
 		return inString.Replace(replaceString, newValue);
 	}
 
-	private string? ReplaceActionKey(string inString, string replaceString, int actionId)
+	private string? ReplaceActionKey(string inString, string replaceString, int actionId, EInputBindingType? bindingType = null)
 	{
 		InputActionBinding actionBindingByConfigId = InputSettingsManager.Instance.GetActionBindingByConfigId(actionId);
 		if (actionBindingByConfigId == null)
@@ -767,7 +767,7 @@ public class LguiUtil : Singleton
 			return null;
 		}
 		InputKeyDisplayData inputKeyDisplayData = new InputKeyDisplayData();
-		if (!InputSettingsManager.Instance.GetActionKeyDisplayData(inputKeyDisplayData, actionName))
+		if (!InputSettingsManager.Instance.GetActionKeyDisplayData(inputKeyDisplayData, actionName, bindingType))
 		{
 			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "ActionName没有配置按键绑定", new ReadOnlySpan<(string, object)>(("actionName", (object)actionName)));
 			return null;

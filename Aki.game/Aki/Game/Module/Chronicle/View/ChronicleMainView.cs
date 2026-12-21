@@ -261,6 +261,7 @@ public class ChronicleMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		EventSystem.Instance.Add(EEventName.QuestTreeNodeDataUpdate, (Delegate)new Action<QuestTreeNodeData>(OnQuestNodeDataUpdate));
 		EventSystem.Instance.Add<int, QuestState, EQuestStatusUpdateReason>(EEventName.OnQuestStateChange, OnUnlockConditionChanged);
 		EventSystem.Instance.Add(EEventName.ChronicleDataUpdated, (Action)OnServerDataUpdated);
+		EventSystem.Instance.Add(EEventName.ChangeMode, (Action)OnGameModeChanged);
 	}
 
 	protected override void OnRemoveEventListener()
@@ -268,6 +269,7 @@ public class ChronicleMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		EventSystem.Instance.Remove(EEventName.QuestTreeNodeDataUpdate, (Delegate)new Action<QuestTreeNodeData>(OnQuestNodeDataUpdate));
 		EventSystem.Instance.Remove(EEventName.OnQuestStateChange, (Delegate)new Action<int, QuestState, EQuestStatusUpdateReason>(OnUnlockConditionChanged));
 		EventSystem.Instance.Remove(EEventName.ChronicleDataUpdated, (Action)OnServerDataUpdated);
+		EventSystem.Instance.Remove(EEventName.ChangeMode, (Action)OnGameModeChanged);
 	}
 
 	private int GetInitialZoneIndex()
@@ -390,6 +392,11 @@ public class ChronicleMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			RefreshZoneContent();
 		}
+	}
+
+	private void OnGameModeChanged()
+	{
+		RefreshZoneContent();
 	}
 
 	private void OnClickChapter()

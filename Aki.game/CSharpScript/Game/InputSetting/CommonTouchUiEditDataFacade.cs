@@ -215,7 +215,6 @@ public class CommonTouchUiEditDataFacade : ITouchUiEditDataFacade
 			CommonTouchUiSettingUpdateResponse val2 = (CommonTouchUiSettingUpdateResponse)msg;
 			if (!ErrorCodeController.Instance.CheckErrorCode((val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null), (EResponseMessageId)22144))
 			{
-				DataMapFromNotify.Clear();
 				foreach (ITouchUiEditData touchUiEditData2 in dataList)
 				{
 					DataMapFromNotify[touchUiEditData2.StorageId.ToString()] = CopyData(touchUiEditData2);

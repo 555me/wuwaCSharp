@@ -477,8 +477,8 @@ public class MechaController : ControllerBase
 
 	public void TrySwitchMechaBySkill(bool active)
 	{
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
 		TargetActive = active;
 		SceneTeamModel instance = SceneTeamModel.Instance;
 		if (instance == null || !instance.IsTeamReady)
@@ -495,7 +495,7 @@ public class MechaController : ControllerBase
 		{
 			if (getCurrentTeamItem.IsMecha() == active)
 			{
-				ResetSwitchMechaBySkillState();
+				CompleteSwitchMechaBySkill(active);
 			}
 		}
 		else
@@ -551,6 +551,10 @@ public class MechaController : ControllerBase
 							if (SkillFailTimes > 10)
 							{
 								ResetSwitchMechaBySkillState();
+								if (IsWaitingDestroyMecha)
+								{
+									TryDestroyMechaImpl();
+								}
 							}
 							else
 							{
@@ -562,7 +566,7 @@ public class MechaController : ControllerBase
 			}
 			else
 			{
-				ResetSwitchMechaBySkillState();
+				CompleteSwitchMechaBySkill(active);
 			}
 		}
 	}
@@ -613,10 +617,10 @@ public class MechaController : ControllerBase
 		return SceneTeamModel.Instance.LoadTeamPromise?.Promise ?? UniTask.FromResult<bool>(true);
 	}
 
-	private void StartWaitRetryTimer()
+	private void StartWaitRetryTimer(float interval = 200f)
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Expected Obj, but got Unknown
+		//IL_002d: Expected Obj, but got Unknown
 		if (WaitRetryTimer != null)
 		{
 			return;
@@ -624,11 +628,19 @@ public class MechaController : ControllerBase
 		WaitRetryTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 		{
 			StopWaitRetryTimer();
-			if (!IsInSwitchMechaSkill && !WaitingTeleportBlockSkill && !UseSkillResult && TargetActive.HasValue)
+			if (!IsInSwitchMechaSkill && !WaitingTeleportBlockSkill && TargetActive.HasValue)
 			{
-				TrySwitchMechaBySkill(TargetActive.Value);
+				SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+				if (TargetActive.HasValue && getCurrentTeamItem?.IsMecha() == TargetActive.Value)
+				{
+					CompleteSwitchMechaBySkill(TargetActive.Value);
+				}
+				else
+				{
+					TrySwitchMechaBySkill(TargetActive.Value);
+				}
 			}
-		}), 200f, (Stat)null, "MechaController wait retry skill", true, 1f);
+		}), interval, (Stat)null, "MechaController wait retry skill", true, 1f);
 	}
 
 	private void StopWaitRetryTimer()
@@ -652,14 +664,21 @@ public class MechaController : ControllerBase
 		StopWaitRetryTimer();
 	}
 
+	private void CompleteSwitchMechaBySkill(bool active)
+	{
+		ResetSwitchMechaBySkillState();
+		if (!active && IsWaitingDestroyMecha)
+		{
+			TryDestroyMechaImpl();
+		}
+	}
+
 	public void TryDestroyMecha()
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
 		if (getCurrentTeamItem == null || !getCurrentTeamItem.IsMecha())
 		{
-			UniTaskExtensions.Forget(AsyncMechaCreateRequest(isCreate: false));
+			TryDestroyMechaImpl();
 			return;
 		}
 		EntityHandle? entityHandle = getCurrentTeamItem.EntityHandle;
@@ -675,16 +694,22 @@ public class MechaController : ControllerBase
 		}
 		if (obj == null)
 		{
-			UniTaskExtensions.Forget(AsyncMechaCreateRequest(isCreate: false));
+			TryDestroyMechaImpl();
 			return;
 		}
-		TrySwitchMechaBySkill(active: false);
 		IsWaitingDestroyMecha = true;
+		TrySwitchMechaBySkill(active: false);
+	}
+
+	private void TryDestroyMechaImpl()
+	{
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		IsWaitingDestroyMecha = false;
+		UniTaskExtensions.Forget(AsyncMechaCreateRequest(isCreate: false));
 	}
 
 	private void OnSwitchMechaSkillEnd(int entityId, int skillId)
 	{
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
 		if (skillId != switchMechaSkillId)
 		{
 			return;
@@ -705,7 +730,8 @@ public class MechaController : ControllerBase
 		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
 		if (TargetActive.HasValue && getCurrentTeamItem?.IsMecha() != TargetActive.Value)
 		{
-			TrySwitchMechaBySkill(TargetActive.Value);
+			UseSkillResult = false;
+			StartWaitRetryTimer(50f);
 			return;
 		}
 		TargetActive = null;
@@ -713,8 +739,7 @@ public class MechaController : ControllerBase
 		{
 			if (getCurrentTeamItem == null || !getCurrentTeamItem.IsMecha())
 			{
-				IsWaitingDestroyMecha = false;
-				UniTaskExtensions.Forget(AsyncMechaCreateRequest(isCreate: false));
+				TryDestroyMechaImpl();
 			}
 			else
 			{
@@ -909,6 +934,7 @@ public class MechaController : ControllerBase
 
 	protected override bool OnLeaveLevel()
 	{
+		IsWaitingDestroyMecha = false;
 		ResetSwitchMechaBySkillState();
 		ClearPendingMechaSuits();
 		return ((ControllerBase)this).OnLeaveLevel();

@@ -16,8 +16,6 @@ public class MechaSystemDefine : IStaticVariableResetter
 
 	public const string DEFAULT_CAMERA_BLEND_NAME = "1001";
 
-	public const string DIY_PRESET_CAMERA_BLEND_NAME = "1001008";
-
 	public const string PART_CONFLICT_TIPS_ID = "MechaDiy_PartConflictTips";
 
 	public const string DIY_EMPTY_UNOWNED_ID = "MechaDiy_EmptyUnowned";

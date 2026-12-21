@@ -68,9 +68,9 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 
 		private void MoveNext()
 		{
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
@@ -102,6 +102,7 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
+				chronicleExploreDetailView.ExploreDetailLockItem.InterceptJump = ChronicleController.CheckMultiDisabled;
 				chronicleExploreDetailView.ExploreDetailLockItem.SetUiActive(visibility: false);
 			}
 			catch (Exception exception)
@@ -481,7 +482,7 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTrackExploreOnMapAsync_003Ed__58 : IAsyncStateMachine
+	private struct _003CTrackExploreOnMapAsync_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -532,7 +533,7 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTrackExploreOnMapAsync_003Ed__58>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTrackExploreOnMapAsync_003Ed__56>(ref val, ref this);
 						return;
 					}
 				}
@@ -553,7 +554,7 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTrackExploreOnMapAsync_003Ed__58>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTrackExploreOnMapAsync_003Ed__56>(ref val, ref this);
 							return;
 						}
 						goto IL_00f7;
@@ -809,6 +810,16 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 		{
 			text.SetText("0", true);
 		}
+		UUIItem? item = GetItem(9);
+		if (item != null)
+		{
+			item.SetUIActive(false);
+		}
+		UUIItem? item2 = GetItem(27);
+		if (item2 != null)
+		{
+			item2.SetUIActive(false);
+		}
 	}
 
 	private void SetBackgroundAlpha()
@@ -858,7 +869,6 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 		EventSystem.Instance.Add<IReadOnlyList<int>>(EEventName.OnReceiveAreaStageRewardResponse, EventReceiveAreaStageRewardResponse);
 		EventSystem.Instance.Add(EEventName.OnAreaExploreProgressUpdate, (Delegate)new Action<int>(EventAreaExploreProgressUpdate));
 		EventSystem.Instance.Add(EEventName.AreaPlayPointUpdate, (Delegate)new Action<int>(EventAreaPlayPointUpdate));
-		EventSystem.Instance.Add(EEventName.AreaStoryProgressSave, (Action)EventAreaStoryProgressSave);
 	}
 
 	protected override void OnRemoveEventListener()
@@ -866,7 +876,6 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 		EventSystem.Instance.Remove(EEventName.OnReceiveAreaStageRewardResponse, (Delegate)new Action<IReadOnlyList<int>>(EventReceiveAreaStageRewardResponse));
 		EventSystem.Instance.Remove(EEventName.OnAreaExploreProgressUpdate, (Delegate)new Action<int>(EventAreaExploreProgressUpdate));
 		EventSystem.Instance.Remove(EEventName.AreaPlayPointUpdate, (Delegate)new Action<int>(EventAreaPlayPointUpdate));
-		EventSystem.Instance.Remove(EEventName.AreaStoryProgressSave, (Action)EventAreaStoryProgressSave);
 	}
 
 	protected override void OnBeforeShow()
@@ -952,8 +961,6 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 		{
 			sprite.SetFillAmount(num / 100f);
 		}
-		UpdateChangeAreaRedDot();
-		UpdateStoryRedDot();
 		UpdateHighLightTips();
 		return true;
 	}
@@ -1014,44 +1021,6 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 				bool flag = num > 0f;
 				Nullable val = ((UUIItem)text3).changeColor;
 				((UUIItem)text3).SetChangeColor(flag, ref val);
-			}
-		}
-	}
-
-	private void UpdateChangeAreaRedDot()
-	{
-		if (CurAreaData == null)
-		{
-			return;
-		}
-		foreach (ExploreAreaData areaData in AreaDataList)
-		{
-			if (areaData.AreaId != CurAreaData.AreaId && areaData.HasCanTakeStageReward())
-			{
-				UUIItem? item = GetItem(9);
-				if (item != null)
-				{
-					item.SetUIActive(true);
-				}
-				return;
-			}
-		}
-		UUIItem? item2 = GetItem(9);
-		if (item2 != null)
-		{
-			item2.SetUIActive(false);
-		}
-	}
-
-	private void UpdateStoryRedDot()
-	{
-		if (CurAreaData != null)
-		{
-			bool uIActive = CurAreaData.HasNewStoryUnlocked();
-			UUIItem? item = GetItem(27);
-			if (item != null)
-			{
-				item.SetUIActive(uIActive);
 			}
 		}
 	}
@@ -1410,9 +1379,9 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 
 	private void OnClickExploreTrackBtn(int index)
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		ExploreAreaItemData curAreaItemData = CurAreaItemData;
-		if (curAreaItemData != null)
+		if (curAreaItemData != null && !ChronicleController.CheckMultiDisabled())
 		{
 			if (!curAreaItemData.IsUnlocked())
 			{
@@ -1425,18 +1394,18 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CTrackExploreOnMapAsync_003Ed__58))]
+	[AsyncStateMachine(typeof(_003CTrackExploreOnMapAsync_003Ed__56))]
 	private UniTask TrackExploreOnMapAsync(ExploreAreaItemData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CTrackExploreOnMapAsync_003Ed__58 obj = default;
+		_003CTrackExploreOnMapAsync_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTrackExploreOnMapAsync_003Ed__58>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTrackExploreOnMapAsync_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1469,10 +1438,5 @@ public class ChronicleExploreDetailView(UiViewInfo viewInfo) : UiTickViewBase(vi
 		{
 			UpdateExploreDetail();
 		}
-	}
-
-	private void EventAreaStoryProgressSave()
-	{
-		UpdateStoryRedDot();
 	}
 }

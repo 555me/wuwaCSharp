@@ -239,7 +239,7 @@ internal sealed class DiceGamePresetChoiceItem : DiceGameEntryGrid<DiceGamePrese
 
 	public override void Refresh(DiceGamePresetChoiceData data, bool isSelected, int gridIndex)
 	{
-		//IL_0282: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		UUIText? text = GetText(1);
 		if (text != null)

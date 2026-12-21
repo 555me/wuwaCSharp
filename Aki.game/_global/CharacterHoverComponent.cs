@@ -17,7 +17,7 @@ public class CharacterHoverComponent : EntityComponent, IMoveDebugToggle
 	private const float GROUND_DETECT_MARGIN = 1f;
 
 	[StaticVariableRuleIgnore]
-	private const int EXIT_MECHA_SKILL_ID = 800072;
+	private const int EXIT_MECHA_SKILL_ID = 800097;
 
 	private CharacterActorComponent? ActorComp;
 
@@ -435,7 +435,7 @@ public class CharacterHoverComponent : EntityComponent, IMoveDebugToggle
 					CharacterSkillComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterSkillComponent>();
 					if (component != null)
 					{
-						UniTaskExtensions.Forget<bool>(component.BeginSkillAsync(800072, new SkillParam
+						UniTaskExtensions.Forget<bool>(component.BeginSkillAsync(800097, new SkillParam
 						{
 							Reason = "CharacterHoverComponent.OnEnergyDepletedTagChanged"
 						}));

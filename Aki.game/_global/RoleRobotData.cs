@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Aki.Config;
 using CSharpScript.Game.Module.RoleUi;
+using UnrealEngine;
 
 public class RoleRobotData : RoleDataBase
 {
@@ -63,16 +64,16 @@ public class RoleRobotData : RoleDataBase
 	{
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		Nullable trialRoleConfig = RoleConfig.Instance.GetTrialRoleConfig(Id);
 		if (!trialRoleConfig.HasValue)
 		{
@@ -112,16 +113,21 @@ public class RoleRobotData : RoleDataBase
 				if (value2.NodeType == 3)
 				{
 					skillData.SetSkillLevel(val.Id, 0);
-					goto IL_00f6;
+					goto IL_00f7;
 				}
 			}
 			skillData.SetSkillLevel(val.Id, level);
-			goto IL_00f6;
-			IL_00f6:
+			goto IL_00f7;
+			IL_00f7:
 			skillData.SetSkillReferenceMapBySkillId(val.Id);
 		}
 		new List<SkillNodeDataInfo>();
 		Dictionary<int, SkillNodeDataInfo> dictionary = new Dictionary<int, SkillNodeDataInfo>();
+		if (roleConfig.RoleType == 7 || ListExtensions.IndexOf<int>((IReadOnlyList<int>)roleConfig.GetRoleSubTypeArray(), 7) >= 0)
+		{
+			skillData.SetSkillNodeStateData(dictionary);
+			return;
+		}
 		value = trialRoleConfig.Value;
 		int[] array = value.UnlockSkillNodeList();
 		foreach (int nodeIndex in array)

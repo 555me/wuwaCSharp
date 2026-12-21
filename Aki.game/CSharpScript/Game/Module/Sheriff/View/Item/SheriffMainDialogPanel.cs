@@ -121,14 +121,15 @@ public class SheriffMainDialogPanel : UiPanelBase
 
 	public void Refresh(List<string> stateIds)
 	{
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Invalid comparison between Unknown and I4
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Invalid comparison between Unknown and I4
 		if (stateIds.Count == 0)
 		{
+			SetUiBlurEnabled(enabled: false);
 			return;
 		}
 		LevelSequencePlayer.PlayLevelSequenceByName("Start");
-		UiBlur.SetEnableUiBlur(value: true);
+		SetUiBlurEnabled(enabled: true);
 		UUIButtonComponent? button = GetButton(1);
 		if (button != null)
 		{
@@ -151,6 +152,12 @@ public class SheriffMainDialogPanel : UiPanelBase
 		ShowTalk();
 	}
 
+	private void SetUiBlurEnabled(bool enabled)
+	{
+		UiBlur.EnableUiBlur = enabled;
+		UiBlurLogic.Instance.RefreshUiBlur();
+	}
+
 	private void ShowTalk()
 	{
 		if (CurTalkIndex >= TalkList.Count)
@@ -165,7 +172,7 @@ public class SheriffMainDialogPanel : UiPanelBase
 			{
 				((UUISelectableComponent)button).SetSelfInteractive(false);
 			}
-			UiBlur.SetEnableUiBlur(value: false);
+			SetUiBlurEnabled(enabled: false);
 		}
 		else
 		{

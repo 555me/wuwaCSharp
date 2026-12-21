@@ -115,7 +115,13 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		EngageSub2,
 		DisEngageSub1,
 		DisEngageSub2,
-		AvoidInSub1
+		AvoidInSub1,
+		ExpReset1,
+		ExpReset2,
+		AnnReset1,
+		AnnReset2,
+		PilotReset,
+		StateReset
 	}
 
 	private enum EAnimSwitchGroupType
@@ -149,7 +155,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitKeyItem_003Ed__124 : IAsyncStateMachine
+	private struct _003CInitKeyItem_003Ed__126 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -190,7 +196,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitKeyItem_003Ed__124>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitKeyItem_003Ed__126>(ref val2, ref this);
 						return;
 					}
 				}
@@ -247,7 +253,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeHideAsync_003Ed__120 : IAsyncStateMachine
+	private struct _003COnBeforeHideAsync_003Ed__122 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -259,25 +265,32 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 		private void MoveNext()
 		{
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001c: Expected Obj, but got Unknown
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0040: Expected Obj, but got Unknown
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Expected Obj, but got Unknown
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Expected Obj, but got Unknown
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			MechaMainHudUnit mechaMainHudUnit = _003C_003E4__this;
 			try
 			{
 				Awaiter val;
-				if (num != 0)
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00a9;
+				}
+				if (!mechaMainHudUnit.WaitToDestroy)
 				{
 					mechaMainHudUnit.Promise = new CustomPromise();
 					mechaMainHudUnit.CloseTimer = TimerSystem.Instance.Delay((TTimerAction)mechaMainHudUnit.OnCloseAnimTimerEnd, 500f, (Stat)null, (string)null, true, 1f);
@@ -287,17 +300,15 @@ public class MechaMainHudUnit : MechaHudUnitBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__120>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__122>(ref val, ref this);
 						return;
 					}
+					goto IL_00a9;
 				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
+				goto end_IL_000e;
+				IL_00a9:
 				val.GetResult();
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -330,7 +341,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__116 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__118 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -395,7 +406,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__116>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__118>(ref val, ref this);
 							return;
 						}
 						goto IL_00c4;
@@ -416,7 +427,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__116>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__118>(ref val, ref this);
 					return;
 				}
 				goto IL_0131;
@@ -459,10 +470,6 @@ public class MechaMainHudUnit : MechaHudUnitBase
 	private const float FOCUS_VELOCITY_MIN_SPEED_SQUARED = 1f;
 
 	private const int CLOSE_ANIM_TIME = 500;
-
-	private const float LOW_HP_PERCENT = 0.2f;
-
-	private const float LOW_ENDURANCE_PERCENT = 0.2f;
 
 	private const int ENDURANCE_FULL_HIDE_DELAY = 1000;
 
@@ -566,6 +573,8 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	private int RoleId;
 
+	private int AppliedHudConfigRoleId;
+
 	private SpecialEnergyBarPercentMachinePro EnduranceMachine;
 
 	private bool EnduranceVisible;
@@ -593,6 +602,8 @@ public class MechaMainHudUnit : MechaHudUnitBase
 	private double AltimeterUpDownBaseZ;
 
 	private bool IsLowHp;
+
+	private float HpPercent;
 
 	private bool IsInitKey;
 
@@ -625,6 +636,10 @@ public class MechaMainHudUnit : MechaHudUnitBase
 	private bool RotateAnimInFight;
 
 	private float LongPressProgressShowDelay;
+
+	private float LowEnduranceLimit;
+
+	private float LowHpLimit;
 
 	private float FocusVelocityMaxDegreeYaw;
 
@@ -720,7 +735,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 96;
+		int num = 102;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -916,20 +931,32 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		span[num2] = (93, typeof(UUIItem));
 		num2++;
 		span[num2] = (94, typeof(UUIItem));
+		num2++;
+		span[num2] = (95, typeof(UUIItem));
+		num2++;
+		span[num2] = (96, typeof(UUIItem));
+		num2++;
+		span[num2] = (97, typeof(UUIItem));
+		num2++;
+		span[num2] = (98, typeof(UUIItem));
+		num2++;
+		span[num2] = (99, typeof(UUIItem));
+		num2++;
+		span[num2] = (100, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__116))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__118))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__116 obj = default;
+		_003COnBeforeStartAsync_003Ed__118 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__116>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__118>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1053,19 +1080,25 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		InitTweenAnim(92);
 		InitTweenAnim(93);
 		InitTweenAnim(94);
+		InitTweenAnim(95);
+		InitTweenAnim(96);
+		InitTweenAnim(97);
+		InitTweenAnim(98);
+		InitTweenAnim(99);
+		InitTweenAnim(100);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__120))]
+	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__122))]
 	protected override UniTask OnBeforeHideAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeHideAsync_003Ed__120 obj = default;
+		_003COnBeforeHideAsync_003Ed__122 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__120>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__122>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1129,19 +1162,19 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitKeyItem_003Ed__124))]
+	[AsyncStateMachine(typeof(_003CInitKeyItem_003Ed__126))]
 	private UniTask InitKeyItem(UUIItem parentItem, string actionName)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitKeyItem_003Ed__124 obj = default;
+		_003CInitKeyItem_003Ed__126 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.parentItem = parentItem;
 		obj.actionName = actionName;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitKeyItem_003Ed__124>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitKeyItem_003Ed__126>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1168,7 +1201,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 			{
 				RefreshBackgroundEnduranceHideTime();
 			}
-			else if (progress > targetPercent && !HideEndurance)
+			else if (progress > targetPercent)
 			{
 				StartBackgroundEnduranceShow();
 			}
@@ -1185,7 +1218,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		{
 			enduranceBarTexture.SetFillAmount(num);
 		}
-		SwitchAnimation(EAnimSwitchGroupType.ExhaustInOut, num <= 0.2f);
+		SwitchAnimation(EAnimSwitchGroupType.ExhaustInOut, num <= LowEnduranceLimit);
 	}
 
 	private void RefreshEnduranceVisible()
@@ -1253,7 +1286,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	private void StartBackgroundEnduranceShow()
 	{
-		if (Data != null)
+		if (Data != null && !HideEndurance)
 		{
 			RefreshBackgroundEnduranceHideTime();
 			if (!IsBackgroundEnduranceShowing)
@@ -1425,6 +1458,10 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	protected override void OnRefreshAll(bool force = false)
 	{
+		if (WaitToDestroy)
+		{
+			return;
+		}
 		RefreshLongPressProgressAlphaTarget();
 		bool isUnlimitedEndurance = CustomData.IsUnlimitedEndurance;
 		NormalMechaHudUnitData? data = Data;
@@ -1445,7 +1482,9 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		bool flag8 = (Data.InAir | flag2) && Data.IsForeground && !CustomData.HideAirNode;
 		int driverRoleId = Data.DriverRoleId;
 		int roleId = Data.RoleId;
-		bool hideSprintBar = CustomData.HideSprintBar;
+		int hudConfigRoleId = Data.HudConfigRoleId;
+		MechaMainHudData? customData = CustomData;
+		bool flag9 = (customData != null && customData.HideSprintBar) || (CustomData?.HideSprintBarByFrontTag ?? false);
 		if (force)
 		{
 			CurMode = eMechaMode;
@@ -1457,6 +1496,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 			OutNodeVisible = flag6;
 			AirNodeVisible = flag8;
 			RoleId = roleId;
+			AppliedHudConfigRoleId = hudConfigRoleId;
 			DriverRoleId = driverRoleId;
 			MoveState = moveState;
 			CrosshairVisible = flag3;
@@ -1465,12 +1505,12 @@ public class MechaMainHudUnit : MechaHudUnitBase
 			DriverInfoVisible = flag5;
 			LeftRightVisible = flag7;
 			IsMute = isSimpleMode;
-			HideEndurance = hideSprintBar;
+			HideEndurance = flag9;
 			IsInfiniteEndurance = isUnlimitedEndurance;
 			ForceRefreshAllInfo();
 			return;
 		}
-		bool flag9 = false;
+		bool flag10 = false;
 		if (CurMode != eMechaMode)
 		{
 			CurMode = eMechaMode;
@@ -1485,15 +1525,16 @@ public class MechaMainHudUnit : MechaHudUnitBase
 			}
 			RefreshSelfVisible();
 		}
-		if (RoleId != roleId)
+		if (RoleId != roleId || AppliedHudConfigRoleId != hudConfigRoleId)
 		{
 			RoleId = roleId;
+			AppliedHudConfigRoleId = hudConfigRoleId;
 			RefreshRole();
 		}
 		if (IsInFight != inFight)
 		{
 			IsInFight = inFight;
-			flag9 = true;
+			flag10 = true;
 			RefreshFightState();
 			StopFightEnduranceShow();
 			RefreshEnduranceVisible();
@@ -1525,7 +1566,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		}
 		if (flag2 != IsInFly)
 		{
-			flag9 = true;
+			flag10 = true;
 			IsInFly = flag2;
 			RefreshFly();
 		}
@@ -1546,7 +1587,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		}
 		if (AirNodeVisible != flag8)
 		{
-			flag9 = true;
+			flag10 = true;
 			AirNodeVisible = flag8;
 			RefreshInAir();
 		}
@@ -1560,9 +1601,9 @@ public class MechaMainHudUnit : MechaHudUnitBase
 			IsMute = isSimpleMode;
 			RefreshMute();
 		}
-		if (HideEndurance != hideSprintBar)
+		if (HideEndurance != flag9)
 		{
-			HideEndurance = hideSprintBar;
+			HideEndurance = flag9;
 			RefreshEnduranceVisible();
 		}
 		if (isUnlimitedEndurance != IsInfiniteEndurance)
@@ -1572,7 +1613,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 			RefreshEnduranceVisible();
 			RefreshEnduranceProgress();
 		}
-		if (flag9)
+		if (flag10)
 		{
 			RefreshKeyNode();
 		}
@@ -1624,6 +1665,16 @@ public class MechaMainHudUnit : MechaHudUnitBase
 			RotateMachine.Speed = (Data.IsExplore ? value.ExploreHudRollAnimSpeed : value.AnnihilateHudRollAnimSpeed);
 			RotateMachine.Countdown = (Data.IsExplore ? value.ExploreHudRollAnimTime : value.AnnihilateHudRollAnimTime);
 			RotateAnimInFight = (Data.IsExplore ? value.ExploreHudAnimInFight : value.AnnihilateHudAnimInFight);
+			if (LowEnduranceLimit != value.LowEndurancePercent)
+			{
+				LowEnduranceLimit = value.LowEndurancePercent;
+				RefreshEnduranceProgress();
+			}
+			if (LowHpLimit != value.LowHealthPercent)
+			{
+				LowHpLimit = value.LowHealthPercent;
+				SetHpPercent(HpPercent);
+			}
 			RefreshRotateMachineSpeed();
 		}
 	}
@@ -2141,7 +2192,8 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	public void SetHpPercent(float percent)
 	{
-		bool flag = percent <= 0.2f;
+		HpPercent = percent;
+		bool flag = percent <= LowHpLimit;
 		if (IsLowHp != flag)
 		{
 			IsLowHp = flag;
@@ -2151,7 +2203,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	public override void OnRefreshVisible()
 	{
-		TargetVisible = (Data.RoleId != 0 && Data.ShouldHudVisible) || IsBackgroundEnduranceShowing;
+		TargetVisible = (Data.RoleId != 0 && Data.ShouldHudVisible) || (IsBackgroundEnduranceShowing && !HideEndurance);
 	}
 
 	public void RefreshCrossVisible()
@@ -2692,20 +2744,24 @@ public class MechaMainHudUnit : MechaHudUnitBase
 
 	public MechaMainHudUnit()
 	{
-		//IL_0837: Unknown result type (might be due to invalid IL or missing references)
-		//IL_083c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_084f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0854: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0874: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0879: Unknown result type (might be due to invalid IL or missing references)
-		//IL_087f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0889: Expected Obj, but got Unknown
+		//IL_08b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0904: Expected Obj, but got Unknown
 		Dictionary<EAnimSwitchGroupType, (List<EChildType>, List<EChildType>)> dictionary = new Dictionary<EAnimSwitchGroupType, (List<EChildType>, List<EChildType>)>();
-		int num = 3;
+		int num = 5;
 		List<EChildType> list = new List<EChildType>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<EChildType> span = CollectionsMarshal.AsSpan(list);
 		int num2 = 0;
+		span[num2] = EChildType.ExpReset1;
+		num2++;
+		span[num2] = EChildType.ExpReset2;
+		num2++;
 		span[num2] = EChildType.ExpInSub1;
 		num2++;
 		span[num2] = EChildType.ExpInSub2;
@@ -2718,11 +2774,15 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		span[num] = EChildType.ExpOutSub1;
 		span[num + 1] = EChildType.ExpOutSub2;
 		dictionary.Add(EAnimSwitchGroupType.StartExplore, (list, list2));
-		num = 3;
+		num = 5;
 		List<EChildType> list3 = new List<EChildType>(num);
 		CollectionsMarshal.SetCount(list3, num);
 		span = CollectionsMarshal.AsSpan(list3);
 		num2 = 0;
+		span[num2] = EChildType.AnnReset1;
+		num2++;
+		span[num2] = EChildType.AnnReset2;
+		num2++;
 		span[num2] = EChildType.AnnInSub1;
 		num2++;
 		span[num2] = EChildType.AnnInSub2;
@@ -2778,10 +2838,13 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		span[num] = EChildType.DisEngageSub1;
 		span[num + 1] = EChildType.DisEngageSub2;
 		dictionary.Add(EAnimSwitchGroupType.EngageInOut, (list9, list10));
-		num = 1;
+		num = 2;
 		List<EChildType> list11 = new List<EChildType>(num);
 		CollectionsMarshal.SetCount(list11, num);
-		CollectionsMarshal.AsSpan(list11)[0] = EChildType.AniStatusIn;
+		span = CollectionsMarshal.AsSpan(list11);
+		num2 = 0;
+		span[num2] = EChildType.StateReset;
+		span[num2 + 1] = EChildType.AniStatusIn;
 		num2 = 1;
 		List<EChildType> list12 = new List<EChildType>(num2);
 		CollectionsMarshal.SetCount(list12, num2);
@@ -2882,10 +2945,13 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		CollectionsMarshal.SetCount(list32, num2);
 		CollectionsMarshal.AsSpan(list32)[0] = EChildType.AniAvoidOut;
 		dictionary.Add(EAnimSwitchGroupType.AvoidInOut, (list31, list32));
-		num = 1;
+		num = 2;
 		List<EChildType> list33 = new List<EChildType>(num);
 		CollectionsMarshal.SetCount(list33, num);
-		CollectionsMarshal.AsSpan(list33)[0] = EChildType.AniPilotIn;
+		span = CollectionsMarshal.AsSpan(list33);
+		num2 = 0;
+		span[num2] = EChildType.PilotReset;
+		span[num2 + 1] = EChildType.AniPilotIn;
 		num2 = 1;
 		List<EChildType> list34 = new List<EChildType>(num2);
 		CollectionsMarshal.SetCount(list34, num2);
@@ -2921,6 +2987,7 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		};
 		AnimSwitchStateMap = new Dictionary<EAnimSwitchGroupType, bool>();
 		EnduranceMachine = new SpecialEnergyBarPercentMachinePro();
+		HpPercent = 1f;
 		PitchUpMin = 10f;
 		PitchUpMax = 30f;
 		PitchDownMin = -40f;
@@ -2930,6 +2997,8 @@ public class MechaMainHudUnit : MechaHudUnitBase
 		MaxPitch = 15f;
 		MaxRoll = 15f;
 		LongPressProgressShowDelay = 0.2f;
+		LowEnduranceLimit = 0.2f;
+		LowHpLimit = 0.2f;
 		FocusVelocityMaxDegreeYaw = 45f;
 		FocusVelocityMaxDegreePitch = 30f;
 		FocusVelocityMaxOffsetX = 300f;

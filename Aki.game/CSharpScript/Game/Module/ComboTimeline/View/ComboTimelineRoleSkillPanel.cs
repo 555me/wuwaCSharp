@@ -28,7 +28,7 @@ public class ComboTimelineRoleSkillPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateRollbackKeyAsync_003Ed__26 : IAsyncStateMachine
+	private struct _003CCreateRollbackKeyAsync_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -65,7 +65,7 @@ public class ComboTimelineRoleSkillPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateRollbackKeyAsync_003Ed__26>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateRollbackKeyAsync_003Ed__28>(ref val2, ref this);
 						return;
 					}
 				}
@@ -142,6 +142,10 @@ public class ComboTimelineRoleSkillPanel : UiPanelBase
 
 	private LevelSequencePlayer? RoleChangeSequence;
 
+	private Action? RoleChangeFinishedCallback;
+
+	private bool DeferRoleLayoutRefresh;
+
 	private bool RoleExpanded;
 
 	private float LayoutSpacing;
@@ -206,17 +210,17 @@ public class ComboTimelineRoleSkillPanel : UiPanelBase
 		InitAttachView();
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateRollbackKeyAsync_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CCreateRollbackKeyAsync_003Ed__28))]
 	private UniTask CreateRollbackKeyAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateRollbackKeyAsync_003Ed__26 obj = default;
+		_003CCreateRollbackKeyAsync_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateRollbackKeyAsync_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateRollbackKeyAsync_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -227,6 +231,8 @@ public class ComboTimelineRoleSkillPanel : UiPanelBase
 
 	protected override void OnBeforeDestroy()
 	{
+		RoleChangeFinishedCallback = null;
+		DeferRoleLayoutRefresh = false;
 		RoleChangeSequence?.StopCurrentSequence(needEvent: false, toLastFrame: true);
 		RoleChangeSequence?.Clear();
 		RoleChangeSequence = null;
@@ -282,25 +288,42 @@ public class ComboTimelineRoleSkillPanel : UiPanelBase
 		((UUILayoutWithAnimation)RoleLayout).SetAnimationType((EUILayoutChangePositionAnimationType)0);
 	}
 
-	public void SetRoleLayout(bool expanded, float spacing, bool playChangeAnimation = false)
+	public void SetRoleLayout(bool expanded, float spacing, bool playChangeAnimation = false, Action? onFinished = null, bool deferLayoutRefresh = false)
 	{
+		RoleChangeFinishedCallback = null;
 		RoleChangeSequence.StopCurrentSequence(needEvent: false, toLastFrame: true);
+		DeferRoleLayoutRefresh = deferLayoutRefresh;
 		RoleExpanded = expanded;
 		LayoutSpacing = spacing;
 		RefreshRoleLayout(playChangeAnimation);
 		if (playChangeAnimation)
 		{
+			RoleChangeFinishedCallback = onFinished;
 			RoleChangeSequence.PlayLevelSequenceByName(expanded ? "UI_Change_2" : "UI_Change_1");
 		}
 	}
 
+	public void RefreshDeferredRoleLayout()
+	{
+		DeferRoleLayoutRefresh = false;
+		RefreshRoleLayout();
+	}
+
 	private void OnRoleChangeFinished(string _)
 	{
-		RefreshRoleLayout();
+		Action? roleChangeFinishedCallback = RoleChangeFinishedCallback;
+		RoleChangeFinishedCallback = null;
+		roleChangeFinishedCallback?.Invoke();
+		if (!DeferRoleLayoutRefresh)
+		{
+			RefreshRoleLayout();
+		}
 	}
 
 	private void ResetRoleChangeAnimation()
 	{
+		RoleChangeFinishedCallback = null;
+		DeferRoleLayoutRefresh = false;
 		RoleChangeSequence.StopCurrentSequence();
 		RoleChangeSequence.PlayLevelSequenceByName("UI_Change_1");
 		RoleChangeSequence.SequenceJumpToStartWhenPlaying("UI_Change_1");

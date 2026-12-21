@@ -21,7 +21,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChildStepConditionIndexChange_003Ed__26 : IAsyncStateMachine
+	private struct _003CChildStepConditionIndexChange_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -68,7 +68,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChildStepConditionIndexChange_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChildStepConditionIndexChange_003Ed__27>(ref val, ref this);
 						return;
 					}
 					goto IL_00a1;
@@ -109,7 +109,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDisableAllChildSteps_003Ed__23 : IAsyncStateMachine
+	private struct _003CDisableAllChildSteps_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -162,7 +162,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDisableAllChildSteps_003Ed__23>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDisableAllChildSteps_003Ed__24>(ref val2, ref this);
 						return;
 					}
 				}
@@ -239,60 +239,60 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
 			//IL_021b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0223: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0290: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0295: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0300: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0305: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0362: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0367: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0329: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0386: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0393: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0391: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0395: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03be: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0257: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0324: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0329: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0332: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0348: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0351: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0356: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0275: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0277: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0272: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0347: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0349: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0287: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0289: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0309: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
 			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
@@ -362,17 +362,17 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02ac;
+					goto IL_02be;
 				case 5:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_031c;
+					goto IL_0340;
 				case 6:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_037e;
+					goto IL_03a2;
 				case 7:
 					{
 						val = _003C_003Eu__1;
@@ -383,18 +383,9 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					IL_0232:
 					val2.GetResult();
 					goto IL_023a;
-					IL_037e:
+					IL_0340:
 					val.GetResult();
-					val3 = missionPanelStep.PlayChildStepStartSequence(bSkipAnim);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 7);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteSequenceOnUpdate_003Ed__15>(ref val, ref this);
-						return;
-					}
-					break;
+					goto IL_0347;
 					IL_00ca:
 					val.GetResult();
 					val3 = missionPanelStep.UpdateChildSteps();
@@ -407,37 +398,37 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 						return;
 					}
 					goto IL_012c;
-					IL_02ac:
+					IL_03a2:
 					val.GetResult();
-					if (!_003CbMainTitleSame_003E5__2)
+					val3 = missionPanelStep.PlayChildStepStartSequence(bSkipAnim);
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
 					{
-						val3 = missionPanelStep.PlayStartSequence(bSkipAnim);
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 5);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteSequenceOnUpdate_003Ed__15>(ref val, ref this);
-							return;
-						}
-						goto IL_031c;
+						num = (_003C_003E1__state = 7);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteSequenceOnUpdate_003Ed__15>(ref val, ref this);
+						return;
 					}
-					goto IL_0323;
+					break;
 					IL_012c:
 					val.GetResult();
 					goto end_IL_000e;
 					IL_023a:
 					updateParentData(showData);
-					val3 = missionPanelStep.UpdateSelfData(showData);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
+					if (!IsBehaviorTreeRemoved(showData))
 					{
-						num = (_003C_003E1__state = 4);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteSequenceOnUpdate_003Ed__15>(ref val, ref this);
-						return;
+						val3 = missionPanelStep.UpdateSelfData(showData);
+						val = val3.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 4);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteSequenceOnUpdate_003Ed__15>(ref val, ref this);
+							return;
+						}
+						goto IL_02be;
 					}
-					goto IL_02ac;
+					goto end_IL_000e;
 					IL_01c2:
 					val.GetResult();
 					if (!_003CbMainTitleSame_003E5__2)
@@ -453,7 +444,27 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 						goto IL_0232;
 					}
 					goto IL_023a;
-					IL_0323:
+					IL_02be:
+					val.GetResult();
+					if (!IsBehaviorTreeRemoved(showData))
+					{
+						if (!_003CbMainTitleSame_003E5__2)
+						{
+							val3 = missionPanelStep.PlayStartSequence(bSkipAnim);
+							val = val3.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 5);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteSequenceOnUpdate_003Ed__15>(ref val, ref this);
+								return;
+							}
+							goto IL_0340;
+						}
+						goto IL_0347;
+					}
+					goto end_IL_000e;
+					IL_0347:
 					val3 = missionPanelStep.UpdateChildSteps();
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -463,10 +474,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteSequenceOnUpdate_003Ed__15>(ref val, ref this);
 						return;
 					}
-					goto IL_037e;
-					IL_031c:
-					val.GetResult();
-					goto IL_0323;
+					goto IL_03a2;
 				}
 				val.GetResult();
 				end_IL_000e:;
@@ -805,7 +813,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayAllChildStepCloseSequence_003Ed__19 : IAsyncStateMachine
+	private struct _003CPlayAllChildStepCloseSequence_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -857,7 +865,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAllChildStepCloseSequence_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayAllChildStepCloseSequence_003Ed__20>(ref val, ref this);
 						return;
 					}
 					goto IL_00c3;
@@ -898,7 +906,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayChildStepStartSequence_003Ed__18 : IAsyncStateMachine
+	private struct _003CPlayChildStepStartSequence_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -949,7 +957,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayChildStepStartSequence_003Ed__18>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayChildStepStartSequence_003Ed__19>(ref val, ref this);
 						return;
 					}
 					goto IL_00cc;
@@ -990,7 +998,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayCloseSequence_003Ed__17 : IAsyncStateMachine
+	private struct _003CPlayCloseSequence_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1039,7 +1047,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayCloseSequence_003Ed__17>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayCloseSequence_003Ed__18>(ref val, ref this);
 						return;
 					}
 					goto IL_00e4;
@@ -1083,7 +1091,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayStartSequence_003Ed__16 : IAsyncStateMachine
+	private struct _003CPlayStartSequence_003Ed__17 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1129,7 +1137,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayStartSequence_003Ed__16>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayStartSequence_003Ed__17>(ref val, ref this);
 						return;
 					}
 					goto IL_00b3;
@@ -1387,7 +1395,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdateChildSteps_003Ed__22 : IAsyncStateMachine
+	private struct _003CUpdateChildSteps_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1454,7 +1462,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateChildSteps_003Ed__22>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateChildSteps_003Ed__23>(ref val, ref this);
 								return;
 							}
 							goto IL_00be;
@@ -1494,7 +1502,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateChildSteps_003Ed__22>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateChildSteps_003Ed__23>(ref val, ref this);
 							return;
 						}
 						goto IL_01e1;
@@ -1535,7 +1543,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateChildSteps_003Ed__22>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateChildSteps_003Ed__23>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1578,7 +1586,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdateSelfData_003Ed__21 : IAsyncStateMachine
+	private struct _003CUpdateSelfData_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1615,7 +1623,7 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateSelfData_003Ed__21>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateSelfData_003Ed__22>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1788,64 +1796,73 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayStartSequence_003Ed__16))]
+	private static bool IsBehaviorTreeRemoved(IMissionItemViewShowData showData)
+	{
+		if (showData is BehaviorTreeViewShowData)
+		{
+			return GeneralLogicTreeModel.Instance.GetBehaviorTree(showData.Id) == null;
+		}
+		return false;
+	}
+
+	[AsyncStateMachine(typeof(_003CPlayStartSequence_003Ed__17))]
 	private UniTask PlayStartSequence(bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayStartSequence_003Ed__16 obj = default;
+		_003CPlayStartSequence_003Ed__17 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayStartSequence_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayStartSequence_003Ed__17>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayCloseSequence_003Ed__17))]
+	[AsyncStateMachine(typeof(_003CPlayCloseSequence_003Ed__18))]
 	private UniTask<bool> PlayCloseSequence(bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayCloseSequence_003Ed__17 obj = default;
+		_003CPlayCloseSequence_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayCloseSequence_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayCloseSequence_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayChildStepStartSequence_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CPlayChildStepStartSequence_003Ed__19))]
 	private UniTask PlayChildStepStartSequence(bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayChildStepStartSequence_003Ed__18 obj = default;
+		_003CPlayChildStepStartSequence_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayChildStepStartSequence_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayChildStepStartSequence_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayAllChildStepCloseSequence_003Ed__19))]
+	[AsyncStateMachine(typeof(_003CPlayAllChildStepCloseSequence_003Ed__20))]
 	private UniTask PlayAllChildStepCloseSequence(IReadOnlyList<MissionViewStepTextInfoBase>? subTitles, bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayAllChildStepCloseSequence_003Ed__19 obj = default;
+		_003CPlayAllChildStepCloseSequence_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.subTitles = subTitles;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayAllChildStepCloseSequence_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayAllChildStepCloseSequence_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1875,46 +1892,46 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdateSelfData_003Ed__21))]
+	[AsyncStateMachine(typeof(_003CUpdateSelfData_003Ed__22))]
 	private UniTask UpdateSelfData(IMissionItemViewShowData showData)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdateSelfData_003Ed__21 obj = default;
+		_003CUpdateSelfData_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.showData = showData;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdateSelfData_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdateSelfData_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdateChildSteps_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CUpdateChildSteps_003Ed__23))]
 	private UniTask UpdateChildSteps()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdateChildSteps_003Ed__22 obj = default;
+		_003CUpdateChildSteps_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdateChildSteps_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdateChildSteps_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDisableAllChildSteps_003Ed__23))]
+	[AsyncStateMachine(typeof(_003CDisableAllChildSteps_003Ed__24))]
 	private UniTask DisableAllChildSteps()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CDisableAllChildSteps_003Ed__23 obj = default;
+		_003CDisableAllChildSteps_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDisableAllChildSteps_003Ed__23>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDisableAllChildSteps_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1958,19 +1975,19 @@ public class MissionPanelStep(EMissionItemView viewId, int stepId) : StepBaseIte
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CChildStepConditionIndexChange_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CChildStepConditionIndexChange_003Ed__27))]
 	public UniTask ChildStepConditionIndexChange(int stepId, int? curConditionTextIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CChildStepConditionIndexChange_003Ed__26 obj = default;
+		_003CChildStepConditionIndexChange_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.stepId = stepId;
 		obj.curConditionTextIndex = curConditionTextIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChildStepConditionIndexChange_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChildStepConditionIndexChange_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

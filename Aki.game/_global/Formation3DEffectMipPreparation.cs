@@ -106,6 +106,8 @@ public sealed class Formation3DEffectMipPreparation
 
 	private InitialBatch? PendingInitialBatch;
 
+	internal bool IsCollectingInitialBatch => CollectingBatch != null;
+
 	public Formation3DEffectMipPreparation(Func<int, Formation3DEffectFade>? createFade = null, Action<int>? detachOwnerMaterial = null)
 	{
 		CreateFade = createFade;

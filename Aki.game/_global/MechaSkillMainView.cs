@@ -38,7 +38,7 @@ public class MechaSkillMainView : MechaTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBindSkillItems_003Ed__24 : IAsyncStateMachine
+	private struct _003CBindSkillItems_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -190,7 +190,7 @@ public class MechaSkillMainView : MechaTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CBindSkillItems_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CBindSkillItems_003Ed__26>(ref val, ref this);
 						return;
 					}
 					goto IL_03c6;
@@ -250,7 +250,7 @@ public class MechaSkillMainView : MechaTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateSkillItemAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003CCreateSkillItemAsync_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -289,7 +289,7 @@ public class MechaSkillMainView : MechaTabViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSkillItemAsync_003Ed__25>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSkillItemAsync_003Ed__27>(ref val2, ref this);
 							return;
 						}
 					}
@@ -338,7 +338,7 @@ public class MechaSkillMainView : MechaTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -357,9 +357,9 @@ public class MechaSkillMainView : MechaTabViewBase
 			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
@@ -381,7 +381,7 @@ public class MechaSkillMainView : MechaTabViewBase
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0108;
+						goto IL_010b;
 					}
 					if (mechaSkillMainView.ExtraParams is MechaRootViewModel viewModel)
 					{
@@ -394,7 +394,7 @@ public class MechaSkillMainView : MechaTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__19>(ref val, ref this);
 						return;
 					}
 				}
@@ -411,15 +411,16 @@ public class MechaSkillMainView : MechaTabViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__19>(ref val, ref this);
 					return;
 				}
-				goto IL_0108;
-				IL_0108:
+				goto IL_010b;
+				IL_010b:
 				val.GetResult();
 				if (!mechaSkillMainView.WaitToDestroy && !mechaSkillMainView.IsDestroyOrDestroying && !mechaSkillMainView.IsPendingDestroy)
 				{
 					mechaSkillMainView.SequencePlayer = new UiSequencePlayer(mechaSkillMainView.GetRootItem());
+					mechaSkillMainView.RestoreSequencePlayer = new LevelSequencePlayer(mechaSkillMainView.GetRootItem());
 				}
 			}
 			catch (Exception exception)
@@ -488,6 +489,8 @@ public class MechaSkillMainView : MechaTabViewBase
 	private readonly UniTask[] AbilityItemCreateTasks = new UniTask[4];
 
 	private UiSequencePlayer? SequencePlayer;
+
+	private LevelSequencePlayer? RestoreSequencePlayer;
 
 	public override bool ShouldPlayVoiceOnEnter => false;
 
@@ -567,17 +570,17 @@ public class MechaSkillMainView : MechaTabViewBase
 		EventSystem.Instance.Remove(EEventName.MechaDiyRedDotChanged, (Action)RefreshRedDotBindings);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__19))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__18 obj = default;
+		_003COnBeforeStartAsync_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -591,6 +594,16 @@ public class MechaSkillMainView : MechaTabViewBase
 		SetSkillContentVisible(visible: true);
 		GetItem(10).SetUIActive(false);
 		RefreshRedDotBindings();
+	}
+
+	protected override void OnPlayShowSequence()
+	{
+		UiPanelBase uiPanelBase = UiManager.Instance.GetViewByName(EUiViewName.MechaSkillDescriptionView)?.Parent;
+		if (uiPanelBase is MechaRootView && uiPanelBase.OpenParam is MechaRootViewModel mechaRootViewModel && mechaRootViewModel == ViewModel)
+		{
+			UiViewSequence?.StopSequenceByKey("Start", needEvent: false, toLastFrame: true);
+			RestoreSequencePlayer?.PlayLevelSequenceByName("Switch01", blockClick: false, null, bJumpToLastFrame: true);
+		}
 	}
 
 	protected override void OnHideUiTabViewBase(bool fromToggle)
@@ -631,6 +644,8 @@ public class MechaSkillMainView : MechaTabViewBase
 		}
 		SequencePlayer?.Clear();
 		SequencePlayer = null;
+		RestoreSequencePlayer?.Clear();
+		RestoreSequencePlayer = null;
 		OnRemoveEventListener();
 	}
 
@@ -641,34 +656,34 @@ public class MechaSkillMainView : MechaTabViewBase
 		UniTaskExtensions.Forget(BindSkillItems(CurModelId));
 	}
 
-	[AsyncStateMachine(typeof(_003CBindSkillItems_003Ed__24))]
+	[AsyncStateMachine(typeof(_003CBindSkillItems_003Ed__26))]
 	private UniTask BindSkillItems(int modelId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CBindSkillItems_003Ed__24 obj = default;
+		_003CBindSkillItems_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.modelId = modelId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBindSkillItems_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBindSkillItems_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateSkillItemAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003CCreateSkillItemAsync_003Ed__27))]
 	private static UniTask CreateSkillItemAsync(UiPanelBase item, AActor actor, UniTaskCompletionSource completionSource)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateSkillItemAsync_003Ed__25 obj = default;
+		_003CCreateSkillItemAsync_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.item = item;
 		obj.actor = actor;
 		obj.completionSource = completionSource;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateSkillItemAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateSkillItemAsync_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -850,8 +865,9 @@ public class MechaSkillMainView : MechaTabViewBase
 
 	private void OpenSkillDescription(int skillId)
 	{
-		bool isTrial = ViewModel?.GetMechaSystemUiParams()?.SkillUpgradeEntrance != true;
-		MechaSkillDescriptionViewData mechaSkillDescriptionViewData = new MechaSkillDescriptionViewData(CurModelId, skillId, isTrial, OnDescriptionCloseRequested);
+		bool upgradeEntranceEnabled = (ViewModel?.GetMechaSystemUiParams())?.SkillUpgradeEntrance ?? false;
+		EMechaSystemMode systemMode = ViewModel?.GetMechaSystemMode() ?? EMechaSystemMode.Normal;
+		MechaSkillDescriptionViewData mechaSkillDescriptionViewData = new MechaSkillDescriptionViewData(CurModelId, skillId, upgradeEntranceEnabled, systemMode, OnDescriptionCloseRequested);
 		SetSkillNavigationLocked(locked: false);
 		mechaSkillDescriptionViewData.OnNextLevelExpandedChanged = SetSkillNavigationLocked;
 		RefreshSkillToggleState(mechaSkillDescriptionViewData.SkillId);

@@ -314,7 +314,8 @@ public class SkipTaskManager : IStaticVariableResetter
 		SkipForbiddenViewNameList = new HashSet<EUiViewName>
 		{
 			EUiViewName.SolarSchoolRootView,
-			EUiViewName.SolarSchoolGalleryView
+			EUiViewName.SolarSchoolGalleryView,
+			EUiViewName.DiceGameBattleMainView
 		};
 	}
 

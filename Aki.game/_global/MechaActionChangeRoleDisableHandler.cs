@@ -1,4 +1,4 @@
-public class MechaActionChangeRoleDisableHandler : DisableHandler<InputFunctionContext>
+public class MechaActionChangeRoleDisableHandler : MechaDisableHandlerBase
 {
 	protected override bool ShouldStop(InputFunctionContext context)
 	{

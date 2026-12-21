@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -88,7 +89,7 @@ public class RoleTeachingView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__6 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__7 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -150,7 +151,7 @@ public class RoleTeachingView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__7>(ref val, ref this);
 						return;
 					}
 				}
@@ -172,7 +173,7 @@ public class RoleTeachingView : UiTabViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__7>(ref val, ref this);
 					return;
 				}
 				goto IL_0174;
@@ -208,6 +209,8 @@ public class RoleTeachingView : UiTabViewBase
 		}
 	}
 
+	private const int TEACHING_HELP_GROUP_ID = 844;
+
 	private GenericLayout<RoleTeachingTabItem, ERoleTeachingTab>? TabLayout;
 
 	private RoleTeachingRolePanel? RolePanel;
@@ -233,22 +236,23 @@ public class RoleTeachingView : UiTabViewBase
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__6))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__7))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__6 obj = default;
+		_003COnBeforeStartAsync_003Ed__7 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__6>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__7>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnBeforeShow()
 	{
+		EventSystem.Instance.Emit(EEventName.AdventureHelpBtn, 844);
 		ERoleTeachingTab type = ERoleTeachingTab.RoleTeaching;
 		PendingRoleId = null;
 		if (ExtraParams is AdventureGuideViewOpenData { OpenTabViewName: var openTabViewName } adventureGuideViewOpenData && openTabViewName == EUiTabViewName.RoleTeachingView)

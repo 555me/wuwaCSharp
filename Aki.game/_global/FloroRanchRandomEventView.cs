@@ -42,7 +42,7 @@ public class FloroRanchRandomEventView(UiViewInfo info) : UiViewBase(info)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateToyItem_003Ed__14 : IAsyncStateMachine
+	private struct _003CCreateToyItem_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -85,7 +85,7 @@ public class FloroRanchRandomEventView(UiViewInfo info) : UiViewBase(info)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateToyItem_003Ed__14>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateToyItem_003Ed__16>(ref val3, ref this);
 						return;
 					}
 				}
@@ -352,13 +352,13 @@ public class FloroRanchRandomEventView(UiViewInfo info) : UiViewBase(info)
 
 	protected override void OnBeforeShow()
 	{
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		FloroRanchActivityData currentActivityData = FloroRanchGamePlayModel.Instance.GetCurrentActivityData();
 		((UUISelectableComponent)GetButton(8)).SetSelfInteractive(SelectedChoiceId != 0);
 		GetSpine(4).SetAnimation(0, "idle", true);
 		ShowAllToy();
-		UiBlur.SetEnableUiBlur(value: true);
+		SetUiBlurEnabled(enabled: true);
 		UActorComponent componentByClass = ((UActorComponent)GetVerticalLayout(6)).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIInturnAnimController.StaticClass()));
 		UActorComponent obj = ((componentByClass is UUIInturnAnimController) ? componentByClass : null);
 		if (obj != null)
@@ -395,7 +395,7 @@ public class FloroRanchRandomEventView(UiViewInfo info) : UiViewBase(info)
 
 	protected override void OnBeforeHide()
 	{
-		UiBlur.SetEnableUiBlur(value: false);
+		SetUiBlurEnabled(enabled: false);
 		if (EventHandle != 0)
 		{
 			AudioSystem.Instance.ExecuteAction(EventHandle, (EAudioActionType)0, (Nullable)null);
@@ -403,24 +403,40 @@ public class FloroRanchRandomEventView(UiViewInfo info) : UiViewBase(info)
 		}
 	}
 
-	private void InitUiBlur()
+	protected override void OnBeforeDestroy()
 	{
-		UiBlur = UE.NewObject<TsUiBlur>((UnrealUObject)(object)RootActor, (string)null, (EObjectFlags)0);
-		UiBlur.SetEnableUiBlur(value: false);
+		UiBlur = null;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateToyItem_003Ed__14))]
+	private void InitUiBlur()
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		AUIBaseActor? rootActor = RootActor;
+		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
+	}
+
+	private void SetUiBlurEnabled(bool enabled)
+	{
+		if (UiBlur != null)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			RefreshUiBlurBehaviour();
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CCreateToyItem_003Ed__16))]
 	private UniTask CreateToyItem(int point)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateToyItem_003Ed__14 obj = default;
+		_003CCreateToyItem_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.point = point;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateToyItem_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateToyItem_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

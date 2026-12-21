@@ -1322,6 +1322,7 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 		{
 			string skillTexturePath = item.GetSkillTexturePath();
 			string skillIconName = item.GetSkillIconName();
+			bool flag = item.IsEnable();
 			if (tagExist)
 			{
 				item.RefreshSkillTexturePathBySkillIconTag(tagId);
@@ -1330,6 +1331,7 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 			{
 				item.RefreshSkillTexturePath();
 			}
+			item.RefreshIsEnable();
 			if (IsCurEntity)
 			{
 				string skillTexturePath2 = item.GetSkillTexturePath();
@@ -1337,6 +1339,11 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 				if (skillTexturePath != skillTexturePath2 || skillIconName != skillIconName2)
 				{
 					SkillIconChanged.Add(item);
+					EnableNextTick();
+				}
+				if (flag != item.IsEnable())
+				{
+					EnableChanged.Add(item);
 					EnableNextTick();
 				}
 			}
@@ -1726,36 +1733,54 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 	public void RefreshSkillButtonExplorePhantomSkillId(ESkillButtonType buttonType)
 	{
 		SkillButtonData skillButtonDataByButton = GetSkillButtonDataByButton(buttonType);
-		if (skillButtonDataByButton != null)
+		if (skillButtonDataByButton == null)
 		{
-			int? num = skillButtonDataByButton.GetSkillId();
-			skillButtonDataByButton.RefreshSkillId();
-			skillButtonDataByButton.RefreshSkillTexturePath();
-			skillButtonDataByButton.RefreshIsEnable();
-			if (!IsCurEntity)
-			{
-				skillButtonDataByButton.SetExploreSkillChange(isExploreSkillChange: false);
-			}
-			else if (num != skillButtonDataByButton.GetSkillId())
-			{
-				SkillIdChanged.Add(skillButtonDataByButton);
-				EnableNextTick();
-			}
+			return;
+		}
+		int? num = skillButtonDataByButton.GetSkillId();
+		bool flag = skillButtonDataByButton.IsEnable();
+		skillButtonDataByButton.RefreshSkillId();
+		skillButtonDataByButton.RefreshSkillTexturePath();
+		skillButtonDataByButton.RefreshIsEnable();
+		if (!IsCurEntity)
+		{
+			skillButtonDataByButton.SetExploreSkillChange(isExploreSkillChange: false);
+			return;
+		}
+		if (num != skillButtonDataByButton.GetSkillId())
+		{
+			SkillIdChanged.Add(skillButtonDataByButton);
+			EnableNextTick();
+		}
+		if (flag != skillButtonDataByButton.IsEnable())
+		{
+			EnableChanged.Add(skillButtonDataByButton);
+			EnableNextTick();
 		}
 	}
 
 	public void RefreshSkillIdByButtonType(ESkillButtonType buttonType)
 	{
 		SkillButtonData skillButtonDataByButton = GetSkillButtonDataByButton(buttonType);
-		if (skillButtonDataByButton != null)
+		if (skillButtonDataByButton == null)
 		{
-			int? num = skillButtonDataByButton.GetSkillId();
-			skillButtonDataByButton.RefreshSkillId();
-			skillButtonDataByButton.RefreshSkillTexturePath();
-			skillButtonDataByButton.RefreshIsEnable();
-			if (IsCurEntity && num != skillButtonDataByButton.GetSkillId())
+			return;
+		}
+		int? num = skillButtonDataByButton.GetSkillId();
+		bool flag = skillButtonDataByButton.IsEnable();
+		skillButtonDataByButton.RefreshSkillId();
+		skillButtonDataByButton.RefreshSkillTexturePath();
+		skillButtonDataByButton.RefreshIsEnable();
+		if (IsCurEntity)
+		{
+			if (num != skillButtonDataByButton.GetSkillId())
 			{
 				SkillIdChanged.Add(skillButtonDataByButton);
+				EnableNextTick();
+			}
+			if (flag != skillButtonDataByButton.IsEnable())
+			{
+				EnableChanged.Add(skillButtonDataByButton);
 				EnableNextTick();
 			}
 		}
@@ -1875,13 +1900,24 @@ public class SkillButtonEntityData : SkillButtonEntityDataBase
 	public void RefreshSkillTexturePath(ESkillButtonType buttonType)
 	{
 		SkillButtonData skillButtonDataByButton = GetSkillButtonDataByButton(buttonType);
-		if (skillButtonDataByButton != null)
+		if (skillButtonDataByButton == null)
 		{
-			string skillTexturePath = skillButtonDataByButton.GetSkillTexturePath();
-			skillButtonDataByButton.RefreshSkillTexturePath();
-			if (IsCurEntity && skillTexturePath != skillButtonDataByButton.GetSkillTexturePath())
+			return;
+		}
+		string skillTexturePath = skillButtonDataByButton.GetSkillTexturePath();
+		bool flag = skillButtonDataByButton.IsEnable();
+		skillButtonDataByButton.RefreshSkillTexturePath();
+		skillButtonDataByButton.RefreshIsEnable();
+		if (IsCurEntity)
+		{
+			if (skillTexturePath != skillButtonDataByButton.GetSkillTexturePath())
 			{
 				SkillIconChanged.Add(skillButtonDataByButton);
+				EnableNextTick();
+			}
+			if (flag != skillButtonDataByButton.IsEnable())
+			{
+				EnableChanged.Add(skillButtonDataByButton);
 				EnableNextTick();
 			}
 		}

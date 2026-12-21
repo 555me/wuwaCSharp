@@ -448,6 +448,19 @@ public struct Area : IFlatbufferObject
 		}
 	}
 
+	public bool IsRealTimeLoadEntity
+	{
+		get
+		{
+			int num = __p.__offset(70);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();

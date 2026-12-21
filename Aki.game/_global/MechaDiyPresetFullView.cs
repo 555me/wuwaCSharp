@@ -209,9 +209,9 @@ public class MechaDiyPresetFullView : MechaDiyPresetViewBase
 
 	private const float RECOMMENDED_PRESET_GAP = -265f;
 
-	private const float APPLY_RESPONSE_TIMEOUT = 5f;
+	private const float APPLY_RESPONSE_TIMEOUT_MS = 5000f;
 
-	private const float APPLY_FINALIZE_TIMEOUT = 5f;
+	private const float APPLY_FINALIZE_TIMEOUT_MS = 5000f;
 
 	private EApplyState ApplyState;
 
@@ -418,7 +418,7 @@ public class MechaDiyPresetFullView : MechaDiyPresetViewBase
 		}
 		ApplyState = EApplyState.WaitingResponse;
 		ApplyModelId = modelId;
-		StartApplyTimeout(5f);
+		StartApplyTimeout(5000f);
 		SetRequesting(requesting: true);
 		RefreshCurrentActionButtonState();
 		MechaSystemController.Instance.RequestApplyPreset(officialPresetId, playerPresetId, (bool success, IReadOnlyList<int>? _) =>
@@ -442,7 +442,7 @@ public class MechaDiyPresetFullView : MechaDiyPresetViewBase
 					else
 					{
 						ApplyState = EApplyState.WaitingEquipped;
-						StartApplyTimeout(5f);
+						StartApplyTimeout(5000f);
 					}
 				}
 			}
@@ -700,7 +700,7 @@ public class MechaDiyPresetFullView : MechaDiyPresetViewBase
 		StopApplyTimeout();
 	}
 
-	private void StartApplyTimeout(float seconds)
+	private void StartApplyTimeout(float intervalMs)
 	{
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Expected Obj, but got Unknown
@@ -708,7 +708,7 @@ public class MechaDiyPresetFullView : MechaDiyPresetViewBase
 		ApplyTimeoutTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 		{
 			OnApplyTimeout();
-		}), seconds, (Stat)null, (string)null, true, 1f);
+		}), intervalMs, (Stat)null, (string)null, true, 1f);
 	}
 
 	private void StopApplyTimeout()

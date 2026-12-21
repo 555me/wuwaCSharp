@@ -17,6 +17,8 @@ internal sealed class SceneCharacterWaterBubbleEffect
 
 	private const int WATER_SURFACE_QUERY_INTERVAL_FRAMES = 3;
 
+	private const double MAX_WATER_HIT_XY_DISTANCE = 100.0;
+
 	private readonly EffectParameterNiagara WaterSurfaceParameters = new EffectParameterNiagara();
 
 	private double WaterSurfaceWorldZ;
@@ -91,15 +93,25 @@ internal sealed class SceneCharacterWaterBubbleEffect
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
 		if (forceRefresh || WaterSurfaceQueryFramesRemaining <= 0)
 		{
 			FVectorDouble point = ((AActor)owner).D_K2_GetActorLocation();
@@ -108,6 +120,22 @@ internal sealed class SceneCharacterWaterBubbleEffect
 			if (double.IsFinite(point.X) && double.IsFinite(point.Y) && double.IsFinite(point.Z) && WaterUtils.TryGetWaterDepth(in point, out var waterDepth) && float.IsFinite(waterDepth))
 			{
 				WaterSurfaceWorldZ = point.Z + (double)waterDepth;
+				UActorComponent componentByClass = ((AActor)owner).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UKuroEnviInteractionComponent.StaticClass()));
+				UKuroEnviInteractionComponent val = (UKuroEnviInteractionComponent)(object)((componentByClass is UKuroEnviInteractionComponent) ? componentByClass : null);
+				if (val != null && val.bUpdateWaterEID)
+				{
+					FKuroEnviInteractionData enviInteractionData = val.GetEnviInteractionData();
+					if (enviInteractionData != null && enviInteractionData.bTraceWater)
+					{
+						FVector hitWaterLocationWithOffset = enviInteractionData.HitWaterLocationWithOffset;
+						double num = (double)hitWaterLocationWithOffset.X - point.X;
+						double num2 = (double)hitWaterLocationWithOffset.Y - point.Y;
+						if (float.IsFinite(hitWaterLocationWithOffset.Z) && num * num + num2 * num2 <= 10000.0)
+						{
+							WaterSurfaceWorldZ = hitWaterLocationWithOffset.Z;
+						}
+					}
+				}
 				WaterSurfaceValid = double.IsFinite(WaterSurfaceWorldZ);
 			}
 			WaterSurfaceQueryFramesRemaining = 2;
@@ -116,12 +144,12 @@ internal sealed class SceneCharacterWaterBubbleEffect
 		{
 			WaterSurfaceQueryFramesRemaining--;
 		}
-		float num = 0f;
+		float num3 = 0f;
 		bool flag = WaterSurfaceValid;
 		if (flag)
 		{
-			num = UKismetMathLibrary.WD_WorldToLocal((UObject)(object)owner, new FVectorDouble(0.0, 0.0, WaterSurfaceWorldZ)).Z;
-			flag = float.IsFinite(num);
+			num3 = UKismetMathLibrary.WD_WorldToLocal((UObject)(object)owner, new FVectorDouble(0.0, 0.0, WaterSurfaceWorldZ)).Z;
+			flag = float.IsFinite(num3);
 		}
 		List<(FName, float)> list = WaterSurfaceParameters.UserParameterFloat;
 		if (list == null)
@@ -133,7 +161,7 @@ internal sealed class SceneCharacterWaterBubbleEffect
 			};
 			WaterSurfaceParameters.UserParameterFloat = list;
 		}
-		list[0] = (list[0].Item1, flag ? num : 0f);
+		list[0] = (list[0].Item1, flag ? num3 : 0f);
 		list[1] = (list[1].Item1, flag ? 1f : 0f);
 		EffectSystem.Instance.SetEffectParameterNiagara(handle, WaterSurfaceParameters);
 	}

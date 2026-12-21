@@ -11,7 +11,7 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadComponentAsync_003Ed__32 : IAsyncStateMachine
+	private struct _003CLoadComponentAsync_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -45,7 +45,7 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<T>, _003CLoadComponentAsync_003Ed__32>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<T>, _003CLoadComponentAsync_003Ed__33>(ref val, ref this);
 						return;
 					}
 				}
@@ -88,7 +88,7 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadComponentAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003CPreloadComponentAsync_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -121,7 +121,7 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<T>, _003CPreloadComponentAsync_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<T>, _003CPreloadComponentAsync_003Ed__32>(ref val, ref this);
 						return;
 					}
 				}
@@ -166,6 +166,8 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 
 	protected T? ComponentInternal;
 
+	private bool _isDisposed;
+
 	protected bool Visible { get; private set; }
 
 	protected bool VisibleDirty { get; private set; }
@@ -197,7 +199,11 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 
 	private bool CanExecuteComponentLogic()
 	{
-		return Context.CanExecuteComponentLogic();
+		if (!_isDisposed)
+		{
+			return Context.CanExecuteComponentLogic();
+		}
+		return false;
 	}
 
 	public void Update()
@@ -241,6 +247,7 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 
 	public void Dispose()
 	{
+		_isDisposed = true;
 		OnDispose();
 	}
 
@@ -265,31 +272,31 @@ public abstract class MarkItemComponentHandle<T>(IMarkItemComponentContext conte
 	{
 	}
 
-	[AsyncStateMachine(typeof(MarkItemComponentHandle<>._003CPreloadComponentAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(MarkItemComponentHandle<>._003CPreloadComponentAsync_003Ed__32))]
 	protected virtual UniTask PreloadComponentAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadComponentAsync_003Ed__31 obj = default;
+		_003CPreloadComponentAsync_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadComponentAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadComponentAsync_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(MarkItemComponentHandle<>._003CLoadComponentAsync_003Ed__32))]
+	[AsyncStateMachine(typeof(MarkItemComponentHandle<>._003CLoadComponentAsync_003Ed__33))]
 	protected virtual UniTask<T> LoadComponentAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadComponentAsync_003Ed__32 obj = default;
+		_003CLoadComponentAsync_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<T>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadComponentAsync_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadComponentAsync_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

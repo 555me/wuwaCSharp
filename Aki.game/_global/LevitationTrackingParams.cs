@@ -29,13 +29,13 @@ internal sealed class LevitationTrackingParams
 
 	public readonly Vector Facing = Vector.Create();
 
-	public EMovementMode PreviousMovementMode;
+	public SetMovementModeInfo? PreviousMovementMode;
 
-	public byte PreviousCustomMovementMode;
+	public (UAnimInstance Anim, ERootMotionMode Mode)? PreviousRootMotion;
+
+	public bool HadChangeMovementModeInAnimNotifyStateActive;
 
 	public bool IsPitchTagHeld;
 
 	public bool IsOverrideHeld;
-
-	public bool IsMovementModeHeld;
 }

@@ -23,6 +23,8 @@ public class ActivityMechaSyncData : ActivityBaseData
 
 	private readonly List<MechaSyncLevelInfo> LevelInfos = new List<MechaSyncLevelInfo>();
 
+	private TimerHandle? UnlockRedDotTimer;
+
 	public List<long> CurrentMechaLinkBurstBuffs = new List<long>();
 
 	public List<long> CurrentRoleLinkBurstBuffs = new List<long>();
@@ -38,11 +40,23 @@ public class ActivityMechaSyncData : ActivityBaseData
 	protected override void OnInit(ActivityData data)
 	{
 		InitActivityInfo(data);
+		ScheduleNextUnlockRedDotTimer();
 	}
 
 	protected override void PhraseEx(ActivityData data)
 	{
 		MergeActivityInfo(data);
+		ScheduleNextUnlockRedDotTimer();
+	}
+
+	protected override void OnActivityClose()
+	{
+		StopUnlockRedDotTimer();
+	}
+
+	protected override void OnRemoveEvents()
+	{
+		StopUnlockRedDotTimer();
 	}
 
 	private void InitActivityInfo(ActivityData data)
@@ -323,8 +337,54 @@ public class ActivityMechaSyncData : ActivityBaseData
 	public void UpdateLevelInfos(IReadOnlyList<MechaSyncLevelInfo> levelInfos)
 	{
 		MergeLevelInfos(levelInfos);
+		ScheduleNextUnlockRedDotTimer();
 		EventSystem.Instance.Emit(EEventName.MechaSyncLevelInfoUpdate);
 		EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, Id);
+	}
+
+	private void ScheduleNextUnlockRedDotTimer()
+	{
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Expected Obj, but got Unknown
+		StopUnlockRedDotTimer();
+		if (!CheckIfInOpenTime() || !IsUnLock() || IsHiddenByConfig())
+		{
+			return;
+		}
+		double serverTimeStamp = TimeUtil.Instance.GetServerTimeStamp();
+		double num = double.MaxValue;
+		foreach (MechaSyncLevelInfo levelInfo in LevelInfos)
+		{
+			if (!MechaSyncUtil.IsLevelPassed(levelInfo) && (int)levelInfo.State != 0)
+			{
+				double num2 = (double)levelInfo.UnlockTime - serverTimeStamp;
+				if (num2 > 0.0 && num2 < num)
+				{
+					num = num2;
+				}
+			}
+		}
+		if (num != double.MaxValue)
+		{
+			UnlockRedDotTimer = TimerSystem.RealTimeInstance.EmitOnTime((TTimerAction)OnUnlockRedDotTimer, TimerSystem.RealTimeInstance.Now + num + 20.0, (Stat)null, "MechaSyncLevelUnlockRedDot", false, 1f);
+		}
+	}
+
+	private void OnUnlockRedDotTimer(float _)
+	{
+		UnlockRedDotTimer = null;
+		EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, Id);
+		ScheduleNextUnlockRedDotTimer();
+	}
+
+	private void StopUnlockRedDotTimer()
+	{
+		if (UnlockRedDotTimer != null)
+		{
+			TimerSystem.RealTimeInstance.Remove(UnlockRedDotTimer);
+			UnlockRedDotTimer = null;
+		}
 	}
 
 	public void OnTaskInfoUpdateNotify(MechaSyncTaskInfoUpdateNotify notify)

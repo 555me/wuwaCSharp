@@ -1123,12 +1123,12 @@ public class FlowActionSetPlotMode : FlowActionBase
 
 	protected override void OnExecute()
 	{
-		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0292: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0275: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0282: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029d: Unknown result type (might be due to invalid IL or missing references)
 		DelayBlendInDialogueCamera = Context.HasAdjustCamera;
 		ActionParams val = ActionInfo.Params;
 		SetPlotMode val2 = (SetPlotMode)(object)((val is SetPlotMode) ? val : null);
@@ -1137,7 +1137,7 @@ public class FlowActionSetPlotMode : FlowActionBase
 			Context.TalkHistory.Clear();
 		}
 		PlotModel.Instance.PlotConfig.SetMode(val2);
-		PlotModel.Instance.ApplyPlotConfig(DelayBlendInDialogueCamera);
+		PlotModel.Instance.ApplyPlotConfig(DelayBlendInDialogueCamera, Context.SeamlessPlot);
 		NeedFade = val2.FastFadeIn;
 		Context.IsWaitRenderData = val2.NoUiEnterAnimation != true && !Context.SeamlessPlot;
 		SequenceModel.Instance.SkipUiWaiting = Context.SeamlessPlot;
@@ -1322,7 +1322,7 @@ public class FlowActionSetPlotMode : FlowActionBase
 		ActionParams val = ActionInfo.Params;
 		SetPlotMode val2 = (SetPlotMode)(object)((val is SetPlotMode) ? val : null);
 		PlotModel.Instance.PlotConfig.SetMode(val2);
-		PlotModel.Instance.ApplyPlotConfig(DelayBlendInDialogueCamera);
+		PlotModel.Instance.ApplyPlotConfig(DelayBlendInDialogueCamera, Context?.SeamlessPlot ?? false);
 		PlotModel.Instance.IsFadeIn = val2.FastFadeIn != null;
 		FinishExecute(isSuccess: true);
 	}

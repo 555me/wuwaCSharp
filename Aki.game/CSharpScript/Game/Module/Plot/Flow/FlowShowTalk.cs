@@ -9,6 +9,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Gamepad;
 using CSharpScript.Game.Module.LevelLoading;
 using CSharpScript.Game.Module.Plot.PlotView;
+using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -1007,38 +1008,61 @@ public class FlowShowTalk
 
 	public void Start(ShowTalk inShowTalk, FlowContext context)
 	{
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Invalid comparison between Unknown and I4
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Invalid comparison between Unknown and I4
 		CurShowTalk = inShowTalk;
 		Context = context;
 		CurTalkItemIndex = -1;
 		Level = PlotModel.Instance.PlotConfig.PlotLevel;
 		PlotModel.Instance.ResetOptionReadState(inShowTalk);
-		List<ITalkItem> list = ((inShowTalk != null) ? inShowTalk.TalkItems : null);
-		ITalkItem val = ((list != null && list.Count > 0) ? list[0] : null);
+		ShowTalk val = inShowTalk;
+		List<ITalkItem> list = ((val != null) ? val.TalkItems : null);
+		ITalkItem val2 = ((list != null && list.Count > 0) ? list[0] : null);
 		if (Level == EPlotLevel.LevelC)
 		{
-			if (val != null)
+			if (val2 != null)
 			{
-				ITalkBackground backgroundConfig = val.BackgroundConfig;
+				ITalkBackground backgroundConfig = val2.BackgroundConfig;
 				if (backgroundConfig != null)
 				{
 					_ = backgroundConfig.Type;
 					if (0 == 0)
 					{
-						goto IL_0117;
+						goto IL_015a;
 					}
 				}
 			}
-			if (val == null || (int)val.Type.GetValueOrDefault() != 2)
+			if (val2 == null || (int)val2.Type.GetValueOrDefault() != 2)
 			{
 				LevelLoadingController.Instance.CloseLoading(ELoadingReason.Common, $"FlowShowTalk_{context.FlowListName}_{context.FlowId}_{context.FlowStateId}", null, 0f);
 			}
 		}
-		goto IL_0117;
-		IL_0117:
-		PlotController.Instance.PlotViewManager.EmitPlotStartShowTalk(CurShowTalk);
+		goto IL_015a;
+		IL_015a:
+		PlotViewManager plotViewManager = PlotController.Instance.PlotViewManager;
+		long flowIncId = context.FlowIncId;
+		if (Level != EPlotLevel.LevelE && !context.IsBackground)
+		{
+			EUiViewName? plotViewName = PlotModel.Instance.PlotConfig.PlotViewName;
+			if (plotViewName.HasValue)
+			{
+				EUiViewName valueOrDefault = plotViewName.GetValueOrDefault();
+				if (plotViewManager.TryWaitForQueuedViewAfterClose(valueOrDefault, flowIncId, (bool result) =>
+				{
+					if (result && Context == context && context.FlowIncId == flowIncId && FlowController.Instance.GetCurrentContext() == context && !context.IsBackground && CurShowTalk == inShowTalk && CurTalkItemIndex == -1)
+					{
+						plotViewManager.EmitPlotStartShowTalk(inShowTalk);
+						NextShowTalkItem();
+					}
+				}))
+				{
+					PlotModel.Instance.CurShowTalk = inShowTalk;
+					return;
+				}
+			}
+		}
+		plotViewManager.EmitPlotStartShowTalk(CurShowTalk);
 		PlotModel.Instance.CurShowTalk = inShowTalk;
 		if (Level == EPlotLevel.LevelE || Context.IsBackground)
 		{

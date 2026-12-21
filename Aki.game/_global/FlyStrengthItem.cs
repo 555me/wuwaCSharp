@@ -513,14 +513,17 @@ public class FlyStrengthItem : StrengthItemBase
 
 	private void UpdateTailProgress()
 	{
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		UUISprite? sprite = GetSprite(0);
-		UUIItem item = GetItem(5);
-		sprite.SetFillAmount(TailStrengthCurrentValue / MaxStrengthCurrentValue);
-		float num = 360f * (StrengthCurrentValue / MaxStrengthCurrentValue);
-		FRotator val = new FRotator(0f, num, 0f);
-		item.SetUIRelativeRotation(ref val);
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		if (!(MaxStrengthCurrentValue <= 0f))
+		{
+			UUISprite? sprite = GetSprite(0);
+			UUIItem item = GetItem(5);
+			sprite.SetFillAmount(TailStrengthCurrentValue / MaxStrengthCurrentValue);
+			float num = 360f * (StrengthCurrentValue / MaxStrengthCurrentValue);
+			FRotator val = new FRotator(0f, num, 0f);
+			item.SetUIRelativeRotation(ref val);
+		}
 	}
 
 	protected void RefreshLockState()

@@ -82,7 +82,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseChildView_003Ed__169 : IAsyncStateMachine
+	private struct _003CCloseChildView_003Ed__171 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -123,7 +123,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseChildView_003Ed__169>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseChildView_003Ed__171>(ref val, ref this);
 						return;
 					}
 					goto IL_0072;
@@ -166,7 +166,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDoOnPlotViewBgFadeBlackScreen_003Ed__144 : IAsyncStateMachine
+	private struct _003CDoOnPlotViewBgFadeBlackScreen_003Ed__146 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -224,7 +224,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadeBlackScreen_003Ed__144>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadeBlackScreen_003Ed__146>(ref val, ref this);
 							return;
 						}
 						goto IL_0089;
@@ -235,7 +235,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadeBlackScreen_003Ed__144>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadeBlackScreen_003Ed__146>(ref val, ref this);
 						return;
 					}
 				}
@@ -282,7 +282,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDoOnPlotViewBgFadePhoto_003Ed__142 : IAsyncStateMachine
+	private struct _003CDoOnPlotViewBgFadePhoto_003Ed__144 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -359,7 +359,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__142>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__144>(ref val, ref this);
 							return;
 						}
 						goto IL_00b6;
@@ -372,7 +372,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__142>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__144>(ref val, ref this);
 							return;
 						}
 						goto IL_01ab;
@@ -383,7 +383,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__142>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__144>(ref val, ref this);
 						return;
 					}
 					break;
@@ -428,7 +428,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__142>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoOnPlotViewBgFadePhoto_003Ed__144>(ref val, ref this);
 						return;
 					}
 					goto IL_0121;
@@ -467,7 +467,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeInBgBlackScreen_003Ed__164 : IAsyncStateMachine
+	private struct _003CFadeInBgBlackScreen_003Ed__166 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -510,7 +510,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgBlackScreen_003Ed__164>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgBlackScreen_003Ed__166>(ref val, ref this);
 						return;
 					}
 				}
@@ -553,7 +553,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeInBgPhoto_003Ed__155 : IAsyncStateMachine
+	private struct _003CFadeInBgPhoto_003Ed__157 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -642,7 +642,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhoto_003Ed__155>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhoto_003Ed__157>(ref val, ref this);
 						return;
 					}
 				}
@@ -685,7 +685,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeInBgPhotoMiddle_003Ed__157 : IAsyncStateMachine
+	private struct _003CFadeInBgPhotoMiddle_003Ed__159 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -755,7 +755,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhotoMiddle_003Ed__157>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeInBgPhotoMiddle_003Ed__159>(ref val, ref this);
 						return;
 					}
 				}
@@ -798,7 +798,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeOutBgBlackScreen_003Ed__165 : IAsyncStateMachine
+	private struct _003CFadeOutBgBlackScreen_003Ed__167 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -841,7 +841,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgBlackScreen_003Ed__165>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgBlackScreen_003Ed__167>(ref val, ref this);
 						return;
 					}
 				}
@@ -884,7 +884,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeOutBgPhoto_003Ed__156 : IAsyncStateMachine
+	private struct _003CFadeOutBgPhoto_003Ed__158 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -927,7 +927,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhoto_003Ed__156>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhoto_003Ed__158>(ref val, ref this);
 						return;
 					}
 				}
@@ -970,7 +970,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFadeOutBgPhotoMiddle_003Ed__158 : IAsyncStateMachine
+	private struct _003CFadeOutBgPhotoMiddle_003Ed__160 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1013,7 +1013,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhotoMiddle_003Ed__158>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CFadeOutBgPhotoMiddle_003Ed__160>(ref val, ref this);
 						return;
 					}
 				}
@@ -1251,7 +1251,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenChildView_003Ed__168 : IAsyncStateMachine
+	private struct _003COpenChildView_003Ed__170 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1378,7 +1378,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenChildView_003Ed__168>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenChildView_003Ed__170>(ref val, ref this);
 						return;
 					}
 					goto IL_01aa;
@@ -1397,7 +1397,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenChildView_003Ed__168>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenChildView_003Ed__170>(ref val, ref this);
 						return;
 					}
 					goto IL_022e;
@@ -1890,6 +1890,13 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__70>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnBeforeShow()
+	{
+		RefreshButtonsByPlotConfig();
+		RestorePlotButtonsVisibility();
+		UpdatePlotTextOffset();
 	}
 
 	protected override void OnAfterShow()
@@ -2402,16 +2409,24 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 
 	private void UpdateByPlotConfig()
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		SkipComp.EnableSkipButton(enable: false);
-		PlotConfig plotConfig = PlotModel.Instance.PlotConfig;
 		ClearOptions();
-		bool canPause = plotConfig.CanPause;
+		RefreshButtonsByPlotConfig();
+		IsShowBlackBg = true;
+		((UUIItem)GetSprite(9)).SetUIActive(IsShowBlackBg);
+		RestorePlotButtonsVisibility();
+		UpdatePlotTextOffset();
+	}
+
+	private void RefreshButtonsByPlotConfig()
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		bool canPause = PlotModel.Instance.PlotConfig.CanPause;
 		UUIItem val = ((ULGUIBehaviour)GetButton(0)).RootUIComp.Get();
 		if (val != null)
 		{
@@ -2425,10 +2440,6 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 			val2.SetUIActive(true);
 		}
 		UpdateAutoPlayButton();
-		IsShowBlackBg = true;
-		((UUIItem)GetSprite(9)).SetUIActive(IsShowBlackBg);
-		RestorePlotButtonsVisibility();
-		UpdatePlotTextOffset();
 	}
 
 	private void UpdateSeqSubtitle(ITalkItem inPlotSubtitleInfo)
@@ -3047,13 +3058,13 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		DoOnPlotViewBgFadePhoto(isFadeIn, isFull, path, callback);
 	}
 
-	[AsyncStateMachine(typeof(_003CDoOnPlotViewBgFadePhoto_003Ed__142))]
+	[AsyncStateMachine(typeof(_003CDoOnPlotViewBgFadePhoto_003Ed__144))]
 	private UniTask DoOnPlotViewBgFadePhoto(bool isFadeIn, bool isFull, string? path, Action? callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CDoOnPlotViewBgFadePhoto_003Ed__142 obj = default;
+		_003CDoOnPlotViewBgFadePhoto_003Ed__144 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isFadeIn = isFadeIn;
@@ -3061,7 +3072,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		obj.path = path;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDoOnPlotViewBgFadePhoto_003Ed__142>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDoOnPlotViewBgFadePhoto_003Ed__144>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3071,19 +3082,19 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		DoOnPlotViewBgFadeBlackScreen(isFadeIn, callback);
 	}
 
-	[AsyncStateMachine(typeof(_003CDoOnPlotViewBgFadeBlackScreen_003Ed__144))]
+	[AsyncStateMachine(typeof(_003CDoOnPlotViewBgFadeBlackScreen_003Ed__146))]
 	private UniTask DoOnPlotViewBgFadeBlackScreen(bool isFadeIn, Action? callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CDoOnPlotViewBgFadeBlackScreen_003Ed__144 obj = default;
+		_003CDoOnPlotViewBgFadeBlackScreen_003Ed__146 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isFadeIn = isFadeIn;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDoOnPlotViewBgFadeBlackScreen_003Ed__144>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDoOnPlotViewBgFadeBlackScreen_003Ed__146>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3289,65 +3300,65 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeInBgPhoto_003Ed__155))]
+	[AsyncStateMachine(typeof(_003CFadeInBgPhoto_003Ed__157))]
 	public UniTask FadeInBgPhoto(string? path = null, Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeInBgPhoto_003Ed__155 obj = default;
+		_003CFadeInBgPhoto_003Ed__157 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeInBgPhoto_003Ed__155>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeInBgPhoto_003Ed__157>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeOutBgPhoto_003Ed__156))]
+	[AsyncStateMachine(typeof(_003CFadeOutBgPhoto_003Ed__158))]
 	public UniTask FadeOutBgPhoto(Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeOutBgPhoto_003Ed__156 obj = default;
+		_003CFadeOutBgPhoto_003Ed__158 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeOutBgPhoto_003Ed__156>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeOutBgPhoto_003Ed__158>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeInBgPhotoMiddle_003Ed__157))]
+	[AsyncStateMachine(typeof(_003CFadeInBgPhotoMiddle_003Ed__159))]
 	public UniTask FadeInBgPhotoMiddle(string? path = null, Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeInBgPhotoMiddle_003Ed__157 obj = default;
+		_003CFadeInBgPhotoMiddle_003Ed__159 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeInBgPhotoMiddle_003Ed__157>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeInBgPhotoMiddle_003Ed__159>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeOutBgPhotoMiddle_003Ed__158))]
+	[AsyncStateMachine(typeof(_003CFadeOutBgPhotoMiddle_003Ed__160))]
 	public UniTask FadeOutBgPhotoMiddle(Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeOutBgPhotoMiddle_003Ed__158 obj = default;
+		_003CFadeOutBgPhotoMiddle_003Ed__160 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeOutBgPhotoMiddle_003Ed__158>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeOutBgPhotoMiddle_003Ed__160>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3420,63 +3431,63 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeInBgBlackScreen_003Ed__164))]
+	[AsyncStateMachine(typeof(_003CFadeInBgBlackScreen_003Ed__166))]
 	public UniTask FadeInBgBlackScreen(Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeInBgBlackScreen_003Ed__164 obj = default;
+		_003CFadeInBgBlackScreen_003Ed__166 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeInBgBlackScreen_003Ed__164>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeInBgBlackScreen_003Ed__166>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CFadeOutBgBlackScreen_003Ed__165))]
+	[AsyncStateMachine(typeof(_003CFadeOutBgBlackScreen_003Ed__167))]
 	public UniTask FadeOutBgBlackScreen(Action? callback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFadeOutBgBlackScreen_003Ed__165 obj = default;
+		_003CFadeOutBgBlackScreen_003Ed__167 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFadeOutBgBlackScreen_003Ed__165>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFadeOutBgBlackScreen_003Ed__167>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenChildView_003Ed__168))]
+	[AsyncStateMachine(typeof(_003COpenChildView_003Ed__170))]
 	public UniTask OpenChildView(int id, bool isLoop)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenChildView_003Ed__168 obj = default;
+		_003COpenChildView_003Ed__170 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.id = id;
 		obj.isLoop = isLoop;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenChildView_003Ed__168>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenChildView_003Ed__170>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseChildView_003Ed__169))]
+	[AsyncStateMachine(typeof(_003CCloseChildView_003Ed__171))]
 	public UniTask CloseChildView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseChildView_003Ed__169 obj = default;
+		_003CCloseChildView_003Ed__171 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseChildView_003Ed__169>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseChildView_003Ed__171>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

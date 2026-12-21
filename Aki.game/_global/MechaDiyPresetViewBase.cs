@@ -1670,7 +1670,7 @@ public abstract class MechaDiyPresetViewBase : UiPanelBase
 		GetItem(13).SetUIActive(true);
 		GetItem(6).SetUIActive(!flag);
 		string localTextNew = ConfigMultiTextLang.GetLocalTextNew("Mecha_DIYTemplate_List_Count_Name", (string)null);
-		GetText(4).SetText($"{localTextNew}{presetPlans.Count}/{CustomPresetData.PresetPlansMaxCount}", true);
+		GetText(4).SetText($"{localTextNew} {presetPlans.Count}/{CustomPresetData.PresetPlansMaxCount}", true);
 		switch (CustomSelection)
 		{
 		case EMechaDiyCustomPresetSelection.CurrentAssembly:

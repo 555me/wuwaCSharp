@@ -56,6 +56,8 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.CheckClientUseSkill => "CheckClientUseSkill", 
 			ELevelGeneralCondition.CheckClientUseVisionSkill => "CheckClientUseVisionSkill", 
 			ELevelGeneralCondition.CheckBattleRole => "CheckBattleRole", 
+			ELevelGeneralCondition.OnQteStart => "OnQteStart", 
+			ELevelGeneralCondition.CheckInQte => "CheckInQte", 
 			ELevelGeneralCondition.CheckEquippedPhantom => "CheckEquippedPhantom", 
 			ELevelGeneralCondition.CheckEnemyBuff => "CheckEnemyBuff", 
 			ELevelGeneralCondition.CheckEnemyTag => "CheckEnemyTag", 
@@ -469,6 +471,12 @@ public static class ELevelGeneralConditionExtensions
 			return true;
 		case "CheckBattleRole":
 			value = ELevelGeneralCondition.CheckBattleRole;
+			return true;
+		case "OnQteStart":
+			value = ELevelGeneralCondition.OnQteStart;
+			return true;
+		case "CheckInQte":
+			value = ELevelGeneralCondition.CheckInQte;
 			return true;
 		case "CheckEquippedPhantom":
 			value = ELevelGeneralCondition.CheckEquippedPhantom;
@@ -1222,44 +1230,44 @@ public static class ELevelGeneralConditionExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[296]
+		return new string[298]
 		{
 			"DistanceLess", "SelfTagCheck", "ItemCheck", "CheckItemWithOperator", "CheckDis", "TargetTagCheck", "CheckOnTrap", "CheckDirection", "QuestState", "CheckStrikeInfo",
 			"CheckLevel", "CheckLevelOp", "CheckGuideStatus", "CheckCharacterTag", "CheckCharacterTagByEvent", "CheckCharacterTagNotByEvent", "CheckCharacterVehicleTagByEvent", "CheckCharacterVehicleTagNotByEvent", "DragonPoolState", "SceneStepState",
 			"CheckTeleportStatus", "RoleLevel", "CheckRoleLevel", "CheckRoleOwned", "RoleBreach", "SelfGameplayTagCheck", "CheckInTodTimeSpan", "CheckEntityCommonTag", "IsPlayer", "CheckEntityConfigId",
 			"CheckSelfEntityCommonTag", "CheckInstanceEntranceUnlockStatus", "CheckOriginWorldLevel", "CheckCurWorldLevel", "CheckCurWorldLevelOp", "StartShootTarget", "CheckInstanceState", "CheckInstanceMatchAble", "MoveStateCheck", "LevelConditionCheckBuff",
-			"CheckUIState", "CheckUIOpen", "CheckUIOpenDone", "CheckUIShowDone", "CheckInputAction", "CheckClientUseSkill", "CheckClientUseVisionSkill", "CheckBattleRole", "CheckEquippedPhantom", "CheckEnemyBuff",
-			"CheckEnemyTag", "CheckSkillPoint", "CheckExploreSkill", "CheckFightEnergyBar", "CheckFightEnergyBall", "FunctionUnlock", "GetNewItem", "HarmonyQte", "GetWhichRole", "HpLowerThan",
-			"FightWithMonster", "PawnInRange", "SlotOfCurrentRole", "PhantomTargetLevel", "CheckClientQuest", "CheckClientQuestNode", "PhantomMaxLevel", "RoleTargetLevel", "RoleSkillTargetLevel", "BattleRoleIsNot",
-			"BattleRoleWeaponType", "FormationAnyRoleDead", "ComboTeachingState", "OnViewClose", "OnPlayerUseSkill", "OnSkillButtonDataRefresh", "FinishGuideStepByEvent", "PlayerRevive", "CheckTeamRoleCouldLevelUp", "CheckTeamWeaponCouldLevelUp",
-			"ClientCalabashLevel", "TeamRoleLevel", "TeamWeaponLevel", "TeamCouldEquipPhantom", "CheckAnyPhantomCouldUpdate", "CheckAnyRoleFullPhantom", "CheckRolePhantomNum", "CheckItemCountByType", "CheckRouletteEquipItemId", "CheckVisionIntensifyTabOpen",
-			"CheckAccountSettingOpen", "CheckOnTreasureBoxOpen", "CheckWeaponCount", "CheckOnCostInsufficient", "CheckRangeByPbDataId", "CheckDungeonId", "CheckRogueTerm", "CheckTeleportTypeUnlock", "CheckTypeItemPickUp", "CheckDungeonFinished",
-			"CheckRogueCanUnlockSkill", "CheckPositionRolePhantomSkillEquip", "CheckHasFirstPhantomAtPosition", "CheckWorldMapSecondaryUiOpened", "CheckHasUnlockAffixInBossRush", "OnChangeBossRushBuff", "RoguelikeHasSelectEntryAndShow", "CheckActivityOpen", "CheckHasSkinInRoleSkinSubView", "OnTakingPhoto",
-			"HasNotInvitedRoleInSpring25", "CheckMapFocusByQuestId", "OnWorldMapGravityBtnShow", "PickupInTowerDefenceBattle", "CheckOnSelectMenuMainType", "OnShowPhantomInFormation", "ForMoonChasingCheckTargetBuiltCount", "ForMoonChasingCheckHasCanLevelUpBuilding", "ForMoonChasingCheckNeedBranch", "ForMoonChasingCheckHasNotFinishedTask",
-			"ForMoonChasingCheckTaskState", "ForMoonChasingCheckMainlineTaskDone", "ForMoonChasingOpenInteractive", "CheckPureModeWhenBattleViewActive", "OnActivitySubViewDone", "CheckLockEnemyMode", "CheckIsShowProgressBarInMapExploreDetailView", "CheckIsMulti", "CheckFishingRoleTechViewOpen", "CheckFishingDockyardItemTipsShown",
-			"CheckShipTowerTeamOpen", "CheckDockyardWareHouseHasItem", "CheckFishingQteBtnHitValidArea", "OnFishingQteScoreReachedMaximum", "CheckFishingTechUnlock", "OnFishingBackpackBtnStateChange", "CheckFishingEntrustState", "CheckFishingWareHouseItemListLength", "CheckCurFishingEntrustAvailablePeriod", "OnTreasureCompassUnitShow",
-			"OnFishingBackpackQuickSellToggleShow", "HideSettingInCloudGame", "OnPlayerTitleUnlock", "CheckDangoMonopolyHasFinishedRound", "OnDangoMonopolyMoveStop", "OnDangoMonopolyViewShowProcessEnd", "OnDangoAbyssPluginRoleSelect", "CheckDangoMatchState", "CheckDangoMatchPlayerNumType", "OnEnterDangoMatchView",
-			"OnDangoMonopolyViewStart", "OnCiacconaAvgInspirationChoiceShow", "OnCiacconaChapterFirstStart", "OnCiacconaChapterRestart", "OnMovieRogueInfoRefreshWithMultipleEnds", "CheckMovieRogueFinishedEndingCount", "OnDangoAbyssEnterWithTeamExploreBtn", "OnDangoAbyssEquipPluginWithValidChange", "OnDangoAbyssEquipPluginWithInvalid", "OnMovieRogueLinkRefresh",
-			"OnMovieRogueMapMoveEnd", "OnMapRogueEventDetailShow", "CheckMapRogueEventDetailShow", "OnDangoMonopolyCameraFocusOnMainDango", "CheckDangoAbyssProgress", "CheckDangoAbyssHasItemByType", "CheckDangoMatchFinalEnd", "CheckGridHasExplored", "GolemHackingID", "WeeklyChallengeOpen",
-			"OnUiTabViewShow", "OnNewViewCovered", "OnHandCardsShow", "OnCardDetailShowWithFactor", "OnMonsterNumReachLimit", "OnGetSpCard", "CheckPhantomArenaChallengeId", "CheckClientQuestNodeStatus", "CheckAnyMoraleAreaFinishWithReward", "OnMoraleTempExpItemShow",
-			"OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "CheckRedNameBossCanChallenge", "OnDiceGameRollSettled", "OnDiceGameRoundIntroFinished", "CheckDiceGameLevelPassed", "CheckDiceGameNpcSparringUnlocked", "CheckInDiceGameLevel", "CheckDiceGameCoreBadgeEquipped", "OnFloroRanchCardCountReachTarget",
-			"CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel", "OnFloroRanchStageStartTaskFinish", "CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine",
-			"OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar", "TrapDefenseChallengeStar", "OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding",
-			"OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow", "CheckFightPhotoHasTarget", "CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen",
-			"OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange", "OnPickUpHonamiStoryItem", "OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType",
-			"IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow", "OnPhantomArenaPlayFieldEffect", "OnRollBlockDifficultyChanged", "CheckDungeonTypes",
-			"OnEnterWheelTowerEndlessMode", "CheckWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId", "CheckCommonHeadStateDefenseRefreshOutsideInstance", "CheckFunctionItemInCurrentPage",
-			"OnFlagChallengeCalculatedLevelOver", "CheckTetrisLevelId", "CheckRhythmShipSubLevelHasRank", "CheckDropCatchGameplayId", "CheckTetrisScore", "CheckNewPlayerSupportV2", "CheckPinballLevelPass", "CheckPinballWeaponCount", "OnNormalTopViewChange", "CheckPopIsTargetOrEmpty",
-			"CheckKurotatoLevelWave", "CheckKurotatoLevelFinished", "CheckTrialRole", "CheckInteractiveItemsFunctionEnable", "CheckPhantomTeam", "CheckTrialAssist", "CheckQuestClosedSegment", "CheckGameplayClosedSegment", "CheckOperationRestrict", "CheckCameraMode",
-			"CheckCharacterMotionState", "CheckCharacterTagsRestrict", "CheckInteracting", "CheckRoverlikeInstPassed", "CheckSubPackageDownLoadBtnShow", "CheckFightSpecialEnergyFull", "CheckNewbieGuideV2", "CheckFormationViewDimension", "CheckGiantCanChangeMood", "CheckInMatchThreeLevel",
-			"CheckMatchThreeLevelUnlocked", "CheckMatchThreeSmallSkillCharged", "CheckMatchThreeBoardHasComponent", "OnDangoBrawlBackpackAddItem", "CheckDangoBrawlLevelRound", "OnDangoBrawlHasCombinableItem", "CheckDangoBrawlLevelPassed", "OnSolarSchoolItemTipsRefreshed", "CheckRoleTowerEquippedToken", "CheckRoleTowerCurrentStage",
-			"CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea", "CheckIsOnMecha", "CheckCanUseMechaSkill"
+			"CheckUIState", "CheckUIOpen", "CheckUIOpenDone", "CheckUIShowDone", "CheckInputAction", "CheckClientUseSkill", "CheckClientUseVisionSkill", "CheckBattleRole", "OnQteStart", "CheckInQte",
+			"CheckEquippedPhantom", "CheckEnemyBuff", "CheckEnemyTag", "CheckSkillPoint", "CheckExploreSkill", "CheckFightEnergyBar", "CheckFightEnergyBall", "FunctionUnlock", "GetNewItem", "HarmonyQte",
+			"GetWhichRole", "HpLowerThan", "FightWithMonster", "PawnInRange", "SlotOfCurrentRole", "PhantomTargetLevel", "CheckClientQuest", "CheckClientQuestNode", "PhantomMaxLevel", "RoleTargetLevel",
+			"RoleSkillTargetLevel", "BattleRoleIsNot", "BattleRoleWeaponType", "FormationAnyRoleDead", "ComboTeachingState", "OnViewClose", "OnPlayerUseSkill", "OnSkillButtonDataRefresh", "FinishGuideStepByEvent", "PlayerRevive",
+			"CheckTeamRoleCouldLevelUp", "CheckTeamWeaponCouldLevelUp", "ClientCalabashLevel", "TeamRoleLevel", "TeamWeaponLevel", "TeamCouldEquipPhantom", "CheckAnyPhantomCouldUpdate", "CheckAnyRoleFullPhantom", "CheckRolePhantomNum", "CheckItemCountByType",
+			"CheckRouletteEquipItemId", "CheckVisionIntensifyTabOpen", "CheckAccountSettingOpen", "CheckOnTreasureBoxOpen", "CheckWeaponCount", "CheckOnCostInsufficient", "CheckRangeByPbDataId", "CheckDungeonId", "CheckRogueTerm", "CheckTeleportTypeUnlock",
+			"CheckTypeItemPickUp", "CheckDungeonFinished", "CheckRogueCanUnlockSkill", "CheckPositionRolePhantomSkillEquip", "CheckHasFirstPhantomAtPosition", "CheckWorldMapSecondaryUiOpened", "CheckHasUnlockAffixInBossRush", "OnChangeBossRushBuff", "RoguelikeHasSelectEntryAndShow", "CheckActivityOpen",
+			"CheckHasSkinInRoleSkinSubView", "OnTakingPhoto", "HasNotInvitedRoleInSpring25", "CheckMapFocusByQuestId", "OnWorldMapGravityBtnShow", "PickupInTowerDefenceBattle", "CheckOnSelectMenuMainType", "OnShowPhantomInFormation", "ForMoonChasingCheckTargetBuiltCount", "ForMoonChasingCheckHasCanLevelUpBuilding",
+			"ForMoonChasingCheckNeedBranch", "ForMoonChasingCheckHasNotFinishedTask", "ForMoonChasingCheckTaskState", "ForMoonChasingCheckMainlineTaskDone", "ForMoonChasingOpenInteractive", "CheckPureModeWhenBattleViewActive", "OnActivitySubViewDone", "CheckLockEnemyMode", "CheckIsShowProgressBarInMapExploreDetailView", "CheckIsMulti",
+			"CheckFishingRoleTechViewOpen", "CheckFishingDockyardItemTipsShown", "CheckShipTowerTeamOpen", "CheckDockyardWareHouseHasItem", "CheckFishingQteBtnHitValidArea", "OnFishingQteScoreReachedMaximum", "CheckFishingTechUnlock", "OnFishingBackpackBtnStateChange", "CheckFishingEntrustState", "CheckFishingWareHouseItemListLength",
+			"CheckCurFishingEntrustAvailablePeriod", "OnTreasureCompassUnitShow", "OnFishingBackpackQuickSellToggleShow", "HideSettingInCloudGame", "OnPlayerTitleUnlock", "CheckDangoMonopolyHasFinishedRound", "OnDangoMonopolyMoveStop", "OnDangoMonopolyViewShowProcessEnd", "OnDangoAbyssPluginRoleSelect", "CheckDangoMatchState",
+			"CheckDangoMatchPlayerNumType", "OnEnterDangoMatchView", "OnDangoMonopolyViewStart", "OnCiacconaAvgInspirationChoiceShow", "OnCiacconaChapterFirstStart", "OnCiacconaChapterRestart", "OnMovieRogueInfoRefreshWithMultipleEnds", "CheckMovieRogueFinishedEndingCount", "OnDangoAbyssEnterWithTeamExploreBtn", "OnDangoAbyssEquipPluginWithValidChange",
+			"OnDangoAbyssEquipPluginWithInvalid", "OnMovieRogueLinkRefresh", "OnMovieRogueMapMoveEnd", "OnMapRogueEventDetailShow", "CheckMapRogueEventDetailShow", "OnDangoMonopolyCameraFocusOnMainDango", "CheckDangoAbyssProgress", "CheckDangoAbyssHasItemByType", "CheckDangoMatchFinalEnd", "CheckGridHasExplored",
+			"GolemHackingID", "WeeklyChallengeOpen", "OnUiTabViewShow", "OnNewViewCovered", "OnHandCardsShow", "OnCardDetailShowWithFactor", "OnMonsterNumReachLimit", "OnGetSpCard", "CheckPhantomArenaChallengeId", "CheckClientQuestNodeStatus",
+			"CheckAnyMoraleAreaFinishWithReward", "OnMoraleTempExpItemShow", "OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "CheckRedNameBossCanChallenge", "OnDiceGameRollSettled", "OnDiceGameRoundIntroFinished", "CheckDiceGameLevelPassed", "CheckDiceGameNpcSparringUnlocked", "CheckInDiceGameLevel",
+			"CheckDiceGameCoreBadgeEquipped", "OnFloroRanchCardCountReachTarget", "CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel", "OnFloroRanchStageStartTaskFinish",
+			"CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine", "OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar", "TrapDefenseChallengeStar",
+			"OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding", "OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow", "CheckFightPhotoHasTarget",
+			"CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen", "OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange", "OnPickUpHonamiStoryItem",
+			"OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType", "IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow", "OnPhantomArenaPlayFieldEffect",
+			"OnRollBlockDifficultyChanged", "CheckDungeonTypes", "OnEnterWheelTowerEndlessMode", "CheckWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId",
+			"CheckCommonHeadStateDefenseRefreshOutsideInstance", "CheckFunctionItemInCurrentPage", "OnFlagChallengeCalculatedLevelOver", "CheckTetrisLevelId", "CheckRhythmShipSubLevelHasRank", "CheckDropCatchGameplayId", "CheckTetrisScore", "CheckNewPlayerSupportV2", "CheckPinballLevelPass", "CheckPinballWeaponCount",
+			"OnNormalTopViewChange", "CheckPopIsTargetOrEmpty", "CheckKurotatoLevelWave", "CheckKurotatoLevelFinished", "CheckTrialRole", "CheckInteractiveItemsFunctionEnable", "CheckPhantomTeam", "CheckTrialAssist", "CheckQuestClosedSegment", "CheckGameplayClosedSegment",
+			"CheckOperationRestrict", "CheckCameraMode", "CheckCharacterMotionState", "CheckCharacterTagsRestrict", "CheckInteracting", "CheckRoverlikeInstPassed", "CheckSubPackageDownLoadBtnShow", "CheckFightSpecialEnergyFull", "CheckNewbieGuideV2", "CheckFormationViewDimension",
+			"CheckGiantCanChangeMood", "CheckInMatchThreeLevel", "CheckMatchThreeLevelUnlocked", "CheckMatchThreeSmallSkillCharged", "CheckMatchThreeBoardHasComponent", "OnDangoBrawlBackpackAddItem", "CheckDangoBrawlLevelRound", "OnDangoBrawlHasCombinableItem", "CheckDangoBrawlLevelPassed", "OnSolarSchoolItemTipsRefreshed",
+			"CheckRoleTowerEquippedToken", "CheckRoleTowerCurrentStage", "CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea", "CheckIsOnMecha", "CheckCanUseMechaSkill"
 		};
 	}
 
 	public static ELevelGeneralCondition[] GetValues()
 	{
-		return new ELevelGeneralCondition[296]
+		return new ELevelGeneralCondition[298]
 		{
 			ELevelGeneralCondition.DistanceLess,
 			ELevelGeneralCondition.SelfTagCheck,
@@ -1309,6 +1317,8 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.CheckClientUseSkill,
 			ELevelGeneralCondition.CheckClientUseVisionSkill,
 			ELevelGeneralCondition.CheckBattleRole,
+			ELevelGeneralCondition.OnQteStart,
+			ELevelGeneralCondition.CheckInQte,
 			ELevelGeneralCondition.CheckEquippedPhantom,
 			ELevelGeneralCondition.CheckEnemyBuff,
 			ELevelGeneralCondition.CheckEnemyTag,
@@ -1562,38 +1572,38 @@ public static class ELevelGeneralConditionExtensions
 
 	public static string[] GetNames()
 	{
-		return new string[296]
+		return new string[298]
 		{
 			"DistanceLess", "SelfTagCheck", "ItemCheck", "CheckItemWithOperator", "CheckDis", "TargetTagCheck", "CheckOnTrap", "CheckDirection", "QuestState", "CheckStrikeInfo",
 			"CheckLevel", "CheckLevelOp", "CheckGuideStatus", "CheckCharacterTag", "CheckCharacterTagByEvent", "CheckCharacterTagNotByEvent", "CheckCharacterVehicleTagByEvent", "CheckCharacterVehicleTagNotByEvent", "DragonPoolState", "SceneStepState",
 			"CheckTeleportStatus", "RoleLevel", "CheckRoleLevel", "CheckRoleOwned", "RoleBreach", "SelfGameplayTagCheck", "CheckInTodTimeSpan", "CheckSceneItemTag", "IsPlayer", "CheckEntityConfigId",
 			"CheckSelfEntityCommonTag", "CheckInstanceEntranceUnlockStatus", "CheckOriginWorldLevel", "CheckCurWorldLevel", "CheckCurWorldLevelOp", "StartShootTarget", "CheckInstanceState", "CheckInstanceMatchAble", "MoveStateCheck", "CheckBuff",
-			"CheckUIState", "CheckUIOpen", "CheckUIOpenDone", "CheckUIShowDone", "CheckInputAction", "CheckClientUseSkill", "CheckClientUseVisionSkill", "CheckBattleRole", "CheckEquippedPhantom", "CheckEnemyBuff",
-			"CheckEnemyTag", "CheckSkillPoint", "CheckExploreSkill", "CheckFightEnergyBar", "CheckFightEnergyBall", "FunctionUnlock", "GetNewItem", "HarmonyQte", "GetWhichRole", "HpLowerThan",
-			"FightWithMonster", "PawnInRange", "SlotOfCurrentRole", "PhantomTargetLevel", "CheckClientQuest", "CheckClientQuestNode", "PhantomMaxLevel", "RoleTargetLevel", "RoleSkillTargetLevel", "BattleRoleIsNot",
-			"BattleRoleWeaponType", "FormationAnyRoleDead", "ComboTeachingState", "OnViewClose", "OnPlayerUseSkill", "OnSkillButtonDataRefresh", "FinishGuideStepByEvent", "PlayerRevive", "CheckTeamRoleCouldLevelUp", "CheckTeamWeaponCouldLevelUp",
-			"ClientCalabashLevel", "TeamRoleLevel", "TeamWeaponLevel", "TeamCouldEquipPhantom", "CheckAnyPhantomCouldUpdate", "CheckAnyRoleFullPhantom", "CheckRolePhantomNum", "CheckItemCountByType", "CheckRouletteEquipItemId", "CheckVisionIntensifyTabOpen",
-			"CheckAccountSettingOpen", "CheckOnTreasureBoxOpen", "CheckWeaponCount", "CheckOnCostInsufficient", "CheckRangeByPbDataId", "CheckDungeonId", "CheckRogueTerm", "CheckTeleportTypeUnlock", "CheckTypeItemPickUp", "CheckDungeonFinished",
-			"CheckRogueCanUnlockSkill", "CheckPositionRolePhantomSkillEquip", "CheckHasFirstPhantomAtPosition", "CheckWorldMapSecondaryUiOpened", "CheckHasUnlockAffixInBossRush", "OnChangeBossRushBuff", "RoguelikeHasSelectEntryAndShow", "CheckActivityOpen", "CheckHasSkinInRoleSkinSubView", "OnTakingPhoto",
-			"HasNotInvitedRoleInSpring25", "CheckMapFocusByQuestId", "OnWorldMapGravityBtnShow", "PickupInTowerDefenceBattle", "CheckOnSelectMenuMainType", "OnShowPhantomInFormation", "ForMoonChasingCheckTargetBuiltCount", "ForMoonChasingCheckHasCanLevelUpBuilding", "ForMoonChasingCheckNeedBranch", "ForMoonChasingCheckHasNotFinishedTask",
-			"ForMoonChasingCheckTaskState", "ForMoonChasingCheckMainlineTaskDone", "ForMoonChasingOpenInteractive", "CheckPureModeWhenBattleViewActive", "OnActivitySubViewDone", "CheckLockEnemyMode", "CheckIsShowProgressBarInMapExploreDetailView", "CheckIsMulti", "CheckFishingRoleTechViewOpen", "CheckFishingDockyardItemTipsShown",
-			"CheckShipTowerTeamOpen", "CheckDockyardWareHouseHasItem", "CheckFishingQteBtnHitValidArea", "OnFishingQteScoreReachedMaximum", "CheckFishingTechUnlock", "OnFishingBackpackBtnStateChange", "CheckFishingEntrustState", "CheckFishingWareHouseItemListLength", "CheckCurFishingEntrustAvailablePeriod", "OnTreasureCompassUnitShow",
-			"OnFishingBackpackQuickSellToggleShow", "HideSettingInCloudGame", "OnPlayerTitleUnlock", "CheckDangoMonopolyHasFinishedRound", "OnDangoMonopolyMoveStop", "OnDangoMonopolyViewShowProcessEnd", "OnDangoAbyssPluginRoleSelect", "CheckDangoMatchState", "CheckDangoMatchPlayerNumType", "OnEnterDangoMatchView",
-			"OnDangoMonopolyViewStart", "OnCiacconaAvgInspirationChoiceShow", "OnCiacconaChapterFirstStart", "OnCiacconaChapterRestart", "OnMovieRogueInfoRefreshWithMultipleEnds", "CheckMovieRogueFinishedEndingCount", "OnDangoAbyssEnterWithTeamExploreBtn", "OnDangoAbyssEquipPluginWithValidChange", "OnDangoAbyssEquipPluginWithInvalid", "OnMovieRogueLinkRefresh",
-			"OnMovieRogueMapMoveEnd", "OnMapRogueEventDetailShow", "CheckMapRogueEventDetailShow", "OnDangoMonopolyCameraFocusOnMainDango", "CheckDangoAbyssProgress", "CheckDangoAbyssHasItemByType", "CheckDangoMatchFinalEnd", "CheckGridHasExplored", "GolemHackingID", "WeeklyChallengeOpen",
-			"OnUiTabViewShow", "OnNewViewCovered", "OnHandCardsShow", "OnCardDetailShowWithFactor", "OnMonsterNumReachLimit", "OnGetSpCard", "CheckPhantomArenaChallengeId", "CheckClientQuestNodeStatus", "CheckAnyMoraleAreaFinishWithReward", "OnMoraleTempExpItemShow",
-			"OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "CheckRedNameBossCanChallenge", "OnDiceGameRollSettled", "OnDiceGameRoundIntroFinished", "CheckDiceGameLevelPassed", "CheckDiceGameNpcSparringUnlocked", "CheckInDiceGameLevel", "CheckDiceGameCoreBadgeEquipped", "OnFloroRanchCardCountReachTarget",
-			"CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel", "OnFloroRanchStageStartTaskFinish", "CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine",
-			"OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar", "TrapDefenseChallengeStar", "OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding",
-			"OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow", "CheckFightPhotoHasTarget", "CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen",
-			"OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange", "OnPickUpHonamiStoryItem", "OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType",
-			"IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow", "OnPhantomArenaPlayFieldEffect", "OnRollBlockDifficultyChanged", "CheckDungeonTypes",
-			"OnEnterWheelTowerEndlessMode", "CheckWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId", "CheckCommonHeadStateDefenseRefreshOutsideInstance", "CheckFunctionItemInCurrentPage",
-			"OnFlagChallengeCalculatedLevelOver", "CheckTetrisLevelId", "CheckRhythmShipSubLevelHasRank", "CheckDropCatchGameplayId", "CheckTetrisScore", "CheckNewPlayerSupportV2", "CheckPinballLevelPass", "CheckPinballWeaponCount", "OnNormalTopViewChange", "CheckPopIsTargetOrEmpty",
-			"CheckKurotatoLevelWave", "CheckKurotatoLevelFinished", "CheckTrialRole", "CheckInteractiveItemsFunctionEnable", "CheckPhantomTeam", "CheckTrialAssist", "CheckQuestClosedSegment", "CheckGameplayClosedSegment", "CheckOperationRestrict", "CheckCameraMode",
-			"CheckCharacterMotionState", "CheckCharacterTagsRestrict", "CheckInteracting", "CheckRoverlikeInstPassed", "CheckSubPackageDownLoadBtnShow", "CheckFightSpecialEnergyFull", "CheckNewbieGuideV2", "CheckFormationViewDimension", "CheckGiantCanChangeMood", "CheckInMatchThreeLevel",
-			"CheckMatchThreeLevelUnlocked", "CheckMatchThreeSmallSkillCharged", "CheckMatchThreeBoardHasComponent", "OnDangoBrawlBackpackAddItem", "CheckDangoBrawlLevelRound", "OnDangoBrawlHasCombinableItem", "CheckDangoBrawlLevelPassed", "OnSolarSchoolItemTipsRefreshed", "CheckRoleTowerEquippedToken", "CheckRoleTowerCurrentStage",
-			"CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea", "CheckIsOnMecha", "CheckCanUseMechaSkill"
+			"CheckUIState", "CheckUIOpen", "CheckUIOpenDone", "CheckUIShowDone", "CheckInputAction", "CheckClientUseSkill", "CheckClientUseVisionSkill", "CheckBattleRole", "OnQteStart", "CheckInQte",
+			"CheckEquippedPhantom", "CheckEnemyBuff", "CheckEnemyTag", "CheckSkillPoint", "CheckExploreSkill", "CheckFightEnergyBar", "CheckFightEnergyBall", "FunctionUnlock", "GetNewItem", "HarmonyQte",
+			"GetWhichRole", "HpLowerThan", "FightWithMonster", "PawnInRange", "SlotOfCurrentRole", "PhantomTargetLevel", "CheckClientQuest", "CheckClientQuestNode", "PhantomMaxLevel", "RoleTargetLevel",
+			"RoleSkillTargetLevel", "BattleRoleIsNot", "BattleRoleWeaponType", "FormationAnyRoleDead", "ComboTeachingState", "OnViewClose", "OnPlayerUseSkill", "OnSkillButtonDataRefresh", "FinishGuideStepByEvent", "PlayerRevive",
+			"CheckTeamRoleCouldLevelUp", "CheckTeamWeaponCouldLevelUp", "ClientCalabashLevel", "TeamRoleLevel", "TeamWeaponLevel", "TeamCouldEquipPhantom", "CheckAnyPhantomCouldUpdate", "CheckAnyRoleFullPhantom", "CheckRolePhantomNum", "CheckItemCountByType",
+			"CheckRouletteEquipItemId", "CheckVisionIntensifyTabOpen", "CheckAccountSettingOpen", "CheckOnTreasureBoxOpen", "CheckWeaponCount", "CheckOnCostInsufficient", "CheckRangeByPbDataId", "CheckDungeonId", "CheckRogueTerm", "CheckTeleportTypeUnlock",
+			"CheckTypeItemPickUp", "CheckDungeonFinished", "CheckRogueCanUnlockSkill", "CheckPositionRolePhantomSkillEquip", "CheckHasFirstPhantomAtPosition", "CheckWorldMapSecondaryUiOpened", "CheckHasUnlockAffixInBossRush", "OnChangeBossRushBuff", "RoguelikeHasSelectEntryAndShow", "CheckActivityOpen",
+			"CheckHasSkinInRoleSkinSubView", "OnTakingPhoto", "HasNotInvitedRoleInSpring25", "CheckMapFocusByQuestId", "OnWorldMapGravityBtnShow", "PickupInTowerDefenceBattle", "CheckOnSelectMenuMainType", "OnShowPhantomInFormation", "ForMoonChasingCheckTargetBuiltCount", "ForMoonChasingCheckHasCanLevelUpBuilding",
+			"ForMoonChasingCheckNeedBranch", "ForMoonChasingCheckHasNotFinishedTask", "ForMoonChasingCheckTaskState", "ForMoonChasingCheckMainlineTaskDone", "ForMoonChasingOpenInteractive", "CheckPureModeWhenBattleViewActive", "OnActivitySubViewDone", "CheckLockEnemyMode", "CheckIsShowProgressBarInMapExploreDetailView", "CheckIsMulti",
+			"CheckFishingRoleTechViewOpen", "CheckFishingDockyardItemTipsShown", "CheckShipTowerTeamOpen", "CheckDockyardWareHouseHasItem", "CheckFishingQteBtnHitValidArea", "OnFishingQteScoreReachedMaximum", "CheckFishingTechUnlock", "OnFishingBackpackBtnStateChange", "CheckFishingEntrustState", "CheckFishingWareHouseItemListLength",
+			"CheckCurFishingEntrustAvailablePeriod", "OnTreasureCompassUnitShow", "OnFishingBackpackQuickSellToggleShow", "HideSettingInCloudGame", "OnPlayerTitleUnlock", "CheckDangoMonopolyHasFinishedRound", "OnDangoMonopolyMoveStop", "OnDangoMonopolyViewShowProcessEnd", "OnDangoAbyssPluginRoleSelect", "CheckDangoMatchState",
+			"CheckDangoMatchPlayerNumType", "OnEnterDangoMatchView", "OnDangoMonopolyViewStart", "OnCiacconaAvgInspirationChoiceShow", "OnCiacconaChapterFirstStart", "OnCiacconaChapterRestart", "OnMovieRogueInfoRefreshWithMultipleEnds", "CheckMovieRogueFinishedEndingCount", "OnDangoAbyssEnterWithTeamExploreBtn", "OnDangoAbyssEquipPluginWithValidChange",
+			"OnDangoAbyssEquipPluginWithInvalid", "OnMovieRogueLinkRefresh", "OnMovieRogueMapMoveEnd", "OnMapRogueEventDetailShow", "CheckMapRogueEventDetailShow", "OnDangoMonopolyCameraFocusOnMainDango", "CheckDangoAbyssProgress", "CheckDangoAbyssHasItemByType", "CheckDangoMatchFinalEnd", "CheckGridHasExplored",
+			"GolemHackingID", "WeeklyChallengeOpen", "OnUiTabViewShow", "OnNewViewCovered", "OnHandCardsShow", "OnCardDetailShowWithFactor", "OnMonsterNumReachLimit", "OnGetSpCard", "CheckPhantomArenaChallengeId", "CheckClientQuestNodeStatus",
+			"CheckAnyMoraleAreaFinishWithReward", "OnMoraleTempExpItemShow", "OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "CheckRedNameBossCanChallenge", "OnDiceGameRollSettled", "OnDiceGameRoundIntroFinished", "CheckDiceGameLevelPassed", "CheckDiceGameNpcSparringUnlocked", "CheckInDiceGameLevel",
+			"CheckDiceGameCoreBadgeEquipped", "OnFloroRanchCardCountReachTarget", "CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel", "OnFloroRanchStageStartTaskFinish",
+			"CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine", "OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar", "TrapDefenseChallengeStar",
+			"OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding", "OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow", "CheckFightPhotoHasTarget",
+			"CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen", "OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange", "OnPickUpHonamiStoryItem",
+			"OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType", "IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow", "OnPhantomArenaPlayFieldEffect",
+			"OnRollBlockDifficultyChanged", "CheckDungeonTypes", "OnEnterWheelTowerEndlessMode", "CheckWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId",
+			"CheckCommonHeadStateDefenseRefreshOutsideInstance", "CheckFunctionItemInCurrentPage", "OnFlagChallengeCalculatedLevelOver", "CheckTetrisLevelId", "CheckRhythmShipSubLevelHasRank", "CheckDropCatchGameplayId", "CheckTetrisScore", "CheckNewPlayerSupportV2", "CheckPinballLevelPass", "CheckPinballWeaponCount",
+			"OnNormalTopViewChange", "CheckPopIsTargetOrEmpty", "CheckKurotatoLevelWave", "CheckKurotatoLevelFinished", "CheckTrialRole", "CheckInteractiveItemsFunctionEnable", "CheckPhantomTeam", "CheckTrialAssist", "CheckQuestClosedSegment", "CheckGameplayClosedSegment",
+			"CheckOperationRestrict", "CheckCameraMode", "CheckCharacterMotionState", "CheckCharacterTagsRestrict", "CheckInteracting", "CheckRoverlikeInstPassed", "CheckSubPackageDownLoadBtnShow", "CheckFightSpecialEnergyFull", "CheckNewbieGuideV2", "CheckFormationViewDimension",
+			"CheckGiantCanChangeMood", "CheckInMatchThreeLevel", "CheckMatchThreeLevelUnlocked", "CheckMatchThreeSmallSkillCharged", "CheckMatchThreeBoardHasComponent", "OnDangoBrawlBackpackAddItem", "CheckDangoBrawlLevelRound", "OnDangoBrawlHasCombinableItem", "CheckDangoBrawlLevelPassed", "OnSolarSchoolItemTipsRefreshed",
+			"CheckRoleTowerEquippedToken", "CheckRoleTowerCurrentStage", "CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea", "CheckIsOnMecha", "CheckCanUseMechaSkill"
 		};
 	}
 }

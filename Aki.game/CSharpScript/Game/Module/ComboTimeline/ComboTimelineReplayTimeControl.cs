@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter;
-using CSharpScript.Game.Camera;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
 
@@ -9,7 +6,9 @@ namespace CSharpScript.Game.Module.ComboTimeline;
 
 public class ComboTimelineReplayTimeControl
 {
-	private bool IsEnabled;
+	private const string PAUSE_REASON = "ComboTimelinePause";
+
+	private bool IsPausedByReplay;
 
 	private float PlaybackRate = 1f;
 
@@ -61,50 +60,19 @@ public class ComboTimelineReplayTimeControl
 
 	public void Enable()
 	{
-		if (!IsEnabled)
+		if (!IsPausedByReplay)
 		{
-			IsEnabled = true;
-			EventSystem.Instance.Add(EEventName.TriggerUiTimeDilation, (Action)RefreshCameraTimeDilation);
-			EventSystem.Instance.Add<bool>(EEventName.OnSetGamePaused, OnGamePaused);
-			GameModeController.Instance.SetTimeDilation(0f, ETimeDilationType.ComboTimelinePause);
+			IsPausedByReplay = true;
+			GameModeController.Instance.SetGamePaused(bPaused: true, "ComboTimelinePause");
 		}
 	}
 
 	public void Disable()
 	{
-		if (IsEnabled)
+		if (IsPausedByReplay)
 		{
-			IsEnabled = false;
-			EventSystem.Instance.Remove(EEventName.TriggerUiTimeDilation, (Action)RefreshCameraTimeDilation);
-			EventSystem.Instance.Remove<bool>(EEventName.OnSetGamePaused, OnGamePaused);
-			GameModeController.Instance.SetTimeDilation(1f, ETimeDilationType.ComboTimelinePause);
+			IsPausedByReplay = false;
+			GameModeController.Instance.SetGamePaused(bPaused: false, "ComboTimelinePause");
 		}
-	}
-
-	private void OnGamePaused(bool paused)
-	{
-		RefreshCameraTimeDilation();
-	}
-
-	private void RefreshCameraTimeDilation()
-	{
-		GameModeModel instance = GameModeModel.Instance;
-		if (!IsEnabled || instance.ForceDisableGamePaused)
-		{
-			return;
-		}
-		float num = 1f;
-		foreach (KeyValuePair<ETimeDilationType, float> item in instance.TimeDilationMap)
-		{
-			if (item.Key != ETimeDilationType.ComboTimelinePause)
-			{
-				num *= item.Value;
-			}
-		}
-		if (TickSystem.Instance.IsSetPaused || (double)num < 1E-08)
-		{
-			num = 0f;
-		}
-		CameraController.Instance.SetTimeDilation(num);
 	}
 }

@@ -318,7 +318,7 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 
 	private UUIInturnAnimController AnimController;
 
-	private TsUiBlur UiBlur;
+	private TsUiBlur? UiBlur;
 
 	private readonly string[] TypeTextId = new string[3] { "Farm_CardType1", "Farm_CardType3", "Farm_CardType2" };
 
@@ -461,7 +461,7 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 		{
 			animController.Play("", -1, false);
 		}
-		UiBlur.SetEnableUiBlur(value: true);
+		SetUiBlurEnabled(enabled: true);
 	}
 
 	protected override void OnBeforeHide()
@@ -471,12 +471,13 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 		{
 			(viewByName as FloroRanchGamePlayView).SetToyPanelActive(bActive: true);
 		}
-		UiBlur.SetEnableUiBlur(value: false);
+		SetUiBlurEnabled(enabled: false);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
 		TermExplanationController.Instance.UnRegisterTextHyperlink(GetText(18));
+		UiBlur = null;
 	}
 
 	private FloroRanchGoodsItem CreateGoodsItem()
@@ -504,8 +505,19 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 
 	private void InitUiBlur()
 	{
-		UiBlur = UE.NewObject<TsUiBlur>((UnrealUObject)(object)RootActor, (string)null, (EObjectFlags)0);
-		UiBlur.SetEnableUiBlur(value: false);
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		AUIBaseActor? rootActor = RootActor;
+		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
+	}
+
+	private void SetUiBlurEnabled(bool enabled)
+	{
+		if (UiBlur != null)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			RefreshUiBlurBehaviour();
+		}
 	}
 
 	private void RefreshGoodsView(bool resetToFirst)

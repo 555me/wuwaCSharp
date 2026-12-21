@@ -144,7 +144,7 @@ public class CodeSkill_Mecha_Hook : CodeSkillBase
 		{
 			EndSelf(skill);
 		}
-		else if (!CheckBlockInterrupt(delta, skill, actorComp, moveComp))
+		else if (!CheckBlockInterrupt(delta, skill, actorComp))
 		{
 			ToTarget.GetSafeNormal(HookDirect, 9.99999993922529E-09);
 			FaceHookTarget();
@@ -240,22 +240,8 @@ public class CodeSkill_Mecha_Hook : CodeSkillBase
 		return MaxMoveSpeed * speedSampleCurve.GetFloatValue(num2 + delta / 1000f);
 	}
 
-	private bool CheckBlockInterrupt(float delta, Skill skill, CharacterActorComponent actorComp, CharacterMoveComponent moveComp)
+	private bool CheckBlockInterrupt(float delta, Skill skill, CharacterActorComponent actorComp)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		UCharacterMovementComponent characterMovement = moveComp.CharacterMovement;
-		if (characterMovement == null)
-		{
-			ResetBlockDetect();
-			return false;
-		}
-		FVector val = characterMovement.Kuro_GetBlockDirectWhenMove();
-		if (val.SizeSquared() <= 0f)
-		{
-			ResetBlockDetect();
-			return false;
-		}
 		if (!HasBlockAnchor)
 		{
 			BlockAnchorLocation.DeepCopy(actorComp.ActorLocationProxy);
@@ -272,7 +258,7 @@ public class CodeSkill_Mecha_Hook : CodeSkillBase
 		actorComp.ActorLocationProxy.Subtraction(BlockAnchorLocation, BlockOffset);
 		if (BlockOffset.SizeSquared() <= 10000.0)
 		{
-			CombatLog.Instance.Info(CombatLog.EDebugModule.Skill, Entity, "机甲钩锁：遭遇阻挡自动打断，转入Hover", default(ReadOnlySpan<(string, object)>));
+			CombatLog.Instance.Info(CombatLog.EDebugModule.Skill, Entity, "机甲钩锁：移动距离过小自动打断，转入Hover", default(ReadOnlySpan<(string, object)>));
 			InterruptToHover = true;
 			EndSelf(skill);
 			return true;

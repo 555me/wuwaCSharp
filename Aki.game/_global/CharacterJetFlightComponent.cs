@@ -289,6 +289,8 @@ public class CharacterJetFlightComponent : EntityComponent, IMoveDebugToggle
 
 	private void CheckHitExit(float deltaTime)
 	{
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
 		EHitExitReason hitExitReason = GetHitExitReason();
 		if (hitExitReason == EHitExitReason.None)
 		{
@@ -298,6 +300,32 @@ public class CharacterJetFlightComponent : EntityComponent, IMoveDebugToggle
 		HitExitElapsed += deltaTime;
 		if (HitExitElapsed > 1000f)
 		{
+			UCharacterMovementComponent val = MoveComponent?.CharacterMovement;
+			AActor val2 = ((val != null) ? val.Kuro_GetBlockActorWhenMove() : null);
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray6<(string, object)> buffer = default;
+			buffer[0] = ("Reason", hitExitReason);
+			buffer[1] = ("BlockActor", ((val2 != null) ? ((UnrealUObject)val2).GetPathName() : null) ?? "None");
+			ref(string, object) reference = ref buffer[2];
+			object obj;
+			if (val2 == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				UClassStackOnlyPtr val3 = ((UnrealUObject)val2).GetClass();
+				obj = val3.GetName();
+			}
+			if (obj == null)
+			{
+				obj = "None";
+			}
+			reference = ("BlockActorClass", obj);
+			buffer[3] = ("BlockHitIndex", (val != null) ? val.Kuro_GetKuroBlockHitIndexWhenMove() : 0);
+			buffer[4] = ("HitNormal", HitNormal);
+			buffer[5] = ("MoveDirection", MoveDirection);
+			instance.Info((ELogModule)85, (ELogAuthor)6, "[CharacterJetFlightComponent]持续阻挡退出喷射飞行", (ReadOnlySpan<(string, object)>)buffer);
 			HitExitElapsed = 0f;
 			ExitJetFlight(hitExitReason);
 		}

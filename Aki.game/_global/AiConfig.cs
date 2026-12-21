@@ -76,15 +76,29 @@ public class AiConfig : ConfigBase
 		return true;
 	}
 
-	public AiStateMachineGraphCache GetOrBuildStateMachineGraphCache(string stateMachineName, string stateMachineJson)
+	internal AiStateMachineGraphCache? GetCachedStateMachineGraph(string stateMachineName)
 	{
-		if (StateMachineGraphCacheMap.TryGetValue(stateMachineName, out LinkedListNode<(string, AiStateMachineGraphCache)> value))
+		if (!StateMachineGraphCacheMap.TryGetValue(stateMachineName, out LinkedListNode<(string, AiStateMachineGraphCache)> value))
 		{
-			StateMachineGraphCacheLruList.Remove(value);
-			StateMachineGraphCacheLruList.AddFirst(value);
-			return value.Value.Item2;
+			return null;
+		}
+		StateMachineGraphCacheLruList.Remove(value);
+		StateMachineGraphCacheLruList.AddFirst(value);
+		return value.Value.Item2;
+	}
+
+	internal AiStateMachineGraphCache? GetOrBuildStateMachineGraphCache(string stateMachineName, ReadOnlySpan<byte> stateMachineJson)
+	{
+		AiStateMachineGraphCache cachedStateMachineGraph = GetCachedStateMachineGraph(stateMachineName);
+		if (cachedStateMachineGraph != null)
+		{
+			return cachedStateMachineGraph;
 		}
 		AiStateMachineGraphCache aiStateMachineGraphCache = BuildStateMachineGraphCache(stateMachineJson);
+		if (aiStateMachineGraphCache == null)
+		{
+			return null;
+		}
 		if (StateMachineGraphCacheMap.Count >= StateMachineGraphCacheCapacity)
 		{
 			LinkedListNode<(string, AiStateMachineGraphCache)> last = StateMachineGraphCacheLruList.Last;
@@ -97,15 +111,19 @@ public class AiConfig : ConfigBase
 		return aiStateMachineGraphCache;
 	}
 
-	public AiStateMachineGraphCache BuildStateMachineGraphCacheUncached(string stateMachineJson)
+	internal AiStateMachineGraphCache? BuildStateMachineGraphCacheUncached(ReadOnlySpan<byte> stateMachineJson)
 	{
 		return BuildStateMachineGraphCache(stateMachineJson);
 	}
 
-	private AiStateMachineGraphCache BuildStateMachineGraphCache(string stateMachineJson)
+	private AiStateMachineGraphCache? BuildStateMachineGraphCache(ReadOnlySpan<byte> stateMachineJson)
 	{
-		CombatStateMachineDefine.Fsm.StateMachineGroup jsonObject = Json.Parse<CombatStateMachineDefine.Fsm.StateMachineGroup>(stateMachineJson, (JsonSerializerOptions)null);
-		return BuildStateMachineGraphCacheFromParsedJson(jsonObject);
+		CombatStateMachineDefine.Fsm.StateMachineGroup stateMachineGroup = Json.Parse<CombatStateMachineDefine.Fsm.StateMachineGroup>(stateMachineJson, (JsonSerializerOptions)null);
+		if (stateMachineGroup == null)
+		{
+			return null;
+		}
+		return BuildStateMachineGraphCacheFromParsedJson(stateMachineGroup);
 	}
 
 	public AiStateMachineGraphCache BuildStateMachineGraphCacheFromParsedJson(CombatStateMachineDefine.Fsm.StateMachineGroup jsonObject)

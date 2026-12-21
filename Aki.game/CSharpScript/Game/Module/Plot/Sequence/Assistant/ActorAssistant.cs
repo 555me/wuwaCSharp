@@ -26,7 +26,7 @@ public class ActorAssistant : SeqBaseAssistant
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAllStopPromise_003Ed__35 : IAsyncStateMachine
+	private struct _003CAllStopPromise_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -43,15 +43,15 @@ public class ActorAssistant : SeqBaseAssistant
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0413: Unknown result type (might be due to invalid IL or missing references)
-			//IL_041b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0588: Unknown result type (might be due to invalid IL or missing references)
-			//IL_058d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0595: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0428: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0435: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0504: Unknown result type (might be due to invalid IL or missing references)
+			//IL_050c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05af: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
@@ -59,25 +59,25 @@ public class ActorAssistant : SeqBaseAssistant
 			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_04ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ef: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0459: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0552: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0556: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0473: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0567: Unknown result type (might be due to invalid IL or missing references)
+			//IL_056c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0570: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0572: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0575: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ActorAssistant actorAssistant = _003C_003E4__this;
 			bool result;
@@ -97,7 +97,7 @@ public class ActorAssistant : SeqBaseAssistant
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAllStopPromise_003Ed__35>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAllStopPromise_003Ed__39>(ref val2, ref this);
 							return;
 						}
 						goto IL_009a;
@@ -112,12 +112,12 @@ public class ActorAssistant : SeqBaseAssistant
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_042a;
+					goto IL_0444;
 				case 2:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0501;
+					goto IL_051b;
 				case 3:
 					{
 						val = _003C_003Eu__2;
@@ -125,10 +125,10 @@ public class ActorAssistant : SeqBaseAssistant
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0501:
+					IL_0444:
 					result = val.GetResult();
 					goto end_IL_000e;
-					IL_042a:
+					IL_051b:
 					result = val.GetResult();
 					goto end_IL_000e;
 					IL_009a:
@@ -239,7 +239,10 @@ public class ActorAssistant : SeqBaseAssistant
 								if (!actorAssistant.Model.DoNotHandlePlayerForControlEntityMode && baseCharacter != null && CanSwitchPose(SequenceUtils.GetSeqBlendMesh(val6), ((ACharacter)baseCharacter).Mesh, "混出"))
 								{
 									flag = true;
-									SequenceUtils.BeginSeqSwitchPose(val6, val6, (AActor?)(object)baseCharacter, actorAssistant.Model.SequenceData.AnimationBlendOutTime);
+									if (SequenceUtils.BeginSeqSwitchPose(val6, val6, (AActor?)(object)baseCharacter, actorAssistant.Model.SequenceData.AnimationBlendOutTime))
+									{
+										actorAssistant.CapturedPitchBlendTime = actorAssistant.Model.SequenceData.AnimationBlendOutTime;
+									}
 									if (flag)
 									{
 										actorAssistant.Model.BeginSwitchFrame = 2f;
@@ -251,7 +254,7 @@ public class ActorAssistant : SeqBaseAssistant
 									{
 										num = (_003C_003E1__state = 3);
 										_003C_003Eu__2 = val;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__35>(ref val, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__39>(ref val, ref this);
 										return;
 									}
 									break;
@@ -266,10 +269,10 @@ public class ActorAssistant : SeqBaseAssistant
 									{
 										num = (_003C_003E1__state = 1);
 										_003C_003Eu__2 = val;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__35>(ref val, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__39>(ref val, ref this);
 										return;
 									}
-									goto IL_042a;
+									goto IL_0444;
 								}
 								PlotBlendController instance3 = PlotBlendController.Instance;
 								SequenceModel instance4 = SequenceModel.Instance;
@@ -300,10 +303,10 @@ public class ActorAssistant : SeqBaseAssistant
 									{
 										num = (_003C_003E1__state = 2);
 										_003C_003Eu__2 = val;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__35>(ref val, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__39>(ref val, ref this);
 										return;
 									}
-									goto IL_0501;
+									goto IL_051b;
 								}
 								actorAssistant.Promise = null;
 								result = true;
@@ -346,7 +349,7 @@ public class ActorAssistant : SeqBaseAssistant
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBeginLoadMouthAssetPromise_003Ed__58 : IAsyncStateMachine
+	private struct _003CBeginLoadMouthAssetPromise_003Ed__62 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -398,7 +401,7 @@ public class ActorAssistant : SeqBaseAssistant
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CBeginLoadMouthAssetPromise_003Ed__58>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CBeginLoadMouthAssetPromise_003Ed__62>(ref val, ref this);
 							return;
 						}
 						goto IL_00ef;
@@ -476,6 +479,8 @@ public class ActorAssistant : SeqBaseAssistant
 
 	private float CapturedVelocityCmPerSecond;
 
+	private float CapturedPitchBlendTime;
+
 	public Dictionary<int, TsBaseCharacter> PreLoadNpcMap = new Dictionary<int, TsBaseCharacter>();
 
 	private readonly List<TsBaseCharacter> SwitchingNpcList = new List<TsBaseCharacter>();
@@ -494,7 +499,13 @@ public class ActorAssistant : SeqBaseAssistant
 
 	private Ticker? StartBlendTicker;
 
+	private Ticker? StartBlendPreTicker;
+
 	private bool StartBlendFirstTickPending;
+
+	private bool StartBlendHolding;
+
+	private int StartBlendHoldTick;
 
 	private const float AUTO_BLEND_MIN_SPEED = 50f;
 
@@ -503,6 +514,8 @@ public class ActorAssistant : SeqBaseAssistant
 	private const float AUTO_BLEND_TIME_MAX = 3f;
 
 	private const float START_BLEND_DEBUG_DURATION = 10f;
+
+	private const int START_BLEND_HOLD_MAX_TICKS = 5;
 
 	public override void Load(Action<bool>? callback = null)
 	{
@@ -520,8 +533,8 @@ public class ActorAssistant : SeqBaseAssistant
 		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0333: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033f: Expected Obj, but got Unknown
+		//IL_033f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034b: Expected Obj, but got Unknown
 		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Invalid comparison between Unknown and I4
 		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
@@ -599,7 +612,7 @@ public class ActorAssistant : SeqBaseAssistant
 			}
 		}
 		AActor val = Model.BlendInCharacter;
-		if (val == null)
+		if (val == null && !FlowController.Instance.HasPreviousShowTalkOrSequenceDataAction())
 		{
 			val = Model.SeqMainCharacter;
 		}
@@ -760,6 +773,7 @@ public class ActorAssistant : SeqBaseAssistant
 	private void ClearCapturedSequenceMotion()
 	{
 		CapturedVelocityCmPerSecond = 0f;
+		CapturedPitchBlendTime = 0f;
 		CapturedMotionInheritHandler = null;
 	}
 
@@ -799,6 +813,7 @@ public class ActorAssistant : SeqBaseAssistant
 	{
 		SequenceMotionInheritHandler capturedMotionInheritHandler = CapturedMotionInheritHandler;
 		float capturedVelocityCmPerSecond = CapturedVelocityCmPerSecond;
+		float capturedPitchBlendTime = CapturedPitchBlendTime;
 		ClearCapturedSequenceMotion();
 		if (capturedMotionInheritHandler == null || Model.DoNotHandlePlayerForControlEntityMode)
 		{
@@ -820,28 +835,29 @@ public class ActorAssistant : SeqBaseAssistant
 			USceneComponent rootComponent = ((AActor)baseCharacter).RootComponent;
 			if (rootComponent != null && ((UnrealObject)rootComponent).IsValid())
 			{
-				capturedMotionInheritHandler.Apply(baseCharacter, capturedVelocityCmPerSecond);
+				capturedMotionInheritHandler.Apply(baseCharacter, capturedVelocityCmPerSecond, capturedPitchBlendTime);
 			}
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CAllStopPromise_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CAllStopPromise_003Ed__39))]
 	public override UniTask<bool> AllStopPromise()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CAllStopPromise_003Ed__35 obj = default;
+		_003CAllStopPromise_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAllStopPromise_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAllStopPromise_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnDestroy()
 	{
 		PredictSuppressor.Release();
+		MechaMotionInheritHandler.Release();
 		base.OnDestroy();
 	}
 
@@ -1089,18 +1105,22 @@ public class ActorAssistant : SeqBaseAssistant
 
 	private void HandleFinalPos(CharacterActorComponent actorComp, Transform finalTrans)
 	{
-		//IL_020b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0212: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0256: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0081: Invalid comparison between Unknown and I4
+		//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
 		EntityHandle entityHandle = SceneTeamModel.Instance?.GetCurrentEntity;
 		if (entityHandle != null && entityHandle.Valid)
 		{
@@ -1139,7 +1159,7 @@ public class ActorAssistant : SeqBaseAssistant
 						TargetSpeed = (IVector?)(object)val
 					};
 					TeleportController.Instance.TeleportPlayerInVehicle(param);
-					goto IL_021c;
+					goto IL_0255;
 				}
 			}
 		}
@@ -1148,9 +1168,14 @@ public class ActorAssistant : SeqBaseAssistant
 		{
 			actorComp.SetActorLocation(blendOutActorLocation.ToUeVector(false), "Sequence最终位置同步", sweep: false);
 		}
-		actorComp.SetActorRotation(finalTrans.GetRotation().Rotator((Rotator)null).ToUeRotator(), "Sequence最终位置同步", sweep: false);
-		goto IL_021c;
-		IL_021c:
+		FRotator val3 = finalTrans.GetRotation().Rotator((Rotator)null).ToUeRotator();
+		if (((EntityComponent)actorComp).Entity.GetComponent<CharacterJetFlightComponent>() != null && !(CapturedMotionInheritHandler is MechaSequenceMotionInheritHandler))
+		{
+			val3 = new FRotator(0f, val3.Yaw, 0f);
+		}
+		actorComp.SetActorRotation(val3, "Sequence最终位置同步", sweep: false);
+		goto IL_0255;
+		IL_0255:
 		actorComp.ClearInput();
 		FlowController.Instance.RequestPosition((IVector)(object)finalTrans.GetLocation(), (IRotator)(object)finalTrans.GetRotation().Rotator((Rotator)null));
 		foreach (FName item2 in Model.NpcGroupPerform)
@@ -1172,7 +1197,7 @@ public class ActorAssistant : SeqBaseAssistant
 
 	public override void End()
 	{
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
 		ClearCapturedSequenceMotion();
 		if (WaitBindingEntityTask != null)
 		{
@@ -1203,6 +1228,8 @@ public class ActorAssistant : SeqBaseAssistant
 		StopStartTransformBlendTick();
 		Model.IsStartTransformBlending = false;
 		Model.StartTransformBlendCallback = null;
+		StartBlendHolding = false;
+		StartBlendHoldTick = 0;
 		if (PlotBlendController.Instance.HasUnexecutedBlendInfo)
 		{
 			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "ActorAssistant.End: 执行未执行的Blend信息", default(ReadOnlySpan<(string, object)>));
@@ -2014,17 +2041,17 @@ public class ActorAssistant : SeqBaseAssistant
 		}));
 	}
 
-	[AsyncStateMachine(typeof(_003CBeginLoadMouthAssetPromise_003Ed__58))]
+	[AsyncStateMachine(typeof(_003CBeginLoadMouthAssetPromise_003Ed__62))]
 	public UniTask<bool> BeginLoadMouthAssetPromise()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CBeginLoadMouthAssetPromise_003Ed__58 obj = default;
+		_003CBeginLoadMouthAssetPromise_003Ed__62 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBeginLoadMouthAssetPromise_003Ed__58>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBeginLoadMouthAssetPromise_003Ed__62>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2253,8 +2280,8 @@ public class ActorAssistant : SeqBaseAssistant
 		//IL_031a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_054f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_060e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0582: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0641: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04c4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_039f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03c1: Unknown result type (might be due to invalid IL or missing references)
@@ -2360,28 +2387,44 @@ public class ActorAssistant : SeqBaseAssistant
 		Model.StartTransformBlendDuration = num3;
 		Model.StartTransformBlendCallback = callback;
 		StartBlendFirstTickPending = true;
+		StartBlendHolding = false;
+		StartBlendHoldTick = 0;
 		StartBlendTicker = TickSystem.Instance.Add((Action<float>)((float delta) =>
 		{
 			TickStartTransformBlend(delta);
 		}), "StartTransformBlend", (ETickingGroup)4, true, 0, false);
+		StartBlendPreTicker = TickSystem.Instance.Add((Action<float>)((float delta) =>
+		{
+			PreWriteStartTransformBlend(delta);
+		}), "StartTransformBlendPre", (ETickingGroup)4, true, 1, false);
 		DebugPrintStartBlend($"开始混合 tag={val2} blendTime={num3:F0}ms from={StartBlendFromLocation} to={StartBlendToLocation} fromYaw={StartBlendFromRotation.Yaw:F1} toYaw={StartBlendToRotation.Yaw:F1}", new FLinearColor(0f, 1f, 0f, 1f));
 	}
 
 	public void TickStartTransformBlend(float delta)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0300: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0540: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_049f: Unknown result type (might be due to invalid IL or missing references)
 		if (StartBlendFirstTickPending)
 		{
 			StartBlendFirstTickPending = false;
@@ -2395,11 +2438,77 @@ public class ActorAssistant : SeqBaseAssistant
 				FQuat rotation = value.GetRotation();
 				StartBlendFromRotation = Rotator.Create((IRotator)(object)rotation.Rotator());
 			}
+			CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
+			if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid)
+			{
+				characterActorComponent.SetActorLocation(new FVectorDouble(StartBlendFromLocation.X, StartBlendFromLocation.Y, StartBlendFromLocation.Z), "[StartTransformBlend]", sweep: false);
+				characterActorComponent.SetActorRotation(new FRotator(StartBlendFromRotation.Pitch, StartBlendFromRotation.Yaw, StartBlendFromRotation.Roll), "[StartTransformBlend]", sweep: false);
+			}
 			DebugPrintStartBlend($"首帧重采起点 from={StartBlendFromLocation}", new FLinearColor(1f, 1f, 1f, 1f));
-			return;
 		}
-		Model.StartTransformBlendElapsed += delta;
-		float num = Math.Min(Model.StartTransformBlendElapsed / Model.StartTransformBlendDuration, 1f);
+		else if ((StartBlendHolding ? 1f : Math.Min(Model.StartTransformBlendElapsed / Model.StartTransformBlendDuration, 1f)) >= 1f)
+		{
+			if (!StartBlendHolding)
+			{
+				StartBlendHolding = true;
+				StartBlendHoldTick = 0;
+				Model.IsStartTransformBlending = false;
+				Action? startTransformBlendCallback = Model.StartTransformBlendCallback;
+				Model.StartTransformBlendCallback = null;
+				DebugPrintStartBlend($"混合完成 elapsed={Model.StartTransformBlendElapsed:F0}ms final={StartBlendToLocation} finalYaw={StartBlendToRotation.Yaw:F1}", new FLinearColor(0f, 1f, 1f, 1f));
+				Model.TwiceAnimFlag = true;
+				startTransformBlendCallback?.Invoke();
+				Model.TwiceAnimFlag = false;
+			}
+			else
+			{
+				StartBlendHoldTick++;
+				TsBaseCharacter? baseCharacter2 = Global.BaseCharacter;
+				Nullable val2 = ((baseCharacter2 != null) ? new Nullable(((AActor)baseCharacter2).D_K2_GetActorLocation()) : ((Nullable)null));
+				string value2 = ((!val2.HasValue) ? "null" : $"({val2.Value.X:F1}, {val2.Value.Y:F1}, {val2.Value.Z:F1})");
+				AActor? blendInCharacter = Model.BlendInCharacter;
+				Nullable val3 = ((blendInCharacter != null) ? new Nullable(blendInCharacter.D_K2_GetActorLocation()) : ((Nullable)null));
+				string value3 = ((!val3.HasValue) ? "null" : $"({val3.Value.X:F1}, {val3.Value.Y:F1}, {val3.Value.Z:F1})");
+				DebugPrintStartBlend($"保持中 tick={StartBlendHoldTick} state={Model.State} real={value2} seq={value3}", new FLinearColor(1f, 1f, 0f, 1f));
+			}
+			if (StartBlendHolding && (Model.State == ESequenceState.Playing || StartBlendHoldTick >= 5))
+			{
+				int startBlendHoldTick = StartBlendHoldTick;
+				StopStartTransformBlendTick();
+				StartBlendHolding = false;
+				StartBlendHoldTick = 0;
+				DebugPrintStartBlend($"结束保持 ticks={startBlendHoldTick} state={Model.State}", new FLinearColor(0f, 1f, 1f, 1f));
+			}
+		}
+	}
+
+	private void PreWriteStartTransformBlend(float delta)
+	{
+		if (!StartBlendFirstTickPending)
+		{
+			if (!StartBlendHolding)
+			{
+				Model.StartTransformBlendElapsed += delta;
+			}
+			ApplyStartTransformBlend(delta, "Pre");
+		}
+	}
+
+	private void ApplyStartTransformBlend(float delta, string phase)
+	{
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022a: Unknown result type (might be due to invalid IL or missing references)
+		float num = (StartBlendHolding ? 1f : Math.Min(Model.StartTransformBlendElapsed / Model.StartTransformBlendDuration, 1f));
 		Vector startBlendFromLocation = StartBlendFromLocation;
 		Vector startBlendToLocation = StartBlendToLocation;
 		Rotator startBlendFromRotation = StartBlendFromRotation;
@@ -2413,24 +2522,28 @@ public class ActorAssistant : SeqBaseAssistant
 		CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 		if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid)
 		{
+			TsBaseCharacter? baseCharacter = Global.BaseCharacter;
+			Nullable val = ((baseCharacter != null) ? new Nullable(((AActor)baseCharacter).D_K2_GetActorLocation()) : ((Nullable)null));
+			if (val.HasValue)
+			{
+				_ = $"({val.Value.X:F1}, {val.Value.Y:F1}, {val.Value.Z:F1})";
+			}
+			if (val.HasValue)
+			{
+				Math.Sqrt((val.Value.X - num2) * (val.Value.X - num2) + (val.Value.Y - num3) * (val.Value.Y - num3) + (val.Value.Z - num4) * (val.Value.Z - num4));
+			}
 			characterActorComponent.SetActorLocation(new FVectorDouble(num2, num3, num4), "[StartTransformBlend]", sweep: false);
 			characterActorComponent.SetActorRotation(new FRotator(num5, num6, num7), "[StartTransformBlend]", sweep: false);
-		}
-		if (num >= 1f)
-		{
-			StopStartTransformBlendTick();
-			Model.IsStartTransformBlending = false;
-			Action? startTransformBlendCallback = Model.StartTransformBlendCallback;
-			Model.StartTransformBlendCallback = null;
-			DebugPrintStartBlend($"混合完成 elapsed={Model.StartTransformBlendElapsed:F0}ms final=({num2:F1}, {num3:F1}, {num4:F1}) finalYaw={num6:F1}", new FLinearColor(0f, 1f, 1f, 1f));
-			Model.TwiceAnimFlag = true;
-			startTransformBlendCallback?.Invoke();
-			Model.TwiceAnimFlag = false;
 		}
 	}
 
 	private void StopStartTransformBlendTick()
 	{
+		if (StartBlendPreTicker != null)
+		{
+			TickSystem.Instance.Remove(StartBlendPreTicker.Id);
+			StartBlendPreTicker = null;
+		}
 		if (StartBlendTicker != null)
 		{
 			TickSystem.Instance.Remove(StartBlendTicker.Id);

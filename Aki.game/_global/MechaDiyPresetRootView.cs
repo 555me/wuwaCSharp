@@ -402,7 +402,7 @@ public class MechaDiyPresetRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		CameraComponent.Init(GetDraggable(10));
 		CameraComponent.SetModelHandle(PresetView?.ModelHandle);
-		CameraComponent.SwitchCamera(MechaSystemUtil.GetDiyPresetCameraId(modelId), blend: true, "1001008");
+		CameraComponent.SwitchCamera(MechaSystemUtil.GetDiyPresetCameraId(modelId), blend: true, "1001");
 	}
 
 	protected override void OnHandlePostLoadScene(bool isSceneLoad)

@@ -72,9 +72,9 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TTimerAction _003C_003E9__123_0;
+		public static TTimerAction _003C_003E9__124_0;
 
-		internal void _003CPlayPortalScreenEffects_003Eb__123_0(float _)
+		internal void _003CPlayPortalScreenEffects_003Eb__124_0(float _)
 		{
 			EndPortalScreenEffects();
 		}
@@ -340,6 +340,10 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		{
 			EventSystem.Instance.AddWithTargetUseHoldKey(this, ((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, OnSceneInteractionHideCompleted);
 		}
+		if (!EventSystem.Instance.Has(EEventName.ChangeModeFinish, OnChangeModeFinish))
+		{
+			EventSystem.Instance.Add(EEventName.ChangeModeFinish, (Action)OnChangeModeFinish);
+		}
 		SceneItemActorComponent? actorComp2 = ActorComp;
 		if (actorComp2 != null && actorComp2.GetIsSceneInteractionLoadCompleted())
 		{
@@ -362,6 +366,10 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		if (EventSystem.Instance.HasWithTarget((object)((EntityComponent)this).Entity, EEventName.OnMyPlayerInOutRangeLocal, (Delegate)new Action<bool>(OnRoleInOutRange)))
 		{
 			EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.OnMyPlayerInOutRangeLocal, (Delegate)new Action<bool>(OnRoleInOutRange));
+		}
+		if (EventSystem.Instance.Has(EEventName.ChangeModeFinish, OnChangeModeFinish))
+		{
+			EventSystem.Instance.Remove(EEventName.ChangeModeFinish, (Action)OnChangeModeFinish);
 		}
 		EndPortalScreenEffects();
 		BP_EffectActor_C? portalEffectActor = GetPortalEffectActor();
@@ -422,6 +430,20 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 	{
 		TryUnRegisterPortal();
 		UnPreparePortal();
+	}
+
+	private void OnChangeModeFinish()
+	{
+		if (!((EntityComponent)this).Active || !CanPreparePortal())
+		{
+			TryUnRegisterPortal();
+			UnPreparePortal();
+		}
+		else if (!IsPortalPrepared)
+		{
+			PreparePortal();
+			TryRegisterPortal();
+		}
 	}
 
 	private void WaitDynamicPortalCreatorInit()
@@ -581,6 +603,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 
 	private void UnPreparePortal()
 	{
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsPortalPrepareStarted)
 		{
 			return;
@@ -616,6 +639,11 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			WaitPortalCreatorTask?.Cancel();
 			WaitPortalCreatorTask = null;
 			PortalController.Instance.AfterDeleteDynamicPortal(this);
+		}
+		else
+		{
+			long entityId = (((int)PortalModelType == 0) ? CreatureDataId : PairCreatureDataId);
+			PortalController.Instance.RemoveStaticPortalCache(entityId);
 		}
 		SetPortalStateFlagsMatch(EPortalStateFlag.Prepared, match: false);
 		SetPortalStateFlagsMatch(EPortalStateFlag.PrepareStarted, match: false);
@@ -1528,6 +1556,25 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 
 	private void TriggerOverlapEvent(AActor? otherActor)
 	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		if (ActorComp == null)
+		{
+			return;
+		}
+		EOnlineInteractType entityOnlineInteractType = ActorComp.CreatureData.GetEntityOnlineInteractType();
+		if (!LevelGamePlayController.Instance.MultiplayerLimitTypeCheck(entityOnlineInteractType, bShowTips: false))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("CreatureDataId", CreatureDataId);
+			buffer[1] = ("PbDataId", PbDataId);
+			buffer[2] = ("OnlineInteractType", entityOnlineInteractType);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "传送门: 联机交互类型限制，忽略传送", (ReadOnlySpan<(string, object)>)buffer);
+			return;
+		}
 		TsBaseCharacter baseCharacter = Global.BaseCharacter;
 		if (baseCharacter == null || ((object)otherActor != baseCharacter && !(otherActor is BP_BaseItem_C)))
 		{
@@ -1536,11 +1583,11 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		HashSet<AActor>? actorTeleporting = _actorTeleporting;
 		if (actorTeleporting != null && actorTeleporting.Contains(otherActor))
 		{
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("CreatureDataId", CreatureDataId);
-			buffer[1] = ("PbDataId", PbDataId);
-			instance.Info((ELogModule)76, (ELogAuthor)40, "传送门: actor正在传送中，不允许重复触发", (ReadOnlySpan<(string, object)>)buffer);
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("CreatureDataId", CreatureDataId);
+			buffer2[1] = ("PbDataId", PbDataId);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "传送门: actor正在传送中，不允许重复触发", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
@@ -1578,19 +1625,19 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			{
 				sceneItemManipulableCastState.CallHitCallback(otherActor, ActorComp?.Owner);
 			}
-			Log instance2 = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-			buffer2[0] = ("CreatureDataId", CreatureDataId);
-			buffer2[1] = ("PbDataId", PbDataId);
-			instance2.Info((ELogModule)76, (ELogAuthor)40, "传送门: 不是从正面进入传送门，忽略", (ReadOnlySpan<(string, object)>)buffer2);
-		}
-		else if (!CanActorPassPortalSafely(otherActor, (object)otherActor == baseCharacter))
-		{
 			Log instance3 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("CreatureDataId", CreatureDataId);
 			buffer3[1] = ("PbDataId", PbDataId);
-			instance3.Info((ELogModule)76, (ELogAuthor)40, "传送门: 无法安全通过传送门，忽略", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)76, (ELogAuthor)40, "传送门: 不是从正面进入传送门，忽略", (ReadOnlySpan<(string, object)>)buffer3);
+		}
+		else if (!CanActorPassPortalSafely(otherActor, (object)otherActor == baseCharacter))
+		{
+			Log instance4 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
+			buffer4[0] = ("CreatureDataId", CreatureDataId);
+			buffer4[1] = ("PbDataId", PbDataId);
+			instance4.Info((ELogModule)76, (ELogAuthor)40, "传送门: 无法安全通过传送门，忽略", (ReadOnlySpan<(string, object)>)buffer4);
 		}
 		else if (entityByActor == null || !entityByActor.Valid || !(((Entity)entityByActor.Entity).GetComponent<SceneItemManipulatableComponent>()?.CurrentState is SceneItemManipulatableCastProjectileState))
 		{
@@ -2208,14 +2255,14 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			TimerSystem.Instance.Remove(_endScreenEffectTimerHandle);
 		}
 		TimerSystemInstance instance2 = TimerSystem.Instance;
-		TTimerAction val = _003C_003Ec._003C_003E9__123_0;
+		TTimerAction val = _003C_003Ec._003C_003E9__124_0;
 		if (val == null)
 		{
 			TTimerAction val2 = (float _) =>
 			{
 				EndPortalScreenEffects();
 			};
-			_003C_003Ec._003C_003E9__123_0 = val2;
+			_003C_003Ec._003C_003E9__124_0 = val2;
 			val = val2;
 		}
 		_endScreenEffectTimerHandle = instance2.Delay(val, interval, (Stat)null, (string)null, true, 1f);

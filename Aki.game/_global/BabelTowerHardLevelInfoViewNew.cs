@@ -714,6 +714,7 @@ public class BabelTowerHardLevelInfoViewNew : UiViewBase
 		RoleTeamItem?.SetUiActive(visibility: true);
 		RoleTeamItem?.Refresh();
 		RightItem?.SetRoleDetailBtnVisible(visible: true);
+		RefreshUiBlurBehaviour();
 	}
 
 	private void OnRoleTeamRefresh()
@@ -734,6 +735,7 @@ public class BabelTowerHardLevelInfoViewNew : UiViewBase
 			item.SetUIActive(true);
 		}
 		RightItem?.SetRoleDetailBtnVisible(visible: false);
+		RefreshUiBlurBehaviour();
 	}
 
 	private void RefreshHardBg()

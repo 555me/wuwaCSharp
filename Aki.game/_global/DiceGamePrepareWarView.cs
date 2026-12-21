@@ -70,7 +70,7 @@ public class DiceGamePrepareWarView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEnterConfirmedAsync_003Ed__69 : IAsyncStateMachine
+	private struct _003CEnterConfirmedAsync_003Ed__73 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -125,7 +125,7 @@ public class DiceGamePrepareWarView : UiViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEnterConfirmedAsync_003Ed__69>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEnterConfirmedAsync_003Ed__73>(ref val, ref this);
 							return;
 						}
 					}
@@ -184,7 +184,7 @@ public class DiceGamePrepareWarView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__40 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -269,7 +269,7 @@ public class DiceGamePrepareWarView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__40>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val2, ref this);
 						return;
 					}
 				}
@@ -335,7 +335,7 @@ public class DiceGamePrepareWarView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnConfirmClicked_003Ed__68 : IAsyncStateMachine
+	private struct _003COnConfirmClicked_003Ed__72 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -386,7 +386,7 @@ public class DiceGamePrepareWarView : UiViewBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnConfirmClicked_003Ed__68>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnConfirmClicked_003Ed__72>(ref val, ref this);
 								return;
 							}
 							goto IL_0103;
@@ -438,7 +438,7 @@ public class DiceGamePrepareWarView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshDataAsync_003Ed__54 : IAsyncStateMachine
+	private struct _003CRefreshDataAsync_003Ed__58 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -452,9 +452,9 @@ public class DiceGamePrepareWarView : UiViewBase
 
 		private void MoveNext()
 		{
-			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
@@ -473,7 +473,7 @@ public class DiceGamePrepareWarView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<DiceGameViewData>, _003CRefreshDataAsync_003Ed__54>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<DiceGameViewData>, _003CRefreshDataAsync_003Ed__58>(ref val, ref this);
 						return;
 					}
 				}
@@ -491,6 +491,7 @@ public class DiceGamePrepareWarView : UiViewBase
 						diceGamePrepareWarView.Prepare.UpdateActivity(result);
 					}
 					diceGamePrepareWarView.Refresh();
+					diceGamePrepareWarView.TryTriggerInitialDuelTabGuide();
 				}
 			}
 			catch (Exception exception)
@@ -571,6 +572,8 @@ public class DiceGamePrepareWarView : UiViewBase
 	private bool _opened;
 
 	private bool syncLoadoutOnShow;
+
+	private bool pendingInitialDuelTabGuide;
 
 	private int _requestGeneration;
 
@@ -681,17 +684,17 @@ public class DiceGamePrepareWarView : UiViewBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__40))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__41))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__40 obj = default;
+		_003COnBeforeStartAsync_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -755,8 +758,9 @@ public class DiceGamePrepareWarView : UiViewBase
 
 	protected override void OnBeforeShowImplementImplement()
 	{
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
 		_visible = true;
+		pendingInitialDuelTabGuide = true;
 		_enterPending = DiceGameEntryController.IsEntering;
 		EnterFailure = string.Empty;
 		if (!_opened)
@@ -783,6 +787,7 @@ public class DiceGamePrepareWarView : UiViewBase
 	protected override void OnAfterHideImplementImplement()
 	{
 		_visible = false;
+		pendingInitialDuelTabGuide = false;
 		_requestGeneration++;
 	}
 
@@ -794,6 +799,35 @@ public class DiceGamePrepareWarView : UiViewBase
 	protected override void OnAfterShow()
 	{
 		Refresh();
+	}
+
+	protected override void OnFinishShow()
+	{
+		base.OnFinishShow();
+		TryTriggerInitialDuelTabGuide();
+	}
+
+	private void TryTriggerInitialDuelTabGuide()
+	{
+		if (pendingInitialDuelTabGuide && IsShow && Prepare.Dungeon != null)
+		{
+			pendingInitialDuelTabGuide = false;
+			TryTriggerDuelTabGuide();
+		}
+	}
+
+	private void TryTriggerDuelTabGuide()
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Invalid comparison between Unknown and I4
+		if (IsShow)
+		{
+			DiceGameNpcDungeonSnapshot? dungeon = Prepare.Dungeon;
+			if (dungeon != null && (int)dungeon.ChallengeType == 2)
+			{
+				EventSystem.Instance.Emit(EEventName.OnGuideTriggerEvent, "DiceGamePrepareDuelTabShown");
+			}
+		}
 	}
 
 	protected override void OnAddEventListener()
@@ -829,6 +863,7 @@ public class DiceGamePrepareWarView : UiViewBase
 				Prepare.SelectLoadout(viewData.CurLoadoutIndex);
 			}
 			Refresh();
+			TryTriggerInitialDuelTabGuide();
 		}
 	}
 
@@ -838,21 +873,22 @@ public class DiceGamePrepareWarView : UiViewBase
 		{
 			Prepare.UpdateActivity(DiceGameModel.Instance.GetViewData(Prepare.ActivityId));
 			Refresh();
+			TryTriggerInitialDuelTabGuide();
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshDataAsync_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CRefreshDataAsync_003Ed__58))]
 	private UniTask RefreshDataAsync(int generation)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshDataAsync_003Ed__54 obj = default;
+		_003CRefreshDataAsync_003Ed__58 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.generation = generation;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshDataAsync_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshDataAsync_003Ed__58>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1071,6 +1107,8 @@ public class DiceGamePrepareWarView : UiViewBase
 			if (dungeon != Prepare.Dungeon)
 			{
 				PlayOrReplaySequence("Switch");
+				pendingInitialDuelTabGuide = false;
+				TryTriggerDuelTabGuide();
 			}
 		}
 	}
@@ -1156,8 +1194,10 @@ public class DiceGamePrepareWarView : UiViewBase
 
 	private string GetTipsText(DiceGameNpcDungeonSnapshot? dungeon, bool free, bool hasBetRewards, int rank)
 	{
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Invalid comparison between Unknown and I4
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		if (!Prepare.CanEnter)
 		{
 			return string.Empty;
@@ -1174,23 +1214,20 @@ public class DiceGamePrepareWarView : UiViewBase
 			}
 			return GetLocalText("FateDice_Preparation_SparBetTip");
 		}
+		if (dungeon == null || (int)dungeon.ChallengeStatus == 1)
+		{
+			return string.Empty;
+		}
+		Nullable challengeGroup = DiceGameEntryController.GetChallengeGroup(Prepare.NpcId, dungeon);
 		int num;
-		if (dungeon == null)
+		if (!challengeGroup.HasValue)
 		{
 			num = 0;
 		}
 		else
 		{
-			Nullable challengeGroup = DiceGameEntryController.GetChallengeGroup(Prepare.NpcId, dungeon);
-			if (!challengeGroup.HasValue)
-			{
-				num = 0;
-			}
-			else
-			{
-				DiceGameDungeonGroup valueOrDefault = challengeGroup.GetValueOrDefault();
-				num = valueOrDefault.RecommandRank;
-			}
+			DiceGameDungeonGroup valueOrDefault = challengeGroup.GetValueOrDefault();
+			num = valueOrDefault.RecommandRank;
 		}
 		int num2 = num;
 		if (rank >= num2)
@@ -1360,31 +1397,31 @@ public class DiceGamePrepareWarView : UiViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnConfirmClicked_003Ed__68))]
+	[AsyncStateMachine(typeof(_003COnConfirmClicked_003Ed__72))]
 	private UniTask OnConfirmClicked()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnConfirmClicked_003Ed__68 obj = default;
+		_003COnConfirmClicked_003Ed__72 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnConfirmClicked_003Ed__68>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnConfirmClicked_003Ed__72>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CEnterConfirmedAsync_003Ed__69))]
+	[AsyncStateMachine(typeof(_003CEnterConfirmedAsync_003Ed__73))]
 	private UniTask EnterConfirmedAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CEnterConfirmedAsync_003Ed__69 obj = default;
+		_003CEnterConfirmedAsync_003Ed__73 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEnterConfirmedAsync_003Ed__69>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEnterConfirmedAsync_003Ed__73>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

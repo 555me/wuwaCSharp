@@ -461,7 +461,7 @@ public class PlotTemplate : ConfigBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass148_0
+	private sealed class _003C_003Ec__DisplayClass149_0
 	{
 		public PlotTemplate _003C_003E4__this;
 
@@ -493,7 +493,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEndTemplateNew_003Ed__95 : IAsyncStateMachine
+	private struct _003CEndTemplateNew_003Ed__96 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -557,7 +557,7 @@ public class PlotTemplate : ConfigBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEndTemplateNew_003Ed__95>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEndTemplateNew_003Ed__96>(ref val, ref this);
 							return;
 						}
 						goto IL_009b;
@@ -663,7 +663,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEndTemplateNew_003Ed__95>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEndTemplateNew_003Ed__96>(ref val, ref this);
 						return;
 					}
 					goto IL_0301;
@@ -705,7 +705,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHandleTemplateShowTalk_003Ed__99 : IAsyncStateMachine
+	private struct _003CHandleTemplateShowTalk_003Ed__100 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -784,7 +784,7 @@ public class PlotTemplate : ConfigBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleTemplateShowTalk_003Ed__99>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleTemplateShowTalk_003Ed__100>(ref val, ref this);
 							return;
 						}
 						goto IL_01ea;
@@ -846,7 +846,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadSeqFace_003Ed__175 : IAsyncStateMachine
+	private struct _003CLoadSeqFace_003Ed__176 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -896,7 +896,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSeqFace_003Ed__175>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSeqFace_003Ed__176>(ref val, ref this);
 						return;
 					}
 				}
@@ -939,7 +939,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayFlowTemplateTransitionFadeIn_003Ed__120 : IAsyncStateMachine
+	private struct _003CPlayFlowTemplateTransitionFadeIn_003Ed__121 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1008,7 +1008,7 @@ public class PlotTemplate : ConfigBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayFlowTemplateTransitionFadeIn_003Ed__120>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayFlowTemplateTransitionFadeIn_003Ed__121>(ref val, ref this);
 							return;
 						}
 						goto IL_0176;
@@ -1058,7 +1058,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayMontageLooping_003Ed__148 : IAsyncStateMachine
+	private struct _003CPlayMontageLooping_003Ed__149 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1070,7 +1070,7 @@ public class PlotTemplate : ConfigBase
 
 		public ActorData actorData;
 
-		private _003C_003Ec__DisplayClass148_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass149_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -1114,7 +1114,7 @@ public class PlotTemplate : ConfigBase
 						num = (_003C_003E1__state = -1);
 						goto IL_01e1;
 					}
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass148_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass149_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.path = path;
 					_003C_003E8__1.actorData = actorData;
@@ -1133,7 +1133,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayMontageLooping_003Ed__148>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayMontageLooping_003Ed__149>(ref val, ref this);
 						return;
 					}
 				}
@@ -1165,7 +1165,7 @@ public class PlotTemplate : ConfigBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayMontageLooping_003Ed__148>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayMontageLooping_003Ed__149>(ref val, ref this);
 					return;
 				}
 				goto IL_01e1;
@@ -1205,7 +1205,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadFaceShadowRangeLock_003Ed__103 : IAsyncStateMachine
+	private struct _003CPreloadFaceShadowRangeLock_003Ed__104 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1268,7 +1268,7 @@ public class PlotTemplate : ConfigBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadFaceShadowRangeLock_003Ed__103>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadFaceShadowRangeLock_003Ed__104>(ref val, ref this);
 							return;
 						}
 						goto IL_010c;
@@ -1311,7 +1311,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadMontage_003Ed__101 : IAsyncStateMachine
+	private struct _003CPreloadMontage_003Ed__102 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1433,7 +1433,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadMontage_003Ed__101>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadMontage_003Ed__102>(ref val, ref this);
 						return;
 					}
 					goto IL_0222;
@@ -1474,7 +1474,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadTalkEffects_003Ed__102 : IAsyncStateMachine
+	private struct _003CPreloadTalkEffects_003Ed__103 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1597,7 +1597,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadTalkEffects_003Ed__102>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadTalkEffects_003Ed__103>(ref val, ref this);
 						return;
 					}
 					goto IL_01d7;
@@ -1638,7 +1638,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CReleaseActor_003Ed__122 : IAsyncStateMachine
+	private struct _003CReleaseActor_003Ed__123 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1857,7 +1857,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val5;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseActor_003Ed__122>(ref val5, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseActor_003Ed__123>(ref val5, ref this);
 						return;
 					}
 				}
@@ -1900,7 +1900,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CResetActorTransform_003Ed__123 : IAsyncStateMachine
+	private struct _003CResetActorTransform_003Ed__124 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1916,22 +1916,25 @@ public class PlotTemplate : ConfigBase
 
 		private void MoveNext()
 		{
-			//IL_030e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0368: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0375: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0336: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0345: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0277: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0390: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0319: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0333: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0338: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PlotTemplate plotTemplate = _003C_003E4__this;
 			try
@@ -1942,7 +1945,7 @@ public class PlotTemplate : ConfigBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_032a;
+					goto IL_0384;
 				}
 				if (actorData.IsPlayer() || !actorData.PositionLocked)
 				{
@@ -1980,16 +1983,24 @@ public class PlotTemplate : ConfigBase
 								{
 									component.SetInputRotator((IRotator)(object)val3);
 								}
-								else
+								else if (!MathUtils.Instance.IsAngleNearEqual((double)val3.Yaw, (double)component.ActorRotationProxy.Yaw, 1.0))
 								{
-									BasePerformComponent component2 = val4.GetComponent<BasePerformComponent>();
-									Rotator val5 = Rotator.Create((IRotator)(object)val3);
-									Vector val6 = Vector.Create();
-									val5.Vector(val6);
-									component2.PerformTurn(EPerformMode.Plot, new TurnParam
+									if (plotTemplate.Context.IsBackground)
 									{
-										Direction = val6
-									});
+										component.SetActorRotation(val3, "模板演出结束设置位置", sweep: false);
+										component.SetInputRotator((IRotator)(object)val3);
+									}
+									else
+									{
+										BasePerformComponent component2 = val4.GetComponent<BasePerformComponent>();
+										Rotator val5 = Rotator.Create((IRotator)(object)val3);
+										Vector val6 = Vector.Create();
+										val5.Vector(val6);
+										component2.PerformTurn(EPerformMode.Plot, new TurnParam
+										{
+											Direction = val6
+										});
+									}
 								}
 							}
 							else
@@ -2001,10 +2012,10 @@ public class PlotTemplate : ConfigBase
 									{
 										num = (_003C_003E1__state = 0);
 										_003C_003Eu__1 = val;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CResetActorTransform_003Ed__123>(ref val, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CResetActorTransform_003Ed__124>(ref val, ref this);
 										return;
 									}
-									goto IL_032a;
+									goto IL_0384;
 								}
 								component.SetActorRotation(val3, "模板演出结束设置位置", sweep: false);
 								component.SetInputRotator((IRotator)(object)val3);
@@ -2019,7 +2030,7 @@ public class PlotTemplate : ConfigBase
 					}
 				}
 				goto end_IL_000e;
-				IL_032a:
+				IL_0384:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -2054,7 +2065,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetTemplateNew_003Ed__93 : IAsyncStateMachine
+	private struct _003CSetTemplateNew_003Ed__94 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2118,7 +2129,7 @@ public class PlotTemplate : ConfigBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTemplateNew_003Ed__93>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTemplateNew_003Ed__94>(ref val, ref this);
 							return;
 						}
 						goto IL_00b2;
@@ -2185,7 +2196,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTemplateNew_003Ed__93>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTemplateNew_003Ed__94>(ref val, ref this);
 						return;
 					}
 					goto IL_0433;
@@ -2226,7 +2237,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetupTemplateActor_003Ed__110 : IAsyncStateMachine
+	private struct _003CSetupTemplateActor_003Ed__111 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2449,7 +2460,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetupTemplateActor_003Ed__110>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetupTemplateActor_003Ed__111>(ref val, ref this);
 						return;
 					}
 				}
@@ -2475,7 +2486,7 @@ public class PlotTemplate : ConfigBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetupTemplateActor_003Ed__110>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetupTemplateActor_003Ed__111>(ref val, ref this);
 						return;
 					}
 					goto IL_09c7;
@@ -2513,7 +2524,7 @@ public class PlotTemplate : ConfigBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTweenCameraBlur_003Ed__119 : IAsyncStateMachine
+	private struct _003CTweenCameraBlur_003Ed__120 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2607,7 +2618,7 @@ public class PlotTemplate : ConfigBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTweenCameraBlur_003Ed__119>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTweenCameraBlur_003Ed__120>(ref val, ref this);
 							return;
 						}
 						goto IL_016a;
@@ -2685,6 +2696,8 @@ public class PlotTemplate : ConfigBase
 	private const float BLUR_TRANSITION_FOCAL_REGION = 0f;
 
 	private const float BLUR_TRANSITION_FOCUS_PHASE_RATIO = 0.3f;
+
+	private const float RESET_TURN_YAW_TOLERANCE = 1f;
 
 	private const int MAX_POS_DIST_SQ = 1000000;
 
@@ -2927,18 +2940,18 @@ public class PlotTemplate : ConfigBase
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CSetTemplateNew_003Ed__93))]
+	[AsyncStateMachine(typeof(_003CSetTemplateNew_003Ed__94))]
 	public UniTask SetTemplateNew(SetFlowTemplate? inParam)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetTemplateNew_003Ed__93 obj = default;
+		_003CSetTemplateNew_003Ed__94 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.inParam = inParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetTemplateNew_003Ed__93>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetTemplateNew_003Ed__94>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2982,18 +2995,18 @@ public class PlotTemplate : ConfigBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CEndTemplateNew_003Ed__95))]
+	[AsyncStateMachine(typeof(_003CEndTemplateNew_003Ed__96))]
 	public UniTask EndTemplateNew(CloseFlowTemplate? inParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CEndTemplateNew_003Ed__95 obj = default;
+		_003CEndTemplateNew_003Ed__96 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.inParam = inParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEndTemplateNew_003Ed__95>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEndTemplateNew_003Ed__96>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3032,18 +3045,18 @@ public class PlotTemplate : ConfigBase
 		LevelDMouthActorMap.Clear();
 	}
 
-	[AsyncStateMachine(typeof(_003CHandleTemplateShowTalk_003Ed__99))]
+	[AsyncStateMachine(typeof(_003CHandleTemplateShowTalk_003Ed__100))]
 	public UniTask HandleTemplateShowTalk(ITalkItem talkItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CHandleTemplateShowTalk_003Ed__99 obj = default;
+		_003CHandleTemplateShowTalk_003Ed__100 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.talkItem = talkItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHandleTemplateShowTalk_003Ed__99>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHandleTemplateShowTalk_003Ed__100>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3069,46 +3082,46 @@ public class PlotTemplate : ConfigBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadMontage_003Ed__101))]
+	[AsyncStateMachine(typeof(_003CPreloadMontage_003Ed__102))]
 	private UniTask PreloadMontage()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadMontage_003Ed__101 obj = default;
+		_003CPreloadMontage_003Ed__102 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadMontage_003Ed__101>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadMontage_003Ed__102>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadTalkEffects_003Ed__102))]
+	[AsyncStateMachine(typeof(_003CPreloadTalkEffects_003Ed__103))]
 	private UniTask PreloadTalkEffects()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadTalkEffects_003Ed__102 obj = default;
+		_003CPreloadTalkEffects_003Ed__103 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadTalkEffects_003Ed__102>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadTalkEffects_003Ed__103>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadFaceShadowRangeLock_003Ed__103))]
+	[AsyncStateMachine(typeof(_003CPreloadFaceShadowRangeLock_003Ed__104))]
 	private UniTask PreloadFaceShadowRangeLock(BeginFlowTemplate inParam)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadFaceShadowRangeLock_003Ed__103 obj = default;
+		_003CPreloadFaceShadowRangeLock_003Ed__104 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.inParam = inParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadFaceShadowRangeLock_003Ed__103>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadFaceShadowRangeLock_003Ed__104>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3515,18 +3528,18 @@ public class PlotTemplate : ConfigBase
 		CurSceneType = ((match2.Success && match2.Groups.Count > 0) ? match2.Groups[0].Value : ESceneType.UNDEFINED.ToString());
 	}
 
-	[AsyncStateMachine(typeof(_003CSetupTemplateActor_003Ed__110))]
+	[AsyncStateMachine(typeof(_003CSetupTemplateActor_003Ed__111))]
 	private UniTask SetupTemplateActor(bool isOverrided)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetupTemplateActor_003Ed__110 obj = default;
+		_003CSetupTemplateActor_003Ed__111 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isOverrided = isOverrided;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetupTemplateActor_003Ed__110>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetupTemplateActor_003Ed__111>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3727,13 +3740,13 @@ public class PlotTemplate : ConfigBase
 		camComp.CurrentFocalRegion = param.FocalRegion;
 	}
 
-	[AsyncStateMachine(typeof(_003CTweenCameraBlur_003Ed__119))]
+	[AsyncStateMachine(typeof(_003CTweenCameraBlur_003Ed__120))]
 	private UniTask TweenCameraBlur(UCineCameraComponent camComp, IBlurCameraParam fromParam, IBlurCameraParam toParam, float durationMs, bool frontLoadFocus)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CTweenCameraBlur_003Ed__119 obj = default;
+		_003CTweenCameraBlur_003Ed__120 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.camComp = camComp;
@@ -3742,22 +3755,22 @@ public class PlotTemplate : ConfigBase
 		obj.durationMs = durationMs;
 		obj.frontLoadFocus = frontLoadFocus;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTweenCameraBlur_003Ed__119>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTweenCameraBlur_003Ed__120>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayFlowTemplateTransitionFadeIn_003Ed__120))]
+	[AsyncStateMachine(typeof(_003CPlayFlowTemplateTransitionFadeIn_003Ed__121))]
 	private UniTask PlayFlowTemplateTransitionFadeIn(IFlowTemplateTransitionEffect effect)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayFlowTemplateTransitionFadeIn_003Ed__120 obj = default;
+		_003CPlayFlowTemplateTransitionFadeIn_003Ed__121 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.effect = effect;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayFlowTemplateTransitionFadeIn_003Ed__120>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayFlowTemplateTransitionFadeIn_003Ed__121>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3802,34 +3815,34 @@ public class PlotTemplate : ConfigBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CReleaseActor_003Ed__122))]
+	[AsyncStateMachine(typeof(_003CReleaseActor_003Ed__123))]
 	private UniTask ReleaseActor(CloseFlowTemplate? settings)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CReleaseActor_003Ed__122 obj = default;
+		_003CReleaseActor_003Ed__123 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.settings = settings;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CReleaseActor_003Ed__122>(ref obj);
+		obj._003C_003Et__builder.Start<_003CReleaseActor_003Ed__123>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CResetActorTransform_003Ed__123))]
+	[AsyncStateMachine(typeof(_003CResetActorTransform_003Ed__124))]
 	private UniTask ResetActorTransform(ActorData actorData, bool needReset = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CResetActorTransform_003Ed__123 obj = default;
+		_003CResetActorTransform_003Ed__124 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.actorData = actorData;
 		obj.needReset = needReset;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CResetActorTransform_003Ed__123>(ref obj);
+		obj._003C_003Et__builder.Start<_003CResetActorTransform_003Ed__124>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5054,19 +5067,19 @@ public class PlotTemplate : ConfigBase
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayMontageLooping_003Ed__148))]
+	[AsyncStateMachine(typeof(_003CPlayMontageLooping_003Ed__149))]
 	private UniTask PlayMontageLooping(ActorData actorData, string path)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayMontageLooping_003Ed__148 obj = default;
+		_003CPlayMontageLooping_003Ed__149 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.actorData = actorData;
 		obj.path = path;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayMontageLooping_003Ed__148>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayMontageLooping_003Ed__149>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5944,19 +5957,19 @@ public class PlotTemplate : ConfigBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSeqFace_003Ed__175))]
+	[AsyncStateMachine(typeof(_003CLoadSeqFace_003Ed__176))]
 	private UniTask LoadSeqFace(ActorData actorData, string path)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSeqFace_003Ed__175 obj = default;
+		_003CLoadSeqFace_003Ed__176 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.actorData = actorData;
 		obj.path = path;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSeqFace_003Ed__175>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadSeqFace_003Ed__176>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

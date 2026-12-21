@@ -20,6 +20,8 @@ public class EChronicleTextKey
 
 	public const string TipsFunFactTimeLimit = "WanderingTrails_Common_Tips_2";
 
+	public const string TipsMultiDisabled = "ErrorCode_200176_Text";
+
 	public const string RewardTitleNormal = "WanderingTrails_Module4_1004";
 
 	public const string RewardTitleProb = "WanderingTrails_Module4_1005";

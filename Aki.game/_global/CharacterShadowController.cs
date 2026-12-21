@@ -20,7 +20,7 @@ public class CharacterShadowController : ControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTrySendMessage_003Ed__24 : IAsyncStateMachine
+	private struct _003CTrySendMessage_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -73,7 +73,7 @@ public class CharacterShadowController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CTrySendMessage_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CTrySendMessage_003Ed__28>(ref val, ref this);
 						return;
 					}
 					goto IL_00f4;
@@ -136,6 +136,8 @@ public class CharacterShadowController : ControllerBase
 
 	private readonly HashSet<EntityHandle> RoleEntityHandles = new HashSet<EntityHandle>();
 
+	private readonly HashSet<EntityHandle> AllCharacterEntities = new HashSet<EntityHandle>();
+
 	private readonly List<EntityHandle> QueryEntityResultCache = new List<EntityHandle>();
 
 	private readonly HashSet<EntityHandle> DecalShadowEntitiesSet = new HashSet<EntityHandle>();
@@ -143,6 +145,8 @@ public class CharacterShadowController : ControllerBase
 	private readonly HashSet<EntityHandle> RealShadowEntitiesSet = new HashSet<EntityHandle>();
 
 	private HashSet<EntityHandle> LastFrameDecalShadowEntitiesSet = new HashSet<EntityHandle>();
+
+	private bool IsPlotShadowOverrideActive;
 
 	private readonly bool DebugLogEnabled;
 
@@ -167,6 +171,8 @@ public class CharacterShadowController : ControllerBase
 	protected override bool OnClear()
 	{
 		OnRemoveEvents();
+		IsPlotShadowOverrideActive = false;
+		AllCharacterEntities.Clear();
 		return true;
 	}
 
@@ -175,6 +181,8 @@ public class CharacterShadowController : ControllerBase
 		EventSystem.Instance.Add(EEventName.SetImageQuality, (Action)OnSetImageQuality);
 		EventSystem.Instance.Add<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, OnAddEntity);
 		EventSystem.Instance.Add<ERemoveEntityType, EntityHandle>(EEventName.RemoveEntity, OnRemoveEntity);
+		EventSystem.Instance.Add<PlotInfo>(EEventName.PlotNetworkStart, OnPlotNetworkStart);
+		EventSystem.Instance.Add<PlotResultInfo>(EEventName.PlotNetworkEnd, OnPlotNetworkEnd);
 		CharacterShadowConfigChangedDelegate = DelegateUtils.ToManualReleaseDelegate<FOnCharacterShadowConfigChanged>((Delegate)new Action<FName>(OnCharacterShadowConfigChanged));
 		UKuroCharRenderingComponent.BindCharacterShadowConfigChangedCallback(CharacterShadowConfigChangedDelegate);
 	}
@@ -184,6 +192,8 @@ public class CharacterShadowController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.SetImageQuality, (Action)OnSetImageQuality);
 		EventSystem.Instance.Remove<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, OnAddEntity);
 		EventSystem.Instance.Remove<ERemoveEntityType, EntityHandle>(EEventName.RemoveEntity, OnRemoveEntity);
+		EventSystem.Instance.Remove<PlotInfo>(EEventName.PlotNetworkStart, OnPlotNetworkStart);
+		EventSystem.Instance.Remove<PlotResultInfo>(EEventName.PlotNetworkEnd, OnPlotNetworkEnd);
 		if (CharacterShadowConfigChangedDelegate != null)
 		{
 			UKuroCharRenderingComponent.UnbindCharacterShadowConfigChangedCallback();
@@ -210,21 +220,104 @@ public class CharacterShadowController : ControllerBase
 		{
 			return;
 		}
+		AllCharacterEntities.Add(handle);
 		if (creatureDataComponent.IsRole() || creatureDataComponent.GetSummonerPlayerId() != 0 || creatureDataComponent.IsVision())
 		{
 			RoleEntityHandles.Add(handle);
 			return;
 		}
 		BaseCharacterComponent component = ((Entity)handle.Entity).GetComponent<BaseCharacterComponent>();
-		if (component != null && ((UnrealObject)component.Actor).IsValid() && (EnableRealShadowNum == 0 || (MaxDecalShadowDistance > 0 && !PlotModel.Instance.IsInHighLevelPlot())))
+		if (component == null || !((UnrealObject)component.Actor).IsValid())
 		{
-			component.Actor.CharRenderingComponent?.DisableAllShadowByDecalShadowComponent();
+			return;
+		}
+		CharRenderingComponent charRenderingComponent = component.Actor.CharRenderingComponent;
+		if (charRenderingComponent != null)
+		{
+			if (IsPlotShadowOverrideActive)
+			{
+				charRenderingComponent.SetDecalShadowEnabled(enable: false);
+				charRenderingComponent.SetRealTimeShadowEnabled(enable: true);
+			}
+			else if (EnableRealShadowNum == 0 || (MaxDecalShadowDistance > 0 && !PlotModel.Instance.IsInHighLevelPlot()))
+			{
+				charRenderingComponent.DisableAllShadowByDecalShadowComponent();
+			}
 		}
 	}
 
 	private void OnRemoveEntity(ERemoveEntityType removeType, EntityHandle handle)
 	{
 		RoleEntityHandles.Remove(handle);
+		AllCharacterEntities.Remove(handle);
+	}
+
+	private void OnPlotNetworkStart(PlotInfo plotInfo)
+	{
+		if (plotInfo.PlotLevel == EPlotLevel.LevelD || plotInfo.PlotLevel == EPlotLevel.LevelE || IsPlotShadowOverrideActive)
+		{
+			return;
+		}
+		IsPlotShadowOverrideActive = true;
+		foreach (EntityHandle allCharacterEntity in AllCharacterEntities)
+		{
+			if (!allCharacterEntity.Valid || (RealShadowEntitiesSet.Contains(allCharacterEntity) && !DecalShadowEntitiesSet.Contains(allCharacterEntity)))
+			{
+				continue;
+			}
+			WorldEntity? entity = allCharacterEntity.Entity;
+			BaseCharacterComponent baseCharacterComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseCharacterComponent>() : null);
+			if (baseCharacterComponent == null || !((UnrealObject)baseCharacterComponent.Actor).IsValid())
+			{
+				continue;
+			}
+			CharRenderingComponent charRenderingComponent = baseCharacterComponent.Actor.CharRenderingComponent;
+			if (charRenderingComponent != null)
+			{
+				if (!RealShadowEntitiesSet.Contains(allCharacterEntity))
+				{
+					charRenderingComponent.SetRealTimeShadowEnabled(enable: true);
+				}
+				if (DecalShadowEntitiesSet.Contains(allCharacterEntity))
+				{
+					charRenderingComponent.SetDecalShadowEnabled(enable: false);
+				}
+			}
+		}
+	}
+
+	private void OnPlotNetworkEnd(PlotResultInfo plotResult)
+	{
+		if (!IsPlotShadowOverrideActive)
+		{
+			return;
+		}
+		IsPlotShadowOverrideActive = false;
+		foreach (EntityHandle allCharacterEntity in AllCharacterEntities)
+		{
+			if (!allCharacterEntity.Valid || (RealShadowEntitiesSet.Contains(allCharacterEntity) && !DecalShadowEntitiesSet.Contains(allCharacterEntity)))
+			{
+				continue;
+			}
+			WorldEntity? entity = allCharacterEntity.Entity;
+			BaseCharacterComponent baseCharacterComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseCharacterComponent>() : null);
+			if (baseCharacterComponent == null || !((UnrealObject)baseCharacterComponent.Actor).IsValid())
+			{
+				continue;
+			}
+			CharRenderingComponent charRenderingComponent = baseCharacterComponent.Actor.CharRenderingComponent;
+			if (charRenderingComponent != null)
+			{
+				if (!RealShadowEntitiesSet.Contains(allCharacterEntity))
+				{
+					charRenderingComponent.SetRealTimeShadowEnabled(enable: false);
+				}
+				if (DecalShadowEntitiesSet.Contains(allCharacterEntity))
+				{
+					charRenderingComponent.SetDecalShadowEnabled(enable: true);
+				}
+			}
+		}
 	}
 
 	private void GetConfigByGameSetting()
@@ -238,17 +331,17 @@ public class CharacterShadowController : ControllerBase
 		IsMainPlayerUseRealRoleShadow = GameSettingsDeviceRender.Instance.IsMainPlayerUseRealRoleShadow() != 0;
 	}
 
-	[AsyncStateMachine(typeof(_003CTrySendMessage_003Ed__24))]
+	[AsyncStateMachine(typeof(_003CTrySendMessage_003Ed__28))]
 	private UniTask TrySendMessage()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CTrySendMessage_003Ed__24 obj = default;
+		_003CTrySendMessage_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTrySendMessage_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTrySendMessage_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -265,6 +358,10 @@ public class CharacterShadowController : ControllerBase
 		}
 		_ = DebugLogEnabled;
 		LastUpdateFrame = Time.Instance.Frame;
+		if (IsPlotShadowOverrideActive)
+		{
+			return;
+		}
 		if (!PlotModel.Instance.IsInHighLevelPlot() && MaxDecalShadowDistance > 0)
 		{
 			CreatureModel.Instance.GetEntitiesInRange(MaxDecalShadowDistance, (EEntityTypeQuery)496, QueryEntityResultCache);

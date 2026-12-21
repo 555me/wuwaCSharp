@@ -660,6 +660,7 @@ public class MotorcycleControlTopPanel : BattleVisibleChildView
 		else
 		{
 			EventSystem.Instance.Add<ECommonTouchUiEditGroup>(EEventName.OnTouchUiEditSave, OnTouchUiEditSave);
+			EventSystem.Instance.Add<bool>(EEventName.OnMotorcycleRoundJoystickChanged, OnMotorcycleRoundJoystickChanged);
 		}
 		EventSystem.Instance.Add<EMotorcycleHudColorState>(EEventName.BattleUiMotorcycleHudColorStateChanged, OnHudColorStateChanged);
 	}
@@ -679,6 +680,7 @@ public class MotorcycleControlTopPanel : BattleVisibleChildView
 		else
 		{
 			EventSystem.Instance.Remove(EEventName.OnTouchUiEditSave, (Delegate)new Action<ECommonTouchUiEditGroup>(OnTouchUiEditSave));
+			EventSystem.Instance.Remove(EEventName.OnMotorcycleRoundJoystickChanged, (Delegate)new Action<bool>(OnMotorcycleRoundJoystickChanged));
 		}
 		EventSystem.Instance.Remove(EEventName.BattleUiMotorcycleHudColorStateChanged, (Delegate)new Action<EMotorcycleHudColorState>(OnHudColorStateChanged));
 	}
@@ -1018,14 +1020,21 @@ public class MotorcycleControlTopPanel : BattleVisibleChildView
 
 	private void ApplyTouchUiEditData()
 	{
-		TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(ECommonTouchUiEditGroup.Motorcycle, this, "UiItem_MotorcycleControlTopEdit");
+		TouchUiEditApplyHelper.CacheTouchUiEditInitData(ECommonTouchUiEditGroup.Motorcycle, this, "UiItem_MotorcycleControlTopEdit");
+		TouchUiEditApplyHelper.CacheTouchUiEditInitData(ECommonTouchUiEditGroup.MotorcycleRoundStick, this, "UiItem_MotorcycleControlTopEdit");
+		TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(BattleUiModel.Instance.MotorcycleData.GetIsRoundJoystickButtonLayout() ? ECommonTouchUiEditGroup.MotorcycleRoundStick : ECommonTouchUiEditGroup.Motorcycle, this, "UiItem_MotorcycleControlTopEdit");
 	}
 
 	private void OnTouchUiEditSave(ECommonTouchUiEditGroup group)
 	{
-		if (group == ECommonTouchUiEditGroup.Motorcycle)
+		if (group == ECommonTouchUiEditGroup.Motorcycle || group == ECommonTouchUiEditGroup.MotorcycleRoundStick)
 		{
 			ApplyTouchUiEditData();
 		}
+	}
+
+	private void OnMotorcycleRoundJoystickChanged(bool b)
+	{
+		ApplyTouchUiEditData();
 	}
 }

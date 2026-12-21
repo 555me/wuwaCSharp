@@ -8,7 +8,5 @@ public class ISubScreenModeInit_SetValue
 
 	public List<ISubScreenInitData> InitConfigs;
 
-	public bool? EnableExtraStreamingSource;
-
 	public int? StreamingSourcePosEntityId;
 }

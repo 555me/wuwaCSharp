@@ -49,7 +49,7 @@ public class MechaSkillDescriptionView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__26 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -102,7 +102,7 @@ public class MechaSkillDescriptionView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__27>(ref val, ref this);
 						return;
 					}
 				}
@@ -122,7 +122,7 @@ public class MechaSkillDescriptionView : UiViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__26>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__27>(ref val, ref this);
 					return;
 				}
 				goto IL_0129;
@@ -174,7 +174,9 @@ public class MechaSkillDescriptionView : UiViewBase
 
 	private int SkillId;
 
-	private bool IsTrial;
+	private bool UpgradeEntranceEnabled;
+
+	private EMechaSystemMode SystemMode;
 
 	private bool ShowNextLevelColumn;
 
@@ -303,17 +305,17 @@ public class MechaSkillDescriptionView : UiViewBase
 		EventSystem.Instance.Remove<int>(EEventName.MechaSkillLevelUp, OnSkillChanged);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__26))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__27))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__26 obj = default;
+		_003COnBeforeStartAsync_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -326,7 +328,8 @@ public class MechaSkillDescriptionView : UiViewBase
 		}
 		ModelId = mechaSkillDescriptionViewData.ModelId;
 		SkillId = mechaSkillDescriptionViewData.SkillId;
-		IsTrial = mechaSkillDescriptionViewData.IsTrial;
+		UpgradeEntranceEnabled = mechaSkillDescriptionViewData.UpgradeEntranceEnabled;
+		SystemMode = mechaSkillDescriptionViewData.SystemMode;
 		IsCloseRequested = false;
 		OnCloseRequested = mechaSkillDescriptionViewData.OnCloseRequested;
 		TermExplanationController.Instance.RegisterTextHyperlink(GetText(11), ETermExplanationViewType.Side, ETermExplanationReportType.RoleSkill, ETermExplanationViewAttachDirection.Left);
@@ -579,10 +582,10 @@ public class MechaSkillDescriptionView : UiViewBase
 
 	private void RefreshUpgradeData(EMechaSkillUpgradeState state, Nullable nextLevelConfig, int requiredMechaLevel, IReadOnlyList<int> consumeItemIds)
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = (uint)state <= 1u;
-		bool flag2 = flag && !IsTrial;
+		bool flag2 = flag && UpgradeEntranceEnabled;
 		((ULGUIBehaviour)GetExtendToggle(12)).RootUIComp.Get().SetUIActive(flag2);
 		GetItem(16).SetUIActive(flag2);
 		((UUISelectableComponent)GetButton(13)).SetSelfInteractive(state == EMechaSkillUpgradeState.CanUpgradeEnough);
@@ -627,8 +630,8 @@ public class MechaSkillDescriptionView : UiViewBase
 
 	private void RefreshCaptionCurrency(IReadOnlyList<int> consumeItemIds)
 	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		bool flag = consumeItemIds.Count > 0;
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = SystemMode == EMechaSystemMode.Normal && consumeItemIds.Count > 0;
 		CaptionItem.SetCurrencyItemVisible(flag);
 		if (flag)
 		{

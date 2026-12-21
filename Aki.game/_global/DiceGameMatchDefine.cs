@@ -97,8 +97,6 @@ internal static class DiceGameMatchDefine
 
 	internal const int DiceEffectLoadingPollIntervalMs = 16;
 
-	internal const int GameplayRequestPollIntervalMs = 50;
-
 	internal const int RewardEntryRefreshIntervalMs = 1000;
 
 	internal const int RewardLimitTimeRefreshIntervalMs = 1000;
@@ -119,15 +117,29 @@ internal static class DiceGameMatchDefine
 
 	internal const string AudioDiceRollMulti = "play_ui_dice_game_move_all";
 
+	internal const string AudioDiceMoveAllLoop = "play_ui_dice_game_move_all_loop";
+
 	internal const string AudioDiceRollSingle = "play_ui_dice_game_move_single";
 
 	internal const string AudioDiceRollSingleWhoosh = "play_ui_dice_game_move_single_whoosh";
 
 	internal const string AudioDiceMoveToSide = "play_ui_dice_game_side";
 
+	internal const string AudioDiceShuffle = "play_ui_dice_game_shuffle";
+
+	internal const string AudioDiceChange = "play_ui_dice_game_change";
+
 	internal const string AudioDiceHover = "play_ui_dice_button_cursor_dice";
 
 	internal const string AudioDiceClick = "play_ui_dice_button_click_dice";
+
+	internal const string AudioDiceSkillAdd = "play_ui_dice_game_skill_add";
+
+	internal const string AudioDiceSkillDelete = "play_ui_dice_game_skill_delete";
+
+	internal const string AudioDiceSkillBuff = "play_ui_dice_game_skill_buff";
+
+	internal const string AudioDiceSkillDebuff = "play_ui_dice_game_skill_debuff";
 
 	internal const string AudioDiceSkillTransmit = "play_ui_dice_game_skill_transmit";
 
@@ -147,10 +159,11 @@ internal static class DiceGameMatchDefine
 
 	internal const string AudioSettlementFail = "play_ui_dice_settlement_fail";
 
-	internal static readonly IReadOnlyList<string> PreloadAudioEvents = new _003C_003Ez__ReadOnlyArray<string>(new string[17]
+	internal static readonly IReadOnlyList<string> PreloadAudioEvents = new _003C_003Ez__ReadOnlyArray<string>(new string[24]
 	{
-		"play_ui_dice_game_fadein", "play_ui_dice_game_reselect", "play_ui_dice_game_move_all", "play_ui_dice_game_move_single", "play_ui_dice_game_move_single_whoosh", "play_ui_dice_game_side", "play_ui_dice_button_cursor_dice", "play_ui_dice_button_click_dice", "play_ui_dice_game_skill_transmit", "play_ui_dice_game_skill_light_gold",
-		"play_ui_dice_game_skill_light_purple", "play_ui_dice_game_score_tail", "play_ui_dice_game_hit_tail", "play_ui_dice_result_farkle", "play_ui_dice_result_combo", "play_ui_dice_settlement_success", "play_ui_dice_settlement_fail"
+		"play_ui_dice_game_fadein", "play_ui_dice_game_reselect", "play_ui_dice_game_move_all", "play_ui_dice_game_move_all_loop", "play_ui_dice_game_move_single", "play_ui_dice_game_move_single_whoosh", "play_ui_dice_game_side", "play_ui_dice_game_shuffle", "play_ui_dice_game_change", "play_ui_dice_button_cursor_dice",
+		"play_ui_dice_button_click_dice", "play_ui_dice_game_skill_add", "play_ui_dice_game_skill_delete", "play_ui_dice_game_skill_buff", "play_ui_dice_game_skill_debuff", "play_ui_dice_game_skill_transmit", "play_ui_dice_game_skill_light_gold", "play_ui_dice_game_skill_light_purple", "play_ui_dice_game_score_tail", "play_ui_dice_game_hit_tail",
+		"play_ui_dice_result_farkle", "play_ui_dice_result_combo", "play_ui_dice_settlement_success", "play_ui_dice_settlement_fail"
 	});
 
 	internal static float GetNextPlaybackSpeed(float currentSpeed)

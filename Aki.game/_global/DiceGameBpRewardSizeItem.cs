@@ -26,9 +26,9 @@ internal sealed class DiceGameBpRewardSizeItem : IDynamicScrollBaseItem<DiceGame
 
 	public FVector2D GetItemSize(DiceGameBpRewardData data)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		if (!data.Config.IsGrand)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		if (!DiceGameBpRewardDynamicItem.ShouldUseGrandTemplate(data))
 		{
 			return NormalSize;
 		}

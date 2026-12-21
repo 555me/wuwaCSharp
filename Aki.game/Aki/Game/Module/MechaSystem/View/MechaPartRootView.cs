@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using Aki.Game.Module.MechaSystem.View.Util;
 using AkiClient.Game.Aki.Character.MobilityKit.Mech.uiABP;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
@@ -212,7 +213,7 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 
 	private bool NeedRefreshOnShow;
 
-	private TsUiBlur? UiBlur;
+	private MechaPopupBlurMask? PopupBlurMask;
 
 	public MechaPartRootView(UiViewInfo viewInfo)
 		: base(viewInfo)
@@ -273,8 +274,6 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 
 	protected override void OnStart()
 	{
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
 		ViewModel = OpenParam as MechaPartRootViewModel;
 		if (ViewModel == null)
 		{
@@ -285,8 +284,7 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 		ViewModel.CameraComponent.Init(GetDraggable(10));
 		ViewModel.CameraComponent.SetModelHandle(ViewModel.UiModelHandle);
 		ViewModel.ResetEditState();
-		AUIBaseActor? rootActor = RootActor;
-		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
+		PopupBlurMask = new MechaPopupBlurMask(this);
 		UUIExtendToggle? extendToggle = GetExtendToggle(2);
 		if (extendToggle != null)
 		{
@@ -317,7 +315,7 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 		{
 			MechaSystemUtil.ShowMecha(ViewModel.UiModelHandle, isShow: true);
 			RefreshMechaInfo();
-			ApplyUiBlur((!IsPaintPanelShown) ? PartSelectPanel?.GetBlurRoot() : PaintPanel?.GetBlurRoot());
+			PopupBlurMask?.ApplyUiBlur((!IsPaintPanelShown) ? PartSelectPanel?.GetBlurRoot() : PaintPanel?.GetBlurRoot());
 			SkeletalObserverHandle? uiModelHandle = ViewModel.UiModelHandle;
 			MechaPartPaintPanel? paintPanel = PaintPanel;
 			MechaSystemUtil.SetMechaState(uiModelHandle, (paintPanel != null && paintPanel.IsShowOrShowing && PaintPanel.IsMultiSelecting()) ? EPerformanceMechaState.MechaDiy : ((EPerformanceMechaState)MechaSystemUtil.GetPartStateType(ViewModel.PartType)));
@@ -379,7 +377,7 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 
 	protected override void OnAfterHide()
 	{
-		ApplyUiBlur(null);
+		PopupBlurMask?.OnViewHidden();
 		NeedRefreshOnShow = true;
 	}
 
@@ -412,6 +410,11 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 
 	protected override void OnBeforeDestroy()
 	{
+		if (PopupBlurMask != null)
+		{
+			PopupBlurMask.OnDestroy();
+			PopupBlurMask = null;
+		}
 		if (ViewModel != null)
 		{
 			MechaSystemUtil.DestroyMecha(ViewModel.UiModelHandle);
@@ -423,7 +426,6 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 		PartSelectPanel = null;
 		PaintPanel = null;
 		CameraItem = null;
-		UiBlur = null;
 	}
 
 	private void RefreshMechaInfo()
@@ -501,22 +503,12 @@ public class MechaPartRootView : UiViewBase, IUiViewCameraBehavior
 
 	private void AfterPartSelectPanelShow()
 	{
-		ApplyUiBlur(PartSelectPanel?.GetBlurRoot());
+		PopupBlurMask?.ApplyUiBlur(PartSelectPanel?.GetBlurRoot());
 	}
 
 	private void AfterPaintPanelShow()
 	{
-		ApplyUiBlur(PaintPanel?.GetBlurRoot());
-	}
-
-	private void ApplyUiBlur(UUIItem? overrideItem)
-	{
-		if (UiBlur != null)
-		{
-			UiBlur.OverrideItem = ((overrideItem != null) ? ((UActorComponent)overrideItem).GetOwner() : null);
-			UiBlur.EnableUiBlur = overrideItem != null;
-			RefreshUiBlurBehaviour();
-		}
+		PopupBlurMask?.ApplyUiBlur(PaintPanel?.GetBlurRoot());
 	}
 
 	private void OnPaintMultiSelectChange(bool isMultiSelect)

@@ -270,14 +270,14 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0413: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0418: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0433: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0438: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043f: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		ConfigId = data.Id;
 		Selected = isSelected;
@@ -325,7 +325,7 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		Badge?.SetUiActive(hasValue);
 		if (hasValue)
 		{
-			Badge?.Refresh(data.Id, !data.Opponent, data.ActivityId);
+			Badge?.Refresh(data.Id, !data.Opponent, data.ActivityId, data.CoreBadgeLevel);
 		}
 		UUIItem? item = GetItem(1);
 		if (item != null)

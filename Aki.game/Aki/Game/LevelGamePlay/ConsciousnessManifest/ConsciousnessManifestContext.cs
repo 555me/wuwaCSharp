@@ -5,7 +5,7 @@ using CSharpScript.Game.LevelEntityAbility;
 
 namespace Aki.Game.LevelGamePlay.ConsciousnessManifest;
 
-public sealed class ConsciousnessManifestContext
+public sealed class ConsciousnessManifestContext : IClear
 {
 	public bool IsActive;
 
@@ -134,6 +134,19 @@ public sealed class ConsciousnessManifestContext
 		ResetBubbleColorState();
 		BubbleColorWeights.Clear();
 		UsableBubbleColors.Clear();
+	}
+
+	public bool ClearObject()
+	{
+		Reset();
+		SessionId = 0;
+		ScanCenter.Reset();
+		RevealVersion = 0;
+		NextBubbleShotPlanId = 0;
+		BubbleColor = BPE_BubbleColor.Golden;
+		BubbleReloadRequested = false;
+		BubbleColorTagVersion = 0;
+		return true;
 	}
 
 	private void ResetBubbleColorState()

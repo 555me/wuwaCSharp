@@ -29,7 +29,7 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__5 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__6 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -64,7 +64,7 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__5>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val2, ref this);
 						return;
 					}
 				}
@@ -107,7 +107,7 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowItem_003Ed__8 : IAsyncStateMachine
+	private struct _003CShowItem_003Ed__9 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -115,9 +115,9 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 
 		public AdvanceNoticeNewRoleTabView _003C_003E4__this;
 
-		public string path;
-
 		public int id;
+
+		public string path;
 
 		public int type;
 
@@ -127,15 +127,15 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 
 		private void MoveNext()
 		{
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AdvanceNoticeNewRoleTabView advanceNoticeNewRoleTabView = _003C_003E4__this;
 			try
@@ -146,9 +146,11 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_010a;
+					goto IL_014e;
 				}
+				advanceNoticeNewRoleTabView.CurrentItemId = id;
 				advanceNoticeNewRoleTabView.CurrentItem?.Hide();
+				advanceNoticeNewRoleTabView.CurrentItem = null;
 				if (!StringUtils.IsBlank(path))
 				{
 					if (!advanceNoticeNewRoleTabView.AdvanceNoticeItemViewMap.TryGetValue(id, out _003Citem_003E5__2))
@@ -160,34 +162,41 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 							goto end_IL_000e;
 						case EAdvanceNoticeNewRoleSubTabType.Role:
 							_003Citem_003E5__2 = new AdvanceNoticeRoleItemView();
-							goto IL_009e;
+							goto IL_00cb;
 						case EAdvanceNoticeNewRoleSubTabType.Weapon:
 							{
 								_003Citem_003E5__2 = new AdvanceNoticeItemView();
-								goto IL_009e;
+								goto IL_00cb;
 							}
-							IL_009e:
-							val2 = _003Citem_003E5__2.CreateThenShowByPathAsync(path, advanceNoticeNewRoleTabView.GetItem(11));
+							IL_00cb:
+							advanceNoticeNewRoleTabView.AdvanceNoticeItemViewMap[id] = _003Citem_003E5__2;
+							val2 = _003Citem_003E5__2.CreateByPathAsync(path, advanceNoticeNewRoleTabView.GetItem(11));
 							val = val2.GetAwaiter();
 							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowItem_003Ed__8>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowItem_003Ed__9>(ref val, ref this);
 								return;
 							}
 							break;
 						}
-						goto IL_010a;
+						goto IL_014e;
 					}
+					if (!_003Citem_003E5__2.IsCreateOrCreating && !_003Citem_003E5__2.IsStarting)
+					{
+						_003Citem_003E5__2.Show();
+						advanceNoticeNewRoleTabView.CurrentItem = _003Citem_003E5__2;
+					}
+				}
+				goto end_IL_000e;
+				IL_014e:
+				val.GetResult();
+				if (advanceNoticeNewRoleTabView.CurrentItemId == id)
+				{
 					_003Citem_003E5__2.Show();
 					advanceNoticeNewRoleTabView.CurrentItem = _003Citem_003E5__2;
 				}
-				goto end_IL_000e;
-				IL_010a:
-				val.GetResult();
-				advanceNoticeNewRoleTabView.AdvanceNoticeItemViewMap[id] = _003Citem_003E5__2;
-				advanceNoticeNewRoleTabView.CurrentItem = _003Citem_003E5__2;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -227,6 +236,8 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 
 	private AdvanceNoticeItemView? CurrentItem;
 
+	private int CurrentItemId;
+
 	protected override void OnRegisterComponent()
 	{
 		ComponentRegisterInfos = new List<(int, Type)>
@@ -246,17 +257,17 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__5))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__6))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__5 obj = default;
+		_003COnBeforeStartAsync_003Ed__6 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__5>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__6>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -311,20 +322,31 @@ public class AdvanceNoticeNewRoleTabView : AdvanceNoticeTabViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CShowItem_003Ed__8))]
+	[AsyncStateMachine(typeof(_003CShowItem_003Ed__9))]
 	private UniTask ShowItem(int id, int type, string path)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowItem_003Ed__8 obj = default;
+		_003CShowItem_003Ed__9 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.id = id;
 		obj.type = type;
 		obj.path = path;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowItem_003Ed__8>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowItem_003Ed__9>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		CurrentItemId = 0;
+		CurrentItem = null;
+		foreach (AdvanceNoticeItemView value in AdvanceNoticeItemViewMap.Values)
+		{
+			value.Destroy();
+		}
+		AdvanceNoticeItemViewMap.Clear();
 	}
 }

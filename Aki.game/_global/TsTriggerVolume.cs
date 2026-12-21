@@ -591,6 +591,10 @@ public class TsTriggerVolume : AKuroEffectActor, IUnrealUObject, IUnrealObject
 			{
 				HandleAreaLeave(RoleTriggerController.Instance.GetMyRoleTrigger(), null);
 			}
+			else
+			{
+				AreaModel.Instance?.LeaveOverlappingArea(AreaId, this);
+			}
 			AreaModel.Instance?.RemoveArea(AreaId);
 		}
 		if (SeasonAreaId != 0)
@@ -763,11 +767,12 @@ public class TsTriggerVolume : AKuroEffectActor, IUnrealUObject, IUnrealObject
 
 	private void HandleAreaEnter(AActor otherActor, AActor? overlapped)
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		if (otherActor == RoleTriggerController.Instance.GetMyRoleTrigger())
 		{
 			Log.Instance.Info((ELogModule)137, (ELogAuthor)7, "[AreaController.EnterOverlap_TstriggerVolume] 进入区域", new ReadOnlySpan<(string, object)>(("EnterArea", (object)AreaId)));
+			AreaModel.Instance?.EnterOverlappingArea(AreaId, this);
 			AreaController instance = AreaController.Instance;
 			Nullable areaInfo = AreaModel.Instance.AreaInfo;
 			int? preAreaId;
@@ -789,7 +794,8 @@ public class TsTriggerVolume : AKuroEffectActor, IUnrealUObject, IUnrealObject
 		if (otherActor == RoleTriggerController.Instance.GetMyRoleTrigger())
 		{
 			Log.Instance.Info((ELogModule)137, (ELogAuthor)7, "[AreaController.EndOverlap_TstriggerVolume] 离开区域", new ReadOnlySpan<(string, object)>(("LeaveArea", (object)AreaId)));
-			AreaController.Instance.EndOverlap(AreaId);
+			AreaModel.Instance?.LeaveOverlappingArea(AreaId, this);
+			AreaController.Instance.EndOverlap(AreaId, forceLeaveLocalOverlap: false);
 		}
 	}
 

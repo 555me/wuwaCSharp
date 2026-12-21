@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Aki.Config;
 
-public class MechaActionTagDisableHandler : DisableHandler<InputFunctionContext>
+public class MechaActionTagDisableHandler : MechaDisableHandlerBase
 {
 	[StaticVariableRuleIgnore]
 	private static List<int> MechaGoBattleActionDisableTags = new List<int>();

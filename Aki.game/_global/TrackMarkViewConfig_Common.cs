@@ -1,6 +1,6 @@
 public class TrackMarkViewConfig_Common : TrackMarkViewConfig
 {
-	public readonly int TaskMarkConfigId;
+	public readonly int? TaskMarkConfigId;
 
 	public readonly bool IsCustomIcon;
 

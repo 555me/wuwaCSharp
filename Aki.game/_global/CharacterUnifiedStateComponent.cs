@@ -323,7 +323,10 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 			break;
 		case 7:
 			SetPositionState(ECharPositionState.Air);
-			SetMoveState(ECharMoveState.WalkOnAir);
+			if (MoveState != ECharMoveState.Captured)
+			{
+				SetMoveState(ECharMoveState.WalkOnAir);
+			}
 			break;
 		case 6:
 			switch (newCustomMode)

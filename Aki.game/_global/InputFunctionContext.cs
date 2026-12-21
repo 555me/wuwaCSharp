@@ -6,6 +6,8 @@ public class InputFunctionContext(Entity entity, int skillId) : IParameterContex
 
 	public int SkillId = skillId;
 
+	public string? OutTips;
+
 	public bool IsValid()
 	{
 		return ((ObjectBase)Entity).Valid;

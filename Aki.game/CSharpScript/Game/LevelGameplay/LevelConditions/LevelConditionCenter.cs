@@ -132,6 +132,12 @@ public class LevelConditionCenter : Singleton
 		SetupCondition(ELevelGeneralCondition.CheckIsShowProgressBarInMapExploreDetailView.ToEnumString(), new LevelConditionCheckIsShowProgressBarInMapExploreDetailView(), new EEventName[1] { EEventName.OnUpdateExploreProgressBar });
 		SetupCondition(ELevelGeneralCondition.MoveStateCheck.ToEnumString(), new LevelConditionMoveStateCheck());
 		SetupCondition(ELevelGeneralCondition.CheckBuff.ToEnumString(), new LevelConditionCheckBuff());
+		SetupCondition(ELevelGeneralCondition.OnQteStart.ToEnumString(), new LevelConditionAlwaysTrue(), new EEventName[2]
+		{
+			EEventName.PanelQteStart,
+			EEventName.CommonQteStart
+		});
+		SetupCondition(ELevelGeneralCondition.CheckInQte.ToEnumString(), new LevelConditionCheckInQte());
 		SetupCondition(ELevelGeneralCondition.CheckEquippedPhantom.ToEnumString(), new LevelConditionCheckEquippedPhantom(), new EEventName[1] { EEventName.PhantomEquip });
 		SetupCondition(ELevelGeneralCondition.CheckEnemyBuff.ToEnumString(), new LevelConditionCheckEnemyBuff(), new EEventName[1] { EEventName.OnAggroAdd });
 		SetupCondition(ELevelGeneralCondition.CheckEnemyTag.ToEnumString(), new LevelConditionCheckEnemyTag(), new EEventName[1] { EEventName.OnAggroAdd });

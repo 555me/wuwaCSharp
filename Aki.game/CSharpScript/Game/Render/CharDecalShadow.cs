@@ -36,6 +36,10 @@ public class CharDecalShadow : CharRenderBase, IStaticVariableResetter
 
 	private static readonly float OpacityThresholdToDisableShadow;
 
+	public bool IsDecalShadowEnabled => DecalShadowEnabled;
+
+	public bool IsRealTimeShadowEnabled => RealTimeShadowEnabled;
+
 	public static void OnSetDecalShadowEnabled(int enable)
 	{
 		if (enable > 0)

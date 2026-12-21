@@ -23,16 +23,17 @@ public class RenderAssistant : SeqBaseAssistant
 
 	public override void PreAllPlay(Action<bool>? callback = null)
 	{
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		if (Model.IsControlEntity)
+		{
+			return;
+		}
 		IsEnableMobileKuroSpotlightsShadow = UKismetSystemLibrary.GetConsoleVariableFloatValue("r.Mobile.EnableKuroSpotlightsShadow");
 		RenderUtil.CloseToonSceneShadow();
 		RenderUtil.OpenMobileSpotLightShadow();
-		if (!Model.IsControlEntity)
-		{
-			GameSettingsDeviceRender.Instance.SetSequenceFrameRateLimit();
-		}
+		GameSettingsDeviceRender.Instance.SetSequenceFrameRateLimit();
 		if (Info.Instance.IsLowMemoryDevice)
 		{
 			int value = UStreamableRenderAsset.EncodeStreamingLODBiasMapping(0, 0, 0, 3, 4);
@@ -96,44 +97,44 @@ public class RenderAssistant : SeqBaseAssistant
 
 	public override void AllStop(Action<bool>? callback = null)
 	{
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-		RenderUtil.OpenToonSceneShadow();
-		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Mobile.EnableKuroSpotlightsShadow {IsEnableMobileKuroSpotlightsShadow}", (APlayerController)null);
-		if (Info.Instance.IsLowMemoryDevice)
-		{
-			int value = UStreamableRenderAsset.EncodeStreamingLODBiasMapping(0, 1, 2, 3, 4);
-			UKuroSequencePerformanceManager.SimpleExecuteCommand($"r.Streaming.RuntimeLODBiasDeviceMappingIndices {value}");
-		}
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
 		if (!Model.IsControlEntity)
 		{
+			RenderUtil.OpenToonSceneShadow();
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Mobile.EnableKuroSpotlightsShadow {IsEnableMobileKuroSpotlightsShadow}", (APlayerController)null);
+			if (Info.Instance.IsLowMemoryDevice)
+			{
+				int value = UStreamableRenderAsset.EncodeStreamingLODBiasMapping(0, 1, 2, 3, 4);
+				UKuroSequencePerformanceManager.SimpleExecuteCommand($"r.Streaming.RuntimeLODBiasDeviceMappingIndices {value}");
+			}
 			GameSettingsDeviceRender.Instance.CancleSequenceFrameRateLimit();
+			if (Info.Instance.IsPcOrGamepadPlatform())
+			{
+				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.AutoExposure 1", (APlayerController)null);
+			}
+			if (Model.PreviousMotionBlur != 0f)
+			{
+				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.MotionBlur.Amount {Model.PreviousMotionBlur}", (APlayerController)null);
+			}
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)GlobalData.World, RenderDataManager.Instance.GetEyesParameterMaterialParameterCollection(), EyesLightName, 1f);
+			GameSettingsDeviceRender.Instance.CancelTemporaryDisableFrameGeneration("PrePlaySequence");
+			UKuroSequencePerformanceManager.CloseKuroPerformanceMode();
+			GameModeModel.Instance.CleanScaleStreamingSource(EStreamingSourceScaleType.Plot);
+			if (PerfSightController.IsEnable)
+			{
+				UPerfSightHelper.PostEvent(819, ((object)UKuroSequencePerformanceManager.GetPerformanceMode()/*cast due to constrained. prefix*/).ToString());
+			}
+			ReleaseSeqStreamingData();
+			PreStream.Release();
+			if (IsMuteMetalFxDevice)
+			{
+				IsMuteMetalFxDevice = false;
+				GameSettingsUtils.ApplyMetalFxEnable(1);
+			}
+			IsAllSet = false;
 		}
-		if (Info.Instance.IsPcOrGamepadPlatform())
-		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.AutoExposure 1", (APlayerController)null);
-		}
-		if (Model.PreviousMotionBlur != 0f)
-		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.MotionBlur.Amount {Model.PreviousMotionBlur}", (APlayerController)null);
-		}
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)GlobalData.World, RenderDataManager.Instance.GetEyesParameterMaterialParameterCollection(), EyesLightName, 1f);
-		GameSettingsDeviceRender.Instance.CancelTemporaryDisableFrameGeneration("PrePlaySequence");
-		UKuroSequencePerformanceManager.CloseKuroPerformanceMode();
-		GameModeModel.Instance.CleanScaleStreamingSource(EStreamingSourceScaleType.Plot);
-		if (PerfSightController.IsEnable)
-		{
-			UPerfSightHelper.PostEvent(819, ((object)UKuroSequencePerformanceManager.GetPerformanceMode()/*cast due to constrained. prefix*/).ToString());
-		}
-		ReleaseSeqStreamingData();
-		PreStream.Release();
-		if (IsMuteMetalFxDevice)
-		{
-			IsMuteMetalFxDevice = false;
-			GameSettingsUtils.ApplyMetalFxEnable(1);
-		}
-		IsAllSet = false;
 	}
 
 	public override void End()

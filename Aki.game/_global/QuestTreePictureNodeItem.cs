@@ -1174,7 +1174,7 @@ public class QuestTreePictureNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		QuestTreeNode config = Data.Config;
-		if (config.QuestType != 1)
+		if (config.QuestType != 1 || !RootItem.IsUIActiveSelf())
 		{
 			return;
 		}

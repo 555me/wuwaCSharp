@@ -25,6 +25,10 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	public const int HANG_COUNT_DOWN = 20000;
 
+	private const string PlotVideoKey = "PlotVideo";
+
+	private bool HoldsPlotVideoKey;
+
 	private FlowContext? Context;
 
 	private readonly Dictionary<long, List<ActionRecord>> CacheFlowIncId = new Dictionary<long, List<ActionRecord>>();
@@ -40,6 +44,8 @@ public class FlowActionRunner : ControllerAssistantBase
 	private ActionInfo? CurSubAction;
 
 	private FlowActionBase? CurSubActionInstance;
+
+	private int ExecutedShowActionCount;
 
 	public readonly FlowSequence FlowSequence = new FlowSequence();
 
@@ -67,8 +73,66 @@ public class FlowActionRunner : ControllerAssistantBase
 		ActionGuid = ""
 	};
 
+	public override void OnAddEvents()
+	{
+		EventSystem.Instance.Add(EEventName.PlotSequenceEnd, (Action)OnPlotSequenceEnd);
+	}
+
+	public override void OnRemoveEvents()
+	{
+		EventSystem.Instance.Remove(EEventName.PlotSequenceEnd, (Action)OnPlotSequenceEnd);
+	}
+
+	private void OnPlotSequenceEnd()
+	{
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Invalid comparison between Unknown and I4
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Invalid comparison between Unknown and I4
+		FlowContext context = Context;
+		if (context == null || context.IsBackground || context.IsBreakdown)
+		{
+			return;
+		}
+		if (!FlowSequence.IsPlaying)
+		{
+			ActionInfo? curAction = CurAction;
+			if (curAction == null || (int)curAction.Name != 64)
+			{
+				return;
+			}
+		}
+		ActionInfo? val = ActionInfoList.FindLast((ActionInfo action) => action.Disabled != true && action.EdLocalDisabled != true);
+		if (val != null && (int)val.Name == 57)
+		{
+			SetPlotVideoPause(pause: true);
+		}
+	}
+
+	private void SetPlotVideoPause(bool pause)
+	{
+		if (HoldsPlotVideoKey == pause)
+		{
+			return;
+		}
+		if (pause)
+		{
+			if (!GameSettingsDeviceRender.Instance.IsSupportedAFME || UKismetSystemLibrary.GetConsoleVariableIntValue("r.KuroFI.Enable") != 1)
+			{
+				return;
+			}
+			GameSettingsDeviceRender.Instance.TemporaryDisableAFME("PlotVideo");
+		}
+		else
+		{
+			GameSettingsDeviceRender.Instance.CancelTemporaryDisableAFME("PlotVideo");
+		}
+		HoldsPlotVideoKey = pause;
+	}
+
 	protected override void OnDestroy()
 	{
+		SetPlotVideoPause(pause: false);
 		Context = null;
 		CurAction = null;
 		CurActionInstance = null;
@@ -179,6 +243,8 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	private void NextAction()
 	{
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Invalid comparison between Unknown and I4
 		if (Context == null || Context.IsBreakdown || ActionInfoList.Count <= 0)
 		{
 			FinishActions();
@@ -196,12 +262,14 @@ public class FlowActionRunner : ControllerAssistantBase
 		{
 			ResumeFromSegmentSkip(val);
 		}
+		SetPlotVideoPause((int)val.Name == 57 && !Context.IsBackground);
 		ExecuteAction(val);
 	}
 
 	private void ExecuteAction(ActionInfo actionInfo)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		FlowAction flowAction = FlowController.Instance.GetFlowAction(actionInfo.Name);
 		if (flowAction == null)
 		{
@@ -210,6 +278,10 @@ public class FlowActionRunner : ControllerAssistantBase
 		}
 		CurAction = actionInfo;
 		Context.CurActionId = actionInfo.ActionId.GetValueOrDefault();
+		if (IsShowAction(actionInfo.Name))
+		{
+			ExecutedShowActionCount++;
+		}
 		FlowActionBase flowActionBase = (CurActionInstance = flowAction.GetAction());
 		flowActionBase.Runner = this;
 		flowActionBase.Callback = OnActionFinished;
@@ -315,6 +387,7 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	private void FinishActions()
 	{
+		SetPlotVideoPause(pause: false);
 		CurActionInstance?.Recycle();
 		CurActionInstance = null;
 		CurSubActionInstance?.Recycle();
@@ -331,6 +404,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		NotifySubActionsIdle();
 		CurAction = null;
 		CurSubAction = null;
+		ExecutedShowActionCount = 0;
 		PlotController.Instance.CloseAllUi(Context?.FlowIncId);
 		PlotController.Instance.EnsureFormationMemoryMaskBeforePlotEnd();
 		CloseLoading(() =>
@@ -487,11 +561,11 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	public UniTask WaitSubActionsFinishAsync()
 	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Expected Obj, but got Unknown
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		if (CurSubActionInstance == null && SubActionInfoList.Size <= 0)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Expected Obj, but got Unknown
+		if (CurSubActionInstance == null)
 		{
 			return UniTask.CompletedTask;
 		}
@@ -514,6 +588,7 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	private void FinishSubActions(bool result = true)
 	{
+		SubActionInfoList.Clear();
 		NotifySubActionsIdle();
 		if (SubActionsCallBack.Count == 0)
 		{
@@ -1004,16 +1079,10 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	public bool HasPendingShowTalkOrSequenceDataAction()
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Invalid comparison between Unknown and I4
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Invalid comparison between Unknown and I4
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Invalid comparison between Unknown and I4
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 		for (int num = ActionInfoList.Count - 1; num >= 0; num--)
 		{
-			ActionInfo val = ActionInfoList[num];
-			if ((int)val.Name == 87 || (int)val.Name == 64 || (int)val.Name == 57)
+			if (IsShowAction(ActionInfoList[num].Name))
 			{
 				return true;
 			}
@@ -1036,6 +1105,26 @@ public class FlowActionRunner : ControllerAssistantBase
 			return false;
 		}
 		Context.AddDeferredFinalizeFlag(flag);
+		return true;
+	}
+
+	public bool HasPreviousShowTalkOrSequenceDataAction()
+	{
+		return ExecutedShowActionCount > 1;
+	}
+
+	private static bool IsShowAction(EAction name)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Invalid comparison between Unknown and I4
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Invalid comparison between Unknown and I4
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Invalid comparison between Unknown and I4
+		if ((int)name != 87 && (int)name != 64)
+		{
+			return (int)name == 57;
+		}
 		return true;
 	}
 

@@ -241,13 +241,19 @@ public class CharacterDivingComponent : EntityComponent, IMoveDebugToggle
 		{
 			if (flag2)
 			{
-				AddDivingBuff(7000000902L, "[CharacterDivingComponent]切入潜水");
+				OnEnterDiving();
 			}
 			else
 			{
 				RemoveDivingBuff(7000000902L, "[CharacterDivingComponent]脱离潜水");
 			}
 		}
+	}
+
+	private void OnEnterDiving()
+	{
+		AddDivingBuff(7000000902L, "[CharacterDivingComponent]切入潜水");
+		((EntityComponent)this).Entity.GetComponent<CharacterSkillComponent>()?.StopAllSkills("CharacterDivingComponent.OnEnterDiving");
 	}
 
 	private void OnStateInherit(Entity oldEntity, bool notInheritMoveAndAnim)

@@ -34,30 +34,30 @@ public class VideoLauncher : IStaticVariableResetter
 		private void MoveNext()
 		{
 			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0360: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0322: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0327: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0330: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0345: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0347: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0378: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0385: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0343: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0348: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
 				if ((uint)num <= 1u)
 				{
-					goto IL_0282;
+					goto IL_029a;
 				}
 				CloseCallback = videoCloseCb;
 				Nullable videoData = VideoConfig.Instance.GetVideoData(videoName);
@@ -80,6 +80,7 @@ public class VideoLauncher : IStaticVariableResetter
 						Mp4FadeInTime = config?.Mp4FadeInTime,
 						BlackBorderFadeOutTime = config?.BlackBorderFadeOutTime,
 						Mp4BlendAnim = config?.Mp4BlendAnim,
+						EndFadeInScreen = config?.EndFadeInScreen,
 						SeamlessEndOnTick = config?.SeamlessEndOnTick,
 						SkipType = (config?.SkipType ?? EVideoSkipType.Plot),
 						SkipCallback = config?.SkipCallback
@@ -99,12 +100,12 @@ public class VideoLauncher : IStaticVariableResetter
 							AddNoPauseSeqWaitTag();
 						}
 						_003CopenedViewId_003E5__2 = null;
-						goto IL_0282;
+						goto IL_029a;
 					}
 					EventSystem.Instance.Emit(EEventName.PlayVideo, Param);
 				}
 				goto end_IL_0007;
-				IL_0282:
+				IL_029a:
 				try
 				{
 					Awaiter<int?> val;
@@ -123,7 +124,7 @@ public class VideoLauncher : IStaticVariableResetter
 									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CShowVideoCgAsync_003Ed__16>(ref val, ref this);
 									return;
 								}
-								goto IL_02fe;
+								goto IL_0316;
 							}
 							val = UiManager.Instance.OpenViewAsync(EUiViewName.VideoView, Param).GetAwaiter();
 							if (!val.IsCompleted)
@@ -141,16 +142,16 @@ public class VideoLauncher : IStaticVariableResetter
 							num = (_003C_003E1__state = -1);
 						}
 						result = val.GetResult();
-						goto IL_0385;
+						goto IL_039d;
 					}
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02fe;
-					IL_02fe:
+					goto IL_0316;
+					IL_0316:
 					result = val.GetResult();
-					goto IL_0385;
-					IL_0385:
+					goto IL_039d;
+					IL_039d:
 					_003CopenedViewId_003E5__2 = result;
 				}
 				finally

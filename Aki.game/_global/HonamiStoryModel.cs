@@ -956,6 +956,7 @@ public class HonamiStoryModel : ModelBase
 
 	protected override bool OnClear()
 	{
+		QuestDataMapCache.Clear();
 		RemoveOpenViewCheck();
 		return true;
 	}
@@ -995,6 +996,7 @@ public class HonamiStoryModel : ModelBase
 	public void SetActivityData(HonamiStoryActivityData activityData)
 	{
 		ActivityData = activityData;
+		QuestDataMapCache.Clear();
 	}
 
 	public HonamiStoryActivityData? GetActivityData(bool needErrorLog = true)
@@ -1629,8 +1631,8 @@ public class HonamiStoryModel : ModelBase
 		}
 		case EHonamiStoryQuestType.Sub:
 		{
-			List<HonamiStorySubQuestData> subQuestTaskDataList = ActivityData.GetSubQuestTaskDataList();
-			QuestDataMapCache[taskType] = new List<HonamiStoryQuestDataBase>(subQuestTaskDataList);
+			List<HonamiStoryQuestDataBase> subQuestTaskDataList = ActivityData.GetSubQuestTaskDataList();
+			QuestDataMapCache[taskType] = subQuestTaskDataList;
 			break;
 		}
 		}

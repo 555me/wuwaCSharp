@@ -127,7 +127,7 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 
 	protected override void OnBeforeDestroy()
 	{
-		RemoveAttributeListener();
+		ClearAttributeComp();
 		if (TweenerX != null)
 		{
 			TweenerX = null;
@@ -152,8 +152,8 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 
 	private void RefreshLifeBar()
 	{
-		int num = (int)(AttributeComp?.GetCurrentValue((EAttributeType)3) ?? 0f);
-		int num2 = (int)(AttributeComp?.GetCurrentValue((EAttributeType)2) ?? ((float)MaxLife));
+		int num = ((AttributeComp != null) ? ((int)AttributeComp.GetCurrentValue((EAttributeType)3)) : 0);
+		int num2 = ((AttributeComp != null) ? ((int)AttributeComp.GetCurrentValue((EAttributeType)2)) : MaxLife);
 		if (num2 != 0)
 		{
 			MaxLife = num2;
@@ -287,16 +287,13 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 			}
 		}
 		EntityHandle? entity = CreatureModel.Instance.GetEntity(EntityId);
-		if ((entity == null || !entity.Valid) && OldLife != 0 && !AnimPlayed)
+		if (entity == null || !entity.Valid)
 		{
-			AttributeComp?.RemoveListeners(new EAttributeType[2]
+			ClearAttributeComp();
+			if (OldLife != 0 && !AnimPlayed)
 			{
-				(EAttributeType)3,
-				(EAttributeType)2
-			}, AttributeRefreshLifeBar);
-			AttributeComp?.RemoveListener((EAttributeType)68, AttributeRefreshSettlePoint);
-			AttributeComp = null;
-			RefreshLifeBar();
+				RefreshLifeBar();
+			}
 		}
 		RefreshAnim();
 	}
@@ -343,7 +340,7 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 
 	private void RefreshSettlePoint()
 	{
-		int settlePoint = (int)(AttributeComp?.GetCurrentValue((EAttributeType)68) ?? 0f);
+		int settlePoint = ((AttributeComp != null) ? ((int)AttributeComp.GetCurrentValue((EAttributeType)68)) : 0);
 		if (IsOwn)
 		{
 			Proxy.SetOwnAllSettlePoint(EntityId, settlePoint);
@@ -367,17 +364,33 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 		}
 	}
 
-	private void RemoveAttributeListener()
+	private void ClearAttributeComp()
 	{
 		if (AttributeComp != null)
 		{
-			AttributeComp?.RemoveListeners(new EAttributeType[2]
+			AttributeComp.RemoveListeners(new EAttributeType[2]
 			{
 				(EAttributeType)3,
 				(EAttributeType)2
 			}, AttributeRefreshLifeBar);
-			AttributeComp?.RemoveListener((EAttributeType)68, AttributeRefreshSettlePoint);
+			AttributeComp.RemoveListener((EAttributeType)68, AttributeRefreshSettlePoint);
+			AttributeComp = null;
 		}
+	}
+
+	private int GetCurrentLife()
+	{
+		if (AttributeComp == null)
+		{
+			return 0;
+		}
+		EntityHandle entity = CreatureModel.Instance.GetEntity(EntityId);
+		if (entity == null || !entity.Valid || !((EntityComponent)AttributeComp).Valid || (object)((EntityComponent)AttributeComp).Entity != entity.Entity)
+		{
+			ClearAttributeComp();
+			return 0;
+		}
+		return (int)AttributeComp.GetCurrentValue((EAttributeType)3);
 	}
 
 	public void RegisterProxy(PhantomArenaBattleDetailsViewProxy proxy)
@@ -390,7 +403,7 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a4: Expected Obj, but got Unknown
 		EntityId = entityId;
-		RemoveAttributeListener();
+		ClearAttributeComp();
 		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
 		object attributeComp;
 		if (entity == null)
@@ -466,7 +479,7 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 
 	public int GetDamage()
 	{
-		LastLife = (int)(AttributeComp?.GetCurrentValue((EAttributeType)3)).Value;
+		LastLife = GetCurrentLife();
 		if (LastLife == 0)
 		{
 			return 0;
@@ -482,7 +495,7 @@ public class PhantomArenaBattleDetailsMonsterItem : GridProxyAbstract<long>
 		{
 			SequencePlayer?.StopCurrentSequence(needEvent: false, toLastFrame: true);
 		}
-		LastLife = (int)(AttributeComp?.GetCurrentValue((EAttributeType)3)).Value;
+		LastLife = GetCurrentLife();
 		if (LastLife == 0)
 		{
 			return 0;

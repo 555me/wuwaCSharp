@@ -27,7 +27,7 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLeaveAsync_003Ed__35 : IAsyncStateMachine
+	private struct _003CLeaveAsync_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -41,15 +41,15 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 		private void MoveNext()
 		{
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameRankPromotionView diceGameRankPromotionView = _003C_003E4__this;
 			try
@@ -60,31 +60,27 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00a5;
+					goto IL_008d;
 				}
 				if (!diceGameRankPromotionView.Leaving)
 				{
 					diceGameRankPromotionView.Leaving = true;
-					diceGameRankPromotionView.ConfirmButton.SetEnableClick(state: false);
-					diceGameRankPromotionView.NextButton.SetEnableClick(state: false);
 					_003Csettlement_003E5__2 = diceGameRankPromotionView.Settlement;
 					val = DiceGameMatchController.Instance.LeaveSettlementAsync(DiceGameSettlementDestination.World).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveAsync_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveAsync_003Ed__33>(ref val, ref this);
 						return;
 					}
-					goto IL_00a5;
+					goto IL_008d;
 				}
 				goto end_IL_000e;
-				IL_00a5:
+				IL_008d:
 				if (!val.GetResult() && !diceGameRankPromotionView.IsDestroyOrDestroying && diceGameRankPromotionView.Settlement == _003Csettlement_003E5__2)
 				{
 					diceGameRankPromotionView.Leaving = false;
-					diceGameRankPromotionView.ConfirmButton.SetEnableClick(state: true);
-					diceGameRankPromotionView.NextButton.SetEnableClick(state: true);
 				}
 				end_IL_000e:;
 			}
@@ -121,7 +117,7 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__20 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -133,53 +129,50 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 		private void MoveNext()
 		{
-			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01aa: Expected Obj, but got Unknown
+			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0174: Expected Obj, but got Unknown
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			DiceGameRankPromotionView CS_0024_003C_003E8__locals29 = _003C_003E4__this;
+			DiceGameRankPromotionView CS_0024_003C_003E8__locals25 = _003C_003E4__this;
 			try
 			{
 				Awaiter val2;
 				if (num != 0)
 				{
-					CS_0024_003C_003E8__locals29.HpChange = new DiceGameRankChangePanel();
-					CS_0024_003C_003E8__locals29.BadgeChange = new DiceGameRankChangePanel();
-					CS_0024_003C_003E8__locals29.PromotionRank = new DiceGameEntryRankPanel();
-					CS_0024_003C_003E8__locals29.ConfirmButton = new ButtonItem();
-					CS_0024_003C_003E8__locals29.NextButton = new ButtonItem();
-					UniTask val = UniTask.WhenAll(new UniTask[5]
+					CS_0024_003C_003E8__locals25.GetItem(5).SetUIActive(false);
+					CS_0024_003C_003E8__locals25.HpChange = new DiceGameRankChangePanel();
+					CS_0024_003C_003E8__locals25.BadgeChange = new DiceGameRankChangePanel();
+					CS_0024_003C_003E8__locals25.PromotionRank = new DiceGameEntryRankPanel();
+					CS_0024_003C_003E8__locals25.ConfirmButton = new ButtonItem();
+					UniTask val = UniTask.WhenAll(new UniTask[4]
 					{
-						CS_0024_003C_003E8__locals29.HpChange.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals29.GetItem(0)).GetOwner()),
-						CS_0024_003C_003E8__locals29.BadgeChange.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals29.GetItem(1)).GetOwner()),
-						CS_0024_003C_003E8__locals29.PromotionRank.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals29.GetItem(6)).GetOwner()),
-						CS_0024_003C_003E8__locals29.ConfirmButton.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals29.GetItem(4)).GetOwner()),
-						CS_0024_003C_003E8__locals29.NextButton.CreateByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals29.GetItem(5)).GetOwner())
+						CS_0024_003C_003E8__locals25.HpChange.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals25.GetItem(0)).GetOwner()),
+						CS_0024_003C_003E8__locals25.BadgeChange.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals25.GetItem(1)).GetOwner()),
+						CS_0024_003C_003E8__locals25.PromotionRank.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals25.GetItem(6)).GetOwner()),
+						CS_0024_003C_003E8__locals25.ConfirmButton.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals25.GetItem(4)).GetOwner())
 					});
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__19>(ref val2, ref this);
 						return;
 					}
 				}
@@ -190,19 +183,15 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				CS_0024_003C_003E8__locals29.ConfirmButton.SetFunction((int _) =>
+				CS_0024_003C_003E8__locals25.ConfirmButton.SetFunction((int _) =>
 				{
 					//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-					UniTaskExtensions.Forget(CS_0024_003C_003E8__locals29.LeaveAsync());
+					UniTaskExtensions.Forget(CS_0024_003C_003E8__locals25.LeaveAsync());
 				});
-				CS_0024_003C_003E8__locals29.NextButton.SetFunction((int _) =>
-				{
-					CS_0024_003C_003E8__locals29.OpenNextOpponent();
-				});
-				CS_0024_003C_003E8__locals29.RewardLayout = new GenericLayout<DiceGameSettlementSmallRewardGrid, RewardItemData>((UUILayoutBase)(object)CS_0024_003C_003E8__locals29.GetHorizontalLayout(2), () => new DiceGameSettlementSmallRewardGrid(() => CS_0024_003C_003E8__locals29.PreviewRewards), (AUIBaseActor)((UActorComponent)CS_0024_003C_003E8__locals29.GetItem(3)).GetOwner());
-				CS_0024_003C_003E8__locals29.RootActor.OnSequencePlayEvent.Bind((Action<string, string>)CS_0024_003C_003E8__locals29.OnSequencePlayEvent);
-				CS_0024_003C_003E8__locals29.RankNumberActor = CS_0024_003C_003E8__locals29.PromotionRank.GetRankNumberActor();
-				CS_0024_003C_003E8__locals29.RankNumberActor.OnSequencePlayEvent.Bind((Action<string, string>)CS_0024_003C_003E8__locals29.OnSequencePlayEvent);
+				CS_0024_003C_003E8__locals25.RewardLayout = new GenericLayout<DiceGameSettlementSmallRewardGrid, RewardItemData>((UUILayoutBase)(object)CS_0024_003C_003E8__locals25.GetHorizontalLayout(2), () => new DiceGameSettlementSmallRewardGrid(() => CS_0024_003C_003E8__locals25.PreviewRewards), (AUIBaseActor)((UActorComponent)CS_0024_003C_003E8__locals25.GetItem(3)).GetOwner());
+				CS_0024_003C_003E8__locals25.RootActor.OnSequencePlayEvent.Bind((Action<string, string>)CS_0024_003C_003E8__locals25.OnSequencePlayEvent);
+				CS_0024_003C_003E8__locals25.RankNumberActor = CS_0024_003C_003E8__locals25.PromotionRank.GetRankNumberActor();
+				CS_0024_003C_003E8__locals25.RankNumberActor.OnSequencePlayEvent.Bind((Action<string, string>)CS_0024_003C_003E8__locals25.OnSequencePlayEvent);
 			}
 			catch (Exception exception)
 			{
@@ -235,7 +224,7 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayLevelChangeAsync_003Ed__32 : IAsyncStateMachine
+	private struct _003CPlayLevelChangeAsync_003Ed__31 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -269,7 +258,7 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLevelChangeAsync_003Ed__32>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayLevelChangeAsync_003Ed__31>(ref val2, ref this);
 						return;
 					}
 				}
@@ -332,8 +321,6 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private ButtonItem? ConfirmButton;
 
-	private ButtonItem? NextButton;
-
 	private IReadOnlyList<RewardItemData> PreviewRewards = Array.Empty<RewardItemData>();
 
 	private GenericLayout<DiceGameSettlementSmallRewardGrid, RewardItemData>? RewardLayout;
@@ -371,17 +358,17 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__20))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__19))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__20 obj = default;
+		_003COnBeforeStartAsync_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -499,18 +486,15 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private void Refresh()
 	{
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0205: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020a: Unknown result type (might be due to invalid IL or missing references)
 		DiceGameEntryContext current = DiceGameEntryState.Current;
-		bool flag = current != null && DiceGameModel.Instance.GetDefaultMapNpc(current.ActivityId) != null;
-		NextButton.SetActive(flag);
-		NextButton.SetEnableClick(flag && !Leaving);
 		if (current == null)
 		{
 			HpChange.RefreshLocalName("FateDice_Result_HPUp", "—", "—");
@@ -658,17 +642,17 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayLevelChangeAsync_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CPlayLevelChangeAsync_003Ed__31))]
 	private UniTask PlayLevelChangeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayLevelChangeAsync_003Ed__32 obj = default;
+		_003CPlayLevelChangeAsync_003Ed__31 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayLevelChangeAsync_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayLevelChangeAsync_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -681,25 +665,17 @@ public class DiceGameRankPromotionView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		}
 	}
 
-	private void OpenNextOpponent()
-	{
-		if (!Leaving)
-		{
-			DiceGameEntryController.OpenNextOpponent(DiceGameEntryState.Current);
-		}
-	}
-
-	[AsyncStateMachine(typeof(_003CLeaveAsync_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CLeaveAsync_003Ed__33))]
 	private UniTask LeaveAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLeaveAsync_003Ed__35 obj = default;
+		_003CLeaveAsync_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLeaveAsync_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLeaveAsync_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

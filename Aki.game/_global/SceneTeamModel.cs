@@ -912,6 +912,7 @@ public class SceneTeamModel : ModelBase
 			Log.Instance.Warn((ELogModule)43, (ELogAuthor)114, "角色实体删除中", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 			return;
 		}
+		EventSystem.Instance.Emit(EEventName.OnBeforeUpdateCurrentItem, entityHandle2, entityHandle);
 		int? id = PlayerInfoModel.Instance.GetId();
 		if (TeamPlayerMap.ContainsKey(id.Value))
 		{

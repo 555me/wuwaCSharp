@@ -43,7 +43,7 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__14 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -90,7 +90,7 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__14>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__15>(ref val2, ref this);
 						return;
 					}
 				}
@@ -151,6 +151,8 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 
 	private int NpcId;
 
+	private int RankLevel;
+
 	private DiceGameEntryRankPanel? Rank;
 
 	private DiceGameEntryCorePanel? Core;
@@ -205,17 +207,17 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__14))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__15))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__14 obj = default;
+		_003COnBeforeStartAsync_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -229,12 +231,13 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 
 	internal void Refresh(int activityId, int rankLevel, string name, string portrait, DiceGameLoadoutSnapshot? loadout, bool isSelf, int npcId = 0)
 	{
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
 		ActivityId = activityId;
 		NpcId = npcId;
+		RankLevel = rankLevel;
 		Loadout = loadout;
 		UUIText? text = GetText(2);
 		if (text != null)
@@ -243,27 +246,29 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 		}
 		SetTextureByPath(portrait, GetTexture(0));
 		Rank?.Refresh(activityId, rankLevel, useSmallIcon: true);
-		Core?.Refresh(loadout?.CoreBadgeId ?? 0, isSelf, activityId);
+		int num = loadout?.CoreBadgeId ?? 0;
+		int level = ((!isSelf) ? DiceGameLoadoutRules.CoreBadgeLevelByRank(num, rankLevel, activityId) : 0);
+		Core?.Refresh(num, isSelf, activityId, level);
 		Nullable activity = DiceGameConfig.Instance.GetActivity(activityId);
-		int num;
+		int num2;
 		if (!activity.HasValue)
 		{
-			num = 0;
+			num2 = 0;
 		}
 		else
 		{
 			DiceGameActivity valueOrDefault = activity.GetValueOrDefault();
-			num = valueOrDefault.BadgeEquipMaxCount;
+			num2 = valueOrDefault.BadgeEquipMaxCount;
 		}
-		int num2 = num;
-		int num3 = (isSelf ? DiceGameEntryController.GetUnlockedBadgeSlots(activityId, rankLevel) : num2);
+		int num3 = num2;
+		int num4 = (isSelf ? DiceGameEntryController.GetUnlockedBadgeSlots(activityId, rankLevel) : num3);
 		List<DiceGameEntryBadgeData> list = new List<DiceGameEntryBadgeData>();
-		for (int i = 0; i < Math.Min(num3, num2); i++)
+		for (int i = 0; i < Math.Min(num4, num3); i++)
 		{
-			int num4 = ((loadout != null && i < loadout.BadgeIds.Count) ? loadout.BadgeIds[i] : 0);
-			if (isSelf || num4 > 0)
+			int num5 = ((loadout != null && i < loadout.BadgeIds.Count) ? loadout.BadgeIds[i] : 0);
+			if (isSelf || num5 > 0)
 			{
-				list.Add(new DiceGameEntryBadgeData(num4, Locked: false, null, Interactive: false));
+				list.Add(new DiceGameEntryBadgeData(num5, Locked: false, null, Interactive: false));
 			}
 		}
 		Badges?.RefreshByData(list);
@@ -276,7 +281,7 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 			}
 		}
 		Dice?.RefreshByData(list2);
-		RefreshRedDotAndUnlockTip(isSelf, isSelf && HasEmptyBadgeSlot(loadout, num3));
+		RefreshRedDotAndUnlockTip(isSelf, isSelf && HasEmptyBadgeSlot(loadout, num4));
 		UUIButtonComponent? button = GetButton(9);
 		if (button != null)
 		{
@@ -369,7 +374,7 @@ internal sealed class DiceGamePrepareInfoPanel : UiPanelBase
 	{
 		if (Loadout != null)
 		{
-			UiManager.Instance.OpenView(EUiViewName.DiceGameAssemblyView, new DiceGameLoadoutDetailData(ActivityId, Loadout, NpcId));
+			UiManager.Instance.OpenView(EUiViewName.DiceGameAssemblyView, new DiceGameLoadoutDetailData(ActivityId, Loadout, NpcId, RankLevel));
 		}
 	}
 }

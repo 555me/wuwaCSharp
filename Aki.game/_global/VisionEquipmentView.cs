@@ -64,7 +64,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDoCeaseAnimationAndResetView_003Ed__173 : IAsyncStateMachine
+	private struct _003CDoCeaseAnimationAndResetView_003Ed__172 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -119,7 +119,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoCeaseAnimationAndResetView_003Ed__173>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoCeaseAnimationAndResetView_003Ed__172>(ref val, ref this);
 						return;
 					}
 				}
@@ -138,7 +138,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoCeaseAnimationAndResetView_003Ed__173>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoCeaseAnimationAndResetView_003Ed__172>(ref val, ref this);
 					return;
 				}
 				goto IL_0139;
@@ -180,7 +180,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDoFailCeaseAnimation_003Ed__155 : IAsyncStateMachine
+	private struct _003CDoFailCeaseAnimation_003Ed__154 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -220,7 +220,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoFailCeaseAnimation_003Ed__155>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoFailCeaseAnimation_003Ed__154>(ref val2, ref this);
 						return;
 					}
 				}
@@ -267,7 +267,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitVisionTabItem_003Ed__78 : IAsyncStateMachine
+	private struct _003CInitVisionTabItem_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -326,7 +326,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitVisionTabItem_003Ed__78>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitVisionTabItem_003Ed__77>(ref val, ref this);
 						return;
 					}
 				}
@@ -363,7 +363,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitVisionTabItem_003Ed__78>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitVisionTabItem_003Ed__77>(ref val, ref this);
 					return;
 				}
 				goto IL_01c0;
@@ -451,7 +451,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__76 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__75 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -521,7 +521,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__76>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__75>(ref val2, ref this);
 						return;
 					}
 				}
@@ -564,7 +564,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayCeaseAnimation_003Ed__156 : IAsyncStateMachine
+	private struct _003CPlayCeaseAnimation_003Ed__155 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -613,7 +613,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayCeaseAnimation_003Ed__156>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayCeaseAnimation_003Ed__155>(ref val, ref this);
 						return;
 					}
 					goto IL_013f;
@@ -654,7 +654,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__171 : IAsyncStateMachine
+	private struct _003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__170 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -695,7 +695,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__171>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__170>(ref val, ref this);
 						return;
 					}
 				}
@@ -741,7 +741,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CResetVisionPosition_003Ed__158 : IAsyncStateMachine
+	private struct _003CResetVisionPosition_003Ed__157 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -788,7 +788,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CResetVisionPosition_003Ed__158>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CResetVisionPosition_003Ed__157>(ref val, ref this);
 						return;
 					}
 				}
@@ -1076,12 +1076,15 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnStart()
 	{
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
-		InitUiBlur();
+		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		AUIBaseActor? rootActor = RootActor;
+		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
 		CameraState = false;
 		GetItem(15).SetUIActive(true);
 		GetItem(15).SetRaycastTarget(false);
@@ -1103,8 +1106,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		RootLevelSequence = new LevelSequencePlayer(RootItem);
 		RootLevelSequence.BindSequenceCloseEvent(SequenceFinishEvent);
-		GetItem(14).SetUIActive(false);
-		RefreshUiBlur(state: false);
+		SetCompareBackground(show: false);
 		CaptionItem = new PopupCaptionItem(GetItem(7));
 		CaptionItem.SetCloseCallBack(OnClickBackBtn);
 		LongPressTime = PhantomBattleConfig.Instance.GetVisionScrollerPressTime();
@@ -1127,18 +1129,6 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		RootLevelSequence.PlaySequencePurely("ContrastSwitch", blockClick: false, playReverse: true);
 		CurrentAnimationState = false;
 		((ULGUIBehaviour)GetButton(32)).RootUIComp.Get().SetUIActive(FunctionModel.Instance.IsOpen(10024001));
-	}
-
-	private void InitUiBlur()
-	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		AUIBaseActor? rootActor = RootActor;
-		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
-		if (UiBlur != null)
-		{
-			UiBlur.SetEnableUiBlur(value: false);
-		}
 	}
 
 	protected override void OnHandlePostLoadScene(bool isSceneLoad)
@@ -1249,17 +1239,17 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		RefreshSelectAllToggleState();
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__76))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__75))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__76 obj = default;
+		_003COnBeforeStartAsync_003Ed__75 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__76>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__75>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1272,17 +1262,17 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		VisionDetailComponentCompare.SetActive(visibility: true);
 	}
 
-	[AsyncStateMachine(typeof(_003CInitVisionTabItem_003Ed__78))]
+	[AsyncStateMachine(typeof(_003CInitVisionTabItem_003Ed__77))]
 	private UniTask InitVisionTabItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitVisionTabItem_003Ed__78 obj = default;
+		_003CInitVisionTabItem_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitVisionTabItem_003Ed__78>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitVisionTabItem_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1748,8 +1738,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		CurrentCompareState = !CurrentCompareState;
 		RoleInstance roleInstanceById = RoleModel.Instance.GetRoleInstanceById(RoleId);
-		int roleIndexPhantomId = PhantomBattleModel.Instance.GetRoleIndexPhantomId(roleInstanceById.GetRoleId(), (int)CurrentSelectIndex);
-		if (roleIndexPhantomId > 0)
+		if (PhantomBattleModel.Instance.GetRoleIndexPhantomId(roleInstanceById.GetRoleId(), (int)CurrentSelectIndex) > 0)
 		{
 			if (CurrentCompareState)
 			{
@@ -1772,9 +1761,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			CurrentCompareState = false;
 		}
-		bool flag = CurrentCompareState && roleIndexPhantomId > 0;
-		GetItem(14).SetUIActive(flag);
-		RefreshUiBlur(flag);
+		SetCompareBackground(CurrentCompareState);
 		RefreshVisionDetailCompare();
 	}
 
@@ -1794,14 +1781,17 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			RootLevelSequence.PlaySequencePurely("ContrastSwitch", blockClick: false, playReverse: true);
 			CurrentAnimationState = false;
 			CurrentCompareState = false;
+			SetCompareBackground(show: false);
 		}
 	}
 
-	private void RefreshUiBlur(bool state)
+	private void SetCompareBackground(bool show)
 	{
-		if (UiBlur != null)
+		GetItem(14).SetUIActive(show);
+		if (UiBlur != null && UiBlur.EnableUiBlur != show)
 		{
-			UiBlur.SetEnableUiBlur(state);
+			UiBlur.EnableUiBlur = show;
+			RefreshUiBlurBehaviour();
 		}
 	}
 
@@ -2261,6 +2251,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		RefreshPhantomClickState();
 		RefreshSkinButton();
 		RefreshPhantomHead();
+		SetCompareBackground(CurrentCompareState);
 	}
 
 	private void RefreshFilterList()
@@ -2315,7 +2306,8 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnAfterHide()
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		SetCompareBackground(show: false);
 		ResetVisionPosition();
 		UiLayer.Instance.SetShowMaskLayer("playBackToStartPositionAnimation", show: false);
 		UiLayer.Instance.SetShowMaskLayer("OnEquipVision", show: false);
@@ -2508,33 +2500,33 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CDoFailCeaseAnimation_003Ed__155))]
+	[AsyncStateMachine(typeof(_003CDoFailCeaseAnimation_003Ed__154))]
 	private UniTask DoFailCeaseAnimation(int index)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CDoFailCeaseAnimation_003Ed__155 obj = default;
+		_003CDoFailCeaseAnimation_003Ed__154 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.index = index;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDoFailCeaseAnimation_003Ed__155>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDoFailCeaseAnimation_003Ed__154>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayCeaseAnimation_003Ed__156))]
+	[AsyncStateMachine(typeof(_003CPlayCeaseAnimation_003Ed__155))]
 	private UniTask PlayCeaseAnimation(int index)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayCeaseAnimation_003Ed__156 obj = default;
+		_003CPlayCeaseAnimation_003Ed__155 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.index = index;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayCeaseAnimation_003Ed__156>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayCeaseAnimation_003Ed__155>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2547,18 +2539,18 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CResetVisionPosition_003Ed__158))]
+	[AsyncStateMachine(typeof(_003CResetVisionPosition_003Ed__157))]
 	private UniTask ResetVisionPosition(bool playBackToStartPositionAnimation = true)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CResetVisionPosition_003Ed__158 obj = default;
+		_003CResetVisionPosition_003Ed__157 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.playBackToStartPositionAnimation = playBackToStartPositionAnimation;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CResetVisionPosition_003Ed__158>(ref obj);
+		obj._003C_003Et__builder.Start<_003CResetVisionPosition_003Ed__157>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2728,18 +2720,18 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__171))]
+	[AsyncStateMachine(typeof(_003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__170))]
 	private UniTask PlayTargetIndexEquipmentCeaseAnimation(int targetIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__171 obj = default;
+		_003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__170 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targetIndex = targetIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__171>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayTargetIndexEquipmentCeaseAnimation_003Ed__170>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2764,17 +2756,17 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CDoCeaseAnimationAndResetView_003Ed__173))]
+	[AsyncStateMachine(typeof(_003CDoCeaseAnimationAndResetView_003Ed__172))]
 	private UniTask DoCeaseAnimationAndResetView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CDoCeaseAnimationAndResetView_003Ed__173 obj = default;
+		_003CDoCeaseAnimationAndResetView_003Ed__172 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDoCeaseAnimationAndResetView_003Ed__173>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDoCeaseAnimationAndResetView_003Ed__172>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2827,7 +2819,7 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnBeforeHide()
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		PhantomBattleModel.Instance?.ReduceNeedCameraFocusMethodDisableViewCount();
 		VisionEquipmentRecommendItem.Hide();
 		UUIExtendToggle? extendToggle = GetExtendToggle(34);
@@ -2835,7 +2827,6 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			extendToggle.SetToggleState((EToggleState)0, false, false, false);
 		}
-		RefreshUiBlur(state: false);
 	}
 
 	protected override void OnBeforePlayCloseSequence()
@@ -2861,7 +2852,6 @@ public class VisionEquipmentView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ClearFailAnimationTick();
 		StaticTabComponent.Destroy();
 		MultiSelectDropDown?.Destroy();
-		RefreshUiBlur(state: false);
 	}
 
 	private bool NeedClearSelectMainPhantom()

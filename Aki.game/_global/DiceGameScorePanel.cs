@@ -23,7 +23,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAnimateTotalAsync_003Ed__30 : IAsyncStateMachine
+	private struct _003CAnimateTotalAsync_003Ed__31 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -72,7 +72,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAnimateTotalAsync_003Ed__30>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAnimateTotalAsync_003Ed__31>(ref val2, ref this);
 						return;
 					}
 				}
@@ -115,7 +115,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CClearEntriesAndAnimateZeroAsync_003Ed__27 : IAsyncStateMachine
+	private struct _003CClearEntriesAndAnimateZeroAsync_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -129,15 +129,15 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 
 		private void MoveNext()
 		{
-			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameScorePanel diceGameScorePanel = _003C_003E4__this;
 			try
@@ -146,6 +146,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 				if (num != 0)
 				{
 					diceGameScorePanel.PendingScrollAlignFrames = 0;
+					diceGameScorePanel.SetDetailScrollActive(active: false);
 					diceGameScorePanel.Layout.RefreshByData(Array.Empty<DiceGameBattleScoreEntryData>(), diceGameScorePanel.RequestScrollAlign);
 					UniTask val = diceGameScorePanel.AnimateTotalAsync(0, 500, cancellationToken);
 					val2 = val.GetAwaiter();
@@ -153,7 +154,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CClearEntriesAndAnimateZeroAsync_003Ed__27>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CClearEntriesAndAnimateZeroAsync_003Ed__28>(ref val2, ref this);
 						return;
 					}
 				}
@@ -208,15 +209,15 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 
 		private void MoveNext()
 		{
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002e: Expected Obj, but got Unknown
-			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameScorePanel diceGameScorePanel = _003C_003E4__this;
 			try
@@ -231,6 +232,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 					diceGameScorePanel.ApplyScrollAnchorDirection();
 					diceGameScorePanel.Layout.BindLateUpdate(diceGameScorePanel.OnLayoutLateUpdate);
 					diceGameScorePanel.AnimationPlayer = new LevelSequencePlayer(diceGameScorePanel.RootItem);
+					diceGameScorePanel.SetDetailScrollActive(active: false);
 					diceGameScorePanel.RefreshTotalDisplay();
 					val = UniTask.CompletedTask.GetAwaiter();
 					if (!val.IsCompleted)
@@ -280,7 +282,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayCloseAsync_003Ed__29 : IAsyncStateMachine
+	private struct _003CPlayCloseAsync_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -329,7 +331,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCloseAsync_003Ed__29>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCloseAsync_003Ed__30>(ref val2, ref this);
 							return;
 						}
 					}
@@ -447,6 +449,18 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 		return obj._003C_003Et__builder.Task;
 	}
 
+	private void SetDetailScrollActive(bool active)
+	{
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		UUIScrollViewWithScrollbarComponent? scoreScrollView = ScoreScrollView;
+		UUIItem val = ((scoreScrollView != null) ? ((ULGUIBehaviour)scoreScrollView).RootUIComp.Get() : null);
+		if (val != null && ((UnrealObject)val).IsValid() && val.IsUIActiveSelf() != active)
+		{
+			val.SetUIActive(active);
+		}
+	}
+
 	private void ApplyScrollAnchorDirection()
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
@@ -561,6 +575,7 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 		{
 			list.Reverse();
 		}
+		SetDetailScrollActive(list.Count > 0);
 		Layout.RefreshByData(list, RequestScrollAlign);
 	}
 
@@ -587,18 +602,18 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 		return (UUIItem)(object)GetArtText(0);
 	}
 
-	[AsyncStateMachine(typeof(_003CClearEntriesAndAnimateZeroAsync_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CClearEntriesAndAnimateZeroAsync_003Ed__28))]
 	internal UniTask ClearEntriesAndAnimateZeroAsync(CancellationToken cancellationToken)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CClearEntriesAndAnimateZeroAsync_003Ed__27 obj = default;
+		_003CClearEntriesAndAnimateZeroAsync_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.cancellationToken = cancellationToken;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CClearEntriesAndAnimateZeroAsync_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CClearEntriesAndAnimateZeroAsync_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -613,42 +628,43 @@ internal sealed class DiceGameScorePanel : UiPanelBase
 		if (!Destroyed)
 		{
 			StopPanelSequences();
+			SetDetailScrollActive(active: false);
 			Layout?.RefreshByData(Array.Empty<DiceGameBattleScoreEntryData>());
 			RefreshTotalDisplay();
 			SetUiActive(visibility: false);
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayCloseAsync_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CPlayCloseAsync_003Ed__30))]
 	internal UniTask PlayCloseAsync(CancellationToken cancellationToken, float playRate)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayCloseAsync_003Ed__29 obj = default;
+		_003CPlayCloseAsync_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.cancellationToken = cancellationToken;
 		obj.playRate = playRate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayCloseAsync_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayCloseAsync_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CAnimateTotalAsync_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CAnimateTotalAsync_003Ed__31))]
 	internal UniTask AnimateTotalAsync(int total, int duration, CancellationToken cancellationToken = default(CancellationToken))
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CAnimateTotalAsync_003Ed__30 obj = default;
+		_003CAnimateTotalAsync_003Ed__31 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.total = total;
 		obj.duration = duration;
 		obj.cancellationToken = cancellationToken;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAnimateTotalAsync_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAnimateTotalAsync_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

@@ -42,4 +42,7 @@ public class FlowLaunchResCheckHardCodingList
 
 	[StaticVariableRuleIgnore]
 	public static readonly HashSet<string> TempReadFinalPosByGenderTag = new HashSet<string> { "剧情_3_8_予以明日的花束5,14,1" };
+
+	[StaticVariableRuleIgnore]
+	public static readonly HashSet<string> TempForceUpdateBindingMeshBeforeFirstFrame = new HashSet<string> { "剧情_4_0_新联邦旧哥伦比亚,10,1" };
 }

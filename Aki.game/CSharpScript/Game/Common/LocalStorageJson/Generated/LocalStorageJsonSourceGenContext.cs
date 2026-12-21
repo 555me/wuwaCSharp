@@ -101,7 +101,7 @@ namespace CSharpScript.Game.Common.LocalStorageJson.Generated;
 [JsonSerializable(typeof(string[]))]
 [JsonSerializable(typeof(IRacingBetsSettlementMainViewRecord))]
 [JsonSerializable(typeof(Dictionary<string, IList<IList<string>>>))]
-[GeneratedCode("System.Text.Json.SourceGeneration", "9.0.12.26613")]
+[GeneratedCode("System.Text.Json.SourceGeneration", "9.0.15.2216")]
 internal class LocalStorageJsonSourceGenContext : JsonSerializerContext, IJsonTypeInfoResolver
 {
 	private JsonTypeInfo<bool>? _Boolean;

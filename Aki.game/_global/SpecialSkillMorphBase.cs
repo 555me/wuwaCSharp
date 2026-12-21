@@ -104,6 +104,7 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		CueComp = entity.GetComponent<BaseGameplayCueComponent>();
 		TagComp = entity.GetComponent<BaseTagComponent>();
 		RoleQteComp = entity.GetComponent<RoleQteComponent>();
+		SkillComp?.NeedBroadcastSkillBeginEvent(need: true);
 		RegisterMorphEvents();
 		GetSkillsFromConfig(ref _morphResetConfigCache, ResetMorphSkillsConfigKey);
 		GetSkillsFromConfig(ref _morphKeepConfigCache, NotResetMorphSkillsConfigKey);
@@ -166,6 +167,10 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		EventSystem.Instance.RemoveWithTarget(entity, EEventName.CharOnRevive, OnRoleRevive);
 		EventSystem.Instance.RemoveWithTarget<Entity, EMorphType, EMorphType>(entity, EEventName.OnCharacterMorphTypeChanged, OnCharacterMorphTypeChanged);
 		EventSystem.Instance.RemoveWithTarget<int, int, int, float>(entity, EEventName.OnBeforeSkillSimulateMontage, OnBeforeSkillSimulateMontage);
+		if (EventSystem.Instance.HasWithTarget((object)entity, EEventName.CharBeginSkillFinishedWithTarget, (Delegate)new Action<int>(OnForceResetSkillBeginFinished)))
+		{
+			EventSystem.Instance.RemoveWithTarget<int>(entity, EEventName.CharBeginSkillFinishedWithTarget, OnForceResetSkillBeginFinished);
+		}
 		if (ResetMorphTagListeners == null)
 		{
 			return;
@@ -403,10 +408,43 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 
 	protected void OnForceResetTagChanged(int tagId, bool tagExist)
 	{
-		if (tagExist)
+		if (!tagExist)
 		{
+			return;
+		}
+		CharacterMorphComponent? morphComp = MorphComp;
+		if (morphComp != null && morphComp.IsMorphing())
+		{
+			BaseSkillComponent? skillComp = SkillComp;
+			if (skillComp != null && skillComp.IsCurrentSkillBeginning())
+			{
+				EventSystem.Instance.AddWithTarget<int>(((EntityComponent)SpecialSkillComponent).Entity, EEventName.CharBeginSkillFinishedWithTarget, OnForceResetSkillBeginFinished);
+			}
+			else
+			{
+				DoForceResetMorph(tagId);
+			}
+		}
+	}
+
+	private void DoForceResetMorph(int tagId)
+	{
+		CharacterMorphComponent? morphComp = MorphComp;
+		if (morphComp != null && morphComp.IsMorphing())
+		{
+			SkillComp?.StopGroup1Skill("强制还原形态Tag触发");
 			LogResetMorph(EResetMorphReason.ForceResetTag, ("TagId", (object)tagId));
 			ResetMorph();
+		}
+	}
+
+	private void OnForceResetSkillBeginFinished(int skillId)
+	{
+		BaseSkillComponent? skillComp = SkillComp;
+		if (skillComp == null || !skillComp.IsCurrentSkillBeginning())
+		{
+			EventSystem.Instance.RemoveWithTarget<int>(((EntityComponent)SpecialSkillComponent).Entity, EEventName.CharBeginSkillFinishedWithTarget, OnForceResetSkillBeginFinished);
+			DoForceResetMorph(0);
 		}
 	}
 

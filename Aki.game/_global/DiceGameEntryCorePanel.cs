@@ -47,10 +47,10 @@ internal sealed class DiceGameEntryCorePanel : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	internal void Refresh(int configId, bool useEffectiveLevel = true, int activityId = 0)
+	internal void Refresh(int configId, bool useEffectiveLevel = true, int activityId = 0, int level = 0)
 	{
 		UUITexture texture = GetTexture(1);
-		string text = (useEffectiveLevel ? DiceGameModel.Instance.GetEffectiveCoreBadgeIcon(configId, activityId) : DiceGamePresentationConfig.GetCoreBadgeIcon(configId, 0));
+		string text = (useEffectiveLevel ? DiceGameModel.Instance.GetEffectiveCoreBadgeIcon(configId, activityId) : DiceGamePresentationConfig.GetCoreBadgeIcon(configId, level));
 		bool flag = !string.IsNullOrEmpty(text);
 		if (texture != null)
 		{

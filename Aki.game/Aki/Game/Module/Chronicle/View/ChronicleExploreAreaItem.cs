@@ -69,6 +69,11 @@ public class ChronicleExploreAreaItem : GridProxyAbstract<ExploreAreaData>
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
+				UUIItem? item = chronicleExploreAreaItem.GetItem(4);
+				if (item != null)
+				{
+					item.SetUIActive(false);
+				}
 			}
 			catch (Exception exception)
 			{
@@ -155,19 +160,8 @@ public class ChronicleExploreAreaItem : GridProxyAbstract<ExploreAreaData>
 		bool isReachMaxProgress = data.IsReachMaxProgress;
 		Nullable val = ((UUIItem)text).changeColor;
 		((UUIItem)text).SetChangeColor(isReachMaxProgress, ref val);
-		UpdateRedDot();
 		ShowItem?.Refresh(data.GetIconPercentDataAreaShow(), gridIndex);
 		data.SaveLocalIconPercentAreaShow();
-	}
-
-	private void UpdateRedDot()
-	{
-		bool uIActive = AreaData?.HasCanTakeStageReward() ?? false;
-		UUIItem? item = GetItem(4);
-		if (item != null)
-		{
-			item.SetUIActive(uIActive);
-		}
 	}
 
 	private void OnClickBtnRoot()

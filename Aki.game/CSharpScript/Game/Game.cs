@@ -928,7 +928,10 @@ public class Game : Singleton
 	{
 		Time.Instance.AfterTickPriority1(delta);
 		UeSkeletalTickController.DealCompleteSkeletalComp();
-		UKuroEffectSystemFunctionLibrary.CommitNiagaraPostPhysics(delta * 0.001f);
+		if (!TickSystem.Instance.IsPaused)
+		{
+			UKuroEffectSystemFunctionLibrary.CommitNiagaraPostPhysics(delta * 0.001f);
+		}
 	}
 
 	public void AfterTick(float delta)

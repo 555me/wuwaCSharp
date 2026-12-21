@@ -35,6 +35,8 @@ public class UiAudioSystem : ControllerBase
 
 	private readonly HashSet<int> ActiveBgmViewIds = new HashSet<int>();
 
+	private readonly HashSet<int> KeepLoopViewIds = new HashSet<int>();
+
 	private readonly HashSet<UiAudioCoverState> AudioCovers = new HashSet<UiAudioCoverState>();
 
 	private bool BgmEnabledInternal = true;
@@ -44,6 +46,8 @@ public class UiAudioSystem : ControllerBase
 	private ViewBgm? PlayingBgm;
 
 	private int PlayingBgmHandle;
+
+	private string? LastBgmEvent;
 
 	private float LastCoverLevel;
 
@@ -144,36 +148,41 @@ public class UiAudioSystem : ControllerBase
 			if (!view.ViewInfo.KeepLoopEvent)
 			{
 				RemoveViewBgm(view);
-				return;
 			}
-			value = GetPlayingBgmEvent() ?? string.Empty;
+			else
+			{
+				SetViewBgm(view, string.Empty, keepLoop: true);
+			}
 		}
-		SetViewBgm(view, value);
+		else
+		{
+			SetViewBgm(view, value);
+		}
 	}
 
-	private void SetViewBgm(UiViewBase view, string eventName)
+	private void SetViewBgm(UiViewBase view, string eventName, bool keepLoop = false)
 	{
 		UUIItem rootItem = view.GetRootItem();
 		if (rootItem != null)
 		{
 			ViewRootItems[view.ComponentId] = rootItem;
 			ViewBgms[view.ComponentId] = new ViewBgm(view.ComponentId, rootItem.GetFlattenHierarchyIndex(), eventName);
+			if (keepLoop)
+			{
+				KeepLoopViewIds.Add(view.ComponentId);
+			}
+			else
+			{
+				KeepLoopViewIds.Remove(view.ComponentId);
+			}
 		}
 	}
 
 	private bool RemoveViewBgm(UiViewBase view)
 	{
 		ViewRootItems.Remove(view.ComponentId);
+		KeepLoopViewIds.Remove(view.ComponentId);
 		return ViewBgms.Remove(view.ComponentId);
-	}
-
-	private string? GetPlayingBgmEvent()
-	{
-		if (!PlayingBgm.HasValue)
-		{
-			return null;
-		}
-		return PlayingBgm.Value.EventName;
 	}
 
 	public void AddAudioCover(UiAudioCoverState state)
@@ -194,10 +203,17 @@ public class UiAudioSystem : ControllerBase
 
 	private void RefreshPlayingBgm()
 	{
-		ViewBgm? viewBgm = FindTopViewBgm();
-		if (IsPlayingSameBgm(viewBgm))
+		if (!TryFindTopViewBgm(out var topBgm))
 		{
-			PlayingBgm = viewBgm;
+			return;
+		}
+		if (!topBgm.HasValue && BgmEnabled)
+		{
+			LastBgmEvent = null;
+		}
+		if (IsPlayingSameBgm(topBgm))
+		{
+			PlayingBgm = topBgm;
 			return;
 		}
 		if (PlayingBgmHandle != 0)
@@ -205,24 +221,26 @@ public class UiAudioSystem : ControllerBase
 			AudioSystem.Instance.ExecuteAction(PlayingBgmHandle, (EAudioActionType)0, (Nullable)null);
 			PlayingBgmHandle = 0;
 		}
-		PlayingBgm = viewBgm;
-		if (viewBgm.HasValue)
+		PlayingBgm = topBgm;
+		if (topBgm.HasValue)
 		{
-			ViewBgm value = viewBgm.Value;
+			ViewBgm value = topBgm.Value;
 			if (!string.IsNullOrEmpty(value.EventName))
 			{
+				LastBgmEvent = value.EventName;
 				PlayingBgmHandle = AudioSystem.Instance.PostEvent(value.EventName);
 			}
 		}
 	}
 
-	private ViewBgm? FindTopViewBgm()
+	private bool TryFindTopViewBgm(out ViewBgm? topBgm)
 	{
+		topBgm = null;
 		if (!BgmEnabled || ViewBgms.Count == 0)
 		{
-			return null;
+			return true;
 		}
-		ViewBgm? result = null;
+		ViewBgm? viewBgm = null;
 		foreach (ViewBgm value2 in ViewBgms.Values)
 		{
 			if (ActiveBgmViewIds.Contains(value2.OwnerId) && ViewRootItems.TryGetValue(value2.OwnerId, out UUIItem value) && ObjectUtils.IsValid((UObject)(object)value))
@@ -231,14 +249,25 @@ public class UiAudioSystem : ControllerBase
 				if (flattenHierarchyIndex < 0)
 				{
 					BgmDirty = true;
+					topBgm = null;
+					return false;
 				}
-				else if (!result.HasValue || flattenHierarchyIndex >= result.Value.Depth)
+				if (!KeepLoopViewIds.Contains(value2.OwnerId) && (!viewBgm.HasValue || flattenHierarchyIndex >= viewBgm.Value.Depth))
 				{
-					result = new ViewBgm(value2.OwnerId, flattenHierarchyIndex, value2.EventName);
+					viewBgm = new ViewBgm(value2.OwnerId, flattenHierarchyIndex, value2.EventName);
+				}
+				if (!topBgm.HasValue || flattenHierarchyIndex >= topBgm.Value.Depth)
+				{
+					topBgm = new ViewBgm(value2.OwnerId, flattenHierarchyIndex, value2.EventName);
 				}
 			}
 		}
-		return result;
+		if (topBgm.HasValue && KeepLoopViewIds.Contains(topBgm.Value.OwnerId))
+		{
+			string eventName = viewBgm?.EventName ?? LastBgmEvent ?? string.Empty;
+			topBgm = new ViewBgm(topBgm.Value.OwnerId, topBgm.Value.Depth, eventName);
+		}
+		return true;
 	}
 
 	private void OnStackViewTransitionStart(UiViewBase? hideView, UiViewBase? showView)
@@ -269,8 +298,10 @@ public class UiAudioSystem : ControllerBase
 		ViewRootItems.Clear();
 		ViewBgmOverrides.Clear();
 		ActiveBgmViewIds.Clear();
+		KeepLoopViewIds.Clear();
 		BgmDirty = false;
 		PlayingBgm = null;
+		LastBgmEvent = null;
 		if (PlayingBgmHandle != 0)
 		{
 			AudioSystem.Instance.ExecuteAction(PlayingBgmHandle, (EAudioActionType)0, (Nullable)null);

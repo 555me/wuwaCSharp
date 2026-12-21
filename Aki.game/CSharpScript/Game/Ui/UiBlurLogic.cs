@@ -69,24 +69,33 @@ public class UiBlurLogic : Singleton
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		if (uiItem != null)
+		if (uiItem == null)
 		{
-			TsUiBlur tsUiBlur = ((UActorComponent)uiItem).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) as TsUiBlur;
-			UUIItem val = null;
-			if (tsUiBlur != null)
+			return;
+		}
+		TsUiBlur tsUiBlur = ((UActorComponent)uiItem).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) as TsUiBlur;
+		UUIItem val = null;
+		if (tsUiBlur != null)
+		{
+			object obj;
+			if (tsUiBlur.OverrideItem != null)
 			{
-				val = ((tsUiBlur.OverrideItem == null) ? uiItem : ((UUIItem)tsUiBlur.OverrideItem.RootComponent));
-				tsUiBlur.ApplyItem = uiItem;
-			}
-			if (val == null || !tsUiBlur.EnableUiBlur)
-			{
-				ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectGlobals.GetWorld((UObject)(object)uiItem));
+				USceneComponent rootComponent = tsUiBlur.OverrideItem.RootComponent;
+				obj = ((rootComponent is UUIItem) ? rootComponent : null);
 			}
 			else
 			{
-				ULGUIBPLibrary.SetGlobalBlurUIItem(val, UObjectGlobals.GetWorld((UObject)(object)uiItem));
+				obj = uiItem;
 			}
+			val = (UUIItem)obj;
+		}
+		if (val == null || !tsUiBlur.EnableUiBlur)
+		{
+			ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectGlobals.GetWorld((UObject)(object)uiItem));
+		}
+		else
+		{
+			ULGUIBPLibrary.SetGlobalBlurUIItem(val, UObjectGlobals.GetWorld((UObject)(object)uiItem));
 		}
 	}
 

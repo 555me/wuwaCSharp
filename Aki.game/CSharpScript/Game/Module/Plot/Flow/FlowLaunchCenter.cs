@@ -314,6 +314,7 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 		{
 			NeedPlay = true;
 			FlowController.Instance.CheckDisableInput(plotInfo.PlotLevel, plotInfo.Seamless, FlowLaunchResCheckHardCodingList.TempDisableSequenceInertiaKeeper.Contains(plotInfo.FormatId));
+			PlotModel.Instance.StopMainCharacterMovement(plotInfo.PlotLevel, plotInfo.Seamless);
 		}
 		PlotModel.Instance.AnsPreloadMark = false;
 		PlotController.Instance.ClearAnsPreloadGuaranteeCache();

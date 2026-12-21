@@ -96,7 +96,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass111_0
+	private sealed class _003C_003Ec__DisplayClass112_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CRunCameraTransitionAsync_003Eb__0_003Ed : IAsyncStateMachine
@@ -105,7 +105,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass111_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass112_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -152,7 +152,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
 				//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass111_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass112_0 obj = _003C_003E4__this;
 				try
 				{
 					UniTask val2;
@@ -291,7 +291,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass124_0
+	private sealed class _003C_003Ec__DisplayClass125_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CReloadAsync_003Eb__0_003Ed : IAsyncStateMachine
@@ -300,7 +300,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass124_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass125_0 _003C_003E4__this;
 
 			private Awaiter<DiceGameViewData?> _003C_003Eu__1;
 
@@ -316,7 +316,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass124_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass125_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<DiceGameViewData> val;
@@ -386,7 +386,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass133_0
+	private sealed class _003C_003Ec__DisplayClass134_0
 	{
 		public DiceGameAssemblyView _003C_003E4__this;
 
@@ -401,7 +401,19 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass174_0
+	private sealed class _003C_003Ec__DisplayClass159_0
+	{
+		public DiceGameAssemblyView _003C_003E4__this;
+
+		public int index;
+
+		public DiceGameLoadoutDraft draft;
+
+		public int activityId;
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass178_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003COpenCoreBadgeSelectAsync_003Eb__4_003Ed : IAsyncStateMachine
@@ -410,7 +422,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass174_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass178_0 _003C_003E4__this;
 
 			private Awaiter<int?> _003C_003Eu__1;
 
@@ -426,7 +438,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 				//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass174_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass178_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<int?> val;
@@ -540,7 +552,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass197_0
+	private sealed class _003C_003Ec__DisplayClass201_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CSaveAsync_003Eb__0_003Ed : IAsyncStateMachine
@@ -549,7 +561,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass197_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass201_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -565,7 +577,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 				//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass197_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass201_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val;
@@ -642,7 +654,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass198_0
+	private sealed class _003C_003Ec__DisplayClass202_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CUseAsync_003Eb__0_003Ed : IAsyncStateMachine
@@ -651,7 +663,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass198_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass202_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -667,7 +679,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 				//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass198_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass202_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val;
@@ -739,7 +751,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass200_0
+	private sealed class _003C_003Ec__DisplayClass204_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CDeleteConfirmedAsync_003Eb__0_003Ed : IAsyncStateMachine
@@ -748,7 +760,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass200_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass204_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -764,7 +776,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass200_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass204_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val;
@@ -840,7 +852,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDeleteConfirmedAsync_003Ed__200 : IAsyncStateMachine
+	private struct _003CDeleteConfirmedAsync_003Ed__204 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -854,7 +866,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 		public DiceGameLoadoutSnapshot loadout;
 
-		private _003C_003Ec__DisplayClass200_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass204_0 _003C_003E8__1;
 
 		private Awaiter<bool> _003C_003Eu__1;
 
@@ -881,30 +893,30 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					num = (_003C_003E1__state = -1);
 					goto IL_0185;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass200_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass204_0();
 				_003C_003E8__1.activityId = activityId;
 				_003C_003E8__1.index = index;
 				DiceGameViewData viewData = DiceGameModel.Instance.GetViewData(_003C_003E8__1.activityId);
 				if (!diceGameAssemblyView.Pending && !diceGameAssemblyView.IsTransitioning && diceGameAssemblyView.Visible && !diceGameAssemblyView.IsDestroyOrDestroying && diceGameAssemblyView.ActivityId == _003C_003E8__1.activityId && diceGameAssemblyView.Mode == EDiceGameAssemblyMode.Overview && diceGameAssemblyView.SelectedIndex == _003C_003E8__1.index && viewData != null && viewData.Loadouts.Count > 1 && _003C_003E8__1.index >= 0 && _003C_003E8__1.index < viewData.Loadouts.Count && viewData.Loadouts[_003C_003E8__1.index] == loadout)
 				{
 					_003C_003E8__1.deleted = false;
-					val = diceGameAssemblyView.RunRequestAsync("DiceGameAssemblyView.Delete", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass200_0._003C_003CDeleteConfirmedAsync_003Eb__0_003Ed))] () =>
+					val = diceGameAssemblyView.RunRequestAsync("DiceGameAssemblyView.Delete", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass204_0._003C_003CDeleteConfirmedAsync_003Eb__0_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass200_0._003C_003CDeleteConfirmedAsync_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass204_0._003C_003CDeleteConfirmedAsync_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass200_0._003C_003CDeleteConfirmedAsync_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass204_0._003C_003CDeleteConfirmedAsync_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					}).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDeleteConfirmedAsync_003Ed__200>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDeleteConfirmedAsync_003Ed__204>(ref val, ref this);
 						return;
 					}
 					goto IL_0185;
@@ -954,7 +966,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__85 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__86 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1038,7 +1050,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__85>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__86>(ref val, ref this);
 						return;
 					}
 					goto IL_009a;
@@ -1084,7 +1096,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__85>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__86>(ref val, ref this);
 						return;
 					}
 					goto IL_0259;
@@ -1098,7 +1110,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__85>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__86>(ref val, ref this);
 						return;
 					}
 					goto IL_012d;
@@ -1135,7 +1147,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__85>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__86>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1190,7 +1202,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnHandlePostLoadSceneAsync_003Ed__88 : IAsyncStateMachine
+	private struct _003COnHandlePostLoadSceneAsync_003Ed__89 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1233,7 +1245,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHandlePostLoadSceneAsync_003Ed__88>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHandlePostLoadSceneAsync_003Ed__89>(ref val, ref this);
 						return;
 					}
 					goto IL_0095;
@@ -1278,7 +1290,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenCoreBadgeSelectAsync_003Ed__174 : IAsyncStateMachine
+	private struct _003COpenCoreBadgeSelectAsync_003Ed__178 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1288,7 +1300,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 		public int initialCoreBadgeId;
 
-		private _003C_003Ec__DisplayClass174_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass178_0 _003C_003E8__1;
 
 		private UiAsyncTask _003Ctask_003E5__2;
 
@@ -1322,7 +1334,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				{
 					goto IL_013f;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass174_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass178_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				if (!diceGameAssemblyView.Pending && !diceGameAssemblyView.BadgeSelectLoading && !diceGameAssemblyView.IsTransitioning && diceGameAssemblyView.Draft != null && diceGameAssemblyView.Visible && !UiManager.Instance.IsViewOpen(EUiViewName.DiceGameBadgeSelectView) && !UiManager.Instance.IsViewOpen(EUiViewName.DiceGameLoadoutSelectView) && (diceGameAssemblyView.Mode == EDiceGameAssemblyMode.Editing || diceGameAssemblyView.Mode == EDiceGameAssemblyMode.ChoosingCore) && DiceGameModel.Instance.GetViewData(diceGameAssemblyView.ActivityId) != null)
 				{
@@ -1367,16 +1379,16 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					if (num != 0)
 					{
 						UniTask val = ((diceGameAssemblyView.CameraType != EDiceGameAssemblyCameraType.CoreBadge) ? diceGameAssemblyView.RunCameraTransitionAsync(EDiceGameAssemblyCameraType.CoreBadge).AsUniTask() : UniTask.CompletedTask);
-						_003Ctask_003E5__2 = new UiAsyncTask("DiceGameAssemblyView.OpenCoreBadgeSelect", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass174_0._003C_003COpenCoreBadgeSelectAsync_003Eb__4_003Ed))] () =>
+						_003Ctask_003E5__2 = new UiAsyncTask("DiceGameAssemblyView.OpenCoreBadgeSelect", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass178_0._003C_003COpenCoreBadgeSelectAsync_003Eb__4_003Ed))] () =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec__DisplayClass174_0._003C_003COpenCoreBadgeSelectAsync_003Eb__4_003Ed obj = default;
+							_003C_003Ec__DisplayClass178_0._003C_003COpenCoreBadgeSelectAsync_003Eb__4_003Ed obj = default;
 							obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 							obj._003C_003E4__this = _003C_003E8__1;
 							obj._003C_003E1__state = -1;
-							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass174_0._003C_003COpenCoreBadgeSelectAsync_003Eb__4_003Ed>(ref obj);
+							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass178_0._003C_003COpenCoreBadgeSelectAsync_003Eb__4_003Ed>(ref obj);
 							return obj._003C_003Et__builder.Task;
 						});
 						UniTask val2 = UniTask.WhenAll(new UniTask[2]
@@ -1389,7 +1401,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val3;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenCoreBadgeSelectAsync_003Ed__174>(ref val3, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenCoreBadgeSelectAsync_003Ed__178>(ref val3, ref this);
 							return;
 						}
 					}
@@ -1467,7 +1479,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlaceDiceButtonsAsync_003Ed__99 : IAsyncStateMachine
+	private struct _003CPlaceDiceButtonsAsync_003Ed__100 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1529,7 +1541,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayItemTipsCloseAsync_003Ed__195 : IAsyncStateMachine
+	private struct _003CPlayItemTipsCloseAsync_003Ed__199 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1575,7 +1587,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayItemTipsCloseAsync_003Ed__195>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayItemTipsCloseAsync_003Ed__199>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1629,7 +1641,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayModeSwitchAsync_003Ed__133 : IAsyncStateMachine
+	private struct _003CPlayModeSwitchAsync_003Ed__134 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1677,14 +1689,14 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			DiceGameAssemblyView diceGameAssemblyView = _003C_003E4__this;
 			try
 			{
-				_003C_003Ec__DisplayClass133_0 obj = default;
+				_003C_003Ec__DisplayClass134_0 obj = default;
 				EDiceGameAssemblyCameraType? cameraType = default;
 				bool flag = default;
 				Action action;
 				bool flag3;
 				if ((uint)num > 1u)
 				{
-					obj = new _003C_003Ec__DisplayClass133_0();
+					obj = new _003C_003Ec__DisplayClass134_0();
 					obj._003C_003E4__this = _003C_003E4__this;
 					diceGameAssemblyView.UiViewSequence?.StopSequenceByKey("SwitchB");
 					diceGameAssemblyView.UiViewSequence?.StopSequenceByKey("SwitchA");
@@ -1722,7 +1734,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayModeSwitchAsync_003Ed__133>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayModeSwitchAsync_003Ed__134>(ref val, ref this);
 								return;
 							}
 							goto IL_019e;
@@ -1734,7 +1746,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val4;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, bool)>, _003CPlayModeSwitchAsync_003Ed__133>(ref val4, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, bool)>, _003CPlayModeSwitchAsync_003Ed__134>(ref val4, ref this);
 							return;
 						}
 					}
@@ -1815,7 +1827,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlaySwitchOutAndRefreshAsync_003Ed__134 : IAsyncStateMachine
+	private struct _003CPlaySwitchOutAndRefreshAsync_003Ed__135 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1879,7 +1891,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySwitchOutAndRefreshAsync_003Ed__134>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySwitchOutAndRefreshAsync_003Ed__135>(ref val, ref this);
 						return;
 					}
 				}
@@ -1909,7 +1921,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySwitchOutAndRefreshAsync_003Ed__134>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlaySwitchOutAndRefreshAsync_003Ed__135>(ref val, ref this);
 						return;
 					}
 					goto IL_0169;
@@ -1956,7 +1968,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CReloadAsync_003Ed__124 : IAsyncStateMachine
+	private struct _003CReloadAsync_003Ed__125 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1986,18 +1998,18 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003Ec__DisplayClass124_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass124_0();
+					_003C_003Ec__DisplayClass125_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass125_0();
 					CS_0024_003C_003E8__locals2.activityId = diceGameAssemblyView.ActivityId;
-					_003Ctask_003E5__2 = new UiAsyncTask("DiceGameAssemblyView.Reload", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass124_0._003C_003CReloadAsync_003Eb__0_003Ed))] () =>
+					_003Ctask_003E5__2 = new UiAsyncTask("DiceGameAssemblyView.Reload", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass125_0._003C_003CReloadAsync_003Eb__0_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass124_0._003C_003CReloadAsync_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass125_0._003C_003CReloadAsync_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 						obj._003C_003E4__this = CS_0024_003C_003E8__locals2;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass124_0._003C_003CReloadAsync_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass125_0._003C_003CReloadAsync_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					});
 					UniTask val = diceGameAssemblyView.RunAsyncTask(_003Ctask_003E5__2);
@@ -2006,7 +2018,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReloadAsync_003Ed__124>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReloadAsync_003Ed__125>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2059,7 +2071,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRunCameraTransitionAsync_003Ed__111 : IAsyncStateMachine
+	private struct _003CRunCameraTransitionAsync_003Ed__112 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2099,7 +2111,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					num = (_003C_003E1__state = -1);
 					goto IL_0171;
 				}
-				_003C_003Ec__DisplayClass111_0 CS_0024_003C_003E8__locals12 = new _003C_003Ec__DisplayClass111_0();
+				_003C_003Ec__DisplayClass112_0 CS_0024_003C_003E8__locals12 = new _003C_003Ec__DisplayClass112_0();
 				CS_0024_003C_003E8__locals12.target = target;
 				CS_0024_003C_003E8__locals12._003C_003E4__this = _003C_003E4__this;
 				CS_0024_003C_003E8__locals12.onBeforeShowView = onBeforeShowView;
@@ -2117,16 +2129,16 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 						CS_0024_003C_003E8__locals12.zoomSequence = GetZoomSequence(cameraType.Value, CS_0024_003C_003E8__locals12.target);
 						CS_0024_003C_003E8__locals12.visibilitySequence = GetVisibilitySequence(cameraType.Value, CS_0024_003C_003E8__locals12.target);
 						diceGameAssemblyView.CameraType = CS_0024_003C_003E8__locals12.target;
-						_003Ctask_003E5__2 = new UiAsyncTask("DiceGameAssemblyView.CameraTransition", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass111_0._003C_003CRunCameraTransitionAsync_003Eb__0_003Ed))] () =>
+						_003Ctask_003E5__2 = new UiAsyncTask("DiceGameAssemblyView.CameraTransition", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass112_0._003C_003CRunCameraTransitionAsync_003Eb__0_003Ed))] () =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec__DisplayClass111_0._003C_003CRunCameraTransitionAsync_003Eb__0_003Ed obj = default;
+							_003C_003Ec__DisplayClass112_0._003C_003CRunCameraTransitionAsync_003Eb__0_003Ed obj = default;
 							obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 							obj._003C_003E4__this = CS_0024_003C_003E8__locals12;
 							obj._003C_003E1__state = -1;
-							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass111_0._003C_003CRunCameraTransitionAsync_003Eb__0_003Ed>(ref obj);
+							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass112_0._003C_003CRunCameraTransitionAsync_003Eb__0_003Ed>(ref obj);
 							return obj._003C_003Et__builder.Task;
 						}, diceGameAssemblyView.StopCameraTransitionSequences);
 						UniTask val2 = diceGameAssemblyView.RunAsyncTask(_003Ctask_003E5__2);
@@ -2135,7 +2147,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunCameraTransitionAsync_003Ed__111>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunCameraTransitionAsync_003Ed__112>(ref val, ref this);
 							return;
 						}
 						goto IL_0171;
@@ -2181,7 +2193,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRunRequestAsync_003Ed__127 : IAsyncStateMachine
+	private struct _003CRunRequestAsync_003Ed__128 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2225,7 +2237,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunRequestAsync_003Ed__127>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunRequestAsync_003Ed__128>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2296,7 +2308,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSaveAsync_003Ed__197 : IAsyncStateMachine
+	private struct _003CSaveAsync_003Ed__201 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2304,7 +2316,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 		public DiceGameAssemblyView _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass197_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass201_0 _003C_003E8__1;
 
 		private Awaiter<bool> _003C_003Eu__1;
 
@@ -2332,7 +2344,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					num = (_003C_003E1__state = -1);
 					goto IL_025b;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass197_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass201_0();
 				DiceGameViewData viewData = DiceGameModel.Instance.GetViewData(diceGameAssemblyView.ActivityId);
 				Nullable activity = DiceGameConfig.Instance.GetActivity(diceGameAssemblyView.ActivityId);
 				if (diceGameAssemblyView.CanEditDraft() && viewData != null && diceGameAssemblyView.Draft != null && diceGameAssemblyView.SelectedIndex >= 0 && diceGameAssemblyView.SelectedIndex <= viewData.Loadouts.Count)
@@ -2349,23 +2361,23 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 							diceGameAssemblyView.CloseItemTips();
 							_003C_003E8__1.loadoutIndex = ((selectedIndex == viewData.Loadouts.Count) ? (-1) : selectedIndex);
 							_003C_003E8__1.success = false;
-							val = diceGameAssemblyView.RunRequestAsync("DiceGameAssemblyView.Save", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass197_0._003C_003CSaveAsync_003Eb__0_003Ed))] () =>
+							val = diceGameAssemblyView.RunRequestAsync("DiceGameAssemblyView.Save", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass201_0._003C_003CSaveAsync_003Eb__0_003Ed))] () =>
 							{
 								//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 								//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 								//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-								_003C_003Ec__DisplayClass197_0._003C_003CSaveAsync_003Eb__0_003Ed obj = default;
+								_003C_003Ec__DisplayClass201_0._003C_003CSaveAsync_003Eb__0_003Ed obj = default;
 								obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 								obj._003C_003E4__this = _003C_003E8__1;
 								obj._003C_003E1__state = -1;
-								obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass197_0._003C_003CSaveAsync_003Eb__0_003Ed>(ref obj);
+								obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass201_0._003C_003CSaveAsync_003Eb__0_003Ed>(ref obj);
 								return obj._003C_003Et__builder.Task;
 							}).GetAwaiter();
 							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSaveAsync_003Ed__197>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSaveAsync_003Ed__201>(ref val, ref this);
 								return;
 							}
 							goto IL_025b;
@@ -2428,7 +2440,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTransitionCameraStandaloneAsync_003Ed__110 : IAsyncStateMachine
+	private struct _003CTransitionCameraStandaloneAsync_003Ed__111 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2470,7 +2482,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTransitionCameraStandaloneAsync_003Ed__110>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTransitionCameraStandaloneAsync_003Ed__111>(ref val, ref this);
 							return;
 						}
 					}
@@ -2526,7 +2538,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUseAsync_003Ed__198 : IAsyncStateMachine
+	private struct _003CUseAsync_003Ed__202 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2559,29 +2571,29 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					num = (_003C_003E1__state = -1);
 					goto IL_00fe;
 				}
-				_003C_003Ec__DisplayClass198_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass198_0();
+				_003C_003Ec__DisplayClass202_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass202_0();
 				DiceGameViewData viewData = DiceGameModel.Instance.GetViewData(diceGameAssemblyView.ActivityId);
 				if (!diceGameAssemblyView.Pending && !diceGameAssemblyView.IsTransitioning && diceGameAssemblyView.Visible && diceGameAssemblyView.Mode == EDiceGameAssemblyMode.Overview && viewData != null && diceGameAssemblyView.SelectedIndex >= 0 && diceGameAssemblyView.SelectedIndex < viewData.Loadouts.Count && viewData.CurLoadoutIndex != diceGameAssemblyView.SelectedIndex)
 				{
 					CS_0024_003C_003E8__locals3.activityId = diceGameAssemblyView.ActivityId;
 					CS_0024_003C_003E8__locals3.index = diceGameAssemblyView.SelectedIndex;
-					val = diceGameAssemblyView.RunRequestAsync("DiceGameAssemblyView.Use", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass198_0._003C_003CUseAsync_003Eb__0_003Ed))] () =>
+					val = diceGameAssemblyView.RunRequestAsync("DiceGameAssemblyView.Use", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass202_0._003C_003CUseAsync_003Eb__0_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass198_0._003C_003CUseAsync_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass202_0._003C_003CUseAsync_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 						obj._003C_003E4__this = CS_0024_003C_003E8__locals3;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass198_0._003C_003CUseAsync_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass202_0._003C_003CUseAsync_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					}).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUseAsync_003Ed__198>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUseAsync_003Ed__202>(ref val, ref this);
 						return;
 					}
 					goto IL_00fe;
@@ -2672,6 +2684,8 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	private const string TransitionMaskTag = "DiceGameAssemblyView.CameraTransition";
 
 	private const int BoardCoreSlot = -2;
+
+	private const float RenameConfirmCdMs = 1000f;
 
 	private PopupCaptionItem? Caption;
 
@@ -2801,6 +2815,23 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
+	private bool IsNpcReadOnlyDetail
+	{
+		get
+		{
+			if (Mode == EDiceGameAssemblyMode.ReadOnlyDetail)
+			{
+				DiceGameLoadoutDetailData? readOnlyDetail = ReadOnlyDetail;
+				if ((object)readOnlyDetail == null)
+				{
+					return false;
+				}
+				return readOnlyDetail.NpcId > 0;
+			}
+			return false;
+		}
+	}
+
 	public DiceGameAssemblyView(UiViewInfo viewInfo)
 		: base(viewInfo)
 	{
@@ -2894,17 +2925,17 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__85))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__86))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__85 obj = default;
+		_003COnBeforeStartAsync_003Ed__86 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__85>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__86>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2956,17 +2987,17 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return array;
 	}
 
-	[AsyncStateMachine(typeof(_003COnHandlePostLoadSceneAsync_003Ed__88))]
+	[AsyncStateMachine(typeof(_003COnHandlePostLoadSceneAsync_003Ed__89))]
 	protected override UniTask OnHandlePostLoadSceneAsync(bool isSceneLoad)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnHandlePostLoadSceneAsync_003Ed__88 obj = default;
+		_003COnHandlePostLoadSceneAsync_003Ed__89 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnHandlePostLoadSceneAsync_003Ed__88>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnHandlePostLoadSceneAsync_003Ed__89>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3156,18 +3187,18 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlaceDiceButtonsAsync_003Ed__99))]
+	[AsyncStateMachine(typeof(_003CPlaceDiceButtonsAsync_003Ed__100))]
 	private UniTask PlaceDiceButtonsAsync(int generation)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlaceDiceButtonsAsync_003Ed__99 obj = default;
+		_003CPlaceDiceButtonsAsync_003Ed__100 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.generation = generation;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlaceDiceButtonsAsync_003Ed__99>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlaceDiceButtonsAsync_003Ed__100>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3282,34 +3313,34 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CTransitionCameraStandaloneAsync_003Ed__110))]
+	[AsyncStateMachine(typeof(_003CTransitionCameraStandaloneAsync_003Ed__111))]
 	private UniTask TransitionCameraStandaloneAsync(EDiceGameAssemblyCameraType target)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CTransitionCameraStandaloneAsync_003Ed__110 obj = default;
+		_003CTransitionCameraStandaloneAsync_003Ed__111 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.target = target;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTransitionCameraStandaloneAsync_003Ed__110>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTransitionCameraStandaloneAsync_003Ed__111>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRunCameraTransitionAsync_003Ed__111))]
+	[AsyncStateMachine(typeof(_003CRunCameraTransitionAsync_003Ed__112))]
 	private UniTask<bool> RunCameraTransitionAsync(EDiceGameAssemblyCameraType target, Action? onBeforeShowView = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRunCameraTransitionAsync_003Ed__111 obj = default;
+		_003CRunCameraTransitionAsync_003Ed__112 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.target = target;
 		obj.onBeforeShowView = onBeforeShowView;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRunCameraTransitionAsync_003Ed__111>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRunCameraTransitionAsync_003Ed__112>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3453,17 +3484,17 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CReloadAsync_003Ed__124))]
+	[AsyncStateMachine(typeof(_003CReloadAsync_003Ed__125))]
 	private UniTask ReloadAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CReloadAsync_003Ed__124 obj = default;
+		_003CReloadAsync_003Ed__125 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CReloadAsync_003Ed__124>(ref obj);
+		obj._003C_003Et__builder.Start<_003CReloadAsync_003Ed__125>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3486,19 +3517,19 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		CloseItemTips();
 	}
 
-	[AsyncStateMachine(typeof(_003CRunRequestAsync_003Ed__127))]
+	[AsyncStateMachine(typeof(_003CRunRequestAsync_003Ed__128))]
 	private UniTask<bool> RunRequestAsync(string name, Func<UniTask> request)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRunRequestAsync_003Ed__127 obj = default;
+		_003CRunRequestAsync_003Ed__128 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.name = name;
 		obj.request = request;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRunRequestAsync_003Ed__127>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRunRequestAsync_003Ed__128>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3529,8 +3560,8 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	{
 		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0261: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
 		if (ModeSwitching)
 		{
 			return;
@@ -3694,9 +3725,13 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	private void SwitchMode(EDiceGameAssemblyMode mode, Action? onSwitched = null, bool? badgeSelectActive = null)
 	{
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsTransitioning)
 		{
+			if (Mode == EDiceGameAssemblyMode.Editing && mode != EDiceGameAssemblyMode.Editing)
+			{
+				MarkTabRead(SelectedTab);
+			}
 			bool badgeSelectActive2 = badgeSelectActive ?? (BadgeSelectLoading || UiManager.Instance.IsViewOpen(EUiViewName.DiceGameBadgeSelectView));
 			EDiceGameAssemblyCameraType eDiceGameAssemblyCameraType = ResolveCameraForMode(mode, badgeSelectActive2);
 			bool flag = CameraType.HasValue && CameraType != eDiceGameAssemblyCameraType;
@@ -3715,32 +3750,32 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayModeSwitchAsync_003Ed__133))]
+	[AsyncStateMachine(typeof(_003CPlayModeSwitchAsync_003Ed__134))]
 	private UniTask PlayModeSwitchAsync(EDiceGameAssemblyCameraType targetCamera)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayModeSwitchAsync_003Ed__133 obj = default;
+		_003CPlayModeSwitchAsync_003Ed__134 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targetCamera = targetCamera;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayModeSwitchAsync_003Ed__133>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayModeSwitchAsync_003Ed__134>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlaySwitchOutAndRefreshAsync_003Ed__134))]
+	[AsyncStateMachine(typeof(_003CPlaySwitchOutAndRefreshAsync_003Ed__135))]
 	private UniTask<bool> PlaySwitchOutAndRefreshAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlaySwitchOutAndRefreshAsync_003Ed__134 obj = default;
+		_003CPlaySwitchOutAndRefreshAsync_003Ed__135 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlaySwitchOutAndRefreshAsync_003Ed__134>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlaySwitchOutAndRefreshAsync_003Ed__135>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3900,10 +3935,10 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
 		UUILoopScrollViewComponent? loopScrollViewComponent = GetLoopScrollViewComponent(1);
 		if (loopScrollViewComponent != null)
 		{
@@ -4046,10 +4081,10 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
 		if (Draft == null)
 		{
 			return;
@@ -4308,12 +4343,13 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	{
 		if (SelectedTab != type)
 		{
-			if (Mode == EDiceGameAssemblyMode.Editing || Mode == EDiceGameAssemblyMode.ChoosingCore)
-			{
-				MarkTabRead(SelectedTab);
-			}
+			EDiceGameAssemblyItemType selectedTab = SelectedTab;
 			SelectedTab = type;
 			EditItemsAnimPending = true;
+			if (Mode == EDiceGameAssemblyMode.Editing || Mode == EDiceGameAssemblyMode.ChoosingCore)
+			{
+				MarkTabRead(selectedTab);
+			}
 		}
 	}
 
@@ -4420,19 +4456,18 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	{
 		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		int activityId;
-		int index;
-		DiceGameLoadoutDraft draft;
+		_003C_003Ec__DisplayClass159_0 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass159_0();
+		CS_0024_003C_003E8__locals6._003C_003E4__this = this;
 		if (SelectedIndex >= 0 && CanEditDraft())
 		{
 			CloseItemTips();
-			activityId = ActivityId;
-			index = SelectedIndex;
-			draft = Draft;
+			CS_0024_003C_003E8__locals6.activityId = ActivityId;
+			CS_0024_003C_003E8__locals6.index = SelectedIndex;
+			CS_0024_003C_003E8__locals6.draft = Draft;
 			UiManager instance = UiManager.Instance;
 			EUiViewName diceGameConfirmView = EUiViewName.DiceGameConfirmView;
 			string title = ConfigMultiTextLang.GetLocalTextNew("FateDice_Popup_Title_EditName", (string)null) ?? string.Empty;
-			string name = DiceGameLoadoutRules.LoadoutDisplayName(draft?.Name ?? string.Empty);
+			string name = DiceGameLoadoutRules.LoadoutDisplayName(CS_0024_003C_003E8__locals6.draft?.Name ?? string.Empty);
 			Nullable activity = DiceGameConfig.Instance.GetActivity(ActivityId);
 			int maxLength;
 			if (!activity.HasValue)
@@ -4444,44 +4479,21 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				DiceGameActivity valueOrDefault = activity.GetValueOrDefault();
 				maxLength = valueOrDefault.PlanNameMaxLength;
 			}
-			instance.OpenView(diceGameConfirmView, new DiceGameRenameData(title, name, maxLength, Rename));
+			instance.OpenView(diceGameConfirmView, new DiceGameRenameData(title, name, maxLength, Rename, 1000f));
 		}
+		[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass159_0._003C_003COpenRename_003Eg__Rename_007C0_003Ed))]
 		UniTask<ErrorCode> Rename(string input)
 		{
-			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-			if (!Visible || IsDestroyOrDestroying || Pending || SelectedIndex != index || Draft != draft)
-			{
-				return UniTask.FromResult<ErrorCode>((ErrorCode)3);
-			}
-			input = input.Trim();
-			Nullable activity2 = DiceGameConfig.Instance.GetActivity(activityId);
-			int num;
-			if (!activity2.HasValue)
-			{
-				num = 0;
-			}
-			else
-			{
-				DiceGameActivity valueOrDefault2 = activity2.GetValueOrDefault();
-				num = valueOrDefault2.PlanNameMaxLength;
-			}
-			int num2 = num;
-			if (string.IsNullOrEmpty(input) || (num2 > 0 && StringUtils.GetStringRealCount(input) > num2))
-			{
-				return UniTask.FromResult<ErrorCode>((ErrorCode)3);
-			}
-			if (Mode != EDiceGameAssemblyMode.Editing || draft == null)
-			{
-				return UniTask.FromResult<ErrorCode>((ErrorCode)3);
-			}
-			draft.Name = input;
-			Refresh();
-			return UniTask.FromResult<ErrorCode>((ErrorCode)0);
+			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			_003C_003Ec__DisplayClass159_0._003C_003COpenRename_003Eg__Rename_007C0_003Ed obj = default;
+			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ErrorCode>.Create();
+			obj._003C_003E4__this = CS_0024_003C_003E8__locals6;
+			obj.input = input;
+			obj._003C_003E1__state = -1;
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass159_0._003C_003COpenRename_003Eg__Rename_007C0_003Ed>(ref obj);
+			return obj._003C_003Et__builder.Task;
 		}
 	}
 
@@ -4714,54 +4726,68 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return list;
 	}
 
+	private int ResolveReadOnlyCoreBadgeLevel(int coreBadgeId)
+	{
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		if (ReadOnlyDetail == null || ReadOnlyDetail.NpcId <= 0)
+		{
+			return 0;
+		}
+		int num;
+		if (ReadOnlyDetail.NpcRankLevel <= 0)
+		{
+			Nullable npc = DiceGameConfig.Instance.GetNpc(ReadOnlyDetail.NpcId);
+			if (!npc.HasValue)
+			{
+				num = 0;
+			}
+			else
+			{
+				DiceGameNpc valueOrDefault = npc.GetValueOrDefault();
+				num = valueOrDefault.RankLevel;
+			}
+		}
+		else
+		{
+			num = ReadOnlyDetail.NpcRankLevel;
+		}
+		int rankLevel = num;
+		return DiceGameLoadoutRules.CoreBadgeLevelByRank(coreBadgeId, rankLevel, ActivityId);
+	}
+
 	private DiceGameAssemblyItemData CreateAssemblyItemData(EDiceGameAssemblyItemType type, int id, int equipped, int owned, bool recommended, bool readOnly = false, int copyIndex = 0, bool disabled = false)
 	{
 		DiceGameLoadoutDraft draft = Draft;
 		EDiceGameAssemblyMode mode = Mode;
 		int presetId = PreviewPresetId;
-		bool recommended2 = recommended;
-		DiceGameLoadoutDraft draft2 = draft;
-		Action<EDiceGameAssemblyItemType, int> onAdd = (EDiceGameAssemblyItemType itemType, int itemId) =>
+		bool isNpcReadOnlyDetail = IsNpcReadOnlyDetail;
+		int coreBadgeLevel = ((isNpcReadOnlyDetail && type == EDiceGameAssemblyItemType.Badge && DiceGameConfig.IsCoreBadgeId(id)) ? ResolveReadOnlyCoreBadgeLevel(id) : 0);
+		return new DiceGameAssemblyItemData(type, id, equipped, owned, recommended, draft, (EDiceGameAssemblyItemType itemType, int itemId) =>
 		{
 			if (IsCurrent() && !readOnly)
 			{
 				AddItem(itemType, itemId, copyIndex);
 			}
-		};
-		Action<EDiceGameAssemblyItemType, int> onRemove = (EDiceGameAssemblyItemType itemType, int itemId) =>
+		}, (EDiceGameAssemblyItemType itemType, int itemId) =>
 		{
 			if (IsCurrent() && !readOnly)
 			{
 				RemoveItem(itemType, itemId, copyIndex);
 			}
-		};
-		Action<EDiceGameAssemblyItemType, int> onShowTips = (EDiceGameAssemblyItemType itemType, int itemId) =>
+		}, (EDiceGameAssemblyItemType itemType, int itemId) =>
 		{
 			if (IsCurrent())
 			{
 				ShowItemTips(itemType, itemId);
 			}
-		};
-		Action<EDiceGameAssemblyItemType, int> onHideTips = (EDiceGameAssemblyItemType itemType, int itemId) =>
+		}, (EDiceGameAssemblyItemType itemType, int itemId) =>
 		{
 			if (IsCurrent())
 			{
 				HideItemTips(itemType, itemId);
 			}
-		};
-		bool interactive = readOnly || CanEditDraft();
-		bool readOnly2 = readOnly;
-		int opponent;
-		if (Mode == EDiceGameAssemblyMode.ReadOnlyDetail)
-		{
-			DiceGameLoadoutDetailData? readOnlyDetail = ReadOnlyDetail;
-			opponent = (((object)readOnlyDetail != null && readOnlyDetail.NpcId > 0) ? 1 : 0);
-		}
-		else
-		{
-			opponent = 0;
-		}
-		return new DiceGameAssemblyItemData(type, id, equipped, owned, recommended2, draft2, onAdd, onRemove, onShowTips, onHideTips, interactive, readOnly2, (byte)opponent != 0, copyIndex, disabled, Mode != EDiceGameAssemblyMode.PresetDetail, ActivityId);
+		}, readOnly || CanEditDraft(), readOnly, isNpcReadOnlyDetail, copyIndex, disabled, Mode != EDiceGameAssemblyMode.PresetDetail, ActivityId, coreBadgeLevel);
 		bool IsCurrent()
 		{
 			if (Visible && !IsDestroyOrDestroying && !IsTransitioning && Draft == draft && Mode == mode)
@@ -5082,18 +5108,18 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		UniTaskExtensions.Forget(OpenCoreBadgeSelectAsync());
 	}
 
-	[AsyncStateMachine(typeof(_003COpenCoreBadgeSelectAsync_003Ed__174))]
+	[AsyncStateMachine(typeof(_003COpenCoreBadgeSelectAsync_003Ed__178))]
 	private UniTask OpenCoreBadgeSelectAsync(int initialCoreBadgeId = 0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenCoreBadgeSelectAsync_003Ed__174 obj = default;
+		_003COpenCoreBadgeSelectAsync_003Ed__178 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.initialCoreBadgeId = initialCoreBadgeId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenCoreBadgeSelectAsync_003Ed__174>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenCoreBadgeSelectAsync_003Ed__178>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5351,8 +5377,8 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	{
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
 		DiceGameLoadoutSnapshot diceGameLoadoutSnapshot = (SelectedLoadout = ReadOnlyDetail.Loadout);
 		Nullable npc = DiceGameConfig.Instance.GetNpc(ReadOnlyDetail.NpcId);
 		ShowDetailPanels(npc.HasValue ? DiceGameEntryController.GetNpcName(ReadOnlyDetail.NpcId) : DiceGameLoadoutRules.LoadoutDisplayName(diceGameLoadoutSnapshot.Name));
@@ -5371,7 +5397,9 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		instance.SetLocalTextNew(text, textStringId);
 		CoreBadge.OnClick = ShowBoardCoreBadgeTips;
 		CoreBadge.ShowChangeIndicator = false;
-		CoreBadge.Refresh(diceGameLoadoutSnapshot.CoreBadgeId, ReadOnlyDetail.NpcId <= 0, ActivityId);
+		bool flag = ReadOnlyDetail.NpcId > 0;
+		int level = (flag ? ResolveReadOnlyCoreBadgeLevel(diceGameLoadoutSnapshot.CoreBadgeId) : 0);
+		CoreBadge.Refresh(diceGameLoadoutSnapshot.CoreBadgeId, !flag, ActivityId, level);
 		List<DiceGameAssemblyBadgeSlotData> list = new List<DiceGameAssemblyBadgeSlotData>();
 		Nullable activity = DiceGameConfig.Instance.GetActivity(ActivityId);
 		int num;
@@ -5438,10 +5466,10 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	private void RefreshPresetDetail(DiceGameViewData snapshot)
 	{
-		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+		//IL_039d: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = DiceGameLoadoutRules.TryGetPreset(ActivityId, PreviewPresetId, out var preset);
 		ShowDetailPanels(flag ? (ConfigMultiTextLang.GetLocalTextNew(preset.Name, (string)null) ?? string.Empty) : string.Empty);
 		UUIText? text = GetText(13);
@@ -5631,7 +5659,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 		DiceGameViewData viewData = DiceGameModel.Instance.GetViewData(ActivityId);
 		bool flag = type != EDiceGameAssemblyItemType.Dice && DiceGameConfig.Instance.GetCoreBadge(id).HasValue;
-		int level = ((flag && viewData != null && (ReadOnlyDetail?.NpcId ?? 0) <= 0) ? DiceGameLoadoutRules.CoreBadgeLevel(viewData, id) : 0);
+		int level = (flag ? (IsNpcReadOnlyDetail ? ResolveReadOnlyCoreBadgeLevel(id) : ((viewData != null) ? DiceGameLoadoutRules.CoreBadgeLevel(viewData, id) : 0)) : 0);
 		int num = ((type == EDiceGameAssemblyItemType.Dice && viewData != null) ? DiceGameLoadoutRules.OwnedDiceCount(viewData, id) : 0);
 		EDiceGameTipsSource source = Mode switch
 		{
@@ -5774,17 +5802,17 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayItemTipsCloseAsync_003Ed__195))]
+	[AsyncStateMachine(typeof(_003CPlayItemTipsCloseAsync_003Ed__199))]
 	private UniTask PlayItemTipsCloseAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayItemTipsCloseAsync_003Ed__195 obj = default;
+		_003CPlayItemTipsCloseAsync_003Ed__199 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayItemTipsCloseAsync_003Ed__195>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayItemTipsCloseAsync_003Ed__199>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5818,31 +5846,31 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CSaveAsync_003Ed__197))]
+	[AsyncStateMachine(typeof(_003CSaveAsync_003Ed__201))]
 	private UniTask SaveAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CSaveAsync_003Ed__197 obj = default;
+		_003CSaveAsync_003Ed__201 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSaveAsync_003Ed__197>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSaveAsync_003Ed__201>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CUseAsync_003Ed__198))]
+	[AsyncStateMachine(typeof(_003CUseAsync_003Ed__202))]
 	private UniTask UseAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CUseAsync_003Ed__198 obj = default;
+		_003CUseAsync_003Ed__202 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUseAsync_003Ed__198>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUseAsync_003Ed__202>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -5866,20 +5894,20 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CDeleteConfirmedAsync_003Ed__200))]
+	[AsyncStateMachine(typeof(_003CDeleteConfirmedAsync_003Ed__204))]
 	private UniTask DeleteConfirmedAsync(int activityId, int index, DiceGameLoadoutSnapshot loadout)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CDeleteConfirmedAsync_003Ed__200 obj = default;
+		_003CDeleteConfirmedAsync_003Ed__204 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.activityId = activityId;
 		obj.index = index;
 		obj.loadout = loadout;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDeleteConfirmedAsync_003Ed__200>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDeleteConfirmedAsync_003Ed__204>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

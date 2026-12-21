@@ -380,14 +380,18 @@ public class TsAnimNotifyStateLevitationTracking : TsAnimNotifyStateBase, IUnrea
 					{
 						FinishState(entity2, meshComp, value, tsBaseCharacter);
 					}
-					BaseTagComponent component2 = entity2.GetComponent<BaseTagComponent>();
-					ABP_MonsterLevitationCommon_C anim = meshComp.GetAnimInstance() as ABP_MonsterLevitationCommon_C;
 					LevitationTrackingParams levitationTrackingParams = new LevitationTrackingParams
 					{
 						Duration = totalDuration,
 						StopTags = GameplayTagUtils.ConvertFromUeContainer(旋转追踪停止TagList)
 					};
-					AcquireResources(levitationTrackingParams, characterActorComponent, animation, anim, component2, tsBaseCharacter);
+					if (!TryBeginMovement(levitationTrackingParams, tsBaseCharacter, characterActorComponent))
+					{
+						return false;
+					}
+					BaseTagComponent component2 = entity2.GetComponent<BaseTagComponent>();
+					ABP_MonsterLevitationCommon_C anim = meshComp.GetAnimInstance() as ABP_MonsterLevitationCommon_C;
+					AcquireResources(levitationTrackingParams, characterActorComponent, animation, anim, component2);
 					RefreshGravity(characterActorComponent);
 					levitationTrackingParams.LogicPitch = ReadHandoverPitch(characterActorComponent);
 					bool hasTarget = ReadTarget(levitationTrackingParams, characterActorComponent, component);
@@ -444,14 +448,20 @@ public class TsAnimNotifyStateLevitationTracking : TsAnimNotifyStateBase, IUnrea
 				{
 					Entity entity2 = ((EntityComponent)characterActorComponent).Entity;
 					CharacterSkillComponent component = entity2.GetComponent<CharacterSkillComponent>();
-					if (component == null || !((EntityComponent)component).Valid || !float.IsFinite(frameDeltaTime) || frameDeltaTime <= 0f)
-					{
-						return false;
-					}
-					if (animation == null || component.IsSkillMontageInvalid(((UnrealUObject)animation).GetName()))
+					if (component == null || !((EntityComponent)component).Valid || animation == null || component.IsSkillMontageInvalid(((UnrealUObject)animation).GetName()) || (value.PreviousMovementMode != null && !characterActorComponent.IsMoveAutonomousProxy))
 					{
 						ParamsMap.Remove(((ObjectBase)entity2).Id);
 						FinishState(entity2, meshComp, value, tsBaseCharacter);
+						return false;
+					}
+					if (value.PreviousMovementMode != null && !value.HadChangeMovementModeInAnimNotifyStateActive && !IsExternallyDrivenMode(characterActorComponent.MoveComp?.CharacterMovement))
+					{
+						value.HadChangeMovementModeInAnimNotifyStateActive = true;
+						ReleaseRootMotion(value);
+						Log.Instance.Info((ELogModule)85, (ELogAuthor)104, "三轴追踪期间修改了移动状态", default(ReadOnlySpan<(string, object)>));
+					}
+					if (!float.IsFinite(frameDeltaTime) || frameDeltaTime <= 0f)
+					{
 						return false;
 					}
 					BaseTagComponent component2 = entity2.GetComponent<BaseTagComponent>();
@@ -605,13 +615,6 @@ public class TsAnimNotifyStateLevitationTracking : TsAnimNotifyStateBase, IUnrea
 
 	private void FinishState(Entity entity, USkeletalMeshComponent meshComp, LevitationTrackingParams state, TsBaseCharacter character)
 	{
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		CharacterSkillComponent component = entity.GetComponent<CharacterSkillComponent>();
 		if (component != null && ((EntityComponent)component).Valid)
 		{
@@ -631,32 +634,20 @@ public class TsAnimNotifyStateLevitationTracking : TsAnimNotifyStateBase, IUnrea
 			}
 			state.IsOverrideHeld = false;
 		}
-		if (state.IsMovementModeHeld)
+		ReleaseRootMotion(state);
+		if (state.PreviousMovementMode != null && !state.HadChangeMovementModeInAnimNotifyStateActive && IsExternallyDrivenMode(((ACharacter)character).CharacterMovement))
 		{
-			UCharacterMovementComponent characterMovement = ((ACharacter)character).CharacterMovement;
-			Nullable val = ((characterMovement != null) ? new Nullable(characterMovement.MovementMode) : ((Nullable)null));
-			TEnumAsByte<EMovementMode> val2 = TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)0);
-			if (val.HasValue && val.GetValueOrDefault() == val2)
-			{
-				character.KuroSetMovementMode(new SetMovementModeInfo
-				{
-					Mode = state.PreviousMovementMode,
-					CustomMode = state.PreviousCustomMovementMode,
-					Context = "TsAnimNotifyStateLevitationTracking"
-				});
-			}
-			state.IsMovementModeHeld = false;
+			character.KuroSetMovementMode(state.PreviousMovementMode);
 		}
 	}
 
-	private void AcquireResources(LevitationTrackingParams state, CharacterActorComponent actor, UAnimSequenceBase animation, ABP_MonsterLevitationCommon_C? anim, BaseTagComponent? tags, TsBaseCharacter character)
+	private void AcquireResources(LevitationTrackingParams state, CharacterActorComponent actor, UAnimSequenceBase animation, ABP_MonsterLevitationCommon_C? anim, BaseTagComponent? tags)
 	{
 		if (tags != null)
 		{
 			tags.TagContainer.UpdateExactTag(ETagChannel.Anim, MonsterDefine.LevitationPitchTrackingTagId, 1);
 			state.IsPitchTagHeld = true;
 		}
-		AcquireMovementMode(state, character, actor);
 		if (anim == null)
 		{
 			Log instance = Log.Instance;
@@ -680,25 +671,80 @@ public class TsAnimNotifyStateLevitationTracking : TsAnimNotifyStateBase, IUnrea
 		}
 	}
 
-	private void AcquireMovementMode(LevitationTrackingParams state, TsBaseCharacter character, CharacterActorComponent actor)
+	private static bool IsExternallyDrivenMode(UCharacterMovementComponent? movement)
 	{
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		UCharacterMovementComponent characterMovement = ((ACharacter)character).CharacterMovement;
-		if (characterMovement != null && !(标准移动速度 <= 0f) && actor.IsMoveAutonomousProxy && !(characterMovement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)0)))
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		if (movement != null && movement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6))
 		{
-			state.PreviousMovementMode = TEnumAsByte<EMovementMode>.op_Implicit(characterMovement.MovementMode);
-			state.PreviousCustomMovementMode = characterMovement.CustomMovementMode;
-			character.KuroSetMovementMode(new SetMovementModeInfo
+			return movement.CustomMovementMode == 50;
+		}
+		return false;
+	}
+
+	private bool TryBeginMovement(LevitationTrackingParams state, TsBaseCharacter character, CharacterActorComponent actor)
+	{
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Invalid comparison between Unknown and I4
+		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+		if (!actor.IsMoveAutonomousProxy || 标准移动速度 <= 0f)
+		{
+			return true;
+		}
+		UCharacterMovementComponent val = actor.MoveComp?.CharacterMovement;
+		if (val == null)
+		{
+			return false;
+		}
+		UAnimInstance val2 = ((EntityComponent)actor).Entity.GetComponent<CharacterAnimationComponent>()?.MainAnimInstance;
+		if (val2 == null)
+		{
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)104, "浮空三轴追踪缺少主动画实例，无法屏蔽RootMotion", new ReadOnlySpan<(string, object)>(("Actor", (object)actor.Owner)));
+			return false;
+		}
+		state.PreviousMovementMode = new SetMovementModeInfo
+		{
+			Mode = TEnumAsByte<EMovementMode>.op_Implicit(val.MovementMode),
+			CustomMode = val.CustomMovementMode,
+			Context = "TsAnimNotifyStateLevitationTracking"
+		};
+		character.KuroSetMovementMode(new SetMovementModeInfo
+		{
+			Mode = (EMovementMode)6,
+			CustomMode = 50,
+			Context = "TsAnimNotifyStateLevitationTracking"
+		});
+		ERootMotionMode val3 = TEnumAsByte<ERootMotionMode>.op_Implicit(val2.RootMotionMode);
+		if ((int)val3 != 1)
+		{
+			state.PreviousRootMotion = (val2, val3);
+			val2.SetRootMotionMode((ERootMotionMode)1);
+		}
+		return true;
+	}
+
+	private static void ReleaseRootMotion(LevitationTrackingParams state)
+	{
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		(UAnimInstance, ERootMotionMode)? previousRootMotion = state.PreviousRootMotion;
+		if (previousRootMotion.HasValue)
+		{
+			(UAnimInstance, ERootMotionMode) valueOrDefault = previousRootMotion.GetValueOrDefault();
+			state.PreviousRootMotion = null;
+			if (((UnrealObject)valueOrDefault.Item1).IsValid() && valueOrDefault.Item1.RootMotionMode == TEnumAsByte<ERootMotionMode>.op_Implicit((ERootMotionMode)1))
 			{
-				Mode = (EMovementMode)0,
-				Context = "TsAnimNotifyStateLevitationTracking"
-			});
-			state.IsMovementModeHeld = true;
+				valueOrDefault.Item1.ConsumeExtractedRootMotion(1f);
+				valueOrDefault.Item1.SetRootMotionMode(valueOrDefault.Item2);
+			}
 		}
 	}
 
@@ -873,7 +919,7 @@ public class TsAnimNotifyStateLevitationTracking : TsAnimNotifyStateBase, IUnrea
 
 	private void MoveAlongFacing(LevitationTrackingParams state, CharacterActorComponent actor, float delta)
 	{
-		if (actor.IsMoveAutonomousProxy)
+		if (state.PreviousMovementMode != null)
 		{
 			float moveSpeed = GetMoveSpeed(state);
 			if (!(moveSpeed <= 0f))

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using Aki.Config;
 using CSharpScript.Game.Common.Event;
 
@@ -7,6 +8,18 @@ namespace CSharpScript.Game.Module.Area;
 
 public class AreaTags
 {
+	private readonly List<int> LastExpandedAreaOrder = new List<int>();
+
+	private readonly HashSet<int> LastExpandedAreaSet = new HashSet<int>();
+
+	private readonly Dictionary<int, int> LastDesiredTagStates = new Dictionary<int, int>();
+
+	private readonly List<int> TempExpandedAreaIds = new List<int>();
+
+	private bool IsWorldActive;
+
+	private bool HasPendingApply;
+
 	public void Init()
 	{
 		AddEventListener();
@@ -15,6 +28,11 @@ public class AreaTags
 	public void Destroy()
 	{
 		RemoveEventListener();
+		IsWorldActive = false;
+		HasPendingApply = false;
+		LastExpandedAreaOrder.Clear();
+		LastExpandedAreaSet.Clear();
+		LastDesiredTagStates.Clear();
 	}
 
 	private void AddEventListener()
@@ -29,164 +47,219 @@ public class AreaTags
 		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Remove(EEventName.ClearWorld, (Action)OnClearWorld);
 		EventSystem.Instance.Remove(EEventName.ChangeModeFinish, (Action)OnChangeModeFinish);
-	}
-
-	private void OnWorldDone()
-	{
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		if (!EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeAreaEvent))
-		{
-			EventSystem.Instance.Add<int?, int>(EEventName.ChangeArea, OnChangeAreaEvent);
-		}
-		if (AreaModel.Instance.AreaInfo.HasValue)
-		{
-			Area value = AreaModel.Instance.AreaInfo.Value;
-			OnChangeArea(null, value.AreaId);
-		}
-	}
-
-	private void OnClearWorld()
-	{
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		if (EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeAreaEvent))
 		{
 			EventSystem.Instance.Remove(EEventName.ChangeArea, (Delegate)new Action<int?, int>(OnChangeAreaEvent));
 		}
-		if (AreaModel.Instance.AreaInfo.HasValue)
+	}
+
+	private void OnWorldDone()
+	{
+		IsWorldActive = true;
+		if (!EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeAreaEvent))
 		{
-			Area value = AreaModel.Instance.AreaInfo.Value;
-			OnChangeArea(value.AreaId, null);
+			EventSystem.Instance.Add<int?, int>(EEventName.ChangeArea, OnChangeAreaEvent);
 		}
+		RefreshActiveAreas(forceReapply: true);
+	}
+
+	private void OnClearWorld()
+	{
+		if (EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeAreaEvent))
+		{
+			EventSystem.Instance.Remove(EEventName.ChangeArea, (Delegate)new Action<int?, int>(OnChangeAreaEvent));
+		}
+		if (IsWorldActive)
+		{
+			SyncActiveAreas(Array.Empty<int>(), forceReapply: false);
+		}
+		IsWorldActive = false;
+		HasPendingApply = false;
+		LastExpandedAreaOrder.Clear();
+		LastExpandedAreaSet.Clear();
+		LastDesiredTagStates.Clear();
 	}
 
 	private void OnChangeModeFinish()
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		if (AreaModel.Instance.AreaInfo.HasValue)
+		if (IsWorldActive)
 		{
-			Area value = AreaModel.Instance.AreaInfo.Value;
-			OnChangeArea(null, value.AreaId);
+			RefreshActiveAreas(forceReapply: true);
 		}
 	}
 
 	private void OnChangeAreaEvent(int? preAreaId, int curAreaId)
 	{
-		OnChangeArea(preAreaId, curAreaId);
+		RefreshActiveAreas();
 	}
 
-	private void OnChangeArea(int? preAreaId, int? curAreaId)
+	public void RefreshActiveAreas(bool forceReapply = false)
 	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		Dictionary<int, int> dictionary = new Dictionary<int, int>();
-		int num = curAreaId.GetValueOrDefault();
-		HashSet<int> hashSet = new HashSet<int>();
-		Area val;
-		while (num != 0)
+		if (IsWorldActive && AreaModel.Instance != null)
 		{
-			hashSet.Add(num);
-			Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(num);
-			if (areaInfo.HasValue)
+			AreaModel.Instance.GetExpandedActiveAreaIds(TempExpandedAreaIds);
+			SyncActiveAreas(TempExpandedAreaIds, forceReapply || HasPendingApply);
+		}
+	}
+
+	private void SyncActiveAreas(IReadOnlyList<int> curExpandedAreaIds, bool forceReapply)
+	{
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
+		AreaConfig instance = AreaConfig.Instance;
+		if (instance == null)
+		{
+			return;
+		}
+		HashSet<int> hashSet = new HashSet<int>(curExpandedAreaIds.Count);
+		Dictionary<int, int> dictionary = new Dictionary<int, int>();
+		Area val;
+		for (int i = 0; i < curExpandedAreaIds.Count; i++)
+		{
+			int num = curExpandedAreaIds[i];
+			if (!hashSet.Add(num))
 			{
-				val = areaInfo.GetValueOrDefault();
-				if (val.EnterAreaTagsLength > 0)
-				{
-					val = areaInfo.Value;
-					foreach (DicIntInt item in val.EnterAreaTagsIter())
-					{
-						DicIntInt current = item;
-						if (!dictionary.ContainsKey(current.Key))
-						{
-							dictionary.Add(current.Key, current.Value);
-						}
-					}
-				}
+				continue;
 			}
-			int num2;
+			Nullable areaInfo = instance.GetAreaInfo(num);
 			if (!areaInfo.HasValue)
 			{
-				num2 = 0;
+				continue;
 			}
-			else
+			val = areaInfo.GetValueOrDefault();
+			if (val.EnterAreaTagsLength <= 0)
 			{
-				val = areaInfo.GetValueOrDefault();
-				num2 = val.Father;
+				continue;
 			}
-			num = num2;
-		}
-		num = preAreaId.GetValueOrDefault();
-		while (num != 0 && !hashSet.Contains(num))
-		{
-			Nullable areaInfo2 = AreaConfig.Instance.GetAreaInfo(num);
-			if (areaInfo2.HasValue)
+			val = areaInfo.Value;
+			foreach (DicIntInt item2 in val.EnterAreaTagsIter())
 			{
-				val = areaInfo2.GetValueOrDefault();
-				if (val.LeaveAreaTagsLength > 0)
+				DicIntInt current = item2;
+				if (!dictionary.ContainsKey(current.Key))
 				{
-					val = areaInfo2.Value;
-					foreach (DicIntInt item2 in val.LeaveAreaTagsIter())
+					dictionary.Add(current.Key, current.Value);
+				}
+			}
+		}
+		Dictionary<int, int> dictionary2 = new Dictionary<int, int>();
+		foreach (var (key, num4) in dictionary)
+		{
+			if (forceReapply || !LastDesiredTagStates.TryGetValue(key, out var value) || value != num4)
+			{
+				dictionary2[key] = num4;
+			}
+		}
+		for (int num5 = LastExpandedAreaOrder.Count - 1; num5 >= 0; num5--)
+		{
+			int num6 = LastExpandedAreaOrder[num5];
+			if (!hashSet.Contains(num6))
+			{
+				Nullable areaInfo2 = instance.GetAreaInfo(num6);
+				if (areaInfo2.HasValue)
+				{
+					val = areaInfo2.GetValueOrDefault();
+					if (val.LeaveAreaTagsLength > 0)
 					{
-						DicIntInt current2 = item2;
-						if (!dictionary.ContainsKey(current2.Key))
+						val = areaInfo2.Value;
+						foreach (DicIntInt item3 in val.LeaveAreaTagsIter())
 						{
-							dictionary.Add(current2.Key, current2.Value);
+							DicIntInt current2 = item3;
+							if (!dictionary.ContainsKey(current2.Key) && !dictionary2.ContainsKey(current2.Key))
+							{
+								dictionary2.Add(current2.Key, current2.Value);
+							}
 						}
 					}
 				}
 			}
-			int num3;
-			if (!areaInfo2.HasValue)
-			{
-				num3 = 0;
-			}
-			else
-			{
-				val = areaInfo2.GetValueOrDefault();
-				num3 = val.Father;
-			}
-			num = num3;
 		}
-		ApplyAreaTagsModifyInfo(dictionary);
+		if (ApplyAreaTagsModifyInfo(dictionary2, curExpandedAreaIds) || curExpandedAreaIds.Count == 0)
+		{
+			HasPendingApply = false;
+			LastExpandedAreaOrder.Clear();
+			LastExpandedAreaSet.Clear();
+			for (int j = 0; j < curExpandedAreaIds.Count; j++)
+			{
+				int item = curExpandedAreaIds[j];
+				if (LastExpandedAreaSet.Add(item))
+				{
+					LastExpandedAreaOrder.Add(item);
+				}
+			}
+			LastDesiredTagStates.Clear();
+			{
+				foreach (KeyValuePair<int, int> item4 in dictionary)
+				{
+					LastDesiredTagStates[item4.Key] = item4.Value;
+				}
+				return;
+			}
+		}
+		if (dictionary2.Count > 0)
+		{
+			HasPendingApply = true;
+		}
 	}
 
-	private void ApplyAreaTagsModifyInfo(Dictionary<int, int> tagsToModify)
+	private bool ApplyAreaTagsModifyInfo(Dictionary<int, int> tagsToModify, IReadOnlyList<int> curExpandedAreaIds)
 	{
-		int playerId = CreatureModel.Instance.GetPlayerId();
-		bool flag = FormationDataController.Instance.IsPlayerExist(playerId);
-		foreach (var (num3, num4) in tagsToModify)
+		if (tagsToModify.Count == 0)
 		{
-			switch (num4)
+			return true;
+		}
+		int playerId = CreatureModel.Instance.GetPlayerId();
+		if (!FormationDataController.Instance.IsPlayerExist(playerId))
+		{
+			return false;
+		}
+		StringBuilder stringBuilder = new StringBuilder();
+		bool flag = true;
+		int value;
+		int key;
+		foreach (KeyValuePair<int, int> item in tagsToModify)
+		{
+			item.Deconstruct(out value, out key);
+			int value2 = value;
+			int value3 = key;
+			if (!flag)
+			{
+				stringBuilder.Append(',');
+			}
+			flag = false;
+			stringBuilder.Append(value2);
+			stringBuilder.Append(':');
+			stringBuilder.Append(value3);
+		}
+		foreach (KeyValuePair<int, int> item2 in tagsToModify)
+		{
+			item2.Deconstruct(out key, out value);
+			int num = key;
+			switch (value)
 			{
 			case 0:
-				if (flag && FormationDataController.Instance.HasPlayerTag(playerId, num3, checkInTagContainer: true))
+				if (FormationDataController.Instance.HasPlayerTag(playerId, num, checkInTagContainer: true))
 				{
-					FormationDataController.Instance.RemovePlayerTag(playerId, num3);
+					FormationDataController.Instance.RemovePlayerTag(playerId, num);
 				}
 				break;
 			case 1:
-				if (flag && !FormationDataController.Instance.HasPlayerTag(playerId, num3, checkInTagContainer: true))
+				if (!FormationDataController.Instance.HasPlayerTag(playerId, num, checkInTagContainer: true))
 				{
-					FormationDataController.Instance.AddPlayerTag(playerId, num3);
+					FormationDataController.Instance.AddPlayerTag(playerId, num);
 				}
 				break;
 			}
 		}
+		return true;
 	}
 }

@@ -171,6 +171,10 @@ public class MechaRouletteMainViewProxy : RouletteMainViewProxyBase
 		{
 			return false;
 		}
+		if (rouletteType == ERouletteType.Stunt && MechaSystemUtil.IsCurrentOnTrialMecha())
+		{
+			return false;
+		}
 		return true;
 	}
 

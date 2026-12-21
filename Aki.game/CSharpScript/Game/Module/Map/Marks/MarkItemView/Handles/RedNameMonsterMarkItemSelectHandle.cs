@@ -26,24 +26,24 @@ public class RedNameMonsterMarkItemSelectHandle : MarkItemSelectHandle
 
 		private void MoveNext()
 		{
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			RedNameMonsterMarkItemSelectHandle redNameMonsterMarkItemSelectHandle = _003C_003E4__this;
 			MarkSelectComponent componentInternal;
@@ -59,8 +59,7 @@ public class RedNameMonsterMarkItemSelectHandle : MarkItemSelectHandle
 						{
 							if (redNameMonsterMarkItemSelectHandle.ExtraUiComponent == null)
 							{
-								redNameMonsterMarkItemSelectHandle.ExtraUiComponent = new RedNameMonsterMarkSelectComponent();
-								val = redNameMonsterMarkItemSelectHandle.ExtraUiComponent.CreateByPoolResourceIdAsync("UiItem_HongmingMarkChoose", redNameMonsterMarkItemSelectHandle.Context.MarkRootItem);
+								val = (redNameMonsterMarkItemSelectHandle.ComponentInternal = (redNameMonsterMarkItemSelectHandle.ExtraUiComponent = new RedNameMonsterMarkSelectComponent())).CreateByPoolResourceIdAsync("UiItem_HongmingMarkChoose", redNameMonsterMarkItemSelectHandle.Context.MarkRootItem);
 								val2 = val.GetAwaiter();
 								if (!val2.IsCompleted)
 								{
@@ -69,50 +68,47 @@ public class RedNameMonsterMarkItemSelectHandle : MarkItemSelectHandle
 									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__3>(ref val2, ref this);
 									return;
 								}
-								goto IL_00a2;
+								goto IL_00ac;
 							}
-							goto IL_00a9;
+							redNameMonsterMarkItemSelectHandle.ComponentInternal = redNameMonsterMarkItemSelectHandle.ExtraUiComponent;
 						}
-						if (redNameMonsterMarkItemSelectHandle.NormalComponent != null)
+						else
 						{
-							goto IL_013e;
+							if (redNameMonsterMarkItemSelectHandle.NormalComponent == null)
+							{
+								val = (redNameMonsterMarkItemSelectHandle.ComponentInternal = (redNameMonsterMarkItemSelectHandle.NormalComponent = new MarkSelectComponent())).CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", redNameMonsterMarkItemSelectHandle.Context.MarkComponentContainer);
+								val2 = val.GetAwaiter();
+								if (!val2.IsCompleted)
+								{
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__1 = val2;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__3>(ref val2, ref this);
+									return;
+								}
+								goto IL_0154;
+							}
+							redNameMonsterMarkItemSelectHandle.ComponentInternal = redNameMonsterMarkItemSelectHandle.NormalComponent;
 						}
-						redNameMonsterMarkItemSelectHandle.NormalComponent = new MarkSelectComponent();
-						val = redNameMonsterMarkItemSelectHandle.NormalComponent.CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", redNameMonsterMarkItemSelectHandle.Context.MarkComponentContainer);
-						val2 = val.GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadComponentAsync_003Ed__3>(ref val2, ref this);
-							return;
-						}
+						goto IL_0169;
 					}
-					else
-					{
-						val2 = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
-						num = (_003C_003E1__state = -1);
-					}
-					val2.GetResult();
-					goto IL_013e;
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0154;
 				}
 				val2 = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_00a2;
-				IL_014a:
+				goto IL_00ac;
+				IL_0154:
+				val2.GetResult();
+				goto IL_0169;
+				IL_0169:
 				componentInternal = redNameMonsterMarkItemSelectHandle.ComponentInternal;
 				goto end_IL_000e;
-				IL_00a2:
+				IL_00ac:
 				val2.GetResult();
-				goto IL_00a9;
-				IL_00a9:
-				redNameMonsterMarkItemSelectHandle.ComponentInternal = redNameMonsterMarkItemSelectHandle.ExtraUiComponent;
-				goto IL_014a;
-				IL_013e:
-				redNameMonsterMarkItemSelectHandle.ComponentInternal = redNameMonsterMarkItemSelectHandle.NormalComponent;
-				goto IL_014a;
+				goto IL_0169;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -169,8 +165,8 @@ public class RedNameMonsterMarkItemSelectHandle : MarkItemSelectHandle
 
 	protected override MarkSelectComponent GetOrCreateComponent()
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		if (IsRedNameMonsterExtraUi())
@@ -181,6 +177,7 @@ public class RedNameMonsterMarkItemSelectHandle : MarkItemSelectHandle
 				{
 					ApplyModified();
 				}));
+				return ComponentInternal;
 			}
 			ComponentInternal = ExtraUiComponent;
 		}
@@ -192,10 +189,26 @@ public class RedNameMonsterMarkItemSelectHandle : MarkItemSelectHandle
 				{
 					ApplyModified();
 				}));
+				return ComponentInternal;
 			}
 			ComponentInternal = NormalComponent;
 		}
 		return ComponentInternal;
+	}
+
+	protected override void DestroyComponent()
+	{
+		if (NormalComponent != null)
+		{
+			NormalComponent.RecycleToPool();
+			NormalComponent = null;
+		}
+		if (ExtraUiComponent != null)
+		{
+			ExtraUiComponent.RecycleToPool();
+			ExtraUiComponent = null;
+		}
+		ComponentInternal = null;
 	}
 
 	private static bool IsRedNameMonsterExtraUi()

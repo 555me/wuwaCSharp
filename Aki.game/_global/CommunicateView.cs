@@ -61,18 +61,17 @@ public class CommunicateView : UiTickViewBase
 
 	protected override void OnStart()
 	{
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
 		CommunicateViewOpenParam communicateViewOpenParam = (CommunicateViewOpenParam)OpenParam;
 		CommunicateId = communicateViewOpenParam.CommunicateId;
 		IsAutoAnswer = communicateViewOpenParam.IsAutoAnswer;
 		UUIText text = GetText(4);
 		text.SetRichText(true);
-		((UUIItem)text).SetHeight(100f);
 		if (IsAutoAnswer)
 		{
 			LguiUtil.Instance.SetLocalTextNew(text, "MechaCallTips_01");

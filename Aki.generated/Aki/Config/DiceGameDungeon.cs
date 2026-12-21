@@ -36,20 +36,20 @@ public struct DiceGameDungeon : IFlatbufferObject
 		}
 	}
 
-	public int Rank
+	public bool EnableBack
 	{
 		get
 		{
 			int num = __p.__offset(8);
 			if (num == 0)
 			{
-				return 0;
+				return true;
 			}
-			return __p.bb.GetInt(num + __p.bb_pos);
+			return __p.bb.Get(num + __p.bb_pos) != 0;
 		}
 	}
 
-	public int ChallengeCostItemId
+	public int Rank
 	{
 		get
 		{
@@ -62,11 +62,24 @@ public struct DiceGameDungeon : IFlatbufferObject
 		}
 	}
 
-	public int EnemyHpListLength
+	public int ChallengeCostItemId
 	{
 		get
 		{
 			int num = __p.__offset(12);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int EnemyHpListLength
+	{
+		get
+		{
+			int num = __p.__offset(14);
 			if (num == 0)
 			{
 				return 0;
@@ -79,7 +92,7 @@ public struct DiceGameDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(14);
+			int num = __p.__offset(16);
 			if (num == 0)
 			{
 				return -1;
@@ -92,7 +105,7 @@ public struct DiceGameDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(16);
+			int num = __p.__offset(18);
 			if (num == 0)
 			{
 				return 0;
@@ -105,7 +118,7 @@ public struct DiceGameDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(18);
+			int num = __p.__offset(20);
 			if (num == 0)
 			{
 				return false;
@@ -144,7 +157,7 @@ public struct DiceGameDungeon : IFlatbufferObject
 
 	public int EnemyHpList(int j)
 	{
-		int num = __p.__offset(12);
+		int num = __p.__offset(14);
 		if (num == 0)
 		{
 			return 0;
@@ -154,12 +167,12 @@ public struct DiceGameDungeon : IFlatbufferObject
 
 	public Span<int> GetEnemyHpListBytes()
 	{
-		return __p.__vector_as_span<int>(12, 4);
+		return __p.__vector_as_span<int>(14, 4);
 	}
 
 	public int[] GetEnemyHpListArray()
 	{
-		return __p.__vector_as_array<int>(12) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(14) ?? Array.Empty<int>();
 	}
 
 	public int[] EnemyHpList()

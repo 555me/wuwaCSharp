@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Aki.Config;
-using CSharpScript.Game.Ui;
+using CSharpScript.Game.Module.Util;
 using UnrealEngine;
 
 namespace Aki.Game.Module.Activity.ActivityContent.RedNameMonster.Views;
 
-public class RedNameMonsterBattleHallTabItem : UiPanelBase
+public class RedNameMonsterBattleHallTabItem : GridProxyAbstract<int>
 {
 	private enum EComponents
 	{
@@ -24,16 +24,11 @@ public class RedNameMonsterBattleHallTabItem : UiPanelBase
 
 	private ERedNameMonsterState TabState;
 
-	private Action<int>? OnClickConfirm;
+	public Action<int>? OnClickConfirm;
 
 	public int GetBossId()
 	{
 		return BossId;
-	}
-
-	public RedNameMonsterBattleHallTabItem(UUIItem uiItem)
-	{
-		CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
 	}
 
 	protected override void OnRegisterComponent()
@@ -66,10 +61,9 @@ public class RedNameMonsterBattleHallTabItem : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	public void DataInit(int bossId, Action<int> onClickConfirm)
+	public override void Refresh(int data, bool isSelected, int gridIndex)
 	{
-		BossId = bossId;
-		OnClickConfirm = onClickConfirm;
+		BossId = data;
 		RefreshView();
 	}
 

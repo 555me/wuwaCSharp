@@ -599,6 +599,8 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_bUISceneActive;
 
+	internal static int __PropertyOffset_bMeshBlendSuppressedByQuality;
+
 	private static nint __UpdateEclipse_NativeFunctionPtr;
 
 	private static nint __UpdateTimeOnce_NativeFunctionPtr;
@@ -2806,6 +2808,18 @@ public class BP_GlobalGI_C : AKuroGlobalGI, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bUISceneActive) = value;
+		}
+	}
+
+	public unsafe bool bMeshBlendSuppressedByQuality
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bMeshBlendSuppressedByQuality);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bMeshBlendSuppressedByQuality) = value;
 		}
 	}
 

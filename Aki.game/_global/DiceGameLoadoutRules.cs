@@ -64,6 +64,63 @@ internal static class DiceGameLoadoutRules
 		return 0;
 	}
 
+	internal static int CoreBadgeLevelByRank(int coreBadgeId, int rankLevel, int activityId = 0)
+	{
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		if (!DiceGameConfig.IsCoreBadgeId(coreBadgeId))
+		{
+			return 0;
+		}
+		int num;
+		if (activityId <= 0)
+		{
+			Nullable coreBadge = DiceGameConfig.Instance.GetCoreBadge(coreBadgeId);
+			if (!coreBadge.HasValue)
+			{
+				num = 0;
+			}
+			else
+			{
+				DiceGameCoreBadge valueOrDefault = coreBadge.GetValueOrDefault();
+				num = valueOrDefault.ActivityId;
+			}
+		}
+		else
+		{
+			num = activityId;
+		}
+		int num2 = num;
+		int num3 = 0;
+		int num4 = int.MaxValue;
+		foreach (DiceGameCoreBadgeLevel coreBadgeLevel in DiceGameConfig.Instance.GetCoreBadgeLevels(coreBadgeId))
+		{
+			DiceGameCoreBadgeLevel current = coreBadgeLevel;
+			if (num2 <= 0 || current.ActivityId == num2)
+			{
+				if (current.Level > 0 && current.Level < num4)
+				{
+					num4 = current.Level;
+				}
+				if (current.NeedRankLevel <= rankLevel && current.Level > num3)
+				{
+					num3 = current.Level;
+				}
+			}
+		}
+		if (num3 <= 0)
+		{
+			if (num4 != int.MaxValue)
+			{
+				return num4;
+			}
+			return 0;
+		}
+		return num3;
+	}
+
 	internal static int TotalItemCount(DiceGameLoadoutSnapshot loadout)
 	{
 		return loadout.DiceConfIds.Count + loadout.BadgeIds.Count + ((loadout.CoreBadgeId > 0) ? 1 : 0);

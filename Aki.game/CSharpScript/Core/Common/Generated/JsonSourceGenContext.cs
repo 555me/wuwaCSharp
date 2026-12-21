@@ -421,7 +421,7 @@ namespace CSharpScript.Core.Common.Generated;
 [JsonSerializable(typeof(WuWaGoGameplayFinishEvent))]
 [JsonSerializable(typeof(RptExtra))]
 [JsonSerializable(typeof(RptInfo))]
-[GeneratedCode("System.Text.Json.SourceGeneration", "9.0.12.26613")]
+[GeneratedCode("System.Text.Json.SourceGeneration", "9.0.15.2216")]
 internal class JsonSourceGenContext : JsonSerializerContext, IJsonTypeInfoResolver
 {
 	private JsonTypeInfo<(int, string)>? _ValueTupleInt32String;

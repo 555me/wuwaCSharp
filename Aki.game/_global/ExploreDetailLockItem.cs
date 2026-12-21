@@ -18,6 +18,8 @@ public class ExploreDetailLockItem : UiPanelBase
 
 	private int MarkIdInner;
 
+	public Func<bool>? InterceptJump;
+
 	public int MarkId => MarkIdInner;
 
 	protected override void OnRegisterComponent()
@@ -89,13 +91,18 @@ public class ExploreDetailLockItem : UiPanelBase
 	{
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		Nullable configMark = MapConfig.Instance.GetConfigMark(MarkIdInner);
-		if (configMark.HasValue)
+		if (!configMark.HasValue)
 		{
-			MapMark val = configMark.GetValueOrDefault();
-			if (val.GameplayLockJumpId > 0)
+			return;
+		}
+		MapMark val = configMark.GetValueOrDefault();
+		if (val.GameplayLockJumpId > 0)
+		{
+			Func<bool>? interceptJump = InterceptJump;
+			if (interceptJump == null || !interceptJump())
 			{
 				val = configMark.Value;
 				SkipTaskManager.RunByConfigId(val.GameplayLockJumpId);

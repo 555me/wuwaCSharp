@@ -31,7 +31,7 @@ public class PhantomArenaBattleController : UiControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestBattleCardRoleSkill_003Ed__63 : IAsyncStateMachine
+	private struct _003CRequestBattleCardRoleSkill_003Ed__67 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -98,7 +98,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestBattleCardRoleSkill_003Ed__63>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestBattleCardRoleSkill_003Ed__67>(ref val2, ref this);
 						return;
 					}
 				}
@@ -141,7 +141,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestBattleCardSkill_003Ed__65 : IAsyncStateMachine
+	private struct _003CRequestBattleCardSkill_003Ed__69 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -212,7 +212,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestBattleCardSkill_003Ed__65>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestBattleCardSkill_003Ed__69>(ref val2, ref this);
 						return;
 					}
 				}
@@ -255,7 +255,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestEnterPhantomArenaBattleAsync_003Ed__43 : IAsyncStateMachine
+	private struct _003CRequestEnterPhantomArenaBattleAsync_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -321,7 +321,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestEnterPhantomArenaBattleAsync_003Ed__43>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestEnterPhantomArenaBattleAsync_003Ed__47>(ref val2, ref this);
 						return;
 					}
 				}
@@ -364,7 +364,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleBackLibrary_003Ed__58 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleBackLibrary_003Ed__62 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -427,7 +427,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleBackLibrary_003Ed__58>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleBackLibrary_003Ed__62>(ref val2, ref this);
 						return;
 					}
 				}
@@ -470,7 +470,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleBackSlotCardLibrary_003Ed__59 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleBackSlotCardLibrary_003Ed__63 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -530,7 +530,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleBackSlotCardLibrary_003Ed__59>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleBackSlotCardLibrary_003Ed__63>(ref val2, ref this);
 						return;
 					}
 				}
@@ -573,7 +573,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleCallCard_003Ed__67 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleCallCard_003Ed__71 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -649,7 +649,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<PhantomBattleFighterInfo>>, _003CRequestPhantomBattleCallCard_003Ed__67>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<PhantomBattleFighterInfo>>, _003CRequestPhantomBattleCallCard_003Ed__71>(ref val2, ref this);
 						return;
 					}
 				}
@@ -692,7 +692,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleCardRoleTargetInfo_003Ed__70 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleCardRoleTargetInfo_003Ed__74 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -752,7 +752,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleCardRoleTargetInfo_003Ed__70>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleCardRoleTargetInfo_003Ed__74>(ref val2, ref this);
 						return;
 					}
 				}
@@ -795,7 +795,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleCardSelect_003Ed__71 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleCardSelect_003Ed__75 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -859,7 +859,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleCardSelect_003Ed__71>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleCardSelect_003Ed__75>(ref val2, ref this);
 						return;
 					}
 				}
@@ -902,7 +902,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleCardTargetInfo_003Ed__69 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleCardTargetInfo_003Ed__73 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -976,7 +976,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleCardTargetInfo_003Ed__69>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleCardTargetInfo_003Ed__73>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1019,7 +1019,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleDealCardReplace_003Ed__52 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleDealCardReplace_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1079,7 +1079,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleDealCardReplace_003Ed__52>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleDealCardReplace_003Ed__56>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1122,7 +1122,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleDiscardCard_003Ed__66 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleDiscardCard_003Ed__70 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1184,7 +1184,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleDiscardCard_003Ed__66>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleDiscardCard_003Ed__70>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1227,7 +1227,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleEnterSlot_003Ed__53 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleEnterSlot_003Ed__57 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1297,7 +1297,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleEnterSlot_003Ed__53>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleEnterSlot_003Ed__57>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1340,7 +1340,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleEvolve_003Ed__56 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleEvolve_003Ed__60 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1410,7 +1410,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleEvolve_003Ed__56>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleEvolve_003Ed__60>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1453,7 +1453,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleLeaveSlot_003Ed__54 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleLeaveSlot_003Ed__58 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1512,7 +1512,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleLeaveSlot_003Ed__54>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleLeaveSlot_003Ed__58>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1555,7 +1555,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleNpcShowOverRequest_003Ed__61 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleNpcShowOverRequest_003Ed__65 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1613,7 +1613,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRequestPhantomBattleNpcShowOverRequest_003Ed__61>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRequestPhantomBattleNpcShowOverRequest_003Ed__65>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1656,7 +1656,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleReconstructCard_003Ed__68 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleReconstructCard_003Ed__72 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1723,7 +1723,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<int>>, _003CRequestPhantomBattleReconstructCard_003Ed__68>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<int>>, _003CRequestPhantomBattleReconstructCard_003Ed__72>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1766,7 +1766,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleRoundOver_003Ed__60 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleRoundOver_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1828,7 +1828,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleRoundOver_003Ed__60>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleRoundOver_003Ed__64>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1871,7 +1871,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleSelectReserveCard_003Ed__72 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleSelectReserveCard_003Ed__76 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1930,7 +1930,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSelectReserveCard_003Ed__72>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSelectReserveCard_003Ed__76>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1973,7 +1973,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleSelectTarget_003Ed__57 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleSelectTarget_003Ed__61 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2032,7 +2032,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSelectTarget_003Ed__57>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSelectTarget_003Ed__61>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2075,7 +2075,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleSlotCardSkill_003Ed__74 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleSlotCardSkill_003Ed__78 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2155,7 +2155,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSlotCardSkill_003Ed__74>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSlotCardSkill_003Ed__78>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2198,7 +2198,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestPhantomBattleSlotInstead_003Ed__55 : IAsyncStateMachine
+	private struct _003CRequestPhantomBattleSlotInstead_003Ed__59 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2265,7 +2265,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSlotInstead_003Ed__55>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestPhantomBattleSlotInstead_003Ed__59>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2306,18 +2306,24 @@ public class PhantomArenaBattleController : UiControllerBase
 		}
 	}
 
+	private int HideRoleEntityId;
+
+	private int? HideRoleActorHandle;
+
 	private static PhantomArenaBattleController? _Instance;
 
 	public static PhantomArenaBattleController Instance => _Instance;
 
 	protected override void OnAddEvents()
 	{
+		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Add(EEventName.WorldDoneAndCloseLoading, (Action)OnWorldDoneAndCloseLoading);
 		EventSystem.Instance.Add(EEventName.AddEntity, (Delegate)new Action<EAddEntityType, EntityHandle, AActor>(OnEntityCreated));
 	}
 
 	protected override void OnRemoveEvents()
 	{
+		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Remove(EEventName.WorldDoneAndCloseLoading, (Action)OnWorldDoneAndCloseLoading);
 		EventSystem.Instance.Remove(EEventName.AddEntity, (Delegate)new Action<EAddEntityType, EntityHandle, AActor>(OnEntityCreated));
 	}
@@ -2384,13 +2390,82 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	protected override bool OnLeaveLevel()
 	{
+		ClearHideRoleHandle();
 		PhantomArenaAssetManager.Clear();
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
+		ClearHideRoleHandle();
 		return true;
+	}
+
+	private void OnWorldDone()
+	{
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		if (!GameModeController.Instance.IsInInstance())
+		{
+			return;
+		}
+		Nullable instanceDungeon = GameModeModel.Instance.InstanceDungeon;
+		if (!instanceDungeon.HasValue)
+		{
+			return;
+		}
+		InstanceDungeon value = instanceDungeon.Value;
+		if (value.InstSubType != 36)
+		{
+			return;
+		}
+		ClearHideRoleHandle();
+		object obj = Global.BaseCharacter?.CharacterActorComponent;
+		if (obj == null)
+		{
+			SceneTeamModel instance = SceneTeamModel.Instance;
+			if (instance == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				EntityHandle? getCurrentEntity = instance.GetCurrentEntity;
+				if (getCurrentEntity == null)
+				{
+					obj = null;
+				}
+				else
+				{
+					WorldEntity? entity = getCurrentEntity.Entity;
+					obj = ((entity != null) ? ((Entity)entity).GetComponent<CharacterActorComponent>() : null);
+				}
+			}
+		}
+		CharacterActorComponent characterActorComponent = (CharacterActorComponent)obj;
+		if (characterActorComponent != null)
+		{
+			Entity entity2 = ((EntityComponent)characterActorComponent).Entity;
+			if (entity2 != null && ((ObjectBase)entity2).Valid)
+			{
+				HideRoleEntityId = ((ObjectBase)((EntityComponent)characterActorComponent).Entity).Id;
+				HideRoleActorHandle = characterActorComponent.DisableActor("PhantomArenaBattle.HideRole");
+			}
+		}
+	}
+
+	private void ClearHideRoleHandle()
+	{
+		if (HideRoleActorHandle.HasValue)
+		{
+			Entity val = EntitySystem.Instance.Get(HideRoleEntityId);
+			if (val != null && ((ObjectBase)val).Valid)
+			{
+				val.GetComponent<CharacterActorComponent>()?.EnableActor(HideRoleActorHandle.Value);
+			}
+			HideRoleActorHandle = null;
+			HideRoleEntityId = 0;
+		}
 	}
 
 	private void OnWorldDoneAndCloseLoading()
@@ -3126,19 +3201,19 @@ public class PhantomArenaBattleController : UiControllerBase
 		return cardRoleId;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestEnterPhantomArenaBattleAsync_003Ed__43))]
+	[AsyncStateMachine(typeof(_003CRequestEnterPhantomArenaBattleAsync_003Ed__47))]
 	public static UniTask RequestEnterPhantomArenaBattleAsync(int challengeId, int cardRoleId, int cardGroupIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestEnterPhantomArenaBattleAsync_003Ed__43 obj = default;
+		_003CRequestEnterPhantomArenaBattleAsync_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.challengeId = challengeId;
 		obj.cardRoleId = cardRoleId;
 		obj.cardGroupIndex = cardGroupIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestEnterPhantomArenaBattleAsync_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestEnterPhantomArenaBattleAsync_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3228,144 +3303,144 @@ public class PhantomArenaBattleController : UiControllerBase
 		}), 0);
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleDealCardReplace_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleDealCardReplace_003Ed__56))]
 	public static UniTask<bool> RequestPhantomBattleDealCardReplace(List<int> idList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleDealCardReplace_003Ed__52 obj = default;
+		_003CRequestPhantomBattleDealCardReplace_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.idList = idList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleDealCardReplace_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleDealCardReplace_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleEnterSlot_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleEnterSlot_003Ed__57))]
 	public static UniTask<bool> RequestPhantomBattleEnterSlot(int id, int index)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleEnterSlot_003Ed__53 obj = default;
+		_003CRequestPhantomBattleEnterSlot_003Ed__57 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.id = id;
 		obj.index = index;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleEnterSlot_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleEnterSlot_003Ed__57>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleLeaveSlot_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleLeaveSlot_003Ed__58))]
 	public static UniTask RequestPhantomBattleLeaveSlot(int index)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleLeaveSlot_003Ed__54 obj = default;
+		_003CRequestPhantomBattleLeaveSlot_003Ed__58 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.index = index;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleLeaveSlot_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleLeaveSlot_003Ed__58>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSlotInstead_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSlotInstead_003Ed__59))]
 	public static UniTask<bool> RequestPhantomBattleSlotInstead(int startIndex, int targetIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleSlotInstead_003Ed__55 obj = default;
+		_003CRequestPhantomBattleSlotInstead_003Ed__59 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.startIndex = startIndex;
 		obj.targetIndex = targetIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSlotInstead_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSlotInstead_003Ed__59>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleEvolve_003Ed__56))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleEvolve_003Ed__60))]
 	public static UniTask<bool> RequestPhantomBattleEvolve(int id, int index)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleEvolve_003Ed__56 obj = default;
+		_003CRequestPhantomBattleEvolve_003Ed__60 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.id = id;
 		obj.index = index;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleEvolve_003Ed__56>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleEvolve_003Ed__60>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSelectTarget_003Ed__57))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSelectTarget_003Ed__61))]
 	public static UniTask<bool> RequestPhantomBattleSelectTarget(List<int> fightIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleSelectTarget_003Ed__57 obj = default;
+		_003CRequestPhantomBattleSelectTarget_003Ed__61 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.fightIdList = fightIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSelectTarget_003Ed__57>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSelectTarget_003Ed__61>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleBackLibrary_003Ed__58))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleBackLibrary_003Ed__62))]
 	public static UniTask<bool> RequestPhantomBattleBackLibrary(int cardId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleBackLibrary_003Ed__58 obj = default;
+		_003CRequestPhantomBattleBackLibrary_003Ed__62 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.cardId = cardId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleBackLibrary_003Ed__58>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleBackLibrary_003Ed__62>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleBackSlotCardLibrary_003Ed__59))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleBackSlotCardLibrary_003Ed__63))]
 	public static UniTask<bool> RequestPhantomBattleBackSlotCardLibrary(int cardId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleBackSlotCardLibrary_003Ed__59 obj = default;
+		_003CRequestPhantomBattleBackSlotCardLibrary_003Ed__63 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.cardId = cardId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleBackSlotCardLibrary_003Ed__59>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleBackSlotCardLibrary_003Ed__63>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleRoundOver_003Ed__60))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleRoundOver_003Ed__64))]
 	public static UniTask<bool> RequestPhantomBattleRoundOver()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleRoundOver_003Ed__60 obj = default;
+		_003CRequestPhantomBattleRoundOver_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleRoundOver_003Ed__60>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleRoundOver_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleNpcShowOverRequest_003Ed__61))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleNpcShowOverRequest_003Ed__65))]
 	public static UniTask RequestPhantomBattleNpcShowOverRequest()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleNpcShowOverRequest_003Ed__61 obj = default;
+		_003CRequestPhantomBattleNpcShowOverRequest_003Ed__65 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleNpcShowOverRequest_003Ed__61>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleNpcShowOverRequest_003Ed__65>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3394,18 +3469,18 @@ public class PhantomArenaBattleController : UiControllerBase
 		}), 0);
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestBattleCardRoleSkill_003Ed__63))]
+	[AsyncStateMachine(typeof(_003CRequestBattleCardRoleSkill_003Ed__67))]
 	public static UniTask<bool> RequestBattleCardRoleSkill(int skillId, List<int> fighterIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestBattleCardRoleSkill_003Ed__63 obj = default;
+		_003CRequestBattleCardRoleSkill_003Ed__67 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.skillId = skillId;
 		obj.fighterIdList = fighterIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestBattleCardRoleSkill_003Ed__63>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestBattleCardRoleSkill_003Ed__67>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3422,36 +3497,36 @@ public class PhantomArenaBattleController : UiControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestBattleCardSkill_003Ed__65))]
+	[AsyncStateMachine(typeof(_003CRequestBattleCardSkill_003Ed__69))]
 	public static UniTask<bool> RequestBattleCardSkill(int cardId, List<int> fighterIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestBattleCardSkill_003Ed__65 obj = default;
+		_003CRequestBattleCardSkill_003Ed__69 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.cardId = cardId;
 		obj.fighterIdList = fighterIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestBattleCardSkill_003Ed__65>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestBattleCardSkill_003Ed__69>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleDiscardCard_003Ed__66))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleDiscardCard_003Ed__70))]
 	public static UniTask<bool> RequestPhantomBattleDiscardCard(List<int> cardIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleDiscardCard_003Ed__66 obj = default;
+		_003CRequestPhantomBattleDiscardCard_003Ed__70 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.cardIdList = cardIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleDiscardCard_003Ed__66>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleDiscardCard_003Ed__70>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCallCard_003Ed__67))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCallCard_003Ed__71))]
 	public static UniTask<List<PhantomBattleFighterInfo>> RequestPhantomBattleCallCard(int effectUid, List<int> cardIdList, PhantomBattleSelectedCardFromType type)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3459,87 +3534,87 @@ public class PhantomArenaBattleController : UiControllerBase
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleCallCard_003Ed__67 obj = default;
+		_003CRequestPhantomBattleCallCard_003Ed__71 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<List<PhantomBattleFighterInfo>>.Create();
 		obj.effectUid = effectUid;
 		obj.cardIdList = cardIdList;
 		obj.type = type;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCallCard_003Ed__67>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCallCard_003Ed__71>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleReconstructCard_003Ed__68))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleReconstructCard_003Ed__72))]
 	public static UniTask<List<int>> RequestPhantomBattleReconstructCard(int effectUid, List<int> cardIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleReconstructCard_003Ed__68 obj = default;
+		_003CRequestPhantomBattleReconstructCard_003Ed__72 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<List<int>>.Create();
 		obj.effectUid = effectUid;
 		obj.cardIdList = cardIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleReconstructCard_003Ed__68>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleReconstructCard_003Ed__72>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCardTargetInfo_003Ed__69))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCardTargetInfo_003Ed__73))]
 	public static UniTask<bool> RequestPhantomBattleCardTargetInfo(int cardId, int skillId, bool isFight, bool isClickInteract)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleCardTargetInfo_003Ed__69 obj = default;
+		_003CRequestPhantomBattleCardTargetInfo_003Ed__73 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.cardId = cardId;
 		obj.skillId = skillId;
 		obj.isFight = isFight;
 		obj.isClickInteract = isClickInteract;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCardTargetInfo_003Ed__69>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCardTargetInfo_003Ed__73>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCardRoleTargetInfo_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCardRoleTargetInfo_003Ed__74))]
 	public static UniTask<bool> RequestPhantomBattleCardRoleTargetInfo(int skillId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleCardRoleTargetInfo_003Ed__70 obj = default;
+		_003CRequestPhantomBattleCardRoleTargetInfo_003Ed__74 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.skillId = skillId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCardRoleTargetInfo_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCardRoleTargetInfo_003Ed__74>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCardSelect_003Ed__71))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleCardSelect_003Ed__75))]
 	public static UniTask<bool> RequestPhantomBattleCardSelect(List<int> cardIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleCardSelect_003Ed__71 obj = default;
+		_003CRequestPhantomBattleCardSelect_003Ed__75 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.cardIdList = cardIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCardSelect_003Ed__71>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleCardSelect_003Ed__75>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSelectReserveCard_003Ed__72))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSelectReserveCard_003Ed__76))]
 	public static UniTask<bool> RequestPhantomBattleSelectReserveCard(List<int> saveCardIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleSelectReserveCard_003Ed__72 obj = default;
+		_003CRequestPhantomBattleSelectReserveCard_003Ed__76 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.saveCardIdList = saveCardIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSelectReserveCard_003Ed__72>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSelectReserveCard_003Ed__76>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3568,20 +3643,20 @@ public class PhantomArenaBattleController : UiControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSlotCardSkill_003Ed__74))]
+	[AsyncStateMachine(typeof(_003CRequestPhantomBattleSlotCardSkill_003Ed__78))]
 	public static UniTask<bool> RequestPhantomBattleSlotCardSkill(int cardId, List<int> fighterIdList, int skillId, bool isClickInteract)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestPhantomBattleSlotCardSkill_003Ed__74 obj = default;
+		_003CRequestPhantomBattleSlotCardSkill_003Ed__78 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.cardId = cardId;
 		obj.fighterIdList = fighterIdList;
 		obj.skillId = skillId;
 		obj.isClickInteract = isClickInteract;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSlotCardSkill_003Ed__74>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestPhantomBattleSlotCardSkill_003Ed__78>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

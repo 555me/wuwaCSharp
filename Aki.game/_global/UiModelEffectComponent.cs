@@ -33,6 +33,10 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 
 	private Formation3DEffectMipPreparation? FormationMipPreparation;
 
+	private readonly Dictionary<UiEffectAnsContext, Formation3DEffectMipPreparation.InitialSpawn> DeferredInitialEffects = new Dictionary<UiEffectAnsContext, Formation3DEffectMipPreparation.InitialSpawn>();
+
+	private long? DeferredEffectVisibleFrame;
+
 	private int EffectGeneration;
 
 	private bool UseFormationEffectFade
@@ -84,8 +88,9 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 
 	protected override void OnTick(float deltaTime)
 	{
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		FormationMipPreparation?.Tick(deltaTime);
+		PlayDeferredInitialEffects();
 		if (!NeedSetUiScale || UiScaleEffectMap.Count == 0)
 		{
 			return;
@@ -435,14 +440,50 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 			}
 		}
 		EffectSystem.Instance.SetEffectHidden(handle, bHidden: true, "FormationMip.StaleSpawn", isLogic: true);
-		bool IsOwnerVisible()
+	}
+
+	private bool IsOwnerVisible()
+	{
+		UiModelDataComponent? uiModelDataComponent = UiModelDataComponent;
+		if (uiModelDataComponent != null && uiModelDataComponent.GetVisible())
 		{
-			UiModelDataComponent? uiModelDataComponent = UiModelDataComponent;
-			if (uiModelDataComponent != null && uiModelDataComponent.GetVisible())
+			return UiModelDataComponent.GetModelLoadState() == EUiModelLoadState.LoadComplete;
+		}
+		return false;
+	}
+
+	private void PlayDeferredInitialEffects()
+	{
+		if (DeferredInitialEffects.Count == 0 || !IsOwnerVisible())
+		{
+			DeferredEffectVisibleFrame = null;
+			return;
+		}
+		long frameCount = UKismetSystemLibrary.GetFrameCount();
+		long valueOrDefault = DeferredEffectVisibleFrame.GetValueOrDefault();
+		if (!DeferredEffectVisibleFrame.HasValue)
+		{
+			valueOrDefault = frameCount;
+			DeferredEffectVisibleFrame = valueOrDefault;
+		}
+		if (DeferredEffectVisibleFrame == frameCount)
+		{
+			return;
+		}
+		DeferredEffectVisibleFrame = null;
+		UiEffectAnsContext[] array = new UiEffectAnsContext[DeferredInitialEffects.Count];
+		DeferredInitialEffects.Keys.CopyTo(array, 0);
+		UiEffectAnsContext[] array2 = array;
+		foreach (UiEffectAnsContext uiEffectAnsContext in array2)
+		{
+			if (!IsOwnerVisible())
 			{
-				return UiModelDataComponent.GetModelLoadState() == EUiModelLoadState.LoadComplete;
+				break;
 			}
-			return false;
+			if (DeferredInitialEffects.Remove(uiEffectAnsContext, out Formation3DEffectMipPreparation.InitialSpawn value) && !value.Cancelled && uiEffectAnsContext.ExistCount > 0 && ((UnrealObject)uiEffectAnsContext.MeshComponent).IsValid())
+			{
+				PlayEffectByAnsContext(uiEffectAnsContext);
+			}
 		}
 	}
 
@@ -535,31 +576,47 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 
 	public void PlayEffectByAnsContext(UiEffectAnsContext context)
 	{
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		if (!AnsEffectMap.ContainsKey(context) && !context.PlayOnEnd)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		if (AnsEffectMap.ContainsKey(context) || DeferredInitialEffects.ContainsKey(context) || context.PlayOnEnd)
 		{
-			Dictionary<string, string> dictionary = UiModelLoadComponent?.GetReplaceEffectMap();
-			string text = ((dictionary != null && dictionary.TryGetValue(context.EffectPath, out var value)) ? value : context.EffectPath);
-			_ = text != context.EffectPath;
-			int num = PlayEffectByPath(text, (USceneComponent)(object)context.MeshComponent, context.Socket, context.Attached, context.AttachLocationOnly, context.Location, context.Rotation, context.Scale, isForceShow: false, context.EffectContext);
-			if (context.OnEffectSpawn != null)
-			{
-				context.OnEffectSpawn(context.MeshComponent, num);
-			}
-			AnsEffectMap[context] = num;
-			context.Handle = num;
+			return;
 		}
+		Dictionary<string, string> dictionary = UiModelLoadComponent?.GetReplaceEffectMap();
+		string text = ((dictionary != null && dictionary.TryGetValue(context.EffectPath, out var value)) ? value : context.EffectPath);
+		_ = text != context.EffectPath;
+		if (UseFormationEffectFade)
+		{
+			Formation3DEffectMipPreparation formationMipPreparation = FormationMipPreparation;
+			if (formationMipPreparation != null && formationMipPreparation.IsCollectingInitialBatch && !IsOwnerVisible() && !ResourceSystem.Instance.CheckAssetLoaded<UEffectModelSkeletalMesh>(text))
+			{
+				Formation3DEffectMipPreparation.InitialSpawn initialSpawn = formationMipPreparation.RegisterInitialSpawn(text);
+				if (initialSpawn != null)
+				{
+					initialSpawn.Complete = true;
+					DeferredInitialEffects.Add(context, initialSpawn);
+					return;
+				}
+			}
+		}
+		int num = PlayEffectByPath(text, (USceneComponent)(object)context.MeshComponent, context.Socket, context.Attached, context.AttachLocationOnly, context.Location, context.Rotation, context.Scale, isForceShow: false, context.EffectContext);
+		if (context.OnEffectSpawn != null)
+		{
+			context.OnEffectSpawn(context.MeshComponent, num);
+		}
+		AnsEffectMap[context] = num;
+		context.Handle = num;
 	}
 
 	public void StopEffectByAnsContext(UiEffectAnsContext context)
 	{
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		DeferredInitialEffects.Remove(context);
 		if (context.PlayOnEnd)
 		{
 			Dictionary<string, string> dictionary = UiModelLoadComponent?.GetReplaceEffectMap();
@@ -591,6 +648,8 @@ public class UiModelEffectComponent : UiModelComponentBase, IUiModelVisible, IUi
 	public void DestroyAllEffect()
 	{
 		EffectGeneration++;
+		DeferredInitialEffects.Clear();
+		DeferredEffectVisibleFrame = null;
 		FormationMipPreparation?.Clear();
 		RevertAllEffectReflectionExclusion();
 		if (EffectHandleSet == null || EffectHandleSet.Count == 0)

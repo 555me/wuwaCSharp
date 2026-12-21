@@ -51,6 +51,8 @@ public class InputDistributeModel : ModelBase
 
 	private static InputDistributeModel? _Instance;
 
+	internal IReadOnlySet<string>? ProtectedHeldActions { get; set; }
+
 	public static InputDistributeModel Instance => _Instance;
 
 	protected override bool OnInit()
@@ -67,6 +69,7 @@ public class InputDistributeModel : ModelBase
 
 	protected override bool OnClear()
 	{
+		ProtectedHeldActions = null;
 		ClearAllNotAllowFightInputViewNames();
 		InputDistributeTagMap.Clear();
 		InputDistributeSetups.Clear();
@@ -231,6 +234,20 @@ public class InputDistributeModel : ModelBase
 	}
 
 	public bool InputAction(string actionName, bool bPress)
+	{
+		IReadOnlySet<string> protectedHeldActions = ProtectedHeldActions;
+		if (protectedHeldActions != null && protectedHeldActions.Count > 0)
+		{
+			EInputAction? eInputAction = InputModel.Instance?.GetCurrentInputData()?.GetAction(actionName);
+			if (protectedHeldActions.Contains(actionName) || (eInputAction.HasValue && protectedHeldActions.Contains(eInputAction.Value.Name)))
+			{
+				return false;
+			}
+		}
+		return DispatchInputAction(actionName, bPress);
+	}
+
+	internal bool DispatchInputAction(string actionName, bool bPress)
 	{
 		InputActionHandle inputActionHandle = GetInputActionHandle(actionName);
 		if (inputActionHandle == null)

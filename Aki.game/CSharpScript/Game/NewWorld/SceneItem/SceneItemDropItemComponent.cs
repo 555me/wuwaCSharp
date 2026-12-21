@@ -575,11 +575,7 @@ public class SceneItemDropItemComponent : EntityComponent
 	private void DropTick(float deltaTimes)
 	{
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		SceneItemActorComponent? actorComp = ActorComp;
-		FVector val = ((USceneComponent)ActorComp.StaticMesh).K2_GetComponentLocation();
-		actorComp.SetActorLocation(FVectorDouble.op_Implicit(ref val));
+		ActorComp.SetActorLocation(((USceneComponent)ActorComp.StaticMesh).D_K2_GetComponentLocation());
 		Action<float> value;
 		if (CheckOutofProtectedHeight())
 		{
@@ -678,9 +674,7 @@ public class SceneItemDropItemComponent : EntityComponent
 
 	private void AutoAttachProcess(float deltaTimes)
 	{
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
 		ItemData.AdsorptionTime += deltaTimes;
 		int maxAdsorption = RewardConfig.Instance.GetMaxAdsorption();
 		if (ItemData.AdsorptionTime > (float)maxAdsorption)
@@ -706,9 +700,7 @@ public class SceneItemDropItemComponent : EntityComponent
 				tempVector.Normalize(9.99999993922529E-09);
 				tempVector.MultiplyEqual((double)(ItemData.StartSpeed * deltaTimes));
 				tempVector.AdditionEqual(ActorComp.ActorLocationProxy);
-				UStaticMeshComponent staticMesh = ActorComp.StaticMesh;
-				FVectorDouble val = tempVector.ToUeVector(false);
-				((USceneComponent)staticMesh).K2_SetWorldLocation(FVectorDouble.op_Implicit(ref val), false, ref WorldGlobal.SweepHitResult, false);
+				((USceneComponent)ActorComp.StaticMesh).D_K2_SetWorldLocation(tempVector.ToUeVector(false), false, ref WorldGlobal.SweepHitResult, false);
 				int dropItemAcceleration = RewardConfig.Instance.GetDropItemAcceleration();
 				ItemData.StartSpeed += (float)dropItemAcceleration;
 			}
@@ -850,7 +842,7 @@ public class SceneItemDropItemComponent : EntityComponent
 				else
 				{
 					AActor? owner = actorComp.Owner;
-					val = ((owner != null) ? new Nullable(owner.K2_GetActorLocation()) : ((Nullable)null));
+					val = ((owner != null) ? new Nullable(owner.D_K2_GetActorLocation()) : ((Nullable)null));
 				}
 				reference = ("K2_GetActorLocation", val);
 				instance.Info((ELogModule)9, (ELogAuthor)19, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:后", (ReadOnlySpan<(string, object)>)buffer);
@@ -905,7 +897,7 @@ public class SceneItemDropItemComponent : EntityComponent
 			else
 			{
 				AActor? owner = actorComp.Owner;
-				val = ((owner != null) ? new Nullable(owner.K2_GetActorLocation()) : ((Nullable)null));
+				val = ((owner != null) ? new Nullable(owner.D_K2_GetActorLocation()) : ((Nullable)null));
 			}
 			reference = ("K2_GetActorLocation", val);
 			buffer[3] = ("ActorLocationProxy", position);

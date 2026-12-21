@@ -3564,6 +3564,8 @@ public enum ErrorCode
 	ErrSeasonIsLocked = 900100,
 	[OriginalName("ErrSeasonAreaLocked")]
 	ErrSeasonAreaLocked = 900101,
+	[OriginalName("ErrNoAuthorizationItemConfig")]
+	ErrNoAuthorizationItemConfig = 900105,
 	[OriginalName("ErrCollectiblesDetectionMaxCount")]
 	ErrCollectiblesDetectionMaxCount = 900102,
 	[OriginalName("ErrBuffItemConfig")]
@@ -6870,6 +6872,8 @@ public enum ErrorCode
 	MechaSkillNotMatch = 1900478,
 	[OriginalName("MechaDiyItemRemovedLogout")]
 	MechaDiyItemRemovedLogout = 1900480,
+	[OriginalName("MechaLevelSame")]
+	MechaLevelSame = 1900489,
 	[OriginalName("ErrDoCommonRewardConfigError")]
 	ErrDoCommonRewardConfigError = 2000000,
 	[OriginalName("InstPlayNotSettle")]
@@ -9346,6 +9350,10 @@ public enum ErrorCode
 	DiceGameBetAmountInvalid = 2700366,
 	[OriginalName("DiceGameDailyWinMaxCountLimit")]
 	DiceGameDailyWinMaxCountLimit = 2700367,
+	[OriginalName("DiceGameChallengeTypeLimit")]
+	DiceGameChallengeTypeLimit = 2700368,
+	[OriginalName("DiceGameActivityTableNotFind")]
+	DiceGameActivityTableNotFind = 2700369,
 	[OriginalName("GateUdpPortNotExist")]
 	GateUdpPortNotExist = 2800000,
 	[OriginalName("GateKcpGetConvFail")]

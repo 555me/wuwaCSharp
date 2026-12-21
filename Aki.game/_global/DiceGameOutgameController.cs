@@ -12,7 +12,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChangeLoadoutAsync_003Ed__11 : IAsyncStateMachine
+	private struct _003CChangeLoadoutAsync_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -143,7 +143,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CChangeLoadoutAsync_003Ed__11>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CChangeLoadoutAsync_003Ed__12>(ref val2, ref this);
 							return;
 						}
 					}
@@ -168,7 +168,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<DiceGameViewData>, _003CChangeLoadoutAsync_003Ed__11>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<DiceGameViewData>, _003CChangeLoadoutAsync_003Ed__12>(ref val, ref this);
 								return;
 							}
 							goto IL_02cd;
@@ -225,7 +225,98 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitForResponseAsync_003Ed__16 : IAsyncStateMachine
+	private struct _003CCheckLoadoutNameAsync_003Ed__10 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<ErrorCode> _003C_003Et__builder;
+
+		public int activityId;
+
+		public string name;
+
+		private Awaiter<IMessage> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Expected Obj, but got Unknown
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ErrorCode result2;
+			try
+			{
+				Awaiter<IMessage> val;
+				if (num != 0)
+				{
+					val = Net.Instance.CallAsync((ERequestMessageId)17101, (IMessage)new DiceGameLoadoutNameCheckRequest
+					{
+						ActivityId = activityId,
+						Name = name
+					}, 0).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CCheckLoadoutNameAsync_003Ed__10>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				IMessage result = val.GetResult();
+				IMessage obj = ((result is DiceGameLoadoutNameCheckResponse) ? result : null);
+				result2 = (ErrorCode)((obj == null) ? 3 : ((int)((DiceGameLoadoutNameCheckResponse)obj).ErrorCode));
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result2);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWaitForResponseAsync_003Ed__17 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -266,7 +357,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CWaitForResponseAsync_003Ed__16>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CWaitForResponseAsync_003Ed__17>(ref val, ref this);
 							return;
 						}
 					}
@@ -411,6 +502,21 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 		});
 	}
 
+	[AsyncStateMachine(typeof(_003CCheckLoadoutNameAsync_003Ed__10))]
+	public static UniTask<ErrorCode> CheckLoadoutNameAsync(int activityId, string name)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CCheckLoadoutNameAsync_003Ed__10 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ErrorCode>.Create();
+		obj.activityId = activityId;
+		obj.name = name;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCheckLoadoutNameAsync_003Ed__10>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
 	public static UniTask<bool> RenameLoadoutAsync(int activityId, int loadoutIndex, string name)
 	{
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
@@ -450,7 +556,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CChangeLoadoutAsync_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CChangeLoadoutAsync_003Ed__12))]
 	private static UniTask<bool> ChangeLoadoutAsync(int activityId, int loadoutIndex, string operation, ERequestMessageId requestId, EResponseMessageId responseId, Func<IMessage> createRequest)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -460,7 +566,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CChangeLoadoutAsync_003Ed__11 obj = default;
+		_003CChangeLoadoutAsync_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.activityId = activityId;
 		obj.loadoutIndex = loadoutIndex;
@@ -469,7 +575,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 		obj.responseId = responseId;
 		obj.createRequest = createRequest;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChangeLoadoutAsync_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChangeLoadoutAsync_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -530,7 +636,7 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitForResponseAsync_003Ed__16))]
+	[AsyncStateMachine(typeof(_003CWaitForResponseAsync_003Ed__17))]
 	private static UniTask<IMessage?> WaitForResponseAsync(ERequestMessageId requestId, IMessage request, int generation)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -538,13 +644,13 @@ public sealed class DiceGameOutgameController : IStaticVariableResetter
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitForResponseAsync_003Ed__16 obj = default;
+		_003CWaitForResponseAsync_003Ed__17 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IMessage>.Create();
 		obj.requestId = requestId;
 		obj.request = request;
 		obj.generation = generation;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitForResponseAsync_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitForResponseAsync_003Ed__17>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

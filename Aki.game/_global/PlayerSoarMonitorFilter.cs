@@ -1,12 +1,20 @@
 using System;
 using Aki.Protocol;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Area;
+using CSharpScript.Game.World.Controller;
 
 public class PlayerSoarMonitorFilter : EntityToLoadFilter
 {
 	private const long SOAR_MAX_LOADING_ENTITY_COUNT = 1L;
 
 	private const long SOAR_LOADING_INTERVAL = 10L;
+
+	private bool IsPlayerSoar;
+
+	private bool IsRealTimeLoadEntity;
+
+	private bool EnableSlowStreamingBySoar;
 
 	public override string DebugName => "PlayerSoarMonitorFilter";
 
@@ -31,25 +39,54 @@ public class PlayerSoarMonitorFilter : EntityToLoadFilter
 	public override void Init()
 	{
 		base.Init();
+		IsPlayerSoar = PlayerSoarMonitorController.Instance.IsPlayerSoar;
+		IsRealTimeLoadEntity = AreaModel.Instance.IsRealTimeLoadEntity;
+		EnableSlowStreamingBySoar = PlayerSoarMonitorController.Instance.EnableSlowStreaming;
 		EventSystem.Instance.Add<bool>(EEventName.PlayerSoarChanged, OnPlayerSoarChanged);
 		EventSystem.Instance.Add<bool>(EEventName.SlowStreamingBySoar, OnSlowStreamingBySoar);
+		EventSystem.Instance.Add<bool>(EEventName.OnRealTimeLoadEntityChanged, OnRealTimeLoadEntityChanged);
 	}
 
 	public override void Cleanup()
 	{
 		EventSystem.Instance.Remove<bool>(EEventName.PlayerSoarChanged, OnPlayerSoarChanged);
 		EventSystem.Instance.Remove<bool>(EEventName.SlowStreamingBySoar, OnSlowStreamingBySoar);
+		EventSystem.Instance.Remove<bool>(EEventName.OnRealTimeLoadEntityChanged, OnRealTimeLoadEntityChanged);
 		base.Cleanup();
-	}
-
-	private void OnPlayerSoarChanged(bool isPlayerSoar)
-	{
-		MaxLoadingCount = (isPlayerSoar ? 1 : 4);
-		LoadingInterval = (isPlayerSoar ? 10 : 0);
 	}
 
 	private void OnSlowStreamingBySoar(bool enableSlowStreaming)
 	{
-		Criteria = (enableSlowStreaming ? new Func<EntityHandle, bool>(PlayerSoarMonitorCriteria) : new Func<EntityHandle, bool>(CriteriaDefine.AlwaysTrueCriteria));
+		EnableSlowStreamingBySoar = enableSlowStreaming;
+		ApplyCriteria();
+	}
+
+	private void OnPlayerSoarChanged(bool isPlayerSoar)
+	{
+		IsPlayerSoar = isPlayerSoar;
+		UpdateChanges();
+	}
+
+	private void OnRealTimeLoadEntityChanged(bool isRealTimeLoadEntity)
+	{
+		IsRealTimeLoadEntity = isRealTimeLoadEntity;
+		UpdateChanges();
+		ApplyCriteria();
+	}
+
+	private void ApplyCriteria()
+	{
+		Func<EntityHandle, bool> func = ((EnableSlowStreamingBySoar && !IsRealTimeLoadEntity) ? new Func<EntityHandle, bool>(PlayerSoarMonitorCriteria) : new Func<EntityHandle, bool>(CriteriaDefine.AlwaysTrueCriteria));
+		if ((Delegate?)Criteria != (Delegate?)func)
+		{
+			Criteria = func;
+		}
+	}
+
+	private void UpdateChanges()
+	{
+		bool flag = !IsRealTimeLoadEntity && IsPlayerSoar;
+		MaxLoadingCount = (flag ? 1 : 4);
+		LoadingInterval = (flag ? 10 : 0);
 	}
 }

@@ -9,7 +9,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class DiceGameConfirmView : UiViewBase
+public class DiceGameConfirmView : UiTickViewBase
 {
 	private class EComponents
 	{
@@ -22,7 +22,7 @@ public class DiceGameConfirmView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCancelAsync_003Ed__13 : IAsyncStateMachine
+	private struct _003CCancelAsync_003Ed__14 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -83,7 +83,7 @@ public class DiceGameConfirmView : UiViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCancelAsync_003Ed__13>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCancelAsync_003Ed__14>(ref val, ref this);
 							return;
 						}
 						goto IL_0085;
@@ -97,7 +97,7 @@ public class DiceGameConfirmView : UiViewBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCancelAsync_003Ed__13>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCancelAsync_003Ed__14>(ref val2, ref this);
 						return;
 					}
 					goto IL_010c;
@@ -141,7 +141,7 @@ public class DiceGameConfirmView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseThenInvokeAsync_003Ed__14 : IAsyncStateMachine
+	private struct _003CCloseThenInvokeAsync_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -180,7 +180,7 @@ public class DiceGameConfirmView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseThenInvokeAsync_003Ed__14>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseThenInvokeAsync_003Ed__15>(ref val, ref this);
 						return;
 					}
 				}
@@ -230,7 +230,7 @@ public class DiceGameConfirmView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CConfirmAsync_003Ed__12 : IAsyncStateMachine
+	private struct _003CConfirmAsync_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -322,7 +322,7 @@ public class DiceGameConfirmView : UiViewBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__3 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CConfirmAsync_003Ed__12>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CConfirmAsync_003Ed__13>(ref val, ref this);
 						return;
 					}
 					goto IL_026e;
@@ -350,7 +350,7 @@ public class DiceGameConfirmView : UiViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val4;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003CConfirmAsync_003Ed__12>(ref val4, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003CConfirmAsync_003Ed__13>(ref val4, ref this);
 							return;
 						}
 					}
@@ -370,7 +370,7 @@ public class DiceGameConfirmView : UiViewBase
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__2 = val3;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CConfirmAsync_003Ed__12>(ref val3, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CConfirmAsync_003Ed__13>(ref val3, ref this);
 								return;
 							}
 							goto IL_017e;
@@ -557,7 +557,7 @@ public class DiceGameConfirmView : UiViewBase
 		return obj._003C_003Et__builder.Task;
 	}
 
-	protected override void OnBeforeShowImplementImplement()
+	protected override void OnBeforeShow()
 	{
 		Confirmed = false;
 		if (OpenParam is DiceGameConfirmData data)
@@ -573,6 +573,11 @@ public class DiceGameConfirmView : UiViewBase
 	protected override void OnAfterShow()
 	{
 		Content?.OnHostShown();
+	}
+
+	protected override void OnTick(float delta)
+	{
+		Content?.OnHostTick(delta);
 	}
 
 	protected override void OnBeforeHide()
@@ -608,46 +613,46 @@ public class DiceGameConfirmView : UiViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CConfirmAsync_003Ed__12))]
+	[AsyncStateMachine(typeof(_003CConfirmAsync_003Ed__13))]
 	private UniTask ConfirmAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CConfirmAsync_003Ed__12 obj = default;
+		_003CConfirmAsync_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CConfirmAsync_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003CConfirmAsync_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCancelAsync_003Ed__13))]
+	[AsyncStateMachine(typeof(_003CCancelAsync_003Ed__14))]
 	private UniTask CancelAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCancelAsync_003Ed__13 obj = default;
+		_003CCancelAsync_003Ed__14 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCancelAsync_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCancelAsync_003Ed__14>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseThenInvokeAsync_003Ed__14))]
+	[AsyncStateMachine(typeof(_003CCloseThenInvokeAsync_003Ed__15))]
 	private UniTask CloseThenInvokeAsync(Action? callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseThenInvokeAsync_003Ed__14 obj = default;
+		_003CCloseThenInvokeAsync_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseThenInvokeAsync_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseThenInvokeAsync_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

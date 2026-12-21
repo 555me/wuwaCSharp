@@ -292,9 +292,9 @@ public class RedNameMonsterBattleHall : UiViewBase
 
 	private RedNameMonsterHallBtn? ConfirmButton;
 
-	private GenericScrollView<RedNameMonsterBattleHallTabItem>? TabScrollView;
+	private GenericScrollViewNew<RedNameMonsterBattleHallTabItem, int>? TabScrollView;
 
-	private GenericScrollView<CommonItemSmallItemGrid>? RewardScrollView;
+	private GenericScrollViewNew<CommonItemSmallItemGrid, TItem>? RewardScrollView;
 
 	private UiSequencePlayer? SequencePlayer;
 
@@ -431,14 +431,13 @@ public class RedNameMonsterBattleHall : UiViewBase
 
 	private void InitTabScrollView()
 	{
-		TabScrollView = new GenericScrollView<RedNameMonsterBattleHallTabItem>(GetScrollViewWithScrollbar(1), OnCreateTabItem);
+		TabScrollView = new GenericScrollViewNew<RedNameMonsterBattleHallTabItem, int>(GetScrollViewWithScrollbar(1), OnCreateTabItem);
 		RefreshTabScrollView();
-		RefreshTabSelection();
 	}
 
 	private void InitRewardScrollView()
 	{
-		RewardScrollView = new GenericScrollView<CommonItemSmallItemGrid>(GetScrollViewWithScrollbar(6), OnCreateRewardItem);
+		RewardScrollView = new GenericScrollViewNew<CommonItemSmallItemGrid, TItem>(GetScrollViewWithScrollbar(6), OnCreateRewardItem);
 		RefreshRewardScrollView();
 	}
 
@@ -465,13 +464,13 @@ public class RedNameMonsterBattleHall : UiViewBase
 
 	private void ClearTabScrollView()
 	{
-		TabScrollView?.ClearChildren();
+		TabScrollView?.GetGenericLayout()?.ClearChildren();
 		TabScrollView = null;
 	}
 
 	private void ClearRewardScrollView()
 	{
-		RewardScrollView?.ClearChildren();
+		RewardScrollView?.GetGenericLayout()?.ClearChildren();
 		RewardScrollView = null;
 	}
 
@@ -492,7 +491,7 @@ public class RedNameMonsterBattleHall : UiViewBase
 
 	private void RefreshTabScrollView()
 	{
-		TabScrollView?.RefreshByData(BossList);
+		TabScrollView?.RefreshByData(BossList, RefreshTabSelection);
 	}
 
 	private void RefreshTabSelection()
@@ -510,8 +509,8 @@ public class RedNameMonsterBattleHall : UiViewBase
 
 	private void RefreshRewardScrollView()
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		Nullable redNameBossConfig = RedNameMonsterConfig.Instance.GetRedNameBossConfig(CurrentBossId);
 		if (!redNameBossConfig.HasValue)
 		{
@@ -675,30 +674,20 @@ public class RedNameMonsterBattleHall : UiViewBase
 		return false;
 	}
 
-	private ILayoutItem<RedNameMonsterBattleHallTabItem> OnCreateTabItem(object rawData, UUIItem uiItem, int index)
+	private RedNameMonsterBattleHallTabItem OnCreateTabItem()
 	{
-		int bossId = (int)rawData;
-		RedNameMonsterBattleHallTabItem redNameMonsterBattleHallTabItem = new RedNameMonsterBattleHallTabItem(uiItem);
-		redNameMonsterBattleHallTabItem.DataInit(bossId, OnTabButtonClick);
-		return new LayoutItem<RedNameMonsterBattleHallTabItem>
+		return new RedNameMonsterBattleHallTabItem
 		{
-			Key = index,
-			Value = redNameMonsterBattleHallTabItem
+			OnClickConfirm = OnTabButtonClick
 		};
 	}
 
-	private ILayoutItem<CommonItemSmallItemGrid> OnCreateRewardItem(object rawData, UUIItem uiItem, int index)
+	private CommonItemSmallItemGrid OnCreateRewardItem()
 	{
-		TItem data = (TItem)rawData;
 		CommonItemSmallItemGrid commonItemSmallItemGrid = new CommonItemSmallItemGrid();
+		commonItemSmallItemGrid.SetUseFixedAsync(bUseFixedAsync: true);
 		commonItemSmallItemGrid.ShowReceivedCallBack = (TItem _) => IsCurrentBossCleared();
-		commonItemSmallItemGrid.Initialize(((UActorComponent)uiItem).GetOwner());
-		commonItemSmallItemGrid.Refresh(data);
-		return new LayoutItem<CommonItemSmallItemGrid>
-		{
-			Key = index,
-			Value = commonItemSmallItemGrid
-		};
+		return commonItemSmallItemGrid;
 	}
 
 	private void OnClickConfirm()

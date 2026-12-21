@@ -83,7 +83,6 @@ public class InputFunctionVisionSkill1 : IStaticVariableResetter
 			.SetNext(new OnlineDisableHandler());
 		MechaDisableChain = new MechaFunctionDisableHandler();
 		MechaDisableChain.SetNext(new MechaActionChangeRoleDisableHandler()).SetNext(new MechaActionTagDisableHandler()).SetNext(new MechaActionSpaceDisableHandler())
-			.SetNext(new MechaActionCooperativeDisableHandler())
 			.SetNext(new MechaActionBubbleDisableHandler());
 	}
 
@@ -453,17 +452,25 @@ public class InputFunctionVisionSkill1 : IStaticVariableResetter
 					};
 				}
 			}
-			else if ((skillId == 800071 || skillId == 800076 || skillId == 800078 || skillId == 800048 || skillId == 800083) && (MechaDisableChain == null || MechaDisableChain.Stop(new InputFunctionContext(entity, skillId))))
+			else
 			{
-				return new ExploreDeriveResult
+				if (skillId != 800071 && skillId != 800076 && skillId != 800078 && skillId != 800048 && skillId != 800083)
 				{
-					Derived = false,
-					SkillId = 0,
-					OnRejected = () =>
+					break;
+				}
+				InputFunctionContext context = new InputFunctionContext(entity, skillId);
+				if (MechaDisableChain == null || MechaDisableChain.Stop(context))
+				{
+					return new ExploreDeriveResult
 					{
-						ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
-					}
-				};
+						Derived = false,
+						SkillId = 0,
+						OnRejected = () =>
+						{
+							ScrollingTipsController.Instance.ShowTipsByTextId(context.OutTips ?? "Flying_Tip_002");
+						}
+					};
+				}
 			}
 			break;
 		}

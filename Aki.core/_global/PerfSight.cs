@@ -1,6 +1,8 @@
 using System;
+using System.Text.RegularExpressions;
 using CSharpScript.Core.Common;
 using UnrealEngine;
+using UnrealEngine.Service;
 
 public class PerfSight : Singleton
 {
@@ -12,9 +14,13 @@ public class PerfSight : Singleton
 
 	private const string APP_ID_GLOBAL = "424155224";
 
+	private const string RENDER_REPORT_CVAR = "Kuro.RenderPerfSight.Enable";
+
 	public bool IsEnable = true;
 
 	private static PerfSight? _instance;
+
+	public bool IsManagedReportingEnabled { get; private set; } = true;
 
 	public static PerfSight Instance
 	{
@@ -31,6 +37,26 @@ public class PerfSight : Singleton
 
 	public bool Initialize()
 	{
+		foreach (Match item in Regex.Matches(UKismetSystemLibrary.GetCommandLine(), "(?:[^\\s\"]|\"[^\"]*\")+"))
+		{
+			string text = item.Value;
+			if (text.Length >= 2 && text[0] == '"')
+			{
+				string text2 = text;
+				if (text2[text2.Length - 1] == '"')
+				{
+					string text3 = text;
+					text = text3.Substring(1, text3.Length - 1 - 1);
+				}
+			}
+			if (string.Equals(text, "-DisablePerfSight", StringComparison.OrdinalIgnoreCase))
+			{
+				IsEnable = false;
+				IsManagedReportingEnabled = false;
+				IConsoleManager.SetConsoleVariable("Kuro.RenderPerfSight.Enable", 0, (EConsoleVariableFlags)150994944);
+				break;
+			}
+		}
 		if (!IsEnable)
 		{
 			return true;
@@ -70,7 +96,10 @@ public class PerfSight : Singleton
 
 	public void PostEvent(int key, string? info = null)
 	{
-		UPerfSightHelper.PostEvent(key, info);
+		if (IsManagedReportingEnabled)
+		{
+			UPerfSightHelper.PostEvent(key, info);
+		}
 	}
 
 	public void MarkLevelLoad(string sceneName, int? quality = null)
@@ -95,7 +124,10 @@ public class PerfSight : Singleton
 
 	public void PostNetworkLatency(int latency, string? customInfo = null, string? ipAddress = null)
 	{
-		UPerfSightHelper.PostNetworkLatency(latency, customInfo, ipAddress);
+		if (IsManagedReportingEnabled)
+		{
+			UPerfSightHelper.PostNetworkLatency(latency, customInfo, ipAddress);
+		}
 	}
 
 	public static void CreateStaticDefaultValue()

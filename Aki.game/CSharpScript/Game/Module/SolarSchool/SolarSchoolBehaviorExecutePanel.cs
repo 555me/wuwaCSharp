@@ -70,7 +70,7 @@ public class SolarSchoolBehaviorExecutePanel : SolarSchoolChildViewBase, IPanelT
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayIdleSpineAsync_003Ed__33 : IAsyncStateMachine
+	private struct _003CPlayIdleSpineAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -119,7 +119,7 @@ public class SolarSchoolBehaviorExecutePanel : SolarSchoolChildViewBase, IPanelT
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayIdleSpineAsync_003Ed__33>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayIdleSpineAsync_003Ed__36>(ref val, ref this);
 						return;
 					}
 					goto IL_00bd;
@@ -258,37 +258,50 @@ public class SolarSchoolBehaviorExecutePanel : SolarSchoolChildViewBase, IPanelT
 
 	protected override void OnStart()
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		UUIItem? rootItem = GetRootItem();
-		object obj;
-		if (rootItem == null)
-		{
-			obj = null;
-		}
-		else
-		{
-			AActor owner = ((UActorComponent)rootItem).GetOwner();
-			obj = ((owner != null) ? owner.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null);
-		}
-		UiBlur = obj as TsUiBlur;
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		AUIBaseActor? rootActor = RootActor;
+		UiBlur = ((rootActor != null) ? ((AActor)rootActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) : null) as TsUiBlur;
 		if (UiBlur != null)
 		{
-			UiBlur.ApplyItem = GetRootItem();
+			UiBlur.OverrideItem = GetRootActor();
 		}
 		UUIVerticalLayout? verticalLayout = GetVerticalLayout(0);
 		Func<SolarSchoolSkillItem> gridProxyCreateFunction = () => new SolarSchoolSkillItem();
-		AActor owner2 = ((UActorComponent)GetItem(1)).GetOwner();
-		SkillLayout = new GenericLayout<SolarSchoolSkillItem, SolarSchoolBehaviorSkill>((UUILayoutBase)(object)verticalLayout, gridProxyCreateFunction, (AUIBaseActor?)(object)((owner2 is AUIBaseActor) ? owner2 : null));
+		AActor owner = ((UActorComponent)GetItem(1)).GetOwner();
+		SkillLayout = new GenericLayout<SolarSchoolSkillItem, SolarSchoolBehaviorSkill>((UUILayoutBase)(object)verticalLayout, gridProxyCreateFunction, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null));
 		ApplyBehaviorData();
 	}
 
 	public override void OnReopen()
 	{
-		UiBlur?.SetEnableUiBlur(value: true);
+		SetBehaviorBlur(enabled: true);
 		ApplyBehaviorData();
 		ApplyBehaviorPresentation();
 		PlaySequence("Switch");
+	}
+
+	public UUIItem? GetBehaviorBlurRootItem()
+	{
+		TsUiBlur? uiBlur = UiBlur;
+		if (uiBlur != null && uiBlur.EnableUiBlur)
+		{
+			return GetRootItem();
+		}
+		return null;
+	}
+
+	private void SetBehaviorBlur(bool enabled)
+	{
+		if (UiBlur != null)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			SolarSchoolRootView solarSchoolRootView = (SolarSchoolRootView)RootView;
+			if (solarSchoolRootView.CurrentChildViewName == ViewName)
+			{
+				solarSchoolRootView.RefreshUiBlurBehaviour();
+			}
+		}
 	}
 
 	private void ApplyBehaviorData()
@@ -435,8 +448,14 @@ public class SolarSchoolBehaviorExecutePanel : SolarSchoolChildViewBase, IPanelT
 	protected override void OnBeforeShow()
 	{
 		UiManager.Instance.AddTickView(this);
-		UiBlur?.SetEnableUiBlur(value: true);
 		ApplyBehaviorPresentation();
+	}
+
+	protected override UniTask OnShowAsyncImplementImplement()
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		SetBehaviorBlur(enabled: true);
+		return base.OnShowAsyncImplementImplement();
 	}
 
 	protected override UniTask OnPlayingStartSequenceAsync()
@@ -495,22 +514,22 @@ public class SolarSchoolBehaviorExecutePanel : SolarSchoolChildViewBase, IPanelT
 	protected override void OnAfterHide()
 	{
 		UiManager.Instance.RemoveTickView(this);
-		UiBlur?.SetEnableUiBlur(value: false);
+		SetBehaviorBlur(enabled: false);
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayIdleSpineAsync_003Ed__33))]
+	[AsyncStateMachine(typeof(_003CPlayIdleSpineAsync_003Ed__36))]
 	private UniTask PlayIdleSpineAsync(Nullable behavior, int presentationVersion)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayIdleSpineAsync_003Ed__33 obj = default;
+		_003CPlayIdleSpineAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.behavior = behavior;
 		obj.presentationVersion = presentationVersion;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayIdleSpineAsync_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayIdleSpineAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

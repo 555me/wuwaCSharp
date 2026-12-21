@@ -551,6 +551,129 @@ internal sealed class DiceGameDiceModelEffectAction : DiceGameActionBase
 		}
 	}
 
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPlayLoopBatchAsync_003Ed__2 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public IReadOnlyList<DiceGameDiceViewComponent> views;
+
+		public bool preview;
+
+		public DiceGameDiceFx effect;
+
+		public CancellationToken cancellationToken;
+
+		public DiceGameDiceShowClearType clearType;
+
+		private Awaiter<bool[]> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			try
+			{
+				Awaiter<bool[]> val;
+				if (num != 0)
+				{
+					List<UniTask<bool>> list = new List<UniTask<bool>>(views.Count);
+					IEnumerator<DiceGameDiceViewComponent> enumerator = views.GetEnumerator();
+					try
+					{
+						while (enumerator.MoveNext())
+						{
+							DiceGameDiceViewComponent current = enumerator.Current;
+							list.Add(preview ? current.PlayScoreEffectPreviewAsync(effect, cancellationToken) : current.PlayActionLoopAsync(effect, clearType, cancellationToken));
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							enumerator?.Dispose();
+						}
+					}
+					val = UniTask.WhenAll<bool>((IEnumerable<UniTask<bool>>)list).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CPlayLoopBatchAsync_003Ed__2>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				bool[] result = val.GetResult();
+				bool flag = false;
+				for (int i = 0; i < result.Length; i++)
+				{
+					if (result[i])
+					{
+						flag = true;
+						break;
+					}
+				}
+				if (flag)
+				{
+					if (effect == DiceGameDiceFx.DeBuffLoop)
+					{
+						AudioSystem.Instance.PostEvent("play_ui_dice_game_skill_debuff");
+					}
+					else if (effect == DiceGameDiceFx.BuffLoop)
+					{
+						AudioSystem.Instance.PostEvent("play_ui_dice_game_skill_buff");
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
 	internal DiceGameDiceModelEffectAction(DiceGameMatchActionMsg action)
 		: base(action)
 	{
@@ -571,17 +694,23 @@ internal sealed class DiceGameDiceModelEffectAction : DiceGameActionBase
 		return obj._003C_003Et__builder.Task;
 	}
 
+	[AsyncStateMachine(typeof(_003CPlayLoopBatchAsync_003Ed__2))]
 	private static UniTask PlayLoopBatchAsync(IReadOnlyList<DiceGameDiceViewComponent> views, DiceGameDiceFx effect, DiceGameDiceShowClearType clearType, bool preview, CancellationToken cancellationToken)
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		List<UniTask> list = new List<UniTask>(views.Count);
-		foreach (DiceGameDiceViewComponent view in views)
-		{
-			list.Add(preview ? view.PlayScoreEffectPreviewAsync(effect, cancellationToken) : view.PlayActionLoopAsync(effect, clearType, cancellationToken));
-		}
-		return UniTask.WhenAll((IEnumerable<UniTask>)list);
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		_003CPlayLoopBatchAsync_003Ed__2 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj.views = views;
+		obj.effect = effect;
+		obj.clearType = clearType;
+		obj.preview = preview;
+		obj.cancellationToken = cancellationToken;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPlayLoopBatchAsync_003Ed__2>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 }

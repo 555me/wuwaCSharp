@@ -157,6 +157,11 @@ public class DiceGameNpcMarkItemView : ConfigMarkItemView
 		return new DiceGameNpcMarkItemSelectHandle(context);
 	}
 
+	protected override MarkItemTrackHandle CreateTrackHandle(IMarkItemComponentContext context)
+	{
+		return new DiceGameNpcMarkItemTrackHandle(context);
+	}
+
 	public override UUIItem? GetIconItem()
 	{
 		if (!IsDiceGameMap)

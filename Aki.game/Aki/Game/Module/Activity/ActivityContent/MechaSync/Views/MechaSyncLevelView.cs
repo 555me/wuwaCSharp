@@ -745,15 +745,11 @@ public class MechaSyncLevelView : UiViewBase
 
 	private void OnRefreshTimer(float _)
 	{
-		bool flag = false;
 		foreach (MechaSyncLevelItem item in LevelScroll?.GetScrollItemList() ?? new List<MechaSyncLevelItem>())
 		{
-			flag |= item.RefreshTimeLock();
+			item.RefreshTimeLock();
 		}
-		if ((flag | (LevelLastItem?.RefreshTimeLock() ?? false)) && ActivityData != null)
-		{
-			EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, ActivityData.Id);
-		}
+		LevelLastItem?.RefreshTimeLock();
 	}
 
 	private void StopRefreshTimer()

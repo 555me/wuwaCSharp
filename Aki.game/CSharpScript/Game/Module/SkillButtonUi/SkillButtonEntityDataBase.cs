@@ -147,13 +147,13 @@ public class SkillButtonEntityDataBase
 	{
 		if (!IsCurEntity)
 		{
-			if (customHd.EnableModifyMark)
-			{
-				skillButtonData.RefreshIsEnable();
-			}
 			if (customHd.CustomSkillIconNameModifyMark || customHd.CustomSkillTexturePathModifyMark)
 			{
 				skillButtonData.RefreshSkillTexturePath();
+			}
+			if (customHd.EnableModifyMark || customHd.CustomSkillTexturePathModifyMark)
+			{
+				skillButtonData.RefreshIsEnable();
 			}
 			customHd.ClearModifyMark();
 			return;
@@ -163,7 +163,13 @@ public class SkillButtonEntityDataBase
 			SkillCdChanged.Add(skillButtonData);
 			EnableNextTick();
 		}
-		if (customHd.EnableModifyMark)
+		if (customHd.CustomSkillIconNameModifyMark || customHd.CustomSkillTexturePathModifyMark)
+		{
+			skillButtonData.RefreshSkillTexturePath();
+			SkillIconChanged.Add(skillButtonData);
+			EnableNextTick();
+		}
+		if (customHd.EnableModifyMark || customHd.CustomSkillTexturePathModifyMark)
 		{
 			bool flag = skillButtonData.IsEnable();
 			skillButtonData.RefreshIsEnable();
@@ -182,12 +188,6 @@ public class SkillButtonEntityDataBase
 		if (customHd.EnableSlideControlModifyMark)
 		{
 			EnableSlideControlChanged.Add(skillButtonData);
-			EnableNextTick();
-		}
-		if (customHd.CustomSkillIconNameModifyMark || customHd.CustomSkillTexturePathModifyMark)
-		{
-			skillButtonData.RefreshSkillTexturePath();
-			SkillIconChanged.Add(skillButtonData);
 			EnableNextTick();
 		}
 		customHd.ClearModifyMark();

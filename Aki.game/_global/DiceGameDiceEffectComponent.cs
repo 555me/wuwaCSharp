@@ -41,7 +41,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 	{
 		public int _003C_003E1__state;
 
-		public AsyncUniTaskMethodBuilder<(int PreparedHandle, bool AddedOwner)> _003C_003Et__builder;
+		public AsyncUniTaskMethodBuilder<(int PreparedHandle, bool AddedOwner, bool SpawnedVisibleNew)> _003C_003Et__builder;
 
 		public CancellationToken ct;
 
@@ -59,24 +59,24 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 
 		private bool _003CaddedOwner_003E5__3;
 
-		private Awaiter<int> _003C_003Eu__1;
+		private Awaiter<(int PreparedHandle, bool SpawnedVisibleNew)> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
 			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameDiceEffectComponent diceGameDiceEffectComponent = _003C_003E4__this;
-			(int, bool) result;
+			(int, bool, bool) result2;
 			try
 			{
 				if (num != 0)
@@ -87,7 +87,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 				}
 				try
 				{
-					Awaiter<int> val;
+					Awaiter<(int, bool)> val;
 					if (num != 0)
 					{
 						val = diceGameDiceEffectComponent.EnsureLoopReadyAsync(fx, ct, playRate, prepareBatch).GetAwaiter();
@@ -95,7 +95,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CAddActionLoopAsync_003Ed__24>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CAddActionLoopAsync_003Ed__24>(ref val, ref this);
 							return;
 						}
 					}
@@ -105,7 +105,10 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
 					}
-					result = (val.GetResult(), _003CaddedOwner_003E5__3);
+					(int, bool) result = val.GetResult();
+					int item = result.Item1;
+					bool item2 = result.Item2;
+					result2 = (item, _003CaddedOwner_003E5__3, item2);
 				}
 				catch
 				{
@@ -123,7 +126,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult(result);
+			_003C_003Et__builder.SetResult(result2);
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -151,7 +154,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 	{
 		public int _003C_003E1__state;
 
-		public AsyncUniTaskMethodBuilder<int> _003C_003Et__builder;
+		public AsyncUniTaskMethodBuilder<(int PreparedHandle, bool SpawnedVisibleNew)> _003C_003Et__builder;
 
 		public CancellationToken ct;
 
@@ -167,6 +170,8 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 
 		private int _003Chandle_003E5__3;
 
+		private bool _003CdiceHidden_003E5__4;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
@@ -174,15 +179,15 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0266: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0220: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0224: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0274: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0229: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0232: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
@@ -191,7 +196,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameDiceEffectComponent CS_0024_003C_003E8__locals16 = _003C_003E4__this;
-			int result;
+			(int, bool) result;
 			try
 			{
 				Awaiter val;
@@ -238,8 +243,9 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 					{
 						throw new InvalidOperationException($"Dice loop failed: {fx}.");
 					}
+					_003CdiceHidden_003E5__4 = CS_0024_003C_003E8__locals16.IsDiceHidden();
 					EffectSystem.Instance.SetTimeScale(_003Chandle_003E5__3, prepareBatch ? 0f : playRate);
-					EffectSystem.Instance.SetEffectHidden(_003Chandle_003E5__3, prepareBatch || CS_0024_003C_003E8__locals16.IsDiceHidden(), "[DiceGameDiceEffectComponent]");
+					EffectSystem.Instance.SetEffectHidden(_003Chandle_003E5__3, prepareBatch | _003CdiceHidden_003E5__4, "[DiceGameDiceEffectComponent]");
 					CS_0024_003C_003E8__locals16.LoopHandles[fx] = _003Chandle_003E5__3;
 					if (prepareBatch)
 					{
@@ -267,7 +273,8 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						num = (_003C_003E1__state = -1);
 					}
 					val.GetResult();
-					result = (prepareBatch ? _003Chandle_003E5__3 : 0);
+					bool item = !prepareBatch && !_003CdiceHidden_003E5__4;
+					result = (prepareBatch ? _003Chandle_003E5__3 : 0, item);
 				}
 				catch
 				{
@@ -280,7 +287,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 				goto end_IL_000e;
 				IL_00e5:
 				val.GetResult();
-				result = 0;
+				result = (0, false);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -318,7 +325,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 	{
 		public int _003C_003E1__state;
 
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
 		public DiceGameDiceEffectComponent _003C_003E4__this;
 
@@ -328,25 +335,26 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 
 		public CancellationToken ct;
 
-		private Awaiter<(int PreparedHandle, bool AddedOwner)> _003C_003Eu__1;
+		private Awaiter<(int PreparedHandle, bool AddedOwner, bool SpawnedVisibleNew)> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameDiceEffectComponent diceGameDiceEffectComponent = _003C_003E4__this;
+			bool item;
 			try
 			{
-				Awaiter<(int, bool)> val;
+				Awaiter<(int, bool, bool)> val;
 				if (num != 0)
 				{
 					val = diceGameDiceEffectComponent.AddActionLoopAsync(fx, clearType, ct, DiceGameMatchModel.Instance.PlaybackSpeed, prepareBatch: false).GetAwaiter();
@@ -354,7 +362,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CPlayActionLoopAsync_003Ed__22>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool, bool)>, _003CPlayActionLoopAsync_003Ed__22>(ref val, ref this);
 						return;
 					}
 				}
@@ -364,7 +372,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val.GetResult();
+				item = val.GetResult().Item3;
 			}
 			catch (Exception exception)
 			{
@@ -373,7 +381,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
+			_003C_003Et__builder.SetResult(item);
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -488,6 +496,95 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 			}
 			_003C_003E1__state = -2;
 			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPrepareActionLoopAsync_003Ed__23 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<(int PreparedHandle, bool AddedOwner)> _003C_003Et__builder;
+
+		public DiceGameDiceEffectComponent _003C_003E4__this;
+
+		public DiceGameDiceFx fx;
+
+		public DiceGameDiceShowClearType clearType;
+
+		public CancellationToken ct;
+
+		public float playRate;
+
+		private Awaiter<(int PreparedHandle, bool AddedOwner, bool SpawnedVisibleNew)> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			DiceGameDiceEffectComponent diceGameDiceEffectComponent = _003C_003E4__this;
+			(int, bool) result2;
+			try
+			{
+				Awaiter<(int, bool, bool)> val;
+				if (num != 0)
+				{
+					val = diceGameDiceEffectComponent.AddActionLoopAsync(fx, clearType, ct, playRate, prepareBatch: true).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool, bool)>, _003CPrepareActionLoopAsync_003Ed__23>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				(int, bool, bool) result = val.GetResult();
+				int item = result.Item1;
+				bool item2 = result.Item2;
+				result2 = (item, item2);
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result2);
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -643,7 +740,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 
 		private List<DiceGameDiceFx>.Enumerator _003C_003E7__wrap2;
 
-		private Awaiter<int> _003C_003Eu__1;
+		private Awaiter<(int PreparedHandle, bool SpawnedVisibleNew)> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
@@ -696,7 +793,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 					{
 						goto IL_0141;
 					}
-					Awaiter<int> val = _003C_003Eu__1;
+					Awaiter<(int, bool)> val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 					goto IL_0139;
@@ -712,7 +809,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CRebindLoopsAsync_003Ed__32>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CRebindLoopsAsync_003Ed__32>(ref val, ref this);
 							return;
 						}
 						goto IL_0139;
@@ -763,7 +860,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 	{
 		public int _003C_003E1__state;
 
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
 		public CancellationToken ct;
 
@@ -779,41 +876,43 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 
 		private bool _003CaddedOwner_003E5__3;
 
-		private Awaiter<int> _003C_003Eu__1;
+		private Awaiter<(int PreparedHandle, bool SpawnedVisibleNew)> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameDiceEffectComponent diceGameDiceEffectComponent = _003C_003E4__this;
+			bool result;
 			try
 			{
 				if (num == 0)
 				{
-					goto IL_006b;
+					goto IL_006d;
 				}
 				ct.ThrowIfCancellationRequested();
 				if (enabled)
 				{
 					_003Clifetime_003E5__2 = diceGameDiceEffectComponent.Lifetime;
 					_003CaddedOwner_003E5__3 = owners.Add(fx);
-					goto IL_006b;
+					goto IL_006d;
 				}
 				owners.Remove(fx);
 				diceGameDiceEffectComponent.StopUnownedLoop(fx);
+				result = false;
 				goto end_IL_000e;
-				IL_006b:
+				IL_006d:
 				try
 				{
-					Awaiter<int> val;
+					Awaiter<(int, bool)> val;
 					if (num != 0)
 					{
 						val = diceGameDiceEffectComponent.EnsureLoopReadyAsync(fx, ct, DiceGameMatchModel.Instance.PlaybackSpeed).GetAwaiter();
@@ -821,7 +920,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CSetLoopOwnerAsync_003Ed__29>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, bool)>, _003CSetLoopOwnerAsync_003Ed__29>(ref val, ref this);
 							return;
 						}
 					}
@@ -831,7 +930,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
 					}
-					val.GetResult();
+					result = val.GetResult().Item2;
 				}
 				catch
 				{
@@ -851,7 +950,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
+			_003C_003Et__builder.SetResult(result);
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -889,21 +988,20 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 
 		private int _003Clifetime_003E5__2;
 
-		private int _003Cstart_003E5__3;
-
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameDiceEffectComponent diceGameDiceEffectComponent = _003C_003E4__this;
 			try
@@ -911,22 +1009,21 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 				if (num != 0)
 				{
 					_003Clifetime_003E5__2 = diceGameDiceEffectComponent.Lifetime;
-					_003Cstart_003E5__3 = Environment.TickCount;
 				}
 				try
 				{
 					if (num != 0)
 					{
-						goto IL_0118;
+						goto IL_00fa;
 					}
 					Awaiter val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0111;
-					IL_0111:
+					goto IL_00f3;
+					IL_00f3:
 					val.GetResult();
-					goto IL_0118;
-					IL_0118:
+					goto IL_00fa;
+					IL_00fa:
 					if (diceGameDiceEffectComponent.OneShotHandles.Contains(handle))
 					{
 						cancellationToken.ThrowIfCancellationRequested();
@@ -942,11 +1039,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						{
 							throw new InvalidOperationException("Dice effect disappeared without a completion event.");
 						}
-						if (Environment.TickCount - _003Cstart_003E5__3 >= 10000)
-						{
-							throw new TimeoutException("Dice effect did not finish.");
-						}
-						UniTask val2 = UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false);
+						UniTask val2 = UniTaskExtensions.AttachExternalCancellation(UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false), cancellationToken);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -955,7 +1048,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitFinishedAsync_003Ed__19>(ref val, ref this);
 							return;
 						}
-						goto IL_0111;
+						goto IL_00f3;
 					}
 					cancellationToken.ThrowIfCancellationRequested();
 					if (_003Clifetime_003E5__2 != diceGameDiceEffectComponent.Lifetime)
@@ -1126,38 +1219,36 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 
 		public int handle;
 
-		private int _003Cstart_003E5__2;
-
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiceGameDiceEffectComponent diceGameDiceEffectComponent = _003C_003E4__this;
 			try
 			{
 				if (num != 0)
 				{
-					_003Cstart_003E5__2 = Environment.TickCount;
-					goto IL_001f;
+					goto IL_0014;
 				}
 				Awaiter val = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_0106;
-				IL_0106:
+				goto IL_00e8;
+				IL_00e8:
 				val.GetResult();
-				goto IL_001f;
-				IL_001f:
+				goto IL_0014;
+				IL_0014:
 				cancellationToken.ThrowIfCancellationRequested();
 				if (lifetime != diceGameDiceEffectComponent.Lifetime)
 				{
@@ -1169,11 +1260,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 				}
 				if (!diceGameDiceEffectComponent.ReadyHandles.Contains(handle))
 				{
-					if (Environment.TickCount - _003Cstart_003E5__2 >= 10000)
-					{
-						throw new TimeoutException("Dice effect resource loading timed out.");
-					}
-					UniTask val2 = UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false);
+					UniTask val2 = UniTaskExtensions.AttachExternalCancellation(UniTaskEx.Delay(16, true, (PlayerLoopTiming)0, default(CancellationToken), false), cancellationToken);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -1182,7 +1269,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitReadyAsync_003Ed__37>(ref val, ref this);
 						return;
 					}
-					goto IL_0106;
+					goto IL_00e8;
 				}
 			}
 			catch (Exception exception)
@@ -1335,7 +1422,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 	}
 
 	[AsyncStateMachine(typeof(_003CPlayActionLoopAsync_003Ed__22))]
-	internal UniTask PlayActionLoopAsync(DiceGameDiceFx fx, DiceGameDiceShowClearType clearType, CancellationToken ct)
+	internal UniTask<bool> PlayActionLoopAsync(DiceGameDiceFx fx, DiceGameDiceShowClearType clearType, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
@@ -1343,7 +1430,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		_003CPlayActionLoopAsync_003Ed__22 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.fx = fx;
 		obj.clearType = clearType;
@@ -1353,15 +1440,28 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 		return obj._003C_003Et__builder.Task;
 	}
 
+	[AsyncStateMachine(typeof(_003CPrepareActionLoopAsync_003Ed__23))]
 	internal UniTask<(int PreparedHandle, bool AddedOwner)> PrepareActionLoopAsync(DiceGameDiceFx fx, DiceGameDiceShowClearType clearType, CancellationToken ct, float playRate)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		return AddActionLoopAsync(fx, clearType, ct, playRate, prepareBatch: true);
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		_003CPrepareActionLoopAsync_003Ed__23 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, bool)>.Create();
+		obj._003C_003E4__this = this;
+		obj.fx = fx;
+		obj.clearType = clearType;
+		obj.ct = ct;
+		obj.playRate = playRate;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPrepareActionLoopAsync_003Ed__23>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	[AsyncStateMachine(typeof(_003CAddActionLoopAsync_003Ed__24))]
-	private UniTask<(int PreparedHandle, bool AddedOwner)> AddActionLoopAsync(DiceGameDiceFx fx, DiceGameDiceShowClearType clearType, CancellationToken ct, float playRate, bool prepareBatch)
+	private UniTask<(int PreparedHandle, bool AddedOwner, bool SpawnedVisibleNew)> AddActionLoopAsync(DiceGameDiceFx fx, DiceGameDiceShowClearType clearType, CancellationToken ct, float playRate, bool prepareBatch)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
@@ -1369,7 +1469,7 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		_003CAddActionLoopAsync_003Ed__24 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, bool)>.Create();
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, bool, bool)>.Create();
 		obj._003C_003E4__this = this;
 		obj.fx = fx;
 		obj.clearType = clearType;
@@ -1407,26 +1507,26 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 		}
 	}
 
-	internal UniTask SetSyncedLoopAsync(DiceGameDiceFx fx, bool enabled, CancellationToken ct)
+	internal UniTask<bool> SetSyncedLoopAsync(DiceGameDiceFx fx, bool enabled, CancellationToken ct)
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		return SetLoopOwnerAsync(SyncedLoops, fx, enabled, ct);
 	}
 
-	internal UniTask SetPreviewLoopAsync(DiceGameDiceFx fx, CancellationToken ct)
+	internal UniTask<bool> SetPreviewLoopAsync(DiceGameDiceFx fx, CancellationToken ct)
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		return SetLoopOwnerAsync(PreviewLoops, fx, enabled: true, ct);
 	}
 
 	[AsyncStateMachine(typeof(_003CSetLoopOwnerAsync_003Ed__29))]
-	private UniTask SetLoopOwnerAsync(HashSet<DiceGameDiceFx> owners, DiceGameDiceFx fx, bool enabled, CancellationToken ct)
+	private UniTask<bool> SetLoopOwnerAsync(HashSet<DiceGameDiceFx> owners, DiceGameDiceFx fx, bool enabled, CancellationToken ct)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		_003CSetLoopOwnerAsync_003Ed__29 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.owners = owners;
 		obj.fx = fx;
@@ -1479,13 +1579,13 @@ public sealed class DiceGameDiceEffectComponent : ActivityGameplayComponentBase<
 	}
 
 	[AsyncStateMachine(typeof(_003CEnsureLoopReadyAsync_003Ed__33))]
-	private UniTask<int> EnsureLoopReadyAsync(DiceGameDiceFx fx, CancellationToken ct, float playRate, bool prepareBatch = false)
+	private UniTask<(int PreparedHandle, bool SpawnedVisibleNew)> EnsureLoopReadyAsync(DiceGameDiceFx fx, CancellationToken ct, float playRate, bool prepareBatch = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		_003CEnsureLoopReadyAsync_003Ed__33 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<int>.Create();
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, bool)>.Create();
 		obj._003C_003E4__this = this;
 		obj.fx = fx;
 		obj.ct = ct;

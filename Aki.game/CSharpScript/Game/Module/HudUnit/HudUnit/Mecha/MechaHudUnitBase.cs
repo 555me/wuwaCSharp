@@ -1,6 +1,4 @@
 using System;
-using Aki.Config;
-using CSharpScript.Game.Module.RoleUi;
 
 namespace CSharpScript.Game.Module.HudUnit.HudUnit.Mecha;
 
@@ -69,15 +67,6 @@ public class MechaHudUnitBase : HudUnitBase
 
 	protected Nullable GetConfig()
 	{
-		NormalMechaHudUnitData? data = Data;
-		if (data != null)
-		{
-			_ = data.RoleId;
-			if (0 == 0 && Data.RoleId != 0)
-			{
-				return ConfigMechaHudConfigById.GetConfig(RoleConfig.Instance.GetBaseRoleId(Data.RoleId), true);
-			}
-		}
-		return null;
+		return Data?.HudConfig;
 	}
 }

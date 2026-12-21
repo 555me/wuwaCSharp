@@ -1432,7 +1432,7 @@ public class ChronicleModel : ModelBase
 			num = valueOrDefault.AreaId;
 		}
 		int areaId = num;
-		return GetAreaLocationName(areaId);
+		return GetAreaLocationName(areaId, includeSubArea: false);
 	}
 
 	private int CompareBossData(ChronicleBossData left, ChronicleBossData right)
@@ -1445,18 +1445,14 @@ public class ChronicleModel : ModelBase
 		return num;
 	}
 
-	public string GetAreaLocationName(int areaId)
+	public string GetAreaLocationName(int areaId, bool includeSubArea = true)
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(areaId);
 		if (!areaInfo.HasValue)
 		{
@@ -1464,32 +1460,31 @@ public class ChronicleModel : ModelBase
 		}
 		AreaConfig instance = AreaConfig.Instance;
 		Area value = areaInfo.Value;
-		string areaLocalName = instance.GetAreaLocalName(value.Title);
-		if (string.IsNullOrEmpty(areaLocalName))
+		Nullable areaInfo2 = instance.GetAreaInfo(value.Father);
+		string text;
+		if (areaInfo2.HasValue)
 		{
-			return "";
+			Area valueOrDefault = areaInfo2.GetValueOrDefault();
+			if (valueOrDefault.Father != 0 && valueOrDefault.Level > 0)
+			{
+				text = AreaConfig.Instance.GetAreaLocalName(valueOrDefault.Title);
+				goto IL_0072;
+			}
+		}
+		text = "";
+		goto IL_0072;
+		IL_0072:
+		string text2 = text;
+		if (!includeSubArea && !string.IsNullOrEmpty(text2))
+		{
+			return text2;
 		}
 		AreaConfig instance2 = AreaConfig.Instance;
 		value = areaInfo.Value;
-		Nullable areaInfo2 = instance2.GetAreaInfo(value.Father);
-		if (areaInfo2.HasValue)
+		string areaLocalName = instance2.GetAreaLocalName(value.Title);
+		if (!string.IsNullOrEmpty(text2) && !string.IsNullOrEmpty(areaLocalName))
 		{
-			value = areaInfo2.Value;
-			if (value.Father != 0)
-			{
-				value = areaInfo2.Value;
-				if (value.Level > 0)
-				{
-					AreaConfig instance3 = AreaConfig.Instance;
-					value = areaInfo2.Value;
-					string areaLocalName2 = instance3.GetAreaLocalName(value.Title);
-					if (!string.IsNullOrEmpty(areaLocalName2))
-					{
-						return areaLocalName2 + "-" + areaLocalName;
-					}
-					return areaLocalName;
-				}
-			}
+			return text2 + "-" + areaLocalName;
 		}
 		return areaLocalName;
 	}

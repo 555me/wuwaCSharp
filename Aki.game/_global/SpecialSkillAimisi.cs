@@ -39,6 +39,7 @@ public class SpecialSkillAimisi : SpecialSkillMorphBase
 		AnimComp = ((EntityComponent)SpecialSkillComponent).Entity.GetComponent<CharacterAnimationComponent>();
 		BuffComp?.SetDeferredCueCreationEnable(enable: true);
 		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnBeforeUpdateCurrentItem, OnBeforeUpdateCurrentItem);
 	}
 
 	public override void OnEnd()
@@ -50,6 +51,7 @@ public class SpecialSkillAimisi : SpecialSkillMorphBase
 			ResetMorphExploreSkill("Aimisi实体销毁", skipCurrentEntityCheck: true);
 		}
 		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnBeforeUpdateCurrentItem, OnBeforeUpdateCurrentItem);
 	}
 
 	private void SetMorphExploreSkill(string reason, bool skipCurrentEntityCheck = false)
@@ -73,13 +75,16 @@ public class SpecialSkillAimisi : SpecialSkillMorphBase
 
 	private void ResetMorphExploreSkill(string reason, bool skipCurrentEntityCheck = false)
 	{
-		CharacterExploreModel instance = CharacterExploreModel.Instance;
-		if (instance != null && (skipCurrentEntityCheck || ((ObjectBase)((EntityComponent)SpecialSkillComponent).Entity).Id == ((ObjectBase)(SceneTeamModel.Instance?.GetCurrentEntity?.Entity?)).Id))
+		if (IsUsingAimisExploreSkill)
 		{
-			instance.ResetExplodeSkillId(EExploreSkillLayer.SpecialSkill, reason);
-			int topLayerExplodeSkillId = instance.GetTopLayerExplodeSkillId();
-			RouletteController.Instance.ExploreSkillSetRequest(topLayerExplodeSkillId, null, autoChange: true);
-			IsUsingAimisExploreSkill = false;
+			CharacterExploreModel instance = CharacterExploreModel.Instance;
+			if (instance != null && (skipCurrentEntityCheck || ((ObjectBase)((EntityComponent)SpecialSkillComponent).Entity).Id == ((ObjectBase)(SceneTeamModel.Instance?.GetCurrentEntity?.Entity?)).Id))
+			{
+				instance.ResetExplodeSkillId(EExploreSkillLayer.SpecialSkill, reason);
+				int topLayerExplodeSkillId = instance.GetTopLayerExplodeSkillId();
+				RouletteController.Instance.ExploreSkillSetRequest(topLayerExplodeSkillId, null, autoChange: true);
+				IsUsingAimisExploreSkill = false;
+			}
 		}
 	}
 
@@ -106,6 +111,18 @@ public class SpecialSkillAimisi : SpecialSkillMorphBase
 		else
 		{
 			ResetMorphExploreSkill("Aimisi恢复到形态一");
+		}
+	}
+
+	protected void OnBeforeUpdateCurrentItem(EntityHandle newEntity, EntityHandle? oldEntity)
+	{
+		if (((ObjectBase)(oldEntity?.Entity?)).Id == ((ObjectBase)((EntityComponent)SpecialSkillComponent).Entity).Id)
+		{
+			WorldEntity? entity = newEntity.Entity;
+			if (entity != null && ((Entity)entity).GetComponent<CreatureDataComponent>()?.IsMecha() == true)
+			{
+				ResetMorphExploreSkill("Aimis上4.0机甲", skipCurrentEntityCheck: true);
+			}
 		}
 	}
 }

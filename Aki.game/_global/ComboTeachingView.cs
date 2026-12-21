@@ -23,6 +23,7 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 		NamePanel = 6,
 		NameText = 7,
 		InfoScrollView = 8,
+		StepPanel = 10,
 		PnlFull = 12
 	}
 
@@ -67,6 +68,7 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 			(6, typeof(UUIItem)),
 			(7, typeof(UUIText)),
 			(8, typeof(UUIItem)),
+			(10, typeof(UUIItem)),
 			(12, typeof(UUIItem))
 		};
 		RegisterDetailsButton();
@@ -74,6 +76,7 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 
 	protected override void OnStart()
 	{
+		GetItem(4).SetUIActive(false);
 		ComboTeachingModel.Instance.IsClose = false;
 		bool initStart = ComboTeachingModel.Instance.InitStart;
 		UiViewSequence.StartSequenceName = (initStart ? "Start_Teach" : "UI_In");
@@ -163,7 +166,6 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 		GetItem(12).SetUIActive(false);
 		GetItem(0).SetUIActive(false);
 		GetItem(8).SetUIActive(false);
-		GetItem(4).SetUIActive(false);
 		TryFinishTeaching();
 	}
 
@@ -337,8 +339,8 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 
 	protected void OnNodeEnd(ComboTeachingNode node, bool isSuccess)
 	{
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Expected Obj, but got Unknown
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Expected Obj, but got Unknown
 		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
@@ -361,6 +363,7 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 				{
 					TransitionTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 					{
+						TransitionTimer = null;
 						OpenNextGuideView();
 					}), 200f, (Stat)null, (string)null, true, 1f);
 				}
@@ -379,10 +382,12 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 				ComboTeachingModel.Instance.ResetComboConfig();
 				TransitionTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 				{
-					//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-					//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+					//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+					//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+					TransitionTimer = null;
 					GetItem(6).SetUIActive(false);
 					NoCircleAttachView.Clear();
+					GetItem(10).SetUIActive(false);
 					GenericPrompt value2 = GenericPromptConfig.Instance.GetPromptInfoByRawId("12900001").Value;
 					TableTextArgNew promptMainTextObjByRawId = GenericPromptConfig.Instance.GetPromptMainTextObjByRawId("12900001");
 					GenericPromptController.Instance.ShowPromptByItsType<object>((EPromptSubViewType)value2.TypeId, promptMainTextObjByRawId, null, null, null, int.Parse("12900001"), () =>
@@ -400,11 +405,11 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 		}
 		else
 		{
-			GetItem(4).SetUIActive(true);
 			node.PlayFailAnimation();
 			RemoveTeachingEventListener();
 			TransitionTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 			{
+				TransitionTimer = null;
 				ComboTeachingModel.Instance.ResetComboConfig();
 				ComboTeachingModel.Instance.IsClose = true;
 				EventSystem.Instance.Emit(EEventName.ComboTeachingCloseGuide);
@@ -412,7 +417,6 @@ public class ComboTeachingView(UiViewInfo viewInfo) : RoleTeachingViewBase(viewI
 				RefreshComboList(ComboTeachingModel.Instance.RecoveryComboId);
 				AddTeachingEventListener();
 				OnSelectedUpdate();
-				GetItem(4).SetUIActive(false);
 			}), 1000f, (Stat)null, (string)null, true, 1f);
 		}
 	}

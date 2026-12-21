@@ -729,7 +729,8 @@ public class BattleUiPool
 	private readonly PreLoadConfig damageViewConfig = new PreLoadConfig
 	{
 		ResourceId = "UiItem_DamageView_Prefab",
-		PreloadCount = 21
+		PreloadCount = 31,
+		PreloadCountForLowMemory = 21
 	};
 
 	private readonly PreLoadConfig buffItemConfig = new PreLoadConfig

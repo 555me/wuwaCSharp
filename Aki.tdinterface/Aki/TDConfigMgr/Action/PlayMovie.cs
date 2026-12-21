@@ -22,6 +22,10 @@ public class PlayMovie : ActionParams
 
 	private bool _Mp4BlendAnimInited;
 
+	private IPlayMovieEndFadeInScreen _EndFadeInScreenCache;
+
+	private bool _EndFadeInScreenInited;
+
 	public virtual string VideoName
 	{
 		get
@@ -208,6 +212,32 @@ public class PlayMovie : ActionParams
 		}
 	}
 
+	public virtual IPlayMovieEndFadeInScreen? EndFadeInScreen
+	{
+		get
+		{
+			if (_EndFadeInScreenInited)
+			{
+				return _EndFadeInScreenCache;
+			}
+			_EndFadeInScreenInited = true;
+			if (FbInstance != null)
+			{
+				_EndFadeInScreenCache = IPlayMovieEndFadeInScreen.Create(FbInstance.EndFadeInScreen);
+			}
+			else
+			{
+				_EndFadeInScreenCache = PocoInterface?.EndFadeInScreen;
+			}
+			return _EndFadeInScreenCache;
+		}
+		set
+		{
+			GetOrCreatePoco().EndFadeInScreen = value;
+			_EndFadeInScreenInited = false;
+		}
+	}
+
 	private PlayMovie_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
@@ -253,7 +283,8 @@ public class PlayMovie : ActionParams
 			Mp4FadeInTime = Mp4FadeInTime,
 			BlackBorderFadeOutTime = BlackBorderFadeOutTime,
 			Mp4FrameEvents = Mp4FrameEvents,
-			Mp4BlendAnim = Mp4BlendAnim
+			Mp4BlendAnim = Mp4BlendAnim,
+			EndFadeInScreen = EndFadeInScreen
 		};
 	}
 }

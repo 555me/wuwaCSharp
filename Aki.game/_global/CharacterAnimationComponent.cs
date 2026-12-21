@@ -718,24 +718,24 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	protected override bool OnStart()
 	{
-		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0272: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0297: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0312: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034f: Unknown result type (might be due to invalid IL or missing references)
 		base.ActorComp = ((EntityComponent)this).Entity.CheckGetComponent<CharacterActorComponent>();
 		TsBaseCharacter actor = ActorComp.Actor;
 		if (((actor != null) ? ((ACharacter)actor).Mesh : null) == null)
@@ -743,12 +743,13 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			Log.Instance.Error((ELogModule)29, (ELogAuthor)6, "模型仍未初始化", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
-		if (((USkinnedMeshComponent)((ACharacter)ActorComp.Actor).Mesh).SkeletalMesh == null)
+		Actor = ActorComp.Actor;
+		Mesh = ((ACharacter)Actor).Mesh;
+		CacheKuroAnimInstanceLod = Mesh.KuroAnimInstanceLod;
+		if (((USkinnedMeshComponent)Mesh).SkeletalMesh == null)
 		{
 			return true;
 		}
-		Actor = ActorComp.Actor;
-		Mesh = ((ACharacter)Actor).Mesh;
 		MoveComp = ((EntityComponent)this).Entity.GetComponent<BaseMoveComponent>();
 		AiComp = ((EntityComponent)this).Entity.GetComponent<CharacterAiComponent>();
 		TagComp = ((EntityComponent)this).Entity.GetComponent<BaseTagComponent>();
@@ -756,8 +757,6 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		PerformComp = ((EntityComponent)this).Entity.GetComponent<BasePerformComponent>();
 		FloatingComp = ((EntityComponent)this).Entity.GetComponent<CharacterFloatingComponent>();
 		DriveVehicleComp = ((EntityComponent)this).Entity.GetComponent<CharacterDriveVehicleComponent>();
-		USkeletalMeshComponent? mesh = Mesh;
-		CacheKuroAnimInstanceLod = ((mesh != null) ? mesh.KuroAnimInstanceLod : 0);
 		if (Mesh != null)
 		{
 			Mesh.KuroLodMask = CreatureModel.Instance.KuroLodMask;
@@ -817,7 +816,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 				PerformanceCondition value = config.Value;
 				if (value.Id != 0)
 				{
-					goto IL_0350;
+					goto IL_033f;
 				}
 			}
 			int baseRoleId = RoleConfig.Instance.GetBaseRoleId(roleId);
@@ -825,17 +824,17 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			{
 				config = ConfigPerformanceConditionByIdWithZero.GetConfig(baseRoleId, baseRoleId, baseRoleId, true);
 			}
-			goto IL_0350;
+			goto IL_033f;
 		}
-		goto IL_0440;
-		IL_0440:
+		goto IL_042f;
+		IL_042f:
 		RotateBonesToTargetMgr = new RotateBonesToTargetManager(ActorComp);
 		string name = ((UnrealUObject)Actor).GetName();
 		IsDengDengDoll = name.Contains("DengDengDoll");
 		IsLuosela = name.Contains("BP_Luosela");
 		ResetSightSpeedRate();
 		return true;
-		IL_0350:
+		IL_033f:
 		PerformanceConditionParams = (config.HasValue ? new PerformanceConditionParams(this, config.Value) : null);
 		if (!config.HasValue)
 		{
@@ -864,7 +863,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			}
 		}
 		ResetPerformance();
-		goto IL_0440;
+		goto IL_042f;
 	}
 
 	protected override void InitBaseInfo()
@@ -1578,13 +1577,14 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	public void SetTransformWithModelBuffer(FTransformDouble newTransform, float timeLength, ESetRotationPriority? priority = null, bool sweep = true)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-		if (Mesh == null)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		USkeletalMeshComponent? mesh = Mesh;
+		if (((mesh != null) ? ((USkinnedMeshComponent)mesh).SkeletalMesh : null) == null || (!Info.Instance.EnableForceTick && AnimationComp == null))
 		{
 			ActorComp.SetActorTransform(newTransform, "移动表现优化，Mesh缓动", sweep, priority);
 			return;
@@ -1640,16 +1640,17 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	public void SetLocationAndRotatorWithModelBuffer(FVectorDouble newLocation, FRotator newRotator, float timeLength, string context, ESetRotationPriority priority = ESetRotationPriority.Anim, bool sweep = true)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		if (Mesh == null)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+		USkeletalMeshComponent? mesh = Mesh;
+		if (((mesh != null) ? ((USkinnedMeshComponent)mesh).SkeletalMesh : null) == null || (!Info.Instance.EnableForceTick && AnimationComp == null))
 		{
 			ActorComp.SetActorLocationAndRotation(newLocation, newRotator, context + "移动表现优化，Mesh缓动", sweep, priority);
 			return;

@@ -7,7 +7,9 @@ public class MechaSkillDescriptionViewData : UiViewData
 
 	public int SkillId;
 
-	public bool IsTrial;
+	public bool UpgradeEntranceEnabled;
+
+	public EMechaSystemMode SystemMode;
 
 	public Action? OnCloseRequested;
 
@@ -15,11 +17,12 @@ public class MechaSkillDescriptionViewData : UiViewData
 
 	public Action? OnBackClosed;
 
-	public MechaSkillDescriptionViewData(int modelId, int skillId, bool isTrial, Action? onCloseRequested = null)
+	public MechaSkillDescriptionViewData(int modelId, int skillId, bool upgradeEntranceEnabled, EMechaSystemMode systemMode, Action? onCloseRequested = null)
 	{
 		ModelId = modelId;
 		SkillId = skillId;
-		IsTrial = isTrial;
+		UpgradeEntranceEnabled = upgradeEntranceEnabled;
+		SystemMode = systemMode;
 		OnCloseRequested = onCloseRequested;
 	}
 }

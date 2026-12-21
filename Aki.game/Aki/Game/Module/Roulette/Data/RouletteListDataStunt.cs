@@ -19,11 +19,38 @@ public class RouletteListDataStunt : RouletteListDataBase
 
 	public override List<int> GetRouletteIdList()
 	{
-		if (GetRouletteIdListDelegate == null)
+		if (GetRouletteIdListDelegate != null)
 		{
-			return MechaSystemModel.Instance.GetEquippedMechaFreeStuntRouletteIdList();
+			return GetRouletteIdListDelegate();
 		}
-		return GetRouletteIdListDelegate();
+		EntityHandle playerMecha = CharacterUtils.GetPlayerMecha();
+		if (playerMecha != null && playerMecha.Valid)
+		{
+			WorldEntity? entity = playerMecha.Entity;
+			CreatureDataComponent creatureDataComponent = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
+			if (creatureDataComponent != null)
+			{
+				int roleId = creatureDataComponent.GetRoleId();
+				MechaBaseData mechaDataByEntityRoleId = MechaSystemModel.Instance.GetMechaDataByEntityRoleId(roleId);
+				if (mechaDataByEntityRoleId != null)
+				{
+					return mechaDataByEntityRoleId.GetStuntData().GetRouletteIdList();
+				}
+			}
+		}
+		int num = 4;
+		List<int> list = new List<int>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<int> span = CollectionsMarshal.AsSpan(list);
+		int num2 = 0;
+		span[num2] = 0;
+		num2++;
+		span[num2] = 0;
+		num2++;
+		span[num2] = 0;
+		num2++;
+		span[num2] = 0;
+		return list;
 	}
 
 	public override int GetExtraItemId()

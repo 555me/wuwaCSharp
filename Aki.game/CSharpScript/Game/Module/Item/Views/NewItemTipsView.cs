@@ -45,15 +45,15 @@ public class NewItemTipsView : UiTickViewBase
 
 		private void MoveNext()
 		{
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			NewItemTipsView newItemTipsView = _003C_003E4__this;
 			try
@@ -63,7 +63,8 @@ public class NewItemTipsView : UiTickViewBase
 				{
 					newItemTipsView.GridItem = new SmallItemGrid
 					{
-						SkipDestroyActor = true
+						SkipDestroyActor = true,
+						DestroyComponentsOnClear = true
 					};
 					UniTask val = newItemTipsView.GridItem.CreateThenShowByActorAsync(((UActorComponent)newItemTipsView.GetItem(2)).GetOwner());
 					val2 = val.GetAwaiter();
@@ -322,6 +323,123 @@ public class NewItemTipsView : UiTickViewBase
 		}
 	}
 
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__14 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public NewItemTipsView _003C_003E4__this;
+
+		private Awaiter<bool> _003C_003Eu__1;
+
+		private Awaiter _003C_003Eu__2;
+
+		private void MoveNext()
+		{
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			NewItemTipsView newItemTipsView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				Awaiter<bool> val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00e6;
+					}
+					if (newItemTipsView.GridItem == null)
+					{
+						goto IL_008e;
+					}
+					SmallItemGrid gridItem = newItemTipsView.GridItem;
+					newItemTipsView.GridItem = null;
+					val2 = gridItem.CloseMeAsync().GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__14>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+				goto IL_008e;
+				IL_00e6:
+				val.GetResult();
+				goto end_IL_000e;
+				IL_008e:
+				UniTask val3 = ((UiViewBase)newItemTipsView).OnDestroyAsyncImplementImplement();
+				val = val3.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 1);
+					_003C_003Eu__2 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__14>(ref val, ref this);
+					return;
+				}
+				goto IL_00e6;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
 	protected SmallItemGrid? GridItem;
 
 	private LevelSequencePlayer? LevelSequencePlayer;
@@ -478,11 +596,31 @@ public class NewItemTipsView : UiTickViewBase
 			LevelSequencePlayer.Clear();
 			LevelSequencePlayer = null;
 		}
+		ItemModel.Instance.LastCloseTimeStamp = TimeUtil.Instance.GetServerTimeStamp();
+	}
+
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__14))]
+	protected override UniTask OnDestroyAsyncImplementImplement()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnDestroyAsyncImplementImplement_003Ed__14 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__14>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnDestroyAsyncImplementImplementCompatible()
+	{
 		if (GridItem != null)
 		{
-			GridItem.Destroy();
+			SmallItemGrid? gridItem = GridItem;
 			GridItem = null;
+			gridItem.DestroyCompatible();
 		}
-		ItemModel.Instance.LastCloseTimeStamp = TimeUtil.Instance.GetServerTimeStamp();
+		base.OnDestroyAsyncImplementImplementCompatible();
 	}
 }

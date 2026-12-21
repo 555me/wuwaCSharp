@@ -47,6 +47,9 @@ public class CameraController : ControllerBase
 	private static readonly (string Cvar, string SplitScreenValue)[] SeparateCameraDisabledCvars;
 
 	[StaticVariableRuleIgnore]
+	private static readonly (string Cvar, string SplitScreenValue)[] SeparateCameraDisabledCvarsMobileOnly;
+
+	[StaticVariableRuleIgnore]
 	private static readonly (string Cvar, string SplitScreenValue)[] SeparateCameraAnimationCvars;
 
 	[StaticVariableRuleIgnore]
@@ -171,21 +174,36 @@ public class CameraController : ControllerBase
 
 	private void CacheAndDisableFrameGenCvars()
 	{
-		if (CachedFrameGenCvarValues.Count <= 0)
+		if (CachedFrameGenCvarValues.Count > 0)
 		{
-			(string, string)[] separateCameraDisabledCvars = SeparateCameraDisabledCvars;
+			return;
+		}
+		(string, string)[] separateCameraDisabledCvars = SeparateCameraDisabledCvars;
+		for (int i = 0; i < separateCameraDisabledCvars.Length; i++)
+		{
+			(string, string) tuple = separateCameraDisabledCvars[i];
+			string item = tuple.Item1;
+			string item2 = tuple.Item2;
+			string text = UKismetSystemLibrary.GetConsoleVariableFloatValue(item).ToString("0.######", CultureInfo.InvariantCulture);
+			CachedFrameGenCvarValues[item] = text;
+			Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]缓存帧生成CVar", new ReadOnlySpan<(string, object)>((item, (object)text)));
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_String(item, item2);
+		}
+		if (Info.Instance.IsMobilePlatform())
+		{
+			separateCameraDisabledCvars = SeparateCameraDisabledCvarsMobileOnly;
 			for (int i = 0; i < separateCameraDisabledCvars.Length; i++)
 			{
-				(string, string) tuple = separateCameraDisabledCvars[i];
-				string item = tuple.Item1;
-				string item2 = tuple.Item2;
-				string text = UKismetSystemLibrary.GetConsoleVariableFloatValue(item).ToString("0.######", CultureInfo.InvariantCulture);
-				CachedFrameGenCvarValues[item] = text;
-				Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]缓存帧生成CVar", new ReadOnlySpan<(string, object)>((item, (object)text)));
-				UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_String(item, item2);
+				(string, string) tuple2 = separateCameraDisabledCvars[i];
+				string item3 = tuple2.Item1;
+				string item4 = tuple2.Item2;
+				string text2 = UKismetSystemLibrary.GetConsoleVariableFloatValue(item3).ToString("0.######", CultureInfo.InvariantCulture);
+				CachedFrameGenCvarValues[item3] = text2;
+				Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]缓存帧生成CVar", new ReadOnlySpan<(string, object)>((item3, (object)text2)));
+				UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_String(item3, item4);
 			}
-			GameSettingsDeviceRender.Instance.TemporaryDisableDLSSG("Separate_Camera");
 		}
+		GameSettingsDeviceRender.Instance.TemporaryDisableDLSSG("Separate_Camera");
 	}
 
 	private void RestoreFrameGenCvars()
@@ -1746,10 +1764,10 @@ public class CameraController : ControllerBase
 
 	static CameraController()
 	{
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Expected Obj, but got Unknown
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019f: Expected Obj, but got Unknown
 		ConstrainAspectRatioGameplayTag = GameplayTagDefine.EGameplayTagId["关卡.副本.跑酷副本.调节长宽比专用"];
-		SeparateCameraDisabledCvars = new (string, string)[7]
+		SeparateCameraDisabledCvars = new (string, string)[8]
 		{
 			("r.Streamline.DLSSG.Enable", "0"),
 			("r.FidelityFX.FSR.PrimaryUpscale", "0"),
@@ -1757,8 +1775,10 @@ public class CameraController : ControllerBase
 			("r.FidelityFX.FI.Enabled", "0"),
 			("r.Xess.Enabled", "0"),
 			("r.XeFG.Enabled", "0"),
-			("r.VolumetricCloud.MinMaxDepth", "0")
+			("r.VolumetricCloud.MinMaxDepth", "0"),
+			("r.AmbientOcclusion.HalfRes", "0")
 		};
+		SeparateCameraDisabledCvarsMobileOnly = new (string, string)[1] { ("r.DefaultFeature.AntiAliasing", "0") };
 		SeparateCameraAnimationCvars = new (string, string)[7]
 		{
 			("r.NGX.DLSS.Enable", "0"),

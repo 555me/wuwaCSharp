@@ -54,6 +54,7 @@ public class TsUiBlur : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 		}
 	}
 
+	[Obsolete("已废弃，请改用OverrideItem，UUIItem可以用GetOwner()")]
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe UUIItem? ApplyItem
 	{
@@ -67,21 +68,25 @@ public class TsUiBlur : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 		}
 	}
 
-	private UUIItem GetUiBlurComponent()
+	[Obsolete]
+	private UUIItem? GetUiBlurComponent()
 	{
 		if (OverrideItem != null)
 		{
 			USceneComponent rootComponent = OverrideItem.RootComponent;
-			return (UUIItem)(object)((rootComponent is UUIItem) ? rootComponent : null);
+			return (UUIItem?)(object)((rootComponent is UUIItem) ? rootComponent : null);
 		}
 		return ApplyItem;
 	}
 
+	[Obsolete]
 	private void SetGlobalBlurUiItem()
 	{
 		if (ApplyItem != null)
 		{
-			ULGUIBPLibrary.SetGlobalBlurUIItem(GetUiBlurComponent(), UObjectGlobals.GetWorld((UObject)(object)ApplyItem));
+			UUIItem? uiBlurComponent = GetUiBlurComponent();
+			UUIItem? applyItem = ApplyItem;
+			ULGUIBPLibrary.SetGlobalBlurUIItem(uiBlurComponent, (applyItem != null) ? UObjectGlobals.GetWorld((UObject)(object)applyItem) : null);
 		}
 	}
 
@@ -90,6 +95,7 @@ public class TsUiBlur : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 		ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance));
 	}
 
+	[Obsolete("已废弃，请改为直接赋值EnableUiBlur然后调用所属UiViewBase的RefreshUiBlurBehaviour()")]
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public unsafe virtual void SetEnableUiBlur(bool value)
 	{
@@ -111,6 +117,7 @@ public class TsUiBlur : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(num), (void*)ptr, 1);
 	}
 
+	[Obsolete]
 	protected void SetEnableUiBlur_Implementation(bool value)
 	{
 		EnableUiBlur = value;

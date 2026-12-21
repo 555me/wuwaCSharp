@@ -658,21 +658,26 @@ public class CharacterManipulateInteractComponent : EntityComponent, IStaticVari
 
 	public void SpawnEffect()
 	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
 		SceneItemExploreInteractComponent? selectedTargetInternal = SelectedTargetInternal;
-		Nullable val = ((selectedTargetInternal != null) ? ((EntityComponent)selectedTargetInternal).Entity.GetComponent<BaseActorComponent>() : null)?.ActorTransform;
+		if (selectedTargetInternal == null || !((EntityComponent)selectedTargetInternal).Valid)
+		{
+			return;
+		}
+		Entity entity = ((EntityComponent)SelectedTargetInternal).Entity;
+		Nullable val = ((entity != null) ? entity.GetComponent<BaseActorComponent>() : null)?.ActorTransform;
 		if (val.HasValue)
 		{
 			FTransformDouble valueOrDefault = val.GetValueOrDefault();
@@ -691,22 +696,25 @@ public class CharacterManipulateInteractComponent : EntityComponent, IStaticVari
 
 	public void RequestInteractAction()
 	{
-		long? num = SelectedTargetInternal?.CreatureDataId;
-		if (!num.HasValue)
+		SceneItemExploreInteractComponent? selectedTargetInternal = SelectedTargetInternal;
+		if (selectedTargetInternal == null || !((EntityComponent)selectedTargetInternal).Valid)
 		{
+			SelectedTargetInternal = null;
 			return;
 		}
-		List<ActionInfo> list = SelectedTargetInternal?.InteractActions;
-		if (list == null || list.Count <= 0)
+		long creatureDataId = SelectedTargetInternal.CreatureDataId;
+		List<ActionInfo> interactActions = SelectedTargetInternal.InteractActions;
+		if (interactActions == null || interactActions.Count <= 0)
 		{
 			Log instance = Log.Instance;
-			SceneItemExploreInteractComponent? selectedTargetInternal = SelectedTargetInternal;
-			(string, object) reference = ("PbDataId", (selectedTargetInternal == null) ? ((int?)null) : ((EntityComponent)selectedTargetInternal).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
+			Entity entity = ((EntityComponent)SelectedTargetInternal).Entity;
+			(string, object) reference = ("PbDataId", (entity == null) ? ((int?)null) : entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 			instance.Warn((ELogModule)76, (ELogAuthor)32, "[CharacterManipulateInteractComponent]请求执行的行为组为空", new ReadOnlySpan<(string, object)>(in reference));
+			SelectedTargetInternal = null;
 			return;
 		}
 		ExploreSkillActionRequest val = ExploreSkillActionRequest.Create();
-		val.EntityId = num.Value;
+		val.EntityId = creatureDataId;
 		Net.Instance.Call((ERequestMessageId)20712, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)

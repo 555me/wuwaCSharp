@@ -424,7 +424,7 @@ public class SpecialItemController : UiControllerBase
 		}
 		if (!IsSpecialItemCanShowOrEquipInRoulette(configId, rouletteType))
 		{
-			Log.Instance.Error((ELogModule)54, (ELogAuthor)121, $"该特殊道具（id = {configId}）不可装备在该类型的轮盘上（type = {rouletteType}）", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)54, (ELogAuthor)121, $"该特殊道具（id = {configId}）不可装备在该类型的轮盘上（type = {rouletteType}）", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (SpecialItemModel.Instance.GetEquipSpecialItemId() != configId)

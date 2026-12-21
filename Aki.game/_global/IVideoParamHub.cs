@@ -25,6 +25,8 @@ public interface IVideoParamHub
 
 	SetBlendAnim? Mp4BlendAnim { get; set; }
 
+	IPlayMovieEndFadeInScreen? EndFadeInScreen { get; set; }
+
 	bool? SeamlessEndOnTick { get; set; }
 
 	EVideoSkipType SkipType { get; set; }

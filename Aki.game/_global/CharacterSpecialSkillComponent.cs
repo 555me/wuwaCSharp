@@ -31,7 +31,9 @@ public class CharacterSpecialSkillComponent : EntityComponent
 		[650000084] = typeof(SpecialSkillShachong),
 		[1308] = typeof(SpecialSkillRebecca),
 		[1512] = typeof(SpecialSkillLili),
-		[1311] = typeof(SpecialSkillXinyuehu)
+		[1311] = typeof(SpecialSkillXinyuehu),
+		[607750005] = typeof(SpecialSkillShaduolisi),
+		[607750006] = typeof(SpecialSkillShaduolisi)
 	};
 
 	[StaticVariableRuleIgnore]

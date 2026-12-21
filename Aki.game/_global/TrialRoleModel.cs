@@ -8,6 +8,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.GenericPrompt;
 using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.NewWorld.Character.Role.Mecha.Utils;
 using CSharpScript.Game.ServerStorage;
 using CSharpScript.Game.ServerStorage.Container;
 using CSharpScript.Game.Ui;
@@ -231,7 +232,7 @@ public class TrialRoleModel : ModelBase
 			instance.ShowTipsById(ForbiddenStatTips);
 			return false;
 		}
-		if (InstanceDungeonEntranceController.Instance.CheckInstanceShieldView(EUiViewName.Formation2DView))
+		if (InstanceDungeonEntranceController.Instance.CheckInstanceShieldView(EUiViewName.Formation2DView) || InstanceDungeonEntranceController.Instance.CheckInstanceShieldView(EUiViewName.Formation3DView))
 		{
 			instance.ShowTipsById(ForbiddenStatTips);
 			return false;
@@ -271,6 +272,11 @@ public class TrialRoleModel : ModelBase
 			instance.ShowTipsById(ForbiddenStatTips);
 			return false;
 		}
+		if (MechaFunctionUtils.CurrentIsOnMecha())
+		{
+			instance.ShowTipsById(ForbiddenStatTips);
+			return false;
+		}
 		if (RoleController.Instance.IsInRoleTrial())
 		{
 			instance.ShowTipsById(ForbiddenStatTips);
@@ -278,6 +284,11 @@ public class TrialRoleModel : ModelBase
 			return false;
 		}
 		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]))
+		{
+			instance.ShowTipsById(ForbiddenStatTips);
+			return false;
+		}
+		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.水下战斗区域开启.处于区域内部"]))
 		{
 			instance.ShowTipsById(ForbiddenStatTips);
 			return false;

@@ -29,7 +29,7 @@ public class ABP_BaseRole_Gameplay_Motor_C : UKuroAnimInstance, IUnrealUObject, 
 		public float DeltaTime;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	[StructLayout(LayoutKind.Explicit, Size = 696)]
 	protected ref struct __SetVehicle_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -205,8 +205,8 @@ public class ABP_BaseRole_Gameplay_Motor_C : UKuroAnimInstance, IUnrealUObject, 
 	[SkipLocalsInit]
 	public unsafe virtual void SetVehicle(int entityId)
 	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		__SetVehicle_FunctionParams* ptr = (__SetVehicle_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		__SetVehicle_FunctionParams* ptr = (__SetVehicle_FunctionParams*)(((long)stackalloc byte[711] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__SetVehicle_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->entityId = entityId;
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __SetVehicle_NativeFunctionPtr, (void*)ptr);

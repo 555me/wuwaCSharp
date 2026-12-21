@@ -455,7 +455,11 @@ public class DangoBrawlChooseCardView : UiViewBase
 
 	private void SetUiBlurEnabled(bool enabled)
 	{
-		UiBlur?.SetEnableUiBlur(enabled);
+		if (UiBlur != null)
+		{
+			UiBlur.EnableUiBlur = enabled;
+			RefreshUiBlurBehaviour();
+		}
 	}
 
 	private void OnClickCard(int index)

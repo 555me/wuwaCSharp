@@ -43,6 +43,11 @@ public class MechaTrialData : MechaBaseData
 		return valueOrDefault.BindToTrialRole;
 	}
 
+	public override int GetMechaId()
+	{
+		return TrialId;
+	}
+
 	public void RefreshFromConfig()
 	{
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)

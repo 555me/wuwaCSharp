@@ -34,7 +34,7 @@ public class SequenceController : ControllerWithAssistantBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckSwitchSubLevelWithTimeout_003Ed__43 : IAsyncStateMachine
+	private struct _003CCheckSwitchSubLevelWithTimeout_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -115,7 +115,7 @@ public class SequenceController : ControllerWithAssistantBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCheckSwitchSubLevelWithTimeout_003Ed__43>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCheckSwitchSubLevelWithTimeout_003Ed__45>(ref val, ref this);
 							return;
 						}
 						goto IL_0117;
@@ -126,7 +126,7 @@ public class SequenceController : ControllerWithAssistantBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckSwitchSubLevelWithTimeout_003Ed__43>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckSwitchSubLevelWithTimeout_003Ed__45>(ref val2, ref this);
 						return;
 					}
 					goto IL_01af;
@@ -179,7 +179,7 @@ public class SequenceController : ControllerWithAssistantBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitSubLevelThenContinue_003Ed__42 : IAsyncStateMachine
+	private struct _003CWaitSubLevelThenContinue_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -227,7 +227,7 @@ public class SequenceController : ControllerWithAssistantBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitSubLevelThenContinue_003Ed__42>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitSubLevelThenContinue_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_00a3;
@@ -295,6 +295,8 @@ public class SequenceController : ControllerWithAssistantBase
 
 	private TimerHandle? DelayPlayTimerHandle;
 
+	private readonly PlotBlendOutKuroFI BlendOutKuroFI = new PlotBlendOutKuroFI();
+
 	public bool GmForceCollectExtraTexture;
 
 	private static SequenceController? _Instance;
@@ -330,6 +332,7 @@ public class SequenceController : ControllerWithAssistantBase
 
 	protected override bool OnClear()
 	{
+		BlendOutKuroFI.Release();
 		PlotController.Instance.RemoveAfterTick(PostPhysicsAfterTickId);
 		LastPostPhysicsFrame = -1L;
 		ClearDelayPlayTimer();
@@ -341,6 +344,12 @@ public class SequenceController : ControllerWithAssistantBase
 		}
 		Model = null;
 		return base.OnClear();
+	}
+
+	protected override bool OnLeaveLevel()
+	{
+		BlendOutKuroFI.Release();
+		return ((ControllerBase)this).OnLeaveLevel();
 	}
 
 	private void OnPostPhysicsTick(float delta)
@@ -359,7 +368,8 @@ public class SequenceController : ControllerWithAssistantBase
 
 	protected override void OnTick(float delta)
 	{
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		BlendOutKuroFI.Update();
 		if (Model.PlayOptions != null)
 		{
 			CameraAssistant.UpdateFollowSequencePlayerCameraAnchor();
@@ -381,7 +391,7 @@ public class SequenceController : ControllerWithAssistantBase
 				if (actorAssistant != null && actorAssistant.ShouldDelayEndSwitchPose())
 				{
 					Model.BeginSwitchFrame = 1f;
-					goto IL_012c;
+					goto IL_0137;
 				}
 			}
 			if (Model.BeginSwitchFrame == 0f)
@@ -399,8 +409,8 @@ public class SequenceController : ControllerWithAssistantBase
 				}
 			}
 		}
-		goto IL_012c;
-		IL_012c:
+		goto IL_0137;
+		IL_0137:
 		FlushDialogueState();
 		RenderAssistant.TickPreStream();
 		if (CheckRenderDataPromise != null)
@@ -782,50 +792,52 @@ public class SequenceController : ControllerWithAssistantBase
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitSubLevelThenContinue_003Ed__42))]
+	[AsyncStateMachine(typeof(_003CWaitSubLevelThenContinue_003Ed__44))]
 	private UniTask WaitSubLevelThenContinue(Action<bool> callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitSubLevelThenContinue_003Ed__42 obj = default;
+		_003CWaitSubLevelThenContinue_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitSubLevelThenContinue_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitSubLevelThenContinue_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckSwitchSubLevelWithTimeout_003Ed__43))]
+	[AsyncStateMachine(typeof(_003CCheckSwitchSubLevelWithTimeout_003Ed__45))]
 	private UniTask CheckSwitchSubLevelWithTimeout()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckSwitchSubLevelWithTimeout_003Ed__43 obj = default;
+		_003CCheckSwitchSubLevelWithTimeout_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckSwitchSubLevelWithTimeout_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckSwitchSubLevelWithTimeout_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	private void StopPlay(Action<bool> callback)
 	{
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 		Model.State = ESequenceState.Stopping;
 		FunctionAssistant.AllStop();
+		BlendOutKuroFI.TryBegin(Model);
 		RenderAssistant.AllStop();
 		FlowAssistant.AllStop();
 		UiAssistant.AllStop();
 		UniTask<bool> val = ActorAssistant.AllStopPromise();
 		UniTask<bool> val2 = CameraAssistant.AllStopPromise();
 		CameraAssistant.AllStop();
+		BlendOutKuroFI.Update();
 		UniTaskExtensions.ContinueWith<(bool, bool)>(UniTask.WhenAll<bool, bool>(val, val2), (Action<(bool, bool)>)(((bool, bool) result) =>
 		{
 			if (!result.Item1)

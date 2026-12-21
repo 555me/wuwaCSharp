@@ -1,4 +1,5 @@
 using System;
+using UnrealEngine;
 
 public class MechaWaterComponent : EntityComponent
 {
@@ -6,21 +7,38 @@ public class MechaWaterComponent : EntityComponent
 
 	private const float LEAVE_WATER_DEPTH = 0.6f;
 
+	private const float MAX_LIFT_DISTANCE = 300f;
+
+	private const float LIFT_SPEED = 300f;
+
+	private const float MIN_LIFT_TIME = 100f;
+
 	private CharacterActorComponent? ActorComp;
+
+	private CharacterAnimationComponent? AnimComp;
 
 	private BaseTagComponent? TagComp;
 
 	public static readonly int WaterTagId = GameplayTagDefine.EGameplayTagId["角色.机甲通用.状态.水中"];
 
+	private static readonly int AllowDivingTagId = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.准用潜水"];
+
+	private static readonly int DisableDivingTagId = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.禁用潜水"];
+
+	private static readonly int NeverEnterWaterTagId = GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不会入水"];
+
 	private bool InWaterInternal;
+
+	private bool BlockWater;
 
 	private bool IsWaterStateActive;
 
 	private bool IsRefreshingUnderwaterState;
 
-	public override Type[] Dependencies => new Type[2]
+	public override Type[] Dependencies => new Type[3]
 	{
 		typeof(CharacterActorComponent),
+		typeof(CharacterAnimationComponent),
 		typeof(BaseTagComponent)
 	};
 
@@ -72,16 +90,26 @@ public class MechaWaterComponent : EntityComponent
 	protected override bool OnStart()
 	{
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<CharacterActorComponent>();
+		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
 		TagComp = ((EntityComponent)this).Entity.GetComponent<BaseTagComponent>();
 		CharacterActorComponent? actorComp = ActorComp;
 		if (actorComp != null && ((EntityComponent)actorComp).Valid)
 		{
-			BaseTagComponent? tagComp = TagComp;
-			if (tagComp != null && ((EntityComponent)tagComp).Valid)
+			CharacterAnimationComponent? animComp = AnimComp;
+			if (animComp != null && ((EntityComponent)animComp).Valid)
 			{
-				InWaterInternal = false;
-				IsWaterStateActive = true;
-				return true;
+				BaseTagComponent? tagComp = TagComp;
+				if (tagComp != null && ((EntityComponent)tagComp).Valid)
+				{
+					InWaterInternal = false;
+					BlockWater = false;
+					TagComp.AddTagAddOrRemoveListener(AllowDivingTagId, OnWaterCollisionTagChanged);
+					TagComp.AddTagAddOrRemoveListener(DisableDivingTagId, OnWaterCollisionTagChanged);
+					TagComp.AddTagAddOrRemoveListener(NeverEnterWaterTagId, OnWaterCollisionTagChanged);
+					RefreshWaterCollision();
+					IsWaterStateActive = true;
+					return true;
+				}
 			}
 		}
 		return false;
@@ -89,10 +117,25 @@ public class MechaWaterComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		IsWaterStateActive = false;
 		IsRefreshingUnderwaterState = false;
+		TagComp?.RemoveTagAddOrRemoveListener(AllowDivingTagId, OnWaterCollisionTagChanged);
+		TagComp?.RemoveTagAddOrRemoveListener(DisableDivingTagId, OnWaterCollisionTagChanged);
+		TagComp?.RemoveTagAddOrRemoveListener(NeverEnterWaterTagId, OnWaterCollisionTagChanged);
+		CharacterActorComponent? actorComp = ActorComp;
+		if (actorComp != null)
+		{
+			UCapsuleComponent capsuleComponent = ((ACharacter)actorComp.Actor).CapsuleComponent;
+			if (capsuleComponent != null)
+			{
+				((UPrimitiveComponent)capsuleComponent).SetCollisionResponseToChannel(KuroCollisionChannel.KuroWater, (ECollisionResponse)0);
+			}
+		}
 		InWater = false;
+		BlockWater = false;
 		ActorComp = null;
+		AnimComp = null;
 		TagComp = null;
 		return true;
 	}
@@ -100,6 +143,57 @@ public class MechaWaterComponent : EntityComponent
 	protected override void OnTick(float delta)
 	{
 		InWater = CheckInWater();
+	}
+
+	private void OnWaterCollisionTagChanged(int tagId, bool tagExist)
+	{
+		RefreshWaterCollision();
+	}
+
+	private void RefreshWaterCollision()
+	{
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		CharacterActorComponent? actorComp = ActorComp;
+		if (actorComp == null || !((EntityComponent)actorComp).Valid)
+		{
+			return;
+		}
+		BaseTagComponent? tagComp = TagComp;
+		if (tagComp != null && ((EntityComponent)tagComp).Valid)
+		{
+			bool flag = TagComp.HasTag(DisableDivingTagId) || !TagComp.HasTag(AllowDivingTagId) || TagComp.HasTag(NeverEnterWaterTagId);
+			UCapsuleComponent capsuleComponent = ((ACharacter)ActorComp.Actor).CapsuleComponent;
+			if (capsuleComponent != null)
+			{
+				((UPrimitiveComponent)capsuleComponent).SetCollisionResponseToChannel(KuroCollisionChannel.KuroWater, (ECollisionResponse)(flag ? 2 : 0));
+			}
+			bool num = !BlockWater & flag;
+			BlockWater = flag;
+			if (num)
+			{
+				TryLiftAboveWater();
+			}
+		}
+	}
+
+	private void TryLiftAboveWater()
+	{
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		if (WaterUtils.TryGetWaterDepth(ActorComp.FloorLocation.ToUeVector(false), out var waterDepth) && !(waterDepth <= 0f) && !(waterDepth > 300f))
+		{
+			FTransformDouble newTransform = ((AActor)ActorComp.Actor).D_GetTransform();
+			FVectorDouble location = newTransform.GetLocation();
+			location.Z += waterDepth;
+			newTransform.SetLocation(ref location);
+			float timeLength = Math.Max(waterDepth / 300f * 1000f, 100f);
+			AnimComp.SetTransformWithModelBuffer(newTransform, timeLength, null, sweep: false);
+		}
 	}
 
 	private bool CheckInWater()
@@ -177,6 +271,14 @@ public class MechaWaterComponent : EntityComponent
 		{
 			return false;
 		}
+		if (mechaWaterComponent.AnimComp == null)
+		{
+			AnimComp = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AnimComp), "AnimComp"))
+		{
+			return false;
+		}
 		if (mechaWaterComponent.TagComp == null)
 		{
 			TagComp = null;
@@ -186,6 +288,7 @@ public class MechaWaterComponent : EntityComponent
 			return false;
 		}
 		InWaterInternal = mechaWaterComponent.InWaterInternal;
+		BlockWater = mechaWaterComponent.BlockWater;
 		IsWaterStateActive = mechaWaterComponent.IsWaterStateActive;
 		IsRefreshingUnderwaterState = mechaWaterComponent.IsRefreshingUnderwaterState;
 		return true;

@@ -27,6 +27,10 @@ public class PlayMovie : ActionParams
 
 	private bool _Mp4BlendAnimInited;
 
+	private IPlayMovieEndFadeInScreen? _EndFadeInScreenCache;
+
+	private bool _EndFadeInScreenInited;
+
 	public virtual string VideoName => Instance.VideoName;
 
 	public virtual IMovieBackgroundFadeData? BackgroundFade
@@ -145,6 +149,20 @@ public class PlayMovie : ActionParams
 			_Mp4BlendAnimInited = true;
 			_Mp4BlendAnimCache = SetBlendAnim.Create(Instance.Mp4BlendAnim);
 			return _Mp4BlendAnimCache;
+		}
+	}
+
+	public virtual IPlayMovieEndFadeInScreen? EndFadeInScreen
+	{
+		get
+		{
+			if (_EndFadeInScreenInited)
+			{
+				return _EndFadeInScreenCache;
+			}
+			_EndFadeInScreenInited = true;
+			_EndFadeInScreenCache = IPlayMovieEndFadeInScreen.Create(Instance.EndFadeInScreen);
+			return _EndFadeInScreenCache;
 		}
 	}
 

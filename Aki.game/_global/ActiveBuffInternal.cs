@@ -724,6 +724,9 @@ public class ActiveBuffInternal : IActiveBuff, IStaticVariableResetter
 		{
 			return;
 		}
+		int handle = Handle;
+		long? messageId = MessageId;
+		IBuffComponent ownerBuffComponent = GetOwnerBuffComponent();
 		float periodInternal = PeriodInternal;
 		float value = GetRemainPeriod().Value;
 		int num = (int)Math.Floor(1f - value / periodInternal);
@@ -735,11 +738,23 @@ public class ActiveBuffInternal : IActiveBuff, IStaticVariableResetter
 			return;
 		}
 		ResetPeriodTimer(remainingTime);
-		IBuffComponent ownerBuffComponent = GetOwnerBuffComponent();
-		for (int i = 0; i < num; i++)
+		for (int i = 0; i < num && (i <= 0 || (IsPeriodSourceValid(ownerBuffComponent, handle, messageId) && IsActive())); i++)
 		{
 			ownerBuffComponent?.ApplyPeriodExecution(this);
 		}
+	}
+
+	internal bool IsPeriodSourceValid(IBuffComponent? owner, int originalHandle, long? originalMessageId)
+	{
+		if (owner == null || !IsValid())
+		{
+			return false;
+		}
+		if (owner.GetBuffByHandle(originalHandle) != null && Handle == originalHandle)
+		{
+			return MessageId == originalMessageId;
+		}
+		return false;
 	}
 
 	public float? GetRemainPeriod()

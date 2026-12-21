@@ -467,9 +467,9 @@ public class LevelSequencePlayer : IStaticVariableResetter
 			return;
 		}
 		USequencePlayContext sequencePlayContext = GetSequencePlayContext(sequenceName);
-		string displayName = UiItem.GetDisplayName();
+		string tag = $"{UiItem.GetDisplayName()}_{((UnrealUObject)UiItem).ObjectIndex}";
 		CurrentSequenceName = sequenceName;
-		SequenceData value = new SequenceData(sequenceName, blockClick, displayName, stopPromise);
+		SequenceData value = new SequenceData(sequenceName, blockClick, tag, stopPromise);
 		PlayingSequenceNameMap[sequenceName] = value;
 		PlayingInstances.Add(this);
 		if (Banned)

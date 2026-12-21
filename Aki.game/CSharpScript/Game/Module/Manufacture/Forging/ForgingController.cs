@@ -310,7 +310,7 @@ public class ForgingController : UiControllerBase
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
 			ForgeItemResponse val2 = (ForgeItemResponse)msg;
 			if ((int)val2.Code == 0)
 			{

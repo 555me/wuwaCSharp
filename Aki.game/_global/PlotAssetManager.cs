@@ -451,7 +451,7 @@ public class PlotAssetManager
 				QteIdSet.Remove(qteId);
 			}
 		}
-		CommonQteController.Instance.ClearPreloadQteRes();
+		CommonQteController.Instance.ClearPreloadQteRes(valueOrDefault?.QteIds ?? new List<int>());
 		return true;
 	}
 

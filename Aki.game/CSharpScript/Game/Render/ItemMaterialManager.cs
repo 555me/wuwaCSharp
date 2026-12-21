@@ -14,6 +14,10 @@ public class ItemMaterialManager : Singleton
 
 	public Dictionary<int, ItemMaterialActorController> AllActorControllerInfoMap = new Dictionary<int, ItemMaterialActorController>();
 
+	private readonly List<int> ActorControllerHandles = new List<int>();
+
+	private readonly List<int> TempControllersList = new List<int>();
+
 	public Dictionary<int, ItemMaterialSimpleController> AllMaterialSimpleControllers = new Dictionary<int, ItemMaterialSimpleController>();
 
 	public int IndexCountGlobal = -1;
@@ -53,6 +57,8 @@ public class ItemMaterialManager : Singleton
 		IndexCount = -1;
 		AllGlobalControllerInfoMap = new Dictionary<int, ItemMaterialGlobalController>();
 		AllActorControllerInfoMap = new Dictionary<int, ItemMaterialActorController>();
+		ActorControllerHandles.Clear();
+		TempControllersList.Clear();
 		IsInit = true;
 	}
 
@@ -60,7 +66,7 @@ public class ItemMaterialManager : Singleton
 	{
 		RenderStats.Init();
 		float deltaSecond = delta * 0.001f;
-		List<int> list = new List<int>();
+		TempControllersList.Clear();
 		if (!IsInit)
 		{
 			Initialize();
@@ -68,9 +74,9 @@ public class ItemMaterialManager : Singleton
 		int key;
 		if (AllGlobalControllerInfoMap.Count > 0)
 		{
-			foreach (KeyValuePair<int, ItemMaterialGlobalController> item2 in AllGlobalControllerInfoMap)
+			foreach (KeyValuePair<int, ItemMaterialGlobalController> item in AllGlobalControllerInfoMap)
 			{
-				item2.Deconstruct(out key, out var value);
+				item.Deconstruct(out key, out var value);
 				int key2 = key;
 				ItemMaterialGlobalController itemMaterialGlobalController = value;
 				if (itemMaterialGlobalController.IsValid())
@@ -82,40 +88,60 @@ public class ItemMaterialManager : Singleton
 				AllGlobalControllerInfoMap.Remove(key2);
 			}
 		}
-		if (AllActorControllerInfoMap.Count > 0)
+		int count = ActorControllerHandles.Count;
+		if (count > 0)
 		{
-			foreach (KeyValuePair<int, ItemMaterialActorController> item3 in AllActorControllerInfoMap)
+			int num = 0;
+			for (int i = 0; i < count; i++)
 			{
-				item3.Deconstruct(out key, out var value2);
-				int item = key;
-				ItemMaterialActorController itemMaterialActorController = value2;
-				if (itemMaterialActorController.IsValid() && itemMaterialActorController.GetLifeTimeController() != null)
+				int num2 = ActorControllerHandles[i];
+				if (AllActorControllerInfoMap.TryGetValue(num2, out ItemMaterialActorController value2))
 				{
-					itemMaterialActorController.Update(deltaSecond);
+					if (value2.IsValid() && value2.GetLifeTimeController() != null)
+					{
+						value2.Update(deltaSecond);
+						ActorControllerHandles[num++] = num2;
+					}
+					else
+					{
+						TempControllersList.Add(num2);
+					}
+				}
+			}
+			if (num < count)
+			{
+				for (int j = count; j < ActorControllerHandles.Count; j++)
+				{
+					ActorControllerHandles[num++] = ActorControllerHandles[j];
+				}
+				ActorControllerHandles.RemoveRange(num, ActorControllerHandles.Count - num);
+			}
+		}
+		if (TempControllersList.Count > 0)
+		{
+			ItemMaterialDataMap? dataMap = DataMap;
+			bool flag = dataMap != null && ((UnrealObject)dataMap).IsValid();
+			for (int k = 0; k < TempControllersList.Count; k++)
+			{
+				int num3 = TempControllersList[k];
+				if (AllActorControllerInfoMap.Remove(num3, out ItemMaterialActorController value3))
+				{
+					value3.Destroy();
 				}
 				else
 				{
-					list.Add(item);
+					Log.Instance.Error((ELogModule)79, (ELogAuthor)33, "单体交互物材质控制器队列已经没有目标控制器，卸载失败", new ReadOnlySpan<(string, object)>(("handle", (object)num3)));
+				}
+				if (flag)
+				{
+					DataMap.Map.Remove((float)num3);
 				}
 			}
-		}
-		for (int i = 0; i < list.Count; i++)
-		{
-			int num = list[i];
-			if (AllActorControllerInfoMap.Remove(num, out ItemMaterialActorController value3))
-			{
-				value3.Destroy();
-			}
-			else
-			{
-				Log.Instance.Error((ELogModule)79, (ELogAuthor)33, "单体交互物材质控制器队列已经没有目标控制器，卸载失败", new ReadOnlySpan<(string, object)>(("handle", (object)num)));
-			}
-			ItemMaterialDataMap? dataMap = DataMap;
-			if (dataMap == null || !((UnrealObject)dataMap).IsValid())
+			TempControllersList.Clear();
+			if (!flag)
 			{
 				return;
 			}
-			DataMap?.Map.Remove((float)num);
 		}
 		if (AllMaterialSimpleControllers.Count <= 0)
 		{
@@ -154,7 +180,12 @@ public class ItemMaterialManager : Singleton
 		if (!DataMap.Map.TryGetValue((float)indexCount, ref itemMaterialControllerActorData) || !((UnrealObject)itemMaterialControllerActorData).IsValid())
 		{
 			DataMap.Map[(float)indexCount] = materialData;
+			if (AllActorControllerInfoMap.ContainsKey(indexCount))
+			{
+				ActorControllerHandles.Remove(indexCount);
+			}
 			AllActorControllerInfoMap[indexCount] = new ItemMaterialActorController(actor, materialData);
+			ActorControllerHandles.Add(indexCount);
 			return indexCount;
 		}
 		return -1;

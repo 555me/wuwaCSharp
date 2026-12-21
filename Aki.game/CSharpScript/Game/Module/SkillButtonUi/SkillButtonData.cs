@@ -250,7 +250,7 @@ public class SkillButtonData : ISkillButtonData
 	{
 		get
 		{
-			if (SkillIdTagId != 0)
+			if (SkillIdTagId != 0 || SkillIconTagId != 0 || HasFormationIconOverride())
 			{
 				return false;
 			}
@@ -535,9 +535,9 @@ public class SkillButtonData : ISkillButtonData
 		SetExploreSkillChange(isExploreSkillChange: false);
 		RefreshRoleConfig();
 		RefreshDynamicEffect();
+		RefreshSkillTexturePath();
 		RefreshIsEnable();
 		RefreshIsVisible();
-		RefreshSkillTexturePath();
 		if (ConfigRole.HasValue || ConfigCommon.HasValue || ConfigFollower.HasValue)
 		{
 			RefreshFrameSpriteColor();
@@ -2157,7 +2157,8 @@ public class SkillButtonData : ISkillButtonData
 				return;
 			}
 		}
-		if (SkillId != 0)
+		bool flag = IsExploreOverriddenByIconOnly();
+		if (SkillId != 0 && !flag)
 		{
 			foreach (KeyValuePair<int, HashSet<int>> disableSkillIdTagId in DisableSkillIdTagIds)
 			{
@@ -2185,7 +2186,7 @@ public class SkillButtonData : ISkillButtonData
 			DisableReason = 7;
 			return;
 		}
-		if (CharacterSkillCdComponent != null && SkillId != -1)
+		if (CharacterSkillCdComponent != null && SkillId != -1 && !flag)
 		{
 			GroupSkillCdInfo groupSkillCdInfo = GetGroupSkillCdInfo();
 			if (groupSkillCdInfo == null || groupSkillCdInfo.RemainingCount <= 0)
@@ -2917,9 +2918,33 @@ public class SkillButtonData : ISkillButtonData
 		return SkillIdTagId != 0;
 	}
 
+	private bool HasFormationIconOverride()
+	{
+		if (!string.IsNullOrEmpty(FormationData?.SkillIconPath))
+		{
+			if (FormationData.EnableSkillId != 0)
+			{
+				return FormationData.EnableSkillId == SkillId;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private bool IsExploreOverriddenByIconOnly()
+	{
+		int num = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"];
+		if (ActionType == EInputAction.幻象1 && SkillIdTagId == 0 && SkillIconTagId != 0)
+		{
+			return SkillIconTagId != num;
+		}
+		return false;
+	}
+
 	public bool IsVehicleIntegrationSkill()
 	{
-		if (ButtonType == ESkillButtonType.幻象1 && ActionType == EInputAction.幻象1 && (SkillIdTagId == 0 || SkillIdTagId == GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"]))
+		int num = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"];
+		if (ButtonType == ESkillButtonType.幻象1 && ActionType == EInputAction.幻象1 && (SkillIdTagId == 0 || SkillIdTagId == num) && (SkillIconTagId == 0 || SkillIconTagId == num) && !HasFormationIconOverride())
 		{
 			return RouletteModel.Instance.CurrentExploreSkillId == 7013;
 		}

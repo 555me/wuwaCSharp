@@ -56,20 +56,20 @@ public struct MechaModel : IFlatbufferObject
 		}
 	}
 
-	public int OnEnterVoicePoolLength
+	public string ModelSprite
 	{
 		get
 		{
 			int num = __p.__offset(10);
 			if (num == 0)
 			{
-				return 0;
+				return null;
 			}
-			return __p.__vector_len(num);
+			return __p.__string(num + __p.bb_pos);
 		}
 	}
 
-	public int OnDiySuccessVoicePoolLength
+	public int OnEnterVoicePoolLength
 	{
 		get
 		{
@@ -82,7 +82,7 @@ public struct MechaModel : IFlatbufferObject
 		}
 	}
 
-	public int BanDiyPartTypeLength
+	public int OnDiySuccessVoicePoolLength
 	{
 		get
 		{
@@ -95,7 +95,7 @@ public struct MechaModel : IFlatbufferObject
 		}
 	}
 
-	public int BindToRole
+	public int BanDiyPartTypeLength
 	{
 		get
 		{
@@ -104,11 +104,11 @@ public struct MechaModel : IFlatbufferObject
 			{
 				return 0;
 			}
-			return __p.bb.GetInt(num + __p.bb_pos);
+			return __p.__vector_len(num);
 		}
 	}
 
-	public int UiMeshId
+	public int BindToRole
 	{
 		get
 		{
@@ -121,11 +121,24 @@ public struct MechaModel : IFlatbufferObject
 		}
 	}
 
-	public string UiScenePerformanceABP
+	public int UiMeshId
 	{
 		get
 		{
 			int num = __p.__offset(20);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public string UiScenePerformanceABP
+	{
+		get
+		{
+			int num = __p.__offset(22);
 			if (num == 0)
 			{
 				return null;
@@ -138,7 +151,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(22);
+			int num = __p.__offset(24);
 			if (num == 0)
 			{
 				return 0;
@@ -151,7 +164,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(24);
+			int num = __p.__offset(26);
 			if (num == 0)
 			{
 				return 0;
@@ -164,7 +177,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(26);
+			int num = __p.__offset(28);
 			if (num == 0)
 			{
 				return 0;
@@ -177,7 +190,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(28);
+			int num = __p.__offset(30);
 			if (num == 0)
 			{
 				return 0;
@@ -190,7 +203,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(30);
+			int num = __p.__offset(32);
 			if (num == 0)
 			{
 				return 0;
@@ -203,7 +216,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(32);
+			int num = __p.__offset(34);
 			if (num == 0)
 			{
 				return 0;
@@ -216,7 +229,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(34);
+			int num = __p.__offset(36);
 			if (num == 0)
 			{
 				return 0;
@@ -229,7 +242,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(36);
+			int num = __p.__offset(38);
 			if (num == 0)
 			{
 				return null;
@@ -242,7 +255,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(38);
+			int num = __p.__offset(40);
 			if (num == 0)
 			{
 				return 1;
@@ -255,7 +268,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(40);
+			int num = __p.__offset(42);
 			if (num == 0)
 			{
 				return null;
@@ -268,7 +281,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(42);
+			int num = __p.__offset(44);
 			if (num == 0)
 			{
 				return null;
@@ -281,7 +294,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(44);
+			int num = __p.__offset(46);
 			if (num == 0)
 			{
 				return null;
@@ -294,7 +307,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(46);
+			int num = __p.__offset(48);
 			if (num == 0)
 			{
 				return null;
@@ -307,7 +320,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(48);
+			int num = __p.__offset(50);
 			if (num == 0)
 			{
 				return 0;
@@ -320,7 +333,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(50);
+			int num = __p.__offset(52);
 			if (num == 0)
 			{
 				return true;
@@ -333,7 +346,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(52);
+			int num = __p.__offset(54);
 			if (num == 0)
 			{
 				return null;
@@ -346,7 +359,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(54);
+			int num = __p.__offset(56);
 			if (num == 0)
 			{
 				return null;
@@ -359,7 +372,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(56);
+			int num = __p.__offset(58);
 			if (num == 0)
 			{
 				return 0;
@@ -372,7 +385,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(58);
+			int num = __p.__offset(60);
 			if (num == 0)
 			{
 				return null;
@@ -385,7 +398,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(60);
+			int num = __p.__offset(62);
 			if (num == 0)
 			{
 				return null;
@@ -398,7 +411,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(62);
+			int num = __p.__offset(64);
 			if (num == 0)
 			{
 				return null;
@@ -411,7 +424,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(64);
+			int num = __p.__offset(66);
 			if (num == 0)
 			{
 				return null;
@@ -424,7 +437,7 @@ public struct MechaModel : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(66);
+			int num = __p.__offset(68);
 			if (num == 0)
 			{
 				return 0;
@@ -481,17 +494,17 @@ public struct MechaModel : IFlatbufferObject
 		return __p.__vector_as_array<byte>(8) ?? Array.Empty<byte>();
 	}
 
-	public string OnEnterVoicePool(int j)
+	public Span<byte> GetModelSpriteBytes()
 	{
-		int num = __p.__offset(10);
-		if (num == 0)
-		{
-			return null;
-		}
-		return __p.__string(__p.__vector(num) + j * 4);
+		return __p.__vector_as_span<byte>(10, 1);
 	}
 
-	public string OnDiySuccessVoicePool(int j)
+	public byte[] GetModelSpriteArray()
+	{
+		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
+	}
+
+	public string OnEnterVoicePool(int j)
 	{
 		int num = __p.__offset(12);
 		if (num == 0)
@@ -501,9 +514,19 @@ public struct MechaModel : IFlatbufferObject
 		return __p.__string(__p.__vector(num) + j * 4);
 	}
 
-	public int BanDiyPartType(int j)
+	public string OnDiySuccessVoicePool(int j)
 	{
 		int num = __p.__offset(14);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
+	public int BanDiyPartType(int j)
+	{
+		int num = __p.__offset(16);
 		if (num == 0)
 		{
 			return 0;
@@ -513,35 +536,25 @@ public struct MechaModel : IFlatbufferObject
 
 	public Span<int> GetBanDiyPartTypeBytes()
 	{
-		return __p.__vector_as_span<int>(14, 4);
+		return __p.__vector_as_span<int>(16, 4);
 	}
 
 	public int[] GetBanDiyPartTypeArray()
 	{
-		return __p.__vector_as_array<int>(14) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(16) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetUiScenePerformanceABPBytes()
 	{
-		return __p.__vector_as_span<byte>(20, 1);
+		return __p.__vector_as_span<byte>(22, 1);
 	}
 
 	public byte[] GetUiScenePerformanceABPArray()
 	{
-		return __p.__vector_as_array<byte>(20) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
 	}
 
 	public DicIntInt? DefaultPartItem(int j)
-	{
-		int num = __p.__offset(28);
-		if (num == 0)
-		{
-			return null;
-		}
-		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public DicIntInt? PartUiCamera(int j)
 	{
 		int num = __p.__offset(30);
 		if (num == 0)
@@ -551,9 +564,19 @@ public struct MechaModel : IFlatbufferObject
 		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 
+	public DicIntInt? PartUiCamera(int j)
+	{
+		int num = __p.__offset(32);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
 	public DicIntInt? PaintUiCamera(int j)
 	{
-		int num = __p.__offset(34);
+		int num = __p.__offset(36);
 		if (num == 0)
 		{
 			return null;
@@ -563,77 +586,77 @@ public struct MechaModel : IFlatbufferObject
 
 	public Span<byte> GetLevelUpCameraViewNameBytes()
 	{
-		return __p.__vector_as_span<byte>(36, 1);
+		return __p.__vector_as_span<byte>(38, 1);
 	}
 
 	public byte[] GetLevelUpCameraViewNameArray()
 	{
-		return __p.__vector_as_array<byte>(36) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(38) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetIconMiddleBytes()
 	{
-		return __p.__vector_as_span<byte>(40, 1);
+		return __p.__vector_as_span<byte>(42, 1);
 	}
 
 	public byte[] GetIconMiddleArray()
 	{
-		return __p.__vector_as_array<byte>(40) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(42) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetIconSmallBytes()
 	{
-		return __p.__vector_as_span<byte>(42, 1);
+		return __p.__vector_as_span<byte>(44, 1);
 	}
 
 	public byte[] GetIconSmallArray()
 	{
-		return __p.__vector_as_array<byte>(42) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(44) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetTypeDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(44, 1);
+		return __p.__vector_as_span<byte>(46, 1);
 	}
 
 	public byte[] GetTypeDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(44) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(46) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetBgDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(46, 1);
+		return __p.__vector_as_span<byte>(48, 1);
 	}
 
 	public byte[] GetBgDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(46) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(48) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetObtainedShowDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(52, 1);
+		return __p.__vector_as_span<byte>(54, 1);
 	}
 
 	public byte[] GetObtainedShowDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(52) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(54) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetAttributesDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(54, 1);
+		return __p.__vector_as_span<byte>(56, 1);
 	}
 
 	public byte[] GetAttributesDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(54) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(56) ?? Array.Empty<byte>();
 	}
 
 	public int ItemAccess(int j)
 	{
-		int num = __p.__offset(56);
+		int num = __p.__offset(58);
 		if (num == 0)
 		{
 			return 0;
@@ -643,57 +666,57 @@ public struct MechaModel : IFlatbufferObject
 
 	public Span<int> GetItemAccessBytes()
 	{
-		return __p.__vector_as_span<int>(56, 4);
+		return __p.__vector_as_span<int>(58, 4);
 	}
 
 	public int[] GetItemAccessArray()
 	{
-		return __p.__vector_as_array<int>(56) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(58) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetManouevreTraitNameBytes()
 	{
-		return __p.__vector_as_span<byte>(58, 1);
+		return __p.__vector_as_span<byte>(60, 1);
 	}
 
 	public byte[] GetManouevreTraitNameArray()
 	{
-		return __p.__vector_as_array<byte>(58) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(60) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetManouevreTraitDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(60, 1);
+		return __p.__vector_as_span<byte>(62, 1);
 	}
 
 	public byte[] GetManouevreTraitDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(60) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(62) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetManouevreTraitIconBytes()
 	{
-		return __p.__vector_as_span<byte>(62, 1);
+		return __p.__vector_as_span<byte>(64, 1);
 	}
 
 	public byte[] GetManouevreTraitIconArray()
 	{
-		return __p.__vector_as_array<byte>(62) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(64) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetManouevreTraitVideoPathBytes()
 	{
-		return __p.__vector_as_span<byte>(64, 1);
+		return __p.__vector_as_span<byte>(66, 1);
 	}
 
 	public byte[] GetManouevreTraitVideoPathArray()
 	{
-		return __p.__vector_as_array<byte>(64) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(66) ?? Array.Empty<byte>();
 	}
 
 	public int PartEntranceSlots(int j)
 	{
-		int num = __p.__offset(66);
+		int num = __p.__offset(68);
 		if (num == 0)
 		{
 			return 0;
@@ -703,12 +726,12 @@ public struct MechaModel : IFlatbufferObject
 
 	public Span<int> GetPartEntranceSlotsBytes()
 	{
-		return __p.__vector_as_span<int>(66, 4);
+		return __p.__vector_as_span<int>(68, 4);
 	}
 
 	public int[] GetPartEntranceSlotsArray()
 	{
-		return __p.__vector_as_array<int>(66) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(68) ?? Array.Empty<int>();
 	}
 
 	public int[] BanDiyPartType()

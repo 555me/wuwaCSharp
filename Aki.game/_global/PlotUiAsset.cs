@@ -15,7 +15,7 @@ using UnrealEngine;
 public class PlotUiAsset
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass13_0
+	private sealed class _003C_003Ec__DisplayClass14_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CLoadAsync_003Eb__1_003Ed : IAsyncStateMachine
@@ -24,7 +24,7 @@ public class PlotUiAsset
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass13_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass14_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -40,7 +40,7 @@ public class PlotUiAsset
 				//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass13_0 CS_0024_003C_003E8__locals1 = _003C_003E4__this;
+				_003C_003Ec__DisplayClass14_0 CS_0024_003C_003E8__locals1 = _003C_003E4__this;
 				try
 				{
 					Awaiter<bool> val;
@@ -113,7 +113,7 @@ public class PlotUiAsset
 
 			public PlotSubtitleView view;
 
-			public _003C_003Ec__DisplayClass13_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass14_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -129,7 +129,7 @@ public class PlotUiAsset
 				//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass13_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass14_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -267,7 +267,7 @@ public class PlotUiAsset
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadAsync_003Ed__13 : IAsyncStateMachine
+	private struct _003CLoadAsync_003Ed__14 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -275,7 +275,7 @@ public class PlotUiAsset
 
 		public PlotUiAsset _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass13_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass14_0 _003C_003E8__1;
 
 		private PlotAssetExtra _003CextraData_003E5__2;
 
@@ -333,7 +333,7 @@ public class PlotUiAsset
 					num = (_003C_003E1__state = -1);
 					goto IL_0405;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass13_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass14_0();
 				UniTask val4;
 				if (!plotUiAsset.IsPlotUiAssetLoading)
 				{
@@ -425,7 +425,7 @@ public class PlotUiAsset
 								_003C_003E8__1.preloadUi = new List<string>();
 								PlotController.Instance.PlotViewManager.OpenPlotView(eUiViewName.Value, (bool success) =>
 								{
-									_003C_003Ec__DisplayClass13_0 obj2 = _003C_003E8__1;
+									_003C_003Ec__DisplayClass14_0 obj2 = _003C_003E8__1;
 									if (!success)
 									{
 										_003C_003E8__1.promisePlotUi.TrySetResult();
@@ -477,7 +477,7 @@ public class PlotUiAsset
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAsync_003Ed__13>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAsync_003Ed__14>(ref val, ref this);
 									return;
 								}
 								goto IL_0343;
@@ -496,16 +496,16 @@ public class PlotUiAsset
 				{
 					_003Cpromises_003E5__3.Add(UniTask<bool>.op_Implicit(CommonQteController.Instance.PreloadQteRes(_003CextraData_003E5__2.QteIds)));
 				}
-				_003Cpromises_003E5__3.Add(UniTask.Create((Func<UniTask>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass13_0._003C_003CLoadAsync_003Eb__1_003Ed))] () =>
+				_003Cpromises_003E5__3.Add(UniTask.Create((Func<UniTask>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass14_0._003C_003CLoadAsync_003Eb__1_003Ed))] () =>
 				{
 					//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 					//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 					//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-					_003C_003Ec__DisplayClass13_0._003C_003CLoadAsync_003Eb__1_003Ed obj2 = default;
+					_003C_003Ec__DisplayClass14_0._003C_003CLoadAsync_003Eb__1_003Ed obj2 = default;
 					obj2._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 					obj2._003C_003E4__this = _003C_003E8__1;
 					obj2._003C_003E1__state = -1;
-					obj2._003C_003Et__builder.Start<_003C_003Ec__DisplayClass13_0._003C_003CLoadAsync_003Eb__1_003Ed>(ref obj2);
+					obj2._003C_003Et__builder.Start<_003C_003Ec__DisplayClass14_0._003C_003CLoadAsync_003Eb__1_003Ed>(ref obj2);
 					return obj2._003C_003Et__builder.Task;
 				})));
 				val4 = UniTask.WhenAll((IEnumerable<UniTask>)_003Cpromises_003E5__3);
@@ -514,7 +514,7 @@ public class PlotUiAsset
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAsync_003Ed__13>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAsync_003Ed__14>(ref val, ref this);
 					return;
 				}
 				goto IL_0405;
@@ -578,7 +578,7 @@ public class PlotUiAsset
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitForLoadAsync_003Ed__11 : IAsyncStateMachine
+	private struct _003CWaitForLoadAsync_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -619,7 +619,7 @@ public class PlotUiAsset
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForLoadAsync_003Ed__11>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForLoadAsync_003Ed__12>(ref val, ref this);
 						return;
 					}
 					goto IL_007f;
@@ -696,6 +696,11 @@ public class PlotUiAsset
 		return IsPlotUiAssetLoaded;
 	}
 
+	public List<int> GetPreloadQteIds()
+	{
+		return new List<int>(QteIdSet);
+	}
+
 	public bool HasPreloadQte(List<int> qteIds)
 	{
 		foreach (int qteId in qteIds)
@@ -708,17 +713,17 @@ public class PlotUiAsset
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitForLoadAsync_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CWaitForLoadAsync_003Ed__12))]
 	public UniTask WaitForLoadAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitForLoadAsync_003Ed__11 obj = default;
+		_003CWaitForLoadAsync_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitForLoadAsync_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitForLoadAsync_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -729,17 +734,17 @@ public class PlotUiAsset
 		QteIdSet.Clear();
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadAsync_003Ed__13))]
+	[AsyncStateMachine(typeof(_003CLoadAsync_003Ed__14))]
 	public UniTask LoadAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadAsync_003Ed__13 obj = default;
+		_003CLoadAsync_003Ed__14 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadAsync_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadAsync_003Ed__14>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

@@ -304,12 +304,12 @@ public class CommonQteController : ControllerBase
 			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0310: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0451: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0456: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_060d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0612: Unknown result type (might be due to invalid IL or missing references)
+			//IL_061a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
@@ -317,22 +317,22 @@ public class CommonQteController : ControllerBase
 			//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02e8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0413: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0418: Unknown result type (might be due to invalid IL or missing references)
-			//IL_041c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0421: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0573: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0578: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0581: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0436: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0438: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0596: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0598: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0529: Unknown result type (might be due to invalid IL or missing references)
-			//IL_052e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0532: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0474: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0478: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0492: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0494: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0585: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0443: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0217: Unknown result type (might be due to invalid IL or missing references)
 			//IL_021c: Unknown result type (might be due to invalid IL or missing references)
@@ -455,7 +455,7 @@ public class CommonQteController : ControllerBase
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_046d;
+					goto IL_04c9;
 				case 3:
 					{
 						val = _003C_003Eu__3;
@@ -512,12 +512,22 @@ public class CommonQteController : ControllerBase
 							int key2 = current4.Key;
 							string value2 = current4.Value;
 							CommonQteItemBase commonQteItemBase = CommonQteModel.Instance?.CreateCommonQteItem(value2);
-							if (commonQteItemBase != null)
+							if (commonQteItemBase == null)
 							{
-								commonQteItemBase.SetPreloadQte(key2);
-								commonQteController.CommonQteItemMap[key2] = commonQteItemBase;
-								list3.Add(commonQteController.CreateItemSafe(commonQteItemBase, value2));
+								continue;
 							}
+							if (commonQteController.CommonQteItemMap.TryGetValue(key2, out CommonQteItemBase value3))
+							{
+								commonQteController.CommonQteItemMap.Remove(key2);
+								commonQteController.CommonQteItemMapDebug?.Remove(key2);
+								if (!value3.IsDestroyOrDestroying && !value3.WaitToDestroy && !value3.IsPendingDestroy)
+								{
+									value3.Destroy();
+								}
+							}
+							commonQteItemBase.SetPreloadQte(key2);
+							commonQteController.CommonQteItemMap[key2] = commonQteItemBase;
+							list3.Add(commonQteController.CreateItemSafe(commonQteItemBase, value2));
 						}
 					}
 					finally
@@ -536,8 +546,8 @@ public class CommonQteController : ControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadQteRes_003Ed__67>(ref val2, ref this);
 						return;
 					}
-					goto IL_046d;
-					IL_046d:
+					goto IL_04c9;
+					IL_04c9:
 					val2.GetResult();
 					instance2 = Log.Instance;
 					buffer2 = default;
@@ -1077,8 +1087,12 @@ public class CommonQteController : ControllerBase
 					CommonQteModel.Instance?.ClearQteHandleId(value.HandleId);
 				}
 			}
+			ClearQte();
 		}
-		ClearQte();
+		else
+		{
+			ClearQte(Context?.QteId);
+		}
 	}
 
 	public void PauseQte(int handleId)
@@ -1116,7 +1130,7 @@ public class CommonQteController : ControllerBase
 		return IsPreloadingQte;
 	}
 
-	public void ClearQte()
+	public void ClearQte(int? qteId = null)
 	{
 		RemoveFightInputBlock();
 		RemoveExtraEffect();
@@ -1127,7 +1141,17 @@ public class CommonQteController : ControllerBase
 		IsSetQteTimeDilation = false;
 		Context?.Clear();
 		Context = null;
-		ClearPreloadQteRes();
+		object qteIds;
+		if (!qteId.HasValue)
+		{
+			qteIds = null;
+		}
+		else
+		{
+			IReadOnlyList<int> readOnlyList = new _003C_003Ez__ReadOnlySingleElementList<int>(qteId.Value);
+			qteIds = readOnlyList;
+		}
+		ClearPreloadQteRes((IReadOnlyList<int>?)qteIds);
 	}
 
 	private void RemoveExpiredTimer()
@@ -1460,23 +1484,42 @@ public class CommonQteController : ControllerBase
 		return obj._003C_003Et__builder.Task;
 	}
 
-	public void ClearPreloadQteRes()
+	public void ClearPreloadQteRes(IReadOnlyList<int>? qteIds = null)
 	{
 		foreach (KeyValuePair<EUiViewName, CommonQteViewBase> item in CommonQteViewMap)
 		{
 			UiManager.Instance.CloseView(item.Key);
 		}
 		CommonQteViewMap.Clear();
-		foreach (CommonQteItemBase value in CommonQteItemMap.Values)
+		if (qteIds != null)
 		{
-			if (!value.IsDestroyOrDestroying)
+			foreach (int qteId in qteIds)
 			{
-				value.Destroy();
+				if (CommonQteItemMap.TryGetValue(qteId, out CommonQteItemBase value))
+				{
+					if (!value.IsDestroyOrDestroying)
+					{
+						value.Destroy();
+					}
+					CommonQteItemMap.Remove(qteId);
+				}
+				CommonQteModel.Instance.ClearPreloadCache(qteId);
+				CommonQteItemMapDebug?.Remove(qteId);
 			}
 		}
-		CommonQteItemMap.Clear();
-		CommonQteModel.Instance.ClearPreloadCache();
-		CommonQteItemMapDebug?.Clear();
+		else
+		{
+			foreach (CommonQteItemBase value2 in CommonQteItemMap.Values)
+			{
+				if (!value2.IsDestroyOrDestroying)
+				{
+					value2.Destroy();
+				}
+			}
+			CommonQteItemMap.Clear();
+			CommonQteModel.Instance.ClearPreloadCache();
+			CommonQteItemMapDebug?.Clear();
+		}
 		CommonQteViewMapDebug?.Clear();
 	}
 

@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
-using CSharpScript.Core.Extension;
 using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Battle;
@@ -129,7 +128,7 @@ public class MechaSyncLinkBar : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__35 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -180,7 +179,7 @@ public class MechaSyncLinkBar : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val, ref this);
 						return;
 					}
 				}
@@ -198,7 +197,7 @@ public class MechaSyncLinkBar : UiPanelBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__35>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val, ref this);
 					return;
 				}
 				goto IL_00e8;
@@ -267,7 +266,15 @@ public class MechaSyncLinkBar : UiPanelBase
 
 	protected MechaSyncInGameData? Data;
 
+	private readonly HashSet<int> PendingTextureLoadIds = new HashSet<int>();
+
+	private readonly Dictionary<string, UTexture> PreloadedTextures = new Dictionary<string, UTexture>();
+
 	protected UUISprite? RoleSprite;
+
+	private UUISprite? MechaSprite;
+
+	private UUISprite? FilledHeadIconSprite;
 
 	protected BattleUiTweenAnimPlayer? TweenAnimPlayer;
 
@@ -386,17 +393,65 @@ public class MechaSyncLinkBar : UiPanelBase
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__35))]
+	protected override UniTask OnCreateAsync()
+	{
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		HashSet<string> paths = new HashSet<string>();
+		foreach (var value in MechaSyncDefine.LinkLevelBarMap.Values)
+		{
+			AddTextureLoad(value.FrameResKey);
+			AddTextureLoad(value.BarResKey);
+			AddTextureLoad(value.HighLightFrameResKey);
+		}
+		foreach (string value2 in MechaSyncDefine.LinkLevelIconMap.Values)
+		{
+			AddTextureLoad(value2);
+		}
+		return UniTask.CompletedTask;
+		void AddTextureLoad(string resourceKey)
+		{
+			if (!string.IsNullOrEmpty(resourceKey))
+			{
+				string resourcePath = UiResourceConfig.Instance.GetResourcePath(resourceKey);
+				if (!string.IsNullOrEmpty(resourcePath) && paths.Add(resourcePath))
+				{
+					PreloadTexture(resourcePath);
+				}
+			}
+		}
+	}
+
+	private void PreloadTexture(string path)
+	{
+		bool isCompleted = false;
+		int loadId = -1;
+		loadId = ResourceSystem.Instance.LoadAsync<UTexture>(path, (Action<UTexture, string>)((UTexture? texture, string _) =>
+		{
+			isCompleted = true;
+			PendingTextureLoadIds.Remove(loadId);
+			if (!WaitToDestroy && !IsDestroyOrDestroying && texture != null && ((UnrealObject)texture).IsValid())
+			{
+				PreloadedTextures[path] = texture;
+				RefreshLevelTextures(path);
+			}
+		}), (EResourceLoadPriority)101, "Ui.GameplayUi");
+		if (!isCompleted && loadId != -1)
+		{
+			PendingTextureLoadIds.Add(loadId);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__41))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__35 obj = default;
+		_003COnBeforeStartAsync_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -434,6 +489,18 @@ public class MechaSyncLinkBar : UiPanelBase
 		{
 			RoleSprite = GetSprite(20);
 		}
+		MechaSprite = GetSprite(4);
+		UUISprite? roleSprite = RoleSprite;
+		if (roleSprite != null)
+		{
+			roleSprite.SetFillAmount(0f);
+		}
+		UUISprite? mechaSprite = MechaSprite;
+		if (mechaSprite != null)
+		{
+			mechaSprite.SetFillAmount(0f);
+		}
+		FilledHeadIconSprite = null;
 		EventSystem.Instance.Add(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnChangeRole));
 		EventSystem.Instance.Add(EEventName.MechaSyncScoreWindowUpdate, (Delegate)new Action<int, long, long>(OnUpdateScoreWindow));
 		int playerId = CreatureModel.Instance.GetPlayerId();
@@ -444,6 +511,7 @@ public class MechaSyncLinkBar : UiPanelBase
 		OnChangeRole(SceneTeamModel.Instance.GetCurrentEntity, null);
 		UpdateScoreWindowLength(BattleLinkModel.Instance.GetNewLinkId());
 		ScoreWindowFinishTime = ActivityMechaSyncController.Instance.GetScoreWindowEndTime();
+		RefreshHeadIconFill();
 		SetUiActive(visibility: true);
 	}
 
@@ -699,30 +767,49 @@ public class MechaSyncLinkBar : UiPanelBase
 			{
 				item2.SetUIActive(CurrentSyncLevel == 3);
 			}
-			(string, string, string)? valueOrNull = DictionaryExtension.GetValueOrNull<int, (string, string, string)>((IReadOnlyDictionary<int, (string, string, string)>)MechaSyncDefine.LinkLevelBarMap, CurrentSyncLevel);
-			if (valueOrNull.HasValue)
-			{
-				string resourcePath = UiResourceConfig.Instance.GetResourcePath(valueOrNull.Value.Item1);
-				string resourcePath2 = UiResourceConfig.Instance.GetResourcePath(valueOrNull.Value.Item2);
-				string resourcePath3 = UiResourceConfig.Instance.GetResourcePath(valueOrNull.Value.Item3);
-				SetTextureByPath(resourcePath, GetTexture(10));
-				SetTextureByPath(resourcePath, GetTexture(14));
-				SetTextureByPath(resourcePath2, GetTexture(12));
-				SetTextureByPath(resourcePath2, GetTexture(16));
-				SetTextureByPath(resourcePath3, GetTexture(35));
-				SetTextureByPath(resourcePath3, GetTexture(36));
-			}
-			if (MechaSyncDefine.LinkLevelIconMap.ContainsKey(CurrentSyncLevel))
-			{
-				string resourceId = MechaSyncDefine.LinkLevelIconMap[CurrentSyncLevel];
-				string resourcePath4 = UiResourceConfig.Instance.GetResourcePath(resourceId);
-				SetTextureByPath(resourcePath4, GetTexture(2));
-			}
+			RefreshLevelTextures();
 			RefreshLockState();
 			RefreshNiaColor();
 			RefreshRoleScorePercent();
 			RefreshMechaScorePercent();
 			PlayLevelChangeAnim(currentSyncLevel, CurrentSyncLevel);
+		}
+	}
+
+	private void RefreshLevelTextures(string? completedPath = null)
+	{
+		if (MechaSyncDefine.LinkLevelBarMap.TryGetValue(CurrentSyncLevel, out (string, string, string) value))
+		{
+			SetPreloadedTexture(value.Item1, EChildType.TexFrameL, EChildType.TexFrameR);
+			SetPreloadedTexture(value.Item2, EChildType.TexBarL, EChildType.TexBarR);
+			SetPreloadedTexture(value.Item3, EChildType.TexFrameLGlow, EChildType.TexFrameRGlow);
+		}
+		if (MechaSyncDefine.LinkLevelIconMap.TryGetValue(CurrentSyncLevel, out string value2))
+		{
+			SetPreloadedTexture(value2, EChildType.TexLevelIcon);
+		}
+		void SetPreloadedTexture(string resourceKey, EChildType childType, EChildType? otherChildType = null)
+		{
+			if (!string.IsNullOrEmpty(resourceKey))
+			{
+				string resourcePath = UiResourceConfig.Instance.GetResourcePath(resourceKey);
+				if ((completedPath == null || !(resourcePath != completedPath)) && PreloadedTextures.TryGetValue(resourcePath, out UTexture value3) && ((UnrealObject)value3).IsValid())
+				{
+					UUITexture texture = GetTexture((int)childType);
+					if (texture != null && ((UnrealObject)texture).IsValid())
+					{
+						((UUITextureBase)texture).SetTexture(value3);
+					}
+					if (otherChildType.HasValue)
+					{
+						UUITexture texture2 = GetTexture((int)otherChildType.Value);
+						if (texture2 != null && ((UnrealObject)texture2).IsValid())
+						{
+							((UUITextureBase)texture2).SetTexture(value3);
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -773,6 +860,12 @@ public class MechaSyncLinkBar : UiPanelBase
 
 	protected override void OnBeforeDestroy()
 	{
+		foreach (int pendingTextureLoadId in PendingTextureLoadIds)
+		{
+			ResourceSystem.Instance.CancelAsyncLoad(pendingTextureLoadId);
+		}
+		PendingTextureLoadIds.Clear();
+		PreloadedTextures.Clear();
 		Clear();
 	}
 
@@ -806,56 +899,27 @@ public class MechaSyncLinkBar : UiPanelBase
 
 	private void RefreshHeadIconFill()
 	{
-		float fillAmount = 0f;
 		float num = ScoreWindowFinishTime - GetCurrentTime();
-		if (num > 0f && ScoreWindowLength > 0)
+		UUISprite val = ((!(num > 0f) || ScoreWindowLength <= 0) ? null : (CurrentControlType switch
 		{
-			fillAmount = num / (float)ScoreWindowLength * 0.9f + 0.1f;
+			EControlType.Role => RoleSprite, 
+			EControlType.Mecha => MechaSprite, 
+			_ => (UUISprite)null, 
+		}));
+		UUISprite val2 = val;
+		if (FilledHeadIconSprite != val2)
+		{
+			UUISprite? filledHeadIconSprite = FilledHeadIconSprite;
+			if (filledHeadIconSprite != null)
+			{
+				filledHeadIconSprite.SetFillAmount(0f);
+			}
+			FilledHeadIconSprite = val2;
 		}
-		switch (CurrentControlType)
+		if (val2 != null)
 		{
-		case EControlType.Role:
-		{
-			UUISprite? sprite3 = GetSprite(4);
-			if (sprite3 != null)
-			{
-				sprite3.SetFillAmount(0f);
-			}
-			UUISprite? roleSprite3 = RoleSprite;
-			if (roleSprite3 != null)
-			{
-				roleSprite3.SetFillAmount(fillAmount);
-			}
-			break;
-		}
-		case EControlType.Mecha:
-		{
-			UUISprite? sprite2 = GetSprite(4);
-			if (sprite2 != null)
-			{
-				sprite2.SetFillAmount(fillAmount);
-			}
-			UUISprite? roleSprite2 = RoleSprite;
-			if (roleSprite2 != null)
-			{
-				roleSprite2.SetFillAmount(0f);
-			}
-			break;
-		}
-		default:
-		{
-			UUISprite? sprite = GetSprite(4);
-			if (sprite != null)
-			{
-				sprite.SetFillAmount(0f);
-			}
-			UUISprite? roleSprite = RoleSprite;
-			if (roleSprite != null)
-			{
-				roleSprite.SetFillAmount(0f);
-			}
-			break;
-		}
+			float fillAmount = num / (float)ScoreWindowLength * 0.9f + 0.1f;
+			val2.SetFillAmount(fillAmount);
 		}
 	}
 
