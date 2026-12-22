@@ -580,6 +580,11 @@ public class SceneItemGuidePathComponent : EntityComponent, IGuidePathVisibility
 			{
 				((UActorComponent)GuidePathComp).SetComponentTickEnabled(false);
 			}
+			AActor? sureEffectActor = EffectSystem.Instance.GetSureEffectActor(EffectHandle);
+			if (sureEffectActor != null)
+			{
+				sureEffectActor.K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
+			}
 			EffectSystem.Instance.StopEffectById(EffectHandle, "[SceneItemGuidePathComponent.HideEffect]", immediately: false);
 			EffectHandle = 0;
 		}

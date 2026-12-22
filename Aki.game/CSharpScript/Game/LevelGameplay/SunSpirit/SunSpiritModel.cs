@@ -153,7 +153,7 @@ public class SunSpiritModel : ModelBase
 		{
 			return 0;
 		}
-		return (CreatureModel.Instance?.TryGetEntityComponentIntLite(configId, instanceMapConfigId.Value, "SunSpiritCollectComponent", "AreaId")).GetValueOrDefault();
+		return (CreatureModel.Instance?.TryGetSunSpiritAreaId(configId, instanceMapConfigId.Value)).GetValueOrDefault();
 	}
 
 	public SunSpiritCollectComponent? GetSunSpiritConfigByConfigId(int instId, int configId)

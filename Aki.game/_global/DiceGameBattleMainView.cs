@@ -3566,29 +3566,22 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 			bool open2 = UiManager.Instance.IsViewOpen(EUiViewName.DiceGameEmoteView);
 			SetPopupToggle(EComponents.EmoteToggle, open2);
 		}
-		else
+		else if ((viewName == EUiViewName.TutorialPopView || viewName == EUiViewName.TutorialView) && Visible && Info.Instance.IsInGamepad())
 		{
-			if ((!(viewName == EUiViewName.TutorialPopView) && !(viewName == EUiViewName.TutorialView)) || !Visible || !Info.Instance.IsInGamepad())
-			{
-				return;
-			}
 			DiceGameMatchModel currentMatch2 = DiceGameMatchController.Instance.GetCurrentMatch();
 			if (currentMatch2 != null)
 			{
 				RefreshSideDicePanels(currentMatch2);
 			}
 			UiNavigationViewManager.Instance.MarkCalculateCurrentPanelDirty();
-			if (!UiNavigationGlobalData.IsBlockNavigation)
+			UUIItem val = FindPreferredVisibleDieLabel()?.GetNavigationFocusUiItem();
+			if (val == null || !((UnrealObject)val).IsValid())
 			{
-				UUIItem val = FindPreferredVisibleDieLabel()?.GetNavigationFocusUiItem();
-				if (val == null || !((UnrealObject)val).IsValid())
-				{
-					val = SelfSideDicePanel?.GetFirstActiveSlotRootItem();
-				}
-				if (val != null && ((UnrealObject)val).IsValid())
-				{
-					UiNavigationViewManager.Instance.SetNavigationFocusForView(val, checkDirty: true);
-				}
+				val = SelfSideDicePanel?.GetFirstActiveSlotRootItem();
+			}
+			if (val != null && ((UnrealObject)val).IsValid())
+			{
+				UiNavigationViewManager.Instance.SetNavigationFocusForView(val, checkDirty: true);
 			}
 		}
 	}
@@ -5276,7 +5269,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	private void EnsureGamepadDiceFocusIfMissing(bool forceRelocate = false)
 	{
-		if (!Visible || !Info.Instance.IsInGamepad() || UiNavigationGlobalData.IsBlockNavigation)
+		if (!Visible || !Info.Instance.IsInGamepad())
 		{
 			return;
 		}
@@ -5383,7 +5376,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 
 	private void TryAutoFocusFirstTableDie()
 	{
-		if (!Visible || AutoFocusedTableDiceThisSelecting || !Info.Instance.IsInGamepad() || UiNavigationGlobalData.IsBlockNavigation)
+		if (!Visible || AutoFocusedTableDiceThisSelecting || !Info.Instance.IsInGamepad())
 		{
 			return;
 		}
@@ -5545,7 +5538,7 @@ public class DiceGameBattleMainView : UiTickViewBase, IExtraShowCursor, IUiViewC
 				return;
 			}
 			DiceGameMatchModel? currentMatch = DiceGameMatchController.Instance.GetCurrentMatch();
-			if (currentMatch != null && currentMatch.Fsm.DicePhase == DiceGameDicePhase.Selecting && !UiNavigationGlobalData.IsBlockNavigation)
+			if (currentMatch != null && currentMatch.Fsm.DicePhase == DiceGameDicePhase.Selecting)
 			{
 				UUIItem val = FindPreferredVisibleDieLabel()?.GetNavigationFocusUiItem();
 				if (val != null && ((UnrealObject)val).IsValid())

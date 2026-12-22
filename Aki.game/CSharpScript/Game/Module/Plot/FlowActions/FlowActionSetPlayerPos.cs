@@ -9,19 +9,45 @@ namespace CSharpScript.Game.Module.Plot.FlowActions;
 
 public class FlowActionSetPlayerPos : FlowActionServerAction
 {
+	private bool IsRequestFailed;
+
+	private bool IsInterrupted;
+
+	private int RequestSerial;
+
 	protected override void OnExecute()
 	{
-		RequestServerAction(endWhenResponse: false, OnFallback);
+		IsRequestFailed = false;
+		IsInterrupted = false;
+		int serial = ++RequestSerial;
+		RequestServerAction(endWhenResponse: false, (ErrorCode code) =>
+		{
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			if (serial == RequestSerial)
+			{
+				OnFallback(code);
+			}
+		});
 		EventSystem.Instance.Add<TeleportContext>(EEventName.TeleportComplete, OnTeleportComplete);
 	}
 
 	private void OnFallback(ErrorCode code)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Invalid comparison between Unknown and I4
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Invalid comparison between Unknown and I4
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)code != 0)
+		{
+			IsRequestFailed = true;
+		}
 		if ((int)code == 300196)
 		{
 			FlowController.Instance.BackgroundFlow("传送失败结束剧情");
+		}
+		if ((int)code != 0 && IsInterrupted && EventSystem.Instance.Has<TeleportContext>(EEventName.TeleportComplete, OnTeleportComplete))
+		{
+			FinishTeleport();
 		}
 	}
 
@@ -50,20 +76,32 @@ public class FlowActionSetPlayerPos : FlowActionServerAction
 	{
 		if (EventSystem.Instance.Has<TeleportContext>(EEventName.TeleportComplete, OnTeleportComplete))
 		{
-			FinishTeleport();
+			if (!FlowLaunchResCheckHardCodingList.TempSetPlayerPosWaitTeleportComplete.Contains(Context.FormatId))
+			{
+				FinishTeleport();
+			}
+			else if (IsRequestFailed || Context.IsBreakdown)
+			{
+				FinishTeleport();
+			}
+			else
+			{
+				IsInterrupted = true;
+			}
 		}
 	}
 
 	private void FinishTeleport()
 	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0189: Expected Obj, but got Unknown
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0197: Expected Obj, but got Unknown
+		RequestSerial++;
 		PlotModel.Instance.SetTemplatePlayerTransform(new PosAndRot
 		{
 			X = (float?)Global.BaseCharacter.CharacterActorComponent?.ActorLocationProxy.X,

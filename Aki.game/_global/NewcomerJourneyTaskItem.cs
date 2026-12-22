@@ -395,8 +395,8 @@ public class NewcomerJourneyTaskItem : GridProxyAbstract<NewcomerJourneyTaskData
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		if (!AdventureGuideModel.Instance.CheckTargetDungeonTypeCanShow((EDungeonType)jumpParam))
 		{
 			Nullable secondaryGuideDataConf = AdventureGuideConfig.Instance.GetSecondaryGuideDataConf(jumpParam);
@@ -442,8 +442,7 @@ public class NewcomerJourneyTaskItem : GridProxyAbstract<NewcomerJourneyTaskData
 		}
 		else
 		{
-			AdventureGuideViewOpenData openData = AdventureGuideController.Instance.CreateChallengeGuideViewOpenData(jumpParam);
-			AdventureGuideController.Instance.OpenGuideViewWithOpenData(openData);
+			AdventureGuideController.Instance.OpenChallengeGuideView((EDungeonType)jumpParam);
 		}
 	}
 

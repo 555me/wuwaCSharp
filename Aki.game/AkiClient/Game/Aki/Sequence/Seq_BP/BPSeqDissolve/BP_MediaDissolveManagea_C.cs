@@ -53,7 +53,7 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 		public bool IsOpen;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	[StructLayout(LayoutKind.Explicit, Size = 40)]
 	protected ref struct __Play_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -104,6 +104,8 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 	internal static int __PropertyOffset_MainMediaSource;
 
 	internal static int __PropertyOffset_MediaPlayer;
+
+	internal static int __PropertyOffset_BoundMediaPlayer;
 
 	internal static int __PropertyOffset_MediaPlayerTex;
 
@@ -175,6 +177,8 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 
 	private static nint __OpenFailed_NativeFunctionPtr;
 
+	private static nint __UpdateBoundMediaPlayerEvent_NativeFunctionPtr;
+
 	public unsafe UKuroPostProcessComponent? KuroPostProcess
 	{
 		get
@@ -220,6 +224,18 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_MediaPlayer), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public unsafe UMediaPlayer? BoundMediaPlayer
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UMediaPlayer>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_BoundMediaPlayer));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_BoundMediaPlayer), (IUnrealUObject)(object)value);
 		}
 	}
 
@@ -578,7 +594,7 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 	public unsafe virtual void Play(UMediaSource? MediaSource, ref UMediaPlayer? MediaPlayer)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		__Play_FunctionParams* ptr = (__Play_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		__Play_FunctionParams* ptr = (__Play_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__Play_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->MediaSource = ((MediaSource != null) ? ((UnrealObject)MediaSource).NativePtr : IntPtr.Zero);
 		UMediaPlayer? obj = MediaPlayer;
@@ -691,6 +707,12 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 		FString.CopyFrom((void*)(&ptr->FailedUrl), FailedUrl);
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __OpenFailed_NativeFunctionPtr, (void*)ptr);
 		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(__OpenFailed_NativeFunctionPtr), (void*)ptr, 1);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void UpdateBoundMediaPlayerEvent()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __UpdateBoundMediaPlayerEvent_NativeFunctionPtr, (void*)null);
 	}
 
 	protected BP_MediaDissolveManagea_C(nint NativeObjectPtr)

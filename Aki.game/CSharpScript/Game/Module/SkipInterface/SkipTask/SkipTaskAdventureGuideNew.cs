@@ -38,7 +38,7 @@ public class SkipTaskAdventureGuideNew : global::SkipTask
 		{
 			EUiTabViewName? currentGuideTabName = AdventureGuideModel.Instance.CurrentGuideTabName;
 			EUiTabViewName eUiTabViewName2 = eUiTabViewName;
-			if (currentGuideTabName.HasValue && currentGuideTabName.GetValueOrDefault() == eUiTabViewName2 && eUiTabViewName != EUiTabViewName.RoleTeachingView)
+			if (currentGuideTabName.HasValue && currentGuideTabName.GetValueOrDefault() == eUiTabViewName2 && adventureGuideViewOpenData.RoleTeachingTab != ERoleTeachingTab.BasicTraining)
 			{
 				GenericPromptController.Instance.ShowPromptByCode("IsInView");
 				Finish();

@@ -4762,7 +4762,6 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		EDiceGameAssemblyMode mode = Mode;
 		int presetId = PreviewPresetId;
 		bool isNpcReadOnlyDetail = IsNpcReadOnlyDetail;
-		int coreBadgeLevel = ((isNpcReadOnlyDetail && type == EDiceGameAssemblyItemType.Badge && DiceGameConfig.IsCoreBadgeId(id)) ? ResolveReadOnlyCoreBadgeLevel(id) : 0);
 		return new DiceGameAssemblyItemData(type, id, equipped, owned, recommended, draft, (EDiceGameAssemblyItemType itemType, int itemId) =>
 		{
 			if (IsCurrent() && !readOnly)
@@ -4787,7 +4786,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			{
 				HideItemTips(itemType, itemId);
 			}
-		}, readOnly || CanEditDraft(), readOnly, isNpcReadOnlyDetail, copyIndex, disabled, Mode != EDiceGameAssemblyMode.PresetDetail, ActivityId, coreBadgeLevel);
+		}, readOnly || CanEditDraft(), readOnly, isNpcReadOnlyDetail, copyIndex, disabled, Mode != EDiceGameAssemblyMode.PresetDetail, ActivityId);
 		bool IsCurrent()
 		{
 			if (Visible && !IsDestroyOrDestroying && !IsTransitioning && Draft == draft && Mode == mode)

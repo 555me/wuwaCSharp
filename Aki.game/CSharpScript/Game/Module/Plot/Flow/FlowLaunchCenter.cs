@@ -115,7 +115,8 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 			{
 				return true;
 			}
-			if (!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out var value) || value != ELoadResultType.Loading)
+			bool flag = FlowLaunchResCheckHardCodingList.TempWaitPlotUiPreload.Contains(plotInfo.FormatId);
+			if ((!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out var value) || value != ELoadResultType.Loading) && (!flag || !PreloadModelNew.Instance.PlotUiAssetManager.IsLoading(plotInfo.FormatId)))
 			{
 				return !PreloadModelNew.Instance.PlotUiAssetManager.IsHanging(plotInfo.FormatId);
 			}
@@ -185,8 +186,9 @@ public class FlowLaunchCenter : ControllerAssistantBase, IStaticVariableResetter
 		{
 			return true;
 		}
+		bool flag = FlowLaunchResCheckHardCodingList.TempWaitPlotUiPreload.Contains(plotInfo.FormatId);
 		ELoadResultType value;
-		return (!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out value) || value != ELoadResultType.Loading) && !PreloadModelNew.Instance.PlotUiAssetManager.IsHanging(plotInfo.FormatId);
+		return (!PreloadModelNew.Instance.PlotAssetManager.LoadStateMap.TryGetValue(plotInfo.FormatId, out value) || value != ELoadResultType.Loading) && (!flag || !PreloadModelNew.Instance.PlotUiAssetManager.IsLoading(plotInfo.FormatId)) && !PreloadModelNew.Instance.PlotUiAssetManager.IsHanging(plotInfo.FormatId);
 	};
 
 	private readonly Func<float, PlotInfo, bool> OnCheckPlotCaption = (float delta, PlotInfo plotInfo) => !PlotCaptionImageController.Instance.IsInPlotCaption;

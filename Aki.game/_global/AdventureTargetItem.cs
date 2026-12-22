@@ -352,10 +352,10 @@ public class AdventureTargetItem : GridProxyAbstract<AdventureTaskRecord>
 
 	private void ProcessChallengeTabOpen(int jumpParma)
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 		if (!AdventureGuideModel.Instance.CheckTargetDungeonTypeCanShow((EDungeonType)jumpParma))
 		{
 			AdventureGuideConfig instance = AdventureGuideConfig.Instance;
@@ -410,8 +410,7 @@ public class AdventureTargetItem : GridProxyAbstract<AdventureTaskRecord>
 		}
 		else
 		{
-			AdventureGuideViewOpenData openData = AdventureGuideController.Instance.CreateChallengeGuideViewOpenData(jumpParma);
-			AdventureGuideController.Instance.OpenGuideViewWithOpenData(openData);
+			AdventureGuideController.Instance.OpenChallengeGuideView((EDungeonType)jumpParma);
 		}
 	}
 }

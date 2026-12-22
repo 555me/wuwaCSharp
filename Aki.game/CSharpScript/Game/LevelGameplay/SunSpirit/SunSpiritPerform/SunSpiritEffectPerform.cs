@@ -247,6 +247,11 @@ public class SunSpiritEffectPerform : SunSpiritBasePerform, ISunSpiritScenePerfo
 	{
 		if (FlyingEffectHandle != 0 && EffectSystem.Instance.IsValid(FlyingEffectHandle))
 		{
+			AActor? sureEffectActor = EffectSystem.Instance.GetSureEffectActor(FlyingEffectHandle);
+			if (sureEffectActor != null)
+			{
+				sureEffectActor.K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
+			}
 			EffectSystem.Instance.StopEffectById(FlyingEffectHandle, reason, immediately: false);
 		}
 		FlyingEffectHandle = 0;

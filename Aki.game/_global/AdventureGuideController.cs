@@ -1088,23 +1088,35 @@ public class AdventureGuideController : UiControllerBase
 		return false;
 	}
 
-	public AdventureGuideViewOpenData CreateChallengeGuideViewOpenData(int dungeonType)
+	public void OpenChallengeGuideView(EDungeonType dungeonType)
 	{
-		AdventureGuideViewOpenData adventureGuideViewOpenData = new AdventureGuideViewOpenData
-		{
-			OpenTabViewName = EUiTabViewName.RoleTeachingView
-		};
 		switch (dungeonType)
 		{
-		case 61:
-			adventureGuideViewOpenData.OpenTabViewName = EUiTabViewName.PeriodicityChallengeView;
-			adventureGuideViewOpenData.OpenParam = dungeonType;
-			return adventureGuideViewOpenData;
-		case 62:
-			adventureGuideViewOpenData.RoleTeachingTab = ERoleTeachingTab.BasicTraining;
+		case EDungeonType.LordGym:
+			OpenGuideView(EUiTabViewName.PeriodicityChallengeView, (int)dungeonType);
+			break;
+		default:
+			OpenGuideView(EUiTabViewName.RoleTeachingView);
+			break;
+		case EDungeonType.SkillTeach:
+		{
+			AdventureGuideViewOpenData adventureGuideViewOpenData = new AdventureGuideViewOpenData
+			{
+				OpenTabViewName = EUiTabViewName.RoleTeachingView,
+				RoleTeachingTab = ERoleTeachingTab.BasicTraining
+			};
+			if (!UiManager.Instance.IsViewShow(EUiViewName.AdventureGuideView) && UiManager.Instance.GetViewByName(EUiViewName.AdventureGuideView) is AdventureGuideView adventureGuideView)
+			{
+				adventureGuideView.SetTabViewOpenData(adventureGuideViewOpenData);
+				UiManager.Instance.NormalResetToView(EUiViewName.AdventureGuideView);
+			}
+			else
+			{
+				OpenGuideViewWithOpenData(adventureGuideViewOpenData);
+			}
 			break;
 		}
-		return adventureGuideViewOpenData;
+		}
 	}
 
 	public void OpenGuideView(EUiTabViewName? viewName = null, int? param = null, TOpenViewCallBack? finishCallback = null, int? jumpToGridId = null)
@@ -1154,24 +1166,11 @@ public class AdventureGuideController : UiControllerBase
 	{
 		if (!UiManager.Instance.IsViewShow(EUiViewName.AdventureGuideView))
 		{
-			if (UiManager.Instance.GetViewByName(EUiViewName.AdventureGuideView) is AdventureGuideView adventureGuideView)
-			{
-				adventureGuideView.SetTabViewOpenData(openData);
-				UiManager.Instance.NormalResetToView(EUiViewName.AdventureGuideView, (bool success) =>
-				{
-					finishCallback?.Invoke(success, 0);
-				});
-			}
-			else
-			{
-				UiManager.Instance.OpenView(EUiViewName.AdventureGuideView, openData, finishCallback);
-			}
+			UiManager.Instance.OpenView(EUiViewName.AdventureGuideView, openData, finishCallback);
+			return;
 		}
-		else
-		{
-			CloseItemTipsView();
-			EventSystem.Instance.Emit(EEventName.SwitchAdventureGuideViewTab, openData);
-		}
+		CloseItemTipsView();
+		EventSystem.Instance.Emit(EEventName.SwitchAdventureGuideViewTab, openData);
 	}
 
 	private void CloseItemTipsView()

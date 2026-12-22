@@ -1371,10 +1371,11 @@ public class CreatureModel : ModelBase
 		return GetEntityData(pbDataId, mapId);
 	}
 
-	public int? TryGetEntityComponentIntLite(int? pbDataId, int? mapId, string componentName, string fieldName)
+	public int? TryGetSunSpiritAreaId(int? pbDataId, int? mapId)
 	{
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 		if (!pbDataId.HasValue)
 		{
 			return null;
@@ -1387,12 +1388,18 @@ public class CreatureModel : ModelBase
 		LevelEntityConfig value = config.Value;
 		using (JsonDocument jsonDocument = JsonDocument.Parse(value.GetComponentsDataArray()))
 		{
-			if (jsonDocument.RootElement.ValueKind == JsonValueKind.Object && jsonDocument.RootElement.TryGetProperty(componentName, out var value2) && value2.ValueKind == JsonValueKind.Object && value2.TryGetProperty(fieldName, out var value3) && value3.ValueKind == JsonValueKind.Number)
+			if (jsonDocument.RootElement.ValueKind == JsonValueKind.Object && jsonDocument.RootElement.TryGetProperty("SunSpiritCollectComponent", out var value2) && value2.ValueKind == JsonValueKind.Object && value2.TryGetProperty("AreaId", out var value3) && value3.ValueKind == JsonValueKind.Number)
 			{
 				return value3.GetInt32();
 			}
 		}
-		return 0;
+		IEntityTemplate entityTemplate = GetEntityTemplate(OneOf<string, int>.op_Implicit(value.BlueprintType));
+		if (entityTemplate == null)
+		{
+			return 0;
+		}
+		SunSpiritCollectComponent? component = TdUtils.GetComponent<SunSpiritCollectComponent>(((IEntityBase)entityTemplate).ComponentsData, (EConfigComponent)170);
+		return (component != null) ? component.AreaId : 0;
 	}
 
 	public IEntityOwnerInfo? GetEntityOwner(int level, int id, EEntityOwnerType type)

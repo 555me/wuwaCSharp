@@ -29,7 +29,7 @@ public class MechaWaterComponent : EntityComponent
 
 	private bool InWaterInternal;
 
-	private bool BlockWater;
+	private bool ShouldBlock;
 
 	private bool IsWaterStateActive;
 
@@ -102,7 +102,7 @@ public class MechaWaterComponent : EntityComponent
 				if (tagComp != null && ((EntityComponent)tagComp).Valid)
 				{
 					InWaterInternal = false;
-					BlockWater = false;
+					ShouldBlock = false;
 					TagComp.AddTagAddOrRemoveListener(AllowDivingTagId, OnWaterCollisionTagChanged);
 					TagComp.AddTagAddOrRemoveListener(DisableDivingTagId, OnWaterCollisionTagChanged);
 					TagComp.AddTagAddOrRemoveListener(NeverEnterWaterTagId, OnWaterCollisionTagChanged);
@@ -133,7 +133,7 @@ public class MechaWaterComponent : EntityComponent
 			}
 		}
 		InWater = false;
-		BlockWater = false;
+		ShouldBlock = false;
 		ActorComp = null;
 		AnimComp = null;
 		TagComp = null;
@@ -143,6 +143,10 @@ public class MechaWaterComponent : EntityComponent
 	protected override void OnTick(float delta)
 	{
 		InWater = CheckInWater();
+		if (ShouldBlock)
+		{
+			TryLiftAboveWater();
+		}
 	}
 
 	private void OnWaterCollisionTagChanged(int tagId, bool tagExist)
@@ -167,8 +171,12 @@ public class MechaWaterComponent : EntityComponent
 			{
 				((UPrimitiveComponent)capsuleComponent).SetCollisionResponseToChannel(KuroCollisionChannel.KuroWater, (ECollisionResponse)(flag ? 2 : 0));
 			}
-			bool num = !BlockWater & flag;
-			BlockWater = flag;
+			bool num = !ShouldBlock & flag;
+			ShouldBlock = flag;
+			if (flag)
+			{
+				InWater = false;
+			}
 			if (num)
 			{
 				TryLiftAboveWater();
@@ -198,6 +206,10 @@ public class MechaWaterComponent : EntityComponent
 
 	private bool CheckInWater()
 	{
+		if (ShouldBlock)
+		{
+			return false;
+		}
 		float num = DetectImmersionDepth();
 		bool flag = InWater;
 		if (flag)
@@ -288,7 +300,7 @@ public class MechaWaterComponent : EntityComponent
 			return false;
 		}
 		InWaterInternal = mechaWaterComponent.InWaterInternal;
-		BlockWater = mechaWaterComponent.BlockWater;
+		ShouldBlock = mechaWaterComponent.ShouldBlock;
 		IsWaterStateActive = mechaWaterComponent.IsWaterStateActive;
 		IsRefreshingUnderwaterState = mechaWaterComponent.IsRefreshingUnderwaterState;
 		return true;

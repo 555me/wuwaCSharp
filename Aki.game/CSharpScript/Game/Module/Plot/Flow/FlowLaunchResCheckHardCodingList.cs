@@ -45,4 +45,10 @@ public class FlowLaunchResCheckHardCodingList
 
 	[StaticVariableRuleIgnore]
 	public static readonly HashSet<string> TempForceUpdateBindingMeshBeforeFirstFrame = new HashSet<string> { "剧情_4_0_新联邦旧哥伦比亚,10,1" };
+
+	[StaticVariableRuleIgnore]
+	public static readonly HashSet<string> TempWaitPlotUiPreload = new HashSet<string> { "剧情_3_7_主线沙盘,1,1" };
+
+	[StaticVariableRuleIgnore]
+	public static readonly HashSet<string> TempSetPlayerPosWaitTeleportComplete = new HashSet<string> { "剧情_3_2_拉海洛主线_下半,2,9", "剧情_2_4_支线_城区玩法引导,3,1" };
 }

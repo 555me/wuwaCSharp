@@ -270,14 +270,14 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0414: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0419: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0434: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0439: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		ConfigId = data.Id;
 		Selected = isSelected;
@@ -325,7 +325,7 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		Badge?.SetUiActive(hasValue);
 		if (hasValue)
 		{
-			Badge?.Refresh(data.Id, !data.Opponent, data.ActivityId, data.CoreBadgeLevel);
+			Badge?.Refresh(data.Id, !data.Opponent, data.ActivityId);
 		}
 		UUIItem? item = GetItem(1);
 		if (item != null)

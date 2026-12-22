@@ -379,7 +379,6 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 	{
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
 		InputDistributeController.Instance.BindTouches(new int[10] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }, OnTouch);
 		GuideFocusView? owner = Owner;
 		if (owner != null)
@@ -398,15 +397,11 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 			bool? flag2 = flag;
 			if (flag2 == true)
 			{
-				if (GuideController.Instance.CheckHasNewTagInHookNameForShow(Owner.Config.Value))
+				UUIItem navigationTargetItem = GetNavigationTargetItem();
+				if (navigationTargetItem != null)
 				{
-					GuideCursorFollowItem = AttachedItemForShow;
-					UiNavigationNewController.Instance.SetNavigationFocusForGuide(AttachedItemForShow);
-				}
-				else
-				{
-					GuideCursorFollowItem = AttachedItem;
-					UiNavigationNewController.Instance.SetNavigationFocusForGuide(AttachedItem);
+					GuideCursorFollowItem = navigationTargetItem;
+					UiNavigationNewController.Instance.SetNavigationFocusForGuide(navigationTargetItem);
 				}
 				UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus");
 				return;
@@ -1112,8 +1107,88 @@ public class GuideFocusItem : UiPanelBase, IStaticVariableResetter
 			{
 				ApplyButtonFollow();
 				ApplyBgFollow();
+				TickGamepadNavigationFocus();
 				ApplyGuideCursorFollow();
 				TextPart?.OnTick(delta);
+			}
+		}
+	}
+
+	private UUIItem? GetNavigationTargetItem()
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		GuideFocusView? owner = Owner;
+		if (owner == null || !owner.Config.HasValue)
+		{
+			return null;
+		}
+		if (!GuideController.Instance.CheckHasNewTagInHookNameForShow(Owner.Config.Value))
+		{
+			return AttachedItem;
+		}
+		return AttachedItemForShow;
+	}
+
+	private void TickGamepadNavigationFocus()
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		GuideFocusView? owner = Owner;
+		if (owner == null)
+		{
+			return;
+		}
+		ref Nullable config = ref owner.Config;
+		bool? flag;
+		if (!config.HasValue)
+		{
+			flag = null;
+		}
+		else
+		{
+			GuideFocusNew valueOrDefault = config.GetValueOrDefault();
+			flag = valueOrDefault.TickGamepadNavigation;
+		}
+		bool? flag2 = flag;
+		if (flag2 != true || IsFinishing || !Info.Instance.IsInGamepad())
+		{
+			return;
+		}
+		UUIItem navigationTargetItem = GetNavigationTargetItem();
+		if (navigationTargetItem == null || !((UnrealObject)navigationTargetItem).IsValid() || !navigationTargetItem.IsUIActiveInHierarchy())
+		{
+			return;
+		}
+		AActor owner2 = ((UActorComponent)navigationTargetItem).GetOwner();
+		if (!(((owner2 != null) ? owner2.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiNavigationBehaviorListener.StaticClass())) : null) is TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener) || string.IsNullOrWhiteSpace(tsUiNavigationBehaviorListener.GroupName))
+		{
+			return;
+		}
+		NavigationGroup navigationGroup = tsUiNavigationBehaviorListener.GetNavigationGroup();
+		if (navigationGroup == null || navigationGroup.GroupType != 0)
+		{
+			return;
+		}
+		UiNavigationViewHandle currentViewHandle = UiNavigationViewManager.Instance.GetCurrentViewHandle();
+		if (currentViewHandle == null || currentViewHandle.HasGamepadControlMouse())
+		{
+			return;
+		}
+		UiNavigationViewHandle uiNavigationViewHandle = tsUiNavigationBehaviorListener.PanelConfig?.ViewHandle;
+		if (uiNavigationViewHandle != null && currentViewHandle == uiNavigationViewHandle)
+		{
+			TsUiNavigationBehaviorListener focusListener = currentViewHandle.GetFocusListener();
+			ULGUIEventSystem? lguiEventSystem = LguiEventSystemManager.Instance.LguiEventSystem;
+			USceneComponent val = ((lguiEventSystem != null) ? lguiEventSystem.navigationComponent : null);
+			if (focusListener != tsUiNavigationBehaviorListener || currentViewHandle.IsNonNavigation() || (object)val != ((ULGUIBehaviour)tsUiNavigationBehaviorListener).RootUIComp.Get())
+			{
+				uiNavigationViewHandle.ResetNavigationDirty();
+				GuideCursorFollowItem = navigationTargetItem;
+				UiNavigationNewController.Instance.SetNavigationFocusForGuide(navigationTargetItem);
 			}
 		}
 	}
