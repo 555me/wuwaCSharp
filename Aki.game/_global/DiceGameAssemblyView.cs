@@ -1129,10 +1129,10 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 					CS_0024_003C_003E8__locals56.LoadoutItems = new LoopScrollView<DiceGameAssemblyLoadoutItem, DiceGameAssemblyLoadoutData>(loopScrollViewComponent, (AUIBaseActor?)(object)((owner2 is AUIBaseActor) ? owner2 : null), () => new DiceGameAssemblyLoadoutItem(), isAsync: true);
 					loopScrollViewComponent2 = CS_0024_003C_003E8__locals56.GetLoopScrollViewComponent(15);
 					owner3 = ((UActorComponent)CS_0024_003C_003E8__locals56.GetItem(16)).GetOwner();
-					CS_0024_003C_003E8__locals56.DiceItems = new LoopScrollView<DiceGameAssemblyDiceItem, DiceGameAssemblyItemData>(loopScrollViewComponent2, (AUIBaseActor?)(object)((owner3 is AUIBaseActor) ? owner3 : null), () => new DiceGameAssemblyDiceItem(), isAsync: true);
+					CS_0024_003C_003E8__locals56.DiceItems = new LoopScrollView<DiceGameAssemblyDiceItem, DiceGameAssemblyItemEntry>(loopScrollViewComponent2, (AUIBaseActor?)(object)((owner3 is AUIBaseActor) ? owner3 : null), () => new DiceGameAssemblyDiceItem(), isAsync: true);
 					loopScrollViewComponent3 = CS_0024_003C_003E8__locals56.GetLoopScrollViewComponent(20);
 					owner4 = ((UActorComponent)CS_0024_003C_003E8__locals56.GetItem(21)).GetOwner();
-					CS_0024_003C_003E8__locals56.EditItems = new LoopScrollView<DiceGameAssemblyGridItem, DiceGameAssemblyItemData>(loopScrollViewComponent3, (AUIBaseActor?)(object)((owner4 is AUIBaseActor) ? owner4 : null), () => new DiceGameAssemblyGridItem(), isAsync: true);
+					CS_0024_003C_003E8__locals56.EditItems = new LoopScrollView<DiceGameAssemblyGridItem, DiceGameAssemblyItemEntry>(loopScrollViewComponent3, (AUIBaseActor?)(object)((owner4 is AUIBaseActor) ? owner4 : null), () => new DiceGameAssemblyGridItem(), isAsync: true);
 					horizontalLayout = CS_0024_003C_003E8__locals56.GetHorizontalLayout(18);
 					gridProxyCreateFunction2 = () => new DiceGameAssemblyTabItem();
 					owner5 = ((UActorComponent)CS_0024_003C_003E8__locals56.GetItem(19)).GetOwner();
@@ -1154,7 +1154,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				}
 				val.GetResult();
 				CS_0024_003C_003E8__locals56.TipsSequence = new LevelSequencePlayer(CS_0024_003C_003E8__locals56.ItemTips.GetRootItem());
-				CS_0024_003C_003E8__locals56.FilterSort = new FilterSortEntrance<DiceGameAssemblyItemData>(CS_0024_003C_003E8__locals56.GetItem(22), CS_0024_003C_003E8__locals56.OnEditItemsFilterSorted);
+				CS_0024_003C_003E8__locals56.FilterSort = new FilterSortEntrance<DiceGameAssemblyItemEntry>(CS_0024_003C_003E8__locals56.GetItem(22), CS_0024_003C_003E8__locals56.OnEditItemsFilterSorted);
 				CS_0024_003C_003E8__locals56.CloseItemTips();
 				UUIButtonComponent? button = CS_0024_003C_003E8__locals56.GetButton(24);
 				if (button != null)
@@ -2693,21 +2693,21 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 
 	private GenericLayout<DiceGameAssemblyBadgeItem, DiceGameAssemblyBadgeSlotData>? Badges;
 
-	private LoopScrollView<DiceGameAssemblyDiceItem, DiceGameAssemblyItemData>? DiceItems;
+	private LoopScrollView<DiceGameAssemblyDiceItem, DiceGameAssemblyItemEntry>? DiceItems;
 
-	private LoopScrollView<DiceGameAssemblyGridItem, DiceGameAssemblyItemData>? EditItems;
+	private LoopScrollView<DiceGameAssemblyGridItem, DiceGameAssemblyItemEntry>? EditItems;
 
 	private GenericLayout<DiceGameAssemblyTabItem, DiceGameAssemblyTabData>? Tabs;
 
-	private FilterSortEntrance<DiceGameAssemblyItemData>? FilterSort;
+	private FilterSortEntrance<DiceGameAssemblyItemEntry>? FilterSort;
 
 	private readonly List<(EDiceGameAssemblyItemType, int, int)> EditItemsOrder = new List<(EDiceGameAssemblyItemType, int, int)>();
 
 	private readonly HashSet<(EDiceGameAssemblyItemType, int, int)> EditItemsSourceKeys = new HashSet<(EDiceGameAssemblyItemType, int, int)>();
 
-	private List<DiceGameAssemblyItemData> ShownEditItems = new List<DiceGameAssemblyItemData>();
+	private List<DiceGameAssemblyItemEntry> ShownEditItems = new List<DiceGameAssemblyItemEntry>();
 
-	private List<DiceGameAssemblyItemData> ShownDetailItems = new List<DiceGameAssemblyItemData>();
+	private List<DiceGameAssemblyItemEntry> ShownDetailItems = new List<DiceGameAssemblyItemEntry>();
 
 	private bool EditItemsDirty = true;
 
@@ -3059,8 +3059,8 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 	{
 		for (int i = 0; i < ShownEditItems.Count; i++)
 		{
-			DiceGameAssemblyItemData diceGameAssemblyItemData = ShownEditItems[i];
-			if (diceGameAssemblyItemData.Type == type && diceGameAssemblyItemData.Id == id && diceGameAssemblyItemData.EquippedCount > 0)
+			DiceGameAssemblyItemEntry diceGameAssemblyItemEntry = ShownEditItems[i];
+			if (diceGameAssemblyItemEntry.Type == type && diceGameAssemblyItemEntry.Id == id && diceGameAssemblyItemEntry.EquippedCount > 0)
 			{
 				EditItems?.ScrollToGridIndex(i, playGridAnim: false);
 				break;
@@ -3611,8 +3611,8 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				}
 				CoreBadge?.Refresh(0);
 				Badges?.RefreshByData(Array.Empty<DiceGameAssemblyBadgeSlotData>());
-				DiceItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemData>());
-				EditItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemData>());
+				DiceItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemEntry>());
+				EditItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemEntry>());
 				UUIText? text3 = GetText(13);
 				if (text3 != null)
 				{
@@ -3896,7 +3896,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			return;
 		}
 		EDiceGameAssemblyItemType targetType = (((int)SelectedTip.Type != 1) ? EDiceGameAssemblyItemType.Badge : EDiceGameAssemblyItemType.Dice);
-		int num = ShownDetailItems.FindIndex((DiceGameAssemblyItemData item) => item.Type == targetType && item.Id == SelectedTip.Id);
+		int num = ShownDetailItems.FindIndex((DiceGameAssemblyItemEntry item) => item.Type == targetType && item.Id == SelectedTip.Id);
 		if (num < 0)
 		{
 			DiceItems.DeselectCurrentGridProxy();
@@ -4032,8 +4032,8 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			PlayPendingBadgeSlotUnlock();
 		});
 		ShownDetailItems.Clear();
-		DiceItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemData>());
-		EditItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemData>());
+		DiceItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemEntry>());
+		EditItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemEntry>());
 		UUIButtonComponent? button = GetButton(11);
 		if (button != null)
 		{
@@ -4154,7 +4154,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		EditItems?.RefreshByData(ShownEditItems, keepContentPosition: false, null, EditItemsAnimPending);
 		EditItemsAnimPending = false;
 		ShownDetailItems.Clear();
-		DiceItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemData>());
+		DiceItems?.RefreshByData(Array.Empty<DiceGameAssemblyItemEntry>());
 		UUIButtonComponent? button = GetButton(7);
 		if (button != null)
 		{
@@ -4203,12 +4203,12 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return false;
 	}
 
-	private static (EDiceGameAssemblyItemType, int, int) GetEditItemKey(DiceGameAssemblyItemData item)
+	private static (EDiceGameAssemblyItemType, int, int) GetEditItemKey(DiceGameAssemblyItemEntry item)
 	{
 		return (item.Type, item.Id, item.CopyIndex);
 	}
 
-	private List<DiceGameAssemblyItemData> BuildEditItems(DiceGameViewData snapshot)
+	private List<DiceGameAssemblyItemEntry> BuildEditItems(DiceGameViewData snapshot)
 	{
 		if (SelectedTab != EDiceGameAssemblyItemType.Badge)
 		{
@@ -4217,15 +4217,15 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return BuildBadgeSelectionItems(snapshot);
 	}
 
-	private List<DiceGameAssemblyItemData> GetOrderedEditItems(DiceGameViewData snapshot)
+	private List<DiceGameAssemblyItemEntry> GetOrderedEditItems(DiceGameViewData snapshot)
 	{
-		List<DiceGameAssemblyItemData> list = BuildEditItems(snapshot);
+		List<DiceGameAssemblyItemEntry> list = BuildEditItems(snapshot);
 		if (FilterSort == null)
 		{
 			return list;
 		}
 		HashSet<(EDiceGameAssemblyItemType, int, int)> hashSet = new HashSet<(EDiceGameAssemblyItemType, int, int)>();
-		foreach (DiceGameAssemblyItemData item in list)
+		foreach (DiceGameAssemblyItemEntry item in list)
 		{
 			hashSet.Add(GetEditItemKey(item));
 		}
@@ -4246,12 +4246,12 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 				ReloadingEditItems = false;
 			}
 		}
-		Dictionary<(EDiceGameAssemblyItemType, int, int), DiceGameAssemblyItemData> dictionary = new Dictionary<(EDiceGameAssemblyItemType, int, int), DiceGameAssemblyItemData>();
-		foreach (DiceGameAssemblyItemData item2 in list)
+		Dictionary<(EDiceGameAssemblyItemType, int, int), DiceGameAssemblyItemEntry> dictionary = new Dictionary<(EDiceGameAssemblyItemType, int, int), DiceGameAssemblyItemEntry>();
+		foreach (DiceGameAssemblyItemEntry item2 in list)
 		{
 			dictionary[GetEditItemKey(item2)] = item2;
 		}
-		List<DiceGameAssemblyItemData> list2 = new List<DiceGameAssemblyItemData>(EditItemsOrder.Count);
+		List<DiceGameAssemblyItemEntry> list2 = new List<DiceGameAssemblyItemEntry>(EditItemsOrder.Count);
 		foreach (var item3 in EditItemsOrder)
 		{
 			if (dictionary.TryGetValue(item3, out var value))
@@ -4262,10 +4262,10 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return list2;
 	}
 
-	private void OnEditItemsFilterSorted(List<DiceGameAssemblyItemData> dataList, bool isOutSideChange, EFilterSortType operationType)
+	private void OnEditItemsFilterSorted(List<DiceGameAssemblyItemEntry> dataList, bool isOutSideChange, EFilterSortType operationType)
 	{
 		EditItemsOrder.Clear();
-		foreach (DiceGameAssemblyItemData data in dataList)
+		foreach (DiceGameAssemblyItemEntry data in dataList)
 		{
 			EditItemsOrder.Add(GetEditItemKey(data));
 		}
@@ -4621,7 +4621,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return !Draft.Matches(SelectedLoadout);
 	}
 
-	private List<DiceGameAssemblyItemData> BuildAvailableItems(DiceGameViewData snapshot)
+	private List<DiceGameAssemblyItemEntry> BuildAvailableItems(DiceGameViewData snapshot)
 	{
 		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
@@ -4629,7 +4629,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		List<DiceGameAssemblyItemData> list = new List<DiceGameAssemblyItemData>();
+		List<DiceGameAssemblyItemEntry> list = new List<DiceGameAssemblyItemEntry>();
 		foreach (DiceGameDiceSnapshot dice2 in snapshot.DiceList)
 		{
 			if (dice2.Id <= 0 || dice2.Num <= 0)
@@ -4702,11 +4702,11 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return value;
 	}
 
-	private List<DiceGameAssemblyItemData> BuildBadgeSelectionItems(DiceGameViewData snapshot)
+	private List<DiceGameAssemblyItemEntry> BuildBadgeSelectionItems(DiceGameViewData snapshot)
 	{
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		List<DiceGameAssemblyItemData> list = new List<DiceGameAssemblyItemData>();
+		List<DiceGameAssemblyItemEntry> list = new List<DiceGameAssemblyItemEntry>();
 		if (Draft == null)
 		{
 			return list;
@@ -4756,13 +4756,14 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return DiceGameLoadoutRules.CoreBadgeLevelByRank(coreBadgeId, rankLevel, ActivityId);
 	}
 
-	private DiceGameAssemblyItemData CreateAssemblyItemData(EDiceGameAssemblyItemType type, int id, int equipped, int owned, bool recommended, bool readOnly = false, int copyIndex = 0, bool disabled = false)
+	private DiceGameAssemblyItemEntry CreateAssemblyItemData(EDiceGameAssemblyItemType type, int id, int equipped, int owned, bool recommended, bool readOnly = false, int copyIndex = 0, bool disabled = false)
 	{
 		DiceGameLoadoutDraft draft = Draft;
 		EDiceGameAssemblyMode mode = Mode;
 		int presetId = PreviewPresetId;
 		bool isNpcReadOnlyDetail = IsNpcReadOnlyDetail;
-		return new DiceGameAssemblyItemData(type, id, equipped, owned, recommended, draft, (EDiceGameAssemblyItemType itemType, int itemId) =>
+		int coreBadgeLevel = ((isNpcReadOnlyDetail && type == EDiceGameAssemblyItemType.Badge && DiceGameConfig.IsCoreBadgeId(id)) ? ResolveReadOnlyCoreBadgeLevel(id) : 0);
+		return new DiceGameAssemblyItemEntry(type, id, equipped, owned, recommended, draft, (EDiceGameAssemblyItemType itemType, int itemId) =>
 		{
 			if (IsCurrent() && !readOnly)
 			{
@@ -4786,7 +4787,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			{
 				HideItemTips(itemType, itemId);
 			}
-		}, readOnly || CanEditDraft(), readOnly, isNpcReadOnlyDetail, copyIndex, disabled, Mode != EDiceGameAssemblyMode.PresetDetail, ActivityId);
+		}, readOnly || CanEditDraft(), readOnly, isNpcReadOnlyDetail, copyIndex, disabled, Mode != EDiceGameAssemblyMode.PresetDetail, ActivityId, coreBadgeLevel);
 		bool IsCurrent()
 		{
 			if (Visible && !IsDestroyOrDestroying && !IsTransitioning && Draft == draft && Mode == mode)
@@ -4801,7 +4802,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	private static int CompareAssemblyItem(DiceGameAssemblyItemData left, DiceGameAssemblyItemData right)
+	private static int CompareAssemblyItem(DiceGameAssemblyItemEntry left, DiceGameAssemblyItemEntry right)
 	{
 		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
@@ -4897,7 +4898,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		return num8;
 	}
 
-	private static int CompareDetailItem(DiceGameAssemblyItemData left, DiceGameAssemblyItemData right)
+	private static int CompareDetailItem(DiceGameAssemblyItemEntry left, DiceGameAssemblyItemEntry right)
 	{
 		int num = Group(left).CompareTo(Group(right));
 		if (num != 0)
@@ -4910,7 +4911,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			return left.Id.CompareTo(right.Id);
 		}
 		return num2;
-		static EDetailItemGroup Group(DiceGameAssemblyItemData item)
+		static EDetailItemGroup Group(DiceGameAssemblyItemEntry item)
 		{
 			if (item.Type != EDiceGameAssemblyItemType.Dice)
 			{
@@ -4922,7 +4923,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			}
 			return EDetailItemGroup.Dice;
 		}
-		static int Rarity(DiceGameAssemblyItemData item)
+		static int Rarity(DiceGameAssemblyItemEntry item)
 		{
 			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
@@ -5359,7 +5360,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		}
 	}
 
-	private void AddDetailDiceItems(List<DiceGameAssemblyItemData> items, IReadOnlyList<int> ids, DiceGameViewData? snapshot)
+	private void AddDetailDiceItems(List<DiceGameAssemblyItemEntry> items, IReadOnlyList<int> ids, DiceGameViewData? snapshot)
 	{
 		HashSet<int> hashSet = new HashSet<int>();
 		foreach (int id in ids)
@@ -5417,7 +5418,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 			list.Add(new DiceGameAssemblyBadgeSlotData(new DiceGameEntryBadgeData((i < diceGameLoadoutSnapshot.BadgeIds.Count) ? diceGameLoadoutSnapshot.BadgeIds[i] : 0, Locked: false, ShowBoardBadgeTips(i), Interactive: true, ShowEmptyAdd: false, ShowUnused: true)));
 		}
 		Badges?.RefreshByData(list, ApplyBoardSelection);
-		List<DiceGameAssemblyItemData> list2 = new List<DiceGameAssemblyItemData>();
+		List<DiceGameAssemblyItemEntry> list2 = new List<DiceGameAssemblyItemEntry>();
 		AddDetailDiceItems(list2, diceGameLoadoutSnapshot.DiceConfIds, snapshot);
 		if (diceGameLoadoutSnapshot.CoreBadgeId > 0)
 		{
@@ -5480,7 +5481,7 @@ public sealed class DiceGameAssemblyView : UiViewBase, IUiViewCameraBehavior
 		CoreBadge.ShowChangeIndicator = false;
 		CoreBadge.Refresh(flag ? preset.CoreBadgeId : 0, useEffectiveLevel: true, ActivityId);
 		List<DiceGameAssemblyBadgeSlotData> list = new List<DiceGameAssemblyBadgeSlotData>();
-		List<DiceGameAssemblyItemData> list2 = new List<DiceGameAssemblyItemData>();
+		List<DiceGameAssemblyItemEntry> list2 = new List<DiceGameAssemblyItemEntry>();
 		if (flag && Draft != null)
 		{
 			if (preset.CoreBadgeId > 0)

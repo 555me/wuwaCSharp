@@ -3,7 +3,7 @@ using Aki.Config;
 
 public class DiceGameAssemblyItemSort : CommonSort<EDiceGameAssemblySortWayType>
 {
-	private static bool IsEquipped(DiceGameAssemblyItemData item)
+	private static bool IsEquipped(DiceGameAssemblyItemEntry item)
 	{
 		if (item.Type == EDiceGameAssemblyItemType.Badge)
 		{
@@ -20,7 +20,7 @@ public class DiceGameAssemblyItemSort : CommonSort<EDiceGameAssemblySortWayType>
 		return num > item.CopyIndex;
 	}
 
-	private static bool IsRecommended(DiceGameAssemblyItemData item)
+	private static bool IsRecommended(DiceGameAssemblyItemEntry item)
 	{
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
@@ -56,7 +56,7 @@ public class DiceGameAssemblyItemSort : CommonSort<EDiceGameAssemblySortWayType>
 		return num == item.Draft.CoreBadgeId;
 	}
 
-	private static int GetRarity(DiceGameAssemblyItemData item)
+	private static int GetRarity(DiceGameAssemblyItemEntry item)
 	{
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
@@ -81,7 +81,7 @@ public class DiceGameAssemblyItemSort : CommonSort<EDiceGameAssemblySortWayType>
 		return valueOrDefault2.Rarity;
 	}
 
-	private static int GetSortIndex(DiceGameAssemblyItemData item)
+	private static int GetSortIndex(DiceGameAssemblyItemEntry item)
 	{
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
@@ -108,18 +108,18 @@ public class DiceGameAssemblyItemSort : CommonSort<EDiceGameAssemblySortWayType>
 
 	private int SortEquipped(object a, object b, bool isAscending, params object[] parameters)
 	{
-		return IsEquipped((DiceGameAssemblyItemData)b).CompareTo(IsEquipped((DiceGameAssemblyItemData)a));
+		return IsEquipped((DiceGameAssemblyItemEntry)b).CompareTo(IsEquipped((DiceGameAssemblyItemEntry)a));
 	}
 
 	private int SortRecommended(object a, object b, bool isAscending, params object[] parameters)
 	{
-		return IsRecommended((DiceGameAssemblyItemData)b).CompareTo(IsRecommended((DiceGameAssemblyItemData)a));
+		return IsRecommended((DiceGameAssemblyItemEntry)b).CompareTo(IsRecommended((DiceGameAssemblyItemEntry)a));
 	}
 
 	private int SortDefault(object a, object b, bool isAscending, params object[] parameters)
 	{
-		DiceGameAssemblyItemData item = (DiceGameAssemblyItemData)a;
-		DiceGameAssemblyItemData item2 = (DiceGameAssemblyItemData)b;
+		DiceGameAssemblyItemEntry item = (DiceGameAssemblyItemEntry)a;
+		DiceGameAssemblyItemEntry item2 = (DiceGameAssemblyItemEntry)b;
 		int num = GetSortIndex(item).CompareTo(GetSortIndex(item2));
 		if (num == 0)
 		{
@@ -134,7 +134,7 @@ public class DiceGameAssemblyItemSort : CommonSort<EDiceGameAssemblySortWayType>
 
 	private int SortRarity(object a, object b, bool isAscending, params object[] parameters)
 	{
-		int num = GetRarity((DiceGameAssemblyItemData)a).CompareTo(GetRarity((DiceGameAssemblyItemData)b));
+		int num = GetRarity((DiceGameAssemblyItemEntry)a).CompareTo(GetRarity((DiceGameAssemblyItemEntry)b));
 		if (!isAscending)
 		{
 			return -num;

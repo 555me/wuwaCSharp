@@ -10,15 +10,15 @@ namespace Aki.Protocol;
 
 public class NetDefine
 {
-	public const string PROTO_MD5_VALUE = "f1bbdcadd59f488a6295b973b112fb22";
+	public const string PROTO_MD5_VALUE = "47d0432f9385806bb2f714413171a315";
 
 	public const string PROTO_SEED_MD5_VALUE = "0b98205b8e36322fb15800b95e2f3400";
 
-	public const int PROTO_VERSION = 9923218;
+	public const int PROTO_VERSION = 9992821;
 
-	public const string CONFIG_MD5_VALUE = "ab0065bf3757ad8d447a58f1e23fd2b2";
+	public const string CONFIG_MD5_VALUE = "20d3236007f82909d3a9e08bb34ce600";
 
-	public const int CONFIG_VERSION = 9981528;
+	public const int CONFIG_VERSION = 9994006;
 
 	public static Dictionary<EMessageId, byte> ProtoConfig = new Dictionary<EMessageId, byte>
 	{

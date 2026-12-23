@@ -2658,13 +2658,6 @@ public class AdventureGuideModel : ModelBase
 
 	public bool CheckRedDotChallengeTab()
 	{
-		foreach (int allCanShowDungeonType in GetAllCanShowDungeonTypeList(EUiTabViewName.DisposableChallengeView, needSort: false))
-		{
-			if (CheckRedDotSecondary((EDungeonType)allCanShowDungeonType))
-			{
-				return true;
-			}
-		}
 		return false;
 	}
 

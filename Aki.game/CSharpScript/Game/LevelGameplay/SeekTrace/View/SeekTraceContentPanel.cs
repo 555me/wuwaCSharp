@@ -284,18 +284,22 @@ public class SeekTraceContentPanel : UiPanelBase
 
 	private void StartInitNiagara()
 	{
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Expected Obj, but got Unknown
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Expected Obj, but got Unknown
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		if (IsDestroyOrDestroying)
+		{
+			return;
+		}
 		Dictionary<int, ULGUINiagaraComponent> dictionary = new Dictionary<int, ULGUINiagaraComponent>();
 		int[] initNiagaraKeys = InitNiagaraKeys;
 		foreach (int num in initNiagaraKeys)
@@ -327,6 +331,9 @@ public class SeekTraceContentPanel : UiPanelBase
 		foreach (KeyValuePair<int, ULGUINiagaraComponent> item in dictionary)
 		{
 			int key = item.Key;
+			UUINiagara? uiNiagara = GetUiNiagara(key);
+			uiNiagara.bResetNiagara = false;
+			uiNiagara.ActivateSystem(false);
 			ULGUINiagaraComponent value = item.Value;
 			((UFXSystemComponent)value).SetIntParameter(val, num2);
 			((UFXSystemComponent)value).SetIntParameter(val2, panelWidth);
@@ -944,22 +951,27 @@ public class SeekTraceContentPanel : UiPanelBase
 
 	private void StartOnceNiagara(int type, Action onStart)
 	{
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Expected Obj, but got Unknown
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Expected Obj, but got Unknown
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		if (IsDestroyOrDestroying || IsHideOrHiding)
+		{
+			return;
+		}
 		if (type != 12 && type != 13 && type != 14)
 		{
 			onStart();
 			return;
 		}
-		ULGUINiagaraComponent niagaraComponent = GetUiNiagara(type).NiagaraComponent;
-		if (niagaraComponent == null)
+		UUINiagara uiNiagara = GetUiNiagara(type);
+		ULGUINiagaraComponent niagaraComponent = uiNiagara.NiagaraComponent;
+		if (niagaraComponent == null || !((UUIItem)uiNiagara).IsUIActiveInHierarchy())
 		{
 			TimerSystem.Instance.Next((TTimerAction)((float _) =>
 			{
@@ -967,7 +979,7 @@ public class SeekTraceContentPanel : UiPanelBase
 			}), (Stat)null, (string)null);
 			return;
 		}
-		((UNiagaraComponent)niagaraComponent).ResetOverrideParametersAndActivate(true, "");
+		uiNiagara.ActivateSystem(true);
 		int panelWidth = SeekTraceModel.Instance.PanelWidth;
 		int num = ((panelWidth != 5) ? 1 : 0);
 		FName val = new FName("NiagaraType");

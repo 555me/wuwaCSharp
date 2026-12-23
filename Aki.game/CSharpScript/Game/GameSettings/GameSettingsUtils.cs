@@ -1487,7 +1487,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 			UKuroStaticLibrary.DeleteFile(text, false, false, false);
 		}
 		UKuroRenderingRuntimeBPPluginBPLibrary.SetRayTracingEnable(value > 0);
-		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.ToonReflection {((value > 0) ? 1 : 0)}", (APlayerController)null);
+		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.ToonReflection 0", (APlayerController)null);
 		bool flag = !GameSettingsDeviceRender.Instance.IsNvidiaGPU() || GameSettingsDeviceRender.Instance.IsDlss3GpuDevice();
 		bool flag2 = (value > 0) & flag;
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.MegaLights.Allowed {(flag2 ? 1 : 0)}", (APlayerController)null);

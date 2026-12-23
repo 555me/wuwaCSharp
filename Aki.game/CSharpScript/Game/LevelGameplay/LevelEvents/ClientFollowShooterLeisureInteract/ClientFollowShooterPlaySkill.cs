@@ -22,19 +22,23 @@ public sealed class ClientFollowShooterPlaySkill : ClientFollowShooterLeisureInt
 
 		public int skillId;
 
+		private WorldEntity _003CfollowShooterEntity_003E5__2;
+
+		private CharacterSkillComponent _003CskillComponent_003E5__3;
+
 		private Awaiter<bool> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClientFollowShooterPlaySkill clientFollowShooterPlaySkill = _003C_003E4__this;
 			try
@@ -45,14 +49,15 @@ public sealed class ClientFollowShooterPlaySkill : ClientFollowShooterLeisureInt
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_014f;
+					goto IL_0171;
 				}
-				WorldEntity worldEntity = clientFollowShooterPlaySkill.FollowShooterHandle?.Entity;
-				CharacterSkillComponent characterSkillComponent = ((worldEntity != null) ? ((Entity)worldEntity).GetComponent<CharacterSkillComponent>() : null);
+				_003CfollowShooterEntity_003E5__2 = clientFollowShooterPlaySkill.FollowShooterHandle?.Entity;
+				WorldEntity worldEntity = _003CfollowShooterEntity_003E5__2;
+				_003CskillComponent_003E5__3 = ((worldEntity != null) ? ((Entity)worldEntity).GetComponent<CharacterSkillComponent>() : null);
 				EntityHandle? followShooterHandle = clientFollowShooterPlaySkill.FollowShooterHandle;
-				if (followShooterHandle != null && followShooterHandle.Valid && worldEntity != null && characterSkillComponent != null)
+				if (followShooterHandle != null && followShooterHandle.Valid && _003CfollowShooterEntity_003E5__2 != null && _003CskillComponent_003E5__3 != null)
 				{
-					val = characterSkillComponent.BeginSkillAsync(skillId, new SkillParam
+					val = _003CskillComponent_003E5__3.BeginSkillAsync(skillId, new SkillParam
 					{
 						Reason = "ClientFollowShooterLeisureInteract行为触发"
 					}).GetAwaiter();
@@ -63,7 +68,7 @@ public sealed class ClientFollowShooterPlaySkill : ClientFollowShooterLeisureInt
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlaySkill_003Ed__2>(ref val, ref this);
 						return;
 					}
-					goto IL_014f;
+					goto IL_0171;
 				}
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
@@ -72,18 +77,26 @@ public sealed class ClientFollowShooterPlaySkill : ClientFollowShooterLeisureInt
 				instance.Error((ELogModule)122, (ELogAuthor)10, "辅助机释放技能失败，CharacterSkillComponent缺失", (ReadOnlySpan<(string, object)>)buffer);
 				clientFollowShooterPlaySkill.Finish(result: false);
 				goto end_IL_000e;
-				IL_014f:
+				IL_0171:
 				bool result = val.GetResult();
+				if (result && !((Entity)_003CfollowShooterEntity_003E5__2).Active)
+				{
+					_003CskillComponent_003E5__3.EndSkill(skillId, "辅助机在加载表现技能期间被禁用");
+				}
 				clientFollowShooterPlaySkill.Finish(result);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003CfollowShooterEntity_003E5__2 = null;
+				_003CskillComponent_003E5__3 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003CfollowShooterEntity_003E5__2 = null;
+			_003CskillComponent_003E5__3 = null;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -113,30 +126,35 @@ public sealed class ClientFollowShooterPlaySkill : ClientFollowShooterLeisureInt
 
 	protected override void Execute(IClientFollowShooterPlaySkill parameters)
 	{
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
 		EntityHandle? followShooterHandle = FollowShooterHandle;
-		if (followShooterHandle == null || !followShooterHandle.Valid || FollowShooterHandle.Entity == null)
+		if (followShooterHandle != null && followShooterHandle.Valid)
 		{
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("EntityId", FollowShooterHandle?.Id);
-			buffer[1] = ("SkillId", parameters.SkillId);
-			instance.Info((ELogModule)122, (ELogAuthor)10, "辅助机释放技能跳过，当前辅助机不存在，视为执行成功", (ReadOnlySpan<(string, object)>)buffer);
-			Finish(result: true);
+			WorldEntity? entity = FollowShooterHandle.Entity;
+			if (entity != null && ((Entity)entity).Active)
+			{
+				if (parameters.SkillId <= 0)
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("EntityId", FollowShooterHandle?.Id);
+					buffer[1] = ("SkillId", parameters.SkillId);
+					instance.Error((ELogModule)122, (ELogAuthor)10, "辅助机释放技能失败，SkillId无效", (ReadOnlySpan<(string, object)>)buffer);
+					Finish(result: false);
+				}
+				else
+				{
+					UniTaskExtensions.Forget(PlaySkill(parameters.SkillId));
+				}
+				return;
+			}
 		}
-		else if (parameters.SkillId <= 0)
-		{
-			Log instance2 = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-			buffer2[0] = ("EntityId", FollowShooterHandle?.Id);
-			buffer2[1] = ("SkillId", parameters.SkillId);
-			instance2.Error((ELogModule)122, (ELogAuthor)10, "辅助机释放技能失败，SkillId无效", (ReadOnlySpan<(string, object)>)buffer2);
-			Finish(result: false);
-		}
-		else
-		{
-			UniTaskExtensions.Forget(PlaySkill(parameters.SkillId));
-		}
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+		buffer2[0] = ("EntityId", FollowShooterHandle?.Id);
+		buffer2[1] = ("SkillId", parameters.SkillId);
+		instance2.Info((ELogModule)122, (ELogAuthor)10, "跳过辅助机表现技能，辅助机不存在或已禁用", (ReadOnlySpan<(string, object)>)buffer2);
+		Finish(result: true);
 	}
 
 	[AsyncStateMachine(typeof(_003CPlaySkill_003Ed__2))]

@@ -10708,6 +10708,14 @@ public enum ErrorCode
 	ErrExploreSkillInteractGroupNoPendingEnter = 3300042,
 	[OriginalName("ErrActionGroupNotFinished")]
 	ErrActionGroupNotFinished = 3300043,
+	[OriginalName("ErrFollowShooterInteractPointDuplicateLeave")]
+	ErrFollowShooterInteractPointDuplicateLeave = 3300061,
+	[OriginalName("ErrFollowShooterInteractPointActionRunning")]
+	ErrFollowShooterInteractPointActionRunning = 3300062,
+	[OriginalName("ErrFollowShooterInteractPointAlreadyEntered")]
+	ErrFollowShooterInteractPointAlreadyEntered = 3300063,
+	[OriginalName("ErrFollowShooterInteractPointLeaveWithoutEnter")]
+	ErrFollowShooterInteractPointLeaveWithoutEnter = 3300064,
 	[OriginalName("ErrBlackScreenIllegalSource")]
 	ErrBlackScreenIllegalSource = 3400000,
 	[OriginalName("ErrBeamReceiveEntityNotConfig")]

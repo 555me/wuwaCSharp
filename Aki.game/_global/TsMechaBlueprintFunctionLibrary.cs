@@ -217,39 +217,50 @@ public class TsMechaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static void MechaGoBattle(long mechaCreatureId, bool forceInheritTransform, bool useGoBattleSkill)
 	{
-		CooperationController.Instance.TryCooperate(mechaCreatureId, new CooperationParams
+		if (!IsControlledMecha(mechaCreatureId))
 		{
-			Source = ECooperationActionSource.MechaCommonSkill,
-			ForceInheritTransform = forceInheritTransform,
-			UseGoBattleSkill = useGoBattleSkill
-		});
+			CooperationController.Instance.TryCooperate(mechaCreatureId, new CooperationParams
+			{
+				Source = ECooperationActionSource.MechaCommonSkill,
+				ForceInheritTransform = forceInheritTransform,
+				UseGoBattleSkill = useGoBattleSkill
+			});
+		}
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static long MechaGoDown(long mechaCreatureId, bool forceInheritTransform, bool useGoBattleSkill)
 	{
-		long mechaGoDownTarget = GetMechaGoDownTarget(mechaCreatureId);
-		CooperationController.Instance.TryCooperate(mechaGoDownTarget, new CooperationParams
+		long controlledMechaGoDownTarget = GetControlledMechaGoDownTarget(mechaCreatureId);
+		if (controlledMechaGoDownTarget == 0L)
+		{
+			return 0L;
+		}
+		CooperationController.Instance.TryCooperate(controlledMechaGoDownTarget, new CooperationParams
 		{
 			Source = ECooperationActionSource.MechaCommonSkill,
 			ForceInheritTransform = forceInheritTransform,
 			UseGoBattleSkill = useGoBattleSkill
 		});
-		return mechaGoDownTarget;
+		return controlledMechaGoDownTarget;
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static long MechaGoDownWithCooperative(long mechaCreatureId, bool forceInheritTransform, bool useGoBattleSkill)
 	{
-		long mechaGoDownTarget = GetMechaGoDownTarget(mechaCreatureId);
-		CooperationController.Instance.TryCooperate(mechaGoDownTarget, new CooperationParams
+		long controlledMechaGoDownTarget = GetControlledMechaGoDownTarget(mechaCreatureId);
+		if (controlledMechaGoDownTarget == 0L)
+		{
+			return 0L;
+		}
+		CooperationController.Instance.TryCooperate(controlledMechaGoDownTarget, new CooperationParams
 		{
 			Source = ECooperationActionSource.MechaCommonSkill,
 			ForceInheritTransform = forceInheritTransform,
 			UseGoBattleSkill = useGoBattleSkill,
 			ShouldAiPossess = true
 		});
-		return mechaGoDownTarget;
+		return controlledMechaGoDownTarget;
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -306,8 +317,12 @@ public class TsMechaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static long RequestMechaGoDown(long mechaCreatureId, bool forceInheritTransform, bool useGoBattleSkill)
 	{
-		long mechaGoDownTarget = GetMechaGoDownTarget(mechaCreatureId);
-		SceneTeamController.Instance.RequestChangeRole(mechaGoDownTarget, new RequestChangeRoleParams
+		long controlledMechaGoDownTarget = GetControlledMechaGoDownTarget(mechaCreatureId);
+		if (controlledMechaGoDownTarget == 0L)
+		{
+			return 0L;
+		}
+		SceneTeamController.Instance.RequestChangeRole(controlledMechaGoDownTarget, new RequestChangeRoleParams
 		{
 			FilterSameRole = true,
 			GoDownWaitSkillEnd = true,
@@ -316,21 +331,24 @@ public class TsMechaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 			AiPossessWhenGoDown = false,
 			CanUseGoBattleSkill = useGoBattleSkill
 		});
-		return mechaGoDownTarget;
+		return controlledMechaGoDownTarget;
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static void RequestMechaGoBattle(long mechaCreatureId, bool forceInheritTransform, bool useGoBattleSkill)
 	{
-		SceneTeamController.Instance.RequestChangeRole(mechaCreatureId, new RequestChangeRoleParams
+		if (!IsControlledMecha(mechaCreatureId))
 		{
-			FilterSameRole = true,
-			GoDownWaitSkillEnd = true,
-			ForceInheritTransform = forceInheritTransform,
-			MechaDriverPoly = EMechaDriverUpdatePoly.UseGoDown,
-			AiPossessWhenGoDown = false,
-			CanUseGoBattleSkill = useGoBattleSkill
-		});
+			SceneTeamController.Instance.RequestChangeRole(mechaCreatureId, new RequestChangeRoleParams
+			{
+				FilterSameRole = true,
+				GoDownWaitSkillEnd = true,
+				ForceInheritTransform = forceInheritTransform,
+				MechaDriverPoly = EMechaDriverUpdatePoly.UseGoDown,
+				AiPossessWhenGoDown = false,
+				CanUseGoBattleSkill = useGoBattleSkill
+			});
+		}
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -357,8 +375,31 @@ public class TsMechaBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 		return false;
 	}
 
+	private static bool IsControlledMecha(long mechaCreatureId)
+	{
+		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+		if (getCurrentTeamItem != null && getCurrentTeamItem.IsMecha())
+		{
+			return getCurrentTeamItem.GetCreatureDataId() == mechaCreatureId;
+		}
+		return false;
+	}
+
+	private static long GetControlledMechaGoDownTarget(long mechaCreatureId)
+	{
+		if (!IsControlledMecha(mechaCreatureId))
+		{
+			return 0L;
+		}
+		return GetMechaGoDownTarget(mechaCreatureId);
+	}
+
 	public static long GetMechaGoDownTarget(long mechaCreatureId)
 	{
+		if (!SceneTeamModel.Instance.IsTeamReady)
+		{
+			return 0L;
+		}
 		EntityHandle? entity = CreatureModel.Instance.GetEntity(mechaCreatureId);
 		object obj;
 		if (entity == null)

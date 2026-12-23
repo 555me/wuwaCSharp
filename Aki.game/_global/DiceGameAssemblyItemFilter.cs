@@ -11,11 +11,11 @@ public class DiceGameAssemblyItemFilter : CommonFilter
 		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		DiceGameAssemblyItemData diceGameAssemblyItemData = (DiceGameAssemblyItemData)data;
+		DiceGameAssemblyItemEntry diceGameAssemblyItemEntry = (DiceGameAssemblyItemEntry)data;
 		int num;
-		if (diceGameAssemblyItemData.Type != EDiceGameAssemblyItemType.Dice)
+		if (diceGameAssemblyItemEntry.Type != EDiceGameAssemblyItemType.Dice)
 		{
-			Nullable badge = DiceGameConfig.Instance.GetBadge(diceGameAssemblyItemData.Id);
+			Nullable badge = DiceGameConfig.Instance.GetBadge(diceGameAssemblyItemEntry.Id);
 			if (!badge.HasValue)
 			{
 				num = 0;
@@ -28,7 +28,7 @@ public class DiceGameAssemblyItemFilter : CommonFilter
 		}
 		else
 		{
-			Nullable dice = DiceGameConfig.Instance.GetDice(diceGameAssemblyItemData.Id);
+			Nullable dice = DiceGameConfig.Instance.GetDice(diceGameAssemblyItemEntry.Id);
 			if (!dice.HasValue)
 			{
 				num = 0;

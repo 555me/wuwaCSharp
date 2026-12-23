@@ -2934,7 +2934,7 @@ public class SkillButtonData : ISkillButtonData
 	private bool IsExploreOverriddenByIconOnly()
 	{
 		int num = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"];
-		if (ActionType == EInputAction.幻象1 && SkillIdTagId == 0 && SkillIconTagId != 0)
+		if ((ConfigRole.HasValue || ConfigCommon.HasValue) && ActionType == EInputAction.幻象1 && SkillIdTagId == 0 && SkillIconTagId != 0)
 		{
 			return SkillIconTagId != num;
 		}
@@ -2944,7 +2944,7 @@ public class SkillButtonData : ISkillButtonData
 	public bool IsVehicleIntegrationSkill()
 	{
 		int num = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"];
-		if (ButtonType == ESkillButtonType.幻象1 && ActionType == EInputAction.幻象1 && (SkillIdTagId == 0 || SkillIdTagId == num) && (SkillIconTagId == 0 || SkillIconTagId == num) && !HasFormationIconOverride())
+		if ((ConfigRole.HasValue || ConfigCommon.HasValue) && !IsMechaEntity && ButtonType == ESkillButtonType.幻象1 && ActionType == EInputAction.幻象1 && (SkillIdTagId == 0 || SkillIdTagId == num) && (SkillIconTagId == 0 || SkillIconTagId == num) && !HasFormationIconOverride())
 		{
 			return RouletteModel.Instance.CurrentExploreSkillId == 7013;
 		}

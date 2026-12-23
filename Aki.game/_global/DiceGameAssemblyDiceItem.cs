@@ -10,7 +10,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssemblyItemData>, IGridProxy<DiceGameAssemblyItemData>, IGridProxy
+internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssemblyItemEntry>, IGridProxy<DiceGameAssemblyItemEntry>, IGridProxy
 {
 	private class EComponents
 	{
@@ -175,7 +175,7 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 
 	private bool Selected;
 
-	private DiceGameAssemblyItemData Data;
+	private DiceGameAssemblyItemEntry Data;
 
 	private Action? UndeterminedClicked;
 
@@ -213,7 +213,7 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		num = 0;
 		span2[num] = (0, (Action<EToggleState>)((EToggleState _) =>
 		{
-			DiceGameEntryGrid<DiceGameAssemblyItemData>.SetToggleChecked(GetExtendToggle(0), Selected);
+			DiceGameEntryGrid<DiceGameAssemblyItemEntry>.SetToggleChecked(GetExtendToggle(0), Selected);
 			ShowTips();
 		}));
 		BtnBindInfo = list2;
@@ -264,20 +264,20 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		UndeterminedClicked = null;
 	}
 
-	public override void Refresh(DiceGameAssemblyItemData data, bool isSelected, int gridIndex)
+	public override void Refresh(DiceGameAssemblyItemEntry data, bool isSelected, int gridIndex)
 	{
 		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0414: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0419: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0434: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0439: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043f: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		ConfigId = data.Id;
 		Selected = isSelected;
@@ -325,7 +325,7 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		Badge?.SetUiActive(hasValue);
 		if (hasValue)
 		{
-			Badge?.Refresh(data.Id, !data.Opponent, data.ActivityId);
+			Badge?.Refresh(data.Id, !data.Opponent, data.ActivityId, data.CoreBadgeLevel);
 		}
 		UUIItem? item = GetItem(1);
 		if (item != null)
@@ -511,7 +511,7 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		{
 			rootItem.SetAlpha(flag3 ? 0.5f : 1f);
 		}
-		DiceGameEntryGrid<DiceGameAssemblyItemData>.SetToggleChecked(GetExtendToggle(0), isSelected);
+		DiceGameEntryGrid<DiceGameAssemblyItemEntry>.SetToggleChecked(GetExtendToggle(0), isSelected);
 		UUIExtendToggle? extendToggle = GetExtendToggle(0);
 		if (extendToggle != null)
 		{
@@ -519,7 +519,7 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 		}
 	}
 
-	public UniTask RefreshAsync(DiceGameAssemblyItemData data, bool isSelected, int gridIndex)
+	public UniTask RefreshAsync(DiceGameAssemblyItemEntry data, bool isSelected, int gridIndex)
 	{
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		Refresh(data, isSelected, gridIndex);
@@ -529,16 +529,16 @@ internal sealed class DiceGameAssemblyDiceItem : DiceGameEntryGrid<DiceGameAssem
 	public override void OnSelected(bool fireEvent)
 	{
 		Selected = true;
-		DiceGameEntryGrid<DiceGameAssemblyItemData>.SetToggleChecked(GetExtendToggle(0), isChecked: true);
+		DiceGameEntryGrid<DiceGameAssemblyItemEntry>.SetToggleChecked(GetExtendToggle(0), isChecked: true);
 	}
 
 	public override void OnDeselected(bool fireEvent)
 	{
 		Selected = false;
-		DiceGameEntryGrid<DiceGameAssemblyItemData>.SetToggleChecked(GetExtendToggle(0), isChecked: false);
+		DiceGameEntryGrid<DiceGameAssemblyItemEntry>.SetToggleChecked(GetExtendToggle(0), isChecked: false);
 	}
 
-	public override object GetKey(DiceGameAssemblyItemData data, int gridIndex)
+	public override object GetKey(DiceGameAssemblyItemEntry data, int gridIndex)
 	{
 		return $"{data.Type}:{data.Id}";
 	}

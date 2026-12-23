@@ -19,7 +19,7 @@ public class MechaController : ControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAsyncMechaCreateRequest_003Ed__31 : IAsyncStateMachine
+	private struct _003CAsyncMechaCreateRequest_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -91,7 +91,7 @@ public class MechaController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val3;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CAsyncMechaCreateRequest_003Ed__31>(ref val3, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CAsyncMechaCreateRequest_003Ed__34>(ref val3, ref this);
 							return;
 						}
 					}
@@ -174,6 +174,12 @@ public class MechaController : ControllerBase
 
 	private TimerHandle? WaitRetryTimer;
 
+	private const int MechaStateCheckInterval = 100;
+
+	private int MechaStateCheckRetries;
+
+	private TimerHandle? MechaStateCheckTimer;
+
 	private bool LastIsOnMecha;
 
 	private int LastMechaEntityId;
@@ -212,6 +218,7 @@ public class MechaController : ControllerBase
 		EventSystem.Instance.Add(EEventName.OnSkillEnd, (Delegate)new Action<int, int>(OnSwitchMechaSkillEnd));
 		EventSystem.Instance.Add(EEventName.TeleportBlockSkillStateChange, (Action)OnTeleportBlockSkillStateChange);
 		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Add(EEventName.OnUpdateSceneTeam, (Action)RequestMechaStateCheck);
 		EventSystem.Instance.Add(EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
 		return true;
 	}
@@ -223,6 +230,7 @@ public class MechaController : ControllerBase
 		MechaCreateRequesting = false;
 		WorldDoneCount = 0;
 		IsWaitingDestroyMecha = false;
+		CancelMechaStateCheck();
 		ResetSwitchMechaBySkillState();
 		LastIsOnMecha = false;
 		LastMechaEntityId = 0;
@@ -243,12 +251,14 @@ public class MechaController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.OnSkillEnd, (Delegate)new Action<int, int>(OnSwitchMechaSkillEnd));
 		EventSystem.Instance.Remove(EEventName.TeleportBlockSkillStateChange, (Action)OnTeleportBlockSkillStateChange);
 		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Remove(EEventName.OnUpdateSceneTeam, (Action)RequestMechaStateCheck);
 		EventSystem.Instance.Remove(EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
 		return true;
 	}
 
 	private void OnChangeRole(EntityHandle newEntityHandle, EntityHandle? oldEntityHandle)
 	{
+		RequestMechaStateCheck();
 		bool flag = MechaFunctionUtils.CurrentIsOnMecha();
 		int num = (flag ? (SceneTeamModel.Instance.GetCurrentEntity?.Id ?? 0) : 0);
 		if (LastIsOnMecha != flag || LastMechaEntityId != num)
@@ -389,18 +399,18 @@ public class MechaController : ControllerBase
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CAsyncMechaCreateRequest_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CAsyncMechaCreateRequest_003Ed__34))]
 	private UniTask AsyncMechaCreateRequest(bool isCreate)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CAsyncMechaCreateRequest_003Ed__31 obj = default;
+		_003CAsyncMechaCreateRequest_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isCreate = isCreate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAsyncMechaCreateRequest_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAsyncMechaCreateRequest_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -473,6 +483,100 @@ public class MechaController : ControllerBase
 				});
 			}
 		}
+	}
+
+	private void RequestMechaStateCheck()
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Expected Obj, but got Unknown
+		if (MechaStateCheckTimer == null && SceneTeamModel.Instance.CurrentGroupType == ETeamGroupType.Battle)
+		{
+			MechaStateCheckRetries = 0;
+			MechaStateCheckTimer = TimerSystem.GameplayTimeInstance.Next((TTimerAction)CheckMechaState, (Stat)null, (string)null);
+		}
+	}
+
+	private void CancelMechaStateCheck()
+	{
+		TimerHandle? mechaStateCheckTimer = MechaStateCheckTimer;
+		if (mechaStateCheckTimer != null)
+		{
+			mechaStateCheckTimer.Remove();
+		}
+		MechaStateCheckTimer = null;
+		MechaStateCheckRetries = 0;
+	}
+
+	private void CheckMechaState(float delta)
+	{
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Expected Obj, but got Unknown
+		MechaStateCheckTimer = null;
+		SceneTeamModel instance = SceneTeamModel.Instance;
+		if (!instance.IsTeamReady || instance.CurrentGroupType != ETeamGroupType.Battle || IsWaitingDestroyMecha)
+		{
+			return;
+		}
+		WorldEntity playerEntity = FormationDataController.Instance.GetPlayerEntity(CreatureModel.Instance.GetPlayerId());
+		PlayerTagComponent playerTagComponent = ((playerEntity != null && ((ObjectBase)playerEntity).Valid) ? ((Entity)playerEntity).GetComponent<PlayerTagComponent>() : null);
+		if (playerTagComponent == null)
+		{
+			return;
+		}
+		bool flag = playerTagComponent.TagContainerHasTag(disableMechaTagId);
+		bool flag2 = playerTagComponent.TagContainerHasTag(forceMechaTagId);
+		if (!flag && !flag2)
+		{
+			return;
+		}
+		if (flag & flag2)
+		{
+			if (MechaStateCheckRetries == 0)
+			{
+				Log.Instance.Warn((ELogModule)357, (ELogAuthor)114, "禁用机甲和禁止下机甲同时存在，优先按禁用机甲处理", default(ReadOnlySpan<(string, object)>));
+			}
+			flag2 = false;
+		}
+		SceneTeamItem getCurrentTeamItem = instance.GetCurrentTeamItem;
+		if (getCurrentTeamItem == null || !getCurrentTeamItem.IsMyRole() || getCurrentTeamItem.IsMecha() == flag2 || !CanSwitchMechaItem(getCurrentTeamItem))
+		{
+			return;
+		}
+		if (instance.ChangingRole)
+		{
+			if (MechaStateCheckRetries <= 21)
+			{
+				MechaStateCheckRetries++;
+				MechaStateCheckTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)CheckMechaState, 100f, (Stat)null, (string)null, true, 1f);
+			}
+			return;
+		}
+		long param = ((!flag2) ? TsMechaBlueprintFunctionLibrary.GetMechaGoDownTarget(getCurrentTeamItem.GetCreatureDataId()) : (CharacterUtils.GetPlayerMecha()?.CreatureDataId ?? 0));
+		SceneTeamItem teamItem = instance.GetTeamItem(param, new GetTeamItemOptions
+		{
+			ParamType = ETeamParamType.CreatureDataId,
+			OnlyMyRole = true,
+			IncludeMecha = flag2
+		});
+		if (teamItem != null && teamItem.IsMecha() == flag2 && CanSwitchMechaItem(teamItem))
+		{
+			TrySwitchMechaBySkill(flag2);
+		}
+	}
+
+	private static bool CanSwitchMechaItem(SceneTeamItem item)
+	{
+		EntityHandle? entityHandle = item.EntityHandle;
+		if (entityHandle != null && entityHandle.Valid && item.CanControl())
+		{
+			WorldEntity? entity = item.EntityHandle.Entity;
+			if (entity == null)
+			{
+				return false;
+			}
+			return ((Entity)entity).GetComponent<CreatureDataComponent>()?.GetRemoveState() == false;
+		}
+		return false;
 	}
 
 	public void TrySwitchMechaBySkill(bool active)
@@ -935,6 +1039,7 @@ public class MechaController : ControllerBase
 	protected override bool OnLeaveLevel()
 	{
 		IsWaitingDestroyMecha = false;
+		CancelMechaStateCheck();
 		ResetSwitchMechaBySkillState();
 		ClearPendingMechaSuits();
 		return ((ControllerBase)this).OnLeaveLevel();

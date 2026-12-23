@@ -73,7 +73,12 @@ public class JellyfishFollowShooterController : ControllerBase
 						//IL_0007: Expected Obj, but got Unknown
 						//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+						//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 						//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+						//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+						//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+						//IL_00b8: Invalid comparison between Unknown and I4
+						//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 						FollowShooterInteractPointResponse val3 = (FollowShooterInteractPointResponse)msg;
 						if (val3 == null)
 						{
@@ -107,7 +112,11 @@ public class JellyfishFollowShooterController : ControllerBase
 								}
 								JellyfishFollowShooterModel.Instance.SetIsInLeave(isInLeave: false);
 							}
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, (EResponseMessageId)19675);
+							ErrorCode code = val3.Code;
+							if (code - 3300061 > 3)
+							{
+								ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, (EResponseMessageId)19675);
+							}
 							customPromise.SetResult(false);
 						}
 						else

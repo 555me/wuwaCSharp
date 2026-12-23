@@ -21,6 +21,8 @@ public abstract class SceneInteractHookSessionBase<TPoint>(long token, int point
 
 	public bool SkillStarted { get; private set; }
 
+	public bool RoleEventsSubscribed { get; private set; }
+
 	public bool PointActivated { get; private set; }
 
 	public bool PointEnded { get; private set; }
@@ -50,6 +52,26 @@ public abstract class SceneInteractHookSessionBase<TPoint>(long token, int point
 	public void MarkSkillStarted()
 	{
 		SkillStarted = true;
+	}
+
+	public bool TryMarkRoleEventsSubscribed()
+	{
+		if (RoleEventsSubscribed)
+		{
+			return false;
+		}
+		RoleEventsSubscribed = true;
+		return true;
+	}
+
+	public bool TryConsumeRoleEventsSubscribed()
+	{
+		if (!RoleEventsSubscribed)
+		{
+			return false;
+		}
+		RoleEventsSubscribed = false;
+		return true;
 	}
 
 	public bool TryMarkPointActivated()

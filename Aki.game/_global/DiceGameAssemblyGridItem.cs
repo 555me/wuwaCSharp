@@ -6,9 +6,9 @@ using CSharpScript.Game.Module.Util;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
-internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<DiceGameAssemblyItemData>, IGridProxy
+internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<DiceGameAssemblyItemEntry>, IGridProxy
 {
-	private DiceGameAssemblyItemData? ItemData;
+	private DiceGameAssemblyItemEntry? ItemData;
 
 	private bool ShowingLongPressTips;
 
@@ -34,10 +34,10 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		{
 			if (!shortPress && !ShowingLongPressTips)
 			{
-				DiceGameAssemblyItemData? itemData = ItemData;
+				DiceGameAssemblyItemEntry? itemData = ItemData;
 				if (itemData.HasValue)
 				{
-					DiceGameAssemblyItemData valueOrDefault = itemData.GetValueOrDefault();
+					DiceGameAssemblyItemEntry valueOrDefault = itemData.GetValueOrDefault();
 					if (valueOrDefault.Interactive)
 					{
 						ShowingLongPressTips = true;
@@ -80,10 +80,10 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		{
 			return;
 		}
-		DiceGameAssemblyItemData? itemData = ItemData;
+		DiceGameAssemblyItemEntry? itemData = ItemData;
 		if (itemData.HasValue)
 		{
-			DiceGameAssemblyItemData valueOrDefault = itemData.GetValueOrDefault();
+			DiceGameAssemblyItemEntry valueOrDefault = itemData.GetValueOrDefault();
 			if (valueOrDefault.Interactive)
 			{
 				valueOrDefault.OnShowTips(valueOrDefault.Type, valueOrDefault.Id);
@@ -97,10 +97,10 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		{
 			return;
 		}
-		DiceGameAssemblyItemData? itemData = ItemData;
+		DiceGameAssemblyItemEntry? itemData = ItemData;
 		if (itemData.HasValue)
 		{
-			DiceGameAssemblyItemData valueOrDefault = itemData.GetValueOrDefault();
+			DiceGameAssemblyItemEntry valueOrDefault = itemData.GetValueOrDefault();
 			if (valueOrDefault.Interactive)
 			{
 				valueOrDefault.OnHideTips(valueOrDefault.Type, valueOrDefault.Id);
@@ -114,12 +114,12 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		{
 			return;
 		}
-		DiceGameAssemblyItemData? itemData = ItemData;
+		DiceGameAssemblyItemEntry? itemData = ItemData;
 		if (!itemData.HasValue)
 		{
 			return;
 		}
-		DiceGameAssemblyItemData valueOrDefault = itemData.GetValueOrDefault();
+		DiceGameAssemblyItemEntry valueOrDefault = itemData.GetValueOrDefault();
 		if (valueOrDefault.Interactive)
 		{
 			MarkItemRead(valueOrDefault);
@@ -131,7 +131,7 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		}
 	}
 
-	private void MarkItemRead(DiceGameAssemblyItemData data)
+	private void MarkItemRead(DiceGameAssemblyItemEntry data)
 	{
 		if (!data.ReadOnly && data.ActivityId > 0 && IsItemNew(data))
 		{
@@ -140,7 +140,7 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		}
 	}
 
-	private static bool IsItemNew(DiceGameAssemblyItemData data)
+	private static bool IsItemNew(DiceGameAssemblyItemEntry data)
 	{
 		if (data.Type != EDiceGameAssemblyItemType.Dice)
 		{
@@ -149,7 +149,7 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		return DiceGameModel.Instance.IsDiceNew(data.ActivityId, data.Id);
 	}
 
-	public void Refresh(DiceGameAssemblyItemData data, bool isSelected, int gridIndex)
+	public void Refresh(DiceGameAssemblyItemEntry data, bool isSelected, int gridIndex)
 	{
 		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
@@ -247,10 +247,10 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		} : null);
 		BindReduceButtonCallback((MediumItemGridButtonCallback _) =>
 		{
-			DiceGameAssemblyItemData? itemData = ItemData;
+			DiceGameAssemblyItemEntry? itemData = ItemData;
 			if (itemData.HasValue)
 			{
-				DiceGameAssemblyItemData valueOrDefault4 = itemData.GetValueOrDefault();
+				DiceGameAssemblyItemEntry valueOrDefault4 = itemData.GetValueOrDefault();
 				if (valueOrDefault4.Interactive && !valueOrDefault4.ReadOnly)
 				{
 					MarkItemRead(valueOrDefault4);
@@ -262,7 +262,7 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 		SetToggleInteractive(data.Interactive);
 	}
 
-	public UniTask RefreshAsync(DiceGameAssemblyItemData data, bool isSelected, int gridIndex)
+	public UniTask RefreshAsync(DiceGameAssemblyItemEntry data, bool isSelected, int gridIndex)
 	{
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		Refresh(data, isSelected, gridIndex);
@@ -289,7 +289,7 @@ internal sealed class DiceGameAssemblyGridItem : MediumItemGrid, IGridProxy<Dice
 	{
 	}
 
-	public object GetKey(DiceGameAssemblyItemData data, int gridIndex)
+	public object GetKey(DiceGameAssemblyItemEntry data, int gridIndex)
 	{
 		return (data.Type, data.Id, data.CopyIndex);
 	}

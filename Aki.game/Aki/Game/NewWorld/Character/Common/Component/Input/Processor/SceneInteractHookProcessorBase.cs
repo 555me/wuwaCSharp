@@ -266,7 +266,7 @@ public abstract class SceneInteractHookProcessorBase<TSession, TPoint>(int owner
 			return false;
 		}
 		CurrentSession = session;
-		SubscribeRoleEvents(session.CommitContext.CurrentRoleHandle);
+		SubscribeRoleEvents(session);
 		return true;
 	}
 
@@ -595,12 +595,15 @@ public abstract class SceneInteractHookProcessorBase<TSession, TPoint>(int owner
 
 	protected void UnsubscribeRoleEvents(TSession session)
 	{
-		WorldEntity entity = session.CommitContext.CurrentRoleHandle.Entity;
-		if (entity != null)
+		if (session.TryConsumeRoleEventsSubscribed())
 		{
-			EventSystem.Instance.RemoveWithTarget<int, int>(entity, EEventName.CharInterruptSkill, OnSkillInterrupt);
-			EventSystem.Instance.RemoveWithTarget<int, int>(entity, EEventName.OnSkillEnd, OnSkillEnd);
-			EventSystem.Instance.RemoveWithTarget<int, int, bool>(entity, EEventName.CharUseSkill, OnCharUseSkill);
+			WorldEntity entity = session.CommitContext.CurrentRoleHandle.Entity;
+			if (entity != null)
+			{
+				EventSystem.Instance.RemoveWithTarget<int, int>(entity, EEventName.CharInterruptSkill, OnSkillInterrupt);
+				EventSystem.Instance.RemoveWithTarget<int, int>(entity, EEventName.OnSkillEnd, OnSkillEnd);
+				EventSystem.Instance.RemoveWithTarget<int, int, bool>(entity, EEventName.CharUseSkill, OnCharUseSkill);
+			}
 		}
 	}
 
@@ -723,13 +726,14 @@ public abstract class SceneInteractHookProcessorBase<TSession, TPoint>(int owner
 		}
 	}
 
-	private void SubscribeRoleEvents(EntityHandle role)
+	private void SubscribeRoleEvents(TSession session)
 	{
-		if (role.Entity != null)
+		WorldEntity entity = session.CommitContext.CurrentRoleHandle.Entity;
+		if (entity != null && session.TryMarkRoleEventsSubscribed())
 		{
-			EventSystem.Instance.AddWithTarget<int, int>(role.Entity, EEventName.CharInterruptSkill, OnSkillInterrupt);
-			EventSystem.Instance.AddWithTarget<int, int>(role.Entity, EEventName.OnSkillEnd, OnSkillEnd);
-			EventSystem.Instance.AddWithTarget<int, int, bool>(role.Entity, EEventName.CharUseSkill, OnCharUseSkill);
+			EventSystem.Instance.AddWithTarget<int, int>(entity, EEventName.CharInterruptSkill, OnSkillInterrupt);
+			EventSystem.Instance.AddWithTarget<int, int>(entity, EEventName.OnSkillEnd, OnSkillEnd);
+			EventSystem.Instance.AddWithTarget<int, int, bool>(entity, EEventName.CharUseSkill, OnCharUseSkill);
 		}
 	}
 }
