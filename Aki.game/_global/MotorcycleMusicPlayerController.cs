@@ -741,28 +741,82 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	private void CheckAndFallbackToDefaultAlbum()
 	{
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
 		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
 		int curPlayAlbum = instance.GetCurPlayAlbum();
-		if (!instance.ShouldFallbackForExpired(curPlayAlbum))
+		int curPlayMusicId = instance.GetCurPlayMusicId();
+		PhonographConfig instance2 = PhonographConfig.Instance;
+		int num;
+		if (curPlayMusicId <= 0)
 		{
-			return;
+			num = -1;
 		}
-		ClearDelayPlayTimer();
-		StopMusic();
-		instance.SwitchToDefaultAlbumWithoutPlay();
-		List<PhonographMusic> unlockMusicByAlbum = instance.GetUnlockMusicByAlbum(instance.GetCurPlayAlbum());
-		List<int> list = new List<int>();
-		foreach (PhonographMusic item in unlockMusicByAlbum)
+		else
 		{
-			PhonographMusic current = item;
-			list.Add(current.Id);
+			int? num2;
+			if (instance2 == null)
+			{
+				num2 = null;
+			}
+			else
+			{
+				Nullable musicById = instance2.GetMusicById(curPlayMusicId);
+				if (!musicById.HasValue)
+				{
+					num2 = null;
+				}
+				else
+				{
+					PhonographMusic valueOrDefault = musicById.GetValueOrDefault();
+					num2 = valueOrDefault.AlbumId;
+				}
+			}
+			num = num2 ?? (-1);
 		}
-		instance.SetPlayList(list);
-		EventSystem.Instance.Emit(EEventName.OnMotorMusicForceRefresh, instance.GetCurPlayAlbum());
-		EventSystem.Instance.Emit(EEventName.OnMotorSwitchMusic);
-		ScrollingTipsController.Instance.ShowTipsByTextId("MotorMusic_TimeLimited_tips");
+		int num3 = num;
+		int num4;
+		if (instance.ShouldFallbackForExpired(num3))
+		{
+			if (!instance.IsTimeLimitAlbum(num3))
+			{
+				if (instance2 == null)
+				{
+					num4 = 0;
+				}
+				else
+				{
+					Nullable musicAlbumById = instance2.GetMusicAlbumById(num3);
+					int? num5;
+					if (!musicAlbumById.HasValue)
+					{
+						num5 = null;
+					}
+					else
+					{
+						PhonographAlbum valueOrDefault2 = musicAlbumById.GetValueOrDefault();
+						num5 = valueOrDefault2.TimeQuantum;
+					}
+					num4 = ((num5 > 0) ? 1 : 0);
+				}
+			}
+			else
+			{
+				num4 = 1;
+			}
+		}
+		else
+		{
+			num4 = 0;
+		}
+		bool flag = (byte)num4 != 0;
+		if (instance.ShouldFallbackForExpired(curPlayAlbum) || flag)
+		{
+			ClearDelayPlayTimer();
+			HandleCurAlbumTimeLimitExpired();
+		}
 	}
 
 	private void OnEnterVehicle(VehiclePassengerInfo info, bool byChangeRole)
@@ -1000,92 +1054,130 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	public void PlayAlbumMusic(int albumId, int musicId, bool startPaused = false)
 	{
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
 		if (!CheckIsEnable(showFailTips: true))
 		{
 			return;
 		}
 		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
-		int? num = null;
-		Nullable val = PhonographConfig.Instance?.GetMusicById(musicId);
-		PhonographMusic value;
-		if (val.HasValue)
+		PhonographConfig instance2 = PhonographConfig.Instance;
+		Nullable val = instance2?.GetMusicById(musicId);
+		int num;
+		PhonographMusic val2;
+		if (!val.HasValue)
 		{
-			value = val.Value;
-			if (instance.IsTimeLimitAlbum(value.AlbumId))
-			{
-				value = val.Value;
-				num = value.AlbumId;
-			}
-		}
-		if (instance.ShouldFallbackForExpired(albumId) || (num.HasValue && instance.ShouldFallbackForExpired(num.Value)))
-		{
-			HandleCurAlbumTimeLimitExpired();
-			return;
-		}
-		if (instance.IsMusicNew(musicId))
-		{
-			instance.ClearMusicNew(musicId);
-		}
-		instance.SetCurPlayMusic(albumId, musicId);
-		Nullable val2 = PhonographConfig.Instance?.GetMusicById(musicId);
-		if (!val2.HasValue)
-		{
-			return;
-		}
-		instance.SetIsPause(startPaused, !startPaused);
-		StopMusic();
-		int handleId = -1;
-		AudioSystem instance2 = AudioSystem.Instance;
-		value = val2.Value;
-		handleId = instance2.PostEvent(value.MusicEvent, (AActor)(object)Global.CharacterCameraManager, (Nullable)new PostEventArgs
-		{
-			CallbackMask = (ECallbackMask)1,
-			CallbackHandler = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
-			{
-				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-				if ((int)callbackType == 0 && handleId == CurHandleId)
-				{
-					OnMusicEnd();
-				}
-			}
-		});
-		if (startPaused)
-		{
-			AudioSystem.Instance.ExecuteAction(handleId, (EAudioActionType)1, (Nullable)new ExecuteActionArgs
-			{
-				TransitionDuration = 0
-			});
-		}
-		GetMusicDurationAsync(musicId);
-		IsPlaying = !startPaused;
-		EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
-		EventSystem.Instance.Emit(EEventName.OnMotorSwitchMusic);
-		CurHandleId = handleId;
-		AudioSystem.Instance.SetState("system_motor_radio", startPaused ? "none" : "playing", true);
-		if (IsInMecha)
-		{
-			MechaMusicPlayLogEvent mechaMusicPlayLogEvent = new MechaMusicPlayLogEvent();
-			mechaMusicPlayLogEvent.i_item_id = musicId;
-			mechaMusicPlayLogEvent.i_album_id = albumId;
-			LogReportController.Instance.LogReport(mechaMusicPlayLogEvent);
+			num = -1;
 		}
 		else
 		{
-			MotorcycleMusicPlayLogEvent motorcycleMusicPlayLogEvent = new MotorcycleMusicPlayLogEvent();
-			motorcycleMusicPlayLogEvent.i_item_id = musicId;
-			motorcycleMusicPlayLogEvent.i_album_id = albumId;
-			LogReportController.Instance.LogReport(motorcycleMusicPlayLogEvent);
+			val2 = val.GetValueOrDefault();
+			num = val2.AlbumId;
+		}
+		int num2 = num;
+		int num3;
+		if (instance.ShouldFallbackForExpired(num2))
+		{
+			if (!instance.IsTimeLimitAlbum(num2))
+			{
+				if (instance2 == null)
+				{
+					num3 = 0;
+				}
+				else
+				{
+					Nullable musicAlbumById = instance2.GetMusicAlbumById(num2);
+					int? num4;
+					if (!musicAlbumById.HasValue)
+					{
+						num4 = null;
+					}
+					else
+					{
+						PhonographAlbum valueOrDefault = musicAlbumById.GetValueOrDefault();
+						num4 = valueOrDefault.TimeQuantum;
+					}
+					num3 = ((num4 > 0) ? 1 : 0);
+				}
+			}
+			else
+			{
+				num3 = 1;
+			}
+		}
+		else
+		{
+			num3 = 0;
+		}
+		bool flag = (byte)num3 != 0;
+		if (instance.ShouldFallbackForExpired(albumId) | flag)
+		{
+			HandleCurAlbumTimeLimitExpired();
+		}
+		else
+		{
+			if (!val.HasValue)
+			{
+				return;
+			}
+			if (instance.IsMusicNew(musicId))
+			{
+				instance.ClearMusicNew(musicId);
+			}
+			instance.SetCurPlayMusic(albumId, musicId);
+			instance.SetIsPause(startPaused, !startPaused);
+			StopMusic();
+			int handleId = -1;
+			AudioSystem instance3 = AudioSystem.Instance;
+			val2 = val.Value;
+			handleId = instance3.PostEvent(val2.MusicEvent, (AActor)(object)Global.CharacterCameraManager, (Nullable)new PostEventArgs
+			{
+				CallbackMask = (ECallbackMask)1,
+				CallbackHandler = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
+				{
+					//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+					if ((int)callbackType == 0 && handleId == CurHandleId)
+					{
+						OnMusicEnd();
+					}
+				}
+			});
+			if (startPaused)
+			{
+				AudioSystem.Instance.ExecuteAction(handleId, (EAudioActionType)1, (Nullable)new ExecuteActionArgs
+				{
+					TransitionDuration = 0
+				});
+			}
+			GetMusicDurationAsync(musicId);
+			IsPlaying = !startPaused;
+			EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
+			EventSystem.Instance.Emit(EEventName.OnMotorSwitchMusic);
+			CurHandleId = handleId;
+			AudioSystem.Instance.SetState("system_motor_radio", startPaused ? "none" : "playing", true);
+			if (IsInMecha)
+			{
+				MechaMusicPlayLogEvent mechaMusicPlayLogEvent = new MechaMusicPlayLogEvent();
+				mechaMusicPlayLogEvent.i_item_id = musicId;
+				mechaMusicPlayLogEvent.i_album_id = albumId;
+				LogReportController.Instance.LogReport(mechaMusicPlayLogEvent);
+			}
+			else
+			{
+				MotorcycleMusicPlayLogEvent motorcycleMusicPlayLogEvent = new MotorcycleMusicPlayLogEvent();
+				motorcycleMusicPlayLogEvent.i_item_id = musicId;
+				motorcycleMusicPlayLogEvent.i_album_id = albumId;
+				LogReportController.Instance.LogReport(motorcycleMusicPlayLogEvent);
+			}
 		}
 	}
 
@@ -1164,44 +1256,43 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	public void ResumeMusic()
 	{
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		if (!CheckIsEnable(showFailTips: true))
 		{
 			return;
 		}
 		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
-		if (instance.ShouldFallbackForExpired(instance.GetCurPlayAlbum()))
+		if (CurHandleId == -1)
 		{
-			HandleCurAlbumTimeLimitExpired();
-		}
-		else if (CurHandleId == -1)
-		{
-			MotorcycleMusicPlayerModel instance2 = MotorcycleMusicPlayerModel.Instance;
-			int curPlayAlbum = instance2.GetCurPlayAlbum();
-			int curPlayMusicId = instance2.GetCurPlayMusicId();
+			int curPlayAlbum = instance.GetCurPlayAlbum();
+			int curPlayMusicId = instance.GetCurPlayMusicId();
 			if (curPlayAlbum == -1 || curPlayMusicId == -1)
 			{
 				PlayDefaultMusic(keepPauseState: false);
 				return;
 			}
-			if (instance2.GetCurrentPlayList().Count == 0)
+			if (instance.GetCurrentPlayList().Count == 0)
 			{
-				List<PhonographMusic> unlockMusicByAlbum = instance2.GetUnlockMusicByAlbum(curPlayAlbum);
+				List<PhonographMusic> unlockMusicByAlbum = instance.GetUnlockMusicByAlbum(curPlayAlbum);
 				List<int> list = new List<int>();
 				foreach (PhonographMusic item in unlockMusicByAlbum)
 				{
 					PhonographMusic current = item;
 					list.Add(current.Id);
 				}
-				instance2.SetPlayList(list);
+				instance.SetPlayList(list);
 			}
 			PlayAlbumMusic(curPlayAlbum, curPlayMusicId);
 		}
 		else
 		{
-			instance.SetIsPause(isPause: false, saveToLocalStorage: true);
-			ResumeMusicInner(MotorcycleMusicPlayerConfig.Instance.GetFadeInTime());
+			CheckAndFallbackToDefaultAlbum();
+			if (CurHandleId != -1)
+			{
+				instance.SetIsPause(isPause: false, saveToLocalStorage: true);
+				ResumeMusicInner(MotorcycleMusicPlayerConfig.Instance.GetFadeInTime());
+			}
 		}
 	}
 
@@ -1451,11 +1542,64 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	public bool RequestToggleMusicFavorite(int id)
 	{
-		if (MotorcycleMusicPlayerModel.Instance.ToggleMusicFavorite(id))
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
+		PhonographConfig instance2 = PhonographConfig.Instance;
+		int? num;
+		if (instance2 == null)
+		{
+			num = null;
+		}
+		else
+		{
+			Nullable musicById = instance2.GetMusicById(id);
+			if (!musicById.HasValue)
+			{
+				num = null;
+			}
+			else
+			{
+				PhonographMusic valueOrDefault = musicById.GetValueOrDefault();
+				num = valueOrDefault.AlbumId;
+			}
+		}
+		int num2 = num ?? (-1);
+		if (!instance.IsMusicFavorite(id) && instance.ShouldFallbackForExpired(num2))
+		{
+			if (instance.IsTimeLimitAlbum(num2))
+			{
+				goto IL_00c0;
+			}
+			if (instance2 != null)
+			{
+				Nullable musicAlbumById = instance2.GetMusicAlbumById(num2);
+				int? num3;
+				if (!musicAlbumById.HasValue)
+				{
+					num3 = null;
+				}
+				else
+				{
+					PhonographAlbum valueOrDefault2 = musicAlbumById.GetValueOrDefault();
+					num3 = valueOrDefault2.TimeQuantum;
+				}
+				if (num3 > 0)
+				{
+					goto IL_00c0;
+				}
+			}
+		}
+		if (instance.ToggleMusicFavorite(id))
 		{
 			DelaySendFavoriteUpdateRequest();
 			return true;
 		}
+		return false;
+		IL_00c0:
+		ScrollingTipsController.Instance.ShowTipsByTextId("MotorMusic_TimeLimited_tips");
 		return false;
 	}
 
@@ -1527,29 +1671,29 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	private void ApplyMotorRadioEnableState()
 	{
-		if (IsInRadioVehicle())
+		if (!IsInRadioVehicle())
 		{
-			MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
-			if (!instance.IsEnable)
-			{
-				PauseMusicInner(MotorcycleMusicPlayerConfig.Instance.GetInterruptFadeOutTime());
-			}
-			else if (instance.GetIsPause())
-			{
-				IsMechaMusicStartPending = false;
-			}
-			else if (instance.ShouldFallbackForExpired(instance.GetCurPlayAlbum()))
-			{
-				HandleCurAlbumTimeLimitExpired();
-			}
-			else if (CurHandleId == -1)
-			{
-				TryStartPendingMechaMusic();
-			}
-			else
-			{
-				ResumeMusicInner(MotorcycleMusicPlayerConfig.Instance.GetRestartFadeInTime());
-			}
+			return;
+		}
+		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
+		if (!instance.IsEnable)
+		{
+			PauseMusicInner(MotorcycleMusicPlayerConfig.Instance.GetInterruptFadeOutTime());
+			return;
+		}
+		if (instance.GetIsPause())
+		{
+			IsMechaMusicStartPending = false;
+			return;
+		}
+		CheckAndFallbackToDefaultAlbum();
+		if (CurHandleId == -1)
+		{
+			TryStartPendingMechaMusic();
+		}
+		else
+		{
+			ResumeMusicInner(MotorcycleMusicPlayerConfig.Instance.GetRestartFadeInTime());
 		}
 	}
 

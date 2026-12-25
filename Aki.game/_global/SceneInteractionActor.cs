@@ -329,10 +329,6 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 
 	private readonly Dictionary<(string ReferenceActorKey, FName ParameterName), SceneInteractionMeshParameterBinding> ActorMeshParameterBindings = new Dictionary<(string, FName), SceneInteractionMeshParameterBinding>();
 
-	private Action<int>? OnEffectFinishCallback;
-
-	private Action<ELoadEffectResult, int, bool>? OnEffectPlayingCallback;
-
 	public const string __ObjectPath = "/Game/Aki/TypeScript/Game/Render/Scene/Item/SceneInteractionActor.SceneInteractionActor_C";
 
 	private static nint _ClassPtr;
@@ -1186,22 +1182,22 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0324: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0403: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0408: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0410: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0300: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
 		PbDataId = pbDataId;
 		HandleId = handleId;
 		EntityId = entityId;
@@ -1246,39 +1242,23 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 				}
 			}
 		}
-		OnEffectFinishCallback = (int handle) =>
-		{
-			ActiveEffectInfoMap?.Remove(handle);
-		};
-		OnEffectPlayingCallback = (ELoadEffectResult result, int handle, bool notifyAllEffectPlaying) =>
-		{
-			if (((UnrealObject)this).IsValid() && result == ELoadEffectResult.Success && EffectSystem.Instance.IsValid(handle) && ActiveEffectInfoMap != null && ActiveEffectInfoMap.TryGetValue(handle, out EffectInfo value) && ((UnrealObject)value.Effect).IsValid() && value.Effect.EffectComponent == handle)
-			{
-				value.IsPlaying = true;
-				EventSystem.Instance.EmitWithTarget(this, EEventName.OnSceneInteractionEffectPlaybackReady, handle);
-				if (notifyAllEffectPlaying && CheckAllEffectPlaying())
-				{
-					EventSystem.Instance.Emit(EEventName.OnSceneInteractionAllEffectPlaying, HandleId);
-				}
-			}
-		};
 		if (States != null)
 		{
-			for (int num = 0; num < States.Num(); num++)
+			for (int j = 0; j < States.Num(); j++)
 			{
-				if (!States.IsValidIndex(num))
+				if (!States.IsValidIndex(j))
 				{
 					continue;
 				}
-				EKuroSceneInteractionState key = States.GetKey(num);
+				EKuroSceneInteractionState key = States.GetKey(j);
 				SSceneInteractionitem valueOrDefault = States.GetValueOrDefault(key);
 				if ((UnrealScriptStructProxy)(object)valueOrDefault == (UnrealScriptStructProxy)null || valueOrDefault.CrossStateEffects == null)
 				{
 					continue;
 				}
-				for (int num2 = 0; num2 < valueOrDefault.CrossStateEffects.Num(); num2++)
+				for (int k = 0; k < valueOrDefault.CrossStateEffects.Num(); k++)
 				{
-					SSceneInteractionCrossStateEffect sSceneInteractionCrossStateEffect = valueOrDefault.CrossStateEffects.Get(num2);
+					SSceneInteractionCrossStateEffect sSceneInteractionCrossStateEffect = valueOrDefault.CrossStateEffects.Get(k);
 					if (!((UnrealScriptStructProxy)(object)sSceneInteractionCrossStateEffect == (UnrealScriptStructProxy)null) && sSceneInteractionCrossStateEffect.Effect != null)
 					{
 						if (CrossStateEffectActors == null)
@@ -1293,9 +1273,9 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		if (ReferenceActors != null && ReferenceActors.Num() > 0)
 		{
 			ActorsOriginalRelTransform = new Dictionary<AActor, FTransformDouble>();
-			for (int num3 = 0; num3 < ReferenceActors.Num(); num3++)
+			for (int l = 0; l < ReferenceActors.Num(); l++)
 			{
-				string key2 = ReferenceActors.GetKey(num3);
+				string key2 = ReferenceActors.GetKey(l);
 				AActor valueOrDefault2 = ReferenceActors.GetValueOrDefault(key2);
 				if (valueOrDefault2 != null)
 				{
@@ -1309,10 +1289,10 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		RevertMaterialComponentsMaps = new Dictionary<UStaticMeshComponent, Dictionary<int, UMaterialInterface>>();
 		if (States != null)
 		{
-			int num4 = 0;
-			for (int num5 = States.Num(); num4 < num5; num4++)
+			int m = 0;
+			for (int num = States.Num(); m < num; m++)
 			{
-				EKuroSceneInteractionState key3 = States.GetKey(num4);
+				EKuroSceneInteractionState key3 = States.GetKey(m);
 				SSceneInteractionitem valueOrDefault3 = States.GetValueOrDefault(key3);
 				foreach (TArray<AKuroDestructibleActor> item in new List<TArray<AKuroDestructibleActor>>
 				{
@@ -1320,10 +1300,10 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 					valueOrDefault3.SkeletalMeshDestructible.CanPlayDestructionWhenHit
 				})
 				{
-					int num6 = 0;
-					for (int num7 = item.Num(); num6 < num7; num6++)
+					int n = 0;
+					for (int num2 = item.Num(); n < num2; n++)
 					{
-						AKuroDestructibleActor val5 = item.Get(num6);
+						AKuroDestructibleActor val5 = item.Get(n);
 						if (val5 != null && ((UnrealObject)val5).IsValid())
 						{
 							SkeletalMeshDestructibleActors.Add(val5);
@@ -1334,15 +1314,15 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		}
 		if (TagsAndCorrespondingEffects != null)
 		{
-			int num8 = 0;
-			for (int num9 = TagsAndCorrespondingEffects.Num(); num8 < num9; num8++)
+			int num3 = 0;
+			for (int num4 = TagsAndCorrespondingEffects.Num(); num3 < num4; num3++)
 			{
-				FGameplayTag key4 = TagsAndCorrespondingEffects.GetKey(num8);
+				FGameplayTag key4 = TagsAndCorrespondingEffects.GetKey(num3);
 				SSceneInteractionTags valueOrDefault4 = TagsAndCorrespondingEffects.GetValueOrDefault(key4);
-				int num10 = 0;
-				for (int num11 = valueOrDefault4.SkeletalMeshDestructibleActors.Num(); num10 < num11; num10++)
+				int num5 = 0;
+				for (int num6 = valueOrDefault4.SkeletalMeshDestructibleActors.Num(); num5 < num6; num5++)
 				{
-					AKuroDestructibleActor val6 = valueOrDefault4.SkeletalMeshDestructibleActors.Get(num10);
+					AKuroDestructibleActor val6 = valueOrDefault4.SkeletalMeshDestructibleActors.Get(num5);
 					if (val6 != null && ((UnrealObject)val6).IsValid())
 					{
 						SkeletalMeshDestructibleActors.Add(val6);
@@ -1683,6 +1663,24 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		return CurrentStateKey.Value;
 	}
 
+	private void OnEffectFinishCallback(int handle)
+	{
+		ActiveEffectInfoMap?.Remove(handle);
+	}
+
+	private void OnEffectPlayingCallback(ELoadEffectResult result, int handle, bool notifyAllEffectPlaying)
+	{
+		if (((UnrealObject)this).IsValid() && result == ELoadEffectResult.Success && EffectSystem.Instance.IsValid(handle) && ActiveEffectInfoMap != null && ActiveEffectInfoMap.TryGetValue(handle, out EffectInfo value) && ((UnrealObject)value.Effect).IsValid() && value.Effect.EffectComponent == handle)
+		{
+			value.IsPlaying = true;
+			EventSystem.Instance.EmitWithTarget(this, EEventName.OnSceneInteractionEffectPlaybackReady, handle);
+			if (notifyAllEffectPlaying && HandleId > 0 && CheckAllEffectPlaying())
+			{
+				EventSystem.Instance.Emit(EEventName.OnSceneInteractionAllEffectPlaying, HandleId);
+			}
+		}
+	}
+
 	private void PlayEffect(BP_EffectActor_C effectActor, string reason)
 	{
 		if (effectActor == null || !((UnrealObject)effectActor).IsValid())
@@ -1717,12 +1715,12 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		EventSystem.Instance.EmitWithTarget(this, EEventName.OnSceneInteractionEffectPlayStarted, num);
 		if (EffectSystem.Instance.IsPlaying(num))
 		{
-			OnEffectPlayingCallback(ELoadEffectResult.Success, num, arg3: false);
+			OnEffectPlayingCallback(ELoadEffectResult.Success, num, notifyAllEffectPlaying: false);
 			return;
 		}
 		EffectSystem.Instance.DynamicRegisterSpawnCallback(num, (ELoadEffectResult result, int handle) =>
 		{
-			OnEffectPlayingCallback(result, handle, arg3: true);
+			OnEffectPlayingCallback(result, handle, notifyAllEffectPlaying: true);
 		});
 	}
 

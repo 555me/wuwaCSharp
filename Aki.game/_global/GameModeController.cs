@@ -3298,9 +3298,9 @@ public class GameModeController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0243: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0248: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0250: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0247: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
@@ -3311,19 +3311,20 @@ public class GameModeController : ControllerBase
 			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0142: Expected Obj, but got Unknown
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cf: Expected Obj, but got Unknown
-			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fd: Expected Obj, but got Unknown
-			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Expected Obj, but got Unknown
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ce: Expected Obj, but got Unknown
+			//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fc: Expected Obj, but got Unknown
+			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			GameModeController gameModeController = _003C_003E4__this;
 			bool result;
@@ -3335,7 +3336,7 @@ public class GameModeController : ControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_025f;
+					goto IL_025e;
 				}
 				string reason = this.reason;
 				FVectorDouble viewOrigin = this.viewOrigin;
@@ -3355,9 +3356,10 @@ public class GameModeController : ControllerBase
 					{
 						Location = FVectorDouble.op_Implicit(ref viewOrigin),
 						Radius = 7000f,
-						DataLayers = new TSet<FName>(),
-						bSpatialQuery = true,
-						TargetGrids = new TSet<FName>()
+						bUseGridLoadingRange = false,
+						bEnableDataLayerTest = false,
+						bDataLayersOnly = false,
+						bSpatialQuery = true
 					};
 					gameModeController.ResetRenderAssetsQuery(worldPartitionSubsystem, querySource, raiseError: true);
 					TimerHandle? checkRenderAssetsTimeoutId = gameModeModel.CheckRenderAssetsTimeoutId;
@@ -3428,12 +3430,12 @@ public class GameModeController : ControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckRenderAssetsStreamingCompleted_003Ed__87>(ref val, ref this);
 						return;
 					}
-					goto IL_025f;
+					goto IL_025e;
 				}
 				gameModeModel.RenderAssetDone = true;
 				result = true;
 				goto end_IL_000e;
-				IL_025f:
+				IL_025e:
 				result = val.GetResult();
 				end_IL_000e:;
 			}

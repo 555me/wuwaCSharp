@@ -157,6 +157,15 @@ public class StrengthHandle : HudUnitHandleBase
 	private void OnChangeRole(int newEntityId, int oldEntityId)
 	{
 		BattleUiRoleData curRoleData = BattleUiModel.Instance.GetCurRoleData();
+		if (curRoleData == null)
+		{
+			if (CurrentEntity != null)
+			{
+				RemoveEntity(CurrentEntity);
+			}
+			StrengthUnit?.SetVisible(bVisible: false);
+			return;
+		}
 		if (CurrentEntity != null)
 		{
 			RemoveEntity(CurrentEntity);

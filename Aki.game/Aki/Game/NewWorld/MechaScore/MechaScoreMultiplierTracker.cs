@@ -51,13 +51,13 @@ public sealed class MechaScoreMultiplierTracker
 			return;
 		}
 		float scoreMultiplier = config.ScoreMultiplier;
-		if (!float.IsFinite(scoreMultiplier) || scoreMultiplier <= 0f || scoreMultiplier > 5f)
+		if (!float.IsFinite(scoreMultiplier) || scoreMultiplier <= 0f || scoreMultiplier > 10f)
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 			buffer[0] = ("TagName", tagName);
 			buffer[1] = ("倍率", scoreMultiplier);
-			buffer[2] = ("倍率上限", 5f);
+			buffer[2] = ("倍率上限", 10f);
 			instance.Error((ELogModule)357, (ELogAuthor)80, "[MechaScore]机甲赛道计分:倍率配置值非法,已跳过该倍率", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!MultiplierByTagId.TryAdd(value, scoreMultiplier))

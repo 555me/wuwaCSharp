@@ -2576,9 +2576,12 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Expected Obj, but got Unknown
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Expected Obj, but got Unknown
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Expected Obj, but got Unknown
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Expected Obj, but got Unknown
 		if (!UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 		{
 			CharacterReady();
@@ -2595,6 +2598,9 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		FVectorDouble value = location.Value;
 		val.Location = FVectorDouble.op_Implicit(ref value);
 		val.Radius = 1000f;
+		val.bUseGridLoadingRange = false;
+		val.bEnableDataLayerTest = false;
+		val.bDataLayersOnly = false;
 		val.bSpatialQuery = true;
 		FWorldPartitionStreamingQuerySource val2 = val;
 		TArray<FWorldPartitionStreamingQuerySource> querySources = new TArray<FWorldPartitionStreamingQuerySource>();

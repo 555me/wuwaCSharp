@@ -14711,7 +14711,7 @@ public class TdConfigJsonContext : JsonSerializerContext, IJsonTypeInfoResolver
 
 	private static JsonPropertyInfo[] IShowTimelineInput_SetValuePropInit(JsonSerializerOptions options)
 	{
-		JsonPropertyInfo[] array = new JsonPropertyInfo[3];
+		JsonPropertyInfo[] array = new JsonPropertyInfo[4];
 		JsonPropertyInfoValues<EShowTimelineType> propertyInfo = new JsonPropertyInfoValues<EShowTimelineType>
 		{
 			IsProperty = false,
@@ -14775,6 +14775,27 @@ public class TdConfigJsonContext : JsonSerializerContext, IJsonTypeInfoResolver
 			AttributeProviderFactory = () => typeof(IShowTimelineInput_SetValue).GetField("InputType", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
 		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<int?> propertyInfo4 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(IShowTimelineInput_SetValue),
+			Converter = null,
+			Getter = (object obj) => ((IShowTimelineInput_SetValue)obj).GameplayEventTagId,
+			Setter = (object obj, int? value) =>
+			{
+				((IShowTimelineInput_SetValue)obj).GameplayEventTagId = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "GameplayEventTagId",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(IShowTimelineInput_SetValue).GetField("GameplayEventTagId", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
 		return array;
 	}
 

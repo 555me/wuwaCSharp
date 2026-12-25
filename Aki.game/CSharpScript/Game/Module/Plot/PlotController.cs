@@ -19,6 +19,7 @@ using CSharpScript.Game.Module.Plot.PlotView;
 using CSharpScript.Game.Module.Plot.Sequence;
 using CSharpScript.Game.Module.Roguelike;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.NewWorld.Common.Component;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.NewWorld.Pawn.Controllers;
 using CSharpScript.Game.Ui;
@@ -1465,9 +1466,26 @@ public class PlotController : UiControllerBase
 			{
 				int num = (int)customServerEntityId;
 				EntityHandle entity2 = CreatureModel.Instance.GetEntity(num);
-				if (entity2 != null && entity2.Valid)
+				if (entity2 == null || !entity2.Valid)
 				{
-					CreatureController.Instance.SetEntityEnable((Entity?)(object)entity2.Entity, enable: false, "剧情隐藏伴生物");
+					continue;
+				}
+				WorldEntity entity3 = entity2.Entity;
+				if (entity3 == null)
+				{
+					continue;
+				}
+				BattleBubbleComponent component = ((Entity)entity3).GetComponent<BattleBubbleComponent>();
+				if (component != null)
+				{
+					if (!((Entity)entity3).HasDisableKey((EEntityDisableKey)2))
+					{
+						component.SetBubbleEnable(enable: false);
+					}
+				}
+				else
+				{
+					CreatureController.Instance.SetEntityEnable((Entity?)(object)entity3, enable: false, "剧情隐藏伴生物");
 				}
 			}
 		}

@@ -181,9 +181,14 @@ public sealed class CharacterMontageSplineMoveTask : SplineMoveTaskBase
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		FName val;
 		if (Stage == EMontageStage.Start && Montage != null)
 		{
-			FName val = AnimInstance.Montage_GetCurrentSection(Montage);
+			val = AnimInstance.Montage_GetCurrentSection(Montage);
 			if (val.Equals(CharacterNameDefines.Instance.LOOP_SECTION))
 			{
 				Stage = EMontageStage.Loop;
@@ -194,6 +199,14 @@ public sealed class CharacterMontageSplineMoveTask : SplineMoveTaskBase
 		if (Stage == EMontageStage.Loop && MoveComp.MoveController.GetCurrentMoveHandleId() != MoveHandleId)
 		{
 			EndTask(success: false);
+		}
+		else if (Stage == EMontageStage.Loop && MoveHandleId > 0 && Montage != null && MontageHandleId > 0 && MontageManager.IsMontagePlaying(MontageHandleId))
+		{
+			val = AnimInstance.Montage_GetCurrentSection(Montage);
+			if (val.Equals(CharacterNameDefines.Instance.END_SECTION))
+			{
+				AnimInstance.Montage_JumpToSection(CharacterNameDefines.Instance.LOOP_SECTION, Montage);
+			}
 		}
 	}
 

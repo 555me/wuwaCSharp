@@ -6,7 +6,7 @@ public static class MechaScoreDefine
 
 	public const float DefaultMultiplier = 1f;
 
-	public const float MaxMultiplier = 5f;
+	public const float MaxMultiplier = 10f;
 
 	public const int MaxTotalScore = 1000000;
 

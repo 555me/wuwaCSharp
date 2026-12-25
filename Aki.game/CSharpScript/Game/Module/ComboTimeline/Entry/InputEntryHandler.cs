@@ -5,6 +5,7 @@ using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Input;
 using CSharpScript.Game.Ui;
+using UnrealEngine;
 
 namespace CSharpScript.Game.Module.ComboTimeline.Entry;
 
@@ -81,8 +82,11 @@ public class InputEntryHandler : IComboTimelineEntryHandler, IComboTimelineRepla
 	{
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Expected I4, but got Unknown
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Expected I4, but got Unknown
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
 		IShowTimelineInput val = (IShowTimelineInput)(object)((entry is IShowTimelineInput) ? entry : null);
 		if (val == null)
 		{
@@ -102,6 +106,20 @@ public class InputEntryHandler : IComboTimelineEntryHandler, IComboTimelineRepla
 		case 2:
 			Inject(action, bPress: false);
 			break;
+		}
+		int valueOrDefault = val.GameplayEventTagId.GetValueOrDefault();
+		if (valueOrDefault != 0)
+		{
+			Nullable gameplayTagById = GameplayTagUtils.GetGameplayTagById(valueOrDefault);
+			if (gameplayTagById.HasValue)
+			{
+				FGameplayTag valueOrDefault2 = gameplayTagById.GetValueOrDefault();
+				Entity? mainControlEntity = context.GetMainControlEntity();
+				if (mainControlEntity != null)
+				{
+					mainControlEntity.GetComponent<BaseAbilityComponent>()?.SendGameplayEventToActor(valueOrDefault2);
+				}
+			}
 		}
 		return EComboTimelineApplyResult.Applied;
 	}

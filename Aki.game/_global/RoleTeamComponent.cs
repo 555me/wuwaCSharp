@@ -699,7 +699,8 @@ public class RoleTeamComponent : EntityComponent
 
 	private bool FixMechaFeetLocation(EntityHandle? lastRole = null)
 	{
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
 		if (lastRole != null)
 		{
 			WorldEntity? entity = lastRole.Entity;
@@ -713,16 +714,16 @@ public class RoleTeamComponent : EntityComponent
 						WorldEntity? entity2 = lastRole.Entity;
 						if (((entity2 == null) ? ((bool?)null) : ((Entity)entity2).GetComponent<CreatureDataComponent>()?.IsMecha()) == true)
 						{
-							goto IL_0098;
+							goto IL_009d;
 						}
 					}
 					return false;
 				}
-				goto IL_0098;
+				goto IL_009d;
 			}
 		}
 		return false;
-		IL_0098:
+		IL_009d:
 		if (ActorComp == null)
 		{
 			return false;
@@ -731,6 +732,11 @@ public class RoleTeamComponent : EntityComponent
 		float num = ((Entity)lastRole.Entity).GetComponent<CharacterActorComponent>()?.HalfHeight ?? 0f;
 		Vector actorLocationProxy = ActorComp.ActorLocationProxy;
 		ActorComp.SetActorLocation(new FVectorDouble(actorLocationProxy.X, actorLocationProxy.Y, actorLocationProxy.Z - (double)num + (double)halfHeight), "机甲换人，同步FeetLocation");
+		var (flag, val) = ActorComp.FixActorLocation(ActorComp.ScaledRadius, showLog: true, null, "机甲下机.陷地修正", bTryTwice: false);
+		if (flag && val != null)
+		{
+			ActorComp.SetActorLocation(val.ToUeVector(false), "机甲下机.陷地修正", sweep: false);
+		}
 		return true;
 	}
 

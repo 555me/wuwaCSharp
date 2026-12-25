@@ -47,6 +47,32 @@ public struct IShowTimelineInput : IFlatbufferObject
 		}
 	}
 
+	public int GameplayEventTagId
+	{
+		get
+		{
+			int num = __p.__offset(10);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(12);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
+	}
+
 	public static IShowTimelineInput GetRootAsIShowTimelineInput(ByteBuffer _bb)
 	{
 		return GetRootAsIShowTimelineInput(_bb, default);

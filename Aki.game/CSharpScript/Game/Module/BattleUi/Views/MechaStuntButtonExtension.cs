@@ -109,7 +109,7 @@ public sealed class MechaStuntButtonExtension : IBehaviorButtonExtension
 
 	private bool IsConfigEffective(OpenAndCloseViewHotKey config)
 	{
-		if (!config.IsPressTrigger || config.PressTriggerTime <= 0 || config.ViewParamLength == 0 || config.InputControllerType != 0 || config.ViewName != "PhantomExploreView")
+		if (!config.IsPressTrigger || config.PressTriggerTime <= 0 || config.ViewParamLength == 0 || config.ViewName != EUiViewName.PhantomExploreView)
 		{
 			return false;
 		}

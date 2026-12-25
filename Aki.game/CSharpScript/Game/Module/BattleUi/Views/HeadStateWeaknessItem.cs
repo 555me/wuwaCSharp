@@ -366,15 +366,19 @@ public class HeadStateWeaknessItem : BattleUiRenderablePanelBase
 
 	protected override bool DestroyOverride()
 	{
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		if (RootActor != null)
 		{
 			if (Scale != 1f)
 			{
 				UUIItem? rootItem = RootItem;
-				if (rootItem != null)
+				if (rootItem != null && ((UnrealObject)rootItem).IsValid())
 				{
-					rootItem.SetUIItemScale(FVector.OneVector);
+					UUIItem? rootItem2 = RootItem;
+					if (rootItem2 != null)
+					{
+						rootItem2.SetUIItemScale(FVector.OneVector);
+					}
 				}
 			}
 			if (((UnrealObject)RootActor).IsValid() && !IsDisableRecycleItem)

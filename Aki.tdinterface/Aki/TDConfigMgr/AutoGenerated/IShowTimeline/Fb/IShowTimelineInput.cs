@@ -12,6 +12,18 @@ public class IShowTimelineInput : IShowTimelineBase
 
 	public virtual EShowTimelineInputType InputType => (EShowTimelineInputType)Instance.InputType;
 
+	public virtual int? GameplayEventTagId
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.GameplayEventTagId;
+		}
+	}
+
 	public static IShowTimelineInput Create(Aki.UniverseEditor.Interface.Fbs.ShowTimeline.IShowTimelineInput? instance)
 	{
 		if (!instance.HasValue)

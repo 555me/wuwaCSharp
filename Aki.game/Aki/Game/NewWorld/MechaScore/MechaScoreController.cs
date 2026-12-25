@@ -224,7 +224,7 @@ public sealed class MechaScoreController : ControllerBase
 			return;
 		}
 		float currentMultiplier = session.MultiplierTracker.CurrentMultiplier;
-		if (!float.IsFinite(currentMultiplier) || currentMultiplier <= 0f || currentMultiplier > 5f)
+		if (!float.IsFinite(currentMultiplier) || currentMultiplier <= 0f || currentMultiplier > 10f)
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;

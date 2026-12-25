@@ -430,17 +430,26 @@ public class CharacterLevelSeqController : ControllerBase
 		}
 		foreach (PrewarmEntry value in EntryMap.Values)
 		{
-			if (value.Actor != null && value.Sequence == sequence)
+			if (value.Actor == null || value.Sequence != sequence)
 			{
-				ALevelSequenceActor actor = value.Actor;
-				value.Actor = null;
-				Log instance = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				buffer[0] = ("Path", value.Path);
-				buffer[1] = ("缓存actor数量", actor.SequencePlayer.GetResidentCount());
-				instance.Info((ELogModule)35, (ELogAuthor)17, "[CharacterLevelSeq]取走预热LevelSequence", (ReadOnlySpan<(string, object)>)buffer);
-				return ((UnrealObject)actor).IsValid() ? actor : null;
+				continue;
 			}
+			ALevelSequenceActor actor = value.Actor;
+			value.Actor = null;
+			if (actor != null && ((UnrealObject)actor).IsValid())
+			{
+				ULevelSequencePlayer sequencePlayer = actor.SequencePlayer;
+				if (sequencePlayer != null && ((UnrealObject)sequencePlayer).IsValid())
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("Path", value.Path);
+					buffer[1] = ("缓存actor数量", actor.SequencePlayer.GetResidentCount());
+					instance.Info((ELogModule)35, (ELogAuthor)17, "[CharacterLevelSeq]取走预热LevelSequence", (ReadOnlySpan<(string, object)>)buffer);
+					return actor;
+				}
+			}
+			return null;
 		}
 		return null;
 	}

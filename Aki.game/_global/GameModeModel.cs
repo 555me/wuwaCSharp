@@ -826,8 +826,12 @@ public class GameModeModel : ModelBase
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Expected Obj, but got Unknown
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Expected Obj, but got Unknown
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		FStreamingSourceShape[] shapes = new FStreamingSourceShape[1]
 		{
 			new FStreamingSourceShape
@@ -836,7 +840,9 @@ public class GameModeModel : ModelBase
 				LoadingRangeScale = loadingRangeScale,
 				Radius = radius.GetValueOrDefault(),
 				bIsSector = true,
-				SectorAngle = sectorAngle
+				SectorAngle = sectorAngle,
+				Location = Vector.ZeroVector,
+				Rotation = Rotator.ZeroRotator
 			}
 		};
 		return CreateStreamingSource(MathUtils.Instance.DefaultTransformDouble, (EStreamingSourcePriority)128, (EStreamingSourceTargetBehavior)0, null, shapes);
@@ -846,20 +852,30 @@ public class GameModeModel : ModelBase
 	{
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Expected Obj, but got Unknown
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Expected Obj, but got Unknown
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		FStreamingSourceShape[] shapes = new FStreamingSourceShape[1]
 		{
 			new FStreamingSourceShape
 			{
+				bUseGridLoadingRange = false,
 				LoadingRangeScale = 1f,
 				Radius = loadingRange,
-				SectorAngle = 360f
+				bIsSector = false,
+				SectorAngle = 360f,
+				Location = Vector.ZeroVector,
+				Rotation = Rotator.ZeroRotator
 			}
 		};
 		AActor val = CreateStreamingSource(FTransformDouble.Identity, priority, (EStreamingSourceTargetBehavior)0, targetGrids, shapes);
@@ -1043,12 +1059,24 @@ public class GameModeModel : ModelBase
 		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Expected Obj, but got Unknown
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Expected Obj, but got Unknown
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Expected Obj, but got Unknown
+		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0191: Expected Obj, but got Unknown
 		if (SeparateCameraStreamingShapeOverridden || (!forceUpdate && StreamingSourceScalingTypes.Count == 0))
 		{
 			return;
@@ -1085,7 +1113,11 @@ public class GameModeModel : ModelBase
 				{
 					bUseGridLoadingRange = true,
 					LoadingRangeScale = streamingSourceScale,
-					SectorAngle = 360f
+					Radius = 0f,
+					bIsSector = false,
+					SectorAngle = 360f,
+					Location = Vector.ZeroVector,
+					Rotation = Rotator.ZeroRotator
 				};
 				val.Shapes.Add(val2);
 			}
@@ -1097,9 +1129,13 @@ public class GameModeModel : ModelBase
 			{
 				val3 = new FStreamingSourceShape
 				{
+					bUseGridLoadingRange = false,
 					LoadingRangeScale = 1f,
 					Radius = 7000f,
-					SectorAngle = 360f
+					bIsSector = false,
+					SectorAngle = 360f,
+					Location = Vector.ZeroVector,
+					Rotation = Rotator.ZeroRotator
 				};
 				val.Shapes.Add(val3);
 			}

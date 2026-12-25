@@ -83,7 +83,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitMorph_003Ed__86 : IAsyncStateMachine
+	private struct _003CInitMorph_003Ed__87 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -194,7 +194,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CInitMorph_003Ed__86>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CInitMorph_003Ed__87>(ref val, ref this);
 							return;
 						}
 						goto IL_0236;
@@ -236,7 +236,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadSkillAsync_003Ed__44 : IAsyncStateMachine
+	private struct _003CLoadSkillAsync_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -305,7 +305,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__44>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__45>(ref val, ref this);
 							return;
 						}
 						goto IL_00cd;
@@ -330,7 +330,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__44>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__45>(ref val, ref this);
 							return;
 						}
 						goto IL_0199;
@@ -463,6 +463,8 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	private static TimeLimit MonsterTimeLimit => _monsterTimeLimit;
 
+	public override bool NeedClearInternal => true;
+
 	public override bool NeedEndInternal => true;
 
 	public override bool NeedTickInternal => true;
@@ -511,6 +513,12 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 				component.ListenForTagAddOrRemove(key, OnSkillPreloadTagChanged);
 			}
 		}
+		return true;
+	}
+
+	protected override bool OnClear()
+	{
+		CancelPrewarmLevelSeq();
 		return true;
 	}
 
@@ -832,19 +840,19 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSkillAsync_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CLoadSkillAsync_003Ed__45))]
 	public UniTask<ELoadResultType> LoadSkillAsync(int skillId, Nullable priority = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSkillAsync_003Ed__44 obj = default;
+		_003CLoadSkillAsync_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ELoadResultType>.Create();
 		obj._003C_003E4__this = this;
 		obj.skillId = skillId;
 		obj.priority = priority;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSkillAsync_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadSkillAsync_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1477,17 +1485,17 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitMorph_003Ed__86))]
+	[AsyncStateMachine(typeof(_003CInitMorph_003Ed__87))]
 	public UniTask InitMorph()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitMorph_003Ed__86 obj = default;
+		_003CInitMorph_003Ed__87 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitMorph_003Ed__86>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitMorph_003Ed__87>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

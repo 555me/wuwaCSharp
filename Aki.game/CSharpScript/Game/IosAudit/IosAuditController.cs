@@ -2626,9 +2626,9 @@ public class IosAuditController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_024f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
@@ -2641,19 +2641,20 @@ public class IosAuditController : ControllerBase
 			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0142: Expected Obj, but got Unknown
-			//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0209: Expected Obj, but got Unknown
-			//IL_0214: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01db: Expected Obj, but got Unknown
-			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Expected Obj, but got Unknown
+			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0208: Expected Obj, but got Unknown
+			//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01da: Expected Obj, but got Unknown
+			//IL_0236: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			IosAuditController iosAuditController = _003C_003E4__this;
 			bool result;
@@ -2665,7 +2666,7 @@ public class IosAuditController : ControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_026b;
+					goto IL_026a;
 				}
 				string reason = this.reason;
 				FVectorDouble viewOrigin = this.viewOrigin;
@@ -2684,9 +2685,10 @@ public class IosAuditController : ControllerBase
 					{
 						Location = FVectorDouble.op_Implicit(ref viewOrigin),
 						Radius = 7000f,
-						DataLayers = new TSet<FName>(),
-						bSpatialQuery = true,
-						TargetGrids = new TSet<FName>()
+						bUseGridLoadingRange = false,
+						bEnableDataLayerTest = false,
+						bDataLayersOnly = false,
+						bSpatialQuery = true
 					};
 					iosAuditController.ResetRenderAssetsQuery(worldPartitionSubsystem, querySource, true);
 					TimerHandle? checkRenderAssetsTimeoutId = gameModeModel.CheckRenderAssetsTimeoutId;
@@ -2760,12 +2762,12 @@ public class IosAuditController : ControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckRenderAssetsStreamingCompleted_003Ed__64>(ref val, ref this);
 						return;
 					}
-					goto IL_026b;
+					goto IL_026a;
 				}
 				gameModeModel.RenderAssetDone = true;
 				result = true;
 				goto end_IL_000e;
-				IL_026b:
+				IL_026a:
 				result = val.GetResult();
 				end_IL_000e:;
 			}

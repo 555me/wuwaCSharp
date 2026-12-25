@@ -1515,12 +1515,17 @@ public class SkillButtonData : ISkillButtonData
 
 	public float GetAttribute()
 	{
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		if (FormationAttributeId != 0)
 		{
 			return FormationAttributeController.Instance.GetValue(FormationAttributeId);
 		}
-		return AttributeComponent?.GetCurrentValue(AttributeId) ?? 0f;
+		if ((int)AttributeId != 0)
+		{
+			return AttributeComponent?.GetCurrentValue(AttributeId) ?? 0f;
+		}
+		return 0f;
 	}
 
 	public float GetMaxAttribute()

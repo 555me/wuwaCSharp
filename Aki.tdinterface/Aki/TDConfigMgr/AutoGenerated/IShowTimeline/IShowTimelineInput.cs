@@ -71,6 +71,22 @@ public class IShowTimelineInput : IShowTimelineBase
 		}
 	}
 
+	public virtual int? GameplayEventTagId
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.GameplayEventTagId;
+			}
+			return PocoInterface?.GameplayEventTagId;
+		}
+		set
+		{
+			GetOrCreatePoco().GameplayEventTagId = value;
+		}
+	}
+
 	private IShowTimelineInput_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
@@ -110,7 +126,8 @@ public class IShowTimelineInput : IShowTimelineBase
 		{
 			Type = Type,
 			InputAction = InputAction,
-			InputType = InputType
+			InputType = InputType,
+			GameplayEventTagId = GameplayEventTagId
 		};
 	}
 }

@@ -1642,6 +1642,10 @@ public class VisionRefineTabView : UiTabViewBase
 		RefreshSlotPanel();
 		RefreshChoosePanel();
 		RefreshCostItemList();
+		ALGUIManagerActor.ForceClearBatchDestroyUIBaseActors();
+		int hierarchyIndex = RootItem.GetHierarchyIndex();
+		RootItem.SetAsLastHierarchy();
+		RootItem.SetHierarchyIndex(hierarchyIndex);
 	}
 
 	protected override void OnAfterShow()

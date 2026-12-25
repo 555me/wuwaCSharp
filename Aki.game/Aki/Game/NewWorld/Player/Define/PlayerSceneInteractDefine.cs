@@ -12,10 +12,10 @@ public static class PlayerSceneInteractDefine
 	[StaticVariableRuleIgnore]
 	private static readonly IReadOnlyDictionary<ESceneInteractType, ISceneInteractActionConfig> SceneInteractActionConfigs = new Dictionary<ESceneInteractType, ISceneInteractActionConfig>
 	{
-		[ESceneInteractType.ThrowFollowShooter] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1"),
-		[ESceneInteractType.Custom] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1"),
+		[ESceneInteractType.ThrowFollowShooter] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1", MechaExploreToolOverride),
+		[ESceneInteractType.Custom] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1", MechaExploreToolOverride),
 		[ESceneInteractType.FoxJumping] = new ISceneInteractActionConfig(EInputAction.跳跃, "跳跃"),
-		[ESceneInteractType.MonsterSummon] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1"),
+		[ESceneInteractType.MonsterSummon] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1", MechaExploreToolOverride),
 		[ESceneInteractType.Eavesdrop] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1"),
 		[ESceneInteractType.FixedHook] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1"),
 		[ESceneInteractType.MechaPreInteractTransform] = new ISceneInteractActionConfig(EInputAction.幻象1, "幻象1"),

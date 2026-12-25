@@ -7,4 +7,6 @@ public class IShowTimelineInput_SetValue
 	public int InputAction;
 
 	public EShowTimelineInputType InputType;
+
+	public int? GameplayEventTagId;
 }

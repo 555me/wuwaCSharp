@@ -16,9 +16,9 @@ public class NetDefine
 
 	public const int PROTO_VERSION = 9992821;
 
-	public const string CONFIG_MD5_VALUE = "20d3236007f82909d3a9e08bb34ce600";
+	public const string CONFIG_MD5_VALUE = "db9da387b01fc4747ec69243f4e2e06c";
 
-	public const int CONFIG_VERSION = 9994006;
+	public const int CONFIG_VERSION = 10021918;
 
 	public static Dictionary<EMessageId, byte> ProtoConfig = new Dictionary<EMessageId, byte>
 	{

@@ -581,9 +581,9 @@ public class DataLayersTransitionTask : IStaticVariableResetter
 
 		private void MoveNext()
 		{
-			//IL_0276: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0283: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0275: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
@@ -594,15 +594,16 @@ public class DataLayersTransitionTask : IStaticVariableResetter
 			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ee: Expected Obj, but got Unknown
-			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0246: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ed: Expected Obj, but got Unknown
+			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0245: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DataLayersTransitionTask dataLayersTransitionTask = _003C_003E4__this;
 			try
@@ -613,7 +614,7 @@ public class DataLayersTransitionTask : IStaticVariableResetter
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0292;
+					goto IL_0291;
 				}
 				_003C_003E8__1 = new _003C_003Ec__DisplayClass66_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
@@ -647,9 +648,10 @@ public class DataLayersTransitionTask : IStaticVariableResetter
 								FVectorDouble value = val3.Value;
 								val5.Location = FVectorDouble.op_Implicit(ref value);
 								val5.Radius = dataLayersTransitionTask.RenderAssetsCheckRadius;
-								val5.DataLayers = new TSet<FName>();
+								val5.bUseGridLoadingRange = false;
+								val5.bEnableDataLayerTest = false;
+								val5.bDataLayersOnly = false;
 								val5.bSpatialQuery = true;
-								val5.TargetGrids = new TSet<FName>();
 								obj2.querySource = val5;
 								_003C_003E8__1.driftExceeded = dataLayersTransitionTask.CreatePlayerDriftChecker();
 								_003C_003E8__1.ignoreQuerySource = false;
@@ -676,7 +678,7 @@ public class DataLayersTransitionTask : IStaticVariableResetter
 									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTransitionPartRenderAssetsCheck_003Ed__66>(ref val, ref this);
 									return;
 								}
-								goto IL_0292;
+								goto IL_0291;
 							}
 							Log.Instance.Error((ELogModule)33, (ELogAuthor)40, "[DataLayersTransitionTask] 获取WorldPartitionSubsystem失败", new ReadOnlySpan<(string, object)>(("TaskId", (object)dataLayersTransitionTask.TaskId)));
 							GameModeModel.Instance.RenderAssetDone = true;
@@ -684,7 +686,7 @@ public class DataLayersTransitionTask : IStaticVariableResetter
 					}
 				}
 				goto end_IL_000e;
-				IL_0292:
+				IL_0291:
 				val.GetResult();
 				_003C_003E8__1.worldPartitionSubsystem.IsRenderAssetsStreamingCompleted(ref _003C_003E8__1.querySource, false, false, true);
 				GameModeModel.Instance.RenderAssetDone = true;
