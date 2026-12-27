@@ -1310,7 +1310,7 @@ public class LoginController : UiControllerBase
 					_003CloginRequest_003E5__2.ClientBasicInfo = PlatformController.Instance.PackageClientBasicInfo();
 					_003CloginRequest_003E5__2.DevLoginCheckData = DevLoginCheckData.Create();
 					_003CloginRequest_003E5__2.DevLoginCheckData.ConfigMd5 = "db9da387b01fc4747ec69243f4e2e06c";
-					_003CloginRequest_003E5__2.DevLoginCheckData.ConfigVersion = 10021918;
+					_003CloginRequest_003E5__2.DevLoginCheckData.ConfigVersion = 10040393;
 					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoMd5 = "47d0432f9385806bb2f714413171a315";
 					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoSeedMd5 = "0b98205b8e36322fb15800b95e2f3400";
 					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoVersion = 9992821;
@@ -1513,7 +1513,7 @@ public class LoginController : UiControllerBase
 					buffer3[4] = ("ResourceVersion", _003CloginRequest_003E5__2.ResourceVersion);
 					buffer3[5] = ("ClientBasicInfo", _003CloginRequest_003E5__2.ClientBasicInfo);
 					buffer3[6] = ("ConfigMd5", "db9da387b01fc4747ec69243f4e2e06c");
-					buffer3[7] = ("ConfigVersion", 10021918);
+					buffer3[7] = ("ConfigVersion", 10040393);
 					buffer3[8] = ("ProtoMd5", "47d0432f9385806bb2f714413171a315");
 					buffer3[9] = ("ProtoSeedMd5", "0b98205b8e36322fb15800b95e2f3400");
 					buffer3[10] = ("ProtoVersion", 9992821);
