@@ -244,7 +244,7 @@ public static class MapUtil
 			return val;
 		}
 		EntityHandle entityHandle = CreatureModel.Instance.GetEntityByPbDataId(pbDataOrEntityId);
-		if (entityHandle == null)
+		if (entityHandle == null && pbDataOrEntityId != 915800065)
 		{
 			entityHandle = CreatureModel.Instance.GetEntityById(pbDataOrEntityId);
 		}

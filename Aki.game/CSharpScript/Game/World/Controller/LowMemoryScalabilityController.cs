@@ -55,9 +55,9 @@ public class LowMemoryScalabilityController : ControllerBase
 
 	private const int IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY = 10;
 
-	private const int IOS_STREAMING_POOL_SIZE_LOW_MEMORY_NEW_FEDERATION = 20;
+	private const int IOS_STREAMING_POOL_SIZE_LOW_MEMORY_NEW_FEDERATION = 40;
 
-	private const int IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY_NEW_FEDERATION = 20;
+	private const int IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY_NEW_FEDERATION = 40;
 
 	private const int LOW_MEMORY_DUNGEON_ID = 1640;
 
@@ -430,7 +430,7 @@ public class LowMemoryScalabilityController : ControllerBase
 		}
 		if (IsNewFederationArea())
 		{
-			return (PoolSize: 20, PoolSizeForMeshes: 20);
+			return (PoolSize: 40, PoolSizeForMeshes: 40);
 		}
 		return (PoolSize: 50, PoolSizeForMeshes: 50);
 	}

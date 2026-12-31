@@ -65,6 +65,10 @@ public class SunSpiritController : ControllerBase
 		{
 			EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
 		}
+		if (!EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeArea))
+		{
+			EventSystem.Instance.Add<int?, int>(EEventName.ChangeArea, OnChangeArea);
+		}
 		EventSystem.Instance.Add<bool>(EEventName.OnBattleStateChanged, OnBattleStateChanged);
 		return true;
 	}
@@ -260,6 +264,35 @@ public class SunSpiritController : ControllerBase
 		TempSunSpiritList.Clear();
 	}
 
+	private void OnChangeArea(int? preAreaId, int curAreaId)
+	{
+		if (curAreaId == 0)
+		{
+			return;
+		}
+		SunSpiritModel instance = SunSpiritModel.Instance;
+		if (instance == null || !instance.GetIsSunSpiritEnable())
+		{
+			return;
+		}
+		TempSunSpiritList.Clear();
+		SunSpiritModel.Instance.GetAllSunSpiritDataByPlayerIdAndAreaId(CreatureModel.Instance?.GetPlayerId() ?? 0, curAreaId, bIncludeParentAreas: true, (SunSpiritData data) => data.StateType == ESunSpiritStateType.None && !data.HasPendingState, TempSunSpiritList);
+		if (TempSunSpiritList.Count > 0)
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("PreAreaId", preAreaId);
+			buffer[1] = ("CurAreaId", curAreaId);
+			buffer[2] = ("Count", TempSunSpiritList.Count);
+			instance2.Info((ELogModule)320, (ELogAuthor)73, "日灵: 切换区域后补刷滞留None状态的日灵", (ReadOnlySpan<(string, object)>)buffer);
+			foreach (SunSpiritData tempSunSpirit in TempSunSpiritList)
+			{
+				tempSunSpirit.RefreshSunSpiritStateByCachedProto(bDoIfSameState: false);
+			}
+		}
+		TempSunSpiritList.Clear();
+	}
+
 	private void OnEnableTagAddOrRemove(int tagId, bool tagExist)
 	{
 		UpdateSunSpiritEnable();
@@ -276,6 +309,10 @@ public class SunSpiritController : ControllerBase
 		if (EventSystem.Instance.Has(EEventName.WorldDone, OnWorldDone))
 		{
 			EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
+		}
+		if (EventSystem.Instance.Has<int?, int>(EEventName.ChangeArea, OnChangeArea))
+		{
+			EventSystem.Instance.Remove(EEventName.ChangeArea, (Delegate)new Action<int?, int>(OnChangeArea));
 		}
 		EventSystem.Instance.Remove<bool>(EEventName.OnBattleStateChanged, OnBattleStateChanged);
 		foreach (ITagTask tagListener in TagListeners)

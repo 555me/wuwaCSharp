@@ -136,22 +136,24 @@ public class ProjectorComponent : EntityComponent
 			ResolveMeshReady(result: false);
 			return true;
 		}
-		if (!ActorComp.GetIsSceneInteractionLoadCompleted())
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionShowCompleted);
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, OnSceneInteractionHideCompleted);
+		if (ActorComp.GetIsSceneInteractionLoadCompleted())
 		{
-			EventSystem.Instance.OnceWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, new Action(OnSceneInteractionLoadCompleted));
-		}
-		else
-		{
-			OnSceneInteractionLoadCompleted();
+			OnSceneInteractionShowCompleted();
 		}
 		return true;
 	}
 
 	protected override bool OnEnd()
 	{
-		if (EventSystem.Instance.HasWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionLoadCompleted))
+		if (EventSystem.Instance.HasWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionShowCompleted))
 		{
-			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionLoadCompleted);
+			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionShowCompleted);
+		}
+		if (EventSystem.Instance.HasWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, OnSceneInteractionHideCompleted))
+		{
+			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, OnSceneInteractionHideCompleted);
 		}
 		ReleaseProjectedActor("[ProjectorComponent] End");
 		ResolveMeshReady(result: false);
@@ -193,82 +195,127 @@ public class ProjectorComponent : EntityComponent
 		TargetRotatorsInternal = list.ToArray();
 	}
 
-	private void OnSceneInteractionLoadCompleted()
+	private void OnSceneInteractionShowCompleted()
 	{
-		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		if (MeshReadyPromise == null || MeshReadyPromise.IsFulfilled)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		if (ActorComp == null)
 		{
 			return;
 		}
-		AActor attachActor = ActorComp?.GetActorInSceneInteraction("ProjectedObject");
-		if (attachActor == null || !((UnrealObject)attachActor).IsValid())
+		AActor actorInSceneInteraction = ActorComp.GetActorInSceneInteraction("ProjectedObject");
+		if (actorInSceneInteraction == null || !((UnrealObject)actorInSceneInteraction).IsValid())
 		{
 			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent找不到挂点Actor", new ReadOnlySpan<(string, object)>(("Key", (object)"ProjectedObject")));
 			ResolveMeshReady(result: false);
 			return;
 		}
-		string meshPath = MeshPathInternal;
-		if (string.IsNullOrEmpty(meshPath))
+		AttachActorInternal = actorInSceneInteraction;
+		if (MeshReady && ProjectedActorInternal != null && ((UnrealObject)ProjectedActorInternal).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格路径为空", default(ReadOnlySpan<(string, object)>));
-			ResolveMeshReady(result: false);
-			return;
+			AttachProjectedActor(ProjectedActorInternal, actorInSceneInteraction);
+			((AActor)ProjectedActorInternal).SetActorHiddenInGame(false);
 		}
-		AttachActorInternal = attachActor;
-		Transform val = Transform.Create((ITransform)(object)attachActor.D_GetTransform());
-		AActor val2 = ActorSystem.Instance.Get(AStaticMeshActor.StaticClass(), val.ToUeTransform(), (AActor)null, true);
-		AStaticMeshActor projectedActor = (AStaticMeshActor)(object)((val2 is AStaticMeshActor) ? val2 : null);
-		if (projectedActor == null || !((UnrealObject)projectedActor).IsValid())
+		else
 		{
-			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影Actor创建失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
-			ResolveMeshReady(result: false);
-			return;
-		}
-		((AActor)projectedActor).SetActorHiddenInGame(true);
-		ProjectedActorInternal = projectedActor;
-		ResourceSystem.Instance.LoadAsync<UStaticMesh>(meshPath, (Action<UStaticMesh, string>)((UStaticMesh? result, string _) =>
-		{
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-			if (((EntityComponent)this).Valid && ProjectedActorInternal == projectedActor)
+			if (ProjectedActorInternal != null && ((UnrealObject)ProjectedActorInternal).IsValid())
 			{
-				if (!((UnrealObject)projectedActor).IsValid() || !((UnrealObject)attachActor).IsValid())
+				return;
+			}
+			ProjectedActorInternal = null;
+			MeshReady = false;
+			if (MeshReadyPromise != null && MeshReadyPromise.IsFulfilled)
+			{
+				MeshReadyPromise = new CustomPromise<bool>();
+			}
+			string meshPath = MeshPathInternal;
+			if (string.IsNullOrEmpty(meshPath))
+			{
+				Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格路径为空", default(ReadOnlySpan<(string, object)>));
+				ResolveMeshReady(result: false);
+				return;
+			}
+			Transform val = Transform.Create((ITransform)(object)actorInSceneInteraction.D_GetTransform());
+			AActor val2 = ActorSystem.Instance.Get(AStaticMeshActor.StaticClass(), val.ToUeTransform(), (AActor)null, true);
+			AStaticMeshActor projectedActor = (AStaticMeshActor)(object)((val2 is AStaticMeshActor) ? val2 : null);
+			if (projectedActor == null || !((UnrealObject)projectedActor).IsValid())
+			{
+				Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影Actor创建失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
+				ResolveMeshReady(result: false);
+				return;
+			}
+			((AActor)projectedActor).SetActorHiddenInGame(true);
+			ProjectedActorInternal = projectedActor;
+			ResourceSystem.Instance.LoadAsync<UStaticMesh>(meshPath, (Action<UStaticMesh, string>)((UStaticMesh? result, string _) =>
+			{
+				if (((EntityComponent)this).Valid && ProjectedActorInternal == projectedActor)
 				{
-					Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影Actor失效", default(ReadOnlySpan<(string, object)>));
-					ReleaseProjectedActor("[ProjectorComponent] InvalidActor");
-					ResolveMeshReady(result: false);
-				}
-				else if (result == null || !((UnrealObject)result).IsValid())
-				{
-					Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格加载失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
-					ReleaseProjectedActor("[ProjectorComponent] LoadMeshFail");
-					ResolveMeshReady(result: false);
-				}
-				else
-				{
-					UStaticMeshComponent staticMeshComponent = projectedActor.StaticMeshComponent;
-					if (staticMeshComponent == null)
+					AActor attachActorInternal = AttachActorInternal;
+					if (!((UnrealObject)projectedActor).IsValid() || attachActorInternal == null || !((UnrealObject)attachActorInternal).IsValid())
 					{
-						Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格组件缺失", default(ReadOnlySpan<(string, object)>));
-						ReleaseProjectedActor("[ProjectorComponent] MissingMeshComp");
+						Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影Actor失效", default(ReadOnlySpan<(string, object)>));
+						ReleaseProjectedActor("[ProjectorComponent] InvalidActor");
+						ResolveMeshReady(result: false);
+					}
+					else if (result == null || !((UnrealObject)result).IsValid())
+					{
+						Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格加载失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
+						ReleaseProjectedActor("[ProjectorComponent] LoadMeshFail");
 						ResolveMeshReady(result: false);
 					}
 					else
 					{
-						((USceneComponent)staticMeshComponent).SetMobility((EComponentMobility)2);
-						staticMeshComponent.SetStaticMesh(result);
-						((USceneComponent)staticMeshComponent).SetVisibility(true, false);
-						((UPrimitiveComponent)staticMeshComponent).SetCastShadow(false);
-						((UPrimitiveComponent)staticMeshComponent).MobileCastShadow = false;
-						((AActor)projectedActor).K2_AttachToActor(attachActor, FName.op_Implicit((string)null), (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, false, true);
-						((AActor)projectedActor).SetActorHiddenInGame(false);
-						MeshReady = true;
-						ResolveMeshReady(result: true);
+						UStaticMeshComponent staticMeshComponent = projectedActor.StaticMeshComponent;
+						if (staticMeshComponent == null)
+						{
+							Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格组件缺失", default(ReadOnlySpan<(string, object)>));
+							ReleaseProjectedActor("[ProjectorComponent] MissingMeshComp");
+							ResolveMeshReady(result: false);
+						}
+						else
+						{
+							((USceneComponent)staticMeshComponent).SetMobility((EComponentMobility)2);
+							staticMeshComponent.SetStaticMesh(result);
+							((USceneComponent)staticMeshComponent).SetVisibility(true, false);
+							((UPrimitiveComponent)staticMeshComponent).SetCastShadow(false);
+							((UPrimitiveComponent)staticMeshComponent).MobileCastShadow = false;
+							MeshReady = true;
+							if (ActorComp != null && ActorComp.GetIsSceneInteractionLoadCompleted())
+							{
+								AttachProjectedActor(projectedActor, attachActorInternal);
+								((AActor)projectedActor).SetActorHiddenInGame(false);
+							}
+							else
+							{
+								((AActor)projectedActor).SetActorHiddenInGame(true);
+							}
+							ResolveMeshReady(result: true);
+						}
 					}
 				}
-			}
-		}), 100, "js_undefined");
+			}), 100, "js_undefined");
+		}
+	}
+
+	private void OnSceneInteractionHideCompleted()
+	{
+		if (ProjectedActorInternal != null && ((UnrealObject)ProjectedActorInternal).IsValid())
+		{
+			((AActor)ProjectedActorInternal).SetActorHiddenInGame(true);
+		}
+	}
+
+	private void AttachProjectedActor(AStaticMeshActor projectedActor, AActor attachActor)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		((AActor)projectedActor).K2_AttachToActor(attachActor, FName.op_Implicit((string)null), (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, false, true);
+		if (((AActor)projectedActor).GetAttachParentActor() != attachActor)
+		{
+			Log instance = Log.Instance;
+			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影Actor挂接校验失败", new ReadOnlySpan<(string, object)>(in reference));
+		}
 	}
 
 	private void ReleaseProjectedActor(string reason)

@@ -198,27 +198,52 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		}
 	}
 
+	private EntityHandle? GetTargetEntityHandle()
+	{
+		int? targetPbDataId = TargetPbDataId;
+		if (targetPbDataId.HasValue && targetPbDataId.GetValueOrDefault() != 0)
+		{
+			return CreatureModel.Instance.GetEntityByPbDataId(TargetPbDataId.Value);
+		}
+		long? targetCreatureDataId = TargetCreatureDataId;
+		if (targetCreatureDataId.HasValue && targetCreatureDataId.GetValueOrDefault() != 0L)
+		{
+			return CreatureModel.Instance.GetEntity(TargetCreatureDataId.Value);
+		}
+		return null;
+	}
+
+	private AActor? GetSceneItemTargetActor(SceneItemActorComponent targetActorComp)
+	{
+		if (!string.IsNullOrEmpty(TargetAttachPoint))
+		{
+			return targetActorComp.GetActorInSceneInteraction(TargetAttachPoint) ?? targetActorComp.Owner;
+		}
+		return targetActorComp.Owner;
+	}
+
 	private void AttachEntity()
 	{
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Expected I4, but got Unknown
-		EntityHandle entityHandle = null;
-		if (TargetPbDataId.HasValue)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Expected I4, but got Unknown
+		int? targetPbDataId = TargetPbDataId;
+		bool flag = ((!targetPbDataId.HasValue || targetPbDataId.GetValueOrDefault() == 0) ? true : false);
+		bool flag2 = flag;
+		if (flag2)
 		{
-			entityHandle = CreatureModel.Instance.GetEntityByPbDataId(TargetPbDataId.Value);
+			long? targetCreatureDataId = TargetCreatureDataId;
+			bool flag3 = ((!targetCreatureDataId.HasValue || targetCreatureDataId.GetValueOrDefault() == 0L) ? true : false);
+			flag2 = flag3;
 		}
-		else
+		if (flag2)
 		{
-			if (!TargetCreatureDataId.HasValue)
-			{
-				return;
-			}
-			entityHandle = CreatureModel.Instance.GetEntity(TargetCreatureDataId.Value);
+			return;
 		}
-		if (entityHandle == null || !entityHandle.IsInit)
+		EntityHandle targetEntityHandle = GetTargetEntityHandle();
+		if (targetEntityHandle == null || !targetEntityHandle.IsInit)
 		{
 			if (!EventSystem.Instance.Has<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, OnTargetEntityCreate))
 			{
@@ -226,7 +251,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 			}
 			return;
 		}
-		WorldEntity? entity = entityHandle.Entity;
+		WorldEntity? entity = targetEntityHandle.Entity;
 		Nullable val = ((entity == null) ? ((Nullable)null) : ((Entity)entity).GetComponent<CreatureDataComponent>()?.GetEntityType());
 		if (val.HasValue)
 		{
@@ -234,13 +259,13 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 			switch ((int)valueOrDefault)
 			{
 			case 5:
-				AttachSceneItemEntity(entityHandle);
+				AttachSceneItemEntity(targetEntityHandle);
 				break;
 			case 0:
 			case 1:
 			case 2:
 			case 7:
-				AttachCharacterEntity(entityHandle);
+				AttachCharacterEntity(targetEntityHandle);
 				break;
 			case 3:
 			case 4:
@@ -258,21 +283,26 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		{
 			return;
 		}
-		if (TargetAttachPoint != null && !sceneItemActorComponent.GetIsSceneInteractionLoadCompleted())
-		{
-			if (!EventSystem.Instance.HasWithTarget(targetHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionLoadCompleted))
-			{
-				EventSystem.Instance.AddWithTarget(targetHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionLoadCompleted);
-			}
-			return;
-		}
-		AActor val = null;
-		val = ((TargetAttachPoint == null) ? sceneItemActorComponent.Owner : (sceneItemActorComponent.GetActorInSceneInteraction(TargetAttachPoint) ?? sceneItemActorComponent.Owner));
-		AttachToTargetActor(val);
 		if (!EventSystem.Instance.HasWithTarget((object)targetHandle, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnTargetEntityRemove)))
 		{
 			EventSystem.Instance.AddWithTargetUseHoldKey<ERemoveEntityType, EntityHandle>(this, targetHandle, EEventName.RemoveEntity, OnTargetEntityRemove);
 		}
+		if (!string.IsNullOrEmpty(TargetAttachPoint))
+		{
+			if (!EventSystem.Instance.HasWithTarget(targetHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionShowCompleted))
+			{
+				EventSystem.Instance.AddWithTargetUseHoldKey(this, targetHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionShowCompleted);
+			}
+			if (!EventSystem.Instance.HasWithTarget(targetHandle.Entity, EEventName.OnSceneInteractionHideCompleted, OnTargetSceneInteractionHideCompleted))
+			{
+				EventSystem.Instance.AddWithTargetUseHoldKey(this, targetHandle.Entity, EEventName.OnSceneInteractionHideCompleted, OnTargetSceneInteractionHideCompleted);
+			}
+			if (!sceneItemActorComponent.GetIsSceneInteractionLoadCompleted())
+			{
+				return;
+			}
+		}
+		AttachToTargetActor(GetSceneItemTargetActor(sceneItemActorComponent));
 	}
 
 	private void AttachCharacterEntity(EntityHandle targetHandle)
@@ -288,48 +318,15 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 
 	private void DetachEntity()
 	{
-		EntityHandle entityHandle = null;
-		if (TargetPbDataId.HasValue)
+		EventSystem.Instance.RemoveAllTargetUseKey(this);
+		EntityHandle targetEntityHandle = GetTargetEntityHandle();
+		AActor targetActor = null;
+		if (targetEntityHandle?.Entity != null)
 		{
-			entityHandle = CreatureModel.Instance.GetEntityByPbDataId(TargetPbDataId.Value);
+			SceneItemActorComponent component = ((Entity)targetEntityHandle.Entity).GetComponent<SceneItemActorComponent>();
+			targetActor = ((component != null) ? GetSceneItemTargetActor(component) : ((Entity)targetEntityHandle.Entity).GetComponent<BaseActorComponent>()?.Owner);
 		}
-		else
-		{
-			if (!TargetCreatureDataId.HasValue)
-			{
-				return;
-			}
-			entityHandle = CreatureModel.Instance.GetEntity(TargetCreatureDataId.Value);
-		}
-		if (entityHandle != null && !EventSystem.Instance.HasWithTarget((object)entityHandle, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnTargetEntityRemove)))
-		{
-			EventSystem.Instance.RemoveWithTargetUseKey((object)this, (object)entityHandle, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnTargetEntityRemove));
-		}
-		if (entityHandle?.Entity != null && EventSystem.Instance.HasWithTarget(entityHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionLoadCompleted))
-		{
-			EventSystem.Instance.RemoveWithTarget(entityHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionLoadCompleted);
-		}
-		object obj;
-		if (entityHandle == null)
-		{
-			obj = null;
-		}
-		else
-		{
-			WorldEntity? entity = entityHandle.Entity;
-			obj = ((entity != null) ? ((Entity)entity).GetComponent<SceneItemActorComponent>() : null);
-		}
-		SceneItemActorComponent sceneItemActorComponent = (SceneItemActorComponent)obj;
-		AActor val = null;
-		if (TargetAttachPoint == null)
-		{
-			val = sceneItemActorComponent?.Owner;
-		}
-		else
-		{
-			val = ((sceneItemActorComponent != null && sceneItemActorComponent.GetIsSceneInteractionLoadCompleted()) ? sceneItemActorComponent.GetActorInSceneInteraction(TargetAttachPoint) : sceneItemActorComponent?.Owner);
-		}
-		DetachFromTargetActor(val);
+		DetachFromTargetActor(targetActor);
 	}
 
 	private void OnTargetEntityCreate(EAddEntityType addType, EntityHandle handle, AActor? actor)
@@ -388,28 +385,38 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		}
 	}
 
-	private void OnTargetSceneInteractionLoadCompleted()
+	private void OnTargetSceneInteractionShowCompleted()
 	{
-		EntityHandle entityHandle = null;
-		if (TargetPbDataId.HasValue)
+		if (CanAttachTarget && RegTargetType == ERegTargetType.Entity && !((EntityComponent)this).Entity.IsEnd)
 		{
-			entityHandle = CreatureModel.Instance.GetEntityByPbDataId(TargetPbDataId.Value);
-		}
-		else
-		{
-			if (!TargetCreatureDataId.HasValue)
+			EntityHandle? targetEntityHandle = GetTargetEntityHandle();
+			if (targetEntityHandle != null && targetEntityHandle.Valid)
 			{
-				return;
+				AttachEntity();
 			}
-			entityHandle = CreatureModel.Instance.GetEntity(TargetCreatureDataId.Value);
 		}
-		if (entityHandle?.Entity != null)
+	}
+
+	private void OnTargetSceneInteractionHideCompleted()
+	{
+		if (CanAttachTarget && RegTargetType == ERegTargetType.Entity && !((EntityComponent)this).Entity.IsEnd)
 		{
-			if (EventSystem.Instance.HasWithTarget(entityHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionLoadCompleted))
+			EntityHandle? targetEntityHandle = GetTargetEntityHandle();
+			object obj;
+			if (targetEntityHandle == null)
 			{
-				EventSystem.Instance.RemoveWithTarget(entityHandle.Entity, EEventName.OnSceneInteractionShowCompleted, OnTargetSceneInteractionLoadCompleted);
+				obj = null;
 			}
-			AttachEntity();
+			else
+			{
+				WorldEntity? entity = targetEntityHandle.Entity;
+				obj = ((entity != null) ? ((Entity)entity).GetComponent<SceneItemActorComponent>() : null);
+			}
+			SceneItemActorComponent sceneItemActorComponent = (SceneItemActorComponent)obj;
+			if (sceneItemActorComponent != null)
+			{
+				DetachFromTargetActor(GetSceneItemTargetActor(sceneItemActorComponent));
+			}
 		}
 	}
 
@@ -496,58 +503,58 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		//IL_0271: Unknown result type (might be due to invalid IL or missing references)
 		//IL_028b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0616: Unknown result type (might be due to invalid IL or missing references)
-		//IL_061b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05b8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0601: Unknown result type (might be due to invalid IL or missing references)
+		//IL_059e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0674: Unknown result type (might be due to invalid IL or missing references)
-		//IL_066b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0645: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0611: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0608: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0621: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0626: Unknown result type (might be due to invalid IL or missing references)
+		//IL_062c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0631: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0635: Unknown result type (might be due to invalid IL or missing references)
+		//IL_063a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_063d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0642: Unknown result type (might be due to invalid IL or missing references)
+		//IL_064d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0652: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0656: Unknown result type (might be due to invalid IL or missing references)
+		//IL_065b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0672: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0677: Unknown result type (might be due to invalid IL or missing references)
+		//IL_067b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0680: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0684: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0689: Unknown result type (might be due to invalid IL or missing references)
-		//IL_068f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0694: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0698: Unknown result type (might be due to invalid IL or missing references)
-		//IL_069d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06ec: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0525: Unknown result type (might be due to invalid IL or missing references)
-		//IL_052a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_052e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0533: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_033d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0334: Unknown result type (might be due to invalid IL or missing references)
 		//IL_034c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0546: Unknown result type (might be due to invalid IL or missing references)
-		//IL_054b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0565: Unknown result type (might be due to invalid IL or missing references)
-		//IL_056a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_051a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0411: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0494: Unknown result type (might be due to invalid IL or missing references)
-		//IL_046d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0472: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0482: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0486: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0502: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0507: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0431: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0423: Unknown result type (might be due to invalid IL or missing references)
+		//IL_044a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_044f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0455: Unknown result type (might be due to invalid IL or missing references)
 		SceneItemActorComponent? actorComp = ActorComp;
 		if (actorComp != null)
 		{
@@ -617,21 +624,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 						}
 						else if (RegTargetType == ERegTargetType.Entity)
 						{
-							EntityHandle entityHandle = null;
-							int? targetPbDataId = TargetPbDataId;
-							if (targetPbDataId.HasValue && targetPbDataId.GetValueOrDefault() != 0)
-							{
-								entityHandle = CreatureModel.Instance.GetEntityByPbDataId(TargetPbDataId.Value);
-							}
-							else
-							{
-								long? targetCreatureDataId = TargetCreatureDataId;
-								if (targetCreatureDataId.HasValue && targetCreatureDataId.GetValueOrDefault() != 0L)
-								{
-									entityHandle = CreatureModel.Instance.GetEntity(TargetCreatureDataId.Value);
-								}
-							}
-							WorldEntity? entity = entityHandle.Entity;
+							WorldEntity? entity = GetTargetEntityHandle().Entity;
 							BaseActorComponent baseActorComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null);
 							CreatureDataComponent creatureDataComponent = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
 							object obj;
@@ -775,7 +768,7 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 		if (((owner != null) ? new bool?(((UnrealObject)owner).IsValid()) : ((bool?)null)) == true)
 		{
 			ActorComp.Owner.K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
-			if (targetActor != null)
+			if (targetActor != null && ((UnrealObject)targetActor).IsValid())
 			{
 				targetActor.OnDestroyed.Remove((Action<AActor>)OnAttachedActorDestroy);
 			}
@@ -784,7 +777,20 @@ public class SceneItemDynamicAttachTargetComponent : EntityComponent
 
 	private void OnAttachedActorDestroy(AActor? destroyedActor)
 	{
-		DetachFromTargetActor(destroyedActor);
+		SceneItemActorComponent? actorComp = ActorComp;
+		if (actorComp != null)
+		{
+			AActor? owner = actorComp.Owner;
+			if (((owner != null) ? new bool?(((UnrealObject)owner).IsValid()) : ((bool?)null)) == true && ActorComp.Owner.GetAttachParentActor() == destroyedActor)
+			{
+				DetachFromTargetActor(destroyedActor);
+				return;
+			}
+		}
+		if (destroyedActor != null && ((UnrealObject)destroyedActor).IsValid())
+		{
+			destroyedActor.OnDestroyed.Remove((Action<AActor>)OnAttachedActorDestroy);
+		}
 	}
 
 	private FTransformDouble GetTransformFromConfig(ITransform configTransform)

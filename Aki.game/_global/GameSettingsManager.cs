@@ -588,6 +588,7 @@ public class GameSettingsManager : Singleton
 		CacheOverrideForHdr();
 		CacheOverrideForMotorRoundJoyStick();
 		CacheOverrideForMobileShadowQuality();
+		CacheOverrideForMobileNiagaraQuality();
 		CacheOverrideForVulkanRefresh();
 		CacheOverrideForResourceTierQualityCap();
 		CacheOverrideForImageDetailByResourceTier();
@@ -1077,6 +1078,18 @@ public class GameSettingsManager : Singleton
 			valueOrDefault.CacheValue(OneOf<int, float, double>.op_Implicit(2), EGameSettingsInitSourceType.InitOverride);
 		}
 		LocalStorage.SetGlobal(ELocalStorageGlobalKey.HasResetMobileShadowQuality, value: true);
+	}
+
+	private void CacheOverrideForMobileNiagaraQuality()
+	{
+		if (Info.Instance.IsMobilePlatform() && !Platform.Instance.IsCloudGame() && ValidInitValueSourceCache.ContainsKey(EFunction.NIAGARAQUALITY) && !LocalStorage.GetGlobal(ELocalStorageGlobalKey.HasResetMobileNiagaraQuality, defaultValue: false))
+		{
+			if (LocalStorage.GetGlobal<int?>(ELocalStorageGlobalKey.NiagaraQuality) == 2)
+			{
+				ForceSaveValue(EFunction.NIAGARAQUALITY, 1);
+			}
+			LocalStorage.SetGlobal(ELocalStorageGlobalKey.HasResetMobileNiagaraQuality, value: true);
+		}
 	}
 
 	private void CacheOverrideForVulkanRefresh()

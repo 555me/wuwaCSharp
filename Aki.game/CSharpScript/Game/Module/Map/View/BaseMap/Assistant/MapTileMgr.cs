@@ -495,9 +495,7 @@ public class MapTileMgr
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021a: Unknown result type (might be due to invalid IL or missing references)
 		MapVersion = tileMgrParams.MapVersion;
 		if (MapVersion == 2)
 		{
@@ -526,18 +524,7 @@ public class MapTileMgr
 		}
 		SubMapContainerTween = (ULGUIPlayTweenComponent?)((obj is ULGUIPlayTweenComponent) ? obj : null);
 		UUIItem? subMapContainer2 = tileMgrParams.SubMapContainer;
-		object obj2;
-		if (subMapContainer2 == null)
-		{
-			obj2 = null;
-		}
-		else
-		{
-			AActor owner2 = ((UActorComponent)subMapContainer2).GetOwner();
-			obj2 = ((owner2 != null) ? owner2.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUISprite.StaticClass())) : null);
-		}
-		object obj3 = ((obj2 is UUISprite) ? obj2 : null);
-		SubMapContainerOriginalAlpha = ((obj3 != null) ? ((UUIItem)obj3).GetAlpha() : 0f);
+		SubMapContainerOriginalAlpha = ((subMapContainer2 != null) ? subMapContainer2.GetAlpha() : 0f);
 		SubMapMask = tileMgrParams.SubMapMask;
 		UUIItem? subMapMask = SubMapMask;
 		if (subMapMask != null)

@@ -190,6 +190,7 @@ public enum ELocalStorageGlobalKey
 	PeakBrightness,
 	LoadingRangeScaleLevel,
 	HasResetMobileShadowQuality,
+	HasResetMobileNiagaraQuality,
 	MotorFlyControlMode,
 	IsUsingQualityPreset,
 	AnisoLevel,

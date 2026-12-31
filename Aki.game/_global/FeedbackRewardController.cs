@@ -278,6 +278,12 @@ public class FeedbackRewardController : UiControllerBase
 
 	private void GivebackRewardResponse(GivebackRewardResponse? response, CallbackStatus? _)
 	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		if (response != null && (int)response.ErrorCode != 0)
+		{
+			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 20645);
+		}
 	}
 
 	private void GivebackInfoUpdateNotify(IMessage? msg, CallbackStatus? status)

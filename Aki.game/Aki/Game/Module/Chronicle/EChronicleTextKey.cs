@@ -22,6 +22,8 @@ public class EChronicleTextKey
 
 	public const string TipsMultiDisabled = "ErrorCode_200176_Text";
 
+	public const string TipsPrerequisitesIncomplete = "WanderingTrails_Common_12";
+
 	public const string RewardTitleNormal = "WanderingTrails_Module4_1004";
 
 	public const string RewardTitleProb = "WanderingTrails_Module4_1005";

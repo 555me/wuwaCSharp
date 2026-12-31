@@ -54,13 +54,12 @@ public class ManipulateCursorHandle : HudUnitHandleBase
 		InitCursorAxis();
 		CurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		EntityHandle? currentEntity = CurrentEntity;
-		if (currentEntity == null || !currentEntity.Valid)
+		if (currentEntity != null && currentEntity.Valid)
 		{
-			return;
+			CurrentTagComponent = ((Entity)CurrentEntity.Entity).GetComponent<BaseTagComponent>();
+			CurrentEntityActorComponent = ((Entity)CurrentEntity.Entity).GetComponent<BaseActorComponent>();
+			CurrentEntityManipulateComponent = ((Entity)CurrentEntity.Entity).GetComponent<CharacterManipulateComponent>();
 		}
-		CurrentTagComponent = ((Entity)CurrentEntity.Entity).GetComponent<BaseTagComponent>();
-		CurrentEntityActorComponent = ((Entity)CurrentEntity.Entity).GetComponent<BaseActorComponent>();
-		CurrentEntityManipulateComponent = ((Entity)CurrentEntity.Entity).GetComponent<CharacterManipulateComponent>();
 		FightCameraLogicComponent = ((Entity)CameraController.Instance.MainModel.FightCamera).GetComponent(typeof(FightCameraLogicComponent)) as FightCameraLogicComponent;
 		string stringConfig = ConfigCommonParamById.GetStringConfig("ManipulateAimVisibleTags");
 		if (string.IsNullOrEmpty(stringConfig))
@@ -258,7 +257,7 @@ public class ManipulateCursorHandle : HudUnitHandleBase
 
 	private bool HasDisableTag()
 	{
-		if (DisableTagIds.Count == 0)
+		if (CurrentTagComponent == null || DisableTagIds.Count == 0)
 		{
 			return false;
 		}
@@ -344,19 +343,23 @@ public class ManipulateCursorHandle : HudUnitHandleBase
 
 	private void Refresh()
 	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Expected Obj, but got Unknown
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Expected Obj, but got Unknown
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		if (ManipulateCursorUnit == null || ManipulateCursorUnit.InAsyncLoading() || !ManipulateCursorUnit.GetActive())
+		{
+			return;
+		}
+		Vector playerLocation = GetPlayerLocation();
+		if (playerLocation == null)
 		{
 			return;
 		}
 		Vector selectActorLocation = GetSelectActorLocation();
 		if (selectActorLocation != null)
 		{
-			Vector playerLocation = GetPlayerLocation();
 			(FVector2D, Nullable) inEllipsePosition = GetInEllipsePosition(playerLocation, selectActorLocation.ToUeVector(false));
 			Vector2D val = new Vector2D();
 			val.FromUeVector2D((IVector2D)(object)inEllipsePosition.Item1);
@@ -372,7 +375,7 @@ public class ManipulateCursorHandle : HudUnitHandleBase
 
 	private Vector? GetPlayerLocation()
 	{
-		return CurrentEntityActorComponent.ActorLocationProxy;
+		return CurrentEntityActorComponent?.ActorLocationProxy;
 	}
 
 	private Vector? GetSelectActorLocation()

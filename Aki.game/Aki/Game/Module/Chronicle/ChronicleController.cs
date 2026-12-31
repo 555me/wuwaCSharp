@@ -373,7 +373,7 @@ public class ChronicleController : UiControllerBase
 					if (branchQuestNavigation.Item1 == EChronicleConditionState.Tips)
 					{
 						Quest quest = QuestNewModel.Instance.GetQuest(questId);
-						string textId = ((quest != null && quest.IsSuspend() && quest.GetSuspendType() == EBehaviorTreeSuspendType.Online && !quest.CanShowInUiPanel()) ? "ErrorCode_200176_Text" : "Sheriff_CommonAccess");
+						string textId = ((quest != null && quest.IsSuspend() && quest.GetSuspendType() == EBehaviorTreeSuspendType.Online && !quest.CanShowInUiPanel()) ? "ErrorCode_200176_Text" : "WanderingTrails_Common_12");
 						ScrollingTipsController.Instance.ShowTipsByTextId(textId);
 					}
 				}
@@ -730,7 +730,7 @@ public class ChronicleController : UiControllerBase
 							}
 							goto IL_00e9;
 						}
-						ScrollingTipsController.Instance.ShowTipsByTextId("Sheriff_CommonAccess");
+						ScrollingTipsController.Instance.ShowTipsByTextId("WanderingTrails_Common_12");
 					}
 					goto end_IL_0007;
 				case 0:

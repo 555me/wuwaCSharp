@@ -575,11 +575,6 @@ public class KuroEffectSystem
 
 	private static void OnSetNiagaraQuality()
 	{
-		if (Info.Instance.IsMobilePlatform())
-		{
-			OpenNiagaraDownSampling();
-			return;
-		}
 		int? currentValue = GameSettingsManager.Instance.GetCurrentValue(EFunction.NIAGARAQUALITY);
 		if (!currentValue.HasValue)
 		{

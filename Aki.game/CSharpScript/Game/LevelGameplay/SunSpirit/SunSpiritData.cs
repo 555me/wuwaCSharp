@@ -46,6 +46,8 @@ public class SunSpiritData
 
 	public ESunSpiritStateType StateType => State.StateType;
 
+	public bool HasPendingState => PendingStateQueue.Size > 0;
+
 	public Vector? Location
 	{
 		get

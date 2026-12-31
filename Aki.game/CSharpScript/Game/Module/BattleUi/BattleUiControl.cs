@@ -974,8 +974,8 @@ public class BattleUiControl : UiControllerBase
 	private static void OnBattleFloatVisibleChanged()
 	{
 		bool childVisible = BattleUiModel.Instance.ChildViewData.GetChildVisible(EBattleUiChild.BattleFloat);
-		ULGUIBPLibrary.SetUIRenderable(UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 0), childVisible);
-		ULGUIBPLibrary.SetUIRenderable(UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 1), childVisible);
+		UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 0).SetUIActive(childVisible);
+		UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 1).SetUIActive(childVisible);
 	}
 
 	public FullScreenEffectHandle AddFullScreenEffect(string niagaraPath, long? uniqueId = null)
